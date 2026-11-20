@@ -13,12 +13,12 @@
       "kicker": "الوقت بالعربي",
       "pre": "I have five years in this company.",
       "strike": true,
-      "hook": "نقولها بكل ثقة.. ==والقالب عربي.=="
+      "hook": "نقولها بكل ثقة.. ==وهي مترجمة من العربي.=="
     },
     {
       "type": "text",
       "big": "العربي يقول «من» لكل شي: «أشتغل هنا من خمس سنين».",
-      "body": "الإنجليزي يفرّق بين ==نقطة البداية== و==طول المدة==، ويغيّر الزمن نفسه."
+      "body": "الإنجليزي يفرّق: ==من متى بدأت؟== و==كم صار لك؟== وكل وحدة لها صيغة."
     },
     {
       "type": "swap",
@@ -101,7 +101,7 @@
     }
   ],
   "caption": {
-    "hook": "«I have five years in this company». نقولها بكل ثقة.. والقالب عربي.",
+    "hook": "«I have five years in this company». نقولها بكل ثقة.. وهي مترجمة من العربي حرفياً.",
     "tiktok": "I have five years in this company ❌ كيف نقولها صح؟ وأخطاء وقت ثانية نقولها كل يوم 👇",
     "lines": [
       "العربي يقول «من» لكل شي. الإنجليزي يفرّق: I've worked here for five years، و I've been with the company since 2021.",

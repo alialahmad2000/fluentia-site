@@ -28,3 +28,9 @@ Each carousel gets `4x5/` (1080×1350, Instagram), `9x16/` (1080×1920, TikTok) 
 - No prices, ever. The CTA wording is fixed in the template.
 - Forbidden words: معهد، دورة، مذهل، مميز، استثنائية، الأفضل، حبيبتي، كلاس تجريبي.
 - About 25 Arabic words per body slide, and TikTok caption text ≤ 150 characters before hashtags.
+
+## Writing rule (Ali, Nov 2026)
+
+Every Arabic line must be something a normal Saudi would actually say to a colleague.
+No literal translation from English, no abstract metaphors that need explaining, no formal/literary phrasing.
+(Rejected example: «الصمت الطويل هو اللي يُقرأ غياب». Approved: «تقاطع بأدب؟ عادي. تسكت طول الاجتماع؟ كأنك ما حضرت.»)
