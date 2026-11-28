@@ -20,9 +20,9 @@ import {
   STATS,
   STEPS,
   FINAL,
-  NAV,
-  FOOTER,
+  NAV_V2 as NAV,
 } from "./copy";
+import { Ticker, Try, Levels, Fit, Packages, App, Faq, FooterV2, useCountUp } from "./More";
 import "./cinema.css";
 
 /**
@@ -266,10 +266,12 @@ function Who() {
 
 /** Real stories only (src/data/stories.js, verbatim). Empty slots are marked, never filled with invented words. */
 function Proof() {
-  const story = STORIES[0];
-  const slots = [story, null, null];
+  const ref = useRef(null);
+  useCountUp(ref);
+  // Approved stories only — no placeholder slots on a public page.
+  const slots = STORIES.filter(Boolean);
   return (
-    <section id="stories" className="cv-sec cv-proof" aria-labelledby="cv-proof-t" data-section="stories">
+    <section ref={ref} id="stories" className={`cv-sec cv-proof ${slots.length === 1 ? "is-one" : ""}`} aria-labelledby="cv-proof-t" data-section="stories">
       <div className="cv-wrap">
         <Kicker n={PROOF.kicker}>قصص</Kicker>
         <h2 id="cv-proof-t" className="cv-h2">
@@ -307,7 +309,7 @@ function Proof() {
           {STATS.map((s) => (
             <div key={s.label} className="cv-stat">
               <dt>{s.label}</dt>
-              <dd>+{s.value.toLocaleString("en-US")}</dd>
+              <dd data-count={s.value}>+{s.value.toLocaleString("en-US")}</dd>
             </div>
           ))}
         </dl>
@@ -397,27 +399,6 @@ function Final({ wa }) {
   );
 }
 
-function Footer() {
-  return (
-    <footer className="cv-foot">
-      <div className="cv-wrap cv-foot-in">
-        <a className="cv-brand" href="/">
-          <Mark className="cv-brand-mark" />
-          <span>طلاقة</span>
-        </a>
-        <p>{FOOTER.line}</p>
-        <ul>
-          {FOOTER.links.map((l) => (
-            <li key={l.href}>
-              <a href={l.href}>{l.label}</a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </footer>
-  );
-}
-
 /** seoPath: "/preview" (noindex candidate) or "/" once it is the homepage (docs/higgsfield-rebuild/SWAP.md). */
 export default function CinemaPreview({ seoPath = "/preview" }) {
   // Same as the homepage: the ref code (cookie / ?ref=) joins the WhatsApp text on the client.
@@ -437,9 +418,28 @@ export default function CinemaPreview({ seoPath = "/preview" }) {
     return () => document.removeEventListener("click", onClick, true);
   }, []);
 
+  // Title wipe (cinema.css «Title wipe»): marks the root, then reveals each title as it enters.
+  const rootRef = useRef(null);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || !("IntersectionObserver" in window)) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    root.setAttribute("data-wipe", "");
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.setAttribute("data-in", "");
+        io.unobserve(e.target);
+      }),
+      { threshold: 0.5 },
+    );
+    root.querySelectorAll(".cv-h2").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   const hero = MEDIA.hero;
   return (
-    <div className="cv" dir="rtl" lang="ar" data-route-chunk="CinemaPreview">
+    <div ref={rootRef} className="cv" dir="rtl" lang="ar" data-route-chunk="CinemaPreview">
       <Seo path={seoPath} />
       {hero && (
         <Helmet>
@@ -450,15 +450,22 @@ export default function CinemaPreview({ seoPath = "/preview" }) {
       <Header wa={wa} />
       <main>
         <Hero wa={wa} />
+        <Ticker />
         <BeforeAfter />
         <How />
         <Platform />
+        <Try />
+        <Levels />
         <Who />
         <Proof />
+        <Fit />
+        <Packages />
+        <App />
+        <Faq />
         <Steps />
         <Final wa={wa} />
       </main>
-      <Footer />
+      <FooterV2 />
     </div>
   );
 }

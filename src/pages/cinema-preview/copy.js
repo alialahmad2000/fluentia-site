@@ -76,7 +76,7 @@ export const PLATFORM = {
 };
 
 export const WHO = {
-  kicker: "04",
+  kicker: "06",
   title: "لمين طلاقة؟",
   items: [
     { key: "employee", title: "موظفين", line: "تبي تتكلّم في الاجتماعات والمقابلات، وتكتب إيميلاتك بدون\u00A0توتر." },
@@ -86,7 +86,7 @@ export const WHO = {
 };
 
 export const PROOF = {
-  kicker: "05",
+  kicker: "07",
   title: "من طلابنا",
   logosLead: "طلابنا من كبرى الجهات والجامعات",
   storyCta: "شاهد القصة كاملة",
@@ -105,7 +105,7 @@ export const STATS = [
 ];
 
 export const STEPS = {
-  kicker: "06",
+  kicker: "12",
   title: "كيف تبدأ؟",
   items: [
     { n: "1", title: "ابدأ الآن", body: "محادثة قصيرة مع «مستشار طلاقة»، تعطينا فيها هدفك وبياناتك." },
@@ -132,5 +132,227 @@ export const FOOTER = {
     { href: "/journal", label: "مجلة طلاقة" },
     { href: "/privacy", label: "الخصوصية" },
     { href: "/terms", label: "الشروط" },
+  ],
+};
+
+/* ───────────────── v2 (2026-11-29): everything the homepage carried, plus play ─────────────────
+ * Same voice rules as above. Prices are NOT written here: Packages reads PRICING
+ * (src/pages/landing-v2/content.js), the one source the live homepage uses.
+ */
+
+/** Real English the platform teaches, scrolling under the hero. Decorative (aria-hidden). */
+export const TICKER = [
+  "Could you walk me through it?",
+  "Let me get back to you on that.",
+  "I'd like to follow up on our call.",
+  "That works for me.",
+  "Can we push it to Thursday?",
+  "Here's what I have in mind.",
+  "I see your point, but…",
+  "Let's keep it simple.",
+];
+
+/** 04 · try it: three tiny, honest demos of what the platform does. */
+export const TRY = {
+  kicker: "04",
+  label: "جرّبها",
+  title: "لا تصدّق الكلام. جرّب.",
+  sub: "ثلاث لمحات صغيرة من اللي تسويه كل يوم على المنصّة.",
+  read: {
+    tag: "مكتبة طلاقة",
+    hint: "اضغط أي جملة",
+    lines: [
+      { en: "Sara opened her laptop and took a deep breath.", ar: "فتحت سارة لابتوبها وأخذت نفس عميق." },
+      { en: "The meeting was in English, and she was ready.", ar: "الاجتماع كان بالإنجليزي، وهي كانت جاهزة." },
+      { en: "For the first time, she didn't translate in her head.", ar: "لأول مرة، ما ترجمت في راسها." },
+    ],
+  },
+  listen: {
+    tag: "بودكاست طلاقة",
+    hint: "اضغط وتابع الكلمة",
+    line: "Small steps every day beat one big push once a month.",
+    ar: "خطوات صغيرة كل يوم أحسن من دفعة كبيرة مرة في الشهر.",
+    play: "شغّل",
+    stop: "وقّف",
+    note: "هنا بصوت جهازك للتجربة. في المنصّة بصوت الراوي.",
+  },
+  speak: {
+    tag: "المحادثة مع ليلى",
+    hint: "اختر ردّك",
+    laila: "So, what do you do for work?",
+    options: [
+      {
+        say: "I am work in marketing.",
+        ok: false,
+        fix: "I work in marketing.",
+        why: "ما نحط am قبل work. قل «I work»، أو «I'm working».",
+      },
+      {
+        say: "I work in marketing, mostly on campaigns.",
+        ok: true,
+        fix: "",
+        why: "ممتاز. جملة طبيعية، وزدت تفصيل يفتح الكلام.",
+      },
+      {
+        say: "My work is marketing.",
+        ok: false,
+        fix: "I work in marketing.",
+        why: "مفهومة، بس الأطبع إنك تقول «I work in».",
+      },
+    ],
+    note: "مثال مكتوب للتوضيح. في المنصّة تتكلّم بصوتك، وليلى تردّ عليك.",
+  },
+};
+
+/** 05 · levels: the curriculum as a staircase + a 3-question quick check. */
+export const LEVELS = {
+  kicker: "05",
+  label: "المستويات",
+  title: "ست درجات. وين أنت؟",
+  sub: "منهج من 6 مستويات، 72 وحدة، وأكثر من 12,000 كلمة. تبدأ من مستواك، مو من الصفر.",
+  steps: [
+    { code: "Pre-A1", line: "أول كلماتك وجملك." },
+    { code: "A1", line: "تعرّف بنفسك وتسأل أسئلة بسيطة." },
+    { code: "A2", line: "مواقف يومية: حجز، طلب، سؤال عن طريق." },
+    { code: "B1", line: "تتكلّم عن شغلك وتعبّر عن رأيك." },
+    { code: "B2", line: "اجتماعات ونقاشات بثقة." },
+    { code: "C1", line: "تتكلّم بطلاقة ودقّة في أي موقف." },
+  ],
+  quiz: {
+    title: "تقدير سريع: ٣ أسئلة",
+    note: "هذا تقدير سريع، مو نتيجة. الاختبار الكامل مجاني، ١٠ دقائق تقريباً.",
+    items: [
+      { q: "She ___ to work every day.", options: ["go", "goes", "going"], a: 1 },
+      { q: "If I ___ more time, I'd travel more.", options: ["had", "have", "will have"], a: 0 },
+      { q: "We need to ___ the meeting until next week.", options: ["put off", "put on", "put up"], a: 0 },
+    ],
+    result: ["غالباً تبدأ من الأساس.", "غالباً في المستويات الوسطى.", "غالباً مستواك متقدّم.", "غالباً مستواك متقدّم."],
+    /** index into steps for each score 0..3 */
+    stepFor: [1, 2, 3, 4],
+    again: "أعد",
+    cta: "اختبار المستوى الكامل",
+  },
+};
+
+/** 08 · honest fit (facts from landing-v2 WHO_FOR, said the Saudi way). */
+export const FIT = {
+  kicker: "08",
+  label: "بصراحة",
+  title: "طلاقة مو لكل أحد.",
+  yes: {
+    title: "تناسبك إذا",
+    items: [
+      "تبي تطوّر إنجليزيك فعلاً، مو بس تعبّي وقت.",
+      "تقدر تعطيها ٣ إلى ٥ ساعات في الأسبوع.",
+      "تحب أحد يتابعك أكثر من إنك تتعلّم لحالك.",
+      "ناوي تكمّل ٣ شهور على الأقل.",
+    ],
+  },
+  no: {
+    title: "ما تناسبك إذا",
+    items: [
+      "تدوّر طريق مختصر بدون تمرين.",
+      "ميزانيتك ضيّقة. التطبيقات المجانية بداية ممتازة.",
+      "تبي شهادة بسرعة، مو طلاقة.",
+    ],
+  },
+};
+
+/** 09 · packages: headings only. Every name, price and feature comes from PRICING. */
+export const PACKAGES = {
+  kicker: "09",
+  label: "الباقات",
+  title: "اختر اللي يناسبك.",
+  sub: "ما تدفع شي قبل ما يتواصل معك فريقنا وتتأكّد إن الباقة تناسبك.",
+  groupLabel: "حصص جماعية",
+  soloLabel: "حصص فردية",
+  platformLabel: "المنصّة فقط",
+  recommended: "الأكثر اختياراً",
+  perMonth: "ر.س / شهرياً",
+  help: "محتار؟ فريقنا يرشّح لك الأنسب بعد ما يتواصل معك.",
+};
+
+/** 10 · the app. */
+export const APP = {
+  kicker: "10",
+  label: "التطبيق",
+  title: "المنصّة في جيبك.",
+  body: "تطبيق طلاقة على الآيفون: خطة يومك، والحصص، والتمارين، والتنبيهات، في مكان واحد. وعلى الويب من أي جهاز.",
+  badge: "حمّله من App Store",
+  url: "https://apps.apple.com/sa/app/fluentia-academy/id6830312311",
+  shotAlt: "شاشة «خطة اليوم» في تطبيق طلاقة",
+};
+
+/** 11 · FAQ (facts from landing-v2 FAQ; no guarantees, no refunds). */
+export const FAQ = {
+  kicker: "11",
+  label: "أسئلة",
+  title: "أسئلة تجينا كثير.",
+  items: [
+    {
+      q: "فيه طرق مجانية، ليش أحتاج طلاقة؟",
+      a: "صح، فيه تطبيقات ويوتيوب وأدوات ذكاء اصطناعي ممتازة، وإذا تقدر تمشي عليها بانتظام لحالك يمكن ما تحتاجنا. الفرق إن طلاقة تجمع لك الثلاثة: منهج على مستواك، وتمرين يومي منظّم، وناس تتابعك وتصحّح لك.",
+    },
+    {
+      q: "كيف تنقسم الحصص؟",
+      a: "حسب باقتك: حصص جماعية في مجموعة صغيرة (٧ طلاب بالكثير)، أو حصص فردية لك وحدك، أو تدريب فردي مكثّف. وكل الحصص مباشرة مع مدرّب، ومسجّلة ترجع لها متى ما بغيت.",
+    },
+    {
+      q: "تضمنون إني أتكلّم بعد كذا شهر؟",
+      a: "لا. النتيجة تعتمد على تمرينك، وهذا شي ما نقدر نضمنه. اللي نضمنه: مدرّب يعرفك، ومنهج على مستواك وهدفك، ومتابعة حقيقية. واللي نطلبه منك: ٣ إلى ٥ ساعات في الأسبوع، و٣ شهور على الأقل.",
+    },
+    {
+      q: "لو ما ناسبني بعد ما اشتركت؟",
+      a: "قبل أي دفع، فريقنا يتواصل معك ويقول لك بصراحة إذا البرنامج يناسبك أو لا. والاشتراك شهري: إذا قرّرت توقف، توقف آخر الشهر وما يتجدّد.",
+    },
+    {
+      q: "ما أعرف مستواي. من وين أبدأ؟",
+      a: "سوّ اختبار المستوى المجاني (١٠ دقائق تقريباً)، أو ابدأ الآن وفريقنا يحدّد مستواك معك.",
+    },
+    {
+      q: "أقدر أتعلّم من الجوال؟",
+      a: "إيه. المنصّة تشتغل على الويب من أي جهاز، وفيه تطبيق طلاقة على الآيفون.",
+    },
+  ],
+};
+
+export const NAV_V2 = [
+  { href: "#how", label: "كيف نشتغل" },
+  { href: "#platform", label: "المنصّة" },
+  { href: "#levels", label: "المستويات" },
+  { href: "#packages", label: "الباقات" },
+  { href: "#faq", label: "أسئلة" },
+];
+
+export const FOOTER_V2 = {
+  line: "أكاديمية طلاقة: تعليم الإنجليزي أونلاين للكبار، من السعودية.",
+  cols: [
+    {
+      title: "ابدأ",
+      links: [
+        { href: "/start?src=site_home", label: "ابدأ الآن" },
+        { href: "/level-test", label: "اختبار المستوى المجاني" },
+        { href: "https://apps.apple.com/sa/app/fluentia-academy/id6830312311", label: "تطبيق الآيفون", ext: true },
+      ],
+    },
+    {
+      title: "اقرأ",
+      links: [
+        { href: "/stories", label: "قصص طلابنا" },
+        { href: "/journal", label: "مجلة طلاقة" },
+        { href: "/work-english", label: "إنجليزي الشغل" },
+        { href: "/verbs", label: "الأفعال الشاذة" },
+      ],
+    },
+    {
+      title: "طلاقة",
+      links: [
+        { href: "/about", label: "عن طلاقة" },
+        { href: "/partners", label: "الشركاء" },
+        { href: "/careers", label: "الوظائف" },
+        { href: "/privacy", label: "الخصوصية" },
+        { href: "/terms", label: "الشروط" },
+      ],
+    },
   ],
 };
