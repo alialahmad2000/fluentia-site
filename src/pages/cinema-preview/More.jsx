@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from "react";
-import { PRICING } from "../landing-v2/content";
+import { PRICING, FAQ as SITE_FAQ } from "../landing-v2/content";
 import { TICKER, TRY, LEVELS, FIT, PACKAGES, APP, FAQ, FOOTER_V2, CTA } from "./copy";
 import { Mark } from "./Footage";
 
@@ -92,76 +92,56 @@ function TryRead() {
 function TryListen() {
   const { listen } = TRY;
   const words = listen.line.split(" ");
+  const audio = useRef(null);
+  const raf = useRef(0);
   const [at, setAt] = useState(-1);
-  const timer = useRef(0);
-  const playing = at >= 0;
+  const [playing, setPlaying] = useState(false);
+  const [slow, setSlow] = useState(false);
 
-  const stop = () => {
-    window.clearInterval(timer.current);
-    timer.current = 0;
-    try {
-      window.speechSynthesis?.cancel();
-    } catch {
-      /* no TTS */
-    }
-    setAt(-1);
+  // The highlight reads the audio's own clock, so it stays on the word being said at any speed.
+  const tick = () => {
+    const el = audio.current;
+    if (!el) return;
+    const ms = el.currentTime * 1000;
+    let k = -1;
+    for (let i = 0; i < listen.timings.length; i += 1) if (ms >= listen.timings[i][0] - 40) k = i;
+    setAt(k);
+    raf.current = window.requestAnimationFrame(tick);
   };
-  useEffect(
-    () => () => {
-      window.clearInterval(timer.current);
-      try {
-        window.speechSynthesis?.cancel();
-      } catch {
-        /* no TTS */
-      }
-    },
-    [],
-  );
+  const halt = () => {
+    window.cancelAnimationFrame(raf.current);
+    setPlaying(false);
+  };
+  useEffect(() => () => window.cancelAnimationFrame(raf.current), []);
 
   const play = () => {
-    if (playing) return stop();
-    let i = 0;
-    setAt(0);
-    // Highlight follows the voice when the browser reports word boundaries; a steady clock otherwise.
-    let byVoice = false;
-    try {
-      if ("speechSynthesis" in window) {
-        const u = new SpeechSynthesisUtterance(listen.line);
-        u.lang = "en-US";
-        u.rate = 0.9;
-        u.onboundary = (e) => {
-          if (e.name && e.name !== "word") return;
-          byVoice = true;
-          const k = listen.line.slice(0, e.charIndex).split(" ").length - 1;
-          setAt(Math.min(words.length - 1, Math.max(0, k)));
-        };
-        u.onend = () => stop();
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(u);
-      }
-    } catch {
-      /* fall through to the clock */
+    const el = audio.current;
+    if (!el) return;
+    if (playing) {
+      el.pause();
+      el.currentTime = 0;
+      halt();
+      setAt(-1);
+      return;
     }
-    timer.current = window.setInterval(() => {
-      if (byVoice) return;
-      i += 1;
-      if (i >= words.length) {
-        window.clearInterval(timer.current);
-        window.setTimeout(() => {
-          if (!byVoice) stop();
-        }, 700);
-        return;
-      }
-      setAt(i);
-    }, 380);
-    return undefined;
+    el.playbackRate = slow ? 0.75 : 1;
+    el.currentTime = 0;
+    const p = el.play();
+    setPlaying(true);
+    raf.current = window.requestAnimationFrame(tick);
+    if (p && p.catch) p.catch(() => { halt(); setAt(-1); });
+  };
+  const toggleSlow = () => {
+    const next = !slow;
+    setSlow(next);
+    if (audio.current) audio.current.playbackRate = next ? 0.75 : 1;
   };
 
   return (
     <div className="cv-try-card is-listen">
       <p className="cv-try-tag">{listen.tag}</p>
       <p className="cv-try-hint">{listen.hint}</p>
-      <p className="cv-try-karaoke" lang="en" dir="ltr">
+      <p className="cv-try-karaoke" lang="en" dir="ltr" data-playing={playing || at >= 0 ? "" : undefined}>
         {words.map((w, i) => (
           <Fragment key={`${w}-${i}`}>
             {i > 0 && " "}
@@ -170,12 +150,27 @@ function TryListen() {
         ))}
       </p>
       <p className="cv-try-ar is-shown">{listen.ar}</p>
-      <button type="button" className="cv-try-play" onClick={play} aria-pressed={playing}>
-        <span className="cv-try-play-i" aria-hidden="true">
-          {playing ? "■" : "▶"}
-        </span>
-        {playing ? listen.stop : listen.play}
-      </button>
+      <div className="cv-try-ctrl">
+        <button type="button" className="cv-try-play" onClick={play} aria-pressed={playing}>
+          <span className="cv-try-play-i" aria-hidden="true">
+            {playing ? "■" : "▶"}
+          </span>
+          {playing ? listen.stop : listen.play}
+        </button>
+        <button type="button" className="cv-try-speed" onClick={toggleSlow} aria-pressed={slow}>
+          {listen.slow}
+        </button>
+      </div>
+      <audio
+        ref={audio}
+        src={listen.src}
+        preload="none"
+        onEnded={() => {
+          halt();
+          setAt(words.length);
+          window.setTimeout(() => setAt(-1), 900);
+        }}
+      />
       <p className="cv-try-note">{listen.note}</p>
     </div>
   );
@@ -244,6 +239,9 @@ export function Try() {
           <TryListen />
           <TrySpeak />
         </div>
+        <a className="cv-more-link" href="/tour/unit" data-cta="try_tour">
+          {TRY.tour}
+        </a>
       </div>
     </section>
   );
@@ -414,7 +412,12 @@ export function Packages() {
           ))}
         </div>
 
-        <p className="cv-pk-group">{PACKAGES.soloLabel}</p>
+        <div className="cv-pk-group-row">
+          <p className="cv-pk-group">{PACKAGES.soloLabel}</p>
+          <a className="cv-more-link" href="/private" data-cta="pk_private">
+            {PACKAGES.soloMore}
+          </a>
+        </div>
         <div className="cv-pk-grid is-two">
           {solo.map((t) => (
             <article key={t.id} className="cv-pk-card is-solo">
@@ -505,7 +508,7 @@ export function Faq() {
           </h2>
         </div>
         <div className="cv-faq-list">
-          {FAQ.items.map((it, i) => (
+          {[...SITE_FAQ.items, ...FAQ.items].map((it, i) => (
             <details key={it.q} className="cv-faq-item" open={i === 0}>
               <summary>
                 <span>{it.q}</span>
@@ -539,7 +542,7 @@ export function FooterV2() {
             <ul>
               {c.links.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} {...(l.ext ? { target: "_blank", rel: "noopener" } : {})}>
+                  <a href={l.href} lang={l.lang} {...(l.ext ? { target: "_blank", rel: "noopener" } : {})}>
                     {l.label}
                   </a>
                 </li>

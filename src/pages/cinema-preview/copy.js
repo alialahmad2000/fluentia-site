@@ -174,7 +174,11 @@ export const TRY = {
     ar: "خطوات صغيرة كل يوم أحسن من دفعة كبيرة مرة في الشهر.",
     play: "شغّل",
     stop: "وقّف",
-    note: "هنا بصوت جهازك للتجربة. في المنصّة بصوت الراوي.",
+    slow: "أبطأ",
+    note: "بصوت راوي المنصّة، نفس الصوت اللي تسمعه في القراءة.",
+    src: "/media/preview/listen-small-steps.mp3",
+    // [start_ms, end_ms] per word, from the narrator recording's own alignment.
+    timings: [[0, 313], [360, 685], [743, 940], [987, 1161], [1231, 1440], [1521, 1707], [1753, 1939], [2020, 2299], [2380, 2612], [2647, 2682], [2740, 3390]],
   },
   speak: {
     tag: "المحادثة مع ليلى",
@@ -266,6 +270,7 @@ export const PACKAGES = {
   sub: "ما تدفع شي قبل ما يتواصل معك فريقنا وتتأكّد إن الباقة تناسبك.",
   groupLabel: "حصص جماعية",
   soloLabel: "حصص فردية",
+  soloMore: "كل شي عن التدريب الفردي ←",
   platformLabel: "المنصّة فقط",
   recommended: "الأكثر اختياراً",
   perMonth: "ر.س / شهرياً",
@@ -283,27 +288,19 @@ export const APP = {
   shotAlt: "شاشة «خطة اليوم» في تطبيق طلاقة",
 };
 
-/** 11 · FAQ (facts from landing-v2 FAQ; no guarantees, no refunds). */
+/**
+ * 11 · FAQ. The page shows landing-v2 FAQ.items FIRST and VERBATIM: index.html's FAQPage
+ * JSON-LD describes exactly those five, and Google wants marked-up Q&As visible on the page.
+ * `items` below are extra questions shown after them (not in the schema, which is allowed).
+ */
 export const FAQ = {
   kicker: "11",
   label: "أسئلة",
   title: "أسئلة تجينا كثير.",
   items: [
     {
-      q: "فيه طرق مجانية، ليش أحتاج طلاقة؟",
-      a: "صح، فيه تطبيقات ويوتيوب وأدوات ذكاء اصطناعي ممتازة، وإذا تقدر تمشي عليها بانتظام لحالك يمكن ما تحتاجنا. الفرق إن طلاقة تجمع لك الثلاثة: منهج على مستواك، وتمرين يومي منظّم، وناس تتابعك وتصحّح لك.",
-    },
-    {
       q: "كيف تنقسم الحصص؟",
       a: "حسب باقتك: حصص جماعية في مجموعة صغيرة (٧ طلاب بالكثير)، أو حصص فردية لك وحدك، أو تدريب فردي مكثّف. وكل الحصص مباشرة مع مدرّب، ومسجّلة ترجع لها متى ما بغيت.",
-    },
-    {
-      q: "تضمنون إني أتكلّم بعد كذا شهر؟",
-      a: "لا. النتيجة تعتمد على تمرينك، وهذا شي ما نقدر نضمنه. اللي نضمنه: مدرّب يعرفك، ومنهج على مستواك وهدفك، ومتابعة حقيقية. واللي نطلبه منك: ٣ إلى ٥ ساعات في الأسبوع، و٣ شهور على الأقل.",
-    },
-    {
-      q: "لو ما ناسبني بعد ما اشتركت؟",
-      a: "قبل أي دفع، فريقنا يتواصل معك ويقول لك بصراحة إذا البرنامج يناسبك أو لا. والاشتراك شهري: إذا قرّرت توقف، توقف آخر الشهر وما يتجدّد.",
     },
     {
       q: "ما أعرف مستواي. من وين أبدأ؟",
@@ -342,6 +339,18 @@ export const FOOTER_V2 = {
         { href: "/journal", label: "مجلة طلاقة" },
         { href: "/work-english", label: "إنجليزي الشغل" },
         { href: "/verbs", label: "الأفعال الشاذة" },
+        { href: "/articles", label: "مقالات" },
+      ],
+    },
+    {
+      title: "دليل طلاقة",
+      links: [
+        { href: "/guide/", label: "دليل طلاقة" },
+        { href: "/guide/how-it-works", label: "كيف تبدأ" },
+        { href: "/guide/pricing", label: "الأسعار" },
+        { href: "/guide/private-training", label: "التدريب الفردي" },
+        { href: "/guide/faq", label: "الأسئلة الشائعة" },
+        { href: "/guide/about", label: "عن الأكاديمية" },
       ],
     },
     {
@@ -352,6 +361,7 @@ export const FOOTER_V2 = {
         { href: "/careers", label: "الوظائف" },
         { href: "/privacy", label: "الخصوصية" },
         { href: "/terms", label: "الشروط" },
+        { href: "/en/about", label: "English", lang: "en" },
       ],
     },
   ],

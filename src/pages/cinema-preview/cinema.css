@@ -329,10 +329,14 @@
 .cv-try-ar { display: none; color: var(--cyan); font-size: 0.98rem; line-height: 1.6; }
 .cv-try-line.is-open .cv-try-ar { display: block; }
 .cv-try-ar.is-shown { display: block; color: #0b3a44; }
-.cv-try-karaoke { font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 5.6vw, 2.05rem); line-height: 1.3; text-align: left; margin-top: 6px; color: #0b6b70; }
+.cv-try-karaoke { font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 5.6vw, 2.05rem); line-height: 1.3; text-align: left; margin-top: 6px; color: var(--ink); }
+.cv-try-karaoke[data-playing] span { color: #0b6b70; }
 .cv-try-karaoke span { transition: color 0.12s ease, background-color 0.12s ease; }
-.cv-try-karaoke .is-done { color: var(--ink); }
-.cv-try-karaoke .is-now { color: var(--cyan); background: var(--ink); }
+.cv-try-karaoke[data-playing] .is-done { color: var(--ink); }
+.cv-try-karaoke[data-playing] .is-now { color: var(--cyan); background: var(--ink); }
+.cv-try-ctrl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.cv-try-speed { font: inherit; font-weight: 700; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.cv-try-speed[aria-pressed="true"] { background: var(--ink); color: var(--cyan); }
 .cv-try-play {
   display: inline-flex; align-items: center; gap: 10px; width: fit-content; min-height: 48px; padding: 0 22px; margin-top: 6px;
   background: var(--ink); color: var(--cyan); border: 0; border-radius: 999px; cursor: pointer; font: 700 1rem var(--display);
@@ -489,6 +493,12 @@
   .cv-faq-in { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
   .cv-pk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* v2.1 · links the old homepage carried (tour, private training) */
+.cv-more-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; font-weight: 700; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--cyan); }
+.cv-pk .cv-more-link { text-decoration-color: currentColor; }
+.cv-pk-group-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; }
+.cv-pk-group-row .cv-more-link { margin-top: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .cv *, .cv *::before, .cv *::after { transition: none !important; scroll-behavior: auto !important; }
