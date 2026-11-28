@@ -31,7 +31,11 @@ Push to `main`, and Cloudflare Pages deploys it. Rollback is the same line back 
 
 1. ~~Fill every footage slot from the Higgsfield pack~~. Done 2026-11-24: `MEDIA` has
    no `null`, and hero / before / after / final have 16:9 cuts.
-2. Fill the two proof slots with real, approved student stories, or remove them.
-   Never invent one.
+2. ~~Fill the two proof slots~~. Done 2026-11-29 (v2): the empty slots are gone; with one
+   approved story (Malak) the section shows it as a wide feature. Add a story to
+   `src/data/stories.js` and it appears automatically. Never invent one.
 3. Get Ali's approval on `/preview`, on a phone and a laptop.
 4. Run Lighthouse mobile on production `/preview`: LCP < 2.5 s, CLS < 0.05.
+   v2 (2026-11-29): CLS 0, A11y 100; perf NOT yet measured cleanly — the Mac was at load ~30
+   (the live `/` scored 48 in the same minute vs 92 normally) and the PSI daily quota was spent.
+   Re-run when the machine is idle or PSI resets.

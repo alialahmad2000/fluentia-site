@@ -29,6 +29,19 @@
 - Rejected in Claude Code QA: V_WHO_STUDENT. The classmate wears jeans and a navy hijab, and a woman without hijab is behind him. «طلاب» uses the CAST_ABDULLAH still instead.
 - Not placed: PRIVATE, CAREER, the alternate hero takes, and the cast sheets except Abdullah's.
 
+## v2 (2026-11-29, commit 680d7cc): «more creative, and everything it should include»
+Ali: «نبي نخليه نجنونو اكثر واكثر ابداع ويشمل كل شي كان المفترض يشمله».
+New, in `src/pages/cinema-preview/More.jsx` (copy in `copy.js` under «v2»):
+- English-phrase ticker under the hero (cyan strip, CSS marquee, off under reduced motion).
+- 04 «جرّبها»: tap-to-translate (مكتبة طلاقة), word-synced listening via the browser's TTS
+  (labelled as device voice; the platform uses the narrator), a scripted Laila correction (labelled «مثال»).
+- 05 levels: Pre-A1→C1 staircase (72 units, 12,000+ words, from PRICING's self-study features) +
+  a 3-question quick check that lights a step and links `/level-test` (labelled «تقدير سريع، مو نتيجة»).
+- 08 honest fit (from landing-v2 WHO_FOR), 09 packages read from `PRICING` (no prices written in copy.js),
+  10 iPhone app (App Store id6830312311, real «خطة اليوم» screen), 11 FAQ (no guarantees/refunds), full footer.
+- Proof: empty slots removed; stats count up; every section title reveals behind a flat wipe (JS-only, transform-only).
+- Chapter numbers now run 01–12.
+
 ## Next
 1. Ali reviews /preview on a phone and a laptop.
 2. The two proof slots still need real, approved student stories (or removal) before the swap.
