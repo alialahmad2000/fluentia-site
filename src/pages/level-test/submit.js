@@ -10,6 +10,7 @@ import { SUPABASE_URL } from '../../utils/tracking';
 import { getStoredRef, getVisitorId } from '../../utils/affiliateTracking';
 import { fireTikTokLeadEvents, normalizePhoneE164 } from '../../lib/tiktokPixel';
 import { getAttribution } from '../../lib/attribution';
+import { trackOpenAILead } from '../../lib/openaiPixel';
 
 const FN = `${SUPABASE_URL}/functions/v1/level-test-submit`;
 
@@ -130,6 +131,7 @@ export function fireTracking(lead, report) {
     });
   } catch { /* silent */ }
 
+  trackOpenAILead(); // OpenAI Ads «Website Lead» (no personal data)
   return eventId;
 }
 

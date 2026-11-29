@@ -5,6 +5,8 @@ import { MARK_BOX, MARK_PATHS } from '../../lib/brandMark';
 import { getVisitorId } from '../../utils/affiliateTracking';
 import { track } from '../../lib/track';
 import { fireTikTokContact } from '../../lib/tiktokPixel';
+import { getAttribution, getOppref } from '../../lib/attribution';
+import { trackOpenAILead } from '../../lib/openaiPixel';
 import Orb from '../next/Orb';
 import Starfield from '../next/Starfield';
 import { detectTier, tierConfig } from '../next/perf';
@@ -54,6 +56,16 @@ function context() {
     for (const k of URL_KEYS) { const v = q.get(k); if (v) utm[k] = v.slice(0, 300); }
     if (document.referrer && !document.referrer.startsWith(window.location.origin)) utm.referrer = document.referrer.slice(0, 300);
     utm.landing = (window.location.pathname + window.location.search).slice(0, 300);
+    // A visitor who landed from an ad and then tapped «ابدأ الآن» arrives here as
+    // /start?src=site_home: the ad's UTMs stayed on the landing URL. Take them from
+    // the touch lib/attribution.js remembered, so the CRM lead keeps its channel
+    // (e.g. «إعلانات ChatGPT»). `src` is untouched.
+    if (!utm.utm_source) {
+      const a = getAttribution();
+      for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) if (a[k]) utm[k] = String(a[k]).slice(0, 300);
+    }
+    const oppref = getOppref(); // OpenAI Ads click id, kept 30 days
+    if (oppref) utm.oppref = oppref.slice(0, 300);
   } catch { /* attribution is best-effort */ }
   let visitor;
   try { visitor = getVisitorId(); } catch { visitor = undefined; }
@@ -215,7 +227,7 @@ export default function AdvisorChat() {
       if (!alive.current) return;
       if (req.action === 'contact') {
         if (r.error === 'invalid_phone' || r.card === 'contact') setPhoneErr(true);
-        else { track('generate_lead', { method: 'admissions_bot' }); fireTikTokContact({ contentId: 'admissions_bot', contentName: 'Admissions chat' }); }
+        else { track('generate_lead', { method: 'admissions_bot' }); fireTikTokContact({ contentId: 'admissions_bot', contentName: 'Admissions chat' }); trackOpenAILead(); }
       }
       if (!r.ok && !r.messages?.length) throw new Error(r.error || 'failed');
       if (!r.ok && r.error !== 'invalid_phone') {

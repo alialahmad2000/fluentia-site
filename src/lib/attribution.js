@@ -173,3 +173,19 @@ export function getAttribution() {
     first_source: first?.utm_source || null,
   };
 }
+
+/**
+ * The OpenAI Ads click id (?oppref=) of the ChatGPT ad that brought this visitor,
+ * if it was within 30 days. Written by the oaiq snippet in index.html's <head>
+ * (localStorage "flu_oppref" — before the app boots, so no SPA navigation can lose
+ * it); this only reads it, for the CRM. null when there is none or it expired.
+ */
+export function getOppref() {
+  if (typeof window === "undefined") return null;
+  try {
+    const fromUrl = new URLSearchParams(window.location.search).get("oppref");
+    if (fromUrl) return fromUrl.slice(0, 512);
+  } catch { /* ignore */ }
+  const r = safeGet(window.localStorage, "flu_oppref");
+  return r && r.v && r.exp > Date.now() ? String(r.v).slice(0, 512) : null;
+}

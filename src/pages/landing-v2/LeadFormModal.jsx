@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { FORM, REGISTRATION, getRegistrationStatus } from "./content";
 import { fireTikTokLeadEvents, normalizePhoneE164 } from "../../lib/tiktokPixel";
 import { saveLead, sourceLabel } from "../../utils/tracking";
+import { trackOpenAILead } from "../../lib/openaiPixel";
 
 // ────────────────────────────────────────────────────────────
 // Constants
@@ -187,6 +188,7 @@ export default function LeadFormModal() {
       goal: goal.trim() || null,
       source: utm.utm_source || "landing_v2",
     });
+    trackOpenAILead();
 
     // Build WhatsApp message and open after 250ms buffer for pixel beacon
     const message = buildWhatsAppMessage({

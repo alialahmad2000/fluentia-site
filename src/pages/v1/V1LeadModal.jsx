@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FORM } from "../landing-v2/content";
 import { fireTikTokLeadEvents, normalizePhoneE164 } from "../../lib/tiktokPixel";
 import { saveLead, sourceLabel } from "../../utils/tracking";
+import { trackOpenAILead } from "../../lib/openaiPixel";
 import { getAttribution } from "../../lib/attribution";
 import { track } from "../../lib/track";
 import { EASE } from "./motion";
@@ -158,6 +159,7 @@ export default function V1LeadModal() {
       goal: goal.trim() || null,
       source: utm.utm_source || "landing_v1",
     });
+    trackOpenAILead();
 
     const message = buildWhatsAppMessage({ name: name.trim(), phone: phoneE164, tierLabel, goal: goal.trim(), utm });
     const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

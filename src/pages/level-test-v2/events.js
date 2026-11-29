@@ -8,6 +8,7 @@
  *   level_test_result_view · level_test_book_click (→ TikTok Contact) · level_test_share
  * ========================================================================== */
 import { track } from '../../lib/track';
+import { trackOpenAILead } from '../../lib/openaiPixel';
 import { fireTikTokContact, fireTikTokLeadEvents, normalizePhoneE164 } from '../../lib/tiktokPixel';
 
 /** Lead value for ad optimisation, unchanged from v1 (campaign playbook). */
@@ -40,6 +41,7 @@ export function ltEvent(name, { attempt = 'page', key = '', ...params } = {}) {
 export function trackContact({ attempt, phone, result }) {
   const eventId = ltEvent('level_test_contact_submitted', { attempt, level: result.level.cefr, confidence: result.confidence });
   if (!eventId) return;
+  trackOpenAILead(); // OpenAI Ads «Website Lead» (no personal data)
   try {
     window.gtag?.('event', 'generate_lead', { event_category: 'level_test', event_label: result.level.code, value: LEAD_VALUE_SAR, currency: 'SAR', event_id: eventId });
     window.gtag?.('event', 'conversion', { send_to: 'AW-9314838750', value: 1.0, currency: 'SAR', transaction_id: eventId });

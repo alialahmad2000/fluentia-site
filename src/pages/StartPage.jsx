@@ -4,6 +4,7 @@ import Seo from "../components/Seo";
 import { getSource } from '../utils/tracking';
 import { fireLeadTracking, stripPhone, toLocalPhone, getUTM, buildWAMessage } from '../lib/leads/submitLead';
 import { buildWhatsAppUrl } from '../lib/whatsapp';
+import { trackOpenAILead } from '../lib/openaiPixel';
 
 /* ═══════════════════════════════════════════════════════════════
    DESIGN TOKENS (shared with future main landing redesign)
@@ -321,6 +322,7 @@ export default function StartPage() {
     }
     const src = getSource();
     const msg = `السلام عليكم، أبي أعرف تفاصيل الاشتراك\nالمصدر: ${src}`;
+    trackOpenAILead(); // OpenAI Ads «Website Lead» — a WhatsApp tap that is a button, not a link
     window.open(buildWhatsAppUrl(msg), '_blank');
   };
 

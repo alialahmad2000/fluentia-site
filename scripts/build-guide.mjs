@@ -25,7 +25,7 @@
  * Run: npm run build (last step). Standalone: node scripts/build-guide.mjs
  */
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { JOURNAL, JOURNAL_MANIFESTO, journalPath } from "../src/content/journal/index.js";
@@ -47,6 +47,25 @@ import {
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "content", "guide");
 const DIST = join(ROOT, "dist");
+
+// OpenAI Ads (ChatGPT Ads) pixel: the ID lives once, in .env (VITE_OPENAI_PIXEL_ID), like the SPA.
+const OPENAI_PIXEL_ID = (process.env.VITE_OPENAI_PIXEL_ID || (() => {
+  try {
+    const m = /^VITE_OPENAI_PIXEL_ID=(.*)$/m.exec(readFileSync(join(ROOT, ".env"), "utf8"));
+    return m ? m[1].trim().replace(/^["']|["']$/g, "") : "";
+  } catch { return ""; }
+})()).replace(/[^A-Za-z0-9_-]/g, "");
+// Static pages have no banner of their own: they honour the choice made on the site
+// (localStorage fluentia_cookie_consent_v1), marketing only — exactly the SPA's rule.
+// page_viewed on load; lead_created on a tap of a WhatsApp link to our number.
+const OPENAI_PIXEL = OPENAI_PIXEL_ID ? `<script>(function(w,d){try{var c=JSON.parse(localStorage.getItem('fluentia_cookie_consent_v1')||'null');if(!c||!c.marketing)return;}catch(e){return;}
+if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var js=d.createElement('script');js.async=true;js.src='https://bzrcdn.openai.com/sdk/oaiq.min.js';d.head.appendChild(js);
+var init={pixelId:'${OPENAI_PIXEL_ID}'},qs=location.search;if(/[?&]oaiq_debug=1(&|$)/.test(qs))init.debug=true;
+try{var m=/[?&]oppref=([^&#]+)/.exec(qs),r=JSON.parse(localStorage.getItem('flu_oppref')||'null');if(m)init.oppref=decodeURIComponent(m[1]).slice(0,512);else if(r&&r.v&&r.exp>Date.now())init.oppref=r.v;}catch(e){}
+q('init',init);var id=function(){try{return crypto.randomUUID();}catch(e){return Date.now().toString(16)+'-'+Math.random().toString(16).slice(2);}};
+q('measure','page_viewed',{type:'contents',contents:[{id:location.pathname,name:d.title,content_type:'page'}]},{event_id:id()});
+var last=0;d.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a||!/(wa\\.me\\/\\+?\\d|[?&]phone=\\+?\\d)/i.test(a.href))return;var n=Date.now();if(n-last<1500)return;last=n;q('measure','lead_created',{type:'customer_action'},{event_id:id()});},true);
+})(window,document);</script>` : "";
 const OG_GUIDE = `${SITE}/og/guide-v2.png`; // flat (scripts/og/guide-og.html)
 
 const REQUIRED = ["slug", "order", "section", "title", "description", "h1", "crumb", "summary", "datePublished", "dateModified", "related"];
@@ -446,6 +465,7 @@ ${alternates.join("\n")}
 ${ld.join("\n")}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-19G2SJ1WYL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-19G2SJ1WYL');</script>
+${OPENAI_PIXEL}
 </head>
 <body>
 <header class="top wrap">

@@ -10,6 +10,7 @@
  * Never throws: an ad blocker or a missing tag must not break a click.
  */
 import { fireTikTokContact } from "./tiktokPixel";
+import { trackOpenAILead } from "./openaiPixel";
 import { getAttribution } from "./attribution";
 import { sourceLabel } from "../utils/tracking";
 
@@ -31,6 +32,8 @@ export function track(event, params = {}) {
    carries its source too. */
 
 const WA_HREF = /^(https?:\/\/(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com)\/|whatsapp:\/\/)/i;
+/** A link that opens a chat WITH someone (our number), as opposed to a share sheet. */
+const TO_A_NUMBER = /(wa\.me\/\+?\d|[?&]phone=\+?\d)/i;
 
 function ctaOf(a) {
   const tagged = a.closest("[data-cta]");
@@ -74,6 +77,10 @@ function onDocumentClick(e) {
     campaign: utm_campaign || undefined,
   });
   fireTikTokContact({ contentId: `fluentia_wa_${cta}`.slice(0, 64) });
+  // OpenAI Ads «Website Lead». Synchronous: the pixel only queues, so the tap's
+  // navigation is never held up. A double tap counts once (debounced inside).
+  // A share link (wa.me/?text=…, no number) sends the page to a friend — not a lead.
+  if (TO_A_NUMBER.test(a.href)) trackOpenAILead();
 }
 
 let installed = false;

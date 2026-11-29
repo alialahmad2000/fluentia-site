@@ -96,7 +96,7 @@ export default function PrivacyPolicy() {
         <li>تقديم الخدمة التعليمية وتخصيص تجربتك التعليمية.</li>
         <li>التواصل معك عبر واتساب، البريد الإلكتروني، ومنصة طلاقة وتطبيقها بخصوص حصصك ومستواك.</li>
         <li>تحسين المناهج والتجربة بناءً على تحليل الأداء المجمّع.</li>
-        <li>الإعلانات المستهدفة (بموافقتك) عبر منصات Google Ads و TikTok Ads.</li>
+        <li>الإعلانات المستهدفة (بموافقتك) عبر منصات Google Ads و TikTok Ads و OpenAI Ads (إعلانات ChatGPT).</li>
         <li>الوفاء بالالتزامات القانونية والتنظيمية.</li>
       </Ul>
 
@@ -125,6 +125,9 @@ export default function PrivacyPolicy() {
         </li>
         <li>
           <strong>Google Ads و TikTok Ads</strong> — قياس أداء الإعلانات، بموافقتك على الكوكيز التسويقية فقط. عند إرسالك نموذج تواصل بعد هذه الموافقة، تُرسَل نسخة مُشفَّرة تشفيراً أحادياً (SHA-256) من رقمك وبريدك إلى TikTok لمطابقة الإعلان الذي أوصلك إلينا، ولا يمكن استرجاع الرقم منها.
+        </li>
+        <li>
+          <strong>OpenAI Ads (إعلانات ChatGPT)</strong> — قياس أداء إعلاناتنا في ChatGPT، بموافقتك على الكوكيز التسويقية فقط.
         </li>
       </Ul>
       <P>
@@ -172,7 +175,7 @@ export default function PrivacyPolicy() {
           <strong>تحليلية:</strong> GA4 لفهم كيف يستخدم الزوار الموقع. اختيارية.
         </li>
         <li>
-          <strong>تسويقية:</strong> TikTok Pixel و Google Ads لقياس أداء الإعلانات. اختيارية.
+          <strong>تسويقية:</strong> TikTok Pixel و Google Ads و OpenAI Ads لقياس أداء الإعلانات. اختيارية.
         </li>
       </Ul>
       <P>
@@ -306,7 +309,7 @@ export default function PrivacyPolicy() {
           <p>
             <strong>Data we collect:</strong> name, email, phone, language level and goals,
             performance notes, voice recordings (LMS only, with consent), site analytics (GA4,
-            TikTok Pixel — only after you accept them in the consent banner; before that GA4 gets
+            TikTok Pixel, OpenAI Ads — only after you accept them in the consent banner; before that GA4 gets
             cookieless, anonymous pings only). We do not store payment card data.
           </p>
           <p>
@@ -317,7 +320,8 @@ export default function PrivacyPolicy() {
             <strong>We share data with:</strong> Google Workspace, Supabase, Cloudflare, ElevenLabs,
             Anthropic (the LMS assistant and the «مستشار طلاقة» admissions chat on this site), Resend,
             Google Ads, TikTok Ads (with marketing consent only; a one-way SHA-256 hash of the phone
-            and email you submit is used to match the ad that brought you). We do not sell your data.
+            and email you submit is used to match the ad that brought you), OpenAI Ads (ChatGPT ad
+            measurement, with marketing consent only). We do not sell your data.
           </p>
           <p>
             <strong>Your rights (aligned with Saudi PDPL):</strong> access, correct, delete, object,

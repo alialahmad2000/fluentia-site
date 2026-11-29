@@ -7,6 +7,7 @@ import "./shell/shell.css";
 import Hub from "./Hub";
 import { captureAttribution } from "../lib/attribution";
 import { installWhatsAppClickTracking } from "../lib/track";
+import { trackOpenAIPageView } from "../lib/openaiPixel";
 
 /**
  * /tour — a walk through the real student platform, from outside.
@@ -37,6 +38,7 @@ function RouteEffects() {
     } catch {
       /* analytics only */
     }
+    trackOpenAIPageView(pathname, document.title);
   }, [pathname]);
   return null;
 }

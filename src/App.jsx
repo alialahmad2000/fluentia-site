@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from "react
 import { getStoredRef, getVisitorId } from './utils/affiliateTracking';
 import { buildWhatsAppUrl, WA_MESSAGES } from './lib/whatsapp';
 import { fireTikTokLeadEvents, fireTikTokViewContent } from './lib/tiktokPixel';
+import { trackOpenAILead, trackOpenAIPageView } from './lib/openaiPixel';
 import CookieBanner from './components/CookieBanner';
 
 import { getSource } from './utils/tracking';
@@ -440,6 +441,7 @@ function RegForm({pkg:initPkg,path:initPath,onClose}){
     if(window.gtag){window.gtag('event','generate_lead',{event_category:'registration',event_label:form.path||'general',value:1});window.gtag('event','conversion',{'send_to':'AW-9314838750','value':1.0,'currency':'SAR'})}
     // Save lead to Supabase (with affiliate attribution, non-blocking)
     saveLead({name:form.name,phone:null,email:null,path:form.path,pkg:form.pkg,goal:form.goal,source:utmRaw||'regform'});
+    trackOpenAILead();
     window.open(buildWA(form),"_blank");onClose()};
   const pickPath=(p)=>{u("path",p);setStep(2)};
   const pickPkg=(p)=>{u("pkg",p);setStep(3)};
@@ -1235,6 +1237,16 @@ function AppRoutes(){
     if (/^\/preview(\/|$)/.test(window.location.pathname)) return;
     fireTikTokViewContent();
   }, []); // empty dependency array = fire once on mount
+
+  // OpenAI Ads pixel page_viewed: the landing view AND every in-app navigation
+  // (the oaiq snippet in index.html sends none by itself). Keyed on the path, so a
+  // query/hash change on the same page is not a new view. A short wait lets the
+  // page's <Helmet> title land first; a redirect that leaves at once sends nothing.
+  useEffect(() => {
+    const path = location.pathname;
+    const t = setTimeout(() => trackOpenAIPageView(path, document.title), 250);
+    return () => clearTimeout(t);
+  }, [location.pathname]);
 
   return(
     <Routes>

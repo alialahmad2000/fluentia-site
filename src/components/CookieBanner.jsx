@@ -22,12 +22,12 @@ const STORAGE_KEY = 'fluentia_cookie_consent_v1';
 const TXT = {
   ar: { title: 'نحن نقدّر خصوصيتك', slim: 'نستخدم ملفات تعريف الارتباط للتشغيل والتحليلات والإعلانات. ',
     policy: 'سياسة الخصوصية', ess: 'الضرورية', essSub: 'لتشغيل الموقع — لا يمكن تعطيلها', on: 'مفعّلة', ana: 'التحليلية',
-    mkt: 'التسويقية', mktSub: 'TikTok Pixel و Google Ads', save: 'حفظ الخيارات', back: 'رجوع', all: 'قبول الكل',
+    mkt: 'التسويقية', mktSub: 'TikTok Pixel و Google Ads و OpenAI Ads', save: 'حفظ الخيارات', back: 'رجوع', all: 'قبول الكل',
     essOnly: 'الضروري فقط', custom: 'تخصيص' },
   en: { title: 'We value your privacy', slim: 'We use cookies to run the site, for analytics and for ads. ',
     body: 'We use essential cookies to run the site, and optional ones for analytics and ads. Choose what you allow, or read our',
     policy: 'privacy policy', ess: 'Essential', essSub: 'Needed to run the site — always on', on: 'On', ana: 'Analytics',
-    mkt: 'Marketing', mktSub: 'TikTok Pixel and Google Ads', save: 'Save choices', back: 'Back', all: 'Accept all',
+    mkt: 'Marketing', mktSub: 'TikTok Pixel, Google Ads and OpenAI Ads', save: 'Save choices', back: 'Back', all: 'Accept all',
     essOnly: 'Essential only', custom: 'Customise' },
 };
 

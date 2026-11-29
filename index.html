@@ -197,6 +197,62 @@
     </script>
     <!-- TikTok Pixel Code End -->
 
+    <!-- OpenAI Ads (ChatGPT Ads) measurement pixel — the official oaiq snippet, with
+         the same consent rule as TikTok above: oaiq() calls queue from the first
+         moment, but the SDK is only downloaded once the visitor allows marketing
+         cookies; without that the queue dies with the page. Pixel ID: one place,
+         VITE_OPENAI_PIXEL_ID in .env. Events: src/lib/openaiPixel.js.
+         ?oaiq_debug=1 turns the SDK's console debug on for that page view only.
+         The ad's click id (?oppref=) is kept 30 days ("flu_oppref") and handed to
+         init, so a visitor who consents on a later page or visit is still attributed. -->
+    <script>
+      (function (w, d, s, u) {
+        if (w.oaiq) return;
+        var q = function () { q.q.push(arguments); };
+        q.q = [];
+        w.oaiq = q;
+        w.__loadOpenAI = function () {
+          if (w.__oaiqLoaded) return;
+          w.__oaiqLoaded = true;
+          var js = d.createElement(s);
+          js.async = true;
+          js.src = u;
+          var f = d.getElementsByTagName(s)[0];
+          f.parentNode.insertBefore(js, f);
+        };
+      })(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+
+      (function (w) {
+        var init = { pixelId: "%VITE_OPENAI_PIXEL_ID%" };
+        var qs = location.search;
+        if (/[?&]oaiq_debug=1(&|$)/.test(qs)) init.debug = true;
+        try {
+          var m = /[?&]oppref=([^&#]+)/.exec(qs), now = Date.now(), ref = null;
+          if (m) {
+            ref = decodeURIComponent(m[1]).slice(0, 512);
+            localStorage.setItem('flu_oppref', JSON.stringify({ v: ref, at: now, exp: now + 30 * 864e5 }));
+          } else {
+            var r = JSON.parse(localStorage.getItem('flu_oppref') || 'null');
+            if (r && r.v && r.exp > now) ref = r.v;
+          }
+          if (ref) init.oppref = ref;
+        } catch (e) { /* storage blocked — the SDK still reads ?oppref itself */ }
+        oaiq("init", init);
+        var later = w.__afterLoad || function (fn) { fn(); }; // tour.html has no __afterLoad
+        // Mirror the marketing choice to app.fluentia.academy (its public /try, /enroll, /join
+        // pages load this pixel only when this cookie says yes). Production host only.
+        var share = function (ok) { try { if (/(^|\.)fluentia\.academy$/.test(location.hostname))
+          document.cookie = 'fluentia_mkt_consent=' + (ok ? 1 : 0) + ';domain=fluentia.academy;path=/;max-age=15552000;samesite=lax;secure'; } catch (e) {} };
+        if ((w.__consent || {}).marketing) { share(true); later(w.__loadOpenAI); }
+        w.addEventListener('fluentia-consent-updated', function (e) {
+          var ok = !!((e && e.detail) || {}).marketing;
+          oaiq("consent", ok);
+          share(ok);
+          if (ok) later(w.__loadOpenAI);
+        });
+      })(window);
+    </script>
+
     <!-- JSON-LD: Organization / EducationalOrganization -->
     <script type="application/ld+json">
     {

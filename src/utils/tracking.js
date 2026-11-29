@@ -5,7 +5,8 @@
  */
 import { getStoredRef, getVisitorId } from './affiliateTracking';
 import { fireTikTokLeadEvents, normalizePhoneE164 } from '../lib/tiktokPixel';
-import { getAttribution } from '../lib/attribution';
+import { getAttribution, getOppref } from '../lib/attribution';
+import { trackOpenAILead } from '../lib/openaiPixel';
 
 export const UTM_MAP = {
   tiktok:    'تيك توك',
@@ -22,6 +23,10 @@ export const UTM_MAP = {
 // AI assistants, matched on utm_source (ChatGPT appends ?utm_source=chatgpt.com)
 // or on the referrer host that lib/attribution.js stored in its place.
 const AI_SOURCES = [
+  // ChatGPT ADS (utm_source=chatgpt_ads, our OpenAI Ads campaigns) is its own channel
+  // and must never read as organic ChatGPT: it is matched first, and the organic
+  // pattern below is anchored, so «chatgpt_ads» can only land here.
+  [/^chatgpt_ads$/, 'إعلانات ChatGPT'],
   [/^(chatgpt(\.com)?|chat\.openai\.com|openai(\.com)?)$/, 'ChatGPT'],
   [/^perplexity(\.ai)?$/, 'Perplexity'],
   [/^gemini(\.google\.com)?$/, 'Gemini'],
@@ -86,6 +91,8 @@ async function buildLeadRow({ name, phone, email, path, pkg, goal, source }) {
     utm_source: p.get('utm_source') || attr.utm_source,
     utm_medium: p.get('utm_medium') || attr.utm_medium,
     utm_campaign: p.get('utm_campaign') || attr.utm_campaign,
+    // Not a `leads` column: stripped before the REST fallback insert, sent to lead-intake only.
+    utm_content: p.get('utm_content') || attr.utm_content,
     ref_code: refCode || null,
     affiliate_id: affiliateId,
     first_click_at: refCode ? new Date().toISOString() : null,
@@ -93,7 +100,9 @@ async function buildLeadRow({ name, phone, email, path, pkg, goal, source }) {
   };
 }
 
-async function insertLeadRow(row) {
+async function insertLeadRow(fullRow) {
+  const row = { ...fullRow };
+  delete row.utm_content; // `leads` has no utm_content column (it goes to lead-intake only)
   await fetch(`${SUPABASE_URL}/rest/v1/leads`, {
     method: 'POST',
     headers: {
@@ -122,7 +131,7 @@ const LEAD_INTAKE_TIMEOUT_MS = 6000;
  * The one exception: a 400 while the honeypot is filled is a bot, dropped.
  * `consent` goes to lead-intake only — `leads` has no such column.
  */
-export async function submitLeadIntake({ name, phone, email, path, pkg, goal, source, consent = false, hp = '' }) {
+export async function submitLeadIntake({ name, phone, email, path, pkg, goal, source, consent = false, hp = '', oaiEventId = null }) {
   let row;
   try {
     row = await buildLeadRow({ name, phone, email, path, pkg, goal, source });
@@ -150,6 +159,13 @@ export async function submitLeadIntake({ name, phone, email, path, pkg, goal, so
         utm_source: row.utm_source || null,
         utm_medium: row.utm_medium || null,
         utm_campaign: row.utm_campaign || null,
+        // Ad detail for the CRM (crm_events.meta.ad): the ad id, the OpenAI Ads click
+        // id, and the event_id the pixel's lead_created carried (future CAPI dedupe).
+        ad: {
+          utm_content: row.utm_content || null,
+          oppref: getOppref(),
+          oai_event_id: oaiEventId || null,
+        },
         ref_code: row.ref_code,
         affiliate_id: row.affiliate_id,
         visitor_id: row.visitor_id,
@@ -182,6 +198,7 @@ export async function submitLeadIntake({ name, phone, email, path, pkg, goal, so
  *  2. TikTok Pixel: identify (EMQ) → SubmitForm → Lead → CompleteRegistration
  *  3. TikTok Events API server-side (Lead + CompleteRegistration)
  *  4. Lead → CRM lead-intake edge function (REST `leads` insert as fallback)
+ *  + OpenAI Ads pixel lead_created (src/lib/openaiPixel.js), first, synchronously
  *
  * @param {object} data
  * @param {string} data.name     — full name
@@ -197,6 +214,10 @@ export async function submitLeadIntake({ name, phone, email, path, pkg, goal, so
  */
 export async function fireLeadTracking({ name, phone, path, pkg, pkgPrice, goal, utm = {}, consent = false, hp = '', defaultSource = 'start_page' }) {
   const eventId = `lead_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+
+  // 0. OpenAI Ads pixel lead_created (no personal data; its event_id goes to the CRM below).
+  //    A bot that filled the honeypot is not a lead.
+  const oaiEventId = (typeof hp === 'string' && hp.trim() !== '') ? null : trackOpenAILead();
 
   // 1. GA4
   if (typeof window !== 'undefined' && window.gtag) {
@@ -253,7 +274,7 @@ export async function fireLeadTracking({ name, phone, path, pkg, pkgPrice, goal,
   } catch (e) { /* silent */ }
 
   // 4. Lead → CRM lead-intake (falls back to the direct `leads` insert).
-  submitLeadIntake({ name, phone, email: null, path, pkg, goal, source: utm.source || defaultSource, consent, hp });
+  submitLeadIntake({ name, phone, email: null, path, pkg, goal, source: utm.source || defaultSource, consent, hp, oaiEventId });
 
   return eventId;
 }

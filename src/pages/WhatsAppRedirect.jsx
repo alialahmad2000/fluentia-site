@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useMemo } from 'react';
 import { fireTikTokRedirectEvents } from '../lib/tiktokPixel';
 import { sourceLabel } from '../utils/tracking';
+import { trackOpenAILead } from '../lib/openaiPixel';
 
 /**
  * TikTok Click-to-WhatsApp Redirect Page
@@ -56,6 +57,8 @@ function fireTracking() {
   const source = getSourceLabel();
   // TikTok Pixel — routed through shared helper (keeps src/ free of raw ttq.track)
   fireTikTokRedirectEvents();
+  // OpenAI Ads «Website Lead» — /w is a WhatsApp hand-off (no personal data).
+  trackOpenAILead();
   // GA4 generate_lead
   try {
     if (typeof window.gtag !== 'undefined') {

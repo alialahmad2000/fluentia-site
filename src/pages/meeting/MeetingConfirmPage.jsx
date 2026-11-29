@@ -11,6 +11,7 @@ import { Helmet } from "react-helmet-async";
 import BrandMark from "../../components/BrandMark";
 import css from "../careers/careers.css?inline";
 import { SUPABASE_URL, SUPABASE_ANON } from "../../utils/tracking";
+import { trackOpenAIAppointment } from "../../lib/openaiPixel";
 
 const ENDPOINT = `${SUPABASE_URL}/functions/v1/meeting-confirm`;
 const ACADEMY_WA = "966558669974";
@@ -63,6 +64,8 @@ export default function MeetingConfirmPage() {
     try {
       const r = await call("respond", { token, answer, note: answer === "decline" ? note.trim() || null : null });
       if (r.ok) {
+        // OpenAI Ads: the meeting is booked once the person accepts the proposed time.
+        if (answer === "confirm") trackOpenAIAppointment();
         const view = await call("view", { token }).catch(() => null);
         setV((old) => ({ ...(old || {}), ...(view || {}), ...r, status: r.status || view?.status }));
         setNone(false);
