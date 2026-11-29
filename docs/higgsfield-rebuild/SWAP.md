@@ -39,3 +39,17 @@ Push to `main`, and Cloudflare Pages deploys it. Rollback is the same line back 
    v2 (2026-11-29): CLS 0, A11y 100; perf NOT yet measured cleanly — the Mac was at load ~30
    (the live `/` scored 48 in the same minute vs 92 normally) and the PSI daily quota was spent.
    Re-run when the machine is idle or PSI resets.
+
+## v2.2 — expert-review pass (2026-11-29, commit 8d5c860)
+
+Three reviewers (Arabic copy, premium design, SEO/GEO) approved /preview **with fixes**; all fixes shipped.
+
+- **Parity, re-run as a dry-run swap build against live `/`:** same title, meta, canonical/hreflang,
+  every JSON-LD block (plus a new `MobileApplication`), every absolute link (WhatsApp, email,
+  Instagram, TikTok, student login) and every internal link except the old design's two font
+  preloads. 1,633 words vs 1,463. FAQ visible text = FAQPage schema (landing-v2 items verbatim).
+- `index.html` FAQ wording changed in both places (schema + `landing-v2/content.js`), so the
+  *current* homepage carries the same polished FAQ today.
+- Package CTAs send `/start?src=site_home&pkg=<id>`; `/start` stores the full landing URL on the lead.
+- Still to do at swap time: a flat OG image for the new hero (the current OG image belongs to
+  the dawn homepage); Lighthouse mobile on an idle machine (item 4).
