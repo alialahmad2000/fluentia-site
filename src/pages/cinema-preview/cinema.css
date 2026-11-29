@@ -182,7 +182,7 @@
 /* 5 · proof */
 .cv-proof { background: var(--ink-2); }
 .cv-proof-list { display: grid; gap: 28px; margin-top: 44px; }
-.cv-story { display: grid; gap: 16px; align-content: start; }
+.cv-story { display: grid; gap: 16px; align-content: center; }
 .cv-quote { display: grid; gap: 10px; }
 .cv-quote-head { font-family: var(--display); font-size: 1.5rem; font-weight: 800; line-height: 1.4; color: var(--fg); }
 .cv-quote footer { color: var(--fg-2); font-size: 0.92rem; }
@@ -200,8 +200,9 @@
 .cv-stats-note { margin-top: 18px; color: var(--fg-2); font-size: 0.85rem; }
 .cv-logos { margin-top: 56px; display: grid; gap: 18px; }
 .cv-logos p { color: var(--fg-2); font-size: 0.95rem; }
-.cv-logos ul { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 34px; }
-.cv-logos img { display: block; height: auto; max-height: 50px; width: auto; }
+.cv-logos ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px 32px; }
+.cv-logos img { display: block; height: 40px; width: auto; max-width: 100%; object-fit: contain; }
+@media (min-width: 720px) { .cv-logos ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); justify-items: center; } }
 
 /* 6 · steps (the loud block) */
 .cv-steps { background: var(--cyan); color: var(--ink); }
@@ -223,7 +224,7 @@
 .cv-final-t span:last-child { color: var(--cyan); }
 
 /* footer */
-.cv-foot { background: var(--ink); border-top: 1px solid var(--line); padding-block: 40px 56px; color: var(--fg-2); font-size: 0.92rem; }
+.cv-foot { background: var(--ink); border-top: 1px solid var(--line); padding-block: 40px calc(56px + env(safe-area-inset-bottom)); color: var(--fg-2); font-size: 0.92rem; }
 .cv-foot-in { display: grid; gap: 14px; }
 .cv-foot ul { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .cv-foot ul a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; }
@@ -299,10 +300,12 @@
 .cv-link-btn { background: none; border: 0; padding: 0 4px; cursor: pointer; font: inherit; text-decoration: underline; }
 
 /* ticker: one loud cyan strip of real English under the hero */
-.cv-tick { background: var(--cyan); color: var(--ink); overflow: hidden; border-block: 2px solid var(--ink); }
+/* direction: ltr — in RTL the max-content row anchors right and the -50% loop slid every phrase out of view after ~8 s. */
+.cv-tick { direction: ltr; background: var(--cyan); color: var(--ink); overflow: hidden; border-block: 2px solid var(--ink); }
+.cv-tick:hover .cv-tick-row { animation-play-state: paused; }
 .cv-tick-row { display: flex; width: max-content; animation: cv-tick 42s linear infinite; }
 .cv-tick-run { display: flex; align-items: center; flex: none; }
-.cv-tick-t { font-family: var(--display); font-weight: 800; font-size: clamp(1.1rem, 3.2vw, 1.7rem); white-space: nowrap; padding: 14px 22px; letter-spacing: -0.01em; }
+.cv-tick-t { font-family: var(--display); font-weight: 800; font-size: clamp(1.25rem, 3.8vw, 2.4rem); white-space: nowrap; padding: 14px 22px; letter-spacing: -0.01em; }
 .cv-tick-m { width: 14px; height: 18px; color: var(--ink); flex: none; }
 @keyframes cv-tick { to { transform: translateX(-50%); } }
 
@@ -441,7 +444,7 @@
 .cv-app .cv-btn-ink:hover { background: var(--cyan); border-color: var(--cyan); }
 .cv-apple { width: 17px; height: 20px; }
 .cv-app-phone { position: relative; display: grid; place-items: center; padding: 28px 0; }
-.cv-app-phone::before { content: ""; position: absolute; inset: 0 8% 0 8%; background: var(--cyan); }
+.cv-app-phone::before { content: ""; position: absolute; inset: 0; background: var(--cyan); transform: rotate(3deg); }
 .cv-phone { position: relative; width: min(64vw, 300px); aspect-ratio: 400 / 820; border: 10px solid var(--ink); border-radius: 38px; overflow: hidden; background: var(--ink); transform: rotate(-4deg); }
 .cv-phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
@@ -499,6 +502,38 @@
 .cv-pk .cv-more-link { text-decoration-color: currentColor; }
 .cv-pk-group-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; }
 .cv-pk-group-row .cv-more-link { margin-top: 0; }
+
+/* v2.2 · expert-review fixes (design + SEO/GEO) */
+.cv-login { margin-inline-start: auto; display: inline-flex; align-items: center; min-height: 44px; padding-inline: 6px; color: var(--fg-2); font-size: 0.92rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.cv-login:hover { color: var(--cyan); }
+.cv-def { background: var(--ink-2); border-bottom: 1px solid var(--line); }
+.cv-def-line { padding-block: 28px; font-size: clamp(1.02rem, 2.4vw, 1.3rem); line-height: 1.85; color: var(--fg); max-width: 980px; }
+.cv-plat-more { margin-top: 44px; display: grid; gap: 12px; }
+.cv-plat-more ul { display: grid; gap: 10px; }
+.cv-plat-more bdi { white-space: nowrap; }
+.cv-plat-more li { position: relative; padding-inline-start: 22px; color: var(--fg-2); line-height: 1.7; }
+.cv-plat-more li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.7em; width: 10px; height: 10px; background: var(--cyan); }
+.cv-plat-more .cv-more-link { margin-top: 6px; width: fit-content; }
+.cv-quiz-code { font-family: var(--display); font-weight: 900; font-size: clamp(4.5rem, 22vw, 9rem); line-height: 0.9; color: var(--cyan); text-align: right; letter-spacing: -0.03em; }
+.cv-quiz .cv-more-link { width: fit-content; margin-top: 0; }
+.cv-foot-small { font-size: 0.82rem; color: var(--fg-2); opacity: 0.85; }
+/* pricing: buttons sit on one baseline across cards */
+.cv-pk-card { display: flex; flex-direction: column; }
+.cv-pk-feats { flex: 1; align-content: start; }
+.cv-pk-card .cv-btn { margin-top: auto; }
+/* try: cards size to their own content */
+.cv-try-grid { align-items: start; }
+.cv-try-card { min-height: 0; }
+@media (max-width: 719px) {
+  /* keep the staircase a staircase on phones: each level a step wider */
+  .cv-stair-step { width: calc(75% + var(--i) * 5%); }
+}
+@media (min-width: 1024px) {
+  .cv-quiz { max-width: 760px; margin-inline: auto; padding: 30px 32px; }
+  .cv-quiz-opt { min-height: 56px; font-size: 1.15rem; }
+  .cv-plat-more ul { grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .cv-foot-v2 { grid-template-columns: 1.3fr repeat(5, minmax(0, 1fr)); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .cv *, .cv *::before, .cv *::after { transition: none !important; scroll-behavior: auto !important; }

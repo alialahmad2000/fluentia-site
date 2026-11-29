@@ -22,7 +22,7 @@ import {
   FINAL,
   NAV_V2 as NAV,
 } from "./copy";
-import { Ticker, Try, Levels, Fit, Packages, App, Faq, FooterV2, useCountUp } from "./More";
+import { Def, Mixed, Ticker, Try, Levels, Fit, Packages, App, Faq, FooterV2, useCountUp } from "./More";
 import "./cinema.css";
 
 /**
@@ -89,6 +89,9 @@ function Header({ wa }) {
           واتساب
         </a>
       </nav>
+      <a className="cv-login" href="https://app.fluentia.academy" rel="noopener" data-cta="cv_header_login">
+        دخول الطلاب
+      </a>
       <Book id="cv_header" className="cv-btn cv-btn-sm">
         <span className="cv-only-wide">{CTA}</span>
         <span className="cv-only-narrow">{CTA_SHORT}</span>
@@ -238,6 +241,19 @@ function Platform() {
           </li>
         ))}
       </ul>
+      <div className="cv-wrap cv-plat-more">
+        <p className="cv-foot-h">{PLATFORM.moreLabel}</p>
+        <ul>
+          {PLATFORM.more.map((m) => (
+            <li key={m}>
+              <Mixed text={m} />
+            </li>
+          ))}
+        </ul>
+        <a className="cv-more-link" href="/tour/unit" data-cta="plat_tour">
+          {PLATFORM.tour}
+        </a>
+      </div>
     </section>
   );
 }
@@ -297,12 +313,7 @@ function Proof() {
                   {PROOF.storyCta}
                 </a>
               </li>
-            ) : (
-              <li key={`slot-${i}`} className="cv-slot" aria-label={PROOF.slotLabel}>
-                <p className="cv-slot-label">{PROOF.slotLabel}</p>
-                <p className="cv-slot-hint">{PROOF.slotHint}</p>
-              </li>
-            ),
+            ) : null,
           )}
         </ul>
         <dl className="cv-stats">
@@ -451,6 +462,7 @@ export default function CinemaPreview({ seoPath = "/preview" }) {
       <main>
         <Hero wa={wa} />
         <Ticker />
+        <Def />
         <BeforeAfter />
         <How />
         <Platform />

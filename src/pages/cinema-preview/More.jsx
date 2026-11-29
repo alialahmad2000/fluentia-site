@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { PRICING, FAQ as SITE_FAQ } from "../landing-v2/content";
-import { TICKER, TRY, LEVELS, FIT, PACKAGES, APP, FAQ, FOOTER_V2, CTA } from "./copy";
+import { TICKER, TRY, LEVELS, FIT, PACKAGES, APP, FAQ, FOOTER_V2, CTA, DEF } from "./copy";
+import { buildWhatsAppUrl } from "../../lib/whatsapp";
 import { Mark } from "./Footage";
 
 /**
@@ -13,8 +14,8 @@ import { Mark } from "./Footage";
 const fmt = (n) => n.toLocaleString("en-US");
 
 /** Arabic text with English runs: isolate each Latin run so the bidi order holds on every phone. */
-function Mixed({ text }) {
-  return text.split(/([A-Za-z][A-Za-z'’ ]*[A-Za-z]|[A-Za-z])/).map((part, i) =>
+export function Mixed({ text }) {
+  return text.split(/((?:[0-9]+ )?[A-Za-z][A-Za-z0-9'’\- ]*[A-Za-z0-9]|[A-Za-z])/).map((part, i) =>
     i % 2 ? (
       <bdi key={i} lang="en" dir="ltr">
         {part}
@@ -34,11 +35,25 @@ function Kicker({ n, children }) {
   );
 }
 
-function Book({ id, children = CTA, className = "cv-btn" }) {
+function Book({ id, children = CTA, className = "cv-btn", pkg }) {
+  // pkg rides along in the URL; /start stores the full landing URL on the lead.
+  const href = pkg ? `/start?src=site_home&pkg=${pkg}` : "/start?src=site_home";
   return (
-    <a className={className} href="/start?src=site_home" data-open-form="" data-cta={id}>
+    <a className={className} href={href} data-open-form="" data-cta={id}>
       {children}
     </a>
+  );
+}
+
+/** The plain definition band right under the hero (see DEF in copy.js). */
+export function Def() {
+  const from = Math.min(PRICING.entryTier.price, ...PRICING.tiers.map((t) => t.price), PRICING.vipTier.price, PRICING.intensiveTier.price);
+  return (
+    <section className="cv-def" aria-label="عن أكاديمية طلاقة">
+      <p className="cv-wrap cv-def-line">
+        <Mixed text={DEF.line.replace("{from}", fmt(from))} />
+      </p>
+    </section>
   );
 }
 
@@ -302,6 +317,9 @@ export function Levels() {
             </div>
           ) : (
             <div className="cv-quiz-res">
+              <p className="cv-quiz-code" dir="ltr">
+                {LEVELS.steps[lit].code}
+              </p>
               <p className="cv-quiz-big">{quiz.result[score]}</p>
               <p className="cv-quiz-score">
                 <span dir="ltr">
@@ -310,7 +328,7 @@ export function Levels() {
                 إجابات صحيحة
               </p>
               <div className="cv-actions">
-                <a className="cv-btn" href="/level-test" data-cta="cv_levels_test">
+                <a className="cv-btn" href="/level-test?src=site_home" data-cta="cv_levels_test">
                   {quiz.cta}
                 </a>
                 <button type="button" className="cv-link cv-link-btn" onClick={() => setAns([])}>
@@ -320,6 +338,11 @@ export function Levels() {
             </div>
           )}
           <p className="cv-quiz-note">{quiz.note}</p>
+          {!done && (
+            <a className="cv-more-link" href="/level-test?src=site_home" data-cta="cv_levels_test_direct">
+              {quiz.testLink}
+            </a>
+          )}
         </div>
       </div>
     </section>
@@ -405,7 +428,7 @@ export function Packages() {
                   <li key={featText(f)}>{featText(f)}</li>
                 ))}
               </ul>
-              <Book id={`cv_pk_${t.id}`} className={t.isHero ? "cv-btn cv-btn-ink" : "cv-btn cv-btn-line"}>
+              <Book id={`cv_pk_${t.id}`} pkg={t.id} className={t.isHero ? "cv-btn cv-btn-ink" : "cv-btn cv-btn-line"}>
                 {t.ctaLabel}
               </Book>
             </article>
@@ -414,7 +437,7 @@ export function Packages() {
 
         <div className="cv-pk-group-row">
           <p className="cv-pk-group">{PACKAGES.soloLabel}</p>
-          <a className="cv-more-link" href="/private" data-cta="pk_private">
+          <a className="cv-more-link" href="/private?src=site_home" data-cta="pk_private">
             {PACKAGES.soloMore}
           </a>
         </div>
@@ -432,7 +455,7 @@ export function Packages() {
                   </li>
                 ))}
               </ul>
-              <Book id={`cv_pk_${t.id}`} className="cv-btn cv-btn-line">
+              <Book id={`cv_pk_${t.id}`} pkg={t.id} className="cv-btn cv-btn-line">
                 {t.ctaLabel}
               </Book>
             </article>
@@ -447,7 +470,7 @@ export function Packages() {
               <p className="cv-pk-tag">{entry.tagline}</p>
             </div>
             <Price n={entry.price} />
-            <Book id={`cv_pk_${entry.id}`} className="cv-btn cv-btn-line">
+            <Book id={`cv_pk_${entry.id}`} pkg={entry.id} className="cv-btn cv-btn-line">
               {entry.ctaLabel}
             </Book>
           </article>
@@ -535,6 +558,7 @@ export function FooterV2() {
             <span>طلاقة</span>
           </a>
           <p>{FOOTER_V2.line}</p>
+          <p className="cv-foot-small">{FOOTER_V2.disamb}</p>
         </div>
         {FOOTER_V2.cols.map((c) => (
           <nav key={c.title} aria-label={c.title} className="cv-foot-col">
@@ -550,6 +574,33 @@ export function FooterV2() {
             </ul>
           </nav>
         ))}
+        <div className="cv-foot-col">
+          <p className="cv-foot-h">{FOOTER_V2.contact.title}</p>
+          <ul>
+            <li>
+              <a href={buildWhatsAppUrl()} target="_blank" rel="noopener" data-cta="cv_footer_wa" dir="ltr">
+                {FOOTER_V2.contact.wa}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${FOOTER_V2.contact.email}`} dir="ltr">
+                {FOOTER_V2.contact.email}
+              </a>
+            </li>
+            {FOOTER_V2.contact.social.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} target="_blank" rel="noopener" lang="en">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href={FOOTER_V2.contact.login.href} rel="noopener" data-cta="cv_footer_login">
+                {FOOTER_V2.contact.login.label}
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
     </footer>
   );
