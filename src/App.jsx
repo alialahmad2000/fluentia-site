@@ -25,6 +25,8 @@ const JournalIndex = lazy(() => import('./pages/journal/JournalIndex'));
 const JournalArticle = lazy(() => import('./pages/journal/JournalArticle'));
 const HomePreviewChooser = lazy(() => import('./pages/landing-preview/Chooser'));
 const CinemaPreview = lazy(() => import('./pages/cinema-preview/CinemaPreview'));
+// «مدربونا، وطلابهم الآن» live trainers section — PREVIEW (noindex, unlinked, not in the sitemap).
+const TrainersPreview = lazy(() => import('./pages/trainers-preview/TrainersPreview'));
 const HomePreviewA = lazy(() => import('./pages/landing-preview/a/PreviewA'));
 const HomePreviewB = lazy(() => import('./pages/landing-preview/b/PreviewB'));
 const HomePreviewC = lazy(() => import('./pages/landing-preview/c/PreviewC'));
@@ -1322,6 +1324,9 @@ function AppRoutes(){
       {/* Homepage visual-direction previews — noindex, client-rendered (src/pages/landing-preview/routes.js). / is unchanged. */}
       {/* /preview = the cinematic homepage candidate (Higgsfield footage; noindex, prerendered; docs/higgsfield-rebuild/). */}
       <Route path="/preview" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#060e1c'}} />}><CinemaPreview /></Suspense>} />
+      {/* Live trainers section preview: alone, and in place inside /preview. / is unchanged. */}
+      <Route path="/preview/trainers" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#f3efe6'}} />}><TrainersPreview /></Suspense>} />
+      <Route path="/preview/home-with-trainers" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#060e1c'}} />}><CinemaPreview withTrainers /></Suspense>} />
       <Route path="/preview/directions" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#0a0d16'}} />}><HomePreviewChooser /></Suspense>} />
       <Route path="/preview/a" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#060a1c'}} />}><HomePreviewA /></Suspense>} />
       <Route path="/preview/b" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#f6f1e7'}} />}><HomePreviewB /></Suspense>} />

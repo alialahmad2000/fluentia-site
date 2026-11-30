@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import Seo from "../../components/Seo";
 import { HOME_BOOKING, isModifiedClick } from "../../lib/booking";
@@ -7,6 +7,9 @@ import { TRUSTED_LOGOS } from "../landing-v2/content";
 import { STORIES } from "../../data/stories";
 import { Footage, Mark } from "./Footage";
 import { MEDIA } from "./media";
+
+// Only /preview/home-with-trainers renders it (lazy): /preview itself ships exactly what it shipped before.
+const TrainersLive = lazy(() => import("../../components/trainers/TrainersLive"));
 import {
   CTA,
   CTA_SHORT,
@@ -410,8 +413,11 @@ function Final({ wa }) {
   );
 }
 
-/** seoPath: "/preview" (noindex candidate) or "/" once it is the homepage (docs/higgsfield-rebuild/SWAP.md). */
-export default function CinemaPreview({ seoPath = "/preview" }) {
+/**
+ * seoPath: "/preview" (noindex candidate) or "/" once it is the homepage (docs/higgsfield-rebuild/SWAP.md).
+ * withTrainers: PREVIEW of the live «مدربونا، وطلابهم الآن» section after «قصص» (/preview/home-with-trainers, noindex).
+ */
+export default function CinemaPreview({ seoPath = "/preview", withTrainers = false }) {
   // Same as the homepage: the ref code (cookie / ?ref=) joins the WhatsApp text on the client.
   const [wa, setWa] = useState(WA_FALLBACK);
   useEffect(() => setWa(buildWhatsAppUrl(WA_MESSAGES.general)), []);
@@ -451,7 +457,7 @@ export default function CinemaPreview({ seoPath = "/preview" }) {
   const hero = MEDIA.hero;
   return (
     <div ref={rootRef} className="cv" dir="rtl" lang="ar" data-route-chunk="CinemaPreview">
-      <Seo path={seoPath} />
+      {withTrainers ? <Seo noindex /> : <Seo path={seoPath} />}
       {hero && (
         <Helmet>
           <link rel="preload" as="image" type="image/avif" href={`${hero.p}.avif`} fetchpriority="high" media={hero.l ? "(orientation: portrait)" : undefined} />
@@ -470,6 +476,11 @@ export default function CinemaPreview({ seoPath = "/preview" }) {
         <Levels />
         <Who />
         <Proof />
+        {withTrainers && (
+          <Suspense fallback={null}>
+            <TrainersLive />
+          </Suspense>
+        )}
         <Fit />
         <Packages />
         <App />

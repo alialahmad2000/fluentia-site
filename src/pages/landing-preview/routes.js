@@ -42,5 +42,8 @@ export const HOME_DIRECTIONS = [
 
 export const homePreviewPath = (id) => `${HOME_PREVIEW_PATH}/${id}`;
 
-/** Client-rendered preview URLs (the chooser and a/b/c). */
-export const HOME_PREVIEW_ROUTES = [HOME_DIRECTIONS_PATH, ...HOME_DIRECTIONS.map((d) => homePreviewPath(d.id))];
+/** The live trainers section preview (2026-11-30): alone, and inside a copy of /preview. */
+export const TRAINERS_PREVIEW_ROUTES = [`${HOME_PREVIEW_PATH}/trainers`, `${HOME_PREVIEW_PATH}/home-with-trainers`];
+
+/** Client-rendered preview URLs (the chooser, a/b/c and the trainers previews). */
+export const HOME_PREVIEW_ROUTES = [HOME_DIRECTIONS_PATH, ...HOME_DIRECTIONS.map((d) => homePreviewPath(d.id)), ...TRAINERS_PREVIEW_ROUTES];
