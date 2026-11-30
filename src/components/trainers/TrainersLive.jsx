@@ -9,8 +9,9 @@ import "./trainers-live.css";
  * No sample data exists anywhere in this file: loading → skeleton, error or nothing public → the whole
  * section is removed (renders null), a trainer with no students → seats line or nothing.
  *
- * Mounted at /preview/trainers (standalone) and inside /preview/home-with-trainers (after «قصص»).
- * Self-contained tokens (.tl) so it renders the same on either page.
+ * Mounted at /preview/trainers (standalone, paper) and inside the real homepage at
+ * /preview/home-with-trainers (NextLanding «الفجر», variant="dawn", before «اختر مسارك»).
+ * Self-contained tokens (.tl); the dawn variant remaps them to the homepage's colours.
  */
 
 const ROWS_VISIBLE = 8;
@@ -221,10 +222,12 @@ function Skeleton() {
 }
 
 /**
- * @param {{ kicker?: import('react').ReactNode, id?: string, className?: string }} props
- *   kicker — the host page's kicker element (the cinema page passes its own style); default is a live label.
+ * @param {{ kicker?: import('react').ReactNode, heading?: import('react').ReactNode, variant?: "paper" | "dawn", id?: string, className?: string }} props
+ *   kicker  — the host page's kicker element; default is a live label.
+ *   heading — the host page's own title element (must carry id="tl-title"); default is the section's h2.
+ *   variant — "paper" (standalone) or "dawn" (dark, on the «الفجر» homepage).
  */
-export default function TrainersLive({ kicker = null, id = "trainers", className = "" }) {
+export default function TrainersLive({ kicker = null, heading = null, variant = "paper", id = "trainers", className = "" }) {
   const [state, setState] = useState({ status: "loading" });
   const ref = useRef(null);
 
@@ -246,7 +249,7 @@ export default function TrainersLive({ kicker = null, id = "trainers", className
   if (state.status === "error" || (state.status === "ready" && trainers.length === 0)) return null;
 
   return (
-    <section ref={ref} id={id} className={`tl ${className}`} dir="rtl" lang="ar" aria-labelledby="tl-title" aria-busy={state.status === "loading"} data-section="trainers">
+    <section ref={ref} id={id} className={`tl${variant === "dawn" ? " tl--dawn" : ""} ${className}`} dir="rtl" lang="ar" aria-labelledby="tl-title" aria-busy={state.status === "loading"} data-section="trainers">
       <div className="tl-wrap">
         <header className="tl-head" data-reveal="">
           {kicker || (
@@ -255,9 +258,11 @@ export default function TrainersLive({ kicker = null, id = "trainers", className
               <span>الآن، على منصة طلاقة</span>
             </p>
           )}
-          <h2 id="tl-title" className="tl-title">
-            مدربونا، وطلابهم الآن
-          </h2>
+          {heading || (
+            <h2 id="tl-title" className="tl-title">
+              مدربونا، وطلابهم الآن
+            </h2>
+          )}
           <p className="tl-lede">
             كل سطر هنا طالب حقيقي يدرس معنا هذا الشهر، والقائمة تجي مباشرة من المنصة. ما يظهر اسم أحد إلا بموافقته، وحتى لو وافق يظهر مخفي.
           </p>

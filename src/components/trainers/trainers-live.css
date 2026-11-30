@@ -154,3 +154,43 @@
 .tlp-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px clamp(20px, 5.2vw, 72px); background: var(--ink, #060e1c); }
 .tlp-brand { font-family: "Kufam", "Alexandria", system-ui, sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--fg, #f3efe6); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .tlp-tag { font-size: 0.82rem; font-weight: 700; color: var(--ink, #060e1c); background: var(--cyan, #00f9fe); padding: 2px 10px; }
+
+/* ── variant="dawn": on the real homepage («الفجر», src/styles/dawn-tokens.css) ──────────────
+   The live page has ONE light section («قصص طلابنا»), so here the section is night, flat:
+   night-900 field, indigo-800 cards, cream text, sky for brand accents, dawn-400 only as the
+   COLOUR of key numbers (never a fill — the call button is the page's only dawn fill).
+   Hairlines are 1px solid; no glass gradient, no glow. */
+.tl--dawn {
+  --tl-paper: #0b1024;   /* night-900 */
+  --tl-paper-2: #18204a; /* indigo-800 */
+  --tl-rule: #283268;
+  --tl-ink: #f6f1e8;     /* cream-50 */
+  --tl-ink-2: #b9b8bd;   /* cream at ~72% on indigo, as a solid */
+  --tl-navy: #060914;    /* night-950 */
+  --tl-cyan: #38bdf8;    /* sky-400 */
+  --tl-card: #18204a;
+  --tl-live: #34d399;
+  --tl-gold: #ffb547;    /* dawn-400, numbers only */
+  border-block: 0;
+}
+.tl--dawn .tl-head { text-align: center; display: grid; justify-items: center; }
+.tl--dawn .tl-head .fx-giant { max-width: none; }
+.tl--dawn .tl-lede { margin-inline: auto; color: rgba(246, 241, 232, 0.75); }
+.tl--dawn .tl-kicker { border: 1px solid var(--tl-rule); border-radius: 999px; color: var(--tl-ink); padding: 4px 14px; }
+.tl--dawn .tl-totals { border-block: 1px solid var(--tl-rule); }
+.tl--dawn .tl-total dd,
+.tl--dawn .tl-count-n { color: var(--tl-gold); }
+.tl--dawn .tl-card { border: 1px solid var(--tl-rule); border-radius: 20px; overflow: hidden; }
+.tl--dawn .tl-who { border-block-end: 1px solid var(--tl-rule); }
+.tl--dawn .tl-mono, .tl--dawn .tl-photo { border-radius: 14px; }
+.tl--dawn .tl-facts li { background: var(--tl-navy); border-color: var(--tl-rule); border-radius: 999px; }
+.tl--dawn .tl-chips li { border: 1px solid var(--tl-cyan); color: #bae6fd; border-radius: 999px; }
+.tl--dawn .tl-class-head { border-block-end: 1px solid var(--tl-rule); }
+.tl--dawn .tl-row-lv bdi { border-radius: 6px; }
+.tl--dawn .tl-seats { border-radius: 999px; }
+.tl--dawn .tl-seats.is-full { border-width: 1px; }
+.tl--dawn .tl-foot { margin-inline: auto; text-align: center; }
+@media (min-width: 960px) {
+  .tl--dawn .tl-who { border-block-end: 0; border-inline-end: 1px solid var(--tl-rule); }
+  .tl--dawn .tl-card.is-solo .tl-who { border-inline-end: 0; }
+}

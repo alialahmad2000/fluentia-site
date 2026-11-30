@@ -16,7 +16,7 @@
 | What | URL |
 |---|---|
 | Section alone | https://preview-trainers-live-sectio.fluentia-site.pages.dev/preview/trainers |
-| Section in place, inside a copy of `/preview` | https://preview-trainers-live-sectio.fluentia-site.pages.dev/preview/home-with-trainers |
+| Section in place, inside the **real live homepage** (`/`, «الفجر») | https://preview-trainers-live-sectio.fluentia-site.pages.dev/preview/home-with-trainers |
 | Admin editor, old admin | https://preview-trainers-live-sectio.fluentia-lms.pages.dev/admin/public-trainers |
 | Admin editor, new admin | https://preview-trainers-live-sectio.fluentia-lms.pages.dev/staff/public-trainers |
 | Same builds, by deployment id | `https://4a0ece20.fluentia-site.pages.dev` · `https://fd602d9f.fluentia-lms.pages.dev` |
@@ -26,7 +26,8 @@
 - **`*.pages.dev` times out from Saudi networks.** These links need a VPN, or a network outside KSA. If you can't open them, use the screenshots below; they were taken from the same code against the live database:
   - `docs/previews/trainers-380.png`: the section alone at 380 px
   - `docs/previews/trainers-1440.png`: the section alone at 1440 px
-  - `docs/previews/home-with-trainers-1440.png`: the seam between «قصص» and the new section on `/preview`
+  - `docs/previews/home-dawn-trainers-380.png` / `home-dawn-trainers-1440.png`: the section on the real homepage, dark «الفجر» variant
+  - `docs/previews/home-dawn-trainers-380-top.png`: the seam with «بين الحصص» above it, as a visitor scrolls
 
 ## 2. What changed, exactly
 
@@ -38,8 +39,8 @@
 | `src/components/trainers/rosterData.js` | added | • The RPC call, with a 60 s cache in memory and sessionStorage<br>• Arabic number agreement (students, years, seats)<br>• the «محدّث الآن» stamp from the real fetch time |
 | `src/components/trainers/trainers-live.css` | added | • Flat styles: paper, ink, navy and cyan, 2 px rules, no gradient, glow or blur<br>• Kufam 800 display<br>• 380-first layout<br>• respects `prefers-reduced-motion` |
 | `src/pages/trainers-preview/TrainersPreview.jsx` | added | `/preview/trainers`: a minimal frame around the section, `noindex` |
-| `src/pages/cinema-preview/CinemaPreview.jsx` | modified | New optional `withTrainers` prop:<br>• lazily inserts the section after «قصص»<br>• uses `noindex` meta<br>• with the default `false`, `/preview` renders exactly as before |
-| `src/App.jsx` | modified | Two routes: `/preview/trainers` and `/preview/home-with-trainers`. `HOMEPAGE_VERSION` and `/` are untouched. |
+| `src/pages/next/NextLanding.jsx` (**the live homepage component**) | modified | New optional `withTrainers` prop, default `false`:<br>• lazily inserts the section between «بين الحصص» and «اختر مسارك», titled with the page's own `Giant`<br>• uses `noindex` meta when on<br>• with it off, `/` renders exactly as before: the built `dist/index.html` has 0 references to the section, and the roster call lives only in the lazy `TrainersLive` chunk |
+| `src/App.jsx` | modified | Two routes: `/preview/trainers` and `/preview/home-with-trainers` (= `<NextLanding dawn withTrainers />`, the live homepage plus the section). `HOMEPAGE_VERSION` and `/` are untouched. |
 | `src/pages/landing-preview/routes.js` | modified | Adds both URLs to `HOME_PREVIEW_ROUTES`, which gives them a 200 rewrite to the app shell (the build's route classifier requires this) |
 | `docs/previews/*` | added | This report and the three screenshots |
 
@@ -98,11 +99,16 @@ Open **«الملف العام للمدرب»** in either admin: `/admin/public-
 
 ## 4. Decisions made, and why
 
-- **Placement on the homepage: right after «قصص» (Proof), before «هل طلاقة لك؟» (Fit).**
-  - Stories are *past* proof; this section is *present-tense* proof: real people studying right now.
-  - Putting it just before Fit and Packages answers "who will actually teach me?" at the moment the visitor starts to decide.
-  - It is a paper section between two dark ones, so it reads as a live document.
-  - It carries its own «الآن، على منصة طلاقة» kicker with a live dot instead of a number, so the page's 01–12 kicker sequence isn't renumbered.
+- **Base page: the live homepage.** The first draft sat inside `/preview` (the unlaunched cinema page); it now sits inside `NextLanding` «الفجر», which is what `/` serves today. `/preview` is back to exactly what `main` has.
+- **Placement: after «بين الحصص» (the platform stage), right before «اختر مسارك» (pricing).**
+  - The page has just shown *what* you study with; this answers *who teaches you, and who is studying with them now*, at the moment the visitor reaches the price.
+  - «قصص طلابنا» right after pricing stays where it is: stories are past proof, this is present-tense proof, and they don't sit back to back.
+- **Look: the dark «الفجر» variant (`variant="dawn"`).** The live page allows **one** light section («قصص طلابنا»), so this one is night, not paper:
+  - night-900 field, indigo-800 cards, cream text, sky for brand accents (levels, chips, the title's second line)
+  - dawn-400 only as the colour of key numbers, never a fill; the call button stays the page's only dawn fill
+  - 1 px solid hairlines; no glass gradient, no glow
+  - the title is the page's own `Giant` (Kufam, same size and tones as «اختر مسارك»), so it reads as part of the page
+- **Kicker:** «الآن، على منصة طلاقة» with a live dot.
 - **Masking:** first name + family name only; middle names are dropped. The rule says every part, but showing fewer parts is strictly less identifying. Each shown part keeps its first and last letter with one `*` per hidden letter; 1–2 letter parts become first letter + `*`.
   - Tashkeel and tatweel are stripped before counting.
   - «عبد»/«أبو» are glued to the next word («عبد الله» counts as one name).
@@ -118,7 +124,7 @@ Open **«الملف العام للمدرب»** in either admin: `/admin/public-
 - **Package label:** group packages read «مجموعة · أساس/طلاقة/تميّز»; private ones read «فردي» or «فردي مكثّف»; IELTS reads «آيلتس». The `recordings` package shows no label.
 - **Unknown gender** shows as «طالب».
 - **Caching and failure:** the 60 s cache is in memory and sessionStorage, so one RPC call per visitor per minute.
-  - supabase-js loads only when the section mounts, so `/preview` itself ships nothing new.
+  - supabase-js loads only when the section mounts, so `/` itself ships nothing new.
   - Loading shows a skeleton. An error, or zero public trainers, removes the whole section silently.
   - «محدّث الآن» is the real fetch time and ages to «محدّث قبل دقيقتين».
 - **Long rosters:** 8 rows are shown, then «و5 طلاب غيرهم». The count stays real.
@@ -140,7 +146,7 @@ Open **«الملف العام للمدرب»** in either admin: `/admin/public-
 - **Consent flow is half-wired until adoption.** The checkbox is in the LMS preview build, and the DB trigger is live, but production's `enrollment` edge function still drops the `public_roster` answer. No new opt-ins arrive until it's deployed on adopt. That's the safe direction: nothing is ever switched on by mistake.
 - **Revoking consent:** the admin switch turns it off immediately. Within ≤ 60 s every visitor's cache refreshes and the name is gone. There is no self-serve "remove me" for students yet.
 - **Zero students, or zero public trainers:** the card shows the trainer only, or the section disappears entirely. It never shows filler.
-- **Duplication on the homepage:** «قصص» already ends with a big stats row (minutes, questions, words). The trainers totals strip right after it is a second number row. On adopt, consider dropping the strip and keeping only the per-trainer counts.
+- **Two number rows on one page:** «الأرقام كما هي» (Stats) sits higher up the homepage. The trainers totals strip is a second, different set (live students, classes this month, hours). They aren't adjacent, but if it feels like repetition, drop the strip on adopt and keep the per-trainer counts.
 - **pages.dev is blocked in KSA**, so for anyone reviewing from Saudi networks the preview URLs need a VPN.
 
 ## 6. How to adopt (written, **not executed**)
@@ -160,10 +166,9 @@ Open **«الملف العام للمدرب»** in either admin: `/admin/public-
    - Verify in the real admin (both `/admin/public-trainers` and `/staff/public-trainers`), and complete one enrollment with the box ticked.
 3. **Site:**
    - Merge `origin/preview/trainers-live-section` into a branch cut from `origin/main`.
-   - Add the section to the real homepage. Today `/` renders `NextLanding` (`HOMEPAGE_VERSION = "dawn"`), so:
-     - import `TrainersLive` from `src/components/trainers/TrainersLive.jsx`;
-     - render `<Suspense fallback={null}><TrainersLive /></Suspense>` in `NextLanding` after its stories/proof block;
-     - or, if `/preview` becomes the homepage, render `<CinemaPreview seoPath="/" withTrainers />` and drop the `noindex` branch for `/`.
+   - Turn it on for `/`: one prop in `src/App.jsx`, on the `/` route: `<NextLanding seoPath="/" dawn={…} withTrainers />`.
+   - In `NextLanding.jsx`, the `withTrainers ? <Seo noindex />` line exists only for the preview. On adopt, change it so `/` keeps `<Seo path={seoPath} />` (e.g. noindex only when `seoPath` starts with `/preview`).
+   - `/home-v1` and `/join` (campaign) don't get the section either way.
    - Optionally update the admin's `SITE_PREVIEW_URL` in `src/features/publicRoster/api.js` to `https://fluentia.academy/#trainers`.
    - Push to `main`. Verify production serves the new chunk **content** (not just HTTP 200), and that `#root` renders the section with real rows.
 4. Optional: remove the two preview routes and their `HOME_PREVIEW_ROUTES` entries once adopted.

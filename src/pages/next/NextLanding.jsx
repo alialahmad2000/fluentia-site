@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, memo, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { MotionConfig } from "framer-motion";
 import "../../styles/v1-tokens.css";
@@ -29,6 +29,14 @@ import { Barrier, Stats, Steps } from "./Acts";
 import BARRIER_CSS from "./barrier.css?inline";
 import IMPACT_CSS from "./impact.css?inline";
 import Stage from "./Stage";
+import Giant from "./Giant";
+// «مدربونا، وطلابهم الآن» — PREVIEW ONLY: mounted when withTrainers is set (/preview/home-with-trainers).
+// Lazy, so `/` (withTrainers off) ships nothing new.
+const TrainersLive = lazy(() => import("../../components/trainers/TrainersLive"));
+const TRAINERS_TITLE = [
+  { text: "مدربونا،", tone: "cream" },
+  { text: "وطلابهم الآن", tone: "sky" },
+];
 // /join (paid TikTok traffic) keeps the stylesheet it launched with, frozen as of
 // 2026-09-27; the homepage gets the real-footage showcase. (StageClassic.jsx, its
 // frozen stage, left /join on 2026-09-28 — see the Steps comment below.)
@@ -176,7 +184,7 @@ const CAMPAIGN_CTA = { label: CTA_LABEL, pricingFoot: CAMPAIGN_PRICING_FOOT };
  *   package. Homepage components read CtaContext and drop links that would
  *   leave the page.
  */
-export default function NextLanding({ seoPath = "/next", campaign = false, dawn: dawnProp = false }) {
+export default function NextLanding({ seoPath = "/next", campaign = false, dawn: dawnProp = false, withTrainers = false }) {
   const dawn = dawnProp && !campaign;
   const rootRef = useRef(null);
   const [tier, setTier] = useState(null);
@@ -397,7 +405,7 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
             giant type needs it (Kufam chosen by Ali, 2026-09-27). */}
         <link rel="preload" as="font" type="font/woff2" href="/fonts/kufam-800-arabic.woff2" crossOrigin="" />
         {campaign ? <style dangerouslySetInnerHTML={{ __html: JOIN_CSS + FORM_BLOCK_CSS }} /> : <style dangerouslySetInnerHTML={{ __html: STORIES_CSS }} />}
-        <Seo path={campaign ? "/join" : seoPath} />
+        {withTrainers ? <Seo noindex /> : <Seo path={campaign ? "/join" : seoPath} />}
         {campaign ? (
           <Helmet>
             <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -435,6 +443,16 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
               between a paid visitor and the price, for detail the phone above
               already shows. «كيف تبدأ» — what happens after the form — takes its place. */}
           {campaign ? <Steps /> : <Stage gl={cfg} tier={tier} />}
+          {/* PREVIEW: who teaches you, live, right before the price. The title is the page's own
+              Giant (static — the page's reveal observer has already run when this lazy block mounts). */}
+          {withTrainers && !campaign ? (
+            <Suspense fallback={null}>
+              <TrainersLive
+                variant={dawn ? "dawn" : "paper"}
+                heading={<Giant id="tl-title" reveal="none" lines={TRAINERS_TITLE} className="fx-center-title" />}
+              />
+            </Suspense>
+          ) : null}
           <MemoPricing />
           {campaign ? null : <MemoStories />}
           <MemoFitFaq />
