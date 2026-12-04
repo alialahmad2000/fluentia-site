@@ -4,6 +4,7 @@ import { Container, EyebrowLabel, Reveal, PrimaryCTA } from "../../components/la
 import { getArticle } from "../../content/articles";
 import { articleSeo } from "../../content/seo";
 import Seo from "../../components/Seo";
+import LegalFooter from "../../components/LegalFooter";
 
 const SITE = "https://fluentia.academy";
 
@@ -367,6 +368,7 @@ export default function ArticlePage() {
           </Reveal>
         </Container>
       </article>
+      <footer style={{ padding: '28px 20px 36px', borderTop: '1px solid rgba(148,163,184,.18)', color: '#94a3b8' }}><LegalFooter /></footer>
     </div>
   );
 }

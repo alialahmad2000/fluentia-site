@@ -2,6 +2,8 @@
  * LandingV2 content — Arabic copy lives here.
  * Ali edits this file when iterating on copy without touching component logic.
  */
+import { LEGAL } from "../../content/legal.js";
+
 
 export const HERO = {
   eyebrow: "أكاديمية طلاقة · دورات إنجليزي أونلاين",
@@ -541,11 +543,12 @@ export const FOOTER = {
   // The registered entity, as printed on every student invoice and payment
   // voucher (fluentia-lms scripts/vouchers/template.mjs → ISSUER). An empty
   // value hides its part of the line — never fill these with a guess.
+  // Facts come from src/content/legal.js (the one source for every legal surface).
   legal: {
-    name: "معهد الطلاقة والمعرفة",
-    crLabel: "الرقم الوطني الموحد",
-    cr: "7052299927",
-    place: "المدينة المنورة، المملكة العربية السعودية",
+    name: LEGAL.nameAr,
+    crLabel: LEGAL.crLabelAr,
+    cr: LEGAL.cr,
+    place: LEGAL.addressShortAr,
   },
 };
 

@@ -14,6 +14,7 @@ import { ltEvent } from './events';
 import { readRun } from './run';
 import '../../styles/dawn-tokens.css';
 import './lt2.css';
+import LegalFooter from "../../components/LegalFooter";
 
 const TestApp = lazy(() => import('./TestApp'));
 
@@ -163,6 +164,7 @@ export default function LevelTestV2() {
         <a href="/">الصفحة الرئيسية</a>
         <span> · </span>
         <a href="/privacy">الخصوصية</a>
+        <LegalFooter style={{ width: '100%', flexBasis: '100%', marginTop: 18 }} />
       </footer>
     </div>
   );

@@ -34,6 +34,9 @@ const JourneyLanding = lazy(() => import('./pages/journey/JourneyLanding'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./pages/TermsOfService'));
+import LegalFooter from './components/LegalFooter';
+const SubscriptionPolicy = lazy(() => import('./pages/SubscriptionPolicy'));
+const ComplaintsPolicy = lazy(() => import('./pages/ComplaintsPolicy'));
 const WhatsAppRedirect = lazy(() => import('./pages/WhatsAppRedirect'));
 const ArticlesIndex = lazy(() => import('./pages/articles/ArticlesIndex'));
 const ArticlePage = lazy(() => import('./pages/articles/ArticlePage'));
@@ -1154,7 +1157,9 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
         <div style={{fontSize:"0.875rem",fontWeight:800,color:"var(--t2)",marginBottom:"10px",fontFamily:"'Tajawal',sans-serif"}}>قانوني</div>
         <ul style={{listStyle:"none",padding:0,margin:0,display:"flex",flexDirection:"column",gap:"8px"}}>
           <li><a href="/privacy" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>سياسة الخصوصية</a></li>
-          <li><a href="/terms" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>شروط الاستخدام</a></li>
+          <li><a href="/terms" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>الشروط والأحكام</a></li>
+          <li><a href="/subscription-policy" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>سياسة الاشتراك والإلغاء والاسترداد</a></li>
+          <li><a href="/complaints" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>الشكاوى والمقترحات</a></li>
           <li><a href="/partners/terms" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>شروط الشركاء</a></li>
         </ul>
       </div>
@@ -1162,7 +1167,7 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
         <div style={{fontSize:"0.875rem",fontWeight:800,color:"var(--t2)",marginBottom:"10px",fontFamily:"'Tajawal',sans-serif"}}>تواصل</div>
         <ul style={{listStyle:"none",padding:0,margin:0,display:"flex",flexDirection:"column",gap:"8px"}}>
           <li><a href={buildWhatsAppUrl(WA_MESSAGES.general)} target="_blank" rel="noopener noreferrer" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>WhatsApp</a></li>
-          <li><a href="mailto:fluentia.sa@gmail.com" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>fluentia.sa@gmail.com</a></li>
+          <li><a href="mailto:hi@fluentia.academy" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>hi@fluentia.academy</a></li>
           <li><a href={TT} target="_blank" rel="noopener noreferrer" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none"}}>TikTok</a></li>
           <li><a href={IG} target="_blank" rel="noopener noreferrer" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none"}}>Instagram</a></li>
         </ul>
@@ -1172,9 +1177,9 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
       <span style={{color:"var(--t4)",fontSize:"0.75rem",fontFamily:"'Tajawal',sans-serif"}}>© 2026 أكاديمية طلاقة. جميع الحقوق محفوظة.</span>
       <span style={{color:"var(--t4)",fontSize:"0.75rem",display:"flex",gap:"12px",alignItems:"center",flexWrap:"wrap",fontFamily:"'Tajawal',sans-serif"}}>
         {visitors&&<span style={{direction:"ltr"}}>👁 {visitors.toLocaleString()}</span>}
-        <span>آخر تحديث: 15 أبريل 2026</span>
       </span>
     </div>
+    <LegalFooter style={{marginTop:"18px",color:"var(--t4)"}} />
   </div>
 </footer>
 
@@ -1334,6 +1339,8 @@ function AppRoutes(){
       <Route path="/verbs" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#050b16'}} />}><VerbsPage /></Suspense>} />
       <Route path="/privacy" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#060e1c'}} />}><PrivacyPolicy /></Suspense>} />
       <Route path="/terms" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#060e1c'}} />}><TermsOfService /></Suspense>} />
+      <Route path="/subscription-policy" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#060e1c'}} />}><SubscriptionPolicy /></Suspense>} />
+      <Route path="/complaints" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#060e1c'}} />}><ComplaintsPolicy /></Suspense>} />
       <Route path="/w" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#0a1225'}} />}><WhatsAppRedirect /></Suspense>} />
       <Route path="/v1" element={<Suspense fallback={VFallback}><V1Landing /></Suspense>} />
       {/* /v4 = same page, fresh path — /v1 was 308-redirected to / for months and

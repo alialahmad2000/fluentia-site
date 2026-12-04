@@ -29,6 +29,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { JOURNAL, JOURNAL_MANIFESTO, journalPath } from "../src/content/journal/index.js";
+import { LEGAL, LEGAL_LINE_AR, LEGAL_LINE_EN, LEGAL_LINKS } from "../src/content/legal.js";
+import { PAYMENT_MARKS } from "../src/content/paymentMarks.js";
 
 import {
   DISAMBIGUATION_AR,
@@ -502,13 +504,27 @@ ${bodyHtml}
   </div>
   <div class="foot-col">
     <p class="foot-h">أدوات مجانية</p>
-    <ul><li><a href="/level-test">اختبار تحديد المستوى</a></li><li><a href="/verbs">الأفعال الشاذة</a></li><li><a href="/work-english">الإنجليزي للعمل</a></li><li><a href="/privacy">الخصوصية</a> · <a href="/terms">الشروط</a></li></ul>
+    <ul><li><a href="/level-test">اختبار تحديد المستوى</a></li><li><a href="/verbs">الأفعال الشاذة</a></li><li><a href="/work-english">الإنجليزي للعمل</a></li></ul>
   </div>
+  ${legalRow(en)}
 </footer>
 </body>
 </html>
 `;
   return { html, faq, howto };
+}
+
+// ── legal row (Moyasar + Ministry of Commerce): same facts as the React footer,
+// from src/content/legal.js + src/content/paymentMarks.js.
+function legalRow(en) {
+  const links = LEGAL_LINKS.map((l) => `<li><a href="${l.href}">${esc(en ? l.en : l.ar)}</a></li>`).join("");
+  const label = en ? "We accept" : "وسائل الدفع المقبولة";
+  const marks = PAYMENT_MARKS.map((m) => `<li${m.className ? ` class="${m.className}"` : ""}>${m.svg}</li>`).join("");
+  return `<div class="foot-legal" dir="${en ? "ltr" : "rtl"}">
+    <ul class="foot-legal-links" aria-label="${en ? "Legal" : "السياسات"}">${links}</ul>
+    <div class="foot-pay"><span>${label}</span><ul aria-label="${label}" dir="ltr">${marks}</ul></div>
+    <p class="foot-entity">${esc(en ? LEGAL_LINE_EN : LEGAL_LINE_AR)}</p>
+  </div>`;
 }
 
 // ── markdown mirror / llms files ─────────────────────────────────────────────
@@ -539,7 +555,8 @@ ${pk.map((p) => `  - ${p.name} (${p.en}): ${priceLine(p)}`).join("\n")}
 - أساس: 8 حصص جماعية شهرياً. تميّز: 8 حصص جماعية + 4 حصص فردية شهرياً. التدريب الفردي: 2,000 ر.س شهرياً ثابتة، حصتان فرديتان + جلسة ممارسة واحدة أسبوعياً مع المرشد الأكاديمي (مشاركة المرشد أخف من المكثّف). التدريب الفردي المكثّف: 12 حصة فردية + 8 جلسات ممارسة مع مرشد أكاديمي شهرياً (5 لقاءات أسبوعياً)، وجلسات الممارسة عادةً مع متحدث أصلي.
 - المدرّبون: سعوديون، رجالاً ونساءً (مدرّبون ومدرّبات). المتابعة والتواصل ومجتمع الطلاب كلها داخل منصّة طلاقة وتطبيقها.
 - البداية: فريقنا يتواصل معك على واتساب لتحديد المستوى والهدف والوقت، بدون التزام. اختبار تحديد مستوى مجاني (26 سؤالاً تكيّفياً، نحو 10 دقائق): https://fluentia.academy/level-test
-- الدفع شهري مقدماً بداية كل شهر ميلادي؛ لا التزام طويل؛ الإلغاء في أي وقت. لا ضمان لمستوى أو درجة IELTS محددة.
+- الدفع شهري مقدماً، ويبدأ شهر الاشتراك من تاريخ الدفع. الاشتراك يتجدد تلقائياً كل شهر، والإلغاء بأي وقت يوقف التجديد القادم ويبقى الوصول لين نهاية الشهر المدفوع؛ المبالغ المدفوعة عن شهر بدأ غير قابلة للاسترداد (التفاصيل: ${SITE}/subscription-policy). وسائل الدفع: مدى، Visa، Mastercard، Apple Pay عبر بوابة الدفع مُيسر (Moyasar). لا ضمان لمستوى أو درجة IELTS محددة.
+- المنشأة: ${LEGAL.nameAr} (${LEGAL.nameEn})، ${LEGAL.crLabelAr} ${LEGAL.cr}، ${LEGAL.addressAr}. التواصل: ${LEGAL.email} · واتساب ${LEGAL.whatsapp}.
 - تطبيق الآيفون (مجاني، iOS): https://apps.apple.com/sa/app/fluentia-academy/id6830312311 — خطة اليوم، الحصص، التمارين والتنبيهات. والمنصّة تعمل على الويب من أي جهاز.
 - «المحادثة مع ليلى»: محادثة صوتية بالإنجليزي مع مدرّبة بالذكاء الاصطناعي، تعطي درجة وتشرح الأخطاء بالعربي.
 - المستويات الستة: Pre-A1 أول الكلمات والجمل · A1 التعريف بالنفس وأسئلة بسيطة · A2 مواقف يومية (حجز، طلب، سؤال عن طريق) · B1 الكلام عن العمل والتعبير عن الرأي · B2 اجتماعات ونقاشات بثقة · C1 طلاقة ودقّة في أغلب المواقف.
@@ -635,7 +652,9 @@ ${JOURNAL.map((a) => `- [${a.title}](${SITE}${journalPath(a.slug)}): ${a.descrip
 - [جدول الأفعال الشاذة (${"191"} فعلاً، مع النطق)](${SITE}/verbs)
 - [الإنجليزي للعمل — مصطلحات 11 مجالاً](${SITE}/work-english)
 - [مقالات](${SITE}/articles) · [مجلة طلاقة](${SITE}/journal)
-- [من نحن](${SITE}/about) · [الخصوصية](${SITE}/privacy) · [الشروط](${SITE}/terms)
+- [من نحن](${SITE}/about) · [الخصوصية](${SITE}/privacy) · [الشروط والأحكام](${SITE}/terms)
+- [سياسة الاشتراك والإلغاء والاسترداد](${SITE}/subscription-policy): اشتراك شهري يتجدد تلقائياً، إلغاء بأي وقت، شروط الاسترداد، فشل الدفع، ووسائل الدفع.
+- [سياسة الشكاوى والمقترحات](${SITE}/complaints): واتساب أو البريد، تأكيد الاستلام خلال يوم عمل والمعالجة خلال 5 أيام عمل، والتصعيد لوزارة التجارة.
 - [تطبيق طلاقة لأجهزة الماك](${SITE}/mac/)
 
 ## Optional

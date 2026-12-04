@@ -19,6 +19,8 @@ import {
 } from "../landing-v2/content";
 import { CTA_LABEL, HERO_LINES_HOME, HERO_TRUST, SEE_INSIDE, LIVE_NOTE, STORIES_SUB, LEVEL_TEST_LINK, TITLES } from "../next/copy";
 import { STAGE, RAIL } from "../next/showcase";
+import LegalFooter from "../../components/LegalFooter";
+import { linkCancel, AutoRenewNote } from "../../components/CancelLink";
 
 /**
  * Homepage visual-direction previews (/preview/a, /b, /c) — the shared layer.
@@ -345,8 +347,9 @@ export function Pricing({ title }) {
           </Cta>
         </article>
 
+        <AutoRenewNote className="pv-pricing-foot pv-rv" />
         <p className="pv-pricing-foot pv-rv">
-          {PRICING.trust}
+          {linkCancel(PRICING.trust)}
           <span aria-hidden="true"> · </span>
           <a href={buildWhatsAppUrl("السلام عليكم، عندي استفسار عن الباقة المناسبة لي")} target="_blank" rel="noopener noreferrer" className="pv-link">
             {PRICING.footer.waLabel}
@@ -440,7 +443,6 @@ const GUIDE_LINKS = [
 ];
 
 export function Footer({ mark = "mark" }) {
-  const { legal } = FOOTER;
   return (
     <footer className="pv-footer">
       <div className="pv-wrap">
@@ -494,9 +496,7 @@ export function Footer({ mark = "mark" }) {
           <a href="/level-test">اختبار تحديد المستوى</a>
           <a href="/verbs">الأفعال الشاذة</a>
         </nav>
-        <p className="pv-legal">
-          {legal.name} · {legal.crLabel} <span dir="ltr">{legal.cr}</span> · {legal.place}
-        </p>
+        <LegalFooter style={{ marginTop: 18 }} />
         <p className="pv-legal">{FOOTER.copyright}</p>
       </div>
     </footer>

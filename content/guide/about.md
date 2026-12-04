@@ -114,8 +114,7 @@ lang: ar
 | القناة | العنوان |
 |---|---|
 | واتساب / هاتف | +966 55 866 9974 |
-| البريد (الموقع) | hi@fluentia.academy |
-| البريد (الشروط وصفحة من نحن) | fluentia.sa@gmail.com |
+| البريد | hi@fluentia.academy |
 | تيك توك | tiktok.com/@fluentia_ |
 | إنستغرام | instagram.com/fluentia__ |
 

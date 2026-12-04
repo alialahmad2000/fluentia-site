@@ -6,6 +6,7 @@ import { Magnetic } from "../v1/V1Interactive";
 import V5HeroShowcase, { glueAr } from "./V5HeroShowcase";
 import { useCinema } from "./cinemaContext";
 import { useCta } from "../v1/ctaContext";
+import { linkCancel } from "../../components/CancelLink";
 import "./V5Hero.css";
 
 /* Lazy so the candidate backdrop stays out of the homepage main chunk that
@@ -254,7 +255,7 @@ export default function V5Hero({ aside = null }) {
               {HERO.trustRow.map((t) => (
                 <li key={t}>
                   <TickIcon />
-                  <span className="v1-num">{t}</span>
+                  <span className="v1-num">{linkCancel(t)}</span>
                 </li>
               ))}
             </motion.ul>

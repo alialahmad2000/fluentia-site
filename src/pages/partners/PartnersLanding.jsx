@@ -8,6 +8,7 @@ import {
 import ApplyForm from '../../components/partners/ApplyForm';
 import FAQList from './_shared/FAQList';
 import CommissionCalculator from './_shared/CommissionCalculator';
+import LegalFooter from "../../components/LegalFooter";
 
 /* ──── Brand tokens — blue/white only, NO GOLD ──── */
 const BG = '#060e1c';
@@ -496,6 +497,7 @@ export default function PartnersLanding() {
           100% { transform: translate3d(0, 0, 0) scale(1); }
         }
       `}</style>
+      <footer style={{ padding: '28px 20px 36px', borderTop: '1px solid rgba(148,163,184,.18)', color: '#94a3b8' }}><LegalFooter /></footer>
     </div>
   );
 }

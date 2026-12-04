@@ -8,6 +8,7 @@ import { Reveal, staggerParent, staggerItem } from "./motion";
 import { useCta } from "./ctaContext";
 import { bookingHref } from "../../lib/booking";
 import { UserRound, Compass, PenLine, LayoutGrid, MessageSquareText, Presentation } from "lucide-react";
+import { linkCancel, AutoRenewNote } from "../../components/CancelLink";
 
 const INSIDE_ICONS = { teacher: UserRound, mentor: Compass, curriculum: PenLine, platform: LayoutGrid, followup: MessageSquareText, career: Presentation };
 
@@ -75,7 +76,7 @@ export default function V1Pricing({ embedded = false } = {}) {
             <p className="v1-intro">{solo ? solo.intro : PRICING.intro}</p>
             <ul className="v1p-trust">
               {trust.map((t) => (
-                <li key={t}><Check />{t}</li>
+                <li key={t}><Check />{linkCancel(t)}</li>
               ))}
             </ul>
           </header>
@@ -252,6 +253,7 @@ export default function V1Pricing({ embedded = false } = {}) {
         )}
 
         <Reveal delay={0.05}>
+          <AutoRenewNote className="v1p-renew" />
           <p className="v1p-foot">
             {cta?.pricingFoot || PRICING.footer.line}{" "}
             {cta ? (
@@ -411,6 +413,9 @@ export default function V1Pricing({ embedded = false } = {}) {
         .v1-scope .v1p-self-amount { font-size: 1.7rem; font-weight: 800; color: var(--v1-t-strong); letter-spacing: -0.01em; }
         .v1-scope .v1p-self-cta { padding-inline: 26px; }
 
+        .v1-scope .v1p-renew { text-align: center; margin: 40px auto 0; max-width: 60ch; font-size: var(--v1-body-s); color: var(--v1-t-mute); line-height: 1.9; }
+        .v1-scope .v1p-renew a { color: var(--v1-azure-soft); }
+        .v1-scope .v1p-renew + .v1p-foot { margin-top: 14px; }
         .v1-scope .v1p-foot { text-align: center; margin-top: 44px; font-size: 0.95rem; color: var(--v1-t-mute); line-height: 1.9; }
         .v1-scope .v1p-foot a, .v1-scope .v1p-foot-cta { color: var(--v1-azure-soft); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--v1-line-azure); padding-bottom: 2px; }
         .v1-scope .v1p-foot a, .v1-scope .v1p-foot-cta { position: relative; }

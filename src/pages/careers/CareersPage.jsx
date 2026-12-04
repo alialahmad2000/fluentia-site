@@ -22,6 +22,7 @@ import {
 } from "./careersApi";
 import { previewOutcome, previewSample, previewTag } from "./careersPreview";
 import PledgeCard from "./PledgeCard";
+import LegalFooter from "../../components/LegalFooter";
 
 const ROLES = {
   sales: {
@@ -1429,6 +1430,7 @@ export default function CareersPage({ lang = "ar" }) {
           )}
         </main>
       )}
+      <footer style={{ position: 'relative', zIndex: 1, padding: '28px 20px 36px', marginTop: 32, borderTop: '1px solid var(--line)', color: 'var(--ink-3)' }}><LegalFooter en={en} /></footer>
     </div>
     </LangCtx.Provider>
   );

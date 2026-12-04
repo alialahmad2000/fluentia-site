@@ -2,6 +2,8 @@ import React from 'react';
 import { buildWhatsAppUrl, WA_MESSAGES } from '../lib/whatsapp';
 import Seo from "../components/Seo";
 import LegalLayout from './_shared/LegalLayout';
+import { Dates, LegalIdentity } from './_shared/legalText';
+import { LEGAL, LEGAL_DATES } from '../content/legal';
 
 const H1 = (props) => (
   <h1
@@ -55,16 +57,23 @@ const Ul = (props) => (
   />
 );
 
+const A = (props) => <a style={{ color: '#38bdf8', textDecoration: 'none' }} {...props} />;
+
 export default function TermsOfService() {
+  const effective = LEGAL_DATES.termsEffective;
+  const updated = LEGAL_DATES.termsUpdated;
   return (
-    <LegalLayout updated={{ iso: '2026-10-18', display: '18 أكتوبر 2026' }}>
+    <LegalLayout>
       <Seo path="/terms" />
 
-      <H1>شروط الاستخدام</H1>
-      <div style={{ fontSize: '0.875rem', color: '#7e8a9a', marginBottom: '2rem' }}>
-        تاريخ السريان: <time dateTime="2026-03-23">23 مارس 2026</time> · آخر تحديث:{' '}
-        <time dateTime="2026-11-12">12 نوفمبر 2026</time>
-      </div>
+      <H1>الشروط والأحكام</H1>
+      <Dates effective={effective} updated={updated} />
+
+      <P>
+        تُقدَّم خدمات {LEGAL.brandAr} ({LEGAL.brandEn}) من {LEGAL.nameAr} ({LEGAL.nameEn})، {LEGAL.crLabelAr}{' '}
+        <span dir="ltr">{LEGAL.cr}</span>، {LEGAL.addressAr}. بيانات المنشأة كاملة في{' '}
+        <A href="#legal-identity">آخر الصفحة</A>.
+      </P>
 
       <H2>1. قبول الشروط</H2>
       <P>
@@ -90,17 +99,28 @@ export default function TermsOfService() {
       <H2>4. الدفع والاشتراكات</H2>
       <Ul>
         <li>
-          <strong>الدفع شهري مقدماً</strong> في بداية كل شهر ميلادي.
+          <strong>الاشتراك شهري ويُدفع مقدماً</strong>، ويبدأ شهر الاشتراك من تاريخ الدفع أو تاريخ البداية المتفق عليه.
         </li>
         <li>الأسعار معلنة بالريال السعودي (SAR) وشاملة لكل ما يخص الباقة المختارة.</li>
         <li>
-          <strong>لا يوجد التزام طويل الأمد</strong> — يمكنك إيقاف اشتراكك في نهاية أي شهر.
+          <strong>التجديد التلقائي:</strong> يتجدد الاشتراك تلقائياً كل شهر على البطاقة المحفوظة بموافقتك، حتى تلغي
+          التجديد.
         </li>
         <li>
-          <strong>تغيير الباقة:</strong> يمكنك الترقية أو التخفيض في بداية الشهر التالي. لا يُعدَّل
-          السعر في منتصف الشهر.
+          <strong>معالجة المدفوعات:</strong> تتم عبر بوابة الدفع {LEGAL.processorAr}، بمدى و Visa و Mastercard و Apple Pay.
+          لا نخزّن بيانات بطاقتك لدينا.
+        </li>
+        <li>
+          <strong>لا يوجد التزام طويل الأمد</strong> — تقدر تلغي التجديد بأي وقت، ويستمر وصولك لين نهاية الشهر المدفوع.
+        </li>
+        <li>
+          <strong>تغيير الباقة:</strong> الترقية أو التخفيض يسري من تاريخ التجديد القادم. لا يُعدَّل السعر في منتصف الشهر.
         </li>
       </Ul>
+      <P>
+        تفاصيل التجديد، وفشل الدفع، والإلغاء، والاسترداد في{' '}
+        <A href="/subscription-policy">سياسة الاشتراك والإلغاء والاسترداد</A>.
+      </P>
 
       <H2>5. سلوك الطالب</H2>
       <Ul>
@@ -124,6 +144,9 @@ export default function TermsOfService() {
         (ب) سلوك مسيء تجاه المدرب أو الزملاء، (ج) محاولة التلاعب في الدفع أو التسجيل. يُعاد المبلغ
         النسبي عن الفترة غير المستخدمة في حالات الإنهاء الإداري فقط.
       </P>
+      <P>
+        أما إلغاؤك أنت للاشتراك فتنظّمه <A href="/subscription-policy">سياسة الاشتراك والإلغاء والاسترداد</A>.
+      </P>
 
       <H2>8. التنصل من الضمانات</H2>
       <P>
@@ -140,29 +163,32 @@ export default function TermsOfService() {
       <H2>10. القانون الحاكم والاختصاص القضائي</H2>
       <P>
         تخضع هذه الشروط لأنظمة المملكة العربية السعودية، وأي نزاع ينشأ عنها يُحال إلى المحاكم
-        المختصة في مدينة الرياض.
+        المختصة في المملكة العربية السعودية.
       </P>
 
       <H2>11. التواصل</H2>
       <P>
         لأي استفسار بخصوص هذه الشروط:{' '}
-        <a href="mailto:fluentia.sa@gmail.com" style={{ color: '#38bdf8', textDecoration: 'none' }}>
-          fluentia.sa@gmail.com
+        <a href={`mailto:${LEGAL.email}`} style={{ color: '#38bdf8', textDecoration: 'none' }}>
+          {LEGAL.email}
         </a>{' '}
         ·{' '}
         <a href={buildWhatsAppUrl(WA_MESSAGES.general)} target="_blank" rel="noopener noreferrer" style={{ color: '#38bdf8', textDecoration: 'none' }}>
           واتساب: +966 55 866 9974
         </a>
+        . وللشكاوى والمقترحات: <A href="/complaints">سياسة الشكاوى والمقترحات</A>.
       </P>
 
 
       <H2 id="apps">12. تطبيقات طلاقة</H2>
       <P>
         تتيح الأكاديمية تطبيقات أصلية لأجهزة ماك وآيفون وآيباد إلى جانب منصّة الويب، وكلها واجهات للحساب نفسه وتخضع
-        لهذه الشروط ولسياسة الخصوصية. التطبيقات لا تبيع شيئًا ولا تتضمن أي عملية دفع؛ الاشتراك وتجديده يُدار مع فريق
-        الأكاديمية. يمكنك حذف حسابك من إعدادات التطبيق في أي وقت (انظر سياسة الخصوصية، المادة 14)، وقد نطلب تحديث
+        لهذه الشروط ولسياسة الخصوصية. التطبيقات لا تبيع شيئًا ولا تتضمن أي عملية دفع؛ الاشتراك وتجديده يُداران خارجها. يمكنك حذف حسابك من إعدادات التطبيق في أي وقت (انظر سياسة الخصوصية، المادة 14)، وقد نطلب تحديث
         التطبيق إلى إصدار أدنى مدعوم لمواصلة استخدامه.
       </P>
+
+      <H2>13. بيانات المنشأة</H2>
+      <LegalIdentity />
 
       {/* English section */}
       <details
@@ -187,9 +213,13 @@ export default function TermsOfService() {
             fontFamily: "'Segoe UI', -apple-system, sans-serif",
           }}
         >
-          <h3 style={{ color: '#f8fafc', fontSize: '1.25rem' }}>Terms of Service — Fluentia Academy</h3>
+          <h3 style={{ color: '#f8fafc', fontSize: '1.25rem' }}>Terms &amp; Conditions — Fluentia Academy</h3>
           <p>
-            <strong>Effective:</strong> March 23, 2026 · <strong>Updated:</strong> November 12, 2026
+            <strong>Effective:</strong> {effective.en} · <strong>Last updated:</strong> {updated.en}
+          </p>
+          <p>
+            Fluentia Academy is operated by {LEGAL.nameEn} ({LEGAL.nameAr}), CR / Unified National No. {LEGAL.cr},{' '}
+            {LEGAL.addressEn}.
           </p>
           <p>
             By subscribing to Fluentia Academy you agree to these terms. The service provides online
@@ -197,8 +227,12 @@ export default function TermsOfService() {
             totalling 8 training hours per month based on your chosen tier.
           </p>
           <p>
-            <strong>Payment:</strong> monthly in advance, in Saudi Riyals (SAR). No long-term
-            commitment; cancel at the end of any month.
+            <strong>Payment:</strong> monthly in advance, in Saudi Riyals (SAR); the subscription month starts on the
+            payment date or the agreed start date. Subscriptions <strong>renew automatically every month</strong> on the
+            card you saved with your consent, until you cancel. Payments are processed by {LEGAL.processorEn} (mada, Visa,
+            Mastercard, Apple Pay); we do not store card details. No long-term commitment: cancel renewal at any time and
+            keep access until the end of the paid month. Renewal, failed payments, cancellation and refunds are set out in
+            the <a href="/subscription-policy" style={{ color: '#38bdf8' }}>Subscription, Cancellation &amp; Refund Policy</a>.
           </p>
           <p>
             <strong>Conduct:</strong> respect trainers and peers, attend on time, do not record or
@@ -209,27 +243,32 @@ export default function TermsOfService() {
             Fluentia Academy and for personal learning use only.
           </p>
           <p>
-            <strong>Termination:</strong> we may terminate accounts that violate these terms.{' '}
+            <strong>Termination:</strong> we may terminate accounts that violate these terms; the unused portion is then
+            refunded pro rata. Voluntary cancellation by you is covered by the Subscription Policy.{' '}
             <strong>No guarantee</strong> of specific IELTS band or CEFR level is made — outcomes
             depend on your commitment and practice.
           </p>
           <p>
             <strong>Liability:</strong> capped at the current month's subscription value.{' '}
-            <strong>Governing law:</strong> Saudi Arabia; disputes heard in Riyadh courts.
+            <strong>Governing law:</strong> Saudi Arabia; disputes are heard by the competent courts of the Kingdom
+            of Saudi Arabia.
           </p>
           <p>
             <strong>Apps:</strong> the academy offers native apps for Mac, iPhone and iPad alongside the web
             platform; all are front doors to the same account under these terms and the privacy policy. The
-            apps sell nothing and contain no payment flow; subscriptions are handled with the academy team.
+            apps sell nothing and contain no payment flow; subscriptions and renewals are handled outside them.
             You can delete your account from the app's Settings at any time (privacy policy, section 14), and
             we may require an update to a minimum supported version to keep using an app.
           </p>
           <p>
             Contact:{' '}
-            <a href="mailto:fluentia.sa@gmail.com" style={{ color: '#38bdf8' }}>
-              fluentia.sa@gmail.com
-            </a>
+            <a href={`mailto:${LEGAL.email}`} style={{ color: '#38bdf8' }}>
+              {LEGAL.email}
+            </a>{' '}
+            · WhatsApp {LEGAL.whatsapp} · complaints and suggestions:{' '}
+            <a href="/complaints" style={{ color: '#38bdf8' }}>/complaints</a>
           </p>
+          <LegalIdentity en />
         </div>
       </details>
     </LegalLayout>

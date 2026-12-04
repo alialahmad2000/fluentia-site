@@ -3,6 +3,8 @@ import { PRICING, FAQ as SITE_FAQ } from "../landing-v2/content";
 import { TICKER, TRY, LEVELS, FIT, PACKAGES, APP, FAQ, FOOTER_V2, CTA, DEF } from "./copy";
 import { buildWhatsAppUrl } from "../../lib/whatsapp";
 import { Mark } from "./Footage";
+import LegalFooter from "../../components/LegalFooter";
+import { linkCancel, AutoRenewNote } from "../../components/CancelLink";
 
 /**
  * /preview v2 (2026-11-29): the chapters the live homepage carried and the first
@@ -411,7 +413,7 @@ export function Packages() {
         <p className="cv-lede">{PACKAGES.sub}</p>
         <ul className="cv-pk-trust">
           {trust.map((t) => (
-            <li key={t}>{t}</li>
+            <li key={t}>{linkCancel(t)}</li>
           ))}
         </ul>
 
@@ -475,6 +477,7 @@ export function Packages() {
             </Book>
           </article>
         )}
+        <AutoRenewNote className="cv-pk-help" />
         <p className="cv-pk-help">{PACKAGES.help}</p>
       </div>
     </section>
@@ -602,6 +605,7 @@ export function FooterV2() {
           </ul>
         </div>
       </div>
+      <LegalFooter style={{ marginTop: 32 }} />
     </footer>
   );
 }

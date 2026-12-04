@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useSpring, AnimatePresence } from "framer-motion";
 import { HERO } from "../landing-v2/content";
 import BrandMark from "../../components/BrandMark";
+import { linkCancel } from "../../components/CancelLink";
 
 const FINE_POINTER = () =>
   typeof window !== "undefined" &&
@@ -86,7 +87,7 @@ export function MobileCtaBar() {
               محادثة أولى مجانية
             </div>
             <div style={{ fontSize: "0.72rem", color: "var(--v1-t-faint)", marginTop: 2, whiteSpace: "nowrap" }}>
-              بدون التزام · إلغاء بأي وقت
+              بدون التزام · {linkCancel("إلغاء بأي وقت")}
             </div>
           </div>
           <button

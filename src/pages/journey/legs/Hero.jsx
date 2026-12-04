@@ -9,6 +9,7 @@ import * as gl from "../gl/manager";
 import { shared } from "../core/shared";
 import globeDesk from "../stills/globe-d.webp";
 import globePhone from "../stills/globe-m.webp";
+import { linkCancel } from "../../../components/CancelLink";
 
 /**
  * Leg 1 — the night globe, and 1→2 — the fall (0.9 screens).
@@ -281,7 +282,7 @@ export default function Hero() {
                 {CTA_LABEL}
                 <span aria-hidden="true">←</span>
               </button>
-              <p className="jn-trust">{TRUST_LINE}</p>
+              <p className="jn-trust">{linkCancel(TRUST_LINE)}</p>
             </div>
           </div>
         </div>

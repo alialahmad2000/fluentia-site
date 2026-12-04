@@ -4,6 +4,7 @@ import Seo from "../../components/Seo";
 import SiteHeader from "../../components/SiteHeader";
 import { Container, EyebrowLabel, Reveal } from "../../components/landing";
 import { ARTICLES } from "../../content/articles";
+import LegalFooter from "../../components/LegalFooter";
 
 const SITE = "https://fluentia.academy";
 
@@ -167,6 +168,7 @@ export default function ArticlesIndex() {
           ))}
         </div>
       </Container>
+      <footer style={{ padding: '28px 20px 36px', borderTop: '1px solid rgba(148,163,184,.18)', color: '#94a3b8' }}><LegalFooter /></footer>
     </div>
   );
 }

@@ -1,6 +1,8 @@
 import React from 'react';
 import Seo from "../components/Seo";
 import LegalLayout from './_shared/LegalLayout';
+import { Dates, LegalIdentity } from './_shared/legalText';
+import { LEGAL, LEGAL_DATES } from '../content/legal';
 
 const H1 = (props) => (
   <h1
@@ -55,15 +57,20 @@ const Ul = (props) => (
 );
 
 export default function PrivacyPolicy() {
+  const effective = LEGAL_DATES.privacyEffective;
+  const updated = LEGAL_DATES.privacyUpdated;
   return (
-    <LegalLayout updated={{ iso: '2026-11-14', display: '14 نوفمبر 2026' }}>
+    <LegalLayout>
       <Seo path="/privacy" />
 
       <H1>سياسة الخصوصية</H1>
-      <div style={{ fontSize: '0.875rem', color: '#7e8a9a', marginBottom: '2rem' }}>
-        تاريخ السريان: <time dateTime="2026-03-23">23 مارس 2026</time> · آخر تحديث:{' '}
-        <time dateTime="2026-11-14">14 نوفمبر 2026</time>
-      </div>
+      <Dates effective={effective} updated={updated} />
+
+      <P>
+        المسؤول عن بياناتك: {LEGAL.nameAr} ({LEGAL.brandAr})، {LEGAL.crLabelAr} <span dir="ltr">{LEGAL.cr}</span>،{' '}
+        {LEGAL.addressAr}. بيانات المنشأة كاملة في{' '}
+        <a href="#legal-identity" style={{ color: '#38bdf8', textDecoration: 'none' }}>آخر الصفحة</a>.
+      </P>
 
       <H2>1. مقدمة</H2>
       <P>
@@ -87,7 +94,9 @@ export default function PrivacyPolicy() {
           <strong>تسجيلات صوتية:</strong> عند إرسالك تسجيلات تدريب داخل منصة LMS فقط، وبإذنك الصريح. لا نسجّل كلاساتك الحية إلا بإخطار مسبق.
         </li>
         <li>
-          <strong>بيانات الدفع:</strong> لا نخزن بيانات البطاقات لدينا — تُعالج مباشرةً عبر مزوّدي الدفع الآمنين.
+          <strong>بيانات الدفع:</strong> تُدخل بيانات بطاقتك في نموذج الدفع الخاص ببوابة {LEGAL.processorAr}، ولا
+          تمر على خوادمنا ولا نخزّنها. نحتفظ فقط برمز الدفع (Token) الذي تصدره مُيسر وآخر 4 أرقام من البطاقة، لتجديد
+          الاشتراك وإصدار الإيصالات، مع سجل المبالغ وتواريخها.
         </li>
       </Ul>
 
@@ -105,6 +114,11 @@ export default function PrivacyPolicy() {
         نشارك بياناتك مع مزوّدي خدمات موثوقين فقط، وبالحد الأدنى اللازم لتشغيل الخدمة:
       </P>
       <Ul>
+        <li>
+          <strong>مُيسر (Moyasar)</strong> — بوابة الدفع المرخّصة من البنك المركزي السعودي: معالجة الدفعات والتجديد
+          الشهري وحفظ البطاقة بالترميز. تستلم بيانات البطاقة مباشرةً منك، ونستلم منها رمز الدفع وآخر 4 أرقام ونتيجة
+          العملية فقط.
+        </li>
         <li>
           <strong>Google Workspace</strong> — البريد الإلكتروني وتقويم الحصص.
         </li>
@@ -159,8 +173,8 @@ export default function PrivacyPolicy() {
       </Ul>
       <P>
         لممارسة أيٍّ من هذه الحقوق، راسلنا على{' '}
-        <a href="mailto:fluentia.sa@gmail.com" style={{ color: '#38bdf8', textDecoration: 'none' }}>
-          fluentia.sa@gmail.com
+        <a href={`mailto:${LEGAL.email}`} style={{ color: '#38bdf8', textDecoration: 'none' }}>
+          {LEGAL.email}
         </a>{' '}
         وسنرد خلال 30 يوماً.
       </P>
@@ -220,8 +234,8 @@ export default function PrivacyPolicy() {
       <H2>11. التواصل</H2>
       <P>
         لأي استفسار حول الخصوصية أو بياناتك، راسلنا:{' '}
-        <a href="mailto:fluentia.sa@gmail.com" style={{ color: '#38bdf8', textDecoration: 'none' }}>
-          fluentia.sa@gmail.com
+        <a href={`mailto:${LEGAL.email}`} style={{ color: '#38bdf8', textDecoration: 'none' }}>
+          {LEGAL.email}
         </a>
       </P>
 
@@ -266,7 +280,7 @@ export default function PrivacyPolicy() {
           الاصطناعي لإعطائك ملاحظات. لا تسجيل في الخلفية.
         </li>
       </Ul>
-      <P>لا تحتوي التطبيقات على أي عملية شراء؛ الاشتراك يُدار مع فريق الأكاديمية خارجها.</P>
+      <P>لا تحتوي التطبيقات على أي عملية شراء؛ الاشتراك وتجديده يُداران خارجها.</P>
 
       <H2 id="deletion">14. حذف الحساب من داخل التطبيق</H2>
       <P>
@@ -274,6 +288,9 @@ export default function PrivacyPolicy() {
         الأجهزة، ويُغلق الحساب نهائيًا خلال 30 يومًا: تُحذف بيانات التواصل والتعريف، ويُحتفظ بالسجل التعليمي مجهول
         الهوية وبالمستندات المالية المطلوبة نظامًا (المادة 8). خلال الثلاثين يومًا يمكنك التراجع بمراسلة فريق الدعم.
       </P>
+
+      <H2>15. بيانات المنشأة</H2>
+      <LegalIdentity />
 
       {/* English section */}
       <details
@@ -300,7 +317,11 @@ export default function PrivacyPolicy() {
         >
           <h3 style={{ color: '#f8fafc', fontSize: '1.25rem' }}>Privacy Policy — Fluentia Academy</h3>
           <p>
-            <strong>Effective:</strong> March 23, 2026 · <strong>Updated:</strong> November 14, 2026
+            <strong>Effective:</strong> {effective.en} · <strong>Last updated:</strong> {updated.en}
+          </p>
+          <p>
+            Data controller: {LEGAL.nameEn} ({LEGAL.nameAr}), trading as {LEGAL.brandEn}, CR / Unified National No.{' '}
+            {LEGAL.cr}, {LEGAL.addressEn}.
           </p>
           <p>
             Fluentia Academy ("we", "us") respects your privacy. This policy explains what personal
@@ -310,14 +331,17 @@ export default function PrivacyPolicy() {
             <strong>Data we collect:</strong> name, email, phone, language level and goals,
             performance notes, voice recordings (LMS only, with consent), site analytics (GA4,
             TikTok Pixel, OpenAI Ads — only after you accept them in the consent banner; before that GA4 gets
-            cookieless, anonymous pings only). We do not store payment card data.
+            cookieless, anonymous pings only). <strong>Payments:</strong> you enter your card details on the payment form
+            of {LEGAL.processorEn}; they never pass through or stay on our servers. We keep only the payment token
+            Moyasar issues and the card's last 4 digits (for renewals and receipts), plus the amounts and dates paid.
           </p>
           <p>
             <strong>How we use it:</strong> to deliver lessons, communicate with you, improve our
             curriculum, and (with your consent) run targeted ads.
           </p>
           <p>
-            <strong>We share data with:</strong> Google Workspace, Supabase, Cloudflare, ElevenLabs,
+            <strong>We share data with:</strong> Moyasar (SAMA-licensed payment gateway: payments, monthly renewals
+            and tokenized card storage), Google Workspace, Supabase, Cloudflare, ElevenLabs,
             Anthropic (the LMS assistant and the «مستشار طلاقة» admissions chat on this site), Resend,
             Google Ads, TikTok Ads (with marketing consent only; a one-way SHA-256 hash of the phone
             and email you submit is used to match the ad that brought you), OpenAI Ads (ChatGPT ad
@@ -326,8 +350,8 @@ export default function PrivacyPolicy() {
           <p>
             <strong>Your rights (aligned with Saudi PDPL):</strong> access, correct, delete, object,
             withdraw consent, data portability. Email{' '}
-            <a href="mailto:fluentia.sa@gmail.com" style={{ color: '#38bdf8' }}>
-              fluentia.sa@gmail.com
+            <a href={`mailto:${LEGAL.email}`} style={{ color: '#38bdf8' }}>
+              {LEGAL.email}
             </a>{' '}
             to exercise any right.
           </p>
@@ -355,7 +379,7 @@ export default function PrivacyPolicy() {
             the people in that conversation and the academy staff who follow your learning; there are no public posts
             and no way to find other users. Film scenes play inside the app in YouTube's official embedded player, so Google receives the IP address,
             device type and the clip being played; no persistent identifiers and nothing linked to advertising. The microphone is used only when you tap record in a speaking
-            exercise. The apps sell nothing; subscriptions are handled with the academy team outside them.
+            exercise. The apps sell nothing; subscriptions and renewals are handled outside them.
           </p>
           <p>
             <strong>Account deletion:</strong> request it from the app's Settings (Account → Delete account)
@@ -365,6 +389,7 @@ export default function PrivacyPolicy() {
             by contacting support.
           </p>
           <p>Governing law: Kingdom of Saudi Arabia (PDPL, Royal Decree No. M/19).</p>
+          <LegalIdentity en />
         </div>
       </details>
     </LegalLayout>

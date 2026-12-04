@@ -12,6 +12,7 @@ import Starfield from '../next/Starfield';
 import { detectTier, tierConfig } from '../next/perf';
 import { buildWhatsAppUrl, WA_MESSAGES } from '../../lib/whatsapp';
 import './advisor.css';
+import { LegalLine } from "../../components/LegalFooter";
 
 /* «مستشار طلاقة» — fluentia.academy/start.
  *
@@ -340,6 +341,13 @@ export default function AdvisorChat() {
           <Link to="/start/form">تفضّل تعبّي نموذج؟</Link>
           <span aria-hidden="true">·</span>
           <Link to="/privacy">الخصوصية</Link>
+          <span aria-hidden="true">·</span>
+          <Link to="/terms">الشروط</Link>
+          <span aria-hidden="true">·</span>
+          <Link to="/subscription-policy">الاشتراك والاسترداد</Link>
+          <span aria-hidden="true">·</span>
+          <Link to="/complaints">الشكاوى</Link>
+          <LegalLine style={{ width: '100%', flexBasis: '100%', fontSize: 11, marginTop: 4 }} />
         </footer>
       </main>
     </div>

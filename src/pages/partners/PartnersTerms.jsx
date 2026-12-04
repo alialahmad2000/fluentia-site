@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import Seo from '../../components/Seo'
+import LegalFooter from "../../components/LegalFooter";
 
 export default function PartnersTerms() {
   return (
@@ -96,6 +97,7 @@ export default function PartnersTerms() {
           </Link>
         </div>
       </div>
+      <footer style={{ padding: '28px 20px 36px', borderTop: '1px solid rgba(148,163,184,.18)', color: '#94a3b8' }}><LegalFooter /></footer>
     </div>
   )
 }

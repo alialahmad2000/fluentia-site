@@ -6,6 +6,7 @@ import { rememberInviteRef } from "../../utils/affiliateTracking";
 import { fireLeadTracking, stripPhone, toLocalPhone, toAsciiDigits } from "../../lib/leads/submitLead";
 import { buildWhatsAppUrl } from "../../lib/whatsapp";
 import "./invite.css";
+import LegalFooter from "../../components/LegalFooter";
 
 /**
  * v1.4 P8 — fluentia.academy/i/<code>, a personal invite link.
@@ -224,7 +225,10 @@ export default function InvitePage() {
           <a className="inv-btn" href={APP_STORE} target="_blank" rel="noopener noreferrer">{t.app}</a>
         </section>
 
-        <footer className="inv-foot"><a href={en ? "/en" : "/"}>{t.home}</a></footer>
+        <footer className="inv-foot">
+          <a href={en ? "/en" : "/"}>{t.home}</a>
+          <LegalFooter en={en} style={{ width: '100%', flexBasis: '100%', marginTop: 18 }} />
+        </footer>
       </div>
     </main>
   );

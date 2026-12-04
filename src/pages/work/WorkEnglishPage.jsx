@@ -10,6 +10,7 @@ import { workPageSeo, SITE } from "../../content/seo";
 import { useTrialHref } from "../../lib/trialLink";
 import { track } from "../../lib/track";
 import "./work.css";
+import LegalFooter from "../../components/LegalFooter";
 
 /* ============================================================================
  * /work-english/:slug — one field's work-English glossary.
@@ -280,7 +281,10 @@ export default function WorkEnglishPage() {
           </ul>
         </section>
 
-        <footer className="we-foot">أكاديمية طلاقة · آخر تحديث {page.dateModified}</footer>
+        <footer className="we-foot">
+          أكاديمية طلاقة · آخر تحديث {page.dateModified}
+          <LegalFooter style={{ width: '100%', flexBasis: '100%', marginTop: 18 }} />
+        </footer>
       </main>
     </div>
   );

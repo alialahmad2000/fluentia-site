@@ -1,6 +1,7 @@
 import { Container, Reveal, PrimaryCTA, SecondaryCTA } from "../../components/landing";
 import { HERO } from "./content";
 import LMSMockup from "./LMSMockup";
+import { linkCancel } from "../../components/CancelLink";
 
 export default function HeroSection() {
   return (
@@ -132,7 +133,7 @@ export default function HeroSection() {
                     }}
                   >
                     <CheckDot />
-                    {t}
+                    {linkCancel(t)}
                   </div>
                 ))}
               </div>

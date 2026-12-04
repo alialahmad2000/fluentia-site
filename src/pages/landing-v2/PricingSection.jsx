@@ -1,5 +1,6 @@
 import { Container, EyebrowLabel, Reveal, PrimaryCTA, SecondaryCTA } from "../../components/landing";
 import { PRICING, REGISTRATION, getRegistrationStatus } from "./content";
+import { linkCancel, AutoRenewNote } from "../../components/CancelLink";
 
 // ── Anchored-pricing bits — retired 2026-09-14 ─────────────────────────────
 // The struck-through "before" price and the «وفّر» line are no longer shown
@@ -94,7 +95,8 @@ export default function PricingSection() {
                 letterSpacing: "0.04em",
               }}
             >
-              ✓ {PRICING.trust}
+              ✓ {linkCancel(PRICING.trust)}
+              <AutoRenewNote style={{ margin: "8px 0 0", fontWeight: 400, letterSpacing: 0, color: "var(--lp-text-muted)" }} />
             </div>
           </div>
         </Reveal>

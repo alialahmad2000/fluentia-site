@@ -308,8 +308,8 @@ export default function AboutPage() {
         >
           واتساب: <bdi dir="ltr">+966 55 866 9974</bdi>
         </a>
-        <a href="mailto:fluentia.sa@gmail.com" style={{ ...contactLink }}>
-          البريد الإلكتروني: <bdi dir="ltr">fluentia.sa@gmail.com</bdi>
+        <a href="mailto:hi@fluentia.academy" style={{ ...contactLink }}>
+          البريد الإلكتروني: <bdi dir="ltr">hi@fluentia.academy</bdi>
         </a>
       </div>
 
@@ -360,8 +360,8 @@ export default function AboutPage() {
           <p>
             Founded in 2021. Based in Saudi Arabia. All sessions conducted online via Google Meet.
             Contact:{' '}
-            <a href="mailto:fluentia.sa@gmail.com" style={{ color: '#38bdf8', display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}>
-              fluentia.sa@gmail.com
+            <a href="mailto:hi@fluentia.academy" style={{ color: '#38bdf8', display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}>
+              hi@fluentia.academy
             </a>
             .
           </p>

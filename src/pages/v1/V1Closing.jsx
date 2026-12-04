@@ -5,6 +5,8 @@ import { STORIES, FAQ, FOUNDER, FINAL_CTA, FOOTER, NAV } from "../landing-v2/con
 import { Reveal, staggerParent, staggerItem, EASE, SPRING_SMOOTH } from "./motion";
 import { Magnetic } from "./V1Interactive";
 import BrandMark from "../../components/BrandMark";
+import { LegalStyles, LegalLine, PaymentBadges } from "../../components/LegalFooter";
+import { LEGAL_LINKS } from "../../content/legal";
 import HomePicture from "../v5/HomePicture";
 import { useCta } from "./ctaContext";
 
@@ -290,17 +292,6 @@ export function V1FinalCTA({ data = FINAL_CTA } = {}) {
 /* ────────────────────────────────────────────────────────────
  * Footer
  * ──────────────────────────────────────────────────────────── */
-/** «معهد الطلاقة والمعرفة · الرقم الوطني الموحد … · …» — each part shows only when it is filled. */
-function LegalLine() {
-  const l = FOOTER.legal;
-  if (!l || !l.name) return null;
-  const parts = [l.name, l.cr ? `${l.crLabel} ${l.cr}` : null, l.place || null].filter(Boolean);
-  return (
-    <span style={{ fontSize: "0.74rem", color: "var(--v1-t-faint)" }} className="v1-num">
-      {parts.join(" · ")}
-    </span>
-  );
-}
 
 export function V1Footer() {
   const cta = useCta();
@@ -368,16 +359,23 @@ export function V1Footer() {
           )}
         </div>
 
-        <div style={{ marginTop: 52, paddingTop: 26, borderTop: "1px solid var(--v1-line)", display: "flex", justifyContent: "space-between", gap: 14, flexWrap: "wrap", alignItems: "center" }}>
-          <span style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-            <span style={{ fontSize: "0.78rem", color: "var(--v1-t-faint)" }} className="v1-num">{FOOTER.copyright}</span>
-            <LegalLine />
-          </span>
-          <span style={{ display: "flex", gap: 20 }}>
-            <a href="/privacy" className="v1-flink" style={{ fontSize: "0.78rem", color: "var(--v1-t-faint)", textDecoration: "none" }}>الخصوصية</a>
-            <a href="/terms" className="v1-flink" style={{ fontSize: "0.78rem", color: "var(--v1-t-faint)", textDecoration: "none" }}>الشروط</a>
-            <a href="/careers" className="v1-flink" style={{ fontSize: "0.78rem", color: "var(--v1-t-faint)", textDecoration: "none" }}>انضم لفريقنا</a>
-          </span>
+        {/* Legal row — entity + CR + address, the four policies, accepted payment methods
+            (Moyasar activation + Ministry of Commerce). Facts: src/content/legal.js. */}
+        <div style={{ marginTop: 52, paddingTop: 26, borderTop: "1px solid var(--v1-line)", display: "flex", flexDirection: "column", gap: 14, color: "var(--v1-t-faint)" }}>
+          <LegalStyles />
+          <div style={{ display: "flex", justifyContent: "space-between", gap: "8px 20px", flexWrap: "wrap", alignItems: "center" }}>
+            <span style={{ fontSize: "0.78rem" }} className="v1-num">{FOOTER.copyright}</span>
+            <span style={{ display: "flex", gap: "0 20px", flexWrap: "wrap" }}>
+              {LEGAL_LINKS.map((l) => (
+                <a key={l.href} href={l.href} className="v1-flink" style={{ fontSize: "0.78rem", color: "var(--v1-t-faint)", textDecoration: "none" }}>{l.ar}</a>
+              ))}
+              <a href="/careers" className="v1-flink" style={{ fontSize: "0.78rem", color: "var(--v1-t-faint)", textDecoration: "none" }}>انضم لفريقنا</a>
+            </span>
+          </div>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: "10px 20px", flexWrap: "wrap", alignItems: "center" }}>
+            <LegalLine className="v1-num" style={{ fontSize: "0.78rem", opacity: 1, maxWidth: "none" }} />
+            <PaymentBadges style={{ justifyContent: "flex-start" }} />
+          </div>
         </div>
       </div>
       <style>{`

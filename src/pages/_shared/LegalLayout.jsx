@@ -1,9 +1,12 @@
 import React from 'react';
 import SiteHeader from '../../components/SiteHeader';
+import LegalFooter from '../../components/LegalFooter';
 
 /**
  * Shared layout for legal/info pages (Privacy, Terms, About).
  * Dark theme; 17px body; Tajawal font; max-width reading column.
+ * Ends with the shared legal block (entity + CR, policy links, payment methods).
+ * `updated` is optional: the policy pages print their one date under the H1.
  */
 export default function LegalLayout({ children, updated, src = 'legal' }) {
   return (
@@ -51,6 +54,7 @@ export default function LegalLayout({ children, updated, src = 'legal' }) {
           )}
           <span>© 2026 أكاديمية طلاقة</span>
         </div>
+        <LegalFooter style={{ marginTop: '1.5rem', color: '#94a3b8' }} />
       </main>
     </div>
   );

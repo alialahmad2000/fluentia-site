@@ -9,6 +9,7 @@ import { SITE } from "../../content/seo";
 import { useTrialHref } from "../../lib/trialLink";
 import { track } from "../../lib/track";
 import "./work.css";
+import LegalFooter from "../../components/LegalFooter";
 
 /* /work-english — the hub of the work-English cluster: every field glossary and
  * the work guides (interview, formal email, CV, work phrases). Internal links
@@ -117,7 +118,10 @@ export default function WorkEnglishHub() {
           </div>
         </aside>
 
-        <footer className="we-foot">أكاديمية طلاقة</footer>
+        <footer className="we-foot">
+          أكاديمية طلاقة
+          <LegalFooter style={{ width: '100%', flexBasis: '100%', marginTop: 18 }} />
+        </footer>
       </main>
     </div>
   );

@@ -1,5 +1,6 @@
 import { Container } from "../../components/landing";
 import { NAV, FOOTER } from "./content";
+import LegalFooter from "../../components/LegalFooter";
 
 export default function LandingFooter() {
   return (
@@ -165,6 +166,7 @@ export default function LandingFooter() {
           >
             {FOOTER.copyright}
           </div>
+          <LegalFooter style={{ marginTop: 18, color: "var(--lp-text-faint)" }} />
         </div>
       </Container>
 

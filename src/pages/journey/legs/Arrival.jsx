@@ -6,6 +6,7 @@ import { CTA_LABEL, TITLES, TRUST_LINE } from "../copy";
 import { useStage, win, ease, lerp } from "../core/stage";
 import { vh, vw } from "../core/viewport";
 import { claim, strokeVoice, wave, SKY } from "../core/voice";
+import { linkCancel } from "../../../components/CancelLink";
 
 /**
  * Leg 7 — arrival. The sea's pulse stays where it was — centre, 58% down —
@@ -121,7 +122,7 @@ export default function Arrival() {
               {CTA_LABEL}
               <span aria-hidden="true">←</span>
             </button>
-            <p className="jn-trust">{TRUST_LINE}</p>
+            <p className="jn-trust">{linkCancel(TRUST_LINE)}</p>
           </div>
         </div>
       </div>

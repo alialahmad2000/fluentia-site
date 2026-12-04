@@ -5,6 +5,7 @@ import { getSource } from '../utils/tracking';
 import { fireLeadTracking, stripPhone, toLocalPhone, getUTM, buildWAMessage } from '../lib/leads/submitLead';
 import { buildWhatsAppUrl } from '../lib/whatsapp';
 import { trackOpenAILead } from '../lib/openaiPixel';
+import LegalFooter from "../components/LegalFooter";
 
 /* ═══════════════════════════════════════════════════════════════
    DESIGN TOKENS (shared with future main landing redesign)
@@ -1046,6 +1047,7 @@ export default function StartPage() {
           <a href="https://www.instagram.com/fluentia__" target="_blank" rel="noreferrer" style={footerLinkStyle}>انستجرام</a>
           <a href="#wa" onClick={(e) => { e.preventDefault(); handleFloatingWA(); }} style={footerLinkStyle}>واتساب</a>
         </div>
+        <LegalFooter style={{ marginTop: 16, color: T.muted }} />
       </footer>
 
       {/* FLOATING WA BUTTON — hidden when hero form in viewport */}

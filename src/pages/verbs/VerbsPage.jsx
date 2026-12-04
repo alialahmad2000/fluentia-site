@@ -11,6 +11,7 @@ import { KEYS, normalize, onPlaying, playVerb, readJson, writeJson } from "./lib
 import { IconSprite, ListHead, Mixed, VerbRow } from "./VerbList";
 import Practice from "./Practice";
 import VERBS_CSS from "./verbs.css?inline";
+import LegalFooter from "../../components/LegalFooter";
 
 /**
  * /verbs — «الأفعال الشاذة», Fluentia's first free public tool.
@@ -424,6 +425,7 @@ export default function VerbsPage() {
           <a href="/articles">مقالات</a>
         </nav>
         <p className="vb-foot-note">أداة مجانية من أكاديمية طلاقة. النطق مولّد آلياً بصوت أمريكي.</p>
+        <LegalFooter style={{ width: '100%', flexBasis: '100%', marginTop: 18 }} />
       </footer>
 
       <StickyCta />

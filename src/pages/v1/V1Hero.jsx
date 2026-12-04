@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { HERO, MOCKUP, TRUSTED_BY } from "../landing-v2/content";
 import { EASE } from "./motion";
 import { Magnetic } from "./V1Interactive";
+import { linkCancel } from "../../components/CancelLink";
 
 /**
  * V1Hero — the cinematic opening.
@@ -132,7 +133,7 @@ export default function V1Hero() {
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden>
                 <path d="M5 13l4 4L19 7" stroke="var(--v1-azure)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              <span className="v1-num" style={{ fontWeight: 400 }}>{t}</span>
+              <span className="v1-num" style={{ fontWeight: 400 }}>{linkCancel(t)}</span>
             </span>
           ))}
         </motion.div>

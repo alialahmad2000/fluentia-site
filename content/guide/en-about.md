@@ -8,7 +8,7 @@ h1: Fluentia Academy (أكاديمية طلاقة) — Online English Academy in
 crumb: About Fluentia (English)
 summary: Saudi online English academy for adults. Live Google Meet classes, groups of up to 7 or 1:1, five monthly packages from SAR 500.
 datePublished: 2026-10-27
-dateModified: 2026-10-27
+dateModified: 2026-12-04
 related: about, pricing, faq
 cta: home
 howto: false
@@ -66,17 +66,19 @@ The academic mentor in the intensive programme is usually a native English speak
 
 ## What are the payment and cancellation rules?
 
-- Payment is monthly, in advance, at the start of each Gregorian month.
+- Payment is monthly, in advance; the subscription month starts on the payment date.
+- Subscriptions renew automatically every month on the saved card; renewal can be cancelled at any time.
 - Prices are in SAR and include everything in the chosen package.
-- No long-term commitment: a subscription can stop at the end of any month.
-- Cancel any time: the next month is not charged; the current month counts.
-- Package changes (up or down) take effect at the start of the next month; no mid-month price change.
-- The academy does not store card data; payments are processed by payment providers.
-- The apps contain no payments; subscriptions are handled with the academy team.
+- No long-term commitment and no cancellation fee: cancelling stops the next renewal, and access continues to the end of the paid month.
+- Amounts paid for a month that has already started are non-refundable (duplicate or erroneous charges are refunded in full).
+- Package changes (up or down) take effect from the next renewal date; no mid-month price change.
+- Payment methods: mada, Visa, Mastercard and Apple Pay, processed by Moyasar (licensed by the Saudi Central Bank). The academy does not store card data.
+- The apps contain no payments.
 - No guarantee of a specific level or IELTS band: results depend on the learner's commitment and practice.
-- The terms are governed by Saudi law, with the Riyadh courts having jurisdiction.
+- The terms are governed by Saudi law; disputes go to the competent courts of the Kingdom of Saudi Arabia.
+- Operator: attalaqah walmaarifah Institute, CR / Unified National No. 7052299927, Al Mabuth Dist., Madinah 42362, Saudi Arabia.
 
-Full text (Arabic): [terms of use](/terms) and [privacy policy](/privacy).
+Full text (Arabic with an English version): [Subscription, Cancellation & Refund Policy](/subscription-policy), [Terms & Conditions](/terms), [Privacy Policy](/privacy) and [Complaints & Suggestions](/complaints).
 
 ## How do you start at Fluentia Academy?
 
@@ -113,8 +115,7 @@ Tools include instant AI assessment of pronunciation and writing; spaced repetit
 | Channel | Address |
 |---|---|
 | WhatsApp / phone | +966 55 866 9974 |
-| Email (website) | hi@fluentia.academy |
-| Email (terms, about page) | fluentia.sa@gmail.com |
+| Email | hi@fluentia.academy |
 | TikTok | tiktok.com/@fluentia_ |
 | Instagram | instagram.com/fluentia__ |
 
