@@ -204,3 +204,13 @@ commit;
 ```
 - Ship that as a new migration file, e.g. `<ts>_drop_trainers_public_roster_preview.sql`, through the normal pre-push gates.
 - The original `20261130133253_…` file is already on LMS `main` (`5d9d8275`). Leave it there: history stays truthful, and the drift gate stays green.
+
+
+## v2 «المدار» — 2026-12-04 (after Ali: «التصميم تقليدي خايس جدا»)
+
+The cards and table rows are gone. Every trainer is now a **sun** (solid dawn-gold disc + initial) and their real current
+students **orbit** it as dots, one ring per CEFR level: A1 outside → C1 nearest the sun ("closer to the light = more fluent").
+Labels = level + «طالب/طالبة» (or the masked name if the student opted in; consented dots are gold, the rest cream).
+The system turns once every 150 s with upright labels; dots fly out from the sun on first view; reduced motion = static.
+Desktop: one trainer per row, orbit beside the name, alternating sides. Mobile: orbit, then name and a big gold count.
+Same RPC, same masking, same fail-silent rules; flat only. Screenshots above were replaced with v2.

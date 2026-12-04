@@ -1,21 +1,38 @@
 import { useEffect, useRef, useState } from "react";
-import { countStudents, fmt, freshness, initialOf, loadRoster, seatsLine, yearsLine } from "./rosterData";
+import { fmt, freshness, initialOf, loadRoster, seatsLine, yearsLine } from "./rosterData";
 import "./trainers-live.css";
 
 /**
  * «مدربونا، وطلابهم الآن» — the live trainers section. PREVIEW ONLY (branch preview/trainers-live-section).
  *
- * Every trainer and every row comes from get_public_trainer_roster() (LMS DB, anon, masked in Postgres).
- * No sample data exists anywhere in this file: loading → skeleton, error or nothing public → the whole
- * section is removed (renders null), a trainer with no students → seats line or nothing.
+ * The idea (v2, after Ali: «التصميم تقليدي»): every trainer is a SUN — the homepage's «الفجر» sun —
+ * and their real students ORBIT it. Each ring is a CEFR level: A1 on the outside, C1 closest to the
+ * sun, so "closer to the light = more fluent". Each dot is one real student, labelled with what the
+ * database lets us show (level + «طالب/طالبة», or a masked name if they opted in).
  *
- * Mounted at /preview/trainers (standalone, paper) and inside the real homepage at
- * /preview/home-with-trainers (NextLanding «الفجر», variant="dawn", before «اختر مسارك»).
- * Self-contained tokens (.tl); the dawn variant remaps them to the homepage's colours.
+ * Every trainer and every dot comes from get_public_trainer_roster() (LMS DB, anon, masked in Postgres).
+ * No sample data exists anywhere: loading → skeleton orbit, error or nothing public → the whole section
+ * is removed (null), a trainer with no students → an empty orbit (rings + sun) and the seats line if set.
+ *
+ * Flat only: solid discs and 1px solid rings; no gradient, glow or blur. Motion: dots fly out from the
+ * sun once on first view, then the system turns very slowly (labels stay upright). Reduced motion →
+ * everything static, in place.
  */
 
-const ROWS_VISIBLE = 8;
-/** Counted-noun agreement for a label under a big number: 3–10 take the plural, the rest the singular. */
+/** Rings from the outside in. r = radius as a fraction of the orbit's half-width. */
+const RINGS = [
+  { level: "A1", r: 0.88 },
+  { level: "A2", r: 0.74 },
+  { level: "B1", r: 0.6 },
+  { level: "B2", r: 0.46 },
+  { level: "C1", r: 0.32 },
+];
+const RING_OF = Object.fromEntries(RINGS.map((x) => [x.level, x.r]));
+const LEVEL_RANK = { C2: 6, C1: 5, B2: 4, B1: 3, A2: 2, A1: 1 };
+const MAX_DOTS = 14; // past this the orbit stops being readable; the count stays real («+N»)
+
+const isAnon = (s) => s.display_name === "طالب" || s.display_name === "طالبة";
+/** Counted-noun agreement under a big number: 3–10 plural, the rest singular. */
 const noun = (n, one, few) => (n >= 3 && n <= 10 ? few : one);
 
 function useNow(ms) {
@@ -27,7 +44,7 @@ function useNow(ms) {
   return now;
 }
 
-/** One-time reveal + count-up. No IntersectionObserver or reduced motion → everything is simply shown. */
+/** One-time reveal + count-up. No IntersectionObserver or reduced motion → everything simply shown. */
 function useReveal(ref, ready) {
   useEffect(() => {
     const root = ref.current;
@@ -50,7 +67,7 @@ function useReveal(ref, ready) {
             const to = Number(el.getAttribute("data-count"));
             const t0 = performance.now();
             const step = (t) => {
-              const p = Math.min(1, (t - t0) / 1200);
+              const p = Math.min(1, (t - t0) / 1400);
               el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - p, 3))));
               if (p < 1) requestAnimationFrame(step);
             };
@@ -58,12 +75,11 @@ function useReveal(ref, ready) {
           });
         });
       },
-      { threshold: 0.25, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.3, rootMargin: "0px 0px -6% 0px" },
     );
     root.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
     return () => {
       io.disconnect();
-      // a remount must never leave a counter stuck at 0
       counters.forEach((el) => {
         el.textContent = fmt(el.getAttribute("data-count"));
       });
@@ -73,96 +89,98 @@ function useReveal(ref, ready) {
 
 function LiveStamp({ at }) {
   const now = useNow(20_000);
-  const iso = new Date(at).toISOString();
   return (
-    <p className="tl-live" aria-live="off">
+    <p className="tl-live">
       <span className="tl-dot" aria-hidden="true" />
-      <span>مباشر</span>
+      <span className="tl-live-k">مباشر</span>
       <span className="tl-sep" aria-hidden="true">·</span>
-      <time dateTime={iso} title={new Date(at).toLocaleString("ar-SA-u-ca-gregory-nu-latn")}>
-        {freshness(at, now)}
-      </time>
+      <time dateTime={new Date(at).toISOString()}>{freshness(at, now)}</time>
     </p>
   );
 }
 
-function Totals({ totals }) {
-  if (!totals) return null;
-  const items = [
-    totals.active_students > 0 && { v: totals.active_students, k: `${noun(totals.active_students, "طالب", "طلاب")} يدرسون معنا الآن` },
-    totals.classes_this_month > 0 && { v: totals.classes_this_month, k: `${noun(totals.classes_this_month, "حصة", "حصص")} هذا الشهر` },
-    totals.hours_delivered > 0 && { v: totals.hours_delivered, k: `${noun(totals.hours_delivered, "ساعة", "ساعات")} تدريس سجّلتها المنصة` },
-  ].filter(Boolean);
-  if (!items.length) return null;
-  return (
-    <dl className="tl-totals" data-reveal="">
-      {items.map((it, i) => (
-        <div key={it.k} className="tl-total" style={{ "--i": i }}>
-          <dt>{it.k}</dt>
-          <dd>
-            <bdi data-count={it.v}>{fmt(it.v)}</bdi>
-          </dd>
-        </div>
-      ))}
-    </dl>
-  );
+/** Students → dots: sorted by level (highest first), spread evenly round the circle so none overlap. */
+function placeDots(students) {
+  const list = students
+    .map((s, i) => ({ s, i, rank: LEVEL_RANK[s.level] || 0 }))
+    .sort((a, b) => b.rank - a.rank || a.i - b.i)
+    .slice(0, MAX_DOTS);
+  const n = list.length;
+  return list.map((x, k) => ({
+    ...x.s,
+    key: x.i,
+    // spread over 300° and leave the 12 o'clock band (where the ring labels sit) clear at rest
+    angle: -60 + (300 / n) * (k + 0.5),
+    r: RING_OF[x.s.level] ?? (x.s.level?.startsWith("C") ? 0.32 : 0.88),
+  }));
 }
 
-function Roster({ students }) {
-  const shown = students.slice(0, ROWS_VISIBLE);
-  const more = students.length - shown.length;
+function Orbit({ t, dots }) {
+  const used = new Set(dots.map((d) => d.level));
   return (
-    <ol className="tl-roster">
-      {shown.map((s, i) => (
-        <li key={i} className={`tl-row ${s.display_name === "طالب" || s.display_name === "طالبة" ? "is-anon" : ""}`} style={{ "--i": i }}>
-          <span className="tl-row-n" aria-hidden="true">
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <span className="tl-row-name">{s.display_name}</span>
-          {s.level && (
-            <span className="tl-row-lv">
-              <bdi dir="ltr">{s.level}</bdi>
-              {s.level_name && <span className="tl-row-lvn"> · {s.level_name}</span>}
+    <div className="tl-orbit" aria-hidden="true">
+      {RINGS.map((ring) => (
+        <span key={ring.level} className={`tl-ring${used.has(ring.level) ? " is-used" : ""}`} style={{ "--r": ring.r }}>
+          <span className="tl-ring-k">{ring.level}</span>
+        </span>
+      ))}
+      <span className="tl-sun">
+        {t.photo_url ? <img src={t.photo_url} alt="" width="120" height="120" loading="lazy" decoding="async" /> : <span>{initialOf(t.public_full_name)}</span>}
+      </span>
+      <div className="tl-spin">
+        {dots.map((d, k) => (
+          <span key={d.key} className="tl-node" style={{ "--a": `${d.angle}deg`, "--r": d.r, "--i": k }}>
+            <span className="tl-unspin">
+              <span className={`tl-pin${isAnon(d) ? " is-anon" : ""}`}>
+                <span className="tl-pin-dot" />
+                <span className="tl-pin-tag">
+                  {d.level && <b dir="ltr">{d.level}</b>}
+                  <span>{d.display_name}</span>
+                </span>
+              </span>
             </span>
-          )}
-          {s.package_label && <span className="tl-row-pk">{s.package_label}</span>}
-        </li>
-      ))}
-      {more > 0 && <li className="tl-row tl-row-more" style={{ "--i": shown.length }}>و{countStudents(more)} غيرهم</li>}
-    </ol>
+          </span>
+        ))}
+      </div>
+    </div>
   );
 }
 
-function TrainerCard({ t, index, at }) {
-  const name = t.public_full_name || "";
+function TrainerSystem({ t, index, at }) {
+  const students = t.students || [];
+  const n = t.active_students_count || 0;
+  const dots = placeDots(students);
+  const more = n - dots.length;
   const years = yearsLine(t.years_experience);
   const seats = seatsLine(t.remaining_seats);
   const specialties = (t.specialties || []).filter(Boolean);
-  const n = t.active_students_count || 0;
   const titleId = `tl-t-${index}`;
-  // Zero students and no capacity set → no roster column at all (never filler rows).
-  const solo = n === 0 && !seats;
   return (
-    <article className={`tl-card ${solo ? "is-solo" : ""}`} aria-labelledby={titleId} data-reveal="">
-      <div className="tl-who">
-        <div className="tl-id">
-          {t.photo_url ? (
-            <img className="tl-photo" src={t.photo_url} alt="" width="112" height="112" loading="lazy" decoding="async" />
-          ) : (
-            <span className="tl-mono" aria-hidden="true">
-              {initialOf(name)}
+    <article className="tl-sys" aria-labelledby={titleId} data-reveal="" style={{ "--k": index }}>
+      <Orbit t={t} dots={dots} />
+      {more > 0 && <p className="tl-more">+{fmt(more)}</p>}
+
+      <div className="tl-meta">
+        <h3 id={titleId} className="tl-name">
+          {t.public_full_name}
+        </h3>
+        {(t.nationality || years) && (
+          <p className="tl-facts">
+            {[t.nationality, years].filter(Boolean).join(" · ")}
+          </p>
+        )}
+        {n > 0 && (
+          <div className="tl-count">
+            <span className="tl-count-n">
+              <bdi data-count={n}>{fmt(n)}</bdi>
             </span>
-          )}
-          <div className="tl-id-text">
-            <h3 id={titleId} className="tl-name">
-              {name}
-            </h3>
-            <ul className="tl-facts">
-              {t.nationality && <li>{t.nationality}</li>}
-              {years && <li>{years}</li>}
-            </ul>
+            <span className="tl-count-k">
+              {n === 1 ? "طالب يدرس معه الآن" : n === 2 ? "طالبان يدرسان معه الآن" : n <= 10 ? "طلاب يدرسون معه الآن" : "طالبًا يدرسون معه الآن"}
+              <LiveStamp at={at} />
+            </span>
           </div>
-        </div>
+        )}
+        {seats && <p className={`tl-seats${t.remaining_seats <= 0 ? " is-full" : ""}`}>{seats}</p>}
         {specialties.length > 0 && (
           <ul className="tl-chips" aria-label="التخصصات">
             {specialties.map((s) => (
@@ -173,47 +191,55 @@ function TrainerCard({ t, index, at }) {
         {t.public_bio && <p className="tl-bio">{t.public_bio}</p>}
       </div>
 
-      {!solo && (
-      <div className="tl-class">
-        {n > 0 ? (
-          <>
-            <div className="tl-class-head">
-              <p className="tl-count">
-                <span className="tl-count-n">
-                  <bdi data-count={n}>{fmt(n)}</bdi>
-                </span>
-                <span className="tl-count-k">{n === 1 ? "طالب يدرس الآن" : n === 2 ? "طالبان يدرسان الآن" : n <= 10 ? "طلاب يدرسون الآن" : "طالبًا يدرسون الآن"}</span>
-              </p>
-              <LiveStamp at={at} />
-            </div>
-            <Roster students={t.students || []} />
-          </>
-        ) : null}
-        {seats && <p className={`tl-seats ${t.remaining_seats <= 0 ? "is-full" : ""}`}>{seats}</p>}
-      </div>
+      {/* the orbit is a picture; this is the same roster for screen readers */}
+      {students.length > 0 && (
+        <ul className="tl-sr">
+          {students.map((s, i) => (
+            <li key={i}>{[s.display_name, s.level && `المستوى ${s.level}`, s.package_label].filter(Boolean).join("، ")}</li>
+          ))}
+        </ul>
       )}
     </article>
   );
 }
 
+function Totals({ totals }) {
+  if (!totals) return null;
+  // «حصة هذا الشهر» only once the month has a real number in it: on the 3rd it reads «3» and undersells
+  const items = [
+    totals.active_students > 0 && { v: totals.active_students, k: `${noun(totals.active_students, "طالب", "طلاب")} يدرسون معنا الآن` },
+    totals.hours_delivered > 0 && { v: totals.hours_delivered, k: `${noun(totals.hours_delivered, "ساعة", "ساعات")} تدريس سجّلتها المنصة` },
+    totals.classes_this_month >= 20 && { v: totals.classes_this_month, k: `${noun(totals.classes_this_month, "حصة", "حصص")} هذا الشهر` },
+  ].filter(Boolean);
+  if (!items.length) return null;
+  return (
+    <dl className="tl-totals" data-reveal="">
+      {items.map((it) => (
+        <div key={it.k} className="tl-total">
+          <dd>
+            <bdi data-count={it.v}>{fmt(it.v)}</bdi>
+          </dd>
+          <dt>{it.k}</dt>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 function Skeleton() {
   return (
-    <div className="tl-skel" aria-hidden="true">
+    <div className="tl-systems" aria-hidden="true">
       {[0, 1].map((k) => (
-        <div key={k} className="tl-card tl-card-skel">
-          <div className="tl-who">
-            <div className="tl-id">
-              <span className="tl-mono tl-sk" />
-              <div className="tl-id-text">
-                <span className="tl-sk tl-sk-line" style={{ width: "70%" }} />
-                <span className="tl-sk tl-sk-line" style={{ width: "30%" }} />
-              </div>
-            </div>
-          </div>
-          <div className="tl-class">
-            {[0, 1, 2, 3].map((r) => (
-              <span key={r} className="tl-sk tl-sk-row" />
+        <div key={k} className="tl-sys tl-sys-skel">
+          <div className="tl-orbit">
+            {RINGS.map((ring) => (
+              <span key={ring.level} className="tl-ring" style={{ "--r": ring.r }} />
             ))}
+            <span className="tl-sun" />
+          </div>
+          <div className="tl-meta">
+            <span className="tl-sk" style={{ width: "55%" }} />
+            <span className="tl-sk" style={{ width: "30%" }} />
           </div>
         </div>
       ))}
@@ -222,12 +248,11 @@ function Skeleton() {
 }
 
 /**
- * @param {{ kicker?: import('react').ReactNode, heading?: import('react').ReactNode, variant?: "paper" | "dawn", id?: string, className?: string }} props
+ * @param {{ kicker?: import('react').ReactNode, heading?: import('react').ReactNode, id?: string, className?: string }} props
  *   kicker  — the host page's kicker element; default is a live label.
  *   heading — the host page's own title element (must carry id="tl-title"); default is the section's h2.
- *   variant — "paper" (standalone) or "dawn" (dark, on the «الفجر» homepage).
  */
-export default function TrainersLive({ kicker = null, heading = null, variant = "paper", id = "trainers", className = "" }) {
+export default function TrainersLive({ kicker = null, heading = null, id = "trainers", className = "" }) {
   const [state, setState] = useState({ status: "loading" });
   const ref = useRef(null);
 
@@ -249,22 +274,22 @@ export default function TrainersLive({ kicker = null, heading = null, variant = 
   if (state.status === "error" || (state.status === "ready" && trainers.length === 0)) return null;
 
   return (
-    <section ref={ref} id={id} className={`tl${variant === "dawn" ? " tl--dawn" : ""} ${className}`} dir="rtl" lang="ar" aria-labelledby="tl-title" aria-busy={state.status === "loading"} data-section="trainers">
+    <section ref={ref} id={id} className={`tl ${className}`} dir="rtl" lang="ar" aria-labelledby="tl-title" aria-busy={state.status === "loading"} data-section="trainers">
       <div className="tl-wrap">
         <header className="tl-head" data-reveal="">
           {kicker || (
             <p className="tl-kicker">
               <span className="tl-dot" aria-hidden="true" />
-              <span>الآن، على منصة طلاقة</span>
+              <span>مباشر من منصة طلاقة</span>
             </p>
           )}
           {heading || (
             <h2 id="tl-title" className="tl-title">
-              مدربونا، وطلابهم الآن
+              <span>مدربونا،</span> <span className="tl-title-2">وطلابهم الآن</span>
             </h2>
           )}
           <p className="tl-lede">
-            كل سطر هنا طالب حقيقي يدرس معنا هذا الشهر، والقائمة تجي مباشرة من المنصة. ما يظهر اسم أحد إلا بموافقته، وحتى لو وافق يظهر مخفي.
+            كل نقطة هنا طالب حقيقي يدرس معنا هذا الشهر. وكل ما اقتربت النقطة من المدرّب، كان مستواها أعلى.
           </p>
         </header>
 
@@ -273,13 +298,13 @@ export default function TrainersLive({ kicker = null, heading = null, variant = 
         ) : (
           <>
             <Totals totals={state.data.totals} />
-            <div className="tl-cards">
+            <div className={`tl-systems${trainers.length === 1 ? " is-one" : ""}`}>
               {trainers.map((t, i) => (
-                <TrainerCard key={`${t.public_full_name}-${i}`} t={t} index={i} at={state.at} />
+                <TrainerSystem key={`${t.public_full_name}-${i}`} t={t} index={i} at={state.at} />
               ))}
             </div>
             <p className="tl-foot">
-              اللي يظهر «طالب» أو «طالبة» ما اختار إظهار اسمه — محسوب في العدد، وبدون اسم.
+              الأسماء لا تظهر إلا بموافقة صاحبها، وحتى مع الموافقة تظهر مخفية (مثل م***ل). من لم يوافق يظهر «طالب» أو «طالبة» مع مستواه فقط.
             </p>
           </>
         )}

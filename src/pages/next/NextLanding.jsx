@@ -448,7 +448,6 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
           {withTrainers && !campaign ? (
             <Suspense fallback={null}>
               <TrainersLive
-                variant={dawn ? "dawn" : "paper"}
                 heading={<Giant id="tl-title" reveal="none" lines={TRAINERS_TITLE} className="fx-center-title" />}
               />
             </Suspense>
