@@ -1,0 +1,236 @@
+import { useEffect, useState } from "react";
+import Giant from "./Giant";
+import { V1FAQ } from "../v1/V1Closing";
+import { HOME_BOOKING } from "../../lib/booking";
+import { SUPABASE_URL, SUPABASE_ANON } from "../../utils/tracking";
+import { CTA_LABEL } from "./copy";
+
+/**
+ * The homepage's waiting-list sections (join system, 2026-12-04): how joining
+ * works, group vs private, what you get, how the queue works (with the real
+ * open cohorts when there are any), and the FAQ. Flat: solid fills and
+ * hairlines only — no gradient, glow or blur.
+ *
+ * HOME_FAQ is the visible FAQ on `/` AND the FAQPage JSON-LD in index.html
+ * (between HOME_JSONLD markers). Change one, change the other.
+ */
+
+export const HOME_FAQ = [
+  {
+    q: "ليش فيه قائمة انتظار؟",
+    a: "لأن القروب عندنا صغير: 7 طلاب كحد أقصى، ومدرّب يعرف كل واحد فيهم. ما نفتح مقاعد أكثر من اللي نقدر نتابعه، فإذا ما فيه مقعد على مستواك ووقتك الحين، نحفظ مكانك بالدور.",
+  },
+  {
+    q: "كم ياخذ الطلب؟ وهل أدفع شي فيه؟",
+    a: "تقريباً 5 دقائق: أسئلة قصيرة عن هدفك ووقتك، واختبار مستوى سريع. ما فيه أي دفع خلال الطلب، وفي آخره تعرف بوضوح وين مكانك.",
+  },
+  {
+    q: "كيف يمشي الدور في القائمة؟",
+    a: "الترتيب حقيقي وبالدور حسب مستواك ووقتك المفضّل، وتشوف رقمك في القائمة بعد الطلب. أول ما ينفتح مقعد يناسبك يوصلك رابط على واتساب، وعندك 48 ساعة تأكد فيها مقعدك، وإلا ينتقل المقعد للي بعدك.",
+  },
+  {
+    q: "هل أقدر أتقدّم في القائمة؟",
+    a: "نعم، بطريقة وحدة: رابط الدعوة اللي يوصلك بعد الطلب. كل شخص ينضم من رابطك ويدفع، تتقدم 3 مراكز في القائمة.",
+  },
+  {
+    q: "وش الفرق بين القروب والتدريب الفردي؟",
+    a: "القروب: 8 حصص جماعية شهرياً مباشرة على Google Meet، مع 7 طلاب كحد أقصى على نفس مستواك. الفردي: حصص لك وحدك مع مدرّبك ومواعيد حسب جدولك، ويبدأ بلقاء قصير مع المدرّب يحدد الخطة.",
+  },
+  {
+    q: "هل تضمنون نتيجة؟",
+    a: "لا نضمن نتيجة، لأن النتيجة تعتمد على ممارستك. اللي نلتزم فيه: مدرّب يعرفك ويتابعك، مسار مبني على مستواك وهدفك، وجودة الحصص والمتابعة. واللي نطلبه منك: 3 إلى 5 ساعات أسبوعياً، والاستمرار 3 أشهر على الأقل حتى تشوف فرق حقيقي.",
+  },
+  {
+    q: "وإذا ما ناسبني بعد الاشتراك؟",
+    a: "الاشتراك شهري بلا التزام طويل. إذا قررت التوقف، توقف في نهاية الشهر وما يتجدد.",
+  },
+];
+
+const HOW = [
+  { k: "الطلب", t: "أسئلة قصيرة عن هدفك ووقتك، تقريباً 5 دقائق، وبدون أي دفع." },
+  { k: "المستوى", t: "اختبار مستوى سريع داخل الطلب، ونأكده مع المدرّب في أول لقاء." },
+  { k: "التسكين", t: "مقعد في قروب على مستواك ووقتك، أو مكانك في القائمة برقم حقيقي إذا ما فيه مقعد الحين." },
+  { k: "المدرّب", t: "مدرّب سعودي ثابت يعرفك بالاسم، وحصص مباشرة على Google\u00a0Meet." },
+  { k: "المتابعة", t: "متابعة من مدرّبك بين الحصص، ومنصة وتطبيق يقيسون تقدّمك من Pre-A1 إلى C1." },
+];
+
+const LANES = [
+  {
+    id: "group",
+    name: "قروب صغير",
+    sub: "الأنسب لأغلب الطلاب",
+    pts: [
+      "7 طلاب كحد أقصى في القروب",
+      "8 حصص جماعية شهرياً، مباشرة على Google\u00a0Meet",
+      "قروب على مستواك ووقتك المفضّل",
+      "الدخول بالدور: مقعد مفتوح الحين، أو مكانك في القائمة",
+    ],
+  },
+  {
+    id: "private",
+    name: "تدريب فردي",
+    sub: "لهدف محدد أو جدول ما يركب مع قروب",
+    pts: [
+      "حصص لك وحدك مع مدرّبك",
+      "مواعيد حسب جدولك",
+      "يبدأ بلقاء قصير مع المدرّب يحدد الخطة",
+      "يناسب IELTS والإنجليزي للشغل والمحادثة",
+    ],
+  },
+];
+
+const GET = [
+  { k: "حصص مباشرة", t: "مع مدرّبك على Google\u00a0Meet، مو فيديوهات مسجلة." },
+  { k: "منصة طلاقة", t: "دروس وتمارين بين الحصص، وتصحيح لنطقك وكتابتك." },
+  { k: "تطبيق الآيفون", t: "كل شي في جوالك: الحصص، الواجبات، وتقدّمك." },
+  { k: "متابعة مستمرة", t: "مدرّب يتابعك بين الحصص، مو بس وقت الحصة." },
+];
+
+const QUEUE = [
+  { k: "رقم حقيقي", t: "بعد الطلب تشوف رقمك في القائمة، والترتيب بالدور حسب مستواك ووقتك." },
+  { k: "48 ساعة", t: "أول ما ينفتح مقعد يوصلك رابط على واتساب، وعندك 48 ساعة تأكد فيها مقعدك." },
+  { k: "رابط الدعوة", t: "كل شخص ينضم من رابطك ويدفع، تتقدم 3 مراكز في القائمة." },
+];
+
+const WINDOWS = { morning: "الصباح", afternoon: "العصر", evening: "المساء", night: "الليل" };
+const fmtDay = (iso) => {
+  const d = new Date(String(iso).length === 10 ? `${iso}T12:00:00+03:00` : iso);
+  if (Number.isNaN(d.getTime())) return "";
+  try {
+    return new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Riyadh" }).format(d);
+  } catch {
+    return d.toISOString().slice(0, 10);
+  }
+};
+
+/** «كيف تنضم» — application → level → placement → trainer → follow-up. */
+export function HowJoin() {
+  return (
+    <section id="fx-how-join" className="fx-block jh" aria-labelledby="jh-how-h">
+      <div className="fx-block-head">
+        <Giant id="jh-how-h" lines={[{ text: "كيف", tone: "cream" }, { text: "تنضم", tone: "sky" }]} className="fx-center-title" />
+        <p className="jh-lede">الانضمام بالدور، وكل خطوة واضحة من البداية.</p>
+      </div>
+      <ol className="jh-wrap jh-steps">
+        {HOW.map((s, i) => (
+          <li key={s.k} className="jh-step">
+            <span className="jh-num" aria-hidden="true">{i + 1}</span>
+            <h3 className="jh-h3">{s.k}</h3>
+            <p className="jh-p">{s.t}</p>
+          </li>
+        ))}
+      </ol>
+      <div className="jh-wrap jh-cta-row">
+        <a href={`${HOME_BOOKING.split("?")[0]}?src=site_home_how`} className="fx-btn fx-btn--primary">
+          {CTA_LABEL}
+        </a>
+      </div>
+    </section>
+  );
+}
+
+/** «قروب أو فردي» + «وش تاخذ». */
+export function GroupPrivate() {
+  return (
+    <section id="fx-lanes" className="fx-block jh" aria-labelledby="jh-lanes-h">
+      <div className="fx-block-head">
+        <Giant id="jh-lanes-h" lines={[{ text: "قروب", tone: "cream" }, { text: "أو فردي", tone: "gold" }]} className="fx-center-title" />
+        <p className="jh-lede">الطلب واحد، وفي آخره نقول لك أي مسار يناسب هدفك ووقتك.</p>
+      </div>
+      <div className="jh-wrap jh-lanes">
+        {LANES.map((l) => (
+          <article key={l.id} className={`jh-lane jh-lane--${l.id}`}>
+            <h3 className="jh-lane-name">{l.name}</h3>
+            <p className="jh-lane-sub">{l.sub}</p>
+            <ul className="jh-list">
+              {l.pts.map((p) => <li key={p}>{p}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+      <h3 className="jh-wrap jh-sub-h">وش تاخذ في الحالتين</h3>
+      <ul className="jh-wrap jh-get">
+        {GET.map((g) => (
+          <li key={g.k}>
+            <strong>{g.k}</strong>
+            <span>{g.t}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/**
+ * «كيف تمشي القائمة» — and the open cohorts, only when join_public_cohorts()
+ * returns any (it is `[]` most days; an empty block would read as «closed»).
+ */
+export function WaitlistHow() {
+  const [cohorts, setCohorts] = useState([]);
+  useEffect(() => {
+    if (!SUPABASE_URL || !SUPABASE_ANON) return undefined;
+    let live = true;
+    const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    fetch(`${SUPABASE_URL}/rest/v1/rpc/join_public_cohorts`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}` },
+      body: "{}",
+      signal: ctl ? ctl.signal : undefined,
+    })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((rows) => {
+        if (live && Array.isArray(rows)) setCohorts(rows.filter((c) => c && c.start_date).slice(0, 6));
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+      if (ctl) ctl.abort();
+    };
+  }, []);
+
+  return (
+    <section id="fx-queue" className="fx-block jh" aria-labelledby="jh-queue-h">
+      <div className="fx-block-head">
+        <Giant id="jh-queue-h" lines={[{ text: "كيف تمشي", tone: "cream" }, { text: "القائمة", tone: "ice" }]} className="fx-center-title" />
+        <p className="jh-lede">ما نبيع مقاعد أكثر من اللي نقدر نتابعه. الدور واضح، وما يتقدم أحد إلا بالدعوات.</p>
+      </div>
+      <div className="jh-wrap jh-queue">
+        {QUEUE.map((q) => (
+          <div key={q.k} className="jh-q">
+            <strong className="jh-q-k">{q.k}</strong>
+            <p className="jh-p">{q.t}</p>
+          </div>
+        ))}
+      </div>
+      {cohorts.length ? (
+        <div className="jh-wrap jh-cohorts" aria-labelledby="jh-coh-h">
+          <h3 id="jh-coh-h" className="jh-sub-h">قروبات تبدأ قريباً</h3>
+          <ul className="jh-coh-list">
+            {cohorts.map((c, i) => (
+              <li key={`${c.start_date}-${c.level}-${c.time_window}-${i}`} className="jh-coh">
+                <span className="jh-coh-level" dir="ltr">{c.level_label || c.level}</span>
+                <span>{fmtDay(c.start_date)}</span>
+                <span className="jh-coh-win">{WINDOWS[c.time_window] || c.time_window || ""}</span>
+              </li>
+            ))}
+          </ul>
+          <a href={`${HOME_BOOKING.split("?")[0]}?src=site_home_cohorts`} className="fx-btn fx-btn--primary">
+            {CTA_LABEL}
+          </a>
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+/** The FAQ on `/`: same component as before, the waiting-list questions. */
+export function HomeFaq() {
+  return (
+    <section id="fx-faq" className="fx-block fx-block--faq">
+      <div className="fx-block-head">
+        <Giant lines={[{ text: "أسئلة", tone: "cream" }, { text: "صريحة", tone: "ice" }]} className="fx-center-title" />
+      </div>
+      <V1FAQ data={{ items: HOME_FAQ }} embedded />
+    </section>
+  );
+}

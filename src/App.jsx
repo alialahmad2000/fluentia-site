@@ -13,6 +13,7 @@ const PartnersTerms = lazy(() => import('./pages/partners/PartnersTerms'));
 const StartPage = lazy(() => import('./pages/StartPage'));
 const AdvisorChat = lazy(() => import('./pages/start/AdvisorChat'));
 const JoinPage = lazy(() => import('./pages/join/JoinPage'));
+const JoinApply = lazy(() => import('./pages/apply/JoinApply'));
 const CareersPage = lazy(() => import('./pages/careers/CareersPage'));
 const CareersPledgePage = lazy(() => import('./pages/careers/CareersPledgePage'));
 const CareersInvitePage = lazy(() => import('./pages/careers/CareersInvitePage'));
@@ -77,6 +78,17 @@ const JOIN_VARIANT = "next";
  * line: set "v1" and push. v1 stays at /level-test-v1 (noindex) either way.
  */
 const LEVEL_TEST_VERSION = "v2";
+/*
+ * JOIN_VERSION / START_VERSION (2026-12-04): "apply" = «انضم لقائمة الانتظار», the
+ * application (pages/apply/JoinApply, edge function join-apply) at /join, /apply
+ * and /start. Rollback is one line each — set "v1" and push:
+ *   JOIN_VERSION  "v1" → /join renders the TikTok campaign page again (frozen at /join-v1, noindex)
+ *   START_VERSION "v1" → /start renders «مستشار طلاقة» AdvisorChat again (frozen at /start-v1, noindex)
+ * /apply always renders the application.
+ */
+const JOIN_VERSION = "apply";
+const START_VERSION = "apply";
+const APPLY_FALLBACK = <div style={{minHeight:'100vh',background:'#060914'}} />;
 
 const NEXT_FALLBACK = <div style={{ minHeight: '100vh', background: '#050b16' }} />;
 const JOIN_CLASSIC_FALLBACK = <div style={{ minHeight: '100vh', background: '#060e1c' }} />;
@@ -1270,12 +1282,20 @@ function AppRoutes(){
       <Route path="/classic" element={<Suspense fallback={VFallback}><V5Landing /></Suspense>} />
       {/* «مستشار طلاقة» — the AI admissions chat (admissions-bot edge function). The old
           form it replaced stays reachable at /start/form, linked at the bottom of the chat. */}
-      <Route path="/start" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#050b16'}} />}><AdvisorChat /></Suspense>} />
+      <Route path="/start" element={START_VERSION === "apply"
+        ? <Suspense fallback={APPLY_FALLBACK}><JoinApply seoPath="/start" /></Suspense>
+        : <Suspense fallback={<div style={{minHeight:'100vh',background:'#050b16'}} />}><AdvisorChat /></Suspense>} />
+      <Route path="/start-v1" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#050b16'}} />}><AdvisorChat seoPath="/start-v1" /></Suspense>} />
+      <Route path="/apply" element={<Suspense fallback={APPLY_FALLBACK}><JoinApply seoPath="/apply" /></Suspense>} />
       <Route path="/start/form" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#0A0A0A'}} />}><StartPage /></Suspense>} />
-      {/* TikTok campaign landing (noindex). /start is the Google Ads page. */}
-      <Route path="/join" element={JOIN_VARIANT === "next"
-        ? <Suspense fallback={NEXT_FALLBACK}><NextLanding campaign /></Suspense>
+      {/* /join = the waiting-list application (canonical); /start (Google Ads, TikTok bio) and /apply render the same page. */}
+      <Route path="/join" element={JOIN_VERSION === "apply"
+        ? <Suspense fallback={APPLY_FALLBACK}><JoinApply seoPath="/join" /></Suspense>
+        : JOIN_VARIANT === "next"
+        ? <Suspense fallback={NEXT_FALLBACK}><NextLanding campaign seoPath="/join" /></Suspense>
         : <Suspense fallback={JOIN_CLASSIC_FALLBACK}><JoinPage /></Suspense>} />
+      {/* The TikTok campaign page as it was before the waiting list (2026-12-04), frozen. noindex. */}
+      <Route path="/join-v1" element={<Suspense fallback={NEXT_FALLBACK}><NextLanding campaign seoPath="/join-v1" /></Suspense>} />
       <Route path="/join-classic" element={<Suspense fallback={JOIN_CLASSIC_FALLBACK}><JoinPage /></Suspense>} />
       <Route path="/careers" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#060914'}} />}><CareersPage /></Suspense>} />
       <Route path="/en/careers" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#060914'}} />}><CareersPage lang="en" /></Suspense>} />

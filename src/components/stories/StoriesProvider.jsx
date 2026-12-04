@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Play, Volume2, VolumeX, X, ChevronUp, ChevronDown, RotateCcw } from "lucide-react";
-import { lockScroll, unlockScroll, popOverlayEntry, triggerOpenForm } from "../../lib/scrollLock";
+import { lockScroll, unlockScroll, popOverlayEntry } from "../../lib/scrollLock";
 import { track } from "../../lib/track";
 
 /**
@@ -265,9 +265,9 @@ export default function StoriesProvider({ stories, children }) {
 
   const onCta = () => {
     track("story_cta_click", { story_id: openIdRef.current, page_path: window.location.pathname });
-    // The page's own [data-open-form] flow (lead modal / form scroll), once
+    // The one call to action is the waiting-list application: go to /join once
     // the viewer and its history entry are gone.
-    close(triggerOpenForm);
+    close(() => window.location.assign("/join?src=stories"));
   };
 
   const ctx = useMemo(() => ({ open, stories }), [open, stories]);
@@ -353,7 +353,7 @@ export default function StoriesProvider({ stories, children }) {
       </div>
       <div className="st-viewer-bottom">
         <button type="button" className="st-viewer-cta" onClick={onCta}>
-          ابدأ الآن
+          انضم لقائمة الانتظار
         </button>
         <span className="st-viewer-note">مجاني وبدون التزام</span>
       </div>

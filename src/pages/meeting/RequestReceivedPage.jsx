@@ -1,7 +1,7 @@
 /**
  * Old booking-style URLs (/book, /booking, /meeting, /interview, /schedule …) — 2026-11-25 (Ali, «لا حجز ذاتي»).
  * Nobody books a time with us by themselves any more, so these never show a slot list or a 404:
- * just the neutral note, and a way to leave info (the /start chat) or reach us on WhatsApp. noindex.
+ * just the neutral note, and a way to leave info (the /join waiting-list application) or reach us on WhatsApp. noindex.
  */
 import { Helmet } from "react-helmet-async";
 import BrandMark from "../../components/BrandMark";
@@ -20,10 +20,10 @@ export default function RequestReceivedPage() {
       </header>
       <main className="cr-flow pl-wrap">
         <div className="cr-card cr-done" role="status">
-          <h2>شكرًا لاهتمامك 🌷</h2>
+          <h2>شكرًا لاهتمامك</h2>
           <p className="cr-lead">إذا أرسلت بياناتك، فهي وصلتنا — بنراجعها ونتواصل معك قريب إن شاء الله.</p>
           <div className="cr-actions">
-            <a className="cr-btn cr-btn-primary" href="/start">أرسل بياناتك</a>
+            <a className="cr-btn cr-btn-primary" href="/join?src=request_received">انضم لقائمة الانتظار</a>
             <a className="cr-btn cr-btn-ghost" href="/">الصفحة الرئيسية</a>
           </div>
         </div>

@@ -1,0 +1,71 @@
+/* The homepage's waiting-list sections (JoinHome.jsx). Flat: solid fills and
+   1px hairlines only. RTL: logical properties throughout. */
+.jh-wrap { max-width: 1240px; margin-inline: auto; padding-inline: var(--fx-gut); box-sizing: border-box; }
+.jh-lede {
+  max-width: 640px; margin: 20px auto 0; text-align: center;
+  font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.9; color: #c9d2e6;
+}
+.jh-h3 { margin: 0; font-size: 1.15rem; font-weight: 700; color: #f6f1e8; }
+.jh-p { margin: 0; font-size: 1rem; line-height: 1.9; color: #c9d2e6; }
+.jh-sub-h { margin-top: 56px; margin-bottom: 18px; font-size: 1.25rem; font-weight: 700; color: #f6f1e8; }
+
+/* how you join: five steps, a row on wide screens, a list on phones */
+.jh-steps {
+  list-style: none; margin-top: 48px; margin-bottom: 0;
+  display: grid; grid-template-columns: 1fr; gap: 12px;
+}
+.jh-step {
+  display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; row-gap: 4px; align-items: start; align-content: start;
+  padding: 20px; background: #0b1024; border: 1px solid #232c5c; border-radius: 16px;
+}
+.jh-step .jh-num { grid-row: span 2; }
+.jh-num {
+  display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: #18204a; color: #bae6fd; font-weight: 700; font-size: 0.95rem;
+}
+@media (min-width: 1000px) {
+  .jh-steps { grid-template-columns: repeat(5, 1fr); }
+  .jh-step { grid-template-columns: 1fr; row-gap: 12px; padding: 24px 20px; }
+  .jh-step .jh-num { grid-row: auto; }
+}
+.jh-cta-row { display: flex; justify-content: center; margin-top: 36px; }
+
+/* group vs private */
+.jh-lanes { margin-top: 48px; display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 860px) { .jh-lanes { grid-template-columns: 1fr 1fr; } }
+.jh-lane { padding: clamp(22px, 3vw, 32px); background: #0b1024; border: 1px solid #232c5c; border-radius: 20px; }
+.jh-lane--group { border-color: #ffb547; }
+.jh-lane-name { margin: 0; font-size: clamp(1.35rem, 2.4vw, 1.7rem); font-weight: 800; color: #f6f1e8; }
+.jh-lane--group .jh-lane-name { color: #ffb547; }
+.jh-lane-sub { margin: 6px 0 18px; color: #93a0bf; font-size: 0.95rem; }
+.jh-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.jh-list li {
+  position: relative; padding-inline-start: 22px; line-height: 1.8; color: #e4e8f2; font-size: 1rem;
+}
+.jh-list li::before {
+  content: ""; position: absolute; inset-inline-start: 0; top: 0.75em;
+  width: 8px; height: 8px; border-radius: 50%; background: #38bdf8;
+}
+.jh-get { list-style: none; margin-top: 0; margin-bottom: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 700px) { .jh-get { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .jh-get { grid-template-columns: repeat(4, 1fr); } }
+.jh-get li {
+  display: grid; gap: 6px; padding: 18px 20px; background: #0b1024;
+  border: 1px solid #232c5c; border-radius: 16px;
+}
+.jh-get strong { color: #f6f1e8; font-size: 1.05rem; }
+.jh-get span { color: #c9d2e6; line-height: 1.8; }
+
+/* how the queue works */
+.jh-queue { margin-top: 48px; display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 860px) { .jh-queue { grid-template-columns: repeat(3, 1fr); } }
+.jh-q { padding: 24px; background: #0b1024; border: 1px solid #232c5c; border-radius: 16px; display: grid; gap: 8px; }
+.jh-q-k { font-size: 1.35rem; font-weight: 800; color: #bae6fd; }
+.jh-cohorts { margin-top: 8px; }
+.jh-coh-list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 8px; }
+.jh-coh {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; min-height: 52px;
+  padding: 12px 18px; background: #0b1024; border: 1px solid #3a4686; border-radius: 14px; color: #e4e8f2;
+}
+.jh-coh-level { font-weight: 700; color: #ffb547; min-width: 64px; }
+.jh-coh-win { color: #93a0bf; }

@@ -8,7 +8,6 @@ import GALLERY_CSS from "./gallery.css?inline";
 import SCENES_A_CSS from "./scenes-a.css?inline";
 import SCENES_B_CSS from "./scenes-b.css?inline";
 import TRIES_B_CSS from "./tries-b.css?inline";
-import V1LeadModal from "../v1/V1LeadModal";
 import { V1Footer } from "../v1/V1Closing";
 import Header from "../next/Header";
 import { JOURNAL_PATH, parseInline } from "../../content/journal/index.js";
@@ -123,7 +122,6 @@ export default function Shell({ children, grid = true, preloadImage }) {
       ) : null}
       {children}
       <div className="fx-footer"><V1Footer /></div>
-      <V1LeadModal />
     </div>
   );
 }

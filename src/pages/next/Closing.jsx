@@ -6,7 +6,7 @@ import { FINAL_CTA } from "../landing-v2/content";
 import Giant from "./Giant";
 import Orb from "./Orb";
 import DawnSun from "./DawnSun";
-import { CTA_LABEL, LEVEL_TEST_LINK, PERF_LABEL, PERF_OPTIONS, STORIES_SUB, TITLES } from "./copy";
+import { CTA_LABEL, FINAL_SUB_HOME, LEVEL_TEST_LINK, PERF_LABEL, PERF_OPTIONS, STORIES_SUB, TITLES } from "./copy";
 import StoriesFeature from "../../components/stories/StoriesFeature";
 import { STORIES } from "../../data/stories";
 import { useCta } from "../v1/ctaContext";
@@ -46,18 +46,19 @@ export function Stories() {
   );
 }
 
-export function FitFaq() {
+/* `faq` (the homepage): its own waiting-list FAQ in place of the shared one. */
+export function FitFaq({ faq } = {}) {
   return (
     <>
       <div className="fx-block fx-block--fit">
         <V1WhoFor />
       </div>
-      <section id="fx-faq" className="fx-block fx-block--faq">
+      {faq || <section id="fx-faq" className="fx-block fx-block--faq">
         <div className="fx-block-head">
           <Giant lines={TITLES.faq} className="fx-center-title" />
         </div>
         <V1FAQ />
-      </section>
+      </section>}
     </>
   );
 }
@@ -80,7 +81,7 @@ export function Final({ gl, children, dawn = false }) {
         </div>
       )}
       <Giant lines={TITLES.final} className="fx-center-title fx-final-title" />
-      <p className="fx-final-sub fx-rv fx-fade">{FINAL_CTA.sub}</p>
+      <p className="fx-final-sub fx-rv fx-fade">{dawn ? FINAL_SUB_HOME : FINAL_CTA.sub}</p>
       {children || (
         <div className="fx-rv fx-fade fx-final-actions">
           <a href={bookingHref()} data-open-form className="fx-btn fx-btn--primary fx-btn--lg">

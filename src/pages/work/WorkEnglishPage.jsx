@@ -267,8 +267,8 @@ export default function WorkEnglishPage() {
             يُحدَّد المستوى والهدف والوقت المتاح، ويُرشَّح المسار والباقة المناسبة — قبل أي دفع وبلا التزام.
           </p>
           <div className="links">
-            <PrimaryCTA href={`/start?src=work_${page.slug}`} data-cta={`work_${page.slug}_book`}>
-              ابدأ الآن ←
+            <PrimaryCTA href={`/join?src=work_${page.slug}`} data-cta={`work_${page.slug}_book`}>
+              انضم لقائمة الانتظار ←
             </PrimaryCTA>
             <a className="we-ghost" href="/level-test">اختبار تحديد المستوى</a>
           </div>

@@ -12,6 +12,8 @@ import { linkCancel, AutoRenewNote } from "../../components/CancelLink";
 
 const INSIDE_ICONS = { teacher: UserRound, mentor: Compass, curriculum: PenLine, platform: LayoutGrid, followup: MessageSquareText, career: Presentation };
 
+const JOIN_LABEL = "انضم لقائمة الانتظار";
+
 const fmt = (n) => n.toLocaleString("en-US");
 
 const GLANCE_ROWS = [
@@ -163,11 +165,10 @@ export default function V1Pricing({ embedded = false } = {}) {
 
                   <a
                     href={bookingHref(t.id)}
-                    data-open-form
-                    data-tier={t.id}
+                    {...(cta ? { "data-open-form": true, "data-tier": t.id } : {})}
                     className={`v1-cta ${hero ? "v1-cta-gold" : "v1-cta-ghost"} v1p-cta`}
                   >
-                    {t.ctaLabel}
+                    {cta ? t.ctaLabel : JOIN_LABEL}
                   </a>
                 </motion.article>
               );
@@ -217,8 +218,8 @@ export default function V1Pricing({ embedded = false } = {}) {
                   </ul>
                 </div>
                 <div className="v1p-vip-actions">
-                  <a href={bookingHref(t.id)} data-open-form data-tier={t.id} className="v1-cta v1-cta-ghost v1p-cta v1p-vip-cta">
-                    اطلب التفاصيل
+                  <a href={bookingHref(t.id)} {...(cta ? { "data-open-form": true, "data-tier": t.id } : {})} className="v1-cta v1-cta-ghost v1p-cta v1p-vip-cta">
+                    {cta ? "اطلب التفاصيل" : JOIN_LABEL}
                   </a>
                   {/* A campaign page (useCta) keeps the visitor on the page. */}
                   {!cta && (
@@ -245,8 +246,8 @@ export default function V1Pricing({ embedded = false } = {}) {
               <span className="v1p-self-amount v1-num">{fmt(entry.price)}</span>
               <span className="v1p-per">ر.س / شهرياً</span>
             </div>
-            <a href={bookingHref(entry.id)} data-open-form data-tier={entry.id} className="v1-cta v1-cta-ghost v1p-self-cta">
-              {entry.ctaLabel}
+            <a href={bookingHref(entry.id)} {...(cta ? { "data-open-form": true, "data-tier": entry.id } : {})} className="v1-cta v1-cta-ghost v1p-self-cta">
+              {cta ? entry.ctaLabel : JOIN_LABEL}
             </a>
           </article>
         </Reveal>

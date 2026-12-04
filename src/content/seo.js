@@ -55,14 +55,28 @@ export const PAGE_SEO = {
     noindex: true,
   },
 
-  // «مستشار طلاقة» — the AI admissions chat. No prices on this page (owner rule, 2026-11-11).
+  // «انضم لقائمة الانتظار» — the application (pages/apply/JoinApply). /join is the
+  // canonical page and the only one in the sitemap; /start (Google Ads, TikTok bio)
+  // and /apply render the same page and point their canonical at /join.
   "/start": {
-    title: "مستشار طلاقة — ابدأ رحلتك مع الإنجليزي | أكاديمية طلاقة",
+    title: "انضم لقائمة الانتظار — أكاديمية طلاقة",
     description:
-      "تكلّم مع «مستشار طلاقة»: قل لنا هدفك من الإنجليزي ومستواك، ونتواصل معك على واتساب ونرشّح لك المسار المناسب. تدريب أونلاين مباشر، جماعي أو فردي، بمنهج مفصّل على هدفك.",
-    ogTitle: "مستشار طلاقة — ابدأ رحلتك مع الإنجليزي",
-    ogDescription:
-      "قل لنا هدفك من الإنجليزي، ونتواصل معك على واتساب ونرشّح لك المسار المناسب. أونلاين مباشر، جماعي أو فردي.",
+      "قدّم على قائمة انتظار أكاديمية طلاقة في 5 دقائق: أسئلة قصيرة واختبار مستوى سريع، وبعدها نحجز لك مقعد في قروب يناسب مستواك ووقتك، أو تاخذ رقمك الحقيقي في القائمة. حصص إنجليزي مباشرة أونلاين مع مدربين ومدربات سعوديين.",
+    ogDescription: "أسئلة قصيرة واختبار مستوى سريع، وبعدها مقعد في قروب يناسبك أو رقمك الحقيقي في القائمة.",
+    canonical: "/join",
+  },
+  "/apply": {
+    title: "انضم لقائمة الانتظار — أكاديمية طلاقة",
+    description:
+      "قدّم على قائمة انتظار أكاديمية طلاقة في 5 دقائق: أسئلة قصيرة واختبار مستوى سريع، وبعدها نحجز لك مقعد في قروب يناسب مستواك ووقتك، أو تاخذ رقمك الحقيقي في القائمة. حصص إنجليزي مباشرة أونلاين مع مدربين ومدربات سعوديين.",
+    ogDescription: "أسئلة قصيرة واختبار مستوى سريع، وبعدها مقعد في قروب يناسبك أو رقمك الحقيقي في القائمة.",
+    canonical: "/join",
+  },
+  // «مستشار طلاقة» — the AI admissions chat that was /start until 2026-12-04, frozen. noindex.
+  "/start-v1": {
+    title: "مستشار طلاقة (النسخة السابقة) | أكاديمية طلاقة",
+    description: "النسخة السابقة من صفحة البداية «مستشار طلاقة»، محفوظة للمقارنة.",
+    noindex: true,
   },
 
   // The form /start used to be. Reachable from the chat's footer only: noindex, not in the sitemap.
@@ -121,13 +135,16 @@ export const PAGE_SEO = {
     ogTitle: "سياسة الخصوصية | أكاديمية طلاقة",
   },
 
-  // TikTok campaign landing. Prerendered for first paint inside the in-app
-  // browser, but noindex: paid traffic only, and it duplicates /start's offer.
-  // Deliberately absent from public/sitemap.xml.
   "/join": {
-    title: "ابدأ رحلتك مع الإنجليزي | أكاديمية طلاقة",
+    title: "انضم لقائمة الانتظار — أكاديمية طلاقة",
     description:
-      "مجموعات صغيرة أو تدريب فردي، حصص مباشرة، ومنصّة تتدرب عليها كل يوم. سجّل بياناتك ونتواصل معك على واتساب، بدون أي التزام.",
+      "قدّم على قائمة انتظار أكاديمية طلاقة في 5 دقائق: أسئلة قصيرة واختبار مستوى سريع، وبعدها نحجز لك مقعد في قروب يناسب مستواك ووقتك، أو تاخذ رقمك الحقيقي في القائمة. حصص إنجليزي مباشرة أونلاين مع مدربين ومدربات سعوديين.",
+    ogDescription: "أسئلة قصيرة واختبار مستوى سريع، وبعدها مقعد في قروب يناسبك أو رقمك الحقيقي في القائمة.",
+  },
+  // The TikTok campaign page that was /join until 2026-12-04, frozen: noindex, not in the sitemap.
+  "/join-v1": {
+    title: "ابدأ رحلتك مع الإنجليزي (النسخة السابقة) | أكاديمية طلاقة",
+    description: "النسخة السابقة من صفحة الحملة، محفوظة للمقارنة.",
     noindex: true,
   },
 
@@ -289,7 +306,9 @@ export function normalizeSeo(entry) {
   const ogDescription = entry.ogDescription || entry.description;
   return {
     path: entry.path,
-    url: `${SITE}${entry.path === "/" ? "/" : entry.path}`,
+    // `canonical`: a route that renders the same page as another names it here
+    // (/start and /apply → /join), so search engines index one URL.
+    url: `${SITE}${(entry.canonical || entry.path) === "/" ? "/" : entry.canonical || entry.path}`,
     title: entry.title,
     description: entry.description,
     ogType: entry.ogType || "website",

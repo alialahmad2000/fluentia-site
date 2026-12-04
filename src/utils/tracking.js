@@ -212,7 +212,7 @@ export async function submitLeadIntake({ name, phone, email, path, pkg, goal, so
  * @param {string} [data.hp]     — honeypot field value (empty for humans)
  * @param {string} [data.defaultSource] — leads.source when utm.source is empty
  */
-export async function fireLeadTracking({ name, phone, path, pkg, pkgPrice, goal, utm = {}, consent = false, hp = '', defaultSource = 'start_page' }) {
+export async function fireLeadTracking({ name, phone, path, pkg, pkgPrice, goal, utm = {}, consent = false, hp = '', defaultSource = 'start_page', intake = true }) {
   const eventId = `lead_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
 
   // 0. OpenAI Ads pixel lead_created (no personal data; its event_id goes to the CRM below).
@@ -274,7 +274,9 @@ export async function fireLeadTracking({ name, phone, path, pkg, pkgPrice, goal,
   } catch (e) { /* silent */ }
 
   // 4. Lead → CRM lead-intake (falls back to the direct `leads` insert).
-  submitLeadIntake({ name, phone, email: null, path, pkg, goal, source: utm.source || defaultSource, consent, hp, oaiEventId });
+  //    intake:false — the caller's own backend already writes the CRM lead
+  //    (join-apply does, CONTRACT §3), so only the ad/analytics events fire here.
+  if (intake) submitLeadIntake({ name, phone, email: null, path, pkg, goal, source: utm.source || defaultSource, consent, hp, oaiEventId });
 
   return eventId;
 }

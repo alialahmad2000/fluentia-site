@@ -704,3 +704,53 @@ html[data-fx-tier="low"] .fx-dawn .dh-depth { transform: none !important; }
 html.fx-js .fx-dawn .fd-sun { animation: fd-rise linear both; animation-timeline: view(); animation-range: entry 10% cover 55%; }
 html[data-fx-tier="low"] .fx-dawn .fd-sun { animation: none; }
 @media (prefers-reduced-motion: reduce) { .fx-dawn .fd-sun { animation: none; } }
+
+/* ─── FLAT (join system, 2026-12-04): solid fills and hairlines only — no glow,
+   blur or gradient on the header, buttons, cards, pricing, the hero sky and the
+   final call. The sun mark and the CSS star dots stay (they are the brand). ─── */
+.fx-dawn .fx-head[data-solid] {
+  background: #060914;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 1px 0 #232c5c;
+}
+.fx-dawn .fx-btn--primary:hover,
+.fx-dawn .fx-head .fx-btn--nav:hover,
+.v1-scope.fx-dawn .v1-cta-gold:hover,
+.v1-scope.fx-dawn .v1-cta-primary:hover,
+.fx-dawn .fx-final .fx-btn--primary { box-shadow: none; }
+.fx-dawn .fx-card,
+.fx-dawn .fx-panel {
+  background: #0b1024;
+  border-color: #232c5c;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.fx-dawn .dh-glow,
+.fx-dawn .fd-glow,
+.fx-dawn .dsun-bloom { display: none; }
+.fx-dawn .dh-horizon,
+.fx-dawn .fd-horizon { background: #ffb547; box-shadow: none; opacity: 0.55; }
+.fx-dawn .dh-sky::after,
+.fx-dawn .fd-sky::after { background: #060914; }
+.fx-dawn .dsun-mark,
+.fx-dawn .fd-sun .dsun-mark { filter: none; }
+.v1-scope.fx-dawn .v1p-tier.is-hero {
+  background: #141a3e;
+  border-color: #ffb547;
+  box-shadow: none;
+}
+.v1-scope.fx-dawn .v1p-hero-line,
+.v1-scope.fx-dawn .v1p-vip-line { background: #ffb547; }
+.v1-scope.fx-dawn .v1p-vip.is-intensive { background: #0b1024; }
+.fx-dawn .dh-card {
+  background: #0b1024;
+  border-color: #232c5c;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* one solid night ground instead of the night→dusk wash; no grain */
+.fx-dawn.fx-next { background: #060914; }
+.fx-dawn .dh-grain { display: none; }

@@ -351,8 +351,8 @@ export default function ArticlePage() {
                 يُحدَّد المستوى والهدف والوقت المتاح، ويُرشَّح المسار والباقة المناسبة — قبل أي دفع وبلا التزام.
               </p>
               {/* Plain <a>: the prerendered page must work before hydration. */}
-              <PrimaryCTA href={`/start?src=article_${encodeURIComponent(article.slug)}`} data-cta="article_book">
-                ابدأ الآن
+              <PrimaryCTA href={`/join?src=article_${encodeURIComponent(article.slug)}`} data-cta="article_book">
+                انضم لقائمة الانتظار
                 <span aria-hidden style={{ fontSize: "1.1em" }}>
                   ←
                 </span>
