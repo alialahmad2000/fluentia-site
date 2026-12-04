@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>التدريب الفردي المكثّف · أكاديمية طلاقة</title>
+<style>
+@font-face{font-family:"Alexandria";font-style:normal;font-weight:600 900;src:url("../../public/fonts/alexandria-var-arabic.woff2") format("woff2");unicode-range:U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;}
+@font-face{font-family:"Alexandria";font-style:normal;font-weight:600 900;src:url("../../public/fonts/alexandria-var-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;src:url("../../public/fonts/plex-arabic-400-arabic.woff2") format("woff2");unicode-range:U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;src:url("../../public/fonts/plex-arabic-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:500;src:url("../../public/fonts/plex-arabic-500-arabic.woff2") format("woff2");unicode-range:U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:500;src:url("../../public/fonts/plex-arabic-500-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:700;src:url("../../public/fonts/plex-arabic-700-arabic.woff2") format("woff2");unicode-range:U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:700;src:url("../../public/fonts/plex-arabic-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+/* Fluentia package brochures — shared print stylesheet.
+ *
+ * FLAT ONLY: every surface is one opaque colour. No gradients, no shadows, no
+ * blur, no transparency stacked over colour. Depth comes from a 1px solid rule.
+ * Each theme assigns its colours per element below — change them there, never
+ * by blending.
+ */
+
+@page { size: A4; margin: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  text-rendering: geometricPrecision;
+}
+
+body {
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-size: 12pt;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* ── Themes ─────────────────────────────────────────────────── */
+
+body {
+  --navy: #060e1c;
+  --navy-2: #0a1225;
+  --paper: #f6f3ec;
+  --surface: #ffffff;
+  --ink: #0b1526;
+  --ink-2: #3b4556;
+  --muted: #6c7585;
+  --line: #ddd7ca;
+  --word: #1c150c;          /* «طلاقة» wordmark on light grounds (brand) */
+  --band: #060e1c;          /* cover + closing bottom band */
+  --band-ink: #f8fafc;
+  --band-muted: #a9b4c6;
+  --band-rule: #22324a;
+}
+
+/* أساس — calm, foundational: muted teal */
+.t-asas {
+  --accent: #1b7f86;
+  --accent-deep: #0f5c62;
+  --accent-soft: #dcecea;
+  --on-accent: #ffffff;
+  --cover-bg: #1b7f86;
+  --cover-ink: #ffffff;
+  --cover-ink-2: #d5ebe9;
+  --cover-rule: #4c9ca1;
+  --wm: #18737a;
+  --pc-p: #0f5c62;
+}
+
+/* تميّز — energetic: brand gold, navy type */
+.t-tamayuz {
+  --accent: #e0a92c;
+  --accent-deep: #060e1c;
+  --accent-soft: #f7ecd0;
+  --on-accent: #060e1c;
+  --cover-bg: #e0a92c;
+  --cover-ink: #060e1c;
+  --cover-ink-2: #3a2c0c;
+  --cover-rule: #b98a1e;
+  --wm: #d59d22;
+  --pc-p: #060e1c;
+}
+
+/* التدريب الفردي — confident: deep royal blue */
+.t-private {
+  --accent: #1f45a3;
+  --accent-deep: #17347c;
+  --accent-soft: #e1e7f5;
+  --on-accent: #ffffff;
+  --cover-bg: #1f45a3;
+  --cover-ink: #ffffff;
+  --cover-ink-2: #d3dcf2;
+  --cover-rule: #4a69b8;
+  --wm: #1c3f96;
+  --pc-p: #1f45a3;
+}
+
+/* التدريب الفردي المكثّف — top tier: near-black navy with gold, dark pages */
+.t-intensive {
+  --paper: #0a1225;
+  --surface: #0f1b33;
+  --ink: #f8fafc;
+  --ink-2: #cbd5e1;
+  --muted: #8a97ab;
+  --line: #22324a;
+  --word: #f8fafc;
+  --accent: #d4af37;
+  --accent-deep: #d4af37;
+  --accent-soft: #16233f;
+  --on-accent: #060e1c;
+  --cover-bg: #060e1c;
+  --cover-ink: #f8fafc;
+  --cover-ink-2: #cbd5e1;
+  --cover-rule: #22324a;
+  --wm: #0c1a31;
+  --band: #0a1225;
+  --band-rule: #2a3a55;
+  --pc-p: #d4af37;
+}
+
+/* ── Page frame ─────────────────────────────────────────────── */
+
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+.page:last-child { page-break-after: auto; break-after: auto; }
+
+.lat { font-family: "IBM Plex Sans Arabic", sans-serif; unicode-bidi: isolate; }
+
+/* Lockup: the real feather-F mark + «طلاقة» set as type, mark on the RTL start side. */
+.lockup { display: flex; align-items: center; gap: 2.4mm; }
+.lockup svg { height: 8.5mm; width: auto; display: block; }
+.lockup-word {
+  font-family: "Alexandria", sans-serif;
+  font-weight: 800;
+  font-size: 15pt;
+  line-height: 1;
+  color: var(--word);
+  letter-spacing: -0.01em;
+}
+.lockup-lg svg { height: 12mm; }
+.lockup-lg .lockup-word { font-size: 22pt; color: var(--band-ink); }
+
+/* ── Cover ──────────────────────────────────────────────────── */
+
+.cover {
+  background: var(--cover-bg);
+  color: var(--cover-ink);
+  display: flex;
+  flex-direction: column;
+}
+
+/* The mark, very large, in ONE flat tone a step off the ground. */
+.wm { position: absolute; left: -46mm; top: 64mm; height: 232mm; }
+.wm svg { height: 100%; width: auto; display: block; }
+.wm svg path { fill: var(--wm) !important; stroke: var(--wm); stroke-width: 0.6; stroke-linejoin: round; }
+
+.cover-top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16mm 18mm 0;
+  font-size: 11pt;
+}
+.tag {
+  font-weight: 700;
+  border: 1px solid var(--cover-ink);
+  border-radius: 99px;
+  padding: 1.4mm 5mm 1.8mm;
+  line-height: 1.3;
+}
+.cover-top-note { color: var(--cover-ink-2); font-weight: 500; }
+
+.cover-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 18mm 6mm;
+}
+.cover-eyebrow {
+  font-family: "Alexandria", sans-serif;
+  font-weight: 700;
+  font-size: 16pt;
+  color: var(--cover-ink-2);
+  margin-bottom: 1mm;
+}
+.cover-eyebrow.eb-big { margin-bottom: 9mm; }
+.pkg-name {
+  font-family: "Alexandria", sans-serif;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--cover-ink);
+}
+.t-intensive .pkg-name { color: var(--accent); }
+.pkg-name.size-big { font-size: 128pt; line-height: 1.05; }
+.pkg-name.size-mid { font-size: 76pt; }
+.pkg-name.size-long { font-size: 64pt; }
+.size-mid + .promise, .size-long + .promise { margin-top: 12mm; }
+
+.promise {
+  margin-top: 7mm;
+  max-width: 160mm;
+  font-family: "Alexandria", sans-serif;
+  font-weight: 600;
+  font-size: 19pt;
+  line-height: 1.55;
+  color: var(--cover-ink);
+}
+
+.cover-stats {
+  margin-top: 14mm;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 150mm;
+  border-top: 1px solid var(--cover-rule);
+}
+.cs { padding: 5mm 0 0 6mm; }
+.cs + .cs { border-right: 1px solid var(--cover-rule); padding-right: 6mm; }
+.cs-n {
+  font-family: "Alexandria", sans-serif;
+  font-weight: 800;
+  font-size: 40pt;
+  line-height: 1.05;
+}
+.t-intensive .cs-n { color: var(--accent); }
+.cs-l { margin-top: 2mm; font-size: 11pt; line-height: 1.5; color: var(--cover-ink-2); font-weight: 500; }
+
+.cover-band {
+  position: relative;
+  height: 36mm;
+  background: var(--band);
+  color: var(--band-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18mm;
+}
+.t-intensive .cover-band { border-top: 1px solid var(--accent); }
+.band-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 0.5mm; font-size: 11pt; color: var(--band-muted); }
+.band-meta .ft-url { color: var(--band-ink); font-weight: 700; font-size: 12.5pt; }
+
+/* ── Inner pages ────────────────────────────────────────────── */
+
+.inner { background: var(--paper); color: var(--ink); }
+
+.hd {
+  position: absolute;
+  top: 11mm; left: 16mm; right: 16mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 3.5mm;
+  border-bottom: 1px solid var(--line);
+}
+.hd-meta { display: flex; align-items: center; gap: 4mm; }
+.hd-pkg { font-size: 10pt; color: var(--muted); font-weight: 500; }
+.hd-num {
+  font-family: "Alexandria", sans-serif;
+  font-weight: 800;
+  font-size: 13pt;
+  color: var(--accent-deep);
+  direction: ltr;
+}
+
+.ft {
+  position: absolute;
+  bottom: 9mm; left: 16mm; right: 16mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 3mm;
+  border-top: 1px solid var(--line);
+  font-size: 9.5pt;
+  color: var(--muted);
+}
+.ft-url { font-family: "IBM Plex Sans Arabic", sans-serif; font-weight: 600; letter-spacing: 0.01em; }
+
+.body {
+  position: absolute;
+  top: 31mm; bottom: 23mm; left: 16mm; right: 16mm;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Section title */
+.st { margin-bottom: 8mm; }
+.st-kicker {
+  display: flex; align-items: center; gap: 3mm;
+  font-weight: 700; font-size: 11pt; color: var(--accent-deep);
+}
+.st-kicker::before { content: ""; width: 9mm; height: 2px; background: var(--accent); display: block; }
+.st-title {
+  margin-top: 3mm;
+  font-family: "Alexandria", sans-serif;
+  font-weight: 800;
+  font-size: 32pt;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+.st-lead { margin-top: 3.5mm; font-size: 13.5pt; line-height: 1.7; color: var(--ink-2); max-width: 150mm; }
+
+/* لمن — persona rows */
+.who { list-style: none; }
+.who li {
+  display: grid;
+  grid-template-columns: 16mm 1fr;
+  align-items: start;
+  padding: 5.6mm 0;
+  border-top: 1px solid var(--line);
+}
+.who li:last-child { border-bottom: 1px solid var(--line); }
+.who-n {
+  font-family: "Alexandria", sans-serif;
+  font-weight: 800;
+  font-size: 20pt;
+  line-height: 1.3;
+  color: var(--accent-deep);
+}
+.who-t { font-family: "Alexandria", sans-serif; font-weight: 700; font-size: 15pt; line-height: 1.45; }
+.who-b { margin-top: 1mm; font-size: 12pt; color: var(--ink-2); }
+
+/* Monthly pace strip */
+.pace {
+  margin-top: auto;
+  background: var(--accent-soft);
+  padding: 6.5mm 7mm 6mm;
+}
+.pace-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; margin-bottom: 5mm; }
+.pace-title { font-family: "Alexandria", sans-serif; font-weight: 800; font-size: 14pt; white-space: nowrap; }
+.pace-note { font-size: 11pt; color: var(--ink-2); text-align: left; }
+.pace-weeks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; }
+.pw { border-top: 1px solid var(--accent-deep); padding-top: 3mm; }
+.pw-cells { display: flex; gap: 1.5mm; flex-wrap: wrap; }
+.pw-l { margin-top: 2mm; font-size: 10pt; color: var(--muted); font-weight: 500; }
+.pc { width: 5.8mm; height: 5.8mm; display: inline-block; border-radius: 1.2mm; }
+.pc-g { background: var(--accent); }
+.pc-p { background: var(--pc-p); }
+.pc-t { border: 1.6px solid var(--accent-deep); background: transparent; }
+.pace-legend { margin-top: 4.5mm; display: flex; gap: 7mm; font-size: 10.5pt; color: var(--ink-2); }
+.pace-legend span { display: inline-flex; align-items: center; gap: 2mm; }
+.pace-legend .pc { width: 4mm; height: 4mm; border-radius: 0.8mm; }
+
+/* كل شهر — number grid */
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; }
+.num {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 5mm 4.5mm 4.5mm;
+  border-top: 3px solid var(--accent);
+}
+.num-n {
+  font-family: "Alexandria", sans-serif;
+  font-weight: 800;
+  font-size: 46pt;
+  line-height: 1;
+  color: var(--accent-deep);
+}
+.nums-2 { grid-template-columns: 1fr 1fr; gap: 4mm; }
+.nums-2 .num { padding: 7.5mm 6mm 7mm; display: grid; grid-template-columns: 30mm 1fr; align-items: center; column-gap: 4mm; }
+.nums-2 .num-n { font-size: 66pt; }
+.nums-2 .num-l { margin-top: 0; font-size: 12.5pt; }
+.num-l { margin-top: 3mm; font-size: 11pt; line-height: 1.5; color: var(--ink-2); font-weight: 500; }
+
+.inc {
+  list-style: none;
+  margin-top: auto;
+  padding-top: 8mm;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7mm 9mm;
+}
+.inc li { display: grid; grid-template-columns: 12mm 1fr; gap: 3.5mm; align-items: start; }
+.inc-ic, .pf-ic, .app-ic, .ex-ic {
+  width: 12mm; height: 12mm;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+.ic { width: 6.2mm; height: 6.2mm; display: block; }
+.inc-t { font-family: "Alexandria", sans-serif; font-weight: 700; font-size: 13.5pt; line-height: 1.4; }
+.inc-b { margin-top: 0.8mm; font-size: 11.5pt; line-height: 1.6; color: var(--ink-2); }
+.inc-tight { gap: 5mm 9mm; padding-top: 6mm; }
+
+/* Two experts (intensive) */
+.experts { margin-top: 7mm; }
+.ex-title { font-family: "Alexandria", sans-serif; font-weight: 800; font-size: 15pt; margin-bottom: 3.5mm; }
+.ex-row { display: grid; grid-template-columns: 1fr 22mm 1fr; align-items: stretch; }
+.ex-card { border: 1px solid var(--accent); padding: 4.5mm 5mm; background: var(--surface); }
+.ex-card .ex-ic { width: 10mm; height: 10mm; margin-bottom: 2.5mm; }
+.ex-role { font-family: "Alexandria", sans-serif; font-weight: 700; font-size: 13.5pt; color: var(--accent-deep); }
+.ex-b { margin-top: 1mm; font-size: 11.5pt; line-height: 1.6; color: var(--ink-2); }
+.ex-mid { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2mm; }
+.ex-mid::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: var(--accent); }
+.ex-dot { position: relative; width: 7mm; height: 7mm; border-radius: 50%; background: var(--accent); }
+.ex-lbl { position: relative; font-size: 10pt; font-weight: 700; color: var(--accent-deep); background: var(--paper); padding: 0 1mm; margin-top: 9mm; position: absolute; top: 50%; }
+
+/* رحلتك — vertical timeline */
+.tl { list-style: none; }
+.tl li { position: relative; display: grid; grid-template-columns: 11mm 1fr; gap: 6mm; padding-bottom: 7.5mm; }
+.tl li:last-child { padding-bottom: 0; }
+.tl li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: calc(5.5mm - 0.5px);
+  top: 11mm; bottom: 0;
+  width: 1px;
+  background: var(--accent);
+}
+.tl-node {
+  width: 11mm; height: 11mm;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: "Alexandria", sans-serif;
+  font-weight: 800;
+  font-size: 14pt;
+  line-height: 1;
+}
+.tl-text { padding-top: 0.6mm; }
+.tl-t { font-family: "Alexandria", sans-serif; font-weight: 700; font-size: 15pt; line-height: 1.45; }
+.tl-b { margin-top: 0.6mm; font-size: 12pt; color: var(--ink-2); }
+
+.journey-compact .st { margin-bottom: 6mm; }
+.journey-compact .tl li { padding-bottom: 7mm; gap: 5mm; }
+.journey-compact .tl-t { font-size: 13.5pt; }
+.journey-compact .tl-b { font-size: 11.5pt; margin-top: 0; }
+
+/* Folded platform block (group packages) */
+.sub { margin-top: auto; padding-top: 6mm; border-top: 1px solid var(--line); }
+.sub-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8mm; margin-bottom: 4.5mm; }
+.sub-title { font-family: "Alexandria", sans-serif; font-weight: 800; font-size: 19pt; white-space: nowrap; }
+.sub-lead { font-size: 11.5pt; color: var(--ink-2); text-align: left; }
+
+/* المنصة — feature grid */
+.pf { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.pf li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 5.5mm 5mm;
+  display: grid;
+  grid-template-columns: 12mm 1fr;
+  column-gap: 4mm;
+  align-content: start;
+}
+.pf-ic { grid-row: span 2; }
+.pf-t { font-family: "Alexandria", sans-serif; font-weight: 700; font-size: 14pt; line-height: 1.4; }
+.pf-b { margin-top: 1mm; font-size: 11.5pt; line-height: 1.6; color: var(--ink-2); }
+.pf-compact { gap: 3mm; }
+.pf-compact li { display: grid; grid-template-columns: 11mm 1fr; column-gap: 3.5mm; padding: 4mm 4.5mm; }
+.pf-compact .pf-ic { width: 11mm; height: 11mm; }
+.pf-compact .pf-t { font-size: 12.5pt; }
+.pf-compact .pf-b { font-size: 11pt; margin-top: 0.4mm; }
+
+.app-strip {
+  margin-top: auto;
+  border: 1px solid var(--line);
+  display: flex; align-items: center; gap: 4mm;
+  background: var(--accent-soft);
+  padding: 4.5mm 5mm;
+  font-size: 12pt; font-weight: 500;
+}
+.app-strip .app-ic { background: var(--paper); }
+
+/* ── Closing ────────────────────────────────────────────────── */
+
+.closing {
+  background: var(--cover-bg);
+  color: var(--cover-ink);
+  display: flex;
+  flex-direction: column;
+}
+.wm-close { left: -40mm; top: -18mm; height: 214mm; }
+
+.cl-top { height: 16mm; }
+.cl-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 18mm;
+}
+.cl-line {
+  font-family: "Alexandria", sans-serif;
+  font-weight: 800;
+  font-size: 34pt;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+}
+.t-intensive .cl-line { color: var(--accent); }
+.cl-facts { margin-top: 13mm; max-width: 150mm; }
+.cl-fact {
+  display: grid;
+  grid-template-columns: 38mm 1fr;
+  gap: 5mm;
+  padding: 4.2mm 0;
+  border-top: 1px solid var(--cover-rule);
+}
+.cl-fact:last-child { border-bottom: 1px solid var(--cover-rule); }
+.cl-fact-k { font-family: "Alexandria", sans-serif; font-weight: 700; font-size: 13pt; line-height: 1.6; }
+.t-intensive .cl-fact-k { color: var(--accent); }
+.cl-fact-v { font-size: 12.5pt; line-height: 1.65; color: var(--cover-ink-2); }
+
+.cl-cta {
+  position: relative;
+  background: var(--band);
+  color: var(--band-ink);
+  padding: 11mm 18mm 12mm;
+}
+.t-intensive .cl-cta { border-top: 1px solid var(--accent); }
+.cta-k { font-family: "Alexandria", sans-serif; font-weight: 700; font-size: 15pt; color: var(--band-muted); }
+.cta-url {
+  margin-top: 1mm;
+  font-family: "Alexandria", sans-serif;
+  font-weight: 800;
+  font-size: 34pt;
+  line-height: 1.25;
+  text-align: right;
+  letter-spacing: -0.01em;
+}
+.t-intensive .cta-url { color: var(--accent); }
+.cta-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 6mm; padding-top: 5mm; border-top: 1px solid var(--band-rule); }
+.cta-sub { font-size: 10.5pt; color: var(--band-muted); }
+
+/* Journey footers: people (private) and outcomes (intensive) */
+.ex-foot, .outcomes { margin-top: auto; padding-top: 7mm; }
+.oc-row { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--accent); }
+.oc { padding: 5mm 0 0 5mm; }
+.oc + .oc { border-right: 1px solid var(--line); padding-right: 5mm; }
+.oc-n { font-family: "Alexandria", sans-serif; font-weight: 800; font-size: 44pt; line-height: 1.05; color: var(--accent-deep); text-align: right; unicode-bidi: isolate; }
+.oc-l { margin-top: 2mm; font-size: 11.5pt; line-height: 1.6; color: var(--ink-2); }
+
+.inc-head { margin-top: auto; padding-top: 8mm; display: flex; align-items: center; gap: 3mm; font-family: "Alexandria", sans-serif; font-weight: 800; font-size: 17pt; }
+.inc-head + .inc { margin-top: 0; padding-top: 6mm; }
+
+</style>
+</head>
+<body class="t-intensive">
+
+<section class="page cover">
+  <div class="wm"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="215.68 182.32 154.72 194.56">
+<path fill-rule="nonzero" fill="rgb(0%, 97.999573%, 99.598694%)" fill-opacity="1" d="M 218.617188 265.15625 C 218.617188 263.039062 218.578125 261.113281 218.625 259.1875 C 218.871094 248.734375 218.179688 238.148438 219.605469 227.855469 C 222.34375 208.070312 232.96875 193.613281 252.167969 186.613281 C 256.507812 185.03125 261.457031 184.5625 266.132812 184.539062 C 299.335938 184.375 332.542969 184.453125 365.746094 184.46875 C 366.320312 184.46875 366.890625 184.585938 367.671875 184.675781 C 369.621094 191.519531 367.367188 197.925781 365.203125 204.089844 C 360.074219 218.703125 350.152344 229.015625 334.761719 231.996094 C 325.46875 233.796875 315.699219 233.421875 306.140625 233.484375 C 291.308594 233.578125 276.410156 232.292969 261.652344 233.265625 C 241.390625 234.601562 226.527344 244.496094 219.859375 264.636719 C 219.808594 264.796875 219.402344 264.839844 218.617188 265.15625 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 97.999573%, 99.598694%)" fill-opacity="1" d="M 320.90625 240.421875 C 302.550781 240.429688 284.191406 240.320312 265.835938 240.484375 C 264.132812 240.5 262.402344 240.609375 260.683594 240.8125 L 260.683594 289.316406 C 262.023438 289.265625 263.382812 289.246094 264.773438 289.296875 C 276.019531 289.691406 287.410156 289.910156 298.175781 285.503906 C 315.289062 278.5 323.78125 259.789062 324.613281 243.25 C 324.761719 240.328125 322.902344 240.421875 320.90625 240.421875 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 218.472656 375.054688 C 218.472656 365.78125 218.421875 356.511719 218.484375 347.242188 C 218.597656 330.410156 225.027344 316.386719 237.917969 305.617188 C 243.933594 300.59375 250.996094 297.296875 259.0625 297.058594 C 259.929688 297.03125 261.621094 298.476562 261.609375 299.214844 C 261.4375 310.222656 261.621094 321.285156 260.507812 332.214844 C 259.710938 340.015625 253.851562 344.730469 246.660156 347.261719 C 232.933594 352.09375 224.273438 361.769531 218.472656 375.054688 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 255.324219 185.691406 L 255.324219 234.003906 C 257.019531 233.71875 258.753906 233.503906 260.535156 233.355469 L 260.535156 184.820312 C 258.769531 184.996094 257.023438 185.285156 255.324219 185.691406 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 255.324219 241.773438 L 255.324219 289.804688 C 257.019531 289.558594 258.753906 289.398438 260.535156 289.324219 L 260.535156 240.828125 C 258.777344 241.039062 257.027344 241.355469 255.324219 241.773438 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 260.535156 297.75 C 260.03125 297.351562 259.460938 297.046875 259.0625 297.058594 C 250.996094 297.296875 243.933594 300.59375 237.917969 305.617188 C 225.027344 316.386719 218.597656 330.410156 218.484375 347.242188 C 218.421875 356.511719 218.472656 365.78125 218.472656 375.054688 C 224.273438 361.769531 232.933594 352.09375 246.660156 347.261719 C 253.851562 344.730469 259.710938 340.015625 260.507812 332.214844 C 260.515625 332.105469 260.523438 331.996094 260.535156 331.890625 Z M 260.535156 297.75 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 185.617188 C 254.441406 185.890625 253.28125 186.207031 252.167969 186.613281 C 232.96875 193.613281 222.34375 208.066406 219.605469 227.855469 C 218.179688 238.148438 218.871094 248.734375 218.625 259.1875 C 218.578125 261.113281 218.617188 263.039062 218.617188 265.15625 C 219.402344 264.839844 219.808594 264.796875 219.859375 264.636719 C 225.84375 246.554688 238.445312 236.738281 255.621094 233.953125 Z M 255.621094 185.617188 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 241.695312 C 255.066406 241.828125 254.519531 241.96875 253.976562 242.121094 C 234.320312 247.703125 223.265625 261.832031 219.863281 280.964844 C 217.476562 294.375 218.386719 308.375 217.777344 323.160156 C 221.066406 317.011719 223.09375 311.636719 226.441406 307.273438 C 234.113281 297.269531 243.816406 291.414062 255.621094 289.765625 Z M 255.621094 241.695312 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 301.894531 C 255.179688 301.519531 254.675781 301.238281 254.320312 301.246094 C 247.199219 301.472656 240.960938 304.550781 235.648438 309.246094 C 224.257812 319.308594 218.582031 332.414062 218.480469 348.140625 C 218.425781 356.804688 218.46875 365.46875 218.46875 374.132812 C 223.59375 361.71875 231.242188 352.679688 243.367188 348.160156 C 249.71875 345.796875 254.894531 341.390625 255.597656 334.097656 C 255.605469 334 255.613281 333.898438 255.621094 333.796875 Z M 255.621094 301.894531 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 363.371094 188.578125 C 362.625 188.5 362.078125 188.390625 361.53125 188.390625 C 329.789062 188.378906 298.050781 188.304688 266.3125 188.457031 C 264.410156 188.464844 262.464844 188.554688 260.535156 188.761719 L 260.535156 233.398438 C 261.027344 233.355469 261.527344 233.316406 262.027344 233.28125 C 276.136719 232.386719 290.378906 233.570312 304.554688 233.484375 C 313.691406 233.429688 323.03125 233.769531 331.914062 232.113281 C 346.621094 229.375 356.109375 219.886719 361.011719 206.441406 C 363.082031 200.769531 365.234375 194.875 363.371094 188.578125 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 317.890625 243.613281 C 300.453125 243.617188 283.015625 243.519531 265.578125 243.671875 C 263.957031 243.683594 262.316406 243.789062 260.683594 243.976562 L 260.683594 289.328125 C 261.957031 289.28125 263.246094 289.261719 264.566406 289.308594 C 275.25 289.679688 286.070312 289.882812 296.296875 285.761719 C 312.550781 279.214844 320.621094 261.71875 321.40625 246.257812 C 321.546875 243.527344 319.785156 243.609375 317.890625 243.613281 "/>
+</svg>
+</div>
+  <div class="cover-top">
+    <span class="tag">الباقة الأعلى</span>
+    <span class="cover-top-note">باقة شهرية</span>
+  </div>
+  <div class="cover-body">
+    <div class="cover-eyebrow eb-long">باقة</div>
+    <h1 class="pkg-name size-long">التدريب الفردي<br>المكثّف</h1>
+    <p class="promise">خبيران يعملان على هدفك،<br>ومنهج يُبنى لك وحدك.</p>
+    <div class="cover-stats">
+      <div class="cs"><div class="cs-n">12</div><div class="cs-l">حصة فردية<br>كل شهر</div></div><div class="cs"><div class="cs-n">8</div><div class="cs-l">جلسات تطبيق<br>كل شهر</div></div><div class="cs"><div class="cs-n">2</div><div class="cs-l">خبيران<br>على هدف واحد</div></div>
+    </div>
+  </div>
+  <div class="cover-band">
+    <div class="lockup lockup-lg"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="215.68 182.32 154.72 194.56">
+<path fill-rule="nonzero" fill="rgb(0%, 97.999573%, 99.598694%)" fill-opacity="1" d="M 218.617188 265.15625 C 218.617188 263.039062 218.578125 261.113281 218.625 259.1875 C 218.871094 248.734375 218.179688 238.148438 219.605469 227.855469 C 222.34375 208.070312 232.96875 193.613281 252.167969 186.613281 C 256.507812 185.03125 261.457031 184.5625 266.132812 184.539062 C 299.335938 184.375 332.542969 184.453125 365.746094 184.46875 C 366.320312 184.46875 366.890625 184.585938 367.671875 184.675781 C 369.621094 191.519531 367.367188 197.925781 365.203125 204.089844 C 360.074219 218.703125 350.152344 229.015625 334.761719 231.996094 C 325.46875 233.796875 315.699219 233.421875 306.140625 233.484375 C 291.308594 233.578125 276.410156 232.292969 261.652344 233.265625 C 241.390625 234.601562 226.527344 244.496094 219.859375 264.636719 C 219.808594 264.796875 219.402344 264.839844 218.617188 265.15625 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 97.999573%, 99.598694%)" fill-opacity="1" d="M 320.90625 240.421875 C 302.550781 240.429688 284.191406 240.320312 265.835938 240.484375 C 264.132812 240.5 262.402344 240.609375 260.683594 240.8125 L 260.683594 289.316406 C 262.023438 289.265625 263.382812 289.246094 264.773438 289.296875 C 276.019531 289.691406 287.410156 289.910156 298.175781 285.503906 C 315.289062 278.5 323.78125 259.789062 324.613281 243.25 C 324.761719 240.328125 322.902344 240.421875 320.90625 240.421875 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 218.472656 375.054688 C 218.472656 365.78125 218.421875 356.511719 218.484375 347.242188 C 218.597656 330.410156 225.027344 316.386719 237.917969 305.617188 C 243.933594 300.59375 250.996094 297.296875 259.0625 297.058594 C 259.929688 297.03125 261.621094 298.476562 261.609375 299.214844 C 261.4375 310.222656 261.621094 321.285156 260.507812 332.214844 C 259.710938 340.015625 253.851562 344.730469 246.660156 347.261719 C 232.933594 352.09375 224.273438 361.769531 218.472656 375.054688 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 255.324219 185.691406 L 255.324219 234.003906 C 257.019531 233.71875 258.753906 233.503906 260.535156 233.355469 L 260.535156 184.820312 C 258.769531 184.996094 257.023438 185.285156 255.324219 185.691406 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 255.324219 241.773438 L 255.324219 289.804688 C 257.019531 289.558594 258.753906 289.398438 260.535156 289.324219 L 260.535156 240.828125 C 258.777344 241.039062 257.027344 241.355469 255.324219 241.773438 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 260.535156 297.75 C 260.03125 297.351562 259.460938 297.046875 259.0625 297.058594 C 250.996094 297.296875 243.933594 300.59375 237.917969 305.617188 C 225.027344 316.386719 218.597656 330.410156 218.484375 347.242188 C 218.421875 356.511719 218.472656 365.78125 218.472656 375.054688 C 224.273438 361.769531 232.933594 352.09375 246.660156 347.261719 C 253.851562 344.730469 259.710938 340.015625 260.507812 332.214844 C 260.515625 332.105469 260.523438 331.996094 260.535156 331.890625 Z M 260.535156 297.75 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 185.617188 C 254.441406 185.890625 253.28125 186.207031 252.167969 186.613281 C 232.96875 193.613281 222.34375 208.066406 219.605469 227.855469 C 218.179688 238.148438 218.871094 248.734375 218.625 259.1875 C 218.578125 261.113281 218.617188 263.039062 218.617188 265.15625 C 219.402344 264.839844 219.808594 264.796875 219.859375 264.636719 C 225.84375 246.554688 238.445312 236.738281 255.621094 233.953125 Z M 255.621094 185.617188 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 241.695312 C 255.066406 241.828125 254.519531 241.96875 253.976562 242.121094 C 234.320312 247.703125 223.265625 261.832031 219.863281 280.964844 C 217.476562 294.375 218.386719 308.375 217.777344 323.160156 C 221.066406 317.011719 223.09375 311.636719 226.441406 307.273438 C 234.113281 297.269531 243.816406 291.414062 255.621094 289.765625 Z M 255.621094 241.695312 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 301.894531 C 255.179688 301.519531 254.675781 301.238281 254.320312 301.246094 C 247.199219 301.472656 240.960938 304.550781 235.648438 309.246094 C 224.257812 319.308594 218.582031 332.414062 218.480469 348.140625 C 218.425781 356.804688 218.46875 365.46875 218.46875 374.132812 C 223.59375 361.71875 231.242188 352.679688 243.367188 348.160156 C 249.71875 345.796875 254.894531 341.390625 255.597656 334.097656 C 255.605469 334 255.613281 333.898438 255.621094 333.796875 Z M 255.621094 301.894531 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 363.371094 188.578125 C 362.625 188.5 362.078125 188.390625 361.53125 188.390625 C 329.789062 188.378906 298.050781 188.304688 266.3125 188.457031 C 264.410156 188.464844 262.464844 188.554688 260.535156 188.761719 L 260.535156 233.398438 C 261.027344 233.355469 261.527344 233.316406 262.027344 233.28125 C 276.136719 232.386719 290.378906 233.570312 304.554688 233.484375 C 313.691406 233.429688 323.03125 233.769531 331.914062 232.113281 C 346.621094 229.375 356.109375 219.886719 361.011719 206.441406 C 363.082031 200.769531 365.234375 194.875 363.371094 188.578125 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 317.890625 243.613281 C 300.453125 243.617188 283.015625 243.519531 265.578125 243.671875 C 263.957031 243.683594 262.316406 243.789062 260.683594 243.976562 L 260.683594 289.328125 C 261.957031 289.28125 263.246094 289.261719 264.566406 289.308594 C 275.25 289.679688 286.070312 289.882812 296.296875 285.761719 C 312.550781 279.214844 320.621094 261.71875 321.40625 246.257812 C 321.546875 243.527344 319.785156 243.609375 317.890625 243.613281 "/>
+</svg>
+<span class="lockup-word">طلاقة</span></div>
+    <div class="band-meta">
+      <span>أكاديمية طلاقة</span>
+      <span class="ft-url" dir="ltr">fluentia.academy</span>
+    </div>
+  </div>
+</section>
+
+<section class="page inner">
+  
+  <header class="hd">
+    <div class="lockup"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="215.68 182.32 154.72 194.56">
+<path fill-rule="nonzero" fill="rgb(0%, 97.999573%, 99.598694%)" fill-opacity="1" d="M 218.617188 265.15625 C 218.617188 263.039062 218.578125 261.113281 218.625 259.1875 C 218.871094 248.734375 218.179688 238.148438 219.605469 227.855469 C 222.34375 208.070312 232.96875 193.613281 252.167969 186.613281 C 256.507812 185.03125 261.457031 184.5625 266.132812 184.539062 C 299.335938 184.375 332.542969 184.453125 365.746094 184.46875 C 366.320312 184.46875 366.890625 184.585938 367.671875 184.675781 C 369.621094 191.519531 367.367188 197.925781 365.203125 204.089844 C 360.074219 218.703125 350.152344 229.015625 334.761719 231.996094 C 325.46875 233.796875 315.699219 233.421875 306.140625 233.484375 C 291.308594 233.578125 276.410156 232.292969 261.652344 233.265625 C 241.390625 234.601562 226.527344 244.496094 219.859375 264.636719 C 219.808594 264.796875 219.402344 264.839844 218.617188 265.15625 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 97.999573%, 99.598694%)" fill-opacity="1" d="M 320.90625 240.421875 C 302.550781 240.429688 284.191406 240.320312 265.835938 240.484375 C 264.132812 240.5 262.402344 240.609375 260.683594 240.8125 L 260.683594 289.316406 C 262.023438 289.265625 263.382812 289.246094 264.773438 289.296875 C 276.019531 289.691406 287.410156 289.910156 298.175781 285.503906 C 315.289062 278.5 323.78125 259.789062 324.613281 243.25 C 324.761719 240.328125 322.902344 240.421875 320.90625 240.421875 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 218.472656 375.054688 C 218.472656 365.78125 218.421875 356.511719 218.484375 347.242188 C 218.597656 330.410156 225.027344 316.386719 237.917969 305.617188 C 243.933594 300.59375 250.996094 297.296875 259.0625 297.058594 C 259.929688 297.03125 261.621094 298.476562 261.609375 299.214844 C 261.4375 310.222656 261.621094 321.285156 260.507812 332.214844 C 259.710938 340.015625 253.851562 344.730469 246.660156 347.261719 C 232.933594 352.09375 224.273438 361.769531 218.472656 375.054688 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 255.324219 185.691406 L 255.324219 234.003906 C 257.019531 233.71875 258.753906 233.503906 260.535156 233.355469 L 260.535156 184.820312 C 258.769531 184.996094 257.023438 185.285156 255.324219 185.691406 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 255.324219 241.773438 L 255.324219 289.804688 C 257.019531 289.558594 258.753906 289.398438 260.535156 289.324219 L 260.535156 240.828125 C 258.777344 241.039062 257.027344 241.355469 255.324219 241.773438 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 260.535156 297.75 C 260.03125 297.351562 259.460938 297.046875 259.0625 297.058594 C 250.996094 297.296875 243.933594 300.59375 237.917969 305.617188 C 225.027344 316.386719 218.597656 330.410156 218.484375 347.242188 C 218.421875 356.511719 218.472656 365.78125 218.472656 375.054688 C 224.273438 361.769531 232.933594 352.09375 246.660156 347.261719 C 253.851562 344.730469 259.710938 340.015625 260.507812 332.214844 C 260.515625 332.105469 260.523438 331.996094 260.535156 331.890625 Z M 260.535156 297.75 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 185.617188 C 254.441406 185.890625 253.28125 186.207031 252.167969 186.613281 C 232.96875 193.613281 222.34375 208.066406 219.605469 227.855469 C 218.179688 238.148438 218.871094 248.734375 218.625 259.1875 C 218.578125 261.113281 218.617188 263.039062 218.617188 265.15625 C 219.402344 264.839844 219.808594 264.796875 219.859375 264.636719 C 225.84375 246.554688 238.445312 236.738281 255.621094 233.953125 Z M 255.621094 185.617188 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 241.695312 C 255.066406 241.828125 254.519531 241.96875 253.976562 242.121094 C 234.320312 247.703125 223.265625 261.832031 219.863281 280.964844 C 217.476562 294.375 218.386719 308.375 217.777344 323.160156 C 221.066406 317.011719 223.09375 311.636719 226.441406 307.273438 C 234.113281 297.269531 243.816406 291.414062 255.621094 289.765625 Z M 255.621094 241.695312 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 301.894531 C 255.179688 301.519531 254.675781 301.238281 254.320312 301.246094 C 247.199219 301.472656 240.960938 304.550781 235.648438 309.246094 C 224.257812 319.308594 218.582031 332.414062 218.480469 348.140625 C 218.425781 356.804688 218.46875 365.46875 218.46875 374.132812 C 223.59375 361.71875 231.242188 352.679688 243.367188 348.160156 C 249.71875 345.796875 254.894531 341.390625 255.597656 334.097656 C 255.605469 334 255.613281 333.898438 255.621094 333.796875 Z M 255.621094 301.894531 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 363.371094 188.578125 C 362.625 188.5 362.078125 188.390625 361.53125 188.390625 C 329.789062 188.378906 298.050781 188.304688 266.3125 188.457031 C 264.410156 188.464844 262.464844 188.554688 260.535156 188.761719 L 260.535156 233.398438 C 261.027344 233.355469 261.527344 233.316406 262.027344 233.28125 C 276.136719 232.386719 290.378906 233.570312 304.554688 233.484375 C 313.691406 233.429688 323.03125 233.769531 331.914062 232.113281 C 346.621094 229.375 356.109375 219.886719 361.011719 206.441406 C 363.082031 200.769531 365.234375 194.875 363.371094 188.578125 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 317.890625 243.613281 C 300.453125 243.617188 283.015625 243.519531 265.578125 243.671875 C 263.957031 243.683594 262.316406 243.789062 260.683594 243.976562 L 260.683594 289.328125 C 261.957031 289.28125 263.246094 289.261719 264.566406 289.308594 C 275.25 289.679688 286.070312 289.882812 296.296875 285.761719 C 312.550781 279.214844 320.621094 261.71875 321.40625 246.257812 C 321.546875 243.527344 319.785156 243.609375 317.890625 243.613281 "/>
+</svg>
+<span class="lockup-word">طلاقة</span></div>
+    <div class="hd-meta"><span class="hd-pkg">التدريب الفردي المكثّف</span><span class="hd-num">02</span></div>
+  </header>
+  <main class="body">
+    
+    <div class="st">
+      <div class="st-kicker">لمن هذه الباقة؟</div>
+      <h2 class="st-title">لمن صُمّمت<br>التدريب الفردي المكثّف؟</h2>
+      <p class="st-lead">باقتنا الأعلى، لمن يكون الهدف كبيراً والوقت ثميناً.</p>
+    </div>
+    <ol class="who">
+      <li><span class="who-n">01</span><div><div class="who-t">كبار الموظفين والقياديون</div><div class="who-b">اجتماعات وعروض ومراسلات تحتاج إنجليزياً يليق بالموقع.</div></div></li><li><span class="who-n">02</span><div><div class="who-t">أصحاب الأعمال</div><div class="who-b">تعلّم بأعلى كثافة، بمرونة كاملة في المواعيد.</div></div></li><li><span class="who-n">03</span><div><div class="who-t">من لديه هدف محدد وموعد قريب</div><div class="who-b">مقابلة أو انتقال وظيفي أو اختبار <bdi class="lat" dir="ltr">IELTS</bdi>، بخطة تعرف وجهتها.</div></div></li><li><span class="who-n">04</span><div><div class="who-t">من يريد أثراً سريعاً</div><div class="who-b">كثيرون يصلون إلى هدفهم خلال شهرين إلى ثلاثة، والأثر يُلمس عادةً من الشهر الأول.</div></div></li>
+    </ol>
+    
+    <div class="pace">
+      <div class="pace-head">
+        <div class="pace-title">الإيقاع الشهري</div>
+        <div class="pace-note">بمعدّل 3 حصص فردية وجلستي تطبيق في الأسبوع.</div>
+      </div>
+      <div class="pace-weeks">
+        <div class="pw"><div class="pw-cells"><span class="pc pc-p"></span><span class="pc pc-p"></span><span class="pc pc-p"></span><span class="pc pc-t"></span><span class="pc pc-t"></span></div><div class="pw-l">الأسبوع 1</div></div><div class="pw"><div class="pw-cells"><span class="pc pc-p"></span><span class="pc pc-p"></span><span class="pc pc-p"></span><span class="pc pc-t"></span><span class="pc pc-t"></span></div><div class="pw-l">الأسبوع 2</div></div><div class="pw"><div class="pw-cells"><span class="pc pc-p"></span><span class="pc pc-p"></span><span class="pc pc-p"></span><span class="pc pc-t"></span><span class="pc pc-t"></span></div><div class="pw-l">الأسبوع 3</div></div><div class="pw"><div class="pw-cells"><span class="pc pc-p"></span><span class="pc pc-p"></span><span class="pc pc-p"></span><span class="pc pc-t"></span><span class="pc pc-t"></span></div><div class="pw-l">الأسبوع 4</div></div>
+      </div>
+      <div class="pace-legend"><span><span class="pc pc-p"></span>حصة فردية</span><span><span class="pc pc-t"></span>جلسة تطبيق</span></div>
+    </div>
+  </main>
+  
+  <footer class="ft">
+    <span>أكاديمية طلاقة</span>
+    <span class="ft-url" dir="ltr">fluentia.academy</span>
+  </footer>
+</section>
+
+<section class="page inner">
+  
+  <header class="hd">
+    <div class="lockup"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="215.68 182.32 154.72 194.56">
+<path fill-rule="nonzero" fill="rgb(0%, 97.999573%, 99.598694%)" fill-opacity="1" d="M 218.617188 265.15625 C 218.617188 263.039062 218.578125 261.113281 218.625 259.1875 C 218.871094 248.734375 218.179688 238.148438 219.605469 227.855469 C 222.34375 208.070312 232.96875 193.613281 252.167969 186.613281 C 256.507812 185.03125 261.457031 184.5625 266.132812 184.539062 C 299.335938 184.375 332.542969 184.453125 365.746094 184.46875 C 366.320312 184.46875 366.890625 184.585938 367.671875 184.675781 C 369.621094 191.519531 367.367188 197.925781 365.203125 204.089844 C 360.074219 218.703125 350.152344 229.015625 334.761719 231.996094 C 325.46875 233.796875 315.699219 233.421875 306.140625 233.484375 C 291.308594 233.578125 276.410156 232.292969 261.652344 233.265625 C 241.390625 234.601562 226.527344 244.496094 219.859375 264.636719 C 219.808594 264.796875 219.402344 264.839844 218.617188 265.15625 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 97.999573%, 99.598694%)" fill-opacity="1" d="M 320.90625 240.421875 C 302.550781 240.429688 284.191406 240.320312 265.835938 240.484375 C 264.132812 240.5 262.402344 240.609375 260.683594 240.8125 L 260.683594 289.316406 C 262.023438 289.265625 263.382812 289.246094 264.773438 289.296875 C 276.019531 289.691406 287.410156 289.910156 298.175781 285.503906 C 315.289062 278.5 323.78125 259.789062 324.613281 243.25 C 324.761719 240.328125 322.902344 240.421875 320.90625 240.421875 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 218.472656 375.054688 C 218.472656 365.78125 218.421875 356.511719 218.484375 347.242188 C 218.597656 330.410156 225.027344 316.386719 237.917969 305.617188 C 243.933594 300.59375 250.996094 297.296875 259.0625 297.058594 C 259.929688 297.03125 261.621094 298.476562 261.609375 299.214844 C 261.4375 310.222656 261.621094 321.285156 260.507812 332.214844 C 259.710938 340.015625 253.851562 344.730469 246.660156 347.261719 C 232.933594 352.09375 224.273438 361.769531 218.472656 375.054688 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 255.324219 185.691406 L 255.324219 234.003906 C 257.019531 233.71875 258.753906 233.503906 260.535156 233.355469 L 260.535156 184.820312 C 258.769531 184.996094 257.023438 185.285156 255.324219 185.691406 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 255.324219 241.773438 L 255.324219 289.804688 C 257.019531 289.558594 258.753906 289.398438 260.535156 289.324219 L 260.535156 240.828125 C 258.777344 241.039062 257.027344 241.355469 255.324219 241.773438 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 260.535156 297.75 C 260.03125 297.351562 259.460938 297.046875 259.0625 297.058594 C 250.996094 297.296875 243.933594 300.59375 237.917969 305.617188 C 225.027344 316.386719 218.597656 330.410156 218.484375 347.242188 C 218.421875 356.511719 218.472656 365.78125 218.472656 375.054688 C 224.273438 361.769531 232.933594 352.09375 246.660156 347.261719 C 253.851562 344.730469 259.710938 340.015625 260.507812 332.214844 C 260.515625 332.105469 260.523438 331.996094 260.535156 331.890625 Z M 260.535156 297.75 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 185.617188 C 254.441406 185.890625 253.28125 186.207031 252.167969 186.613281 C 232.96875 193.613281 222.34375 208.066406 219.605469 227.855469 C 218.179688 238.148438 218.871094 248.734375 218.625 259.1875 C 218.578125 261.113281 218.617188 263.039062 218.617188 265.15625 C 219.402344 264.839844 219.808594 264.796875 219.859375 264.636719 C 225.84375 246.554688 238.445312 236.738281 255.621094 233.953125 Z M 255.621094 185.617188 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 241.695312 C 255.066406 241.828125 254.519531 241.96875 253.976562 242.121094 C 234.320312 247.703125 223.265625 261.832031 219.863281 280.964844 C 217.476562 294.375 218.386719 308.375 217.777344 323.160156 C 221.066406 317.011719 223.09375 311.636719 226.441406 307.273438 C 234.113281 297.269531 243.816406 291.414062 255.621094 289.765625 Z M 255.621094 241.695312 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 301.894531 C 255.179688 301.519531 254.675781 301.238281 254.320312 301.246094 C 247.199219 301.472656 240.960938 304.550781 235.648438 309.246094 C 224.257812 319.308594 218.582031 332.414062 218.480469 348.140625 C 218.425781 356.804688 218.46875 365.46875 218.46875 374.132812 C 223.59375 361.71875 231.242188 352.679688 243.367188 348.160156 C 249.71875 345.796875 254.894531 341.390625 255.597656 334.097656 C 255.605469 334 255.613281 333.898438 255.621094 333.796875 Z M 255.621094 301.894531 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 363.371094 188.578125 C 362.625 188.5 362.078125 188.390625 361.53125 188.390625 C 329.789062 188.378906 298.050781 188.304688 266.3125 188.457031 C 264.410156 188.464844 262.464844 188.554688 260.535156 188.761719 L 260.535156 233.398438 C 261.027344 233.355469 261.527344 233.316406 262.027344 233.28125 C 276.136719 232.386719 290.378906 233.570312 304.554688 233.484375 C 313.691406 233.429688 323.03125 233.769531 331.914062 232.113281 C 346.621094 229.375 356.109375 219.886719 361.011719 206.441406 C 363.082031 200.769531 365.234375 194.875 363.371094 188.578125 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 317.890625 243.613281 C 300.453125 243.617188 283.015625 243.519531 265.578125 243.671875 C 263.957031 243.683594 262.316406 243.789062 260.683594 243.976562 L 260.683594 289.328125 C 261.957031 289.28125 263.246094 289.261719 264.566406 289.308594 C 275.25 289.679688 286.070312 289.882812 296.296875 285.761719 C 312.550781 279.214844 320.621094 261.71875 321.40625 246.257812 C 321.546875 243.527344 319.785156 243.609375 317.890625 243.613281 "/>
+</svg>
+<span class="lockup-word">طلاقة</span></div>
+    <div class="hd-meta"><span class="hd-pkg">التدريب الفردي المكثّف</span><span class="hd-num">03</span></div>
+  </header>
+  <main class="body">
+    
+    <div class="st">
+      <div class="st-kicker">كل شهر</div>
+      <h2 class="st-title">ماذا يشمل<br>اشتراكك كل شهر؟</h2>
+      <p class="st-lead">ما يعادل تقريباً ثلاثة أشهر من الدورات التقليدية، في شهر واحد.</p>
+    </div>
+    <div class="nums">
+      <div class="num"><div class="num-n">12</div><div class="num-l">حصة فردية، واحد لواحد</div></div><div class="num"><div class="num-n">8</div><div class="num-l">جلسات تطبيق على نقاط الضعف</div></div><div class="num"><div class="num-n">2</div><div class="num-l">خبيران: مدرّب خاص ومرشد أكاديمي</div></div><div class="num"><div class="num-n">1</div><div class="num-l">منهج مبني لمجالك وهدفك</div></div>
+    </div>
+    
+    <div class="experts ">
+      <div class="ex-title">خبيران على متعلّم واحد</div>
+      <div class="ex-row">
+        <div class="ex-card"><div class="ex-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.7 3.1-6.3 7-6.3s7 2.6 7 6.3"/></svg></div><div class="ex-role">المدرّب الخاص</div><div class="ex-b">يقود الحصص الفردية ويبني المهارة حصة بعد حصة.</div></div>
+        <div class="ex-mid"><span class="ex-dot"></span><span class="ex-lbl">المتعلّم</span></div>
+        <div class="ex-card"><div class="ex-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.6 8.4-2 5.2-5.2 2 2-5.2z"/></svg></div><div class="ex-role">المرشد الأكاديمي</div><div class="ex-b">شخص آخر غير المدرّب، غالباً متحدّث أصلي، يوجّه ويتابع ويدير جلسات التطبيق.</div></div>
+      </div>
+    </div>
+    
+    <ul class="inc inc-tight">
+      <li><span class="inc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></svg></span><div><div class="inc-t">جلسة تشخيص مطوّلة</div><div class="inc-b">بداية دقيقة على الأهداف كما هي، لا كما يفترضها كتاب.</div></div></li><li><span class="inc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.2 9 4l6 2.3 5.5-2.2v13.7L15 20l-6-2.3-5.5 2.2z"/><path d="M9 4v13.7M15 6.3V20"/></svg></span><div><div class="inc-t">منهج مخصّص</div><div class="inc-b">يُبنى لمجالك المهني وأهدافك، ويتطوّر معك.</div></div></li><li><span class="inc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.3V12l3.3 2.2"/></svg></span><div><div class="inc-t">مرونة كاملة في المواعيد</div><div class="inc-b">تُرتَّب الحصص والجلسات حول جدولك، لا العكس.</div></div></li><li><span class="inc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.6h17M8 3v4M16 3v4"/><path d="m9.2 14.6 2 2 3.8-3.9"/></svg></span><div><div class="inc-t">اشتراك شهري</div><div class="inc-b">بلا التزام طويل، والقرار بعد كل شهر لك.</div></div></li><li><span class="inc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m8.8 13.4-1.6 7.1L12 18l4.8 2.5-1.6-7.1"/></svg></span><div><div class="inc-t">تحضير <bdi class="lat" dir="ltr">IELTS</bdi></div><div class="inc-b">متاح ضمن الباقة لمن يستعد للاختبار.</div></div></li><li><span class="inc-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4"/><path d="M10.5 17.8h3"/></svg></span><div><div class="inc-t">المنصة والتطبيق</div><div class="inc-b">وصول كامل طوال شهر الاشتراك، على الجوال والكمبيوتر.</div></div></li>
+    </ul>
+  </main>
+  
+  <footer class="ft">
+    <span>أكاديمية طلاقة</span>
+    <span class="ft-url" dir="ltr">fluentia.academy</span>
+  </footer>
+</section>
+
+<section class="page inner">
+  
+  <header class="hd">
+    <div class="lockup"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="215.68 182.32 154.72 194.56">
+<path fill-rule="nonzero" fill="rgb(0%, 97.999573%, 99.598694%)" fill-opacity="1" d="M 218.617188 265.15625 C 218.617188 263.039062 218.578125 261.113281 218.625 259.1875 C 218.871094 248.734375 218.179688 238.148438 219.605469 227.855469 C 222.34375 208.070312 232.96875 193.613281 252.167969 186.613281 C 256.507812 185.03125 261.457031 184.5625 266.132812 184.539062 C 299.335938 184.375 332.542969 184.453125 365.746094 184.46875 C 366.320312 184.46875 366.890625 184.585938 367.671875 184.675781 C 369.621094 191.519531 367.367188 197.925781 365.203125 204.089844 C 360.074219 218.703125 350.152344 229.015625 334.761719 231.996094 C 325.46875 233.796875 315.699219 233.421875 306.140625 233.484375 C 291.308594 233.578125 276.410156 232.292969 261.652344 233.265625 C 241.390625 234.601562 226.527344 244.496094 219.859375 264.636719 C 219.808594 264.796875 219.402344 264.839844 218.617188 265.15625 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 97.999573%, 99.598694%)" fill-opacity="1" d="M 320.90625 240.421875 C 302.550781 240.429688 284.191406 240.320312 265.835938 240.484375 C 264.132812 240.5 262.402344 240.609375 260.683594 240.8125 L 260.683594 289.316406 C 262.023438 289.265625 263.382812 289.246094 264.773438 289.296875 C 276.019531 289.691406 287.410156 289.910156 298.175781 285.503906 C 315.289062 278.5 323.78125 259.789062 324.613281 243.25 C 324.761719 240.328125 322.902344 240.421875 320.90625 240.421875 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 218.472656 375.054688 C 218.472656 365.78125 218.421875 356.511719 218.484375 347.242188 C 218.597656 330.410156 225.027344 316.386719 237.917969 305.617188 C 243.933594 300.59375 250.996094 297.296875 259.0625 297.058594 C 259.929688 297.03125 261.621094 298.476562 261.609375 299.214844 C 261.4375 310.222656 261.621094 321.285156 260.507812 332.214844 C 259.710938 340.015625 253.851562 344.730469 246.660156 347.261719 C 232.933594 352.09375 224.273438 361.769531 218.472656 375.054688 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 255.324219 185.691406 L 255.324219 234.003906 C 257.019531 233.71875 258.753906 233.503906 260.535156 233.355469 L 260.535156 184.820312 C 258.769531 184.996094 257.023438 185.285156 255.324219 185.691406 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 255.324219 241.773438 L 255.324219 289.804688 C 257.019531 289.558594 258.753906 289.398438 260.535156 289.324219 L 260.535156 240.828125 C 258.777344 241.039062 257.027344 241.355469 255.324219 241.773438 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 260.535156 297.75 C 260.03125 297.351562 259.460938 297.046875 259.0625 297.058594 C 250.996094 297.296875 243.933594 300.59375 237.917969 305.617188 C 225.027344 316.386719 218.597656 330.410156 218.484375 347.242188 C 218.421875 356.511719 218.472656 365.78125 218.472656 375.054688 C 224.273438 361.769531 232.933594 352.09375 246.660156 347.261719 C 253.851562 344.730469 259.710938 340.015625 260.507812 332.214844 C 260.515625 332.105469 260.523438 331.996094 260.535156 331.890625 Z M 260.535156 297.75 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 185.617188 C 254.441406 185.890625 253.28125 186.207031 252.167969 186.613281 C 232.96875 193.613281 222.34375 208.066406 219.605469 227.855469 C 218.179688 238.148438 218.871094 248.734375 218.625 259.1875 C 218.578125 261.113281 218.617188 263.039062 218.617188 265.15625 C 219.402344 264.839844 219.808594 264.796875 219.859375 264.636719 C 225.84375 246.554688 238.445312 236.738281 255.621094 233.953125 Z M 255.621094 185.617188 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 241.695312 C 255.066406 241.828125 254.519531 241.96875 253.976562 242.121094 C 234.320312 247.703125 223.265625 261.832031 219.863281 280.964844 C 217.476562 294.375 218.386719 308.375 217.777344 323.160156 C 221.066406 317.011719 223.09375 311.636719 226.441406 307.273438 C 234.113281 297.269531 243.816406 291.414062 255.621094 289.765625 Z M 255.621094 241.695312 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 301.894531 C 255.179688 301.519531 254.675781 301.238281 254.320312 301.246094 C 247.199219 301.472656 240.960938 304.550781 235.648438 309.246094 C 224.257812 319.308594 218.582031 332.414062 218.480469 348.140625 C 218.425781 356.804688 218.46875 365.46875 218.46875 374.132812 C 223.59375 361.71875 231.242188 352.679688 243.367188 348.160156 C 249.71875 345.796875 254.894531 341.390625 255.597656 334.097656 C 255.605469 334 255.613281 333.898438 255.621094 333.796875 Z M 255.621094 301.894531 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 363.371094 188.578125 C 362.625 188.5 362.078125 188.390625 361.53125 188.390625 C 329.789062 188.378906 298.050781 188.304688 266.3125 188.457031 C 264.410156 188.464844 262.464844 188.554688 260.535156 188.761719 L 260.535156 233.398438 C 261.027344 233.355469 261.527344 233.316406 262.027344 233.28125 C 276.136719 232.386719 290.378906 233.570312 304.554688 233.484375 C 313.691406 233.429688 323.03125 233.769531 331.914062 232.113281 C 346.621094 229.375 356.109375 219.886719 361.011719 206.441406 C 363.082031 200.769531 365.234375 194.875 363.371094 188.578125 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 317.890625 243.613281 C 300.453125 243.617188 283.015625 243.519531 265.578125 243.671875 C 263.957031 243.683594 262.316406 243.789062 260.683594 243.976562 L 260.683594 289.328125 C 261.957031 289.28125 263.246094 289.261719 264.566406 289.308594 C 275.25 289.679688 286.070312 289.882812 296.296875 285.761719 C 312.550781 279.214844 320.621094 261.71875 321.40625 246.257812 C 321.546875 243.527344 319.785156 243.609375 317.890625 243.613281 "/>
+</svg>
+<span class="lockup-word">طلاقة</span></div>
+    <div class="hd-meta"><span class="hd-pkg">التدريب الفردي المكثّف</span><span class="hd-num">04</span></div>
+  </header>
+  <main class="body">
+    
+    <div class="st">
+      <div class="st-kicker">رحلتك</div>
+      <h2 class="st-title">كيف تسير رحلتك</h2>
+      <p class="st-lead">كل شيء في هذه الرحلة يبدأ من هدفك، وينتهي عنده.</p>
+    </div>
+    
+    <ol class="tl">
+      <li><span class="tl-node">1</span><div class="tl-text"><div class="tl-t">جلسة تشخيص مطوّلة</div><div class="tl-b">فهم دقيق للهدف والمجال والمستوى، ونقطة الانطلاق.</div></div></li><li><span class="tl-node">2</span><div class="tl-text"><div class="tl-t">منهج مبني لك</div><div class="tl-b">محاور ومواقف من مجالك المهني، مرتّبة نحو هدفك.</div></div></li><li><span class="tl-node">3</span><div class="tl-text"><div class="tl-t">3 حصص فردية أسبوعياً</div><div class="tl-b">مع مدرّبك الخاص، في مواعيد تناسب جدولك.</div></div></li><li><span class="tl-node">4</span><div class="tl-text"><div class="tl-t">جلستا تطبيق أسبوعياً</div><div class="tl-b">مع المرشد الأكاديمي، على نقاط الضعف تحديداً.</div></div></li><li><span class="tl-node">5</span><div class="tl-text"><div class="tl-t">متابعة لا تنقطع</div><div class="tl-b">المرشد يتابع التقدّم ويعدّل المسار مع المدرّب.</div></div></li><li><span class="tl-node">6</span><div class="tl-text"><div class="tl-t">الوصول إلى الهدف</div><div class="tl-b">كثيرون يصلون خلال شهرين إلى ثلاثة، والأثر يُلمس عادةً من الشهر الأول.</div></div></li>
+    </ol>
+    
+    
+    <div class="outcomes">
+      <div class="ex-title">ما يمكن توقّعه</div>
+      <div class="oc-row">
+        <div class="oc"><div class="oc-n" dir="ltr">3</div><div class="oc-l">أشهر من الدورات التقليدية، في شهر واحد تقريباً</div></div><div class="oc"><div class="oc-n" dir="ltr">2–3</div><div class="oc-l">أشهر يصل فيها كثيرون إلى هدفهم</div></div><div class="oc"><div class="oc-n" dir="ltr">1</div><div class="oc-l">الشهر الأول، حيث يُلمس الأثر عادةً</div></div>
+      </div>
+    </div>
+    
+  </main>
+  
+  <footer class="ft">
+    <span>أكاديمية طلاقة</span>
+    <span class="ft-url" dir="ltr">fluentia.academy</span>
+  </footer>
+</section>
+
+<section class="page inner">
+  
+  <header class="hd">
+    <div class="lockup"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="215.68 182.32 154.72 194.56">
+<path fill-rule="nonzero" fill="rgb(0%, 97.999573%, 99.598694%)" fill-opacity="1" d="M 218.617188 265.15625 C 218.617188 263.039062 218.578125 261.113281 218.625 259.1875 C 218.871094 248.734375 218.179688 238.148438 219.605469 227.855469 C 222.34375 208.070312 232.96875 193.613281 252.167969 186.613281 C 256.507812 185.03125 261.457031 184.5625 266.132812 184.539062 C 299.335938 184.375 332.542969 184.453125 365.746094 184.46875 C 366.320312 184.46875 366.890625 184.585938 367.671875 184.675781 C 369.621094 191.519531 367.367188 197.925781 365.203125 204.089844 C 360.074219 218.703125 350.152344 229.015625 334.761719 231.996094 C 325.46875 233.796875 315.699219 233.421875 306.140625 233.484375 C 291.308594 233.578125 276.410156 232.292969 261.652344 233.265625 C 241.390625 234.601562 226.527344 244.496094 219.859375 264.636719 C 219.808594 264.796875 219.402344 264.839844 218.617188 265.15625 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 97.999573%, 99.598694%)" fill-opacity="1" d="M 320.90625 240.421875 C 302.550781 240.429688 284.191406 240.320312 265.835938 240.484375 C 264.132812 240.5 262.402344 240.609375 260.683594 240.8125 L 260.683594 289.316406 C 262.023438 289.265625 263.382812 289.246094 264.773438 289.296875 C 276.019531 289.691406 287.410156 289.910156 298.175781 285.503906 C 315.289062 278.5 323.78125 259.789062 324.613281 243.25 C 324.761719 240.328125 322.902344 240.421875 320.90625 240.421875 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 218.472656 375.054688 C 218.472656 365.78125 218.421875 356.511719 218.484375 347.242188 C 218.597656 330.410156 225.027344 316.386719 237.917969 305.617188 C 243.933594 300.59375 250.996094 297.296875 259.0625 297.058594 C 259.929688 297.03125 261.621094 298.476562 261.609375 299.214844 C 261.4375 310.222656 261.621094 321.285156 260.507812 332.214844 C 259.710938 340.015625 253.851562 344.730469 246.660156 347.261719 C 232.933594 352.09375 224.273438 361.769531 218.472656 375.054688 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 255.324219 185.691406 L 255.324219 234.003906 C 257.019531 233.71875 258.753906 233.503906 260.535156 233.355469 L 260.535156 184.820312 C 258.769531 184.996094 257.023438 185.285156 255.324219 185.691406 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 255.324219 241.773438 L 255.324219 289.804688 C 257.019531 289.558594 258.753906 289.398438 260.535156 289.324219 L 260.535156 240.828125 C 258.777344 241.039062 257.027344 241.355469 255.324219 241.773438 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 260.535156 297.75 C 260.03125 297.351562 259.460938 297.046875 259.0625 297.058594 C 250.996094 297.296875 243.933594 300.59375 237.917969 305.617188 C 225.027344 316.386719 218.597656 330.410156 218.484375 347.242188 C 218.421875 356.511719 218.472656 365.78125 218.472656 375.054688 C 224.273438 361.769531 232.933594 352.09375 246.660156 347.261719 C 253.851562 344.730469 259.710938 340.015625 260.507812 332.214844 C 260.515625 332.105469 260.523438 331.996094 260.535156 331.890625 Z M 260.535156 297.75 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 185.617188 C 254.441406 185.890625 253.28125 186.207031 252.167969 186.613281 C 232.96875 193.613281 222.34375 208.066406 219.605469 227.855469 C 218.179688 238.148438 218.871094 248.734375 218.625 259.1875 C 218.578125 261.113281 218.617188 263.039062 218.617188 265.15625 C 219.402344 264.839844 219.808594 264.796875 219.859375 264.636719 C 225.84375 246.554688 238.445312 236.738281 255.621094 233.953125 Z M 255.621094 185.617188 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 241.695312 C 255.066406 241.828125 254.519531 241.96875 253.976562 242.121094 C 234.320312 247.703125 223.265625 261.832031 219.863281 280.964844 C 217.476562 294.375 218.386719 308.375 217.777344 323.160156 C 221.066406 317.011719 223.09375 311.636719 226.441406 307.273438 C 234.113281 297.269531 243.816406 291.414062 255.621094 289.765625 Z M 255.621094 241.695312 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 301.894531 C 255.179688 301.519531 254.675781 301.238281 254.320312 301.246094 C 247.199219 301.472656 240.960938 304.550781 235.648438 309.246094 C 224.257812 319.308594 218.582031 332.414062 218.480469 348.140625 C 218.425781 356.804688 218.46875 365.46875 218.46875 374.132812 C 223.59375 361.71875 231.242188 352.679688 243.367188 348.160156 C 249.71875 345.796875 254.894531 341.390625 255.597656 334.097656 C 255.605469 334 255.613281 333.898438 255.621094 333.796875 Z M 255.621094 301.894531 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 363.371094 188.578125 C 362.625 188.5 362.078125 188.390625 361.53125 188.390625 C 329.789062 188.378906 298.050781 188.304688 266.3125 188.457031 C 264.410156 188.464844 262.464844 188.554688 260.535156 188.761719 L 260.535156 233.398438 C 261.027344 233.355469 261.527344 233.316406 262.027344 233.28125 C 276.136719 232.386719 290.378906 233.570312 304.554688 233.484375 C 313.691406 233.429688 323.03125 233.769531 331.914062 232.113281 C 346.621094 229.375 356.109375 219.886719 361.011719 206.441406 C 363.082031 200.769531 365.234375 194.875 363.371094 188.578125 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 317.890625 243.613281 C 300.453125 243.617188 283.015625 243.519531 265.578125 243.671875 C 263.957031 243.683594 262.316406 243.789062 260.683594 243.976562 L 260.683594 289.328125 C 261.957031 289.28125 263.246094 289.261719 264.566406 289.308594 C 275.25 289.679688 286.070312 289.882812 296.296875 285.761719 C 312.550781 279.214844 320.621094 261.71875 321.40625 246.257812 C 321.546875 243.527344 319.785156 243.609375 317.890625 243.613281 "/>
+</svg>
+<span class="lockup-word">طلاقة</span></div>
+    <div class="hd-meta"><span class="hd-pkg">التدريب الفردي المكثّف</span><span class="hd-num">05</span></div>
+  </header>
+  <main class="body">
+    
+    <div class="st">
+      <div class="st-kicker">بين الحصص</div>
+      <h2 class="st-title">المنصة معك كل يوم</h2>
+      <p class="st-lead">الحصص تصنع التقدّم، والمنصة تحفظه وتبني عليه كل يوم.</p>
+    </div>
+    
+    <ul class="pf">
+      <li><span class="pf-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.2c2.9-.9 5.6-.6 8 1.1v13.2c-2.4-1.7-5.1-2-8-1.1z"/><path d="M20 5.2c-2.9-.9-5.6-.6-8 1.1v13.2c2.4-1.7 5.1-2 8-1.1z"/></svg></span><div class="pf-t">منهج طلاقة كاملاً</div><div class="pf-b">6 مستويات و72 وحدة: قراءة واستماع وقواعد ومفردات، في مسار واحد واضح.</div></li><li><span class="pf-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.2a6.5 6.5 0 0 0 13 0M12 17.8V21"/></svg></span><div class="pf-t">تقييم فوري للتحدّث</div><div class="pf-b">تسجيل صوتي يُقيَّم بالذكاء الاصطناعي خلال ثوانٍ، مع ملاحظات على النطق والطلاقة.</div></li><li><span class="pf-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.6L15.6 4.8a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L8.6 19z"/><path d="m13.8 6.6 3.6 3.6"/></svg></span><div class="pf-t">ملاحظات على الكتابة</div><div class="pf-b">كل نص يُكتب على المنصة يعود بتصحيح وشرح لما يمكن تحسينه.</div></li><li><span class="pf-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M7.5 3.8H19a2 2 0 0 1 2 2v11.4"/></svg></span><div class="pf-t">مفردات لا تُنسى</div><div class="pf-b">أكثر من 12 ألف كلمة بنظام التكرار المتباعد، تعود في الوقت المناسب للحفظ.</div></li><li><span class="pf-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="m10 9 5 3-5 3z"/></svg></span><div class="pf-t">تسجيلات الحصص</div><div class="pf-b">الحصة متاحة للمراجعة بعد انتهائها، متى ما احتجت إليها.</div></li><li><span class="pf-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m8.8 13.4-1.6 7.1L12 18l4.8 2.5-1.6-7.1"/></svg></span><div class="pf-t">مختبر <bdi class="lat" dir="ltr">IELTS</bdi></div><div class="pf-b">اختبار تشخيصي واختبارات تجريبية بتقييم للكتابة والتحدّث.</div></li><li><span class="pf-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 3 5.5 13.4h6L10.8 21l7.7-10.4h-6z"/></svg></span><div class="pf-t">تدريب الأفعال الشاذة</div><div class="pf-b">بطاقات سريعة وتحديات قصيرة تثبّت الأفعال الأكثر استخداماً.</div></li><li><span class="pf-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.2H10l-4.6 3.8v-3.8H4z"/><path d="M8 9.5h8M8 12.3h5"/></svg></span><div class="pf-t">مجتمع طلاقة</div><div class="pf-b">محادثات مع الزملاء والمدرّبين داخل المنصة، لا في مجموعات متفرّقة.</div></li>
+    </ul>
+    <div class="app-strip">
+      <span class="app-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4"/><path d="M10.5 17.8h3"/></svg></span>
+      <span>على الويب وتطبيق الجوال، بحساب واحد طوال شهر الاشتراك.</span>
+    </div>
+  </main>
+  
+  <footer class="ft">
+    <span>أكاديمية طلاقة</span>
+    <span class="ft-url" dir="ltr">fluentia.academy</span>
+  </footer>
+</section>
+
+<section class="page closing">
+  <div class="wm wm-close"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="215.68 182.32 154.72 194.56">
+<path fill-rule="nonzero" fill="rgb(0%, 97.999573%, 99.598694%)" fill-opacity="1" d="M 218.617188 265.15625 C 218.617188 263.039062 218.578125 261.113281 218.625 259.1875 C 218.871094 248.734375 218.179688 238.148438 219.605469 227.855469 C 222.34375 208.070312 232.96875 193.613281 252.167969 186.613281 C 256.507812 185.03125 261.457031 184.5625 266.132812 184.539062 C 299.335938 184.375 332.542969 184.453125 365.746094 184.46875 C 366.320312 184.46875 366.890625 184.585938 367.671875 184.675781 C 369.621094 191.519531 367.367188 197.925781 365.203125 204.089844 C 360.074219 218.703125 350.152344 229.015625 334.761719 231.996094 C 325.46875 233.796875 315.699219 233.421875 306.140625 233.484375 C 291.308594 233.578125 276.410156 232.292969 261.652344 233.265625 C 241.390625 234.601562 226.527344 244.496094 219.859375 264.636719 C 219.808594 264.796875 219.402344 264.839844 218.617188 265.15625 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 97.999573%, 99.598694%)" fill-opacity="1" d="M 320.90625 240.421875 C 302.550781 240.429688 284.191406 240.320312 265.835938 240.484375 C 264.132812 240.5 262.402344 240.609375 260.683594 240.8125 L 260.683594 289.316406 C 262.023438 289.265625 263.382812 289.246094 264.773438 289.296875 C 276.019531 289.691406 287.410156 289.910156 298.175781 285.503906 C 315.289062 278.5 323.78125 259.789062 324.613281 243.25 C 324.761719 240.328125 322.902344 240.421875 320.90625 240.421875 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 218.472656 375.054688 C 218.472656 365.78125 218.421875 356.511719 218.484375 347.242188 C 218.597656 330.410156 225.027344 316.386719 237.917969 305.617188 C 243.933594 300.59375 250.996094 297.296875 259.0625 297.058594 C 259.929688 297.03125 261.621094 298.476562 261.609375 299.214844 C 261.4375 310.222656 261.621094 321.285156 260.507812 332.214844 C 259.710938 340.015625 253.851562 344.730469 246.660156 347.261719 C 232.933594 352.09375 224.273438 361.769531 218.472656 375.054688 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 255.324219 185.691406 L 255.324219 234.003906 C 257.019531 233.71875 258.753906 233.503906 260.535156 233.355469 L 260.535156 184.820312 C 258.769531 184.996094 257.023438 185.285156 255.324219 185.691406 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 255.324219 241.773438 L 255.324219 289.804688 C 257.019531 289.558594 258.753906 289.398438 260.535156 289.324219 L 260.535156 240.828125 C 258.777344 241.039062 257.027344 241.355469 255.324219 241.773438 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 260.535156 297.75 C 260.03125 297.351562 259.460938 297.046875 259.0625 297.058594 C 250.996094 297.296875 243.933594 300.59375 237.917969 305.617188 C 225.027344 316.386719 218.597656 330.410156 218.484375 347.242188 C 218.421875 356.511719 218.472656 365.78125 218.472656 375.054688 C 224.273438 361.769531 232.933594 352.09375 246.660156 347.261719 C 253.851562 344.730469 259.710938 340.015625 260.507812 332.214844 C 260.515625 332.105469 260.523438 331.996094 260.535156 331.890625 Z M 260.535156 297.75 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 185.617188 C 254.441406 185.890625 253.28125 186.207031 252.167969 186.613281 C 232.96875 193.613281 222.34375 208.066406 219.605469 227.855469 C 218.179688 238.148438 218.871094 248.734375 218.625 259.1875 C 218.578125 261.113281 218.617188 263.039062 218.617188 265.15625 C 219.402344 264.839844 219.808594 264.796875 219.859375 264.636719 C 225.84375 246.554688 238.445312 236.738281 255.621094 233.953125 Z M 255.621094 185.617188 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 241.695312 C 255.066406 241.828125 254.519531 241.96875 253.976562 242.121094 C 234.320312 247.703125 223.265625 261.832031 219.863281 280.964844 C 217.476562 294.375 218.386719 308.375 217.777344 323.160156 C 221.066406 317.011719 223.09375 311.636719 226.441406 307.273438 C 234.113281 297.269531 243.816406 291.414062 255.621094 289.765625 Z M 255.621094 241.695312 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 301.894531 C 255.179688 301.519531 254.675781 301.238281 254.320312 301.246094 C 247.199219 301.472656 240.960938 304.550781 235.648438 309.246094 C 224.257812 319.308594 218.582031 332.414062 218.480469 348.140625 C 218.425781 356.804688 218.46875 365.46875 218.46875 374.132812 C 223.59375 361.71875 231.242188 352.679688 243.367188 348.160156 C 249.71875 345.796875 254.894531 341.390625 255.597656 334.097656 C 255.605469 334 255.613281 333.898438 255.621094 333.796875 Z M 255.621094 301.894531 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 363.371094 188.578125 C 362.625 188.5 362.078125 188.390625 361.53125 188.390625 C 329.789062 188.378906 298.050781 188.304688 266.3125 188.457031 C 264.410156 188.464844 262.464844 188.554688 260.535156 188.761719 L 260.535156 233.398438 C 261.027344 233.355469 261.527344 233.316406 262.027344 233.28125 C 276.136719 232.386719 290.378906 233.570312 304.554688 233.484375 C 313.691406 233.429688 323.03125 233.769531 331.914062 232.113281 C 346.621094 229.375 356.109375 219.886719 361.011719 206.441406 C 363.082031 200.769531 365.234375 194.875 363.371094 188.578125 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 317.890625 243.613281 C 300.453125 243.617188 283.015625 243.519531 265.578125 243.671875 C 263.957031 243.683594 262.316406 243.789062 260.683594 243.976562 L 260.683594 289.328125 C 261.957031 289.28125 263.246094 289.261719 264.566406 289.308594 C 275.25 289.679688 286.070312 289.882812 296.296875 285.761719 C 312.550781 279.214844 320.621094 261.71875 321.40625 246.257812 C 321.546875 243.527344 319.785156 243.609375 317.890625 243.613281 "/>
+</svg>
+</div>
+  <div class="cl-top"></div>
+  <div class="cl-body">
+    <p class="cl-line">هدف كبير، ووقت ثمين،<br>وفريق كامل يعمل عليهما.</p>
+    <div class="cl-facts">
+      <div class="cl-fact"><span class="cl-fact-k">المقاعد محدودة</span><span class="cl-fact-v">لأن كل متعلّم يعمل معه خبيران.</span></div>
+      <div class="cl-fact"><span class="cl-fact-k">اشتراك شهري</span><span class="cl-fact-v">بلا التزام طويل. نريد أن يُثبت الشهر الأول قيمتنا بنفسه.</span></div>
+      <div class="cl-fact"><span class="cl-fact-k">الخطوة التالية</span><span class="cl-fact-v">لقاء قصير مع المدرّب للتعرّف على هدفك وترتيب جدولك.</span></div>
+    </div>
+  </div>
+  <div class="cl-cta">
+    <div class="cta-k">للتواصل وحجز مقعدك</div>
+    <div class="cta-url" dir="ltr">fluentia.academy</div>
+    <div class="cta-row">
+      <div class="lockup lockup-lg"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="215.68 182.32 154.72 194.56">
+<path fill-rule="nonzero" fill="rgb(0%, 97.999573%, 99.598694%)" fill-opacity="1" d="M 218.617188 265.15625 C 218.617188 263.039062 218.578125 261.113281 218.625 259.1875 C 218.871094 248.734375 218.179688 238.148438 219.605469 227.855469 C 222.34375 208.070312 232.96875 193.613281 252.167969 186.613281 C 256.507812 185.03125 261.457031 184.5625 266.132812 184.539062 C 299.335938 184.375 332.542969 184.453125 365.746094 184.46875 C 366.320312 184.46875 366.890625 184.585938 367.671875 184.675781 C 369.621094 191.519531 367.367188 197.925781 365.203125 204.089844 C 360.074219 218.703125 350.152344 229.015625 334.761719 231.996094 C 325.46875 233.796875 315.699219 233.421875 306.140625 233.484375 C 291.308594 233.578125 276.410156 232.292969 261.652344 233.265625 C 241.390625 234.601562 226.527344 244.496094 219.859375 264.636719 C 219.808594 264.796875 219.402344 264.839844 218.617188 265.15625 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 97.999573%, 99.598694%)" fill-opacity="1" d="M 320.90625 240.421875 C 302.550781 240.429688 284.191406 240.320312 265.835938 240.484375 C 264.132812 240.5 262.402344 240.609375 260.683594 240.8125 L 260.683594 289.316406 C 262.023438 289.265625 263.382812 289.246094 264.773438 289.296875 C 276.019531 289.691406 287.410156 289.910156 298.175781 285.503906 C 315.289062 278.5 323.78125 259.789062 324.613281 243.25 C 324.761719 240.328125 322.902344 240.421875 320.90625 240.421875 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 218.472656 375.054688 C 218.472656 365.78125 218.421875 356.511719 218.484375 347.242188 C 218.597656 330.410156 225.027344 316.386719 237.917969 305.617188 C 243.933594 300.59375 250.996094 297.296875 259.0625 297.058594 C 259.929688 297.03125 261.621094 298.476562 261.609375 299.214844 C 261.4375 310.222656 261.621094 321.285156 260.507812 332.214844 C 259.710938 340.015625 253.851562 344.730469 246.660156 347.261719 C 232.933594 352.09375 224.273438 361.769531 218.472656 375.054688 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 255.324219 185.691406 L 255.324219 234.003906 C 257.019531 233.71875 258.753906 233.503906 260.535156 233.355469 L 260.535156 184.820312 C 258.769531 184.996094 257.023438 185.285156 255.324219 185.691406 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 255.324219 241.773438 L 255.324219 289.804688 C 257.019531 289.558594 258.753906 289.398438 260.535156 289.324219 L 260.535156 240.828125 C 258.777344 241.039062 257.027344 241.355469 255.324219 241.773438 "/>
+<path fill-rule="nonzero" fill="rgb(0.39978%, 48.999023%, 75.299072%)" fill-opacity="1" d="M 260.535156 297.75 C 260.03125 297.351562 259.460938 297.046875 259.0625 297.058594 C 250.996094 297.296875 243.933594 300.59375 237.917969 305.617188 C 225.027344 316.386719 218.597656 330.410156 218.484375 347.242188 C 218.421875 356.511719 218.472656 365.78125 218.472656 375.054688 C 224.273438 361.769531 232.933594 352.09375 246.660156 347.261719 C 253.851562 344.730469 259.710938 340.015625 260.507812 332.214844 C 260.515625 332.105469 260.523438 331.996094 260.535156 331.890625 Z M 260.535156 297.75 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 185.617188 C 254.441406 185.890625 253.28125 186.207031 252.167969 186.613281 C 232.96875 193.613281 222.34375 208.066406 219.605469 227.855469 C 218.179688 238.148438 218.871094 248.734375 218.625 259.1875 C 218.578125 261.113281 218.617188 263.039062 218.617188 265.15625 C 219.402344 264.839844 219.808594 264.796875 219.859375 264.636719 C 225.84375 246.554688 238.445312 236.738281 255.621094 233.953125 Z M 255.621094 185.617188 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 241.695312 C 255.066406 241.828125 254.519531 241.96875 253.976562 242.121094 C 234.320312 247.703125 223.265625 261.832031 219.863281 280.964844 C 217.476562 294.375 218.386719 308.375 217.777344 323.160156 C 221.066406 317.011719 223.09375 311.636719 226.441406 307.273438 C 234.113281 297.269531 243.816406 291.414062 255.621094 289.765625 Z M 255.621094 241.695312 "/>
+<path fill-rule="nonzero" fill="rgb(2.69928%, 41.598511%, 62.69989%)" fill-opacity="1" d="M 255.621094 301.894531 C 255.179688 301.519531 254.675781 301.238281 254.320312 301.246094 C 247.199219 301.472656 240.960938 304.550781 235.648438 309.246094 C 224.257812 319.308594 218.582031 332.414062 218.480469 348.140625 C 218.425781 356.804688 218.46875 365.46875 218.46875 374.132812 C 223.59375 361.71875 231.242188 352.679688 243.367188 348.160156 C 249.71875 345.796875 254.894531 341.390625 255.597656 334.097656 C 255.605469 334 255.613281 333.898438 255.621094 333.796875 Z M 255.621094 301.894531 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 363.371094 188.578125 C 362.625 188.5 362.078125 188.390625 361.53125 188.390625 C 329.789062 188.378906 298.050781 188.304688 266.3125 188.457031 C 264.410156 188.464844 262.464844 188.554688 260.535156 188.761719 L 260.535156 233.398438 C 261.027344 233.355469 261.527344 233.316406 262.027344 233.28125 C 276.136719 232.386719 290.378906 233.570312 304.554688 233.484375 C 313.691406 233.429688 323.03125 233.769531 331.914062 232.113281 C 346.621094 229.375 356.109375 219.886719 361.011719 206.441406 C 363.082031 200.769531 365.234375 194.875 363.371094 188.578125 "/>
+<path fill-rule="nonzero" fill="rgb(0%, 70.999146%, 90.99884%)" fill-opacity="1" d="M 317.890625 243.613281 C 300.453125 243.617188 283.015625 243.519531 265.578125 243.671875 C 263.957031 243.683594 262.316406 243.789062 260.683594 243.976562 L 260.683594 289.328125 C 261.957031 289.28125 263.246094 289.261719 264.566406 289.308594 C 275.25 289.679688 286.070312 289.882812 296.296875 285.761719 C 312.550781 279.214844 320.621094 261.71875 321.40625 246.257812 C 321.546875 243.527344 319.785156 243.609375 317.890625 243.613281 "/>
+</svg>
+<span class="lockup-word">طلاقة</span></div>
+      <div class="cta-sub">أكاديمية طلاقة · باقة التدريب الفردي المكثّف</div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

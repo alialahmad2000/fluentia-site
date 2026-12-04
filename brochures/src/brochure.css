@@ -1,0 +1,532 @@
+/* Fluentia package brochures — shared print stylesheet.
+ *
+ * FLAT ONLY: every surface is one opaque colour. No gradients, no shadows, no
+ * blur, no transparency stacked over colour. Depth comes from a 1px solid rule.
+ * Each theme assigns its colours per element below — change them there, never
+ * by blending.
+ */
+
+@page { size: A4; margin: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  text-rendering: geometricPrecision;
+}
+
+body {
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-size: 12pt;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* ── Themes ─────────────────────────────────────────────────── */
+
+body {
+  --navy: #060e1c;
+  --navy-2: #0a1225;
+  --paper: #f6f3ec;
+  --surface: #ffffff;
+  --ink: #0b1526;
+  --ink-2: #3b4556;
+  --muted: #6c7585;
+  --line: #ddd7ca;
+  --word: #1c150c;          /* «طلاقة» wordmark on light grounds (brand) */
+  --band: #060e1c;          /* cover + closing bottom band */
+  --band-ink: #f8fafc;
+  --band-muted: #a9b4c6;
+  --band-rule: #22324a;
+}
+
+/* أساس — calm, foundational: muted teal */
+.t-asas {
+  --accent: #1b7f86;
+  --accent-deep: #0f5c62;
+  --accent-soft: #dcecea;
+  --on-accent: #ffffff;
+  --cover-bg: #1b7f86;
+  --cover-ink: #ffffff;
+  --cover-ink-2: #d5ebe9;
+  --cover-rule: #4c9ca1;
+  --wm: #18737a;
+  --pc-p: #0f5c62;
+}
+
+/* تميّز — energetic: brand gold, navy type */
+.t-tamayuz {
+  --accent: #e0a92c;
+  --accent-deep: #060e1c;
+  --accent-soft: #f7ecd0;
+  --on-accent: #060e1c;
+  --cover-bg: #e0a92c;
+  --cover-ink: #060e1c;
+  --cover-ink-2: #3a2c0c;
+  --cover-rule: #b98a1e;
+  --wm: #d59d22;
+  --pc-p: #060e1c;
+}
+
+/* التدريب الفردي — confident: deep royal blue */
+.t-private {
+  --accent: #1f45a3;
+  --accent-deep: #17347c;
+  --accent-soft: #e1e7f5;
+  --on-accent: #ffffff;
+  --cover-bg: #1f45a3;
+  --cover-ink: #ffffff;
+  --cover-ink-2: #d3dcf2;
+  --cover-rule: #4a69b8;
+  --wm: #1c3f96;
+  --pc-p: #1f45a3;
+}
+
+/* التدريب الفردي المكثّف — top tier: near-black navy with gold, dark pages */
+.t-intensive {
+  --paper: #0a1225;
+  --surface: #0f1b33;
+  --ink: #f8fafc;
+  --ink-2: #cbd5e1;
+  --muted: #8a97ab;
+  --line: #22324a;
+  --word: #f8fafc;
+  --accent: #d4af37;
+  --accent-deep: #d4af37;
+  --accent-soft: #16233f;
+  --on-accent: #060e1c;
+  --cover-bg: #060e1c;
+  --cover-ink: #f8fafc;
+  --cover-ink-2: #cbd5e1;
+  --cover-rule: #22324a;
+  --wm: #0c1a31;
+  --band: #0a1225;
+  --band-rule: #2a3a55;
+  --pc-p: #d4af37;
+}
+
+/* ── Page frame ─────────────────────────────────────────────── */
+
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+.page:last-child { page-break-after: auto; break-after: auto; }
+
+.lat { font-family: "IBM Plex Sans Arabic", sans-serif; unicode-bidi: isolate; }
+
+/* Lockup: the real feather-F mark + «طلاقة» set as type, mark on the RTL start side. */
+.lockup { display: flex; align-items: center; gap: 2.4mm; }
+.lockup svg { height: 8.5mm; width: auto; display: block; }
+.lockup-word {
+  font-family: "Alexandria", sans-serif;
+  font-weight: 800;
+  font-size: 15pt;
+  line-height: 1;
+  color: var(--word);
+  letter-spacing: -0.01em;
+}
+.lockup-lg svg { height: 12mm; }
+.lockup-lg .lockup-word { font-size: 22pt; color: var(--band-ink); }
+
+/* ── Cover ──────────────────────────────────────────────────── */
+
+.cover {
+  background: var(--cover-bg);
+  color: var(--cover-ink);
+  display: flex;
+  flex-direction: column;
+}
+
+/* The mark, very large, in ONE flat tone a step off the ground. */
+.wm { position: absolute; left: -46mm; top: 64mm; height: 232mm; }
+.wm svg { height: 100%; width: auto; display: block; }
+.wm svg path { fill: var(--wm) !important; stroke: var(--wm); stroke-width: 0.6; stroke-linejoin: round; }
+
+.cover-top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16mm 18mm 0;
+  font-size: 11pt;
+}
+.tag {
+  font-weight: 700;
+  border: 1px solid var(--cover-ink);
+  border-radius: 99px;
+  padding: 1.4mm 5mm 1.8mm;
+  line-height: 1.3;
+}
+.cover-top-note { color: var(--cover-ink-2); font-weight: 500; }
+
+.cover-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 18mm 6mm;
+}
+.cover-eyebrow {
+  font-family: "Alexandria", sans-serif;
+  font-weight: 700;
+  font-size: 16pt;
+  color: var(--cover-ink-2);
+  margin-bottom: 1mm;
+}
+.cover-eyebrow.eb-big { margin-bottom: 9mm; }
+.pkg-name {
+  font-family: "Alexandria", sans-serif;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--cover-ink);
+}
+.t-intensive .pkg-name { color: var(--accent); }
+.pkg-name.size-big { font-size: 128pt; line-height: 1.05; }
+.pkg-name.size-mid { font-size: 76pt; }
+.pkg-name.size-long { font-size: 64pt; }
+.size-mid + .promise, .size-long + .promise { margin-top: 12mm; }
+
+.promise {
+  margin-top: 7mm;
+  max-width: 160mm;
+  font-family: "Alexandria", sans-serif;
+  font-weight: 600;
+  font-size: 19pt;
+  line-height: 1.55;
+  color: var(--cover-ink);
+}
+
+.cover-stats {
+  margin-top: 14mm;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 150mm;
+  border-top: 1px solid var(--cover-rule);
+}
+.cs { padding: 5mm 0 0 6mm; }
+.cs + .cs { border-right: 1px solid var(--cover-rule); padding-right: 6mm; }
+.cs-n {
+  font-family: "Alexandria", sans-serif;
+  font-weight: 800;
+  font-size: 40pt;
+  line-height: 1.05;
+}
+.t-intensive .cs-n { color: var(--accent); }
+.cs-l { margin-top: 2mm; font-size: 11pt; line-height: 1.5; color: var(--cover-ink-2); font-weight: 500; }
+
+.cover-band {
+  position: relative;
+  height: 36mm;
+  background: var(--band);
+  color: var(--band-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18mm;
+}
+.t-intensive .cover-band { border-top: 1px solid var(--accent); }
+.band-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 0.5mm; font-size: 11pt; color: var(--band-muted); }
+.band-meta .ft-url { color: var(--band-ink); font-weight: 700; font-size: 12.5pt; }
+
+/* ── Inner pages ────────────────────────────────────────────── */
+
+.inner { background: var(--paper); color: var(--ink); }
+
+.hd {
+  position: absolute;
+  top: 11mm; left: 16mm; right: 16mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 3.5mm;
+  border-bottom: 1px solid var(--line);
+}
+.hd-meta { display: flex; align-items: center; gap: 4mm; }
+.hd-pkg { font-size: 10pt; color: var(--muted); font-weight: 500; }
+.hd-num {
+  font-family: "Alexandria", sans-serif;
+  font-weight: 800;
+  font-size: 13pt;
+  color: var(--accent-deep);
+  direction: ltr;
+}
+
+.ft {
+  position: absolute;
+  bottom: 9mm; left: 16mm; right: 16mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 3mm;
+  border-top: 1px solid var(--line);
+  font-size: 9.5pt;
+  color: var(--muted);
+}
+.ft-url { font-family: "IBM Plex Sans Arabic", sans-serif; font-weight: 600; letter-spacing: 0.01em; }
+
+.body {
+  position: absolute;
+  top: 31mm; bottom: 23mm; left: 16mm; right: 16mm;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Section title */
+.st { margin-bottom: 8mm; }
+.st-kicker {
+  display: flex; align-items: center; gap: 3mm;
+  font-weight: 700; font-size: 11pt; color: var(--accent-deep);
+}
+.st-kicker::before { content: ""; width: 9mm; height: 2px; background: var(--accent); display: block; }
+.st-title {
+  margin-top: 3mm;
+  font-family: "Alexandria", sans-serif;
+  font-weight: 800;
+  font-size: 32pt;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+.st-lead { margin-top: 3.5mm; font-size: 13.5pt; line-height: 1.7; color: var(--ink-2); max-width: 150mm; }
+
+/* لمن — persona rows */
+.who { list-style: none; }
+.who li {
+  display: grid;
+  grid-template-columns: 16mm 1fr;
+  align-items: start;
+  padding: 5.6mm 0;
+  border-top: 1px solid var(--line);
+}
+.who li:last-child { border-bottom: 1px solid var(--line); }
+.who-n {
+  font-family: "Alexandria", sans-serif;
+  font-weight: 800;
+  font-size: 20pt;
+  line-height: 1.3;
+  color: var(--accent-deep);
+}
+.who-t { font-family: "Alexandria", sans-serif; font-weight: 700; font-size: 15pt; line-height: 1.45; }
+.who-b { margin-top: 1mm; font-size: 12pt; color: var(--ink-2); }
+
+/* Monthly pace strip */
+.pace {
+  margin-top: auto;
+  background: var(--accent-soft);
+  padding: 6.5mm 7mm 6mm;
+}
+.pace-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; margin-bottom: 5mm; }
+.pace-title { font-family: "Alexandria", sans-serif; font-weight: 800; font-size: 14pt; white-space: nowrap; }
+.pace-note { font-size: 11pt; color: var(--ink-2); text-align: left; }
+.pace-weeks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; }
+.pw { border-top: 1px solid var(--accent-deep); padding-top: 3mm; }
+.pw-cells { display: flex; gap: 1.5mm; flex-wrap: wrap; }
+.pw-l { margin-top: 2mm; font-size: 10pt; color: var(--muted); font-weight: 500; }
+.pc { width: 5.8mm; height: 5.8mm; display: inline-block; border-radius: 1.2mm; }
+.pc-g { background: var(--accent); }
+.pc-p { background: var(--pc-p); }
+.pc-t { border: 1.6px solid var(--accent-deep); background: transparent; }
+.pace-legend { margin-top: 4.5mm; display: flex; gap: 7mm; font-size: 10.5pt; color: var(--ink-2); }
+.pace-legend span { display: inline-flex; align-items: center; gap: 2mm; }
+.pace-legend .pc { width: 4mm; height: 4mm; border-radius: 0.8mm; }
+
+/* كل شهر — number grid */
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3.5mm; }
+.num {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 5mm 4.5mm 4.5mm;
+  border-top: 3px solid var(--accent);
+}
+.num-n {
+  font-family: "Alexandria", sans-serif;
+  font-weight: 800;
+  font-size: 46pt;
+  line-height: 1;
+  color: var(--accent-deep);
+}
+.nums-2 { grid-template-columns: 1fr 1fr; gap: 4mm; }
+.nums-2 .num { padding: 7.5mm 6mm 7mm; display: grid; grid-template-columns: 30mm 1fr; align-items: center; column-gap: 4mm; }
+.nums-2 .num-n { font-size: 66pt; }
+.nums-2 .num-l { margin-top: 0; font-size: 12.5pt; }
+.num-l { margin-top: 3mm; font-size: 11pt; line-height: 1.5; color: var(--ink-2); font-weight: 500; }
+
+.inc {
+  list-style: none;
+  margin-top: auto;
+  padding-top: 8mm;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7mm 9mm;
+}
+.inc li { display: grid; grid-template-columns: 12mm 1fr; gap: 3.5mm; align-items: start; }
+.inc-ic, .pf-ic, .app-ic, .ex-ic {
+  width: 12mm; height: 12mm;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+.ic { width: 6.2mm; height: 6.2mm; display: block; }
+.inc-t { font-family: "Alexandria", sans-serif; font-weight: 700; font-size: 13.5pt; line-height: 1.4; }
+.inc-b { margin-top: 0.8mm; font-size: 11.5pt; line-height: 1.6; color: var(--ink-2); }
+.inc-tight { gap: 5mm 9mm; padding-top: 6mm; }
+
+/* Two experts (intensive) */
+.experts { margin-top: 7mm; }
+.ex-title { font-family: "Alexandria", sans-serif; font-weight: 800; font-size: 15pt; margin-bottom: 3.5mm; }
+.ex-row { display: grid; grid-template-columns: 1fr 22mm 1fr; align-items: stretch; }
+.ex-card { border: 1px solid var(--accent); padding: 4.5mm 5mm; background: var(--surface); }
+.ex-card .ex-ic { width: 10mm; height: 10mm; margin-bottom: 2.5mm; }
+.ex-role { font-family: "Alexandria", sans-serif; font-weight: 700; font-size: 13.5pt; color: var(--accent-deep); }
+.ex-b { margin-top: 1mm; font-size: 11.5pt; line-height: 1.6; color: var(--ink-2); }
+.ex-mid { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2mm; }
+.ex-mid::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: var(--accent); }
+.ex-dot { position: relative; width: 7mm; height: 7mm; border-radius: 50%; background: var(--accent); }
+.ex-lbl { position: relative; font-size: 10pt; font-weight: 700; color: var(--accent-deep); background: var(--paper); padding: 0 1mm; margin-top: 9mm; position: absolute; top: 50%; }
+
+/* رحلتك — vertical timeline */
+.tl { list-style: none; }
+.tl li { position: relative; display: grid; grid-template-columns: 11mm 1fr; gap: 6mm; padding-bottom: 7.5mm; }
+.tl li:last-child { padding-bottom: 0; }
+.tl li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: calc(5.5mm - 0.5px);
+  top: 11mm; bottom: 0;
+  width: 1px;
+  background: var(--accent);
+}
+.tl-node {
+  width: 11mm; height: 11mm;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: "Alexandria", sans-serif;
+  font-weight: 800;
+  font-size: 14pt;
+  line-height: 1;
+}
+.tl-text { padding-top: 0.6mm; }
+.tl-t { font-family: "Alexandria", sans-serif; font-weight: 700; font-size: 15pt; line-height: 1.45; }
+.tl-b { margin-top: 0.6mm; font-size: 12pt; color: var(--ink-2); }
+
+.journey-compact .st { margin-bottom: 6mm; }
+.journey-compact .tl li { padding-bottom: 7mm; gap: 5mm; }
+.journey-compact .tl-t { font-size: 13.5pt; }
+.journey-compact .tl-b { font-size: 11.5pt; margin-top: 0; }
+
+/* Folded platform block (group packages) */
+.sub { margin-top: auto; padding-top: 6mm; border-top: 1px solid var(--line); }
+.sub-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8mm; margin-bottom: 4.5mm; }
+.sub-title { font-family: "Alexandria", sans-serif; font-weight: 800; font-size: 19pt; white-space: nowrap; }
+.sub-lead { font-size: 11.5pt; color: var(--ink-2); text-align: left; }
+
+/* المنصة — feature grid */
+.pf { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.pf li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 5.5mm 5mm;
+  display: grid;
+  grid-template-columns: 12mm 1fr;
+  column-gap: 4mm;
+  align-content: start;
+}
+.pf-ic { grid-row: span 2; }
+.pf-t { font-family: "Alexandria", sans-serif; font-weight: 700; font-size: 14pt; line-height: 1.4; }
+.pf-b { margin-top: 1mm; font-size: 11.5pt; line-height: 1.6; color: var(--ink-2); }
+.pf-compact { gap: 3mm; }
+.pf-compact li { display: grid; grid-template-columns: 11mm 1fr; column-gap: 3.5mm; padding: 4mm 4.5mm; }
+.pf-compact .pf-ic { width: 11mm; height: 11mm; }
+.pf-compact .pf-t { font-size: 12.5pt; }
+.pf-compact .pf-b { font-size: 11pt; margin-top: 0.4mm; }
+
+.app-strip {
+  margin-top: auto;
+  border: 1px solid var(--line);
+  display: flex; align-items: center; gap: 4mm;
+  background: var(--accent-soft);
+  padding: 4.5mm 5mm;
+  font-size: 12pt; font-weight: 500;
+}
+.app-strip .app-ic { background: var(--paper); }
+
+/* ── Closing ────────────────────────────────────────────────── */
+
+.closing {
+  background: var(--cover-bg);
+  color: var(--cover-ink);
+  display: flex;
+  flex-direction: column;
+}
+.wm-close { left: -40mm; top: -18mm; height: 214mm; }
+
+.cl-top { height: 16mm; }
+.cl-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 18mm;
+}
+.cl-line {
+  font-family: "Alexandria", sans-serif;
+  font-weight: 800;
+  font-size: 34pt;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+}
+.t-intensive .cl-line { color: var(--accent); }
+.cl-facts { margin-top: 13mm; max-width: 150mm; }
+.cl-fact {
+  display: grid;
+  grid-template-columns: 38mm 1fr;
+  gap: 5mm;
+  padding: 4.2mm 0;
+  border-top: 1px solid var(--cover-rule);
+}
+.cl-fact:last-child { border-bottom: 1px solid var(--cover-rule); }
+.cl-fact-k { font-family: "Alexandria", sans-serif; font-weight: 700; font-size: 13pt; line-height: 1.6; }
+.t-intensive .cl-fact-k { color: var(--accent); }
+.cl-fact-v { font-size: 12.5pt; line-height: 1.65; color: var(--cover-ink-2); }
+
+.cl-cta {
+  position: relative;
+  background: var(--band);
+  color: var(--band-ink);
+  padding: 11mm 18mm 12mm;
+}
+.t-intensive .cl-cta { border-top: 1px solid var(--accent); }
+.cta-k { font-family: "Alexandria", sans-serif; font-weight: 700; font-size: 15pt; color: var(--band-muted); }
+.cta-url {
+  margin-top: 1mm;
+  font-family: "Alexandria", sans-serif;
+  font-weight: 800;
+  font-size: 34pt;
+  line-height: 1.25;
+  text-align: right;
+  letter-spacing: -0.01em;
+}
+.t-intensive .cta-url { color: var(--accent); }
+.cta-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 6mm; padding-top: 5mm; border-top: 1px solid var(--band-rule); }
+.cta-sub { font-size: 10.5pt; color: var(--band-muted); }
+
+/* Journey footers: people (private) and outcomes (intensive) */
+.ex-foot, .outcomes { margin-top: auto; padding-top: 7mm; }
+.oc-row { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--accent); }
+.oc { padding: 5mm 0 0 5mm; }
+.oc + .oc { border-right: 1px solid var(--line); padding-right: 5mm; }
+.oc-n { font-family: "Alexandria", sans-serif; font-weight: 800; font-size: 44pt; line-height: 1.05; color: var(--accent-deep); text-align: right; unicode-bidi: isolate; }
+.oc-l { margin-top: 2mm; font-size: 11.5pt; line-height: 1.6; color: var(--ink-2); }
+
+.inc-head { margin-top: auto; padding-top: 8mm; display: flex; align-items: center; gap: 3mm; font-family: "Alexandria", sans-serif; font-weight: 800; font-size: 17pt; }
+.inc-head + .inc { margin-top: 0; padding-top: 6mm; }
