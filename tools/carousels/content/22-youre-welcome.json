@@ -1,0 +1,109 @@
+{
+  "id": "22",
+  "title": "العفو بالإنجليزي",
+  "folder": "العفو بالإنجليزي",
+  "article": "words-that-betrayed-us",
+  "format": "mistake",
+  "issue": "2",
+  "base": "paper",
+  "reel": [
+    1,
+    3,
+    4,
+    5,
+    7,
+    8
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "variant": "type",
+      "tone": "lime",
+      "kicker": "المجاملات",
+      "pre": "Welcome.",
+      "strike": true,
+      "hook": "لما أحد يقول لك {{Thank you}}.. ==لا ترد بهذي.=="
+    },
+    {
+      "type": "text",
+      "big": "حتى المجاملات الصغيرة اللي نقولها بدون تفكير، ==فيها قوالب عربية.==",
+      "body": "«العفو» و«حيّاك» تطلع {{Welcome}} لحالها.",
+      "bs": 72
+    },
+    {
+      "type": "swap",
+      "label": "ردّاً على الشكر",
+      "pairs": [
+        {
+          "no": "Welcome.",
+          "yes": "You're welcome."
+        },
+        {
+          "yes": "Happy to help.",
+          "tag": "أو"
+        }
+      ]
+    },
+    {
+      "type": "phrases",
+      "label": "ومتى نقول {{Welcome}} لحالها؟",
+      "items": [
+        [
+          "Welcome to the team!",
+          "حيّاك في الفريق!"
+        ]
+      ],
+      "note": "لما نستقبل أحد. أما بعد الشكر، ==فنحتاج {{You're welcome}}.==",
+      "es": 72
+    },
+    {
+      "type": "swap",
+      "label": "الحمد لله",
+      "pairs": [
+        {
+          "no": "Thanks God it's finally done.",
+          "yes": "Thank God it's finally done."
+        }
+      ],
+      "ys": 56,
+      "ws": 50
+    },
+    {
+      "type": "verdict",
+      "label": "وهذي؟",
+      "en": "I'll close the laptop.",
+      "tag": "صحيحة.. أحياناً",
+      "ok": true,
+      "note": "لو قصدك تسكّر الشاشة بإيدك، صحيحة. ==الغلط لما تقصد «طفّه».==",
+      "fix": "Make sure you shut down your laptop.",
+      "fixTag": "تطفيه",
+      "es": 56
+    },
+    {
+      "type": "punch",
+      "text": "الكلمة نفسها.. ==والموقف مختلف.==",
+      "bs": 112
+    },
+    {
+      "type": "cta",
+      "save": "احفظوها، وانتبهوا لردّكم على أول {{Thank you}} بكرة."
+    }
+  ],
+  "caption": {
+    "hook": "لما أحد يقول لك Thank you.. لا ترد بـ Welcome لحالها.",
+    "tiktok": "أحد قال لك Thank you.. وش ترد؟ 👇",
+    "desc": "Welcome لحالها للاستقبال: Welcome to the team! وبعد الشكر: You're welcome أو Happy to help.",
+    "lines": [
+      "حتى المجاملات الصغيرة اللي نقولها بدون تفكير فيها قوالب عربية. «العفو» و«حيّاك» تطلع Welcome لحالها.",
+      "بعد الشكر نقول You're welcome أو Happy to help. و Welcome لحالها نقولها لما نستقبل أحد: Welcome to the team!",
+      "ونقول Thank God it's finally done، مب Thanks God. الكلمة نفسها، والموقف مختلف."
+    ],
+    "tags": [
+      "#تعلم_الانجليزي",
+      "#انجليزي_العمل",
+      "#أخطاء_شائعة",
+      "#طلاقة",
+      "#مجلة_طلاقة"
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "id": "29",
+  "title": "لو الاجتماع اجتماعك",
+  "folder": "لو الاجتماع اجتماعك",
+  "article": "first-ten-minutes",
+  "format": "mistake",
+  "issue": "2",
+  "base": "paper",
+  "reel": [
+    1,
+    3,
+    5,
+    6,
+    7
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "variant": "type",
+      "tone": "paper",
+      "kicker": "لو أنت اللي تدير الاجتماع",
+      "hook": "أول جملة ==تحدد النبرة.==",
+      "hs": 124
+    },
+    {
+      "type": "text",
+      "big": "ما نحتاج مقدمة طويلة ولا «في البداية أود أن أشكر».",
+      "body": "الاجتماع اللي يبدأ بهدف واضح، الكل يحترمه، ==وأولهم اللي يديره.==",
+      "bs": 70
+    },
+    {
+      "type": "phrases",
+      "label": "الافتتاح",
+      "items": [
+        [
+          "Thanks, everyone, for joining.",
+          "شكراً للجميع على الحضور."
+        ],
+        [
+          "Let's get started.",
+          "خلّنا نبدأ."
+        ],
+        [
+          "We've got thirty minutes, so I'll keep this short.",
+          "عندنا نص ساعة، فبختصر."
+        ]
+      ],
+      "es": 50
+    },
+    {
+      "type": "text",
+      "label": "والختام",
+      "big": "آخر دقيقتين هي اللي ==يتذكرها الكل.==",
+      "body": "وهنا نثبّت المهمة بجملة فيها التزام ووقت.",
+      "bs": 88
+    },
+    {
+      "type": "phrases",
+      "label": "جمل الختام",
+      "items": [
+        [
+          "So, just to recap: we're keeping the March date, and Sara will update the slides.",
+          "يعني باختصار: نثبّت موعد مارس، وسارة بتحدّث العرض."
+        ],
+        [
+          "Let's touch base again on Thursday.",
+          "نتواصل مرة ثانية يوم الخميس."
+        ],
+        [
+          "Thanks, everyone. That was really helpful.",
+          "شكراً للجميع، كان مفيد جداً."
+        ]
+      ],
+      "es": 42
+    },
+    {
+      "type": "punch",
+      "text": "أول جملة تحدد النبرة.. ==وآخر جملة يتذكرها الكل.==",
+      "bs": 96
+    },
+    {
+      "type": "cta",
+      "save": "احفظوه قبل أول اجتماع تديرونه بالإنجليزي."
+    }
+  ],
+  "caption": {
+    "hook": "لو أنت اللي تدير الاجتماع: أول جملة تحدد النبرة، وآخر جملة يتذكرها الكل.",
+    "tiktok": "تدير اجتماع بالإنجليزي؟ كيف تفتحه وكيف تختمه 👇",
+    "desc": "قصير وواضح وفيه هدف. وفي الختام: مين بيسوي وش، ومتى.",
+    "lines": [
+      "ما نحتاج مقدمة طويلة ولا «في البداية أود أن أشكر». يكفي: Thanks, everyone, for joining. Let's get started.",
+      "وفي الختام نثبّت المهمة بجملة فيها التزام ووقت: So, just to recap: we're keeping the March date, and Sara will update the slides.",
+      "ونختم بـ Let's touch base again on Thursday. وبعدها: Thanks, everyone. That was really helpful."
+    ],
+    "tags": [
+      "#تعلم_الانجليزي",
+      "#انجليزي_العمل",
+      "#اجتماعات",
+      "#طلاقة",
+      "#مجلة_طلاقة"
+    ]
+  }
+}

@@ -61,7 +61,14 @@ export function lint(c, plan) {
   const tt = cap.tiktok || cap.hook || "";
   if ([...tt].length > 150) err(`TikTok caption is ${[...tt].length} chars before hashtags (max 150)`);
   const tags = cap.tags || plan.defaultTags || [];
-  if (tags.length < 5 || tags.length > 8) err(`${tags.length} hashtags; use 5–8`);
+  const maxTags = plan.maxTags || 8;
+  if (tags.length < 5 || tags.length > maxTags) err(`${tags.length} hashtags; use 5–${maxTags}`);
   if (tags.some((t) => !/^#\S+$/.test(t))) err("every hashtag must start with # and have no spaces");
+  if (c.reel) {
+    const r = c.reel;
+    if (!Array.isArray(r) || r.some((k) => !Number.isInteger(k) || k < 1 || k > n)) err(`reel: slide numbers 1–${n}`);
+    else if (r[0] !== 1 || r[r.length - 1] !== n) err("reel must start with the cover (1) and end with the CTA");
+    else if (r.some((k, i) => i && k <= r[i - 1])) err("reel slides must be in order");
+  }
   return out;
 }

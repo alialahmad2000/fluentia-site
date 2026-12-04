@@ -198,3 +198,4 @@ b { font-weight: 800; }
 
 /* the truth half of a myth slide is paper even on an ink slide */
 .myth .tr mark { background: var(--lime); color: #0b0b0c; padding: 0 0.12em; }
+.lime.cv .pre.x { text-decoration-color: #0b0b0c; } /* a lime strike on a lime cover would vanish */

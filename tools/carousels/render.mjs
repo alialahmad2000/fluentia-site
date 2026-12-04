@@ -11,13 +11,14 @@
  * Standalone: never runs the site build. Needs Chrome (CHROME_PATH or /Applications/Google Chrome.app)
  * and playwright-core (cd tools/carousels && npm install).
  */
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import os from "node:os";
 import { SIZES, docHTML } from "./lib/template.mjs";
 import { lint } from "./lib/lint.mjs";
-import { writeSheet, writePlan, captionText, folderName } from "./lib/package.mjs";
+import { fontFaces, brandMark, imageLoader } from "./lib/assets.mjs";
+import { writeSheet, writePlan, captionText, folderName, planFor, issueOf, sheetFile } from "./lib/package.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "../..");
@@ -47,7 +48,7 @@ const pick = ids.length ? all.filter((c) => ids.some((id) => c.id === id.padStar
 if (ids.length && !pick.length) throw new Error(`no carousel matches ${ids.join(", ")}`);
 
 /* ── lint (always) ── */
-const problems = pick.flatMap((c) => lint(c, plan));
+const problems = pick.flatMap((c) => lint(c, planFor(issueOf(c, plan), plan)));
 for (const p of problems) console.log(`${p.level === "error" ? "✗" : "!"} ${p.id} ${p.msg}`);
 if (problems.some((p) => p.level === "error")) {
   console.log("\nContent has errors; fix them first.");
@@ -58,28 +59,23 @@ if (flag("--check")) {
   process.exit(0);
 }
 
-/* ── assets: fonts (base64) ── */
-const b64 = (p) => readFileSync(p).toString("base64");
-const FONT = join(ROOT, "public/fonts");
-const AR = "U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC";
-const face = (fam, file, w, range) =>
-  `@font-face{font-family:"${fam}";font-weight:${w};font-style:normal;font-display:block;src:url(data:font/woff2;base64,${b64(join(FONT, file))}) format("woff2")${range ? `;unicode-range:${range}` : ""}}`;
-const fontCSS = [
-  face("Alexandria", "alexandria-var-latin.woff2", "600 900"),
-  face("Alexandria", "alexandria-var-arabic.woff2", "600 900", AR),
-  ...[400, 500, 700].flatMap((w) => [face("Plex", `plex-arabic-${w}-latin.woff2`, w), face("Plex", `plex-arabic-${w}-arabic.woff2`, w, AR)]),
-].join("\n");
-/* ── assets: brand mark, images ── */
+/* ── assets: fonts (base64), brand mark, images ── */
+const fontCSS = fontFaces(ROOT);
 const css = fontCSS + "\n" + readFileSync(join(HERE, "lib/styles.css"), "utf8");
 mkdirSync(OUT, { recursive: true });
 const finishPackage = () => {
   for (const c of pick) {
     const dir = join(OUT, folderName(c));
     mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, "caption.txt"), captionText(c, plan));
+    writeFileSync(join(dir, "caption.txt"), captionText(c, planFor(issueOf(c, plan), plan)));
   }
-  writeSheet(OUT, all, plan, fontCSS);
-  writePlan(OUT, all, plan);
+  // one plan + contact sheet per issue, and only for the issues this run touched (hand edits to other issues stay put)
+  for (const issue of new Set(pick.map((c) => issueOf(c, plan)))) {
+    const ip = planFor(issue, plan);
+    const inIssue = all.filter((c) => issueOf(c, plan) === issue);
+    writeSheet(OUT, inIssue, ip, fontCSS);
+    writePlan(OUT, inIssue, ip);
+  }
 };
 if (flag("--sheet")) {
   finishPackage();
@@ -87,28 +83,8 @@ if (flag("--sheet")) {
   process.exit(0);
 }
 
-const mark = readFileSync(join(ROOT, "public/brand/fluentia-mark.svg"), "utf8")
-  .replace(/<\?xml[^>]*>\s*/, "")
-  .replace(/fill="rgb\([^"]*\)"/g, 'fill="currentColor"')
-  .replace(/<svg /, '<svg aria-hidden="true" ');
-
-const IMG = join(ROOT, "public/images/journal/gallery");
-const imgCache = new Map();
-function imageFor(size) {
-  const want = SIZES[size].img; // post | story
-  return (name) => {
-    if (!name) throw new Error("slide needs an image");
-    const key = `${name}@${want}`;
-    if (imgCache.has(key)) return imgCache.get(key);
-    const cands = [join(IMG, `${name}-${want}.webp`), join(IMG, `${name}-w1920.webp`), join(IMG, `${name}.webp`), join(ROOT, name)];
-    const f = cands.find((p) => existsSync(p) && statSync(p).isFile());
-    if (!f) throw new Error(`image "${name}" not found (looked for ${cands.join(", ")})`);
-    const ext = f.split(".").pop().replace("jpg", "jpeg");
-    const uri = `data:image/${ext};base64,${b64(f)}`;
-    imgCache.set(key, uri);
-    return uri;
-  };
-}
+const mark = brandMark(ROOT);
+const imageFor = imageLoader(ROOT);
 
 /* ── render ── */
 let pw;
@@ -128,7 +104,7 @@ const jobs = pick.flatMap((c) => sizes.map((size) => ({ c, size })));
 const warnings = [];
 async function run({ c, size }) {
   const S = SIZES[size];
-  const html = docHTML(c, { size, mark, img: imageFor(size), issue: plan.issue, articleTitle: c.articleTitle }, css);
+  const html = docHTML(c, { size, mark, img: imageFor(size), issue: issueOf(c, plan), articleTitle: c.articleTitle }, css);
   const file = join(BUILD, `${c.id}-${size}.html`);
   writeFileSync(file, html);
   const dir = join(OUT, folderName(c), size);
@@ -178,4 +154,4 @@ await browser.close();
 
 finishPackage();
 for (const w of warnings) console.log(`! ${w}`);
-console.log(`\n✓ ${pick.length} carousels → ${OUT}\n  open ${join(OUT, "index.html")}`);
+console.log(`\n✓ ${pick.length} carousels → ${OUT}\n  open ${[...new Set(pick.map((c) => issueOf(c, plan)))].map((i) => join(OUT, sheetFile(i, plan))).join("\n  open ")}`);

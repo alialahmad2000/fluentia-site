@@ -1,0 +1,93 @@
+{
+  "id": "19",
+  "title": "الكلام الجانبي",
+  "folder": "الكلام الجانبي",
+  "article": "first-ten-minutes",
+  "format": "mistake",
+  "issue": "2",
+  "base": "paper",
+  "reel": [
+    1,
+    3,
+    4,
+    6,
+    7
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "variant": "type",
+      "tone": "ink",
+      "kicker": "الكلام الجانبي",
+      "pre": "I'm fine, thank you, and you?",
+      "hook": "الجملة اللي تعلمناها في المدرسة.. ==تطلع كأنها محفوظة.==",
+      "hs": 100
+    },
+    {
+      "type": "text",
+      "label": "الكلام الجانبي",
+      "big": "أول دقيقتين والناس تدخل، فيه كلام خفيف اسمه {{small talk}}.",
+      "body": "وكثير منّا يخاف منه ==أكثر من الاجتماع نفسه.=="
+    },
+    {
+      "type": "swap",
+      "label": "مب غلط.. بس رسمية زيادة",
+      "pairs": [
+        {
+          "no": "I'm fine, thank you, and you?",
+          "yes": "Pretty busy, but good. We're wrapping up the Q4 report. How about you?",
+          "tag": "طبيعية"
+        }
+      ],
+      "why": "الثانية فيها جواب، وشي صغير عن يومك، ==وسؤال يرجّع الكلام له.==",
+      "ys": 50
+    },
+    {
+      "type": "text",
+      "label": "القاعدة",
+      "big": "جاوب، وزد شي صغير، ==ورجّع السؤال.==",
+      "bs": 96
+    },
+    {
+      "type": "phrases",
+      "label": "عن الويكند",
+      "items": [
+        [
+          "Did you have a good weekend?",
+          "كان الويكند حلو؟"
+        ],
+        [
+          "Yeah, it was nice and quiet, thanks. Did you do anything fun?",
+          "إيه، كان هادي وحلو. صار عندك شي ممتع؟"
+        ]
+      ],
+      "es": 50
+    },
+    {
+      "type": "punch",
+      "text": "مب عن الطقس ولا الويكند. هو إشارة: ==«الجو بيننا مريح».==",
+      "bs": 92
+    },
+    {
+      "type": "cta",
+      "save": "احفظوه، وجرّبوه أول ما أحد يسألكم عن أسبوعكم."
+    }
+  ],
+  "caption": {
+    "hook": "I'm fine, thank you, and you? مب غلط.. بس رسمية زيادة، وتطلع كأنها محفوظة.",
+    "tiktok": "I'm fine, thank you, and you? مب غلط.. بس فيه رد أحسن 👇",
+    "desc": "في الكلام الجانبي قبل الاجتماع: جاوب، وزد شي صغير، ورجّع السؤال.",
+    "lines": [
+      "أول دقيقتين في الاجتماع، والناس تدخل، فيها كلام خفيف اسمه small talk. وكثير منّا يخاف منه أكثر من الاجتماع نفسه.",
+      "بدل I'm fine, thank you, and you? جرّب: Pretty busy, but good. We're wrapping up the Q4 report. How about you?",
+      "وعن الويكند: Did you have a good weekend? / Yeah, it was nice and quiet, thanks. Did you do anything fun? الموضوع مب الطقس ولا الويكند، هو إشارة: «الجو بيننا مريح»."
+    ],
+    "tags": [
+      "#تعلم_الانجليزي",
+      "#انجليزي_العمل",
+      "#اجتماعات",
+      "#طلاقة",
+      "#مجلة_طلاقة"
+    ]
+  }
+}

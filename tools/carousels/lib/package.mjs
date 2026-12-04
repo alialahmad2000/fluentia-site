@@ -14,6 +14,16 @@ const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "ماي�
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const plainText = (t) => String(t).replace(/\{\{([\s\S]+?)\}\}/g, "$1").replace(/\*\*([\s\S]+?)\*\*/g, "$1").replace(/==([\s\S]+?)==/g, "$1");
 
+/** The plan for one issue: plan.json's top level, overridden by plan.issues[<issue>] (start, weekdays, time, rhythm, why, maxTags…). */
+export const issueOf = (c, plan) => String(c.issue || plan.issue);
+export function planFor(issue, plan) {
+  const { issues, ...base } = plan;
+  return { ...base, ...((issues || {})[issue] || {}), issue: String(issue), __root: plan };
+}
+/** Issue 1 keeps the original file names; later issues get their own plan + contact sheet. */
+export const planFile = (issue, plan) => (String(issue) === String(plan.issue) ? "00-POSTING-PLAN.md" : `00-POSTING-PLAN-issue-${issue}.md`);
+export const sheetFile = (issue, plan) => (String(issue) === String(plan.issue) ? "index.html" : `index-issue-${issue}.html`);
+
 export const folderName = (c) => `${c.id}-${String(c.folder || c.title).trim().replace(/\s+/g, "-")}`;
 
 /** Posting dates: plan.start, then every plan.weekdays day (0 = Sunday), one carousel per slot, in id order. */
@@ -29,11 +39,46 @@ export function schedule(all, plan) {
 }
 const dayLabel = (dt) => `${DAYS[dt.getUTCDay()]} ${dt.getUTCDate()} ${MONTHS[dt.getUTCMonth()]} ${dt.getUTCFullYear()}`;
 
+export const ARTICLE_LINE = "المقال كامل في «مجلة طلاقة»، والرابط في البايو.";
+
+/** The two captions as plain strings: { tiktok, instagram }. TikTok = title + short description + article line + tags. */
+export function captions(c, plan) {
+  const cap = c.caption;
+  const tags = (cap.tags || plan.defaultTags).join(" ");
+  const cta = cap.cta || plan.captionCta;
+  const tiktok = [plainText(cap.tiktok || cap.hook), ...(cap.desc ? ["", plainText(cap.desc)] : []), "", ARTICLE_LINE, "", tags].join("\n");
+  const instagram = [plainText(cap.hook), "", ...cap.lines.map(plainText).flatMap((l) => [l, ""]), cta, "", tags].join("\n");
+  return { tiktok, instagram };
+}
+
 export function captionText(c, plan) {
   const cap = c.caption;
   const tags = (cap.tags || plan.defaultTags).join(" ");
   const tiktok = plainText(cap.tiktok || cap.hook);
   const cta = cap.cta || plan.captionCta;
+  if (cap.desc) {
+    return [
+      "━━━ تيك توك — العنوان ━━━",
+      tiktok,
+      "",
+      "━━━ تيك توك — الوصف ━━━",
+      plainText(cap.desc),
+      "",
+      ARTICLE_LINE,
+      "",
+      tags,
+      "",
+      "",
+      "━━━ إنستقرام ━━━",
+      plainText(cap.hook),
+      "",
+      ...cap.lines.map(plainText).flatMap((l) => [l, ""]),
+      cta,
+      "",
+      tags,
+      "",
+    ].join("\n");
+  }
   return [
     "━━━━ تيك توك (قصير — الصقه كما هو) ━━━━",
     "",
@@ -81,7 +126,7 @@ export function writePlan(OUT, all, plan) {
     }
   });
   L.push("---", "", `عدد جديد من المجلة؟ اكتبوا ملفات المحتوى في \`tools/carousels/content/\` وشغّلوا: \`node tools/carousels/render.mjs\``, "");
-  writeFileSync(join(OUT, "00-POSTING-PLAN.md"), L.join("\n"));
+  writeFileSync(join(OUT, planFile(plan.issue, plan.__root || plan)), L.join("\n"));
 }
 
 export function writeSheet(OUT, all, plan, fontCSS = "") {
@@ -119,8 +164,8 @@ h2{font-family:Alexandria;font-weight:800;font-size:24px;line-height:1.5}.meta p
 details{margin-top:10px}summary{cursor:pointer;color:var(--mute);font-size:14px}pre{white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.8;background:#151517;padding:18px;margin-top:10px;max-width:760px}
 </style></head><body>
 <input type="radio" name="sz" id="a" checked><input type="radio" name="sz" id="b">
-<header><div><h1>مجلة طلاقة <span>·</span> بنك الكاروسيلات</h1><p>العدد ${esc(plan.issue)} · ${all.length} كاروسيل · مرتّبة حسب ترتيب النشر · الخطة في 00-POSTING-PLAN.md</p></div>
+<header><div><h1>مجلة طلاقة <span>·</span> بنك الكاروسيلات</h1><p>العدد ${esc(plan.issue)} · ${all.length} كاروسيل · مرتّبة حسب ترتيب النشر · الخطة في ${planFile(plan.issue, plan.__root || plan)}</p></div>
 <div class="tg"><label for="a">4:5 إنستقرام</label><label for="b">9:16 تيك توك</label></div></header>
 <main>${rows}</main></body></html>`;
-  writeFileSync(join(OUT, "index.html"), html);
+  writeFileSync(join(OUT, sheetFile(plan.issue, plan.__root || plan)), html);
 }
