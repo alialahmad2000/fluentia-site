@@ -742,7 +742,10 @@ function VoiceCard({ task, app, gender, onTasks, onSkip }) {
     a.src = url;
   };
 
-  const left = Math.max(0, maxTries - tries);
+  // the server keeps one spare take while no clip of a role-play is stored (a take lost before upload —
+  // reload, app switch, dropped mic): without it both attempts can be gone with nothing sent and «إرسال الطلب» never unlocks
+  const spare = isRp && !task.done && task.can_retry !== false && tries === maxTries;
+  const left = spare ? 1 : Math.max(0, maxTries - tries);
   // a role-play re-take means a fresh reveal + countdown, so it is only offered while attempts remain
   const canRedo = !isRp || left > 0;
   const redo = () => { setRec(null); setMode("idle"); setErr(""); };
@@ -810,6 +813,7 @@ function VoiceCard({ task, app, gender, onTasks, onSkip }) {
               <span className="cr-dot" aria-hidden="true" /> {startLabel}
             </button>
           ) : null}
+          {spare && !noMic ? <p className="cr-hint">{en ? "Your earlier take didn't reach us, so you have one extra attempt." : g(gender, "تسجيلك السابق ما وصلنا، لذلك لك محاولة إضافية.", "تسجيلك السابق ما وصلنا، لذلك لك محاولة إضافية.", "تسجيلك السابق ما وصلنا، لذلك لكِ محاولة إضافية.")}</p> : null}
           {isRp && !noMic && !showStart && !task.done ? <p className="cr-hint">{en ? "No attempts left for this recording." : "انتهت المحاولات لهذا التسجيل."}</p> : null}
           {(!isRp || noMic) && (
             <label className="cr-btn cr-btn-ghost cr-filebtn">
