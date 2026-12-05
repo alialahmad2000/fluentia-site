@@ -639,7 +639,7 @@ html[data-fx-tier="low"] .fx-dawn .dh-depth { transform: none !important; }
 }
 .fx-dawn .fx-block--stories .st-all a { color: #0369a1; }
 .fx-dawn .fx-block--stories .st-spread .st-card-wrap::before { opacity: 0.35; }
-.fx-dawn .fx-block--stories .st-card { box-shadow: 0 30px 60px -30px rgba(6, 9, 20, 0.55); }
+.fx-dawn .fx-block--stories .st-card { box-shadow: none; }
 .fx-dawn .fx-block--stories :focus-visible { outline-color: #0369a1; }
 @media (max-width: 799px) {
   .fx-dawn .fx-block--stories .st-aside-quote { color: rgba(6, 9, 20, 0.84); }
@@ -704,3 +704,89 @@ html[data-fx-tier="low"] .fx-dawn .dh-depth { transform: none !important; }
 html.fx-js .fx-dawn .fd-sun { animation: fd-rise linear both; animation-timeline: view(); animation-range: entry 10% cover 55%; }
 html[data-fx-tier="low"] .fx-dawn .fd-sun { animation: none; }
 @media (prefers-reduced-motion: reduce) { .fx-dawn .fd-sun { animation: none; } }
+
+/* ─── FLAT (join system, 2026-12-04): solid fills and hairlines only — no glow,
+   blur or gradient on the header, buttons, cards, pricing, the hero sky and the
+   final call. The sun mark and the CSS star dots stay (they are the brand). ─── */
+.fx-dawn .fx-head[data-solid] {
+  background: #060914;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 1px 0 #232c5c;
+}
+.fx-dawn .fx-btn--primary:hover,
+.fx-dawn .fx-head .fx-btn--nav:hover,
+.v1-scope.fx-dawn .v1-cta-gold:hover,
+.v1-scope.fx-dawn .v1-cta-primary:hover,
+.fx-dawn .fx-final .fx-btn--primary { box-shadow: none; }
+.fx-dawn .fx-card,
+.fx-dawn .fx-panel {
+  background: #0b1024;
+  border-color: #232c5c;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.fx-dawn .dh-glow,
+.fx-dawn .fd-glow,
+.fx-dawn .dsun-bloom { display: none; }
+.fx-dawn .dh-horizon,
+.fx-dawn .fd-horizon { background: #ffb547; box-shadow: none; opacity: 0.55; }
+.fx-dawn .dh-sky::after,
+.fx-dawn .fd-sky::after { background: #060914; }
+.fx-dawn .dsun-mark,
+.fx-dawn .fd-sun .dsun-mark { filter: none; }
+.v1-scope.fx-dawn .v1p-tier.is-hero {
+  background: #141a3e;
+  border-color: #ffb547;
+  box-shadow: none;
+}
+.v1-scope.fx-dawn .v1p-hero-line,
+.v1-scope.fx-dawn .v1p-vip-line { background: #ffb547; }
+.v1-scope.fx-dawn .v1p-vip.is-intensive { background: #0b1024; }
+.fx-dawn .dh-card {
+  background: #0b1024;
+  border-color: #232c5c;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* one solid night ground instead of the night→dusk wash; no grain */
+.fx-dawn.fx-next { background: #060914; }
+.fx-dawn .dh-grain { display: none; }
+/* the rest of the page, same rule: the hero accent word in one solid colour, the
+   phone frames without bloom, the showcase stage and its pop-over on solid fills */
+.fx-dawn .dh-grad {
+  background: none;
+  color: #ffb547;
+  -webkit-text-fill-color: currentColor;
+}
+.fx-dawn .dh-phone {
+  background: #0b1024;
+  box-shadow: 0 0 0 1px #232c5c, 0 0 0 5px #060914, 0 0 0 6px #141a3e;
+}
+.fx-dawn .fx-phone-glow { display: none; }
+.v1-scope.fx-dawn .hs-stage,
+.fx-dawn .v1-scope .hs-stage { background: #0b1024; box-shadow: none; }
+.v1-scope.fx-dawn .hs-pop,
+.fx-dawn .v1-scope .hs-pop { background: #141a3e; box-shadow: none; }
+.fx-dawn .fx-phone-body { background: #0b1024; box-shadow: 0 0 0 1px #232c5c; }
+.fx-dawn .fx-phone-screen { background: #060914; }
+.fx-dawn .fx-orb-static { background: #141a3e; box-shadow: none; filter: none; }
+.fx-dawn .fx-floor { background: none; }
+.fx-dawn .fx-floor::before { background: #232c5c; }
+.fx-dawn .fx-floor-pool,
+.fx-dawn .fx-floor-lines { display: none; }
+.fx-dawn .fx-spot { display: none; }
+.fx-dawn .fx-dev-body,
+.fx-dawn .fx-rail-dev { background: #0b1024; box-shadow: 0 0 0 1px #232c5c; }
+.v1-scope.fx-dawn .v1-card,
+.v1-scope.fx-dawn .v1p-tier:not(.is-hero),
+.v1-scope.fx-dawn .v1p-vip:not(.is-intensive),
+.v1-scope.fx-dawn .v1p-self { background: #0b1024; }
+/* the glass token itself goes solid on this page (cards, who-for, FAQ all read it) */
+.fx-dawn.fx-next { --glass: #0b1024; }
+.fx-dawn .st-chip { background: #060914; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.fx-dawn .st-play { background: #141a3e; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.fx-dawn .st-avatar { background: #1d4ed8; }
+.fx-dawn .fx-brow-link i { background: #7dd3fc; }

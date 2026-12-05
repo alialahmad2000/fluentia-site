@@ -151,8 +151,12 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake }) {
         ) : (
           <>
             <h2 className="lt2-h3" id="lt2-next">الخطوة الجاية</h2>
-            <p style={{ margin: '0 0 14px', color: 'var(--text-2)' }}>{female ? 'أرسلي نتيجتك على واتساب، ونراجعها ونتواصل معك قريب إن شاء الله.' : 'أرسل نتيجتك على واتساب، ونراجعها ونتواصل معك قريب إن شاء الله.'}</p>
-            <a className="lt2-cta is-block" href={waUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackBookClick({ attempt: attId, via: 'whatsapp' })}>
+            <p style={{ margin: '0 0 14px', color: 'var(--text-2)' }}>{female ? 'قدّمي على قائمة الانتظار، ونحدد لك القروب أو البرنامج المناسب لمستواك. أو أرسلي نتيجتك على واتساب ونتواصل معك.' : 'قدّم على قائمة الانتظار، ونحدد لك القروب أو البرنامج المناسب لمستواك. أو أرسل نتيجتك على واتساب ونتواصل معك.'}</p>
+            {/* Join system (2026-12-04): the one primary action on the site is the application at /join. */}
+            <a className="lt2-cta is-block" href="/join?src=level_test" onClick={() => trackBookClick({ attempt: attId, via: 'join' })}>
+              انضم لقائمة الانتظار
+            </a>
+            <a className="lt2-ghost" style={{ marginTop: 10, width: '100%' }} href={waUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackBookClick({ attempt: attId, via: 'whatsapp' })}>
               {female ? 'أرسلي نتيجتك على واتساب' : 'أرسل نتيجتك على واتساب'}
             </a>
           </>

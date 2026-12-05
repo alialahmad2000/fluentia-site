@@ -2,14 +2,17 @@
  * The only copy /next adds. Everything else on the page is imported from the
  * homepage's own content (landing-v2/content.js) or rendered by its components.
  *
- * CTA_LABEL is the label the brief fixed for the primary action; the same
- * phrase already runs on /join's form and /start. It opens the homepage's lead
- * modal through `[data-open-form]`, exactly like the homepage button.
+ * CTA_LABEL is the one label for the primary action on the public site
+ * (join system, 2026-12-04): every one leads to the waiting-list application
+ * at /join. The frozen /join-v1 campaign shares it.
  */
-export const CTA_LABEL = "ابدأ الآن";
+export const CTA_LABEL = "انضم لقائمة الانتظار";
 
 // `mbreak`: on a phone each line breaks after that many words. Fixed breaks, so
 // the layout never depends on which font has loaded (no re-wrap, no shift).
+/** The homepage's last call (join system): what the application is, in one line. */
+export const FINAL_SUB_HOME = "الطلب ياخذ تقريباً 5 دقائق وبدون أي دفع، وفي آخره تعرف بوضوح وين مكانك: مقعد في قروب، أو رقمك في القائمة.";
+
 export const HERO_LINES = [
   { text: "نُزيل ما يمنعك", tone: "cream", mbreak: 2 },
   { text: "من امتلاك الإنجليزية", tone: "ice", mbreak: 2 },

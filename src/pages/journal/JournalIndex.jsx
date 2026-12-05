@@ -166,7 +166,7 @@ export default function JournalIndex() {
           <div className="g-wrap">
             <h2 className="g-rv">خطوة وحدة، ونسمع وين يوقف إنجليزيكم.</h2>
             <p className="g-rv">بدون وعود كبيرة. يتواصل معكم فريقنا، ونقول لكم بصراحة وش الخطوة الجاية. وبعدها القرار لكم.</p>
-            <button type="button" data-open-form className="g-cta g-rv">ابدأ الآن</button>
+            <a href="/join?src=journal" className="g-cta g-rv" style={{ textDecoration: "none" }}>انضم لقائمة الانتظار</a>
           </div>
         </section>
       </main>

@@ -12,7 +12,7 @@ import MENU_CSS from "./menu.css?inline";
 
 /**
  * Header — fixed. The wordmark on the right; on the left the primary action
- * (`[data-open-form]` → the page's lead modal / form). On wide screens the
+ * («انضم لقائمة الانتظار» → the application at /join). On wide screens the
  * section links sit inline; narrower, they fold into «القائمة».
  *
  * The phone menu (rebuilt 2026-11-03, Ali: «the sections show up overlapping
@@ -334,9 +334,18 @@ export default function Header({ page = "home", solidAt = 80 }) {
             </nav>
 
             <div className="fxm-foot">
-              {/* Closes the menu, then hands off to the page's [data-open-form] flow. */}
-              <button type="button" className="fxm-cta" onClick={() => closeMenu({ focusToggle: false, then: triggerOpenForm })}>
-                ابدأ الآن
+              {/* Closes the menu, then: on the frozen /join-v1 campaign, that page's
+                  [data-open-form] flow; everywhere else, the application at /join
+                  (/stories and the journal have no form behind [data-open-form]). */}
+              <button
+                type="button"
+                className="fxm-cta"
+                onClick={() => closeMenu({
+                  focusToggle: false,
+                  then: campaign ? triggerOpenForm : () => window.location.assign("/join?src=site_menu"),
+                })}
+              >
+                {CTA_LABEL}
               </button>
               {campaign ? null : (
                 <div className="fxm-minor">

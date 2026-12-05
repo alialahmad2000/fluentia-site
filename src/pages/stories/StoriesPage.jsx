@@ -4,7 +4,6 @@ import "../../styles/v5-tokens.css";
 import NEXT_CSS from "../next/next.css?inline";
 import STORIES_CSS from "../../components/stories/stories.css?inline";
 import Seo from "../../components/Seo";
-import V1LeadModal from "../v1/V1LeadModal";
 import { V1Footer } from "../v1/V1Closing";
 import Header from "../next/Header";
 import Giant from "../next/Giant";
@@ -16,7 +15,7 @@ import { STORIES } from "../../data/stories";
 /**
  * /stories — every student story, a grid of 9:16 cards. A card opens the
  * full-screen viewer; /stories?s=<id> opens it on arrival (StoriesProvider).
- * Every «ابدأ الآن» here is the homepage's own [data-open-form] → V1LeadModal.
+ * The call to action is a plain link to the waiting-list application (/join?src=stories).
  * Content comes only from src/data/stories.js.
  */
 export default function StoriesPage() {
@@ -41,16 +40,15 @@ export default function StoriesPage() {
             </ul>
           </section>
           <section className="st-page-cta" aria-label="ابدأ">
-            <button type="button" data-open-form className="fx-btn fx-btn--primary fx-btn--lg">
-              ابدأ الآن
-            </button>
+            <a href="/join?src=stories" className="fx-btn fx-btn--primary fx-btn--lg">
+              انضم لقائمة الانتظار
+            </a>
             <p>مجاني وبدون التزام</p>
           </section>
         </main>
         <div className="fx-footer">
           <V1Footer />
         </div>
-        <V1LeadModal />
       </div>
     </StoriesProvider>
   );

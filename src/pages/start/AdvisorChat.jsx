@@ -150,7 +150,7 @@ function ContactCard({ busy, onSubmit, error }) {
 /* ── page ─────────────────────────────────────────────────────────────────── */
 const OFFLINE = 'ما قدرت أوصل للخادم 🙏 تأكد من الإنترنت وجرّب مرة ثانية.';
 
-export default function AdvisorChat() {
+export default function AdvisorChat({ seoPath = "/start" }) {
   const [msgs, setMsgs] = useState([]);           // {role, body, id}
   // The home page's sky behind the chat: its starfield, and its planet rising as the horizon.
   // Same device tiers as the home page; the planet is capped at 30 fps since it runs while people type.
@@ -277,7 +277,7 @@ export default function AdvisorChat() {
 
   return (
     <div className="adv-page" dir="rtl" lang="ar">
-      <Seo path="/start" />
+      <Seo path={seoPath} />
       <div className="adv-world" aria-hidden="true">
         <Starfield density={space ? space.stars : 0} />
         <div className="adv-planet"><Orb variant="planet" gl={planetGl} scale={0.9} /></div>

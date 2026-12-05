@@ -12,7 +12,6 @@ import NEXT_CSS from "./next.css?inline";
 import DAWN_TOKENS from "../../styles/dawn-tokens.css?inline";
 import DAWN_CSS from "./dawn.css?inline";
 import Seo from "../../components/Seo";
-import V1LeadModal from "../v1/V1LeadModal";
 import { CtaContext } from "../v1/ctaContext";
 import LeadForm from "../join/components/LeadForm";
 import { TIERS } from "../join/joinContent";
@@ -28,6 +27,8 @@ import PhoneSection from "./PhoneSection";
 import { Barrier, Stats, Steps } from "./Acts";
 import BARRIER_CSS from "./barrier.css?inline";
 import IMPACT_CSS from "./impact.css?inline";
+import JOINHOME_CSS from "./joinhome.css?inline";
+import { HowJoin, GroupPrivate, WaitlistHow, HomeFaq } from "./JoinHome";
 import Stage from "./Stage";
 // /join (paid TikTok traffic) keeps the stylesheet it launched with, frozen as of
 // 2026-09-27; the homepage gets the real-footage showcase. (StageClassic.jsx, its
@@ -38,16 +39,17 @@ import StoriesProvider from "../../components/stories/StoriesProvider";
 import STORIES_CSS from "../../components/stories/stories.css?inline";
 import { STORIES } from "../../data/stories";
 import { CTA_LABEL, CAMPAIGN_PRICING_FOOT, STICKY_NOTE } from "./copy";
-import { HOME_BOOKING, isModifiedClick } from "../../lib/booking";
+import { bookingHref, isModifiedClick } from "../../lib/booking";
 
 /**
  * The cinematic landing — the homepage at `/` and, in campaign mode, the TikTok
  * landing at `/join` (since 2026-09-27; the switch is HOME_VARIANT / JOIN_VARIANT
  * in src/App.jsx, and /next now 301s to /).
  *
- * On `/` every primary action is the old homepage's own `[data-open-form]` →
- * V1LeadModal (same TikTok / GA4 / Supabase / WhatsApp flow); on `/join` it is
- * /join's LeadForm. Pricing, fit, FAQ and the footer are the homepage components.
+ * On `/` every primary action goes to the waiting-list application at /join
+ * (2026-12-04; the join sections live in JoinHome.jsx); on the frozen /join-v1
+ * campaign it is that page's LeadForm. Pricing, fit and the footer are the
+ * homepage components.
  *
  * Motion lives in a handful of places — the intro, the planet, the headline
  * reveals, the phone, the sticky titles, the stage — and everything else is
@@ -91,7 +93,7 @@ function boot() {
     if (t) d.setAttribute("data-fx-tier", t);
     d.classList.add("fx-js");
     // Paid traffic lands on /join and sees the hero at once: no intro there.
-    var camp = /^\/join\/?$/.test(window.location.pathname);
+    var camp = /^\/join(-v1)?\/?$/.test(window.location.pathname);
     // The first-visit intro is off since 2026-11-12: its 3.4 s held the hero
     // back (mobile LCP 10.8 s, the LCP element was the intro's «وأنت؟»).
     // ?intro=1 still plays it. `seen` stays read so turning it back on is one line.
@@ -154,7 +156,6 @@ const MemoPricing = memo(Pricing);
 const MemoStories = memo(Stories);
 const MemoFitFaq = memo(FitFaq);
 const MemoHeader = memo(Header);
-const MemoLeadModal = memo(V1LeadModal);
 
 // Client-only renders (dev, or arriving by in-app navigation) get no inline
 // script execution, so boot runs as the chunk loads — still before first render.
@@ -289,20 +290,19 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
     window.scrollTo({ top, behavior: "smooth" });
   }, []);
 
-  // On `/`, a plain «ابدأ الآن» (hero, header, menu, stories, final call)
-  // opens the «مستشار طلاقة» chat at /start, which qualifies the lead; the team
-  // then follows up on WhatsApp. A pricing card's own button (data-tier) still opens V1LeadModal with
-  // that package preselected. Capture phase, so it runs before the modal's listener.
+  // On `/`, every «انضم لقائمة الانتظار» (hero, header, menu, stories, pricing
+  // cards, final call) goes to the waiting-list application at /join; a pricing
+  // card adds its package (`pkg=`). Capture phase, before any other listener.
   useEffect(() => {
     if (campaign) return undefined;
     const onClick = (e) => {
       const trigger = e.target.closest?.("[data-open-form]");
-      if (!trigger || trigger.getAttribute("data-tier")) return;
+      if (!trigger) return;
       // cmd/ctrl/middle-click on a real link: let the browser open its new tab.
       if (trigger.hasAttribute("href") && isModifiedClick(e)) return;
       e.preventDefault();
       e.stopImmediatePropagation();
-      window.location.assign(HOME_BOOKING);
+      window.location.assign(bookingHref(trigger.getAttribute("data-tier") || undefined));
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
@@ -392,12 +392,12 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
         {/* The client and server bundles may stringify boot() differently; the
             script has already run by the time React hydrates it. */}
         <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: BOOT }} />
-        <style dangerouslySetInnerHTML={{ __html: (campaign ? NEXT_CLASSIC_CSS : dawn ? NEXT_CSS + DAWN_TOKENS + DAWN_CSS : NEXT_CSS) + BARRIER_CSS + IMPACT_CSS }} />
+        <style dangerouslySetInnerHTML={{ __html: (campaign ? NEXT_CLASSIC_CSS : dawn ? NEXT_CSS + DAWN_TOKENS + DAWN_CSS : NEXT_CSS) + BARRIER_CSS + IMPACT_CSS + (campaign ? "" : JOINHOME_CSS) }} />
         {/* Kufam is the display face: fetched while the HTML parses, before the
             giant type needs it (Kufam chosen by Ali, 2026-09-27). */}
         <link rel="preload" as="font" type="font/woff2" href="/fonts/kufam-800-arabic.woff2" crossOrigin="" />
         {campaign ? <style dangerouslySetInnerHTML={{ __html: JOIN_CSS + FORM_BLOCK_CSS }} /> : <style dangerouslySetInnerHTML={{ __html: STORIES_CSS }} />}
-        <Seo path={campaign ? "/join" : seoPath} />
+        <Seo path={seoPath} />
         {campaign ? (
           <Helmet>
             <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -428,6 +428,7 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
               </div>
             </section>
           ) : null}
+          {campaign ? null : <HowJoin />}
           <PhoneSection tilt={Boolean(cfg && cfg.tilt)} />
           <MemoBarrier />
           <Stats still={tier === "low"} bars={campaign} />
@@ -435,9 +436,11 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
               between a paid visitor and the price, for detail the phone above
               already shows. «كيف تبدأ» — what happens after the form — takes its place. */}
           {campaign ? <Steps /> : <Stage gl={cfg} tier={tier} />}
+          {campaign ? null : <GroupPrivate />}
           <MemoPricing />
+          {campaign ? null : <WaitlistHow />}
           {campaign ? null : <MemoStories />}
-          <MemoFitFaq />
+          {campaign ? <MemoFitFaq /> : <FitFaq faq={<HomeFaq />} />}
           {campaign ? (
             <Final gl={cfg}>
               {doneIn === "top" ? null : (
@@ -474,7 +477,6 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
         ) : null}
 
         <Footer mode={mode} onMode={onMode} />
-        {campaign ? null : <MemoLeadModal />}
       </div>
      </StoriesProvider>
      </CtaContext.Provider>

@@ -271,11 +271,11 @@ const dateText = (iso, lang) => {
 
 function bookingLinks(page) {
   const campaign = encodeURIComponent(page.slug.replace("/", "-"));
-  // Home-CTA pages go through /start (src= feeds attribution); the 1:1 pages
-  // keep their own /private request form.
+  // One destination for every start button: the waiting-list application at
+  // /join (src= feeds attribution). The 1:1 pages also carry pkg=fardi.
   const bookHref = page.cta === "private"
-    ? `/private?utm_source=guide&utm_campaign=${campaign}`
-    : `/start?src=guide_${campaign}`;
+    ? `/join?src=guide_${campaign}&pkg=fardi`
+    : `/join?src=guide_${campaign}`;
   const waText =
     page.cta === "private"
       ? `السلام عليكم، أبي أعرف تفاصيل التدريب الفردي\nالمصدر: دليل طلاقة · ${page.slug}`
@@ -288,17 +288,17 @@ function ctaBox(page) {
   const levelHref = `/level-test?src=guide_${encodeURIComponent(page.slug.replace("/", "-"))}`;
   if (page.lang === "en") {
     return `<section class="cta" aria-labelledby="cta-h">
-  <h2 id="cta-h">Get started</h2>
-  <p>Send your details and the Fluentia Academy team will message you on WhatsApp — level, goal and schedule first, payment only after you are sure the package fits. No commitment.</p>
-  <div class="cta-row"><a class="btn" href="${esc(bookHref)}">Get started</a><a class="btn btn--ghost" href="${esc(waHref)}">WhatsApp ${WA_DISPLAY}</a></div>
+  <h2 id="cta-h">Join the waiting list</h2>
+  <p>Send your application and the Fluentia Academy team will get in touch — level, goal and schedule first, payment only after you are sure the package fits. No commitment.</p>
+  <div class="cta-row"><a class="btn" href="${esc(bookHref)}">Join the waiting list</a><a class="btn btn--ghost" href="${esc(waHref)}">WhatsApp ${WA_DISPLAY}</a></div>
 </section>`;
   }
   const lead = page.cta === "private"
-    ? "يبدأ التدريب الفردي بطلب التفاصيل، ويتواصل فريق الأكاديمية معك على واتساب خلال ساعات. نتعرّف على الهدف والوقت المناسب، والسعر ثابت 2,000 ر.س شهرياً — بلا دفع قبل الاقتناع."
-    : "في أكاديمية طلاقة يتواصل معك فريقنا على واتساب قبل أي دفع: نعرف المستوى والهدف والوقت، ونرشّح المسار والباقة المناسبة — ولا دفع قبل التأكد أن الباقة مناسبة.";
-  const label = page.cta === "private" ? "اطلب التفاصيل" : "ابدأ الآن";
+    ? "يبدأ التدريب الفردي بطلب الانضمام لقائمة الانتظار، ويتواصل فريق الأكاديمية معك. نتعرّف على الهدف والوقت المناسب، والسعر ثابت 2,000 ر.س شهرياً — بلا دفع قبل الاقتناع."
+    : "في أكاديمية طلاقة يتواصل معك فريقنا قبل أي دفع: نعرف المستوى والهدف والوقت، ونرشّح المسار والباقة المناسبة — ولا دفع قبل التأكد أن الباقة مناسبة.";
+  const label = "انضم لقائمة الانتظار";
   return `<section class="cta" aria-labelledby="cta-h">
-  <h2 id="cta-h">${page.cta === "private" ? "الخطوة الأولى: اطلب التفاصيل" : "الخطوة الأولى: ابدأ الآن"}</h2>
+  <h2 id="cta-h">الخطوة الأولى: انضم لقائمة الانتظار</h2>
   <p>${lead}</p>
   <div class="cta-row"><a class="btn" href="${esc(bookHref)}">${label}</a><a class="btn btn--ghost" href="${esc(waHref)}"><span>واتساب <bdi>${WA_DISPLAY}</bdi></span></a></div>
   <p class="cta-sub"><a href="${esc(levelHref)}">أو البدء باختبار تحديد المستوى المجاني — نحو 10 دقائق</a></p>

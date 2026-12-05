@@ -5,18 +5,19 @@
  * dividers, Reveal, card surfaces, the gold VIP accent. Homepage components are
  * reused where one fits (header, «لكل مهنة إنجليزيتها الخاصة», fit/not-fit,
  * FAQ, final CTA, footer), rendered under a CtaContext so every primary button
- * reads «اطلب التفاصيل» and lands on this page's form instead of leaving it.
- * Only the hero orbit, team cards, week strip, comparison and form are this
- * page's own.
+ * reads «انضم لقائمة الانتظار» and goes to the waiting-list application
+ * (/join?src=private&pkg=…). Only the hero orbit, team cards, week strip,
+ * comparison and the closing note are this page's own.
  *
- * Lead pipeline is /join's, unchanged (see PrivateLeadForm); source 'private_page'.
+ * The on-page PrivateLeadForm is no longer rendered (file kept): private
+ * training starts with the same application as everything else.
  * Facts: PRICING + Ali's package spec only — see privateContent.js.
  *
  * Both stylesheets are inlined (?inline → <style>) because the route is
  * prerendered and a lazy chunk's CSS only arrives with its JS. The root carries
  * `join-page` so /join's form, steps and converted-door rules apply as they are.
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { MotionConfig, AnimatePresence, motion } from "framer-motion";
 import { UserRound, Compass, LayoutGrid, Check, Minus } from "lucide-react";
 import Seo from "../../components/Seo";
@@ -33,7 +34,6 @@ import { V1FAQ, V1FinalCTA, V1Footer } from "../v1/V1Closing";
 import { SpotlightController } from "../v1/V1Interactive";
 import { Reveal, staggerParent, staggerItem } from "../v1/motion";
 import { CtaContext } from "../v1/ctaContext";
-import PrivateLeadForm from "./PrivateLeadForm";
 import StoriesProvider from "../../components/stories/StoriesProvider";
 import StoriesFeature from "../../components/stories/StoriesFeature";
 import storiesCss from "../../components/stories/stories.css?inline";
@@ -42,11 +42,12 @@ import { storiesFor } from "../../data/stories";
 // Stories from 1:1 students — beside «منهج مبني على مجالك».
 const PRIVATE_STORIES = storiesFor("private");
 import {
-  PACKAGES, DEFAULT_PKG, CTA, HERO, ORBIT, TEAM, CURRICULUM, WEEK, COMPARE,
+  PACKAGES, HERO, ORBIT, TEAM, CURRICULUM, WEEK, COMPARE,
   FIT, FAQ_PRIVATE, FINAL, STICKY,
 } from "./privateContent";
 
-const PKG_IDS = new Set(PACKAGES.map((p) => p.id));
+const JOIN_LABEL = "انضم لقائمة الانتظار";
+const joinHref = (pkg) => `/join?src=private&pkg=${encodeURIComponent(pkg || "fardi")}`;
 const COOKIE_DIALOG = '[aria-labelledby="fluentia-cookie-title"]';
 const TEAM_ICONS = { teacher: UserRound, mentor: Compass, platform: LayoutGrid };
 
@@ -113,21 +114,15 @@ function Cell({ v }) {
 }
 
 export default function PrivatePage() {
-  const [pkgId, setPkgId] = useState(DEFAULT_PKG);
-  const [submitted, setSubmitted] = useState(false);
   const [formInView, setFormInView] = useState(false);
-  const nameRef = useRef(null);
   const formRef = useRef(null);
   const cookieOpen = useCookieBannerOpen();
-  const cta = useMemo(() => ({ label: CTA }), []);
+  const cta = useMemo(() => ({ label: JOIN_LABEL }), []);
   const [intensive, vip] = PACKAGES;
 
   useEffect(() => {
     // Parity with /join: TikTok PageView for a paid landing.
     if (window.ttq) { try { window.ttq.page(); } catch (e) { /* pixel is best-effort */ } }
-    // Arriving from a pricing card's «اكتشف التجربة كاملة» (?pkg=…) preselects that package.
-    const pre = new URLSearchParams(window.location.search).get("pkg");
-    if (pre && PKG_IDS.has(pre)) setPkgId(pre);
   }, []);
 
   // Sticky bar: only past the hero (its own buttons are the CTA there), never while any of the form is on screen.
@@ -148,44 +143,21 @@ export default function PrivatePage() {
     return () => window.removeEventListener("scroll", on);
   }, []);
 
-  const goToForm = useCallback(() => {
-    const el = formRef.current;
-    if (!el) return;
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const focusName = () => nameRef.current?.focus({ preventScroll: true });
-    if (reduce) {
-      el.scrollIntoView({ block: "start" });
-      focusName();
-      return;
-    }
-    let done = false;
-    const land = () => {
-      if (done) return;
-      done = true;
-      window.removeEventListener("scrollend", land);
-      focusName();
-    };
-    window.addEventListener("scrollend", land);
-    window.setTimeout(land, 1600);
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, []);
-
-  // Every `[data-open-form]` — header, hero, trial band, comparison, final CTA,
-  // sticky bar — lands on the form, preselecting `data-tier` when it carries one.
+  // Buttons owned by the shared homepage sections (header, trial band, final
+  // CTA) still carry `[data-open-form]`; here they all go to the application.
   useEffect(() => {
     const onClick = (e) => {
       const trigger = e.target.closest?.("[data-open-form]");
       if (!trigger) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (typeof e.button === "number" && e.button !== 0)) return;
       e.preventDefault();
-      const tier = trigger.getAttribute("data-tier");
-      if (tier && PKG_IDS.has(tier)) setPkgId(tier);
-      goToForm();
+      window.location.assign(joinHref(trigger.getAttribute("data-tier")));
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, [goToForm]);
+  }, []);
 
-  const stickyOn = pastHero && !formInView && !submitted && !cookieOpen;
+  const stickyOn = pastHero && !formInView && !cookieOpen;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -209,9 +181,9 @@ export default function PrivatePage() {
                       <h1 className="p-h1">{HERO.h1}</h1>
                       <p className="p-sub">{HERO.sub}</p>
                       <div className="p-hero-ctas">
-                        <button type="button" data-open-form className="v1-cta v1-cta-primary">
-                          {CTA} <span aria-hidden>←</span>
-                        </button>
+                        <a href={joinHref()} className="v1-cta v1-cta-primary">
+                          {JOIN_LABEL} <span aria-hidden>←</span>
+                        </a>
                         <a href="#compare" className="v1-cta v1-cta-ghost p-ghost-gold">{HERO.secondary}</a>
                       </div>
                     </Reveal>
@@ -370,14 +342,14 @@ export default function PrivatePage() {
                         <tr>
                           <td className="p-cmp-corner" />
                           <td className="is-int">
-                            <button type="button" data-open-form data-tier={intensive.id} className="v1-cta v1-cta-gold p-cmp-cta">
-                              ابدأ {intensive.short}
-                            </button>
+                            <a href={joinHref(intensive.id)} className="v1-cta v1-cta-gold p-cmp-cta">
+                              {JOIN_LABEL}
+                            </a>
                           </td>
                           <td className="is-vip">
-                            <button type="button" data-open-form data-tier={vip.id} className="v1-cta v1-cta-ghost p-ghost-gold p-cmp-cta">
-                              ابدأ {vip.short}
-                            </button>
+                            <a href={joinHref(vip.id)} className="v1-cta v1-cta-ghost p-ghost-gold p-cmp-cta">
+                              {JOIN_LABEL}
+                            </a>
                           </td>
                         </tr>
                       </tfoot>
@@ -399,11 +371,16 @@ export default function PrivatePage() {
                 }
               />
 
-              {/* ── Booking form ── */}
-              <section className="v1-section p-sec p-form-sec" aria-label={CTA}>
+              {/* ── Start: the same waiting-list application ── */}
+              <section className="v1-section p-sec p-form-sec" aria-label={JOIN_LABEL}>
                 <div className="v1-container">
-                  <div className="v1-card j-card p-form-card" id="private-form" ref={formRef}>
-                    <PrivateLeadForm pkgId={pkgId} setPkgId={setPkgId} nameRef={nameRef} onDone={() => setSubmitted(true)} />
+                  <div className="v1-card j-card p-form-card" id="private-form" ref={formRef} style={{ textAlign: "center" }}>
+                    <p className="p-sub" style={{ margin: "0 auto 20px" }}>
+                      التدريب الفردي يبدأ بنفس الطلب: تعبّي بياناتك وهدفك، ويتواصل معك فريقنا.
+                    </p>
+                    <a href={joinHref()} className="v1-cta v1-cta-primary">
+                      {JOIN_LABEL} <span aria-hidden>←</span>
+                    </a>
                   </div>
                 </div>
               </section>
@@ -429,9 +406,9 @@ export default function PrivatePage() {
                   <div className="j-sticky-title">{STICKY.title}</div>
                   <div className="j-sticky-sub">{STICKY.sub}</div>
                 </div>
-                <button type="button" data-open-form className="v1-cta v1-cta-primary j-sticky-btn">
-                  {CTA}
-                </button>
+                <a href={joinHref()} className="v1-cta v1-cta-primary j-sticky-btn">
+                  {JOIN_LABEL}
+                </a>
               </motion.div>
             )}
           </AnimatePresence>

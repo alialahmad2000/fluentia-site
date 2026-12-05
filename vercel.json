@@ -123,6 +123,14 @@
       "destination": "/start.html"
     },
     {
+      "source": "/apply",
+      "destination": "/apply.html"
+    },
+    {
+      "source": "/start-v1",
+      "destination": "/start-v1.html"
+    },
+    {
       "source": "/start/form",
       "destination": "/start/form.html"
     },
@@ -149,6 +157,10 @@
     {
       "source": "/join",
       "destination": "/join.html"
+    },
+    {
+      "source": "/join-v1",
+      "destination": "/join-v1.html"
     },
     {
       "source": "/preview",
