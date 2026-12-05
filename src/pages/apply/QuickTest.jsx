@@ -29,6 +29,9 @@ export default function QuickTest({ question, female, onDone, busy }) {
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState(null);
   const responses = useRef([]);
+  // One answer per item, even on a fast double tap: state updates land after the
+  // next render, a ref does not (a double tap once recorded 11 answers for 10 items).
+  const answeredIdx = useRef(-1);
   const shownAt = useRef(0);
   const ix = useMemo(() => (bank ? indexBank(bank) : null), [bank]);
   const st = useRef(null);
@@ -49,6 +52,7 @@ export default function QuickTest({ question, female, onDone, busy }) {
     const first = buildStage1(ix, st.current).map((it) => ({ raw: it, s: serve(it) }));
     setItems(first);
     setIdx(0);
+    answeredIdx.current = -1;
     setStarted(true);
     shownAt.current = Date.now();
   };
@@ -72,7 +76,8 @@ export default function QuickTest({ question, female, onDone, busy }) {
   };
 
   const answer = (choice) => {
-    if (picked !== null) return;
+    if (picked !== null || answeredIdx.current === idx) return;
+    answeredIdx.current = idx;
     const cur = items[idx];
     const correct = choice === cur.s.correctIndex;
     responses.current.push({
