@@ -14,11 +14,13 @@ const StartPage = lazy(() => import('./pages/StartPage'));
 const AdvisorChat = lazy(() => import('./pages/start/AdvisorChat'));
 const JoinPage = lazy(() => import('./pages/join/JoinPage'));
 const JoinApply = lazy(() => import('./pages/apply/JoinApply'));
+const MeetingPayRoute = lazy(() => import('./pages/apply/MeetingPayRoute'));
 const CareersPage = lazy(() => import('./pages/careers/CareersPage'));
 const CareersPledgePage = lazy(() => import('./pages/careers/CareersPledgePage'));
 const CareersInvitePage = lazy(() => import('./pages/careers/CareersInvitePage'));
 const MeetingConfirmPage = lazy(() => import('./pages/meeting/MeetingConfirmPage'));
 const RequestReceivedPage = lazy(() => import('./pages/meeting/RequestReceivedPage'));
+const MeetingExplainer = lazy(() => import('./pages/meeting/MeetingExplainer'));
 const InvitePage = lazy(() => import('./pages/invite/InvitePage'));
 const PrivatePage = lazy(() => import('./pages/private/PrivatePage'));
 const StoriesPage = lazy(() => import('./pages/stories/StoriesPage'));
@@ -1295,6 +1297,8 @@ function AppRoutes(){
         ? <Suspense fallback={NEXT_FALLBACK}><NextLanding campaign seoPath="/join" /></Suspense>
         : <Suspense fallback={JOIN_CLASSIC_FALLBACK}><JoinPage /></Suspense>} />
       {/* The TikTok campaign page as it was before the waiting list (2026-12-04), frozen. noindex. */}
+      {/* «اللقاء المبدئي المدفوع» (lane P): transfer + receipt + email, then the time Ali sets. noindex, client-only. */}
+      <Route path="/join/meeting/:token" element={<Suspense fallback={APPLY_FALLBACK}><MeetingPayRoute /></Suspense>} />
       <Route path="/join-v1" element={<Suspense fallback={NEXT_FALLBACK}><NextLanding campaign seoPath="/join-v1" /></Suspense>} />
       <Route path="/join-classic" element={<Suspense fallback={JOIN_CLASSIC_FALLBACK}><JoinPage /></Suspense>} />
       <Route path="/careers" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#060914'}} />}><CareersPage /></Suspense>} />
@@ -1312,7 +1316,8 @@ function AppRoutes(){
       <Route path="/book/:rest" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />
       <Route path="/booking" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />
       <Route path="/booking/:rest" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />
-      <Route path="/meeting" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />
+      {/* 2026-12-06: /meeting explains the private lane's initial meeting (prerendered, indexable). /meeting/* and /meetings keep the note. */}
+      <Route path="/meeting" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#060914'}} />}><MeetingExplainer /></Suspense>} />
       <Route path="/meeting/:rest" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />
       <Route path="/meetings" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />
       <Route path="/interview" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />

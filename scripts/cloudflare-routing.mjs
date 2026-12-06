@@ -61,7 +61,6 @@ export const CLIENT_ONLY_ROUTES = [
   // 2026-11-25 «لا حجز ذاتي»: old booking-style URLs → the neutral note (RequestReceivedPage.jsx). noindex.
   "/book",
   "/booking",
-  "/meeting",
   "/meetings",
   "/interview",
   "/schedule",
@@ -96,6 +95,10 @@ export const REDIRECTS = [
   // v1.4 P8: fluentia.academy/invite is a universal link into the iPhone app (the signed-in person's own invite
   // page). Without the app it goes to the same page on the web platform. 302: the target is a signed-in page.
   { from: "/invite", to: "https://app.fluentia.academy/invite", status: 302 },
+  // 2026-12-06 (paid-meeting polish): /packages and /pricing are typed and shared but 404'd. Exact paths only:
+  // the brochures at /packages/*.pdf are static files and keep serving.
+  { from: "/packages", to: "/#fx-lanes", status: 301 },
+  { from: "/pricing", to: "/#fx-lanes", status: 301 },
 ];
 
 /**
@@ -122,7 +125,7 @@ export const UNPORTABLE_HOST_REDIRECTS = [
  *   /m/:token — confirm the one time Ali proposed to a lead (MeetingConfirmPage.jsx, 2026-11-25).
  *   /book/*, /booking/*, /meeting/*, /interview/*, /schedule/* — old booking-style URLs → neutral note (RequestReceivedPage.jsx).
  */
-export const CLIENT_ONLY_PARAM_ROUTES = ["/i/*", "/careers/pledge/*", "/en/careers/pledge/*", "/careers/invite/*", "/en/careers/invite/*", "/m/*",
+export const CLIENT_ONLY_PARAM_ROUTES = ["/i/*", "/join/meeting/*", "/careers/pledge/*", "/en/careers/pledge/*", "/careers/invite/*", "/en/careers/invite/*", "/m/*",
   "/book/*", "/booking/*", "/meeting/*", "/interview/*", "/schedule/*"];
 
 export function cloudflareRedirectsFile() {

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { call, putSigned } from './api';
 
 /**
@@ -254,6 +254,11 @@ export default function Outcome({ view, token, onView, onNew }) {
   const amount = pay.amount_sar != null ? pay.amount_sar : view.price_sar;
   const x = (m, f) => (female ? f : m);
   const talk = x('كلمنا', 'كلمينا');
+  // Lane P lives on its own page from the fee onwards: /join/meeting/:token (paid initial meeting, D98).
+  const meetingPage = isP && token && ['fee_pending', 'not_serious', 'payment_review', 'paid', 'meeting_pending', 'meeting_scheduled'].includes(view.status);
+  useEffect(() => {
+    if (meetingPage) window.location.replace(`/join/meeting/${encodeURIComponent(token)}`);
+  }, [meetingPage, token]);
 
   let title = '';
   let lead = '';
@@ -319,11 +324,11 @@ export default function Outcome({ view, token, onView, onNew }) {
       break;
     case 'fee_pending': {
       tone = 'go';
-      title = `${hi}الخطوة الجاية: لقاء مع المدرب`;
-      lead = `لقاء 15 دقيقة مع المدرب، يسمعك ويحدد معك الخطة. رسومه ${money(amount)}، وتنخصم من أول شهر إذا ${female ? 'اشتركتِ' : 'اشتركت'}.`;
+      title = `${hi}الخطوة الجاية: اللقاء المبدئي مع د. علي`;
+      lead = `لقاء أونلاين 15 – 20 دقيقة يسمع فيه إنجليزيك ويقترح عليك الخطة. رسوم تأكيد الجدية ${money(amount)}، وتُخصم من أول شهر عند اشتراكك.`;
       body = (
         <>
-          <Facts rows={[['المستوى', level], ['النوع', 'تدريب فردي'], ['رسوم اللقاء', money(amount)]]} />
+          <Facts rows={[['المستوى', level], ['النوع', 'تدريب فردي'], ['رسوم تأكيد الجدية', money(amount)]]} />
           <PayBox view={view} token={token} onView={onView} amount={amount} female={female} />
         </>
       );
@@ -342,17 +347,17 @@ export default function Outcome({ view, token, onView, onNew }) {
       tone = 'go';
       title = 'تم الدفع، شكراً لك';
       lead = isP
-        ? 'وصلنا، بنتواصل معك لتحديد الموعد مع المدرب.'
+        ? 'وصلنا، نحدد لك موعد اللقاء المبدئي ونرسله لك على الإيميل والواتساب.'
         : 'مقعدك مؤكد. قبل بداية القروب يوصلك واتساب فيه بيانات الدخول للمنصة.';
       body = !isP ? <Facts rows={[['بداية القروب', fmtDate(g.start_date)], ['الوقت', g.schedule || windowLabel(g.time_window)], ['المدرب', g.trainer_first_name]]} /> : null;
       break;
     case 'meeting_pending':
       title = 'وصلنا، بنتواصل معك لتحديد الموعد';
-      lead = 'منسق من الفريق يرسل لك على واتساب أوقات اللقاء المتاحة مع المدرب.';
+      lead = 'نحدد لك موعد اللقاء المبدئي ونرسله لك على الإيميل والواتساب.';
       break;
     case 'meeting_scheduled':
       tone = 'go';
-      title = 'موعدك مع المدرب';
+      title = 'موعد لقائك المبدئي';
       lead = view.meeting && view.meeting.at
         ? `${fmtDate(view.meeting.at, true)} بتوقيت الرياض. يوصلك رابط اللقاء على واتساب قبلها.`
         : 'حددنا الموعد، وتفاصيله وصلتك على واتساب.';

@@ -474,12 +474,13 @@ export default function JoinApply({ seoPath = '/join' }) {
                 <li><strong>أسئلة قصيرة</strong><span>عنك وعن هدفك من الإنجليزي ووقتك المناسب.</span></li>
                 <li><strong>اختبار مستوى سريع</strong><span>10 أسئلة تقريباً، ونأكّد المستوى مع المدرب لاحقاً.</span></li>
                 <li><strong>النتيجة على طول</strong><span>إذا فيه مقعد يناسبك نحجزه لك، وإذا ما فيه تاخذ رقمك الحقيقي في القائمة.</span></li>
+                <li><strong>وللتدريب الفردي</strong><span>يوصلك رابط لقاء مبدئي مع د. علي. نحن نحدد وقته ونرسله لك على الإيميل والواتساب. <a href="/meeting">كيف يمشي اللقاء</a></span></li>
               </ol>
               <Turnstile onToken={setTs} />
               <button type="button" className="ja-btn ja-btn--primary ja-btn--wide ja-btn--big" onClick={() => begin(null)} disabled={busy}>
                 ابدأ الطلب
               </button>
-              <p className="ja-hint ja-center">ما فيه أي دفع خلال الطلب.</p>
+              <p className="ja-hint ja-center">ما فيه أي دفع خلال الطلب. التدريب الفردي فقط: رسوم تأكيد الجدية 50 ريال قبل اللقاء المبدئي، تُخصم من أول شهر عند اشتراكك.</p>
               {err && <p className="ja-err" role="alert">{err}</p>}
             </section>
           )}

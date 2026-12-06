@@ -159,6 +159,10 @@
       "destination": "/join.html"
     },
     {
+      "source": "/meeting",
+      "destination": "/meeting.html"
+    },
+    {
       "source": "/join-v1",
       "destination": "/join-v1.html"
     },

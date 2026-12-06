@@ -790,3 +790,23 @@ html[data-fx-tier="low"] .fx-dawn .fd-sun { animation: none; }
 .fx-dawn .st-play { background: #141a3e; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .fx-dawn .st-avatar { background: #1d4ed8; }
 .fx-dawn .fx-brow-link i { background: #7dd3fc; }
+
+/* ─── FLAT, second sweep (paid-meeting polish, 2026-12-06): the last blurred shadows
+   and colour washes a computed-style scan still found on the live homepage. ─── */
+.fx-dawn .dh-link {
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 9px;
+  text-decoration-color: rgba(246, 241, 232, 0.32);
+  transition: text-decoration-color 300ms var(--fx-ease-soft);
+}
+@media (hover: hover) { .fx-dawn .dh-link:hover { text-decoration-color: var(--sky-200); } }
+.fx-dawn .dh-link:focus-visible { text-decoration-color: var(--sky-200); }
+.fx-dawn .fx-sc-ph { background: #0b1024; }
+.v1-scope.fx-dawn .v1p-switch { box-shadow: none; }
+/* the reading slide: one even scrim under the words instead of a wash + glowing text */
+.v1-scope.fx-dawn .hs-reading .hs-art::after { background: rgba(4, 8, 16, 0.62); }
+.v1-scope.fx-dawn .hs-reading .hs-cap,
+.v1-scope.fx-dawn .hs-reading .hs-kicker,
+.v1-scope.fx-dawn .hs-reading .hs-passage { text-shadow: none; }

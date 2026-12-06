@@ -4,6 +4,7 @@ import { V1FAQ } from "../v1/V1Closing";
 import { HOME_BOOKING } from "../../lib/booking";
 import { SUPABASE_URL, SUPABASE_ANON } from "../../utils/tracking";
 import { CTA_LABEL } from "./copy";
+import { MEETING_FEE_SAR, MEETING_HOST, MEETING_MINUTES } from "../../content/paidMeeting";
 
 /**
  * The homepage's waiting-list sections (join system, 2026-12-04): how joining
@@ -22,7 +23,7 @@ export const HOME_FAQ = [
   },
   {
     q: "كم ياخذ الطلب؟ وهل أدفع شي فيه؟",
-    a: "تقريباً 5 دقائق: أسئلة قصيرة عن هدفك ووقتك، واختبار مستوى سريع. ما فيه أي دفع خلال الطلب، وفي آخره تعرف بوضوح وين مكانك.",
+    a: `تقريباً 5 دقائق: أسئلة قصيرة عن هدفك ووقتك، واختبار مستوى سريع. ما فيه أي دفع خلال الطلب، وفي آخره تعرف بوضوح وين مكانك. وللتدريب الفردي فقط: قبل اللقاء المبدئي رسوم تأكيد الجدية ${MEETING_FEE_SAR} ريال، تُخصم من أول شهر عند اشتراكك.`,
   },
   {
     q: "كيف يمشي الدور في القائمة؟",
@@ -34,7 +35,11 @@ export const HOME_FAQ = [
   },
   {
     q: "وش الفرق بين القروب والتدريب الفردي؟",
-    a: "القروب: 8 حصص جماعية شهرياً مباشرة على Google Meet، مع 7 طلاب كحد أقصى على نفس مستواك. الفردي: حصص لك وحدك مع مدرّبك ومواعيد حسب جدولك، ويبدأ بلقاء قصير مع المدرّب يحدد الخطة.",
+    a: `القروب: 8 حصص جماعية شهرياً مباشرة على Google Meet، مع 7 طلاب كحد أقصى على نفس مستواك. الفردي: حصص لك وحدك مع مدرّبك ومواعيد حسب جدولك، ويبدأ بلقاء مبدئي قصير مع ${MEETING_HOST} يحدد الخطة.`,
+  },
+  {
+    q: "وش اللقاء المبدئي للتدريب الفردي؟",
+    a: `لقاء أونلاين ${MEETING_MINUTES} مع ${MEETING_HOST} على Google Meet: يسمع إنجليزيك، ويفهم هدفك ووقتك، ويقترح عليك الخطة. قبله رسوم تأكيد الجدية ${MEETING_FEE_SAR} ريال بتحويل بنكي، تُخصم من أول شهر عند اشتراكك. ووقت اللقاء نحدده نحن حسب الأوقات اللي تكتبها، ويوصلك على الإيميل والواتساب.`,
   },
   {
     q: "هل تضمنون نتيجة؟",
@@ -73,7 +78,7 @@ const LANES = [
     pts: [
       "حصص لك وحدك مع مدرّبك",
       "مواعيد حسب جدولك",
-      "يبدأ بلقاء قصير مع المدرّب يحدد الخطة",
+      `يبدأ بلقاء مبدئي مع ${MEETING_HOST}، ${MEETING_MINUTES}`,
       "يناسب IELTS والإنجليزي للشغل والمحادثة",
     ],
   },
@@ -147,6 +152,20 @@ export function GroupPrivate() {
             </ul>
           </article>
         ))}
+      </div>
+      <div className="jh-wrap">
+        <aside className="jh-meet" aria-labelledby="jh-meet-h">
+          <div className="jh-meet-main">
+            <h3 id="jh-meet-h" className="jh-h3">اللقاء المبدئي للتدريب الفردي</h3>
+            <p className="jh-p">{MEETING_MINUTES} مع {MEETING_HOST} على Google{"\u00a0"}Meet. نحن نحدد الوقت حسب الأوقات اللي تكتبها، ويوصلك على الإيميل والواتساب.</p>
+          </div>
+          <p className="jh-meet-fee">
+            <span>رسوم تأكيد الجدية</span>
+            <strong><span className="jh-meet-n">{MEETING_FEE_SAR}</span> ريال</strong>
+            <span>تُخصم من أول شهر عند اشتراكك</span>
+          </p>
+          <a href="/meeting" className="jh-meet-link">كيف يمشي اللقاء المبدئي</a>
+        </aside>
       </div>
       <h3 className="jh-wrap jh-sub-h">وش تاخذ في الحالتين</h3>
       <ul className="jh-wrap jh-get">

@@ -255,3 +255,65 @@
   .ja *, .ja *::before, .ja *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .ja-spinner { animation: none; border-top-color: var(--ja-sky); }
 }
+
+/* «اللقاء المبدئي المدفوع» — /join/meeting/:token (MeetingPay.jsx). Same flat rules: fills + 1px borders only. */
+.jm-page .ja-main { grid-template-columns: minmax(0, 1fr); }
+.jm-page .ja-col { max-width: 680px; width: 100%; justify-self: center; }
+.jm-fee { display: grid; gap: 2px; margin: 4px 0 24px; padding: 16px 18px; border: 1px solid var(--ja-cta); border-radius: 12px; background: var(--ja-bg); }
+.jm-fee-label { font-size: 15px; color: var(--ja-muted); }
+.jm-fee strong { font-family: "Kufam", "Tajawal", sans-serif; font-size: 30px; line-height: 1.4; color: var(--ja-cta); }
+.jm-fee-note { font-size: 16px; color: var(--ja-text); }
+.jm-steps { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 10px; }
+.jm-steps li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--ja-line); border-radius: 12px; }
+.jm-steps strong { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ja-raise); color: var(--ja-sky-soft); font-family: system-ui, sans-serif; }
+.jm-h2 { margin: 24px 0 10px; font-family: "Kufam", "Tajawal", sans-serif; font-size: 19px; font-weight: 800; }
+.jm-form { display: grid; gap: 8px; }
+.jm-label { margin-top: 10px; font-size: 15.5px; font-weight: 600; }
+.jm-req, .jm-opt { font-weight: 400; color: var(--ja-muted); font-size: 14px; }
+.jm-file { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 10px 14px; border: 1px dashed var(--ja-line-strong); border-radius: 12px; cursor: pointer; color: var(--ja-muted); word-break: break-all; }
+.jm-file.is-set { border-style: solid; border-color: var(--ja-sky); color: var(--ja-text); }
+.jm-file.is-bad { border-color: var(--ja-err); }
+.jm-file:focus-within { outline: 2px solid var(--ja-sky); outline-offset: 3px; }
+.jm-file-btn { flex: none; padding: 6px 14px; border: 1px solid var(--ja-line-strong); border-radius: 10px; color: var(--ja-text); font-size: 15px; }
+.jm-form .ja-btn--big { margin-top: 16px; }
+.jm-warn { border-color: var(--ja-err); }
+.jm-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+.jm-ok { color: var(--ja-sky-soft); font-weight: 600; }
+
+/* /meeting — the private lane's initial meeting, explained (MeetingExplainer.jsx). Flat. */
+.jx-main { flex: 1; display: grid; gap: 48px; max-width: 880px; padding-block: 40px 72px; }
+@media (min-width: 900px) { .jx-main { padding-block: 72px 96px; gap: 64px; } }
+.jx-h2 { margin: 0 0 16px; font-family: "Kufam", "Tajawal", sans-serif; font-weight: 800; font-size: clamp(24px, 4.6vw, 32px); line-height: 1.35; }
+.jx-facts { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.jx-facts li { display: grid; gap: 2px; padding: 14px 16px; background: var(--ja-card); border: 1px solid var(--ja-line); border-radius: var(--ja-radius); }
+.jx-facts span { color: var(--ja-muted); font-size: 14px; }
+.jx-facts strong { font-size: 16px; line-height: 1.5; }
+.jx-fee { padding: 24px; background: var(--ja-card); border: 1px solid var(--ja-cta); border-radius: var(--ja-radius); }
+.jx-fee .jx-h2 { margin-bottom: 4px; font-size: clamp(20px, 3.6vw, 24px); }
+.jx-fee-n { margin: 0; color: var(--ja-cta); font-size: 20px; }
+.jx-fee-n strong { font-size: 44px; font-weight: 800; line-height: 1.2; }
+.jx-fee-note { margin: 6px 0 0; color: var(--ja-text); }
+.jx-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.jx-step {
+  display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; row-gap: 2px; align-items: start;
+  padding: 18px 20px; background: var(--ja-card); border: 1px solid var(--ja-line); border-radius: var(--ja-radius);
+}
+.jx-step .jx-num { grid-row: span 2; }
+.jx-step span:last-child { color: var(--ja-muted); }
+.jx-num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ja-raise); color: var(--ja-sky-soft); font-weight: 700; }
+.jx-note { margin: 16px 0 0; padding-inline-start: 14px; border-inline-start: 3px solid var(--ja-sky); color: var(--ja-text); }
+.jx-faq { display: grid; gap: 8px; }
+.jx-qa { background: var(--ja-card); border: 1px solid var(--ja-line); border-radius: var(--ja-radius); }
+.jx-qa summary { cursor: pointer; padding: 16px 20px; min-height: 56px; font-weight: 700; list-style-position: inside; }
+.jx-qa[open] summary { border-block-end: 1px solid var(--ja-line); }
+.jx-qa p { margin: 0; padding: 14px 20px 18px; color: var(--ja-muted); }
+.jx-cta { display: grid; gap: 14px; justify-items: start; padding: 28px 24px; background: var(--ja-card); border: 1px solid var(--ja-line); border-radius: var(--ja-radius); }
+.jx-cta .jx-h2 { margin-bottom: 0; }
+.jx-cta p { margin: 0; max-width: 60ch; }
+.jx-sub-link { color: var(--ja-sky-soft) !important; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 420px) {
+  .jx-facts { grid-template-columns: 1fr; gap: 0; border: 1px solid var(--ja-line); border-radius: var(--ja-radius); background: var(--ja-card); }
+  .jx-facts li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 16px; border: 0; border-radius: 0; background: none; }
+  .jx-facts li + li { border-block-start: 1px solid var(--ja-line); }
+  .jx-cta .ja-btn { width: 100%; }
+}
