@@ -470,17 +470,44 @@ export default function JoinApply({ seoPath = '/join' }) {
               <p className="ja-lead">
                 قروباتنا صغيرة ومقاعدها محدودة، فنرتّب الانضمام بالدور. الطلب ياخذ 5 دقائق تقريباً، وفي آخره تعرف بوضوح وين مكانك.
               </p>
+              <section className="ja-prices" aria-labelledby="ja-prices-h">
+                <h2 className="ja-h3" id="ja-prices-h">الأسعار والدفع</h2>
+                <div className="ja-price-groups">
+                  <div className="ja-price-group">
+                    <p className="ja-price-kind">القروبات <span>· حد أقصى 7 طلاب</span></p>
+                    <dl className="ja-price-list">
+                      <div><dt>أساس</dt><dd><b>750</b> ريال شهرياً</dd></div>
+                      <div><dt>تميّز <span>القروب + 4 حصص فردية</span></dt><dd><b>1,500</b> ريال شهرياً</dd></div>
+                    </dl>
+                    <p className="ja-price-how">ما فيه أي دفع خلال الطلب. تدفع لما ينفتح لك مقعد.</p>
+                  </div>
+                  <div className="ja-price-group">
+                    <p className="ja-price-kind">التدريب الفردي</p>
+                    <dl className="ja-price-list">
+                      <div><dt>الفردي</dt><dd><b>2,000</b> ريال شهرياً</dd></div>
+                      <div><dt>الفردي المكثّف</dt><dd><b>3,000</b> ريال شهرياً</dd></div>
+                    </dl>
+                    <p className="ja-price-how">
+                      أول خطوة لقاء مبدئي مع د. علي، رسومه <b>50 ريال</b> وتُخصم من أول شهر. بعد الطلب مباشرة تحوّل وترفع الإيصال، ونرسل لك موعد اللقاء. <a href="/meeting">كيف يمشي اللقاء</a>
+                    </p>
+                  </div>
+                </div>
+                <p className="ja-hint">اشتراك شهري، بدون التزام طويل.</p>
+              </section>
+
               <ol className="ja-steps ja-steps--intro">
                 <li><strong>أسئلة قصيرة</strong><span>عنك وعن هدفك من الإنجليزي ووقتك المناسب.</span></li>
                 <li><strong>اختبار مستوى سريع</strong><span>10 أسئلة تقريباً، ونأكّد المستوى مع المدرب لاحقاً.</span></li>
-                <li><strong>النتيجة على طول</strong><span>إذا فيه مقعد يناسبك نحجزه لك، وإذا ما فيه تاخذ رقمك الحقيقي في القائمة.</span></li>
-                <li><strong>وللتدريب الفردي</strong><span>يوصلك رابط لقاء مبدئي مع د. علي. نحن نحدد وقته ونرسله لك على الإيميل والواتساب. <a href="/meeting">كيف يمشي اللقاء</a></span></li>
+                <li><strong>النتيجة على طول</strong><span>للقروب: مقعد محجوز لك أو رقمك في القائمة. للفردي: صفحة الدفع والإيصال على طول.</span></li>
               </ol>
               <Turnstile onToken={setTs} />
               <button type="button" className="ja-btn ja-btn--primary ja-btn--wide ja-btn--big" onClick={() => begin(null)} disabled={busy}>
                 ابدأ الطلب
               </button>
-              <p className="ja-hint ja-center">ما فيه أي دفع خلال الطلب. التدريب الفردي فقط: رسوم تأكيد الجدية 50 ريال قبل اللقاء المبدئي، تُخصم من أول شهر عند اشتراكك.</p>
+              <div className="ja-or">
+                <p>عندك سؤال بس وما تبي تقدّم الحين؟</p>
+                <a className="ja-btn ja-btn--ghost ja-btn--wide" href={waHelp} target="_blank" rel="noopener noreferrer">كلّمنا على واتساب مباشرة</a>
+              </div>
               {err && <p className="ja-err" role="alert">{err}</p>}
             </section>
           )}

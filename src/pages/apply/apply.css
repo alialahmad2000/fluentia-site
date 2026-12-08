@@ -86,6 +86,27 @@
 .ja-steps--intro > li strong { display: block; color: var(--ja-text); font-weight: 700; }
 .ja-steps--intro > li span { display: block; font-size: 15.5px; }
 
+/* intro: prices + payment, shown before anyone starts (Ali 12-08) */
+.ja-prices { margin: 4px 0 28px; }
+.ja-prices .ja-h3 { margin-top: 0; }
+.ja-price-groups { display: grid; gap: 12px; }
+@media (min-width: 640px) { .ja-price-groups { grid-template-columns: 1fr 1fr; } }
+.ja-price-group { padding: 16px 18px; border: 1px solid var(--ja-line-strong); border-radius: 12px; background: var(--ja-bg); }
+.ja-price-kind { margin: 0 0 8px; font-weight: 700; color: var(--ja-sky-soft); }
+.ja-price-kind span { font-weight: 400; font-size: 14px; color: var(--ja-muted); }
+.ja-price-list { margin: 0; display: grid; gap: 0; }
+.ja-price-list > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; border-top: 1px solid var(--ja-line); }
+.ja-price-list > div:first-child { border-top: 0; }
+.ja-price-list dt { margin: 0; font-weight: 600; color: var(--ja-text); }
+.ja-price-list dt span { display: block; font-weight: 400; font-size: 14px; color: var(--ja-muted); }
+.ja-price-list dd { margin: 0; white-space: nowrap; color: var(--ja-muted); font-size: 15px; }
+.ja-price-list dd b { font-size: 19px; color: var(--ja-cta); font-family: system-ui, sans-serif; }
+.ja-price-how { margin: 10px 0 0; font-size: 15px; color: var(--ja-muted); }
+.ja-price-how b { color: var(--ja-text); }
+.ja-price-how a { color: var(--ja-sky-soft); }
+.ja-or { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--ja-line); text-align: center; }
+.ja-or p { margin: 0 0 10px; color: var(--ja-muted); font-size: 15px; }
+
 /* buttons */
 .ja-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 22px;
