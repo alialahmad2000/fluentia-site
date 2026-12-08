@@ -401,10 +401,12 @@ function renderPage(page, pages, bySlug) {
   const enAlt = bySlug.get("en/about");
   const arAbout = bySlug.get("about");
   const alternates = [];
-  if (page.slug === "about" && enAlt) alternates.push(`<link rel="alternate" hreflang="en" href="${enAlt.url}">`);
-  if (page.slug === "en/about" && arAbout) alternates.push(`<link rel="alternate" hreflang="ar-SA" href="${arAbout.url}">`);
+  // 2026-12-08: the Arabic counterpart of /en/about is the site's /about page (src/content/seo.js
+  // lists the same pair there); /guide/about is a guide page and stays out of the pair.
+  const SITE_ABOUT = `${SITE}/about`;
+  if (page.slug === "en/about") alternates.push(`<link rel="alternate" hreflang="ar-SA" href="${SITE_ABOUT}">`);
   alternates.unshift(`<link rel="alternate" hreflang="${en ? "en" : "ar-SA"}" href="${page.url}">`);
-  alternates.push(`<link rel="alternate" hreflang="x-default" href="${page.slug === "en/about" && arAbout ? arAbout.url : page.url}">`);
+  alternates.push(`<link rel="alternate" hreflang="x-default" href="${page.slug === "en/about" ? SITE_ABOUT : page.url}">`);
 
   const crumbHtml = en
     ? `<a href="/">Fluentia Academy</a><span aria-hidden="true">›</span><span aria-current="page">${esc(page.crumb)}</span>`

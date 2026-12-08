@@ -215,6 +215,7 @@ function shellHtml(html) {
   return scopeHomeJsonLd(out, "(shell)");
 }
 const shell = shellHtml(template);
+const ROOT_EMPTY_SHELL = '<div id="root"></div>';
 
 // The empty shell for every route that isn't prerendered (explicit rewrites).
 await writeFile(shellPath, shell, "utf8");
@@ -226,7 +227,22 @@ await writeFile(shellPath, shell, "utf8");
 // markup — so /w and every unknown path would have flashed the homepage. It
 // also keeps a deleted /assets/*.js chunk a real 404 instead of an HTML body
 // handed to the browser as JavaScript.
-await writeFile(join(DIST, "404.html"), shell, "utf8");
+// 2026-12-08 SEO: the 404 body was an empty #root, so a crawler (or a person without JavaScript)
+// got a 404 with no words and no way out. A <noscript> block carries the message and the three
+// useful links in the raw HTML; browsers running JS never show it, so /w and the other client-only
+// routes (which share the shell, not this file) are unaffected.
+const NOT_FOUND_STATIC = `<noscript>
+      <main style="max-width:36rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.8;text-align:center;color:#e8edf5">
+        <h1>الصفحة غير موجودة | أكاديمية طلاقة Fluentia Academy</h1>
+        <p>الرابط اللي فتحته غير موجود أو انتقل لمكان ثاني. هذي أهم صفحات أكاديمية طلاقة:</p>
+        <p><a href="/guide/" style="color:#7dd3fc">دليل طلاقة: شروحات وأسعار وأسئلة شائعة</a></p>
+        <p><a href="/level-test" style="color:#7dd3fc">اختبار تحديد مستوى الإنجليزي المجاني</a></p>
+        <p><a href="/join" style="color:#7dd3fc">انضم لقائمة الانتظار</a></p>
+        <p><a href="/" style="color:#7dd3fc">الصفحة الرئيسية</a></p>
+      </main>
+    </noscript>`;
+if (!shell.includes(ROOT_EMPTY_SHELL)) throw new Error("app shell has no empty #root to attach the 404 noscript block to");
+await writeFile(join(DIST, "404.html"), shell.replace(ROOT_EMPTY_SHELL, `${ROOT_EMPTY_SHELL}\n    ${NOT_FOUND_STATIC}`), "utf8");
 
 // One explicit rule per client-only route; no catch-all, because Cloudflare
 // follows a redirect rule even when a real asset matches. The generator fails
@@ -312,8 +328,13 @@ async function withBody(html, path) {
   if (!body || body.length < 200) throw new Error(`prerender produced almost nothing for ${path}`);
   const ld = helmet?.script?.toString() || "";
   const attrPath = path.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  // Journal heroes are display type: preload the Arabic display face so the LCP text
+  // does not wait for CSS -> font discovery.
+  const fontPreload = path.startsWith("/journal/")
+    ? `    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/alexandria-var-arabic.woff2">\n  `
+    : "";
   return html
-    .replace("</head>", `${ld ? `    ${ld}\n  ` : ""}</head>`)
+    .replace("</head>", `${fontPreload}${ld ? `    ${ld}\n  ` : ""}</head>`)
     .replace(ROOT_EMPTY, `<div id="root" data-prerendered="${attrPath}">${body}</div>`);
 }
 

@@ -23,8 +23,15 @@ export const SITE = "https://fluentia.academy";
 export const OG_IMAGE = `${SITE}/og/home-v2.png`; // flat (scripts/og/home-og.html); new name = WhatsApp re-fetches
 
 /** hreflang pair for the two careers pages (each page lists both + x-default). */
+/** hreflang pair /about <-> /en/about (the English page is built by scripts/build-guide.mjs and lists the same pair). */
+const ABOUT_ALTERNATES = [
+  { hreflang: "ar-SA", href: `${SITE}/about` },
+  { hreflang: "en", href: `${SITE}/en/about` },
+  { hreflang: "x-default", href: `${SITE}/about` },
+];
+
 const CAREERS_ALTERNATES = [
-  { hreflang: "ar", href: `${SITE}/careers` },
+  { hreflang: "ar-SA", href: `${SITE}/careers` },
   { hreflang: "en", href: `${SITE}/en/careers` },
   { hreflang: "x-default", href: `${SITE}/careers` },
 ];
@@ -109,6 +116,7 @@ export const PAGE_SEO = {
       "قصة أكاديمية طلاقة ومؤسسها د. علي الأحمد — لماذا نؤمن بالتعليم المخصص والمجموعات الصغيرة.",
     ogTitle: "من نحن | أكاديمية طلاقة",
     ogDescription: "قصة أكاديمية طلاقة ومؤسسها د. علي الأحمد.",
+    alternates: ABOUT_ALTERNATES,
   },
 
   "/articles": {
