@@ -1,7 +1,8 @@
 # FACTS — the single source of truth for every SEO / AI-visibility page
 
 Extracted 2026-10-27 from what fluentia.academy **already publishes** (live HTML +
-the source files below). Every number, price, and claim in `content/guide/**`,
+the source files below); merged 2026-12-08 with the Phase 2 programme brief
+(`PHASE2-PROGRAM.md` §1, supplied by Ali) and the Phase A audit (`audit-2026-12/`). Every number, price, and claim in `content/guide/**`,
 `llms.txt`, `llms-full.txt`, and JSON-LD must appear here first.
 
 Not here = not publishable. Questions only Ali can answer are in `NEEDS-ALI.md`.
@@ -10,6 +11,43 @@ Abbreviations: `content.js` = `src/pages/landing-v2/content.js` (the pricing
 source of truth the homepage renders through `V1Pricing.jsx`);
 `private` = `src/pages/private/privateContent.js`; `terms` =
 `src/pages/TermsOfService.jsx`; `showcase` = `src/pages/next/showcase.js`.
+
+---
+
+## 0. Phase 2 brief (Ali, 2026-12-08) — wins over older rows below when they differ
+
+Source: `docs/seo/PHASE2-PROGRAM.md` §1 unless a site source is named. Where the live site
+still says something different, the conflict is listed in the last column and in
+`audit-2026-12/SUMMARY.md`; fix the page, not this table.
+
+| Fact | Value (publishable) | Site check 2026-12-08 / conflict |
+|---|---|---|
+| Name | **أكاديمية طلاقة** · English **Fluentia Academy**. First mention on every page: «أكاديمية طلاقة (Fluentia Academy)». Brand in Arabic is «طلاقة» alone only after that first mention | Titles use 5 different suffixes; only 36/71 end «أكاديمية طلاقة» |
+| Legal entity | **معهد الطلاقة والمعرفة** (Attalaqah Walmaarifah Institute), unified number (السجل التجاري) **7052299927**, Al Madinah Al Munawwarah. The site states it is a «مؤسسة فردية» with trade name «أكاديمية طلاقة — Fluentia Academy», national address MADINAH 42362, short address DMPC3649 | on /terms, /subscription-policy, /about, /en/about; matches |
+| Founded | **2021**, started as «English Class with Ali» (the «English Class with Ali» origin is brief-only: not yet on the site) | foundingDate 2021 in JSON-LD; /about says «تأسست عام 2021» |
+| Founder | **Ali Alahmad (علي الأحمد)**. The site writes «د. علي الأحمد» / Dr. Ali Alahmad (header, /meeting, JSON-LD). Keep «د.» where the site already uses it; schema `name` = "Ali Alahmad", `alternateName` = «علي الأحمد», «د. علي الأحمد» | JSON-LD founder `@id` is `/#founder`, programme target `#ali` |
+| Founder X profile | **@qxsali** (`https://x.com/qxsali`) — to use as the founder's `sameAs` only; not a brand account | not on the site yet |
+| Delivery | Fully online, live classes on **Google Meet**; adults in Saudi Arabia and the Gulf; main audience: employees and professionals; also university students | matches terms §2 |
+| Trainers | All **Saudi, men and women** (مدربون ومدربات سعوديون). The intensive's practice-session mentor is usually a native English speaker (§10 below) | matches |
+| Packages (monthly, SAR) | **أساس 750** (group, 2 classes/week = 8 a month + platform; group times **after 8 pm**), **تميّز 1,500** (group + private classes), **التدريب الفردي 2,000**, **التدريب الفردي المكثّف 3,000**. The live site also sells **التعلم الذاتي 500** (full platform, no live classes): kept because it is live in `content.js`; Ali to confirm it stays in public copy (NEEDS-ALI) | prices match §4 |
+| Group times | After 8 pm (brief). Days and slots still open (NEEDS-ALI #2) — say «بعد الساعة 8 مساءً» only, never specific days | the guides do not state this yet |
+| Placement | Group level is set by a placement test; free test at /level-test | matches |
+| IELTS | **Inside the private packages only** (التدريب الفردي 2,000 and المكثّف 3,000). No separate IELTS package or price | **CONFLICT:** `/guide/ielts` and `llms-full.txt` say IELTS prep also follows أساس 750 / تميّز 1,500 — correct in Phase B/D3 |
+| STEP and TOEFL | **Not offered** currently. STEP pages stay informational and say so (the live `/guide/step` does) | `/level-test` goal chip «STEP أو IELTS» to reword |
+| Subscription | Monthly, auto-renews; cancelling stops the next renewal and access stays to the end of the paid month; «المبالغ المدفوعة عن شهر بدأ غير قابلة للاسترداد» — **policy pages only** (/subscription-policy, /terms); never promote refunds elsewhere. No level/score guarantees | §5 below says «no refund policy stated»: superseded by /subscription-policy wording, which already exists on the site |
+| Paid initial meeting | **50 SAR** «رسوم تأكيد الجدية», deducted from the first month on subscribing; **15 to 20 minutes with Dr. Ali on Google Meet**; payment by bank transfer to the academy account; you send the receipt, the academy sends the time by email and WhatsApp; the learner does not pick the slot. Exact page: `/meeting` | the site's free «لقاء مبدئي مجاني» (§3) applies to the group path; the paid meeting is the 1:1 path — keep the two distinct, never write «free» next to the 50 SAR meeting |
+| Payment methods | **mada, Visa, Mastercard, Apple Pay via Moyasar** (brief; already published in the policy text and llms files). Subscription transfers/IBAN are used for the paid meeting | **Unverified live:** Moyasar auto-renewal was still test mode on 2026-12-06 (Ali's own notes). Do not add new card/Apple Pay claims on new pages until Ali confirms (NEEDS-ALI) |
+| Contact | WhatsApp **+966 55 866 9974** (`https://wa.me/966558669974`); **hi@fluentia.academy** (fluentia.sa@gmail.com appears in terms/about, see NEEDS-ALI #24) | matches §2 |
+| Socials | TikTok `https://www.tiktok.com/@fluentia_`, Instagram `https://www.instagram.com/fluentia__` (footer, `content.js`). No other brand profile may be linked or put in `sameAs` | X `@fluentia_` in twitter:site meta is NOT confirmed |
+| Apps | iOS app (App Store: `https://apps.apple.com/sa/app/fluentia-academy/id6830312311`, found in `src/pages/cinema-preview/copy.js` and `src/pages/invite/InvitePage.jsx`), Mac app (`https://fluentia.academy/mac/`), and web (app.fluentia.academy) | App Store link not yet in Organization `sameAs` |
+| Disambiguation | Not related to fluentia.us. Look-alike domains seen in search: fluentia-academy.com, fluentiaacademy.com, skool.com «Fluentia English Academy», coursetakers.com «Fluentia Academy» — **do not name any of them on the site** until Ali confirms they are unrelated (NEEDS-ALI) | brand-serp.md |
+
+Wording rules (brief §1): the old banned-words list is lifted; «أفضل»، «معهد»، «دورة»، «كورس» are allowed when natural.
+Natural Saudi Arabic, no literal translation. No emoji in copy, never mention Telegram, no invented
+numbers, reviews, ratings, student counts, accreditations or testimonials.
+
+Counts verified from the code on 2026-12-08 (usable as facts): 6 levels Pre-A1 to C1, 72 units, 144 reading
+texts, 12,000+ words, 26-question level test, 191 irregular verbs, 11 work-English fields (§7-9 below).
 
 ---
 
@@ -52,7 +90,7 @@ appears only in `twitter:site` meta — not confirmed as a real profile, see NEE
 | Steps: 01 register name + number (30 s) → 02 free initial meeting: «نعرف مستواك وهدفك ووقتك، ونرشّح لك المسار والباقة المناسبة» → 03 start: «في مجموعة صغيرة بمستواك أو حصص فردية مع مدرّبك، وتدخل المنصّة من أول يوم» | copy.js `STEPS` |
 | After the form, the academy contacts the person **on WhatsApp within hours** («نتواصل معك على واتساب خلال ساعات») | /join + /private forms |
 | The 1:1 programmes start with a «استشارة» booked on /private | `private` |
-| Free placement test at /level-test (see §7) — optional, can be sent to us on WhatsApp to get a plan | `/level-test` page |
+| Free placement test at /level-test (see §9) — optional, can be sent to us on WhatsApp to get a plan | `/level-test` page |
 | Trust line: «لقاء مبدئي مجاني · إلغاء بأي وقت · لا التزام طويل» | content.js PRICING.trust |
 
 ## 4. Packages and prices (monthly, SAR) — exactly what the homepage sells today
@@ -89,7 +127,7 @@ Pricing rules:
 | Prices in SAR and include everything in the chosen package | terms §4 |
 | **No long-term commitment** — stop at the end of any month | terms §4 |
 | Cancel any time: next month is not charged; the current month counts («لأن المدرّب فعلياً خصّص وقته لك») | content.js:657 (homepage FAQ) |
-| **No money-back / reimbursement policy is stated anywhere on the site** (Ali, 2026-11-17: removed completely, no replacement text). Cancellation wording is only the line above | terms §4 |
+| **Non-refund line (policy pages only):** «المبالغ المدفوعة عن شهر بدأ غير قابلة للاسترداد» — present on /subscription-policy (title «سياسة الاشتراك والإلغاء والاسترداد») and published in the policy text of `llms*.txt` (reinstated after Ali's 2026-11-17 removal; confirmed by the Phase 2 brief 2026-12-08). Never promise or promote refunds on any other page | `/subscription-policy`, brief §1 |
 | Package change: upgrade or downgrade at the **start of the next month**; no mid-month price change | terms §4 |
 | Card data is not stored by the academy; processed by payment providers | privacy §2 |
 | Courses start at the beginning of each Gregorian month; a learner can join any time and the trainer compensates | `src/pages/StartPage.jsx:188` (FAQ) |

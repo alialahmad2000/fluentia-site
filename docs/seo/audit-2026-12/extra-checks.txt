@@ -1,0 +1,159 @@
+## sitemap lastmod
+{"2026-11-14":24,"2026-11-11":1,"2026-12-04":8,"2026-11-17":1,"2026-10-27":20,"2026-11-12":7,"2026-09-13":2,"2026-10-17":1,"2026-12-06":1,"2026-04-15":1,"2026-05-19":1,"2026-09-27":1,"2026-11-03":1,"2026-10-06":1}
+## non-200 / redirecting crawled URLs
+## sitemap URLs that redirect or aren't canonical-self
+canonical differs: https://fluentia.academy/mac/ -> https://fluentia.academy/mac
+## canonical host/slash form
+## titles: brand suffix patterns, length, duplicates
+{
+ "دورات إنجليزي أونلاين مع مدربين ومدربات سعوديين": 1,
+ "Fluentia Academy": 2,
+ "أكاديمية طلاقة": 36,
+ "Online English, Saudi": 1,
+ "(none)": 6,
+ "طلاقة": 5,
+ "دليل طلاقة": 6,
+ "الباقات الخمس وما تشمله كل باقة": 1,
+ "ما يشمله وكم سعره": 1,
+ "الإنجليزي كما يعيشه الموظف": 1,
+ "مجلة طلاقة": 6,
+ "تحميل التطبيق": 1,
+ "Fluentia": 1,
+ "تجارب حقيقية من طلاب أكاديمية طلاقة": 1,
+ "شاهد وجرّب المنصة من الداخل": 2
+}
+DUP TITLE جولة داخل منصة طلاقة | شاهد وجرّب المنصة من الداخل /tour /tour/unit
+titles >60 chars: /(64), /articles/اختبار-ستيب(64), /articles/اسئلة-مقابلة-عمل-بالانجليزي(80), /articles/ايميل-رسمي-بالانجليزي(68), /articles/تعلم-الانجليزية-من-الصفر(66), /articles/جمل-انجليزية-للعمل(77), /articles/سيرة-ذاتية-بالانجليزي(77), /articles/ليش-ما-تتكلم-انجليزي(75), /articles/مستويات-اللغة-الانجليزية(75), /verbs(74), /work-english(67), /work-english/engineering(63), /work-english/hr(63), /work-english/it(67), /work-english/legal(66), /work-english/medical-lab(64)
+desc <110 or >165: /about(89), /complaints(168), /join(215), /journal(166), /journal/accent-is-not-the-problem(166), /journal/fear-of-mistakes(166), /journal/first-ten-minutes(167), /journal/words-that-betrayed-us(176), /level-test(186), /meeting(206), /partners/terms(104), /private(86), /subscription-policy(202)
+DUP DESC /tour /tour/unit
+## pages w/o first-mention brand «أكاديمية طلاقة (Fluentia Academy)» in <title> or h1 — count with 'Fluentia' in title: 4 / 71
+## orphan-ish (<=1 internal inlink) indexable pages
+0 /about
+1 /en/careers
+1 /guide/online-english-saudi-arabia
+1 /journal/adults-learn-differently
+1 /partners/terms
+0 /tour
+## hreflang
+/careers ar=https://fluentia.academy/careers en=https://fluentia.academy/en/careers x-default=https://fluentia.academy/careers
+/en/about en=https://fluentia.academy/en/about ar-SA=https://fluentia.academy/guide/about x-default=https://fluentia.academy/guide/about
+/en/careers ar=https://fluentia.academy/careers en=https://fluentia.academy/en/careers x-default=https://fluentia.academy/careers
+/guide/ ar-SA=https://fluentia.academy/guide/ x-default=https://fluentia.academy/guide/
+/guide/about ar-SA=https://fluentia.academy/guide/about en=https://fluentia.academy/en/about x-default=https://fluentia.academy/guide/about
+/guide/apps-vs-tutor-vs-academy ar-SA=https://fluentia.academy/guide/apps-vs-tutor-vs-academy x-default=https://fluentia.academy/guide/apps-vs-tutor-vs-academy
+/guide/cefr-levels ar-SA=https://fluentia.academy/guide/cefr-levels x-default=https://fluentia.academy/guide/cefr-levels
+/guide/common-mistakes-arabic-speakers ar-SA=https://fluentia.academy/guide/common-mistakes-arabic-speakers x-default=https://fluentia.academy/guide/common-mistakes-arabic-speakers
+/guide/english-for-job-interviews ar-SA=https://fluentia.academy/guide/english-for-job-interviews x-default=https://fluentia.academy/guide/english-for-job-interviews
+/guide/english-for-work ar-SA=https://fluentia.academy/guide/english-for-work x-default=https://fluentia.academy/guide/english-for-work
+/guide/english-from-zero ar-SA=https://fluentia.academy/guide/english-from-zero x-default=https://fluentia.academy/guide/english-from-zero
+/guide/faq ar-SA=https://fluentia.academy/guide/faq x-default=https://fluentia.academy/guide/faq
+/guide/group-vs-private ar-SA=https://fluentia.academy/guide/group-vs-private x-default=https://fluentia.academy/guide/group-vs-private
+/guide/how-it-works ar-SA=https://fluentia.academy/guide/how-it-works x-default=https://fluentia.academy/guide/how-it-works
+/guide/how-long-to-learn-english ar-SA=https://fluentia.academy/guide/how-long-to-learn-english x-default=https://fluentia.academy/guide/how-long-to-learn-english
+/guide/how-to-choose-online-english-academy ar-SA=https://fluentia.academy/guide/how-to-choose-online-english-academy x-default=https://fluentia.academy/guide/how-to-choose-online-english-academy
+/guide/ielts ar-SA=https://fluentia.academy/guide/ielts x-default=https://fluentia.academy/guide/ielts
+/guide/irregular-verbs ar-SA=https://fluentia.academy/guide/irregular-verbs x-default=https://fluentia.academy/guide/irregular-verbs
+/guide/is-fluentia-legit ar-SA=https://fluentia.academy/guide/is-fluentia-legit x-default=https://fluentia.academy/guide/is-fluentia-legit
+/guide/online-english-saudi-arabia ar-SA=https://fluentia.academy/guide/online-english-saudi-arabia x-default=https://fluentia.academy/guide/online-english-saudi-arabia
+/guide/pricing ar-SA=https://fluentia.academy/guide/pricing x-default=https://fluentia.academy/guide/pricing
+/guide/private-english-lessons-online ar-SA=https://fluentia.academy/guide/private-english-lessons-online x-default=https://fluentia.academy/guide/private-english-lessons-online
+/guide/private-training ar-SA=https://fluentia.academy/guide/private-training x-default=https://fluentia.academy/guide/private-training
+/guide/speaking-fluency ar-SA=https://fluentia.academy/guide/speaking-fluency x-default=https://fluentia.academy/guide/speaking-fluency
+/guide/step ar-SA=https://fluentia.academy/guide/step x-default=https://fluentia.academy/guide/step
+/guide/workplace-english-phrases ar-SA=https://fluentia.academy/guide/workplace-english-phrases x-default=https://fluentia.academy/guide/workplace-english-phrases
+## noindex/robots-meta oddities
+/mac/ null null
+/meeting index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1 noindex, nofollow
+/tour null null
+/tour/unit null null
+## og:image fetchable?
+og images checked: 14
+## links with query-string variants (tracking) found on pages: sample
+## llms.txt / llms-full.txt
+/llms.txt 12318 bytes; lines 80
+    2021 0
+    fluentia.us 1
+    7052299927 1
+    معهد الطلاقة 1
+    500 5
+    750 1
+    1,500 1
+    2,000 5
+    3,000 3
+    STEP 3
+    TOEFL 0
+    IELTS 6
+    Telegram 0
+    تيليجرام 0
+    Moyasar 1
+    مدا 0
+    mada 0
+    Apple Pay 1
+    50 ر 1
+    meeting 0
+    /meeting 0
+    hreflang 0
+    tiktok 2
+    instagram 2
+    x.com 0
+    app store 0
+    qxsali 0
+    المدينة 1
+/llms-full.txt 171721 bytes; lines 2676
+    2021 1
+    fluentia.us 9
+    7052299927 3
+    معهد الطلاقة 1
+    500 75
+    750 36
+    1,500 31
+    2,000 75
+    3,000 44
+    STEP 13
+    TOEFL 0
+    IELTS 60
+    Telegram 0
+    تيليجرام 0
+    Moyasar 5
+    مدا 2
+    mada 2
+    Apple Pay 4
+    50 ر 34
+    meeting 10
+    /meeting 0
+    hreflang 0
+    tiktok 6
+    instagram 6
+    x.com 0
+    app store 0
+    qxsali 0
+    المدينة 2
+## urls in llms.txt not in sitemap / vice versa
+in llms not sitemap: https://fluentia.academy/guide/index
+in sitemap not llms.txt: https://fluentia.academy/articles/اختبار-ستيب
+in sitemap not llms.txt: https://fluentia.academy/articles/اسئلة-مقابلة-عمل-بالانجليزي
+in sitemap not llms.txt: https://fluentia.academy/articles/ايميل-رسمي-بالانجليزي
+in sitemap not llms.txt: https://fluentia.academy/articles/تعلم-الانجليزية-من-الصفر
+in sitemap not llms.txt: https://fluentia.academy/articles/جمل-انجليزية-للعمل
+in sitemap not llms.txt: https://fluentia.academy/articles/سيرة-ذاتية-بالانجليزي
+in sitemap not llms.txt: https://fluentia.academy/articles/ليش-ما-تتكلم-انجليزي
+in sitemap not llms.txt: https://fluentia.academy/articles/مستويات-اللغة-الانجليزية
+in sitemap not llms.txt: https://fluentia.academy/careers
+in sitemap not llms.txt: https://fluentia.academy/en/careers
+in sitemap not llms.txt: https://fluentia.academy/join
+in sitemap not llms.txt: https://fluentia.academy/meeting
+in sitemap not llms.txt: https://fluentia.academy/partners
+in sitemap not llms.txt: https://fluentia.academy/partners/terms
+in sitemap not llms.txt: https://fluentia.academy/stories
+in sitemap not llms.txt: https://fluentia.academy/tour
+in sitemap not llms.txt: https://fluentia.academy/work-english/accounting
+in sitemap not llms.txt: https://fluentia.academy/work-english/banking
+in sitemap not llms.txt: https://fluentia.academy/work-english/engineering
+in sitemap not llms.txt: https://fluentia.academy/work-english/hr
+in sitemap not llms.txt: https://fluentia.academy/work-english/it
+in sitemap not llms.txt: https://fluentia.academy/work-english/legal
+in sitemap not llms.txt: https://fluentia.academy/work-english/marketing
+in sitemap not llms.txt: https://fluentia.academy/work-english/medical
+in sitemap not llms.txt: https://fluentia.academy/work-english/medical-lab
+in sitemap not llms.txt: https://fluentia.academy/work-english/nursing
+in sitemap not llms.txt: https://fluentia.academy/work-english/pharmacy

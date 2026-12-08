@@ -1,0 +1,2456 @@
+[
+ {
+  "url": "https://fluentia.academy/",
+  "blocks": 11,
+  "parsed": 11,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/#ios-app"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/about",
+  "blocks": 3,
+  "parsed": 3,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/articles",
+  "blocks": 3,
+  "parsed": 3,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/articles/%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1-%D8%B3%D8%AA%D9%8A%D8%A8",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/articles/اختبار-ستيب"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   },
+   {
+    "name": "أكاديمية طلاقة"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@type": "Person",
+    "name": "د. علي الأحمد",
+    "url": "https://fluentia.academy/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "أكاديمية طلاقة",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://fluentia.academy/logo.png"
+    }
+   },
+   "dateModified": "2026-09-13",
+   "datePublished": "2026-09-13"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/articles/%D8%A7%D8%B3%D8%A6%D9%84%D8%A9-%D9%85%D9%82%D8%A7%D8%A8%D9%84%D8%A9-%D8%B9%D9%85%D9%84-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/articles/اسئلة-مقابلة-عمل-بالانجليزي"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   },
+   {
+    "name": "أكاديمية طلاقة"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@type": "Person",
+    "name": "د. علي الأحمد",
+    "url": "https://fluentia.academy/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "أكاديمية طلاقة",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://fluentia.academy/logo.png"
+    }
+   },
+   "dateModified": "2026-09-13",
+   "datePublished": "2026-09-13"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/articles/%D8%A7%D9%8A%D9%85%D9%8A%D9%84-%D8%B1%D8%B3%D9%85%D9%8A-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/articles/ايميل-رسمي-بالانجليزي"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   },
+   {
+    "name": "أكاديمية طلاقة"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@type": "Person",
+    "name": "د. علي الأحمد",
+    "url": "https://fluentia.academy/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "أكاديمية طلاقة",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://fluentia.academy/logo.png"
+    }
+   },
+   "dateModified": "2026-09-13",
+   "datePublished": "2026-09-13"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/articles/%D8%AA%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D8%B5%D9%81%D8%B1",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/articles/تعلم-الانجليزية-من-الصفر"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   },
+   {
+    "name": "أكاديمية طلاقة"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@type": "Person",
+    "name": "د. علي الأحمد",
+    "url": "https://fluentia.academy/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "أكاديمية طلاقة",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://fluentia.academy/logo.png"
+    }
+   },
+   "dateModified": "2026-09-13",
+   "datePublished": "2026-09-13"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/articles/%D8%AC%D9%85%D9%84-%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/articles/جمل-انجليزية-للعمل"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   },
+   {
+    "name": "أكاديمية طلاقة"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@type": "Person",
+    "name": "د. علي الأحمد",
+    "url": "https://fluentia.academy/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "أكاديمية طلاقة",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://fluentia.academy/logo.png"
+    }
+   },
+   "dateModified": "2026-09-13",
+   "datePublished": "2026-09-13"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/articles/%D8%B3%D9%8A%D8%B1%D8%A9-%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/articles/سيرة-ذاتية-بالانجليزي"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   },
+   {
+    "name": "أكاديمية طلاقة"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@type": "Person",
+    "name": "د. علي الأحمد",
+    "url": "https://fluentia.academy/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "أكاديمية طلاقة",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://fluentia.academy/logo.png"
+    }
+   },
+   "dateModified": "2026-09-13",
+   "datePublished": "2026-09-13"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/articles/%D9%84%D9%8A%D8%B4-%D9%85%D8%A7-%D8%AA%D8%AA%D9%83%D9%84%D9%85-%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/articles/ليش-ما-تتكلم-انجليزي"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   },
+   {
+    "name": "أكاديمية طلاقة"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@type": "Person",
+    "name": "د. علي الأحمد",
+    "url": "https://fluentia.academy/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "أكاديمية طلاقة",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://fluentia.academy/logo.png"
+    }
+   },
+   "dateModified": "2026-06-24",
+   "datePublished": "2026-06-24"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/articles/%D9%85%D8%B3%D8%AA%D9%88%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/articles/مستويات-اللغة-الانجليزية"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   },
+   {
+    "name": "أكاديمية طلاقة"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@type": "Person",
+    "name": "د. علي الأحمد",
+    "url": "https://fluentia.academy/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "أكاديمية طلاقة",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://fluentia.academy/logo.png"
+    }
+   },
+   "dateModified": "2026-09-13",
+   "datePublished": "2026-09-13"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/careers",
+  "blocks": 2,
+  "parsed": 2,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/complaints",
+  "blocks": 2,
+  "parsed": 2,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/en/about",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/en/about#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-12-04",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/en/careers",
+  "blocks": 2,
+  "parsed": 2,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/guide/",
+  "blocks": 3,
+  "parsed": 3,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-10-27",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/about",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/about#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-10-27",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/apps-vs-tutor-vs-academy",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/apps-vs-tutor-vs-academy#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-10-27",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/cefr-levels",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/cefr-levels#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-10-27",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/common-mistakes-arabic-speakers",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/common-mistakes-arabic-speakers#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-10-27",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/english-for-job-interviews",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/english-for-job-interviews#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-10-27",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/english-for-work",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/english-for-work#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-10-27",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/english-from-zero",
+  "blocks": 5,
+  "parsed": 5,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/english-from-zero#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-10-27",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/faq",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/faq#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-10-27",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/group-vs-private",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/group-vs-private#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-10-27",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/how-it-works",
+  "blocks": 5,
+  "parsed": 5,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/how-it-works#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-10-27",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/how-long-to-learn-english",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/how-long-to-learn-english#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-10-27",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/how-to-choose-online-english-academy",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/how-to-choose-online-english-academy#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-10-27",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/ielts",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/ielts#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-10-27",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/irregular-verbs",
+  "blocks": 5,
+  "parsed": 5,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/irregular-verbs#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-10-27",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/is-fluentia-legit",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/is-fluentia-legit#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-12-04",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/online-english-saudi-arabia",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/online-english-saudi-arabia#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-10-27",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/pricing",
+  "blocks": 9,
+  "parsed": 9,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/pricing#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-12-04",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/private-english-lessons-online",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/private-english-lessons-online#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-10-27",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/private-training",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/private-training#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-10-27",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/speaking-fluency",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/speaking-fluency#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-10-27",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/step",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/step#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-11-14",
+   "datePublished": "2026-11-14"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/guide/workplace-english-phrases",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/guide/workplace-english-phrases#article",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "publisher": {
+    "@id": "https://fluentia.academy/#organization"
+   },
+   "dateModified": "2026-10-27",
+   "datePublished": "2026-10-27"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/join",
+  "blocks": 2,
+  "parsed": 2,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/journal",
+  "blocks": 3,
+  "parsed": 3,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   },
+   {
+    "name": "أكاديمية طلاقة"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/journal/accent-is-not-the-problem",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/journal/accent-is-not-the-problem"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   },
+   {
+    "name": "أكاديمية طلاقة"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@type": "Person",
+    "name": "علي الأحمد",
+    "alternateName": "Ali Alahmad",
+    "url": "https://fluentia.academy/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "أكاديمية طلاقة",
+    "url": "https://fluentia.academy",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://fluentia.academy/logo.png"
+    }
+   },
+   "dateModified": "2026-11-10",
+   "datePublished": "2026-11-10"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/journal/adults-learn-differently",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/journal/adults-learn-differently"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   },
+   {
+    "name": "أكاديمية طلاقة"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@type": "Person",
+    "name": "علي الأحمد",
+    "alternateName": "Ali Alahmad",
+    "url": "https://fluentia.academy/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "أكاديمية طلاقة",
+    "url": "https://fluentia.academy",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://fluentia.academy/logo.png"
+    }
+   },
+   "dateModified": "2026-11-10",
+   "datePublished": "2026-11-10"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/journal/fear-of-mistakes",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/journal/fear-of-mistakes"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   },
+   {
+    "name": "أكاديمية طلاقة"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@type": "Person",
+    "name": "علي الأحمد",
+    "alternateName": "Ali Alahmad",
+    "url": "https://fluentia.academy/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "أكاديمية طلاقة",
+    "url": "https://fluentia.academy",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://fluentia.academy/logo.png"
+    }
+   },
+   "dateModified": "2026-11-10",
+   "datePublished": "2026-11-10"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/journal/first-ten-minutes",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/journal/first-ten-minutes"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   },
+   {
+    "name": "أكاديمية طلاقة"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@type": "Person",
+    "name": "علي الأحمد",
+    "alternateName": "Ali Alahmad",
+    "url": "https://fluentia.academy/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "أكاديمية طلاقة",
+    "url": "https://fluentia.academy",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://fluentia.academy/logo.png"
+    }
+   },
+   "dateModified": "2026-11-10",
+   "datePublished": "2026-11-10"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/journal/understand-but-cant-speak",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/journal/understand-but-cant-speak"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   },
+   {
+    "name": "أكاديمية طلاقة"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@type": "Person",
+    "name": "علي الأحمد",
+    "alternateName": "Ali Alahmad",
+    "url": "https://fluentia.academy/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "أكاديمية طلاقة",
+    "url": "https://fluentia.academy",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://fluentia.academy/logo.png"
+    }
+   },
+   "dateModified": "2026-11-10",
+   "datePublished": "2026-11-10"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/journal/words-that-betrayed-us",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/journal/words-that-betrayed-us"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   },
+   {
+    "name": "أكاديمية طلاقة"
+   }
+  ],
+  "issues": [],
+  "article": {
+   "author": {
+    "@type": "Person",
+    "name": "علي الأحمد",
+    "alternateName": "Ali Alahmad",
+    "url": "https://fluentia.academy/about"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "أكاديمية طلاقة",
+    "url": "https://fluentia.academy",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://fluentia.academy/logo.png"
+    }
+   },
+   "dateModified": "2026-11-10",
+   "datePublished": "2026-11-10"
+  }
+ },
+ {
+  "url": "https://fluentia.academy/level-test",
+  "blocks": 3,
+  "parsed": 3,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/meeting",
+  "blocks": 3,
+  "parsed": 3,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/partners",
+  "blocks": 2,
+  "parsed": 2,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/partners/terms",
+  "blocks": 2,
+  "parsed": 2,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/privacy",
+  "blocks": 2,
+  "parsed": 2,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/private",
+  "blocks": 2,
+  "parsed": 2,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/stories",
+  "blocks": 2,
+  "parsed": 2,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/subscription-policy",
+  "blocks": 2,
+  "parsed": 2,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/terms",
+  "blocks": 2,
+  "parsed": 2,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/verbs",
+  "blocks": 5,
+  "parsed": 5,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   },
+   {
+    "name": "أكاديمية طلاقة"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/work-english",
+  "blocks": 4,
+  "parsed": 4,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/work-english/accounting",
+  "blocks": 5,
+  "parsed": 5,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/work-english/accounting#terms"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/work-english/banking",
+  "blocks": 5,
+  "parsed": 5,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/work-english/banking#terms"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/work-english/engineering",
+  "blocks": 5,
+  "parsed": 5,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/work-english/engineering#terms"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/work-english/hr",
+  "blocks": 5,
+  "parsed": 5,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/work-english/hr#terms"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/work-english/it",
+  "blocks": 5,
+  "parsed": 5,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/work-english/it#terms"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/work-english/legal",
+  "blocks": 5,
+  "parsed": 5,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/work-english/legal#terms"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/work-english/marketing",
+  "blocks": 5,
+  "parsed": 5,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/work-english/marketing#terms"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/work-english/medical",
+  "blocks": 5,
+  "parsed": 5,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/work-english/medical#terms"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/work-english/medical-lab",
+  "blocks": 5,
+  "parsed": 5,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/work-english/medical-lab#terms"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/work-english/nursing",
+  "blocks": 5,
+  "parsed": 5,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/work-english/nursing#terms"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ },
+ {
+  "url": "https://fluentia.academy/work-english/pharmacy",
+  "blocks": 5,
+  "parsed": 5,
+  "ids": [
+   "https://fluentia.academy/#organization",
+   "https://fluentia.academy/#founder",
+   "https://fluentia.academy/#website",
+   "https://fluentia.academy/work-english/pharmacy#terms"
+  ],
+  "orgs": [
+   {
+    "id": "https://fluentia.academy/#organization",
+    "name": "أكاديمية طلاقة",
+    "alt": [
+     "Fluentia Academy",
+     "Fluentia",
+     "طلاقة",
+     "أكاديمية طلاقة للغة الإنجليزية"
+    ],
+    "founding": "2021",
+    "sameAs": 2,
+    "legal": "معهد الطلاقة والمعرفة",
+    "founder": "https://fluentia.academy/#founder"
+   }
+  ],
+  "issues": [],
+  "article": null
+ }
+]

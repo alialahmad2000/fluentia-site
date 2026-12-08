@@ -72,3 +72,23 @@ AI assistants cannot quote what is not published.
 33. **Free trial lesson** at app.fluentia.academy/try: what does it contain, how long, account needed? → faq, how-to-choose, english-from-zero
 34. Typical **reply time** for 1:1 «أولوية في الرد»? → how-to-choose
 35. **Hours per Fluentia level:** roughly how many guided hours (or months at a given package) does one level take? 72 units ÷ 6 levels = 12 units each — correct? → cefr-levels, how-long-to-learn-english
+
+---
+
+## Phase 2 — Phase A audit (2026-12-08): new unknowns
+
+Raised by `docs/seo/audit-2026-12/`. None of these is published; each answer goes into `FACTS.md` first.
+
+36. **Are `fluentia-academy.com`, `fluentiaacademy.com`, skool.com «Fluentia English Academy» or coursetakers.com «Fluentia Academy» yours or related to you?** They outrank us for «Fluentia Academy». If unrelated, the disambiguation line may name them; if yours, they must be redirected/linked. (Until answered we only say «not fluentia.us».) → Organization schema, /about, llms.txt
+37. **Moyasar: are cards (mada, Visa, Mastercard) and Apple Pay live for real subscribers today**, or still test mode with bank transfer only? The brief and the policy text say Moyasar; your own notes from 12-06 say test mode. → pricing, faq, llms, every new commercial page
+38. **IELTS** — confirm: only inside التدريب الفردي (2,000) and المكثّف (3,000), never in أساس/تميّز. The live `/guide/ielts` says otherwise and will be corrected to the brief unless you say the opposite. → ielts, llms-full, private-training
+39. **Should `/meeting` (the paid-meeting explainer) be searchable?** It currently carries a noindex header while sitting in the sitemap. Default if no answer: make it indexable (it is an explainer with FAQ), keep `/meeting/*` private. → _headers, sitemap
+40. **التعلم الذاتي 500 SAR**: keep in public copy and comparison/price pages? (Brief lists four packages; the live site sells five.) → best-academy, prices page, llms
+41. **Group times «بعد الساعة 8 مساءً»**: all أساس/تميّز groups, every day? Which days? (Still #2.) → city page, pricing, faq
+42. **Founder title**: the site says «د. علي الأحمد»; schema and the brief say Ali Alahmad. May the schema/`/about/ali` page say Dr. (and in which field)? No credentials will be invented. → Person schema, /about/ali
+43. **Origin story**: may we publish «بدأت باسم English Class with Ali» (2021) and where? Any 2021 to 2026 milestones with dates (first group, first 100 students is NOT allowed unless real)? → /about timeline
+44. **X profile `@qxsali`**: public and active, OK to link from the founder page and Person `sameAs`? Is there a brand X account, LinkedIn page or YouTube channel for `Organization.sameAs`? → schema
+45. **`/start` URL**: is it still used by ads, WhatsApp scripts or QR codes? If not, it will be 301'd to `/join` (it duplicates it and is being surfaced in search). → Phase B redirects
+46. **`/tour` demo**: keep indexable (needs a static text version) or hide from search? → sitemap
+47. **Google Business Profile / Bing Places**: does either exist for «أكاديمية طلاقة» at the Madinah address, and who owns it? → manual list
+48. **Search Console / Bing data**: please export Performance (queries and pages, 90 days) to `~/Downloads`; the audit had no access and cannibalization winners (#3, #4 of `cannibalization.md`) wait on it. → keywords.md

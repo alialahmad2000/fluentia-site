@@ -1,0 +1,13 @@
+checked 71 paths as Googlebot; blocked: 12
+  BLOCKED /work-english by Disallow: /w
+  BLOCKED /work-english/accounting by Disallow: /w
+  BLOCKED /work-english/banking by Disallow: /w
+  BLOCKED /work-english/engineering by Disallow: /w
+  BLOCKED /work-english/hr by Disallow: /w
+  BLOCKED /work-english/it by Disallow: /w
+  BLOCKED /work-english/legal by Disallow: /w
+  BLOCKED /work-english/marketing by Disallow: /w
+  BLOCKED /work-english/medical by Disallow: /w
+  BLOCKED /work-english/medical-lab by Disallow: /w
+  BLOCKED /work-english/nursing by Disallow: /w
+  BLOCKED /work-english/pharmacy by Disallow: /w

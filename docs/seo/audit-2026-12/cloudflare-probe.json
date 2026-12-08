@@ -1,0 +1,101 @@
+{
+ "verify": {
+  "http": 200,
+  "success": true,
+  "errors": [],
+  "status": "active"
+ },
+ "zones": {
+  "http": 200,
+  "errors": [],
+  "found": [
+   {
+    "id": "37a86829af018df9a645220f8082563b",
+    "plan": "Free Website",
+    "status": "active"
+   }
+  ]
+ },
+ "bot_management": {
+  "http": 403,
+  "errors": [
+   "10000:Authentication error"
+  ],
+  "summary": null
+ },
+ "bot_fight_mode_setting": {
+  "http": 403,
+  "errors": [
+   "9109:Unauthorized to access requested resource"
+  ],
+  "summary": null
+ },
+ "always_use_https": {
+  "http": 403,
+  "errors": [
+   "10000:Authentication error"
+  ],
+  "summary": null
+ },
+ "security_level": {
+  "http": 403,
+  "errors": [
+   "9109:Unauthorized to access requested resource"
+  ],
+  "summary": null
+ },
+ "browser_check": {
+  "http": 403,
+  "errors": [
+   "9109:Unauthorized to access requested resource"
+  ],
+  "summary": null
+ },
+ "email_obfuscation": {
+  "http": 403,
+  "errors": [
+   "10000:Authentication error"
+  ],
+  "summary": null
+ },
+ "managed_headers": {
+  "http": 403,
+  "errors": [
+   "10000:Authentication error"
+  ],
+  "summary": null
+ },
+ "ai_crawl_control": {
+  "http": 404,
+  "errors": [
+   "10404:No route for that URI"
+  ],
+  "summary": null
+ },
+ "rulesets": {
+  "http": 403,
+  "errors": [
+   "10000:Authentication error"
+  ],
+  "summary": null
+ },
+ "dns_records": {
+  "http": 200,
+  "errors": [],
+  "summary": [
+   "app.fluentia.academy",
+   "fluentia.academy",
+   "www.fluentia.academy",
+   "fluentia.academy",
+   "fluentia.academy",
+   "fluentia.academy",
+   "send.fluentia.academy",
+   "cf2024-1._domainkey.fluentia.academy",
+   "_dmarc.fluentia.academy",
+   "fluentia.academy",
+   "fluentia.academy",
+   "resend._domainkey.fluentia.academy",
+   "send.fluentia.academy"
+  ]
+ }
+}
