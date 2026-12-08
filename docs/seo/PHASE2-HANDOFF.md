@@ -23,7 +23,7 @@ Spec: `docs/seo/PHASE2-PROGRAM.md` (copy of ~/Downloads/FLUENTIA-SEO-GEO-DEEP-PR
 | A | Deep baseline audit (read-only) + FACTS.md update | §1, §2 | DONE |
 | B | Technical fixes (prerender, hreflang, cannibalization 301s, STEP honesty, split sitemaps, IndexNow, perf, 404) | §3 | DONE |
 | C | Entity & brand (naming, Organization/Person schema, /about + /en/about, founder page, brand FAQ, wikidata json) | §4 | DONE |
-| D1 | Keyword research (§5.1) + commercial pages 1–4 of §5.2 (best-academy, comparisons, prices, employees) | §5.1, §5.2 | TODO |
+| D1 | Keyword research (§5.1) + commercial pages 1–4 of §5.2 (best-academy, comparisons, prices, employees) | §5.1, §5.2 | DONE |
 | D2 | Commercial pages 5–8 of §5.2 + original data asset §5.3 | §5.2, §5.3 | TODO |
 | D3 | Upgrade every existing guide/work-english/articles page (§5.4) + free-tools schema (§5.5) + llms sync (§5.6) | §5.4–5.6 | TODO |
 | E | Measurement: AI panel, weekly-check.mjs, agent registration, lead-source check | §6 | TODO |
@@ -74,3 +74,14 @@ Commits: 08b2ccd 1d3657f e6a4e6c 189af9a 1f96cc2 6166662 0bf0cac, plus the closi
 - Commits: 08b3e35, a2a5aef.
 - For D: use «أكاديمية طلاقة (Fluentia Academy)» in the first paragraph of every new page (build-guide warns); reference `#organization`/`#ali` via ORG_LD/PERSON_LD only; keep brandTitle cores short (<= 45 chars) to stay near 80 total; the /about page still has a runtime-only AboutPage JSON-LD (not in prerendered HTML beyond org/person).
 - Not done / for Ali: Wikidata item, GBP/Bing Places, look-alike domains (#36), brand X account (#53).
+
+### Phase D1 — Keywords + commercial pages 1-4 — DONE (2026-12-08)
+- Keywords: `scripts/seo/keywords.mjs` (autocomplete hl=ar gl=sa, 1,033 queries -> 1,741 suggestions, no volumes) + `keywords-report.mjs`; outputs in docs/seo/audit-2026-12/. `docs/seo/keywords.md` has 14 intent clusters mapped to pages, wording decisions, and a ranked next-10 page plan. No PAA (no free access); no Search Console data (NEEDS-ALI #48).
+- New pages (all /guide/<slug>): best-online-english-academy-saudi, fluentia-vs-preply, fluentia-vs-berlitz, fluentia-vs-ef, fluentia-vs-passion, english-course-prices-saudi, english-for-employees (links all 11 /work-english/*). Competitor facts from public pages read 2026-12-08 with URL + date; Berlitz/EF publish no prices on the pages read, and the pages say so. Each has an honest «لا تناسب» section, FAQ 5-6 matching schema, author #ali, publisher #organization.
+- apps-vs-tutor-vs-academy extended with academy-vs-private-tutor (table + FAQ); no duplicate slug.
+- Work-phrases pair settled: «جمل» is the Saudi wording («عبارات» never suggested). Article merged into /guide/workplace-english-phrases (retitled «جمل إنجليزية للعمل»), `/articles/جمل-انجليزية-للعمل` 301 via RETIRED_ARTICLES (verified 301 on prod), inlinks re-pointed. NOTE: src/content/workEnglish.js WORK_ARTICLE_SLUGS still lists the retired slug (harmless: hub shows only existing articles); remove it in D3 if the hub renders it.
+- Pipeline: sitemap-guide (31), llms.txt, /guide hub all list the new pages (verified on prod). No cloudflare-routing change needed (guide slugs are dynamic). `npm run sync:rewrites` was required (vercel.json committed).
+- Prod verify (curl -A GPTBot, deploy 02c565e7 for 2bdc023): 9 pages 200, 700-1,700 Arabic words in raw HTML, 5 JSON-LD blocks parse, FAQ answer text == visible text, #organization present. IndexNow Action ran on push.
+- Commits: 3808f2a, 2bdc023.
+- NEEDS-ALI: confirm the 500 SAR self-study package is still sold (FACTS lists it; pages mention it as in FACTS); no Moyasar/payment claims were added; no customer reviews exist to publish.
+- For D2/D3: clusters 3 (private tutor + cities), 5 (IELTS, largest), 1 (city academy), 6 (conversation) map to private-english-teacher-online, ielts-private-training, online-english-riyadh-jeddah-dammam, english-conversation-course. D3: /level-test title «اختبار تحديد مستوى انجليزي مجاني» (cluster 9), english-from-zero retitle «للكبار/تأسيس» (7), online-english-saudi-arabia has 1 inlink. Free-course queries (cluster 8) answered inside the prices page, not a new page. Use «أكاديمية» in titles, «دورة/كورس» in H2/FAQ.
