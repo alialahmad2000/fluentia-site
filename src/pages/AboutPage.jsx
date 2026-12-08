@@ -123,46 +123,33 @@ const TeamCard = ({ name, role, text }) => (
 
 export default function AboutPage() {
   return (
-    <LegalLayout src="about" updated={{ iso: '2026-04-15', display: '15 أبريل 2026' }}>
+    <LegalLayout src="about" updated={{ iso: '2026-12-08', display: '8 ديسمبر 2026' }}>
       <Seo path="/about" />
       <Helmet>
         <script type="application/ld+json">{`
           {
             "@context": "https://schema.org",
             "@type": "AboutPage",
-            "name": "من نحن — أكاديمية طلاقة",
+            "name": "من نحن — أكاديمية طلاقة (Fluentia Academy)",
             "url": "https://fluentia.academy/about",
             "inLanguage": "ar-SA",
-            "dateModified": "2026-04-15",
+            "dateModified": "2026-12-08",
             "datePublished": "2026-03-23",
-            "author": {
-              "@type": "Person",
-              "name": "Dr. Ali Alahmad",
-              "alternateName": "د. علي الأحمد"
-            },
-            "about": { "@id": "https://fluentia.academy/#organization" }
+            "author": { "@id": "https://fluentia.academy/#ali" },
+            "publisher": { "@id": "https://fluentia.academy/#organization" },
+            "about": { "@id": "https://fluentia.academy/#organization" },
+            "mainEntity": { "@id": "https://fluentia.academy/#organization" }
           }
         `}</script>
       </Helmet>
 
-      {/* Author meta */}
-      <div
-        style={{
-          fontSize: '0.875rem',
-          color: '#7e8a9a',
-          marginBottom: '0.5rem',
-        }}
-      >
-        بقلم د. علي الأحمد · مؤسس الأكاديمية
-      </div>
-
-      <H1>من نحن — أكاديمية طلاقة</H1>
+      <H1>من نحن — أكاديمية طلاقة (Fluentia Academy)</H1>
 
       <div
         style={{
           fontSize: '0.875rem',
           color: '#7e8a9a',
-          marginBottom: '2rem',
+          marginBottom: '1.5rem',
           display: 'flex',
           gap: '1rem',
           flexWrap: 'wrap',
@@ -173,129 +160,124 @@ export default function AboutPage() {
         </span>
         <span>·</span>
         <span>
-          آخر تحديث: <time dateTime="2026-04-15">15 أبريل 2026</time>
+          آخر تحديث: <time dateTime="2026-12-08">8 ديسمبر 2026</time>
         </span>
       </div>
 
-      <H2>قصة الأكاديمية</H2>
+      <div
+        style={{
+          background: 'rgba(56,189,248,0.07)',
+          border: '1px solid rgba(56,189,248,0.25)',
+          borderRadius: '0.75rem',
+          padding: '1.25rem',
+          marginBottom: '1.5rem',
+        }}
+      >
+        <P style={{ margin: 0, color: '#f8fafc', fontSize: '1.125rem', lineHeight: 1.9 }}>
+          أكاديمية طلاقة (Fluentia Academy) أكاديمية سعودية أونلاين لتعليم الإنجليزي للموظفين والكبار،
+          تأسست عام 2021 على يد علي الأحمد، وكل مدربيها ومدرباتها سعوديون. الحصص مباشرة على Google Meet،
+          في مجموعات صغيرة لا تتجاوز 7 طلاب بمستوى واحد أو بحصص فردية، ومعها منصّة تعلّم من ستة مستويات.
+          مقرها المدينة المنورة، وموقعها الرسمي fluentia.academy.
+        </P>
+      </div>
+
+      <H2>أكاديمية طلاقة باختصار</H2>
+      <div style={{ overflowX: 'auto' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '1rem', color: '#cbd5e1' }}>
+          <tbody>
+            {[
+              ['الاسم', 'أكاديمية طلاقة — Fluentia Academy'],
+              ['الموقع الرسمي', 'fluentia.academy (منصّة الطلاب: app.fluentia.academy)'],
+              ['التأسيس', '2021 على يد علي الأحمد'],
+              ['الجهة القانونية', 'معهد الطلاقة والمعرفة (Attalaqah Walmaarifah Institute)، السجل التجاري 7052299927'],
+              ['المقر', 'حي المبعوث، المدينة المنورة 42362، المملكة العربية السعودية'],
+              ['الدراسة', 'أونلاين بالكامل، حصص مباشرة على Google Meet'],
+              ['المدربون', 'سعوديون، رجال ونساء'],
+              ['لمن؟', 'الكبار في السعودية والخليج: الموظفون والمهنيون، وطلاب الجامعات'],
+            ].map(([k, v]) => (
+              <tr key={k} style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                <th scope="row" style={{ textAlign: 'start', padding: '0.625rem 0.5rem', color: '#f8fafc', fontWeight: 700, width: '28%', verticalAlign: 'top' }}>{k}</th>
+                <td style={{ padding: '0.625rem 0.5rem', lineHeight: 1.7 }}>{v}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <H2>كيف بدأت أكاديمية طلاقة؟</H2>
+      <ol style={{ listStyle: 'none', padding: 0, margin: '0 0 1rem', display: 'grid', gap: '0.75rem' }}>
+        <li style={{ display: 'flex', gap: '1rem', alignItems: 'baseline' }}>
+          <time dateTime="2021" style={{ color: '#38bdf8', fontWeight: 800, minWidth: '3.5rem' }}>2021</time>
+          <span style={{ color: '#cbd5e1', lineHeight: 1.8 }}>
+            بدأ علي الأحمد بتعليم الإنجليزي للناطقين بالعربية باسم «English Class with Ali»، ثم صارت أكاديمية طلاقة.
+          </span>
+        </li>
+        <li style={{ display: 'flex', gap: '1rem', alignItems: 'baseline' }}>
+          <span style={{ color: '#38bdf8', fontWeight: 800, minWidth: '3.5rem' }}>اليوم</span>
+          <span style={{ color: '#cbd5e1', lineHeight: 1.8 }}>
+            حصص مباشرة في مجموعات صغيرة أو فردية، ومنصّة طلاقة على الويب، وتطبيق للآيفون، وتطبيق للماك.
+          </span>
+        </li>
+      </ol>
       <P>
-        بدأت أكاديمية طلاقة من إيمان عميق بأن تعلّم اللغة الإنجليزية للناطقين بالعربية يحتاج
-        أكثر من مجرد فيديوهات مسجلة أو تطبيقات تكرار. يحتاج إلى مدرب يفهم طريقة تفكيرك،
-        يعرف تحديات لغتك الأم، ويتابع تطورك شخصياً — لا رقماً ضمن مئات الطلاب.
-      </P>
-      <P>
-        درّستُ اللغة الإنجليزية لسنوات داخل الجامعات والمعاهد، وشاهدتُ الطلاب أنفسهم يخرجون
-        بعد أشهر من الدراسة دون تحسن حقيقي. السبب لم يكن في الطلاب، بل في النظام: فصول مزدحمة،
-        مناهج جاهزة لا تراعي الفروقات، متابعة أسبوعية متقطعة، وتقييم سطحي. قررتُ أن أبني شيئاً مختلفاً.
-      </P>
-      <P>
-        أكاديمية طلاقة هي الإجابة: مجموعات صغيرة بحد أقصى 7 طلاب، متابعة يومية من المدرب،
-        منهج مصمم خصيصاً للناطقين بالعربية، وتقنيات ذكاء اصطناعي تساعد على التدرب خارج الكلاس.
-        النتيجة؟ طلاب يتكلمون الإنجليزية بثقة حقيقية — لا يحفظون جملاً، بل يفكرون بها.
+        فكرة الأكاديمية بسيطة: الكبير يتعلّم الإنجليزي لما يتكلّم ويتابعه مدرّب يعرفه، لا لما يتفرّج على
+        فيديوهات مسجّلة وحده. لذلك الحصص مباشرة، والمجموعة صغيرة بمستوى واحد، والمتابعة داخل المنصّة
+        والتطبيق.
       </P>
 
-      <H2>رسالتنا</H2>
+      <H2 id="ali">المؤسس: علي الأحمد</H2>
       <P>
-        أن نجعل الإنجليزية في متناول كل عربي جاد في تعلّمها — بتعليم مخصص، مدربين محترفين،
-        ومنهج علمي مبني على أحدث أبحاث اكتساب اللغة الثانية. هدفنا ليس أن تنجح في امتحان،
-        بل أن تعيش اللغة.
+        علي الأحمد (د. علي الأحمد) مؤسس أكاديمية طلاقة، أسسها عام 2021 ويدرّس فيها بنفسه. يكتب عن تعلّم
+        الإنجليزي للموظفين والكبار في <a href="/journal" style={{ color: '#38bdf8' }}>مجلة طلاقة</a>، وحسابه
+        الشخصي على X:{' '}
+        <a href="https://x.com/qxsali" rel="me noopener" style={{ color: '#38bdf8' }}>
+          <bdi dir="ltr">@qxsali</bdi>
+        </a>
+        . ويلتقي بالراغبين في التدريب الفردي في{' '}
+        <a href="/meeting" style={{ color: '#38bdf8' }}>لقاء مبدئي</a> قبل أي اشتراك.
       </P>
 
-      <H2>ما الذي يميّز أكاديمية طلاقة؟</H2>
+      <H2>كيف تُقدَّم الحصص؟</H2>
       <div style={{ display: 'grid', gap: '1rem', marginTop: '1rem' }}>
         <Pillar
           num="1"
-          title="مجموعات صغيرة فعلاً"
-          text="حد أقصى 7 طلاب في كل مجموعة، مقابل 20-30 طالباً في المعاهد التقليدية. كل طالب يشارك، يتكلم، ويحصل على وقت كافٍ."
+          title="حصص مباشرة أونلاين"
+          text="كل الحصص مباشرة على Google Meet مع مدرب أو مدربة من السعوديين، وتقدر تدرس من أي مدينة."
         />
         <Pillar
           num="2"
-          title="متابعة يومية مع المدرب"
-          text="المدرب يصحح أخطاءك، يرد على أسئلتك، ويتابع تقدمك كل يوم — لا مرة في الأسبوع."
+          title="مجموعات صغيرة بمستوى واحد"
+          text="حد أقصى 7 طلاب في المجموعة، ومستواك يُحدَّد باختبار تحديد المستوى المجاني قبل ما تنضم."
         />
         <Pillar
           num="3"
-          title="منهج مصمّم للناطقين بالعربية"
-          text="نعرف أين تقع الصعوبات اللغوية بين العربية والإنجليزية، ونبني الشرح على هذا الفهم."
+          title="حصص فردية لمن يحتاجها"
+          text="باقة تميّز فيها 4 حصص فردية شهرياً، وبرنامجا التدريب الفردي مبنيان على مجالك وهدفك."
         />
         <Pillar
           num="4"
-          title="ذكاء اصطناعي يخدم التعلم"
-          text="منصة LMS بتقنيات تساعدك على تدريب النطق والتحدث والمفردات خارج الكلاس، بتصحيح فوري."
-        />
-        <Pillar
-          num="5"
-          title="تقييم حقيقي بالأرقام"
-          text="تقرير شهري مفصّل يوضح تقدمك في المهارات الأربع — لا مجاملات، لا تقييمات غامضة."
+          title="منصّة طلاقة"
+          text="6 مستويات من Pre-A1 إلى C1، و72 وحدة، وتمارين ومساعد ذكاء اصطناعي للنطق والمحادثة خارج الحصة."
         />
       </div>
 
-      <H2>فريق الأكاديمية</H2>
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-          gap: '1rem',
-          marginTop: '1rem',
-        }}
-      >
-        <TeamCard
-          name="د. علي الأحمد"
-          role="المؤسس والمدرب الرئيسي"
-          text="متخصص في تدريس الإنجليزية للناطقين بالعربية بمنهجية علمية مبنية على أحدث أبحاث اكتساب اللغة."
-        />
-        <TeamCard
-          name="د. محمد شربات"
-          role="مدرب المجموعات المبتدئة"
-          text="يتميّز بأسلوب صبور ومنظم في بناء الأساس اللغوي للطلاب الجدد."
-        />
-        <TeamCard
-          name="هاجر"
-          role="دعم الطلاب والتواصل"
-          text="تتابع استفساراتكم على واتساب والإيميل، وتنسّق العمليات اليومية."
-        />
-      </div>
+      <H2>الباقات والأسعار</H2>
+      <P>
+        الباقات شهرية بالريال السعودي: التعلم الذاتي 500، وأساس 750، وتميّز 1,500، والتدريب الفردي 2,000،
+        والتدريب الفردي المكثّف 3,000. الدفع مقدّماً كل شهر، والتجديد تلقائي ويمكن إلغاؤه بأي وقت. وقبل
+        أي دفع يتواصل معك فريقنا ويوضح لك التفاصيل. التفاصيل الكاملة في{' '}
+        <a href="/guide/pricing" style={{ color: '#38bdf8' }}>أسعار أكاديمية طلاقة</a>
+        ، ومن أين تبدأ في <a href="/guide/how-it-works" style={{ color: '#38bdf8' }}>كيف تبدأ الدراسة</a>.
+        ويمكنك البدء باختبار <a href="/level-test" style={{ color: '#38bdf8' }}>تحديد المستوى المجاني</a>.
+      </P>
 
-      <H2>الأرقام</H2>
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(3, 1fr)',
-          gap: '1rem',
-          marginTop: '1rem',
-        }}
-      >
-        {[
-          // Verifiable structure only (docs/seo/FACTS.md). The old +14 / 4.9★ / +100
-          // had no source and are removed until real numbers are confirmed.
-          { v: '6', l: 'مستويات من Pre-A1 إلى C1' },
-          { v: '72', l: 'وحدة تعليمية' },
-          { v: '7', l: 'طلاب كحد أقصى في المجموعة' },
-        ].map((item) => (
-          <div
-            key={item.l}
-            style={{
-              background: 'rgba(255,255,255,0.03)',
-              border: '1px solid rgba(56,189,248,0.12)',
-              borderRadius: '0.75rem',
-              padding: '1rem',
-              textAlign: 'center',
-            }}
-          >
-            <div
-              style={{
-                fontFamily: "'Playfair Display', serif",
-                fontSize: '1.75rem',
-                fontWeight: 900,
-                color: '#38bdf8',
-              }}
-            >
-              {item.v}
-            </div>
-            <div style={{ fontSize: '0.875rem', color: '#94a3b8', marginTop: '0.25rem' }}>{item.l}</div>
-          </div>
-        ))}
-      </div>
+      <H2>هل لأكاديمية طلاقة علاقة بـ fluentia.us؟</H2>
+      <P>
+        لا. أكاديمية طلاقة موقعها الرسمي fluentia.academy، وليست تابعة لأي جهة أخرى تحمل اسماً مشابهاً،
+        ومنها fluentia.us. وأي معلومة عن الأكاديمية مصدرها هذا الموقع وقنوات التواصل المذكورة هنا.
+        وللتحقق قبل الاشتراك اقرأ{' '}
+        <a href="/guide/is-fluentia-legit" style={{ color: '#38bdf8' }}>هل أكاديمية طلاقة موثوقة؟</a>
+      </P>
 
       <H2>تواصل معنا</H2>
       <P>للاستفسار أو لمعرفة تفاصيل الاشتراك، تواصل معنا:</P>
@@ -347,18 +329,16 @@ export default function AboutPage() {
         >
           <h3 style={{ color: '#f8fafc', fontSize: '1.25rem', marginBottom: '0.5rem' }}>About Fluentia Academy</h3>
           <p>
-            Fluentia Academy is a premium online English school for Arabic speakers, founded by
-            Dr. Ali Alahmad. We believe language learning requires a trainer who understands your
-            mother tongue, your learning style, and your real-world goals — not a one-size-fits-all
-            curriculum.
+            Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy for adults, founded in 2021
+            by Ali Alahmad (Dr. Ali Alahmad). All trainers are Saudi, men and women, and classes are live
+            on Google Meet.
           </p>
           <p>
-            Our signature model: small groups of at most 7 learners, daily personal follow-up from
-            the head trainer, and a curriculum specifically designed for Arabic-to-English transfer
-            challenges. Students don't memorise phrases — they learn to think in English.
+            Classes run in small groups of at most 7 learners at the same level, or one-to-one, with a
+            learning platform of 6 levels from Pre-A1 to C1.
           </p>
           <p>
-            Founded in 2021. Based in Saudi Arabia. All sessions conducted online via Google Meet.
+            Founded in 2021. Based in Madinah, Saudi Arabia. Not related to fluentia.us. All sessions are online via Google Meet.
             Contact:{' '}
             <a href="mailto:hi@fluentia.academy" style={{ color: '#38bdf8', display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}>
               hi@fluentia.academy

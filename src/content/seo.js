@@ -36,9 +36,31 @@ const CAREERS_ALTERNATES = [
   { hreflang: "x-default", href: `${SITE}/careers` },
 ];
 
+/**
+ * Brand title suffix (Phase C, 2026-12-08). «طلاقة» is a common Arabic word («fluency»), so every
+ * <title> ends with the full bilingual name; search engines and AI tools then learn one entity.
+ * Titles are written as the TOPIC only; brandTitle() strips any older brand tail
+ * («| أكاديمية طلاقة», «| دليل طلاقة», «— Fluentia Academy», …) and appends the suffix once.
+ */
+export const BRAND_TITLE_SUFFIX = "أكاديمية طلاقة Fluentia Academy";
+export const BRAND_TITLE_SUFFIX_EN = "Fluentia Academy (أكاديمية طلاقة)";
+const BRAND_TAIL = /^(?:.*(?:طلاقة|Fluentia).*)$/i;
+
+export function brandTitle(title, lang = "ar") {
+  const suffix = lang === "en" ? BRAND_TITLE_SUFFIX_EN : BRAND_TITLE_SUFFIX;
+  if (title.includes(BRAND_TITLE_SUFFIX) || title.includes(BRAND_TITLE_SUFFIX_EN)) return title;
+  let core = title.trim();
+  for (;;) {
+    const m = core.match(/^(.*\S)\s+(?:\||—|-|–)\s+([^|—–]+)$/);
+    if (!m || m[2].length > 40 || !BRAND_TAIL.test(m[2])) break;
+    core = m[1];
+  }
+  return `${core} | ${suffix}`;
+}
+
 export const PAGE_SEO = {
   "/": {
-    title: "أكاديمية طلاقة | دورات إنجليزي أونلاين مع مدربين ومدربات سعوديين",
+    title: "أكاديمية طلاقة Fluentia Academy | إنجليزي أونلاين للكبار في السعودية",
     description:
       "دورات إنجليزي أونلاين للكبار في السعودية مع مدربين ومدربات سعوديين: مجموعات صغيرة (7 طلاب) أو حصص فردية، متابعة يومية، واختبار مستوى مجاني. باقات من 500 ريال.",
     ogTitle: "أكاديمية طلاقة | تعلّم إنجليزي تتكلّمه — لا تحفظه",
@@ -48,7 +70,7 @@ export const PAGE_SEO = {
   },
 
   "/level-test": {
-    title: "اختبار تحديد مستوى اللغة الإنجليزية مجاناً | أكاديمية طلاقة",
+    title: "اختبار تحديد مستوى انجليزي مجاني",
     description:
       "اختبار تحديد مستوى اللغة الإنجليزية مجاناً وبدون تسجيل: أسئلة تتكيّف مع إجاباتك في القواعد والمفردات والقراءة والاستماع، ونتيجة فورية على مقياس CEFR من ما قبل A1 إلى C1 مع تفصيل مهاراتك.",
     ogDescription:
@@ -66,14 +88,14 @@ export const PAGE_SEO = {
   // canonical page and the only one in the sitemap; /start (Google Ads, TikTok bio)
   // and /apply render the same page and point their canonical at /join.
   "/start": {
-    title: "انضم لقائمة الانتظار — أكاديمية طلاقة",
+    title: "انضم لقائمة الانتظار",
     description:
       "قدّم على قائمة انتظار أكاديمية طلاقة في 5 دقائق: أسئلة قصيرة واختبار مستوى سريع، وبعدها نحجز لك مقعد في قروب يناسب مستواك ووقتك، أو تاخذ رقمك الحقيقي في القائمة. حصص إنجليزي مباشرة أونلاين مع مدربين ومدربات سعوديين.",
     ogDescription: "أسئلة قصيرة واختبار مستوى سريع، وبعدها مقعد في قروب يناسبك أو رقمك الحقيقي في القائمة.",
     canonical: "/join",
   },
   "/apply": {
-    title: "انضم لقائمة الانتظار — أكاديمية طلاقة",
+    title: "انضم لقائمة الانتظار",
     description:
       "قدّم على قائمة انتظار أكاديمية طلاقة في 5 دقائق: أسئلة قصيرة واختبار مستوى سريع، وبعدها نحجز لك مقعد في قروب يناسب مستواك ووقتك، أو تاخذ رقمك الحقيقي في القائمة. حصص إنجليزي مباشرة أونلاين مع مدربين ومدربات سعوديين.",
     ogDescription: "أسئلة قصيرة واختبار مستوى سريع، وبعدها مقعد في قروب يناسبك أو رقمك الحقيقي في القائمة.",
@@ -95,7 +117,7 @@ export const PAGE_SEO = {
   },
 
   "/partners": {
-    title: "برنامج شركاء طلاقة — اربح بترشيح طلاب الإنجليزي | Fluentia",
+    title: "برنامج شركاء طلاقة: اربح بترشيح طلاب",
     description:
       "انضم لبرنامج شركاء أكاديمية طلاقة: رشّح طلاباً للإنجليزي واربح عمولة على كل اشتراك. رابط إحالة خاص، تتبّع شفّاف، ودفعات منتظمة.",
     ogTitle: "برنامج شركاء طلاقة — اربح بترشيح طلاب الإنجليزي",
@@ -111,16 +133,16 @@ export const PAGE_SEO = {
   },
 
   "/about": {
-    title: "من نحن | أكاديمية طلاقة — Fluentia Academy",
+    title: "من نحن: ما هي أكاديمية طلاقة ومن مؤسسها",
     description:
-      "قصة أكاديمية طلاقة ومؤسسها د. علي الأحمد — لماذا نؤمن بالتعليم المخصص والمجموعات الصغيرة.",
-    ogTitle: "من نحن | أكاديمية طلاقة",
-    ogDescription: "قصة أكاديمية طلاقة ومؤسسها د. علي الأحمد.",
+      "أكاديمية طلاقة (Fluentia Academy) أكاديمية سعودية أونلاين لتعليم الإنجليزي للموظفين والكبار، تأسست 2021، ومدربوها سعوديون. حصص مباشرة، مجموعات حتى 7 طلاب، ومقرها المدينة المنورة.",
+    ogTitle: "من نحن | أكاديمية طلاقة Fluentia Academy",
+    ogDescription: "أكاديمية سعودية أونلاين لتعليم الإنجليزي للكبار، تأسست 2021 على يد علي الأحمد.",
     alternates: ABOUT_ALTERNATES,
   },
 
   "/articles": {
-    title: "مقالات طلاقة — تعلّم الإنجليزي للكبار | أكاديمية طلاقة",
+    title: "مقالات تعلّم الإنجليزي للكبار",
     description:
       "مقالات صريحة عن تعلّم الإنجليزي للكبار: لماذا تتعثّر المحاولات، كيف تكسر الحاجز، والطريقة العلمية للوصول إلى الطلاقة.",
     ogTitle: "مقالات طلاقة — تعلّم الإنجليزي للكبار",
@@ -129,7 +151,7 @@ export const PAGE_SEO = {
   },
 
   "/work-english": {
-    title: "الإنجليزي للعمل: مصطلحات كل مجال بالإنجليزي مترجمة | أكاديمية طلاقة",
+    title: "الإنجليزي للعمل: مصطلحات كل مجال مترجمة",
     description:
       "مصطلحات العمل بالإنجليزي مع الترجمة لكل مجال: الطب والتمريض والصيدلة والمحاسبة والبنوك والهندسة وتقنية المعلومات والتسويق والموارد البشرية — مع أمثلة وجمل جاهزة.",
     ogTitle: "الإنجليزي للعمل — مصطلحات كل مجال بالإنجليزي",
@@ -144,14 +166,14 @@ export const PAGE_SEO = {
   },
 
   "/join": {
-    title: "انضم لقائمة الانتظار — أكاديمية طلاقة",
+    title: "انضم لقائمة الانتظار",
     description:
       "قدّم على قائمة انتظار أكاديمية طلاقة في 5 دقائق: أسئلة قصيرة واختبار مستوى سريع، وبعدها نحجز لك مقعد في قروب يناسب مستواك ووقتك، أو تاخذ رقمك الحقيقي في القائمة. حصص إنجليزي مباشرة أونلاين مع مدربين ومدربات سعوديين.",
     ogDescription: "أسئلة قصيرة واختبار مستوى سريع، وبعدها مقعد في قروب يناسبك أو رقمك الحقيقي في القائمة.",
   },
   // 2026-12-06: the private lane's initial meeting explained (MeetingExplainer). No booking on the page.
   "/meeting": {
-    title: "اللقاء المبدئي للتدريب الفردي — أكاديمية طلاقة",
+    title: "اللقاء المبدئي للتدريب الفردي",
     description:
       "قبل التدريب الفردي في أكاديمية طلاقة: لقاء أونلاين 15 إلى 20 دقيقة مع د. علي على Google Meet يحدد خطتك. رسوم تأكيد الجدية 50 ريال تُخصم من أول شهر عند اشتراكك، ونحن نحدد موعد اللقاء حسب الأوقات اللي تناسبك.",
     ogDescription: "لقاء 15 إلى 20 دقيقة مع د. علي يحدد خطة تدريبك الفردي. 50 ريال تُخصم من أول شهر عند اشتراكك.",
@@ -174,7 +196,7 @@ export const PAGE_SEO = {
 
   // Public careers page (admissions/sales + trainers). Indexable, in the sitemap.
   "/careers": {
-    title: "انضم لفريق طلاقة | وظائف أونلاين | أكاديمية طلاقة",
+    title: "وظائف أونلاين: انضم لفريق طلاقة",
     description:
       "نبحث عن مستشاري قبول ومدرّبي لغة إنجليزية للعمل عن بُعد مع أكاديمية طلاقة. قدّم بياناتك وتحدّث مع مساعد التوظيف في دقائق.",
     ogTitle: "انضم لفريق طلاقة",
@@ -189,7 +211,7 @@ export const PAGE_SEO = {
   // lang "en" → the prerender writes <html lang="en" dir="ltr"> and og:locale en_US.
   "/en/careers": {
     lang: "en",
-    title: "Join the Fluentia team | Remote jobs | Fluentia Academy",
+    title: "Remote jobs: join the Fluentia team",
     description:
       "We're hiring English trainers and admissions advisors to work remotely with Fluentia Academy. Apply and chat with our hiring assistant in minutes.",
     ogTitle: "Join the Fluentia team",
@@ -202,7 +224,7 @@ export const PAGE_SEO = {
   // The 1:1 programmes (التدريب الفردي + المكثّف). Indexable, in the sitemap;
   // paid ads point here too.
   "/private": {
-    title: "التدريب الفردي | برنامج إنجليزي مبني عليك | أكاديمية طلاقة",
+    title: "التدريب الفردي: برنامج إنجليزي مبني عليك",
     description:
       "معلم خاص، مرشد أكاديمي، ومنهج مصمم لمجالك. تجربة إنجليزي فردية مكثفة لأسرع تقدّم ممكن.",
     ogTitle: "التدريب الفردي | برنامج إنجليزي مبني عليك",
@@ -211,7 +233,7 @@ export const PAGE_SEO = {
   // Student stories — short vertical videos, in the students' own words.
   // «مجلة طلاقة» — long-form, art-directed articles (src/content/journal/).
   "/journal": {
-    title: "مجلة طلاقة | الإنجليزي كما يعيشه الموظف",
+    title: "مجلة طلاقة: الإنجليزي كما يعيشه الموظف",
     description:
       "مجلة طلاقة: مقالات مطوّلة بالعامية السعودية عن الإنجليزي في بيئة العمل — الاجتماعات، والخوف من الغلط، واللكنة، والترجمة الحرفية — مبنية على أبحاث حقيقية وخطوات عملية.",
     ogTitle: "مجلة طلاقة | الإنجليزي كما يعيشه الموظف",
@@ -220,7 +242,7 @@ export const PAGE_SEO = {
   },
 
   "/stories": {
-    title: "قصص طلابنا | تجارب حقيقية من طلاب أكاديمية طلاقة",
+    title: "قصص طلابنا: تجارب حقيقية مع الإنجليزي",
     description:
       "شاهد تجارب طلاب أكاديمية طلاقة بكلامهم: كيف بنينا لكل طالب منهج إنجليزي يخص مجاله وشغله، ووش تغيّر معه بعد التدريب.",
     ogTitle: "قصص طلابنا | تجارب حقيقية من طلاب طلاقة",
@@ -271,7 +293,7 @@ export const PAGE_SEO = {
   // sitemap; carries its own share image (public/og/verbs.png). The count is
   // read from the data so the snippet can never disagree with the table.
   "/verbs": {
-    title: "جدول الأفعال الشاذة في اللغة الإنجليزية مع النطق والأمثلة | أكاديمية طلاقة",
+    title: "جدول الأفعال الشاذة في الإنجليزية مع النطق",
     description:
       `جدول الأفعال الشاذة في اللغة الإنجليزية: تصريف الأفعال الثلاثة لـ ${VERB_COUNT} فعلاً مع المعنى بالعربي والنطق والأمثلة، وتدريب مجاني بالبطاقات والاختبار.`,
     ogTitle: "الأفعال الشاذة في اللغة الإنجليزية — مع النطق والتدريب",
@@ -288,7 +310,7 @@ export const PAGE_SEO = {
     ogTitle: "الشروط والأحكام | أكاديمية طلاقة",
   },
   "/subscription-policy": {
-    title: "سياسة الاشتراك والإلغاء والاسترداد | أكاديمية طلاقة",
+    title: "سياسة الاشتراك والإلغاء والاسترداد",
     description:
       "اشتراك شهري يُدفع مقدماً ويتجدد تلقائياً، تلغيه بأي وقت بدون رسوم ويستمر وصولك لين نهاية الشهر المدفوع. شروط الاسترداد، فشل الدفع، تغيير الباقة، ووسائل الدفع: مدى، Visa، Mastercard، Apple Pay عبر مُيسر.",
     ogTitle: "سياسة الاشتراك والإلغاء والاسترداد | أكاديمية طلاقة",
@@ -324,7 +346,7 @@ export function normalizeSeo(entry) {
     // `canonical`: a route that renders the same page as another names it here
     // (/start and /apply → /join), so search engines index one URL.
     url: `${SITE}${(entry.canonical || entry.path) === "/" ? "/" : entry.canonical || entry.path}`,
-    title: entry.title,
+    title: brandTitle(entry.title, entry.lang || "ar"),
     description: entry.description,
     ogType: entry.ogType || "website",
     ogTitle,

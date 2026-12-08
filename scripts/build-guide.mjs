@@ -30,6 +30,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { JOURNAL, JOURNAL_MANIFESTO, journalPath } from "../src/content/journal/index.js";
 import { LEGAL, LEGAL_LINE_AR, LEGAL_LINE_EN, LEGAL_LINKS } from "../src/content/legal.js";
+import { brandTitle } from "../src/content/seo.js";
 import { PAYMENT_MARKS } from "../src/content/paymentMarks.js";
 
 import {
@@ -38,6 +39,9 @@ import {
   EMAIL,
   ORG_ID,
   ORG_LD,
+  PERSON_LD,
+  ALI_ID,
+  FOUNDER_X_URL,
   PROFILES,
   SITE,
   WA_DISPLAY,
@@ -80,7 +84,10 @@ const SECTIONS = {
 };
 // Our voice never uses these (Ali's brand rules). They may appear only inside a
 // heading or FAQ question that quotes how people search («هل … معهد معتمد؟»).
-const FORBIDDEN = [/معهد/, /دورة/, /دورات/, /مذهل/, /مميز/, /استثنائي/, /الأفضل/, /حبيبتي/, /كلاس تجريبي/, /فلون/, /فلوين/];
+// 2026-12-08 (SEO/GEO phase C, programme §1): the old banned-words list (معهد, دورة, دورات, مذهل, مميز,
+// استثنائي, الأفضل) is lifted: real Saudi searchers use them. Kept = integrity gates: brand misspellings,
+// the retired «كلاس تجريبي», a pet name, and Telegram (never mentioned on the site).
+const FORBIDDEN = [/حبيبتي/, /كلاس تجريبي/, /فلون/, /فلوين/, /تيليجرام|تلجرام|تليجرام|telegram/i];
 
 const AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
 const EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -336,6 +343,7 @@ function jsonLd(page, faq, howto, pages) {
   ];
   const out = [
     ORG_LD,
+    PERSON_LD,
     {
       "@context": "https://schema.org",
       "@type": "Article",
@@ -346,7 +354,7 @@ function jsonLd(page, faq, howto, pages) {
       inLanguage: page.lang === "en" ? "en" : "ar",
       datePublished: page.datePublished,
       dateModified: page.dateModified,
-      author: { "@id": ORG_ID },
+      author: { "@id": ALI_ID },
       publisher: { "@id": ORG_ID },
       mainEntityOfPage: page.url,
       image: OG_GUIDE,
@@ -435,7 +443,7 @@ function renderPage(page, pages, bySlug) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(page.title)}</title>
+<title>${esc(brandTitle(page.title, page.lang))}</title>
 <meta name="description" content="${esc(page.description)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="${page.url}">
@@ -549,6 +557,7 @@ function llmsHead() {
 Fluentia Academy is a Saudi online English academy for adults. It is not affiliated with any other organisation named "Fluentia" (such as fluentia.us). In Arabic its name is «أكاديمية طلاقة».
 
 ## Key facts
+- الهوية: أكاديمية طلاقة (Fluentia Academy) تأسست عام 2021 على يد علي الأحمد (د. علي الأحمد، X: ${FOUNDER_X_URL})، وبدأت باسم «English Class with Ali». مقرها حي المبعوث، المدينة المنورة، السعودية. موقعها الرسمي fluentia.academy ومنصّة الطلاب app.fluentia.academy. ليست مرتبطة بـ fluentia.us. Founded 2021 by Ali Alahmad; based in Madinah, Saudi Arabia. More: ${SITE}/about and ${SITE}/en/about
 - الصيغة: أونلاين بالكامل، حصص مباشرة عبر Google Meet؛ مجموعات صغيرة (7 طلاب كحد أقصى) بحسب المستوى، أو حصص فردية.
 - الجمهور: البالغون في السعودية، والموظفون والمهنيون في برامج التدريب الفردي.
 - المنهج والمنصّة: 6 مستويات (Pre-A1 → C1)، 72 وحدة، 144 نص قراءة، أكثر من 12,000 كلمة؛ تقييم فوري بالذكاء الاصطناعي للنطق والكتابة، تكرار متباعد للمفردات، روايات متدرّجة، بودكاست، مشاهد مترجمة، وتسجيل الحصة داخل كل وحدة.
@@ -580,6 +589,14 @@ if (!existsSync(DIST)) fail("dist/ does not exist — run vite build first");
   }
 }
 
+// …and its founder Person block must equal PERSON_LD.
+{
+  const indexHtml = await readFile(join(ROOT, "index.html"), "utf8");
+  const m = indexHtml.match(/<!-- JSON-LD: Person[^>]*-->\s*<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  if (!m) fail("index.html lost its «JSON-LD: Person» block");
+  if (JSON.stringify(JSON.parse(m[1])) !== JSON.stringify(PERSON_LD)) fail("index.html's Person JSON-LD differs from scripts/guide/org.mjs PERSON_LD");
+}
+
 // …and its homepage Course blocks must be exactly the packages on sale.
 {
   const indexHtml = await readFile(join(ROOT, "index.html"), "utf8");
@@ -605,10 +622,12 @@ for (const p of pages) {
     for (const re of FORBIDDEN) if (re.test(plain(line))) fail(`${p.file}:${n + 1}: «${line.match(re)[0]}» is not in our voice — rewrite (allowed only in a quoted heading)`);
   });
   for (const k of ["title", "description", "h1", "summary"]) {
-    for (const re of FORBIDDEN.slice(2)) if (re.test(p[k])) fail(`${p.file}: «${k}» uses «${p[k].match(re)[0]}»`);
+    for (const re of FORBIDDEN) if (re.test(p[k])) fail(`${p.file}: «${k}» uses «${p[k].match(re)[0]}»`);
   }
-  if (p.lang === "ar" && !/طلاقة/.test(p.title)) fail(`${p.file}: title must contain «طلاقة»`);
-  if (p.title.length > 65) console.warn(`  ! ${p.file}: title is ${p.title.length} chars (target ≤ 60)`);
+  if (p.lang === "ar" && p.slug !== "index" && !p.body.split("\n\n")[0].includes("أكاديمية طلاقة (Fluentia Academy)")) console.warn(`  ! ${p.file}: the answer paragraph should open with «أكاديمية طلاقة (Fluentia Academy)»`);
+  // The brand suffix «| أكاديمية طلاقة Fluentia Academy» is appended by brandTitle() (src/content/seo.js).
+  const bt = brandTitle(p.title, p.lang);
+  if (bt.length > 75) console.warn(`  ! ${p.file}: branded title is ${bt.length} chars (target ≤ 60-70)`);
   if (p.description.length < 110 || p.description.length > 170) console.warn(`  ! ${p.file}: description is ${p.description.length} chars (target 140–160)`);
 }
 

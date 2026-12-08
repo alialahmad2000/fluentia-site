@@ -10,7 +10,7 @@
  * Arabic contexts keep the طلاقة wordmark as TEXT (brand rule: never
  * transliterate) — the mark sits beside it, it never replaces it.
  */
-export default function BrandMark({ size = 28, variant = "mark", style, alt = "" }) {
+export default function BrandMark({ size = 28, variant = "mark", style, alt = "شعار أكاديمية طلاقة Fluentia Academy" }) {
   const src = variant === "appicon" ? "/brand/fluentia-appicon.png" : "/brand/fluentia-mark.svg";
   return (
     <img

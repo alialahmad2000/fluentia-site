@@ -105,13 +105,8 @@ function ArticleView({ article }) {
     timeRequired: `PT${Math.max(1, Math.round(words / 180))}M`,
     articleSection: article.category,
     isPartOf: { "@type": "Periodical", name: JOURNAL_NAME, url: `${SITE}${JOURNAL_PATH}` },
-    author: { "@type": "Person", name: "علي الأحمد", alternateName: "Ali Alahmad", url: `${SITE}/about` },
-    publisher: {
-      "@type": "Organization",
-      name: "أكاديمية طلاقة",
-      url: SITE,
-      logo: { "@type": "ImageObject", url: `${SITE}/logo.png` },
-    },
+    author: { "@id": `${SITE}/#ali` },
+    publisher: { "@id": `${SITE}/#organization` },
     image: { "@type": "ImageObject", url: seo.ogImage, width: 1200, height: 630 },
     mainEntityOfPage: { "@type": "WebPage", "@id": seo.url },
     ...(article.sources?.length

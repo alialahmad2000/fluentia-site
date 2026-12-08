@@ -19,6 +19,11 @@ export const PROFILES = [
   { label: "TikTok", handle: "@fluentia_", url: "https://www.tiktok.com/@fluentia_" },
   { label: "Instagram", handle: "@fluentia__", url: "https://www.instagram.com/fluentia__" },
 ];
+/** The iOS app (found in src/pages/cinema-preview/copy.js + src/pages/invite/InvitePage.jsx). */
+export const APP_STORE_URL = "https://apps.apple.com/sa/app/fluentia-academy/id6830312311";
+/** The founder's own profile (NOT a brand account): Person sameAs only, never Organization. */
+export const FOUNDER_X_URL = "https://x.com/qxsali";
+export const ALI_ID = `${SITE}/#ali`;
 
 export const DISAMBIGUATION_AR =
   "أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين، موقعها fluentia.academy — ليست مرتبطة بأي جهة أخرى تحمل اسم Fluentia (مثل fluentia.us).";
@@ -31,7 +36,7 @@ export const ORG_LD = {
   "@id": ORG_ID,
   name: "أكاديمية طلاقة",
   legalName: "معهد الطلاقة والمعرفة",
-  alternateName: ["Fluentia Academy", "Fluentia", "طلاقة", "أكاديمية طلاقة للغة الإنجليزية"],
+  alternateName: ["Fluentia Academy", "Fluentia", "طلاقة", "أكاديمية طلاقة للغة الإنجليزية", "Fluentia Academy Saudi"],
   url: `${SITE}/`,
   logo: { "@type": "ImageObject", url: `${SITE}/logo.png`, width: 512, height: 512 },
   image: `${SITE}/og/home-v2.png`,
@@ -41,17 +46,29 @@ export const ORG_LD = {
   email: EMAIL,
   telephone: `+${WA_NUMBER}`,
   foundingDate: "2021",
-  founder: {
-    "@type": "Person",
-    "@id": `${SITE}/#founder`,
-    name: "Dr. Ali Alahmad",
-    alternateName: "د. علي الأحمد",
-    jobTitle: "Founder",
+  founder: { "@id": ALI_ID },
+  identifier: {
+    "@type": "PropertyValue",
+    propertyID: "السجل التجاري (الرقم الوطني الموحد)",
+    value: "7052299927",
   },
-  address: { "@type": "PostalAddress", addressLocality: "المدينة المنورة", addressCountry: "SA" },
-  areaServed: { "@type": "Country", name: "Saudi Arabia" },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "مبنى 3649، شارع عيسى ابن مهنا، حي المبعوث",
+    addressLocality: "المدينة المنورة",
+    postalCode: "42362",
+    addressCountry: "SA",
+  },
+  areaServed: [
+    { "@type": "Country", name: "Saudi Arabia" },
+    { "@type": "Country", name: "United Arab Emirates" },
+    { "@type": "Country", name: "Kuwait" },
+    { "@type": "Country", name: "Qatar" },
+    { "@type": "Country", name: "Bahrain" },
+    { "@type": "Country", name: "Oman" },
+  ],
   knowsLanguage: ["ar", "en"],
-  sameAs: PROFILES.map((p) => p.url),
+  sameAs: [...PROFILES.map((p) => p.url), APP_STORE_URL],
   contactPoint: {
     "@type": "ContactPoint",
     telephone: `+${WA_NUMBER}`,
@@ -61,6 +78,22 @@ export const ORG_LD = {
     availableLanguage: ["Arabic", "English"],
     areaServed: "SA",
   },
+};
+
+/** The founder. ONE node, `@id` #ali, referenced by the Organization (founder) and by every
+ *  article's author. index.html carries the same block statically (build-guide.mjs checks it). */
+export const PERSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": ALI_ID,
+  name: "Ali Alahmad",
+  alternateName: ["علي الأحمد", "د. علي الأحمد", "Dr. Ali Alahmad"],
+  jobTitle: "Founder",
+  description: "مؤسس أكاديمية طلاقة (Fluentia Academy)، أكاديمية سعودية لتعليم الإنجليزي أونلاين تأسست عام 2021، ويدرّس فيها بنفسه.",
+  url: `${SITE}/about#ali`,
+  worksFor: { "@id": ORG_ID },
+  knowsLanguage: ["ar", "en"],
+  sameAs: [FOUNDER_X_URL],
 };
 
 /** The five packages on sale, read from the homepage's own pricing source so

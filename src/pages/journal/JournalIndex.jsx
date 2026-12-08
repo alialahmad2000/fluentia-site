@@ -47,12 +47,7 @@ export default function JournalIndex() {
     url: `${SITE}${JOURNAL_PATH}`,
     inLanguage: "ar-SA",
     image: `${SITE}/og/journal/gallery/index.jpg`,
-    publisher: {
-      "@type": "Organization",
-      name: "أكاديمية طلاقة",
-      url: SITE,
-      logo: { "@type": "ImageObject", url: `${SITE}/logo.png` },
-    },
+    publisher: { "@id": `${SITE}/#organization` },
     mainEntity: {
       "@type": "ItemList",
       itemListElement: JOURNAL.map((a, i) => ({

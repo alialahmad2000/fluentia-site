@@ -69,7 +69,7 @@ const appLd = {
   teaches: "English irregular verbs: base form, past simple, past participle",
   description: `جدول ${verbsWord(VERB_COUNT)} شاذاً في الإنجليزية بتصريفاتها الثلاثة ومعناها بالعربي ونطقها، مع بطاقات حفظ واختبار سريع.`,
   offers: { "@type": "Offer", price: "0", priceCurrency: "SAR" },
-  provider: { "@type": "EducationalOrganization", name: "أكاديمية طلاقة", url: SITE },
+  provider: { "@id": `${SITE}/#organization` },
 };
 
 const crumbLd = {

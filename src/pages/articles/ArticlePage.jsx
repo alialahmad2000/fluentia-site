@@ -233,16 +233,8 @@ export default function ArticlePage() {
     inLanguage: "ar-SA",
     datePublished: article.datePublished,
     dateModified: article.dateModified || article.datePublished,
-    author: {
-      "@type": "Person",
-      name: "د. علي الأحمد",
-      url: `${SITE}/about`,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "أكاديمية طلاقة",
-      logo: { "@type": "ImageObject", url: `${SITE}/logo.png` },
-    },
+    author: { "@id": `${SITE}/#ali` },
+    publisher: { "@id": `${SITE}/#organization` },
     image: `${SITE}/og/home-v2.png`,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     keywords: (article.keywords || []).join(", "),
