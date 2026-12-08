@@ -56,6 +56,8 @@ export function startContext(pathname) {
     const opp = getOppref();
     if (opp) out.utm.oppref = opp.slice(0, 300);
     if (document.referrer && !document.referrer.startsWith(window.location.origin)) out.utm.referrer = document.referrer.slice(0, 300);
+    // Arrived from our own page (/meeting, a guide, /private)? Keep the external referrer host the first touch stored.
+    if (!out.utm.referrer) { const a = getAttribution(); if (a && a.referrer) out.utm.referrer = String(a.referrer).slice(0, 300); }
     out.utm.landing = (window.location.pathname + window.location.search).slice(0, 300);
     const pkg = q.get('pkg');
     if (pkg) out.utm.pkg = pkg.slice(0, 40);

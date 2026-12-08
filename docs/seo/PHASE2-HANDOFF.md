@@ -26,7 +26,7 @@ Spec: `docs/seo/PHASE2-PROGRAM.md` (copy of ~/Downloads/FLUENTIA-SEO-GEO-DEEP-PR
 | D1 | Keyword research (§5.1) + commercial pages 1–4 of §5.2 (best-academy, comparisons, prices, employees) | §5.1, §5.2 | DONE |
 | D2 | Commercial pages 5–8 of §5.2 + original data asset §5.3 | §5.2, §5.3 | TODO |
 | D3 | Upgrade every existing guide/work-english/articles page (§5.4) + free-tools schema (§5.5) + llms sync (§5.6) | §5.4–5.6 | DONE (2026-12-08) |
-| E | Measurement: AI panel, weekly-check.mjs, agent registration, lead-source check | §6 | TODO |
+| E | Measurement: AI panel, weekly-check.mjs, agent registration, lead-source check | §6 | DONE (2026-12-08) |
 | F | Final: §8 self-check across the site, IndexNow ping, re-crawl new/changed URLs, write `docs/seo/PHASE2-REPORT-DATA.md` (inputs for the §9 report: fixed issues, new URLs, bot results, NEEDS-ALI list, manual list with click steps, next 10 pages) | §8, §9 | TODO |
 
 ## Phase log
@@ -105,3 +105,12 @@ Commits: 08b2ccd 1d3657f e6a4e6c 189af9a 1f96cc2 6166662 0bf0cac, plus the closi
 - Files: content/guide/*.md (22), src/content/articleUpgrades.js (new), articles.js, seo.js, workEnglish.js, work-english/*.js, src/pages/articles/ArticlePage.jsx, src/pages/work/{WorkEnglishPage,WorkEnglishHub}.jsx + work.css, src/pages/level-test-v2/LevelTestV2.jsx, src/content/legal.js, public/{mac,support}/index.html, scripts/build-guide.mjs, vercel.json (sync).
 - Commits: f053881, 44ada08, c42632b, 12e5de2, cd33207. No blockers.
 - NEEDS-ALI: none. For E: the work-english hub «26 سؤالاً» wording is copied from the level-test page; keep in sync if the test changes.
+
+### Phase E — Measurement — DONE (2026-12-08)
+- `scripts/seo/weekly-check.mjs` (new; brand-serp.mjs now exports `brandSerp()`): sitemap-index crawl, raw Arabic chars, JSON-LD validity + no-rating guard, #organization/#ali, robots vs 5 UAs + real fetch of 10 pages x 5 UAs, broken links, multi-hop 301s, llms.txt, brand SERP, diff vs previous `docs/seo/reports/*.json`. Baseline `docs/seo/reports/2026-12-08.md`: 76 URLs, all 200, 0 hard problems, 0 broken links, 0 bot problems; only /mac/ lacks an #organization reference. Runs in ~30 s.
+- `docs/seo/ai-visibility-panel.md`: 30 fixed prompts (25 Arabic, 5 English; brand 6, commercial 12, informational 12), blank baseline table on purpose (no results invented). `docs/seo/MEASUREMENT.md`: how to run everything.
+- Agent registration: NOT done, logged as a manual item in MEASUREMENT.md section 4. Growth agent already has `geo_visibility` (WebSearch only, fixed 4 questions) but no Bash tool, no job-to-ops-room posting path, and a new action type needs LMS ingest. ~/fluentia-autopilot untouched (no commit there).
+- Lead sources: traced utm capture (lib/attribution.js at boot) to /join startContext (join-apply `utm` map, accepts any string keys), AdvisorChat, level-test-v2, private/join WhatsApp text (sourceLabel). Verified with a mocked-window test that chatgpt.com, chat.openai.com, perplexity.ai, gemini.google.com, copilot.microsoft.com, bing.com/chat, claude.ai, google.* and bing organic map correctly to ChatGPT/Perplexity/Gemini/Copilot/Claude/«بحث جوجل»/«بحث Bing». /meeting has no form (links to /join?src=meeting_page, attribution survives via stored touch); /join/meeting/<token> inherits the lead created at /join start.
+  Gaps fixed (site only): copilot.com was read as generic referral; aistudio/bard/notebooklm.google.com read as Google organic (now Gemini); /join and /start sent no referrer when the visitor arrived via an own-site page (now fall back to the stored first-touch referrer host in the existing `utm.referrer` field).
+  Left for Ali (LMS side, not changed): CRM `crm_source_group` puts organic AI referrals (chatgpt.com etc.) in `web`, so the CRM report cannot split AI from other web unless it reads utm_source; Google AI Overview clicks are indistinguishable from Google organic (platform limit).
+- Commit: see git log "phase 2 — Measurement".

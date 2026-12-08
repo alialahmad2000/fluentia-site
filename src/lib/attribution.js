@@ -43,8 +43,8 @@ const CLICK_IDS = [
 const REFERRERS = [
   [/(^|\.)(chatgpt\.com|chat\.openai\.com)$/, "chatgpt.com", "ai"],
   [/(^|\.)perplexity\.ai$/, "perplexity.ai", "ai"],
-  [/^gemini\.google\.com$/, "gemini.google.com", "ai"],
-  [/^copilot\.microsoft\.com$/, "copilot.microsoft.com", "ai"],
+  [/^(gemini|bard|aistudio|notebooklm)\.google\.com$/, "gemini.google.com", "ai"],
+  [/^(copilot\.microsoft\.com|copilot\.com)$/, "copilot.microsoft.com", "ai"],
   [/(^|\.)claude\.ai$/, "claude.ai", "ai"],
   [/(^|\.)google\./, "google", "organic"],
   [/(^|\.)bing\.com$/, "bing", "organic"],

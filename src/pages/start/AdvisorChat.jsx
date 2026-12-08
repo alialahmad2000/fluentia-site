@@ -56,6 +56,7 @@ function context() {
     const q = new URLSearchParams(window.location.search);
     for (const k of URL_KEYS) { const v = q.get(k); if (v) utm[k] = v.slice(0, 300); }
     if (document.referrer && !document.referrer.startsWith(window.location.origin)) utm.referrer = document.referrer.slice(0, 300);
+    if (!utm.referrer) { const a0 = getAttribution(); if (a0 && a0.referrer) utm.referrer = String(a0.referrer).slice(0, 300); }
     utm.landing = (window.location.pathname + window.location.search).slice(0, 300);
     // A visitor who landed from an ad and then tapped «ابدأ الآن» arrives here as
     // /start?src=site_home: the ad's UTMs stayed on the landing URL. Take them from
