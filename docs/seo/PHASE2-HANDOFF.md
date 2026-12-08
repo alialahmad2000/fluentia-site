@@ -42,4 +42,4 @@ Key findings (read SUMMARY.md first, Phase B works from it):
 - Cannibalization decisions in `cannibalization.md`: 301 articles -> guide for STEP, CEFR, from-zero; the interview and phrases pairs are NOT clear-cut (article is better for interviews: keep both and differentiate; phrases: decide after keywords).
 Blockers: Cloudflare token gets 403 on zone settings/bot management/rulesets (manual list in SUMMARY.md); no Search Console data (NEEDS-ALI #48); Lighthouse raw JSON kept out of git (7 MB), `lighthouse.md` has the numbers. Playwright is not a repo dependency: `render-gap.mjs` needs `PW_MODULE=<path to playwright-core>`.
 Re-run: `node scripts/seo/crawl.mjs && PW_MODULE=... node scripts/seo/render-gap.mjs && node scripts/seo/robots-test.mjs`.
-Commit: see git log (`feat(seo/geo): phase 2 — phase A`).
+Commit: 070d95c (pushed to main).
