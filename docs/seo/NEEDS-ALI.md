@@ -115,3 +115,10 @@ Raised by `docs/seo/audit-2026-12/`. None of these is published; each answer goe
 - **Self-study 500 SAR (Ali still confirming):** described identically everywhere as «المنصّة كاملة، بلا حصص مباشرة وبلا متابعة مدرّب، ويبدأ الوصول بعد مكالمة قصيرة مع الأكاديمية». Price and terms untouched. Confirm the package and that «بعد مكالمة قصيرة» is current.
 - **Homepage Course JSON-LD (index.html) for self-study** omits «بعد مكالمة قصيرة» and «بدون متابعة مدرّب» in its description (it is generated from `src/pages/landing-v2/content.js` and build-gated); the `entryTier.tagline` there can be reworded together with a regeneration of the JSON-LD once the package is confirmed.
 - **Legacy surfaces not touched (not AI-citable):** `src/App.jsx` legacy pricing text, `src/pages/landing-v2/content.js` trust copy, brochures. None says «free trial»; nothing to do unless you want a sweep.
+
+## Added by Fixes Phase 2 (press kit), 2026-12-09
+
+- **Founder photo for /press:** none exists in the repo, so the page has none. Send one (and the one-line bio you want quoted) if you want it on the press kit. → /press, /en/press
+- **Logo usage terms:** the page only says writers may use the information and images (the prompt's wording). Any rules (no recolouring, clear space, minimum size) are not stated; add if you want them. The on-light logo is the existing mark recoloured to darker blues: confirm you are happy with it. → public/brand/press
+- **Screenshots show a real profile avatar** in the app header (from the existing homepage showcase images). OK to publish, or replace with neutral ones? → /press
+- **Payment methods** (mada/Visa/Apple Pay) were left off the press kit until Moyasar live mode is confirmed (see earlier item).
