@@ -31,8 +31,12 @@ User-agent: CCBot
 Allow: /
 Disallow: /partners/submitted
 Disallow: /api/
-# /w fires ad-platform Lead events on load — a JS-rendering crawler must never hit it
-Disallow: /w
+# /w fires ad-platform Lead events on load — a JS-rendering crawler must never hit it.
+# Anchored on purpose: a bare "Disallow: /w" is a PREFIX rule and also blocked every
+# /work-english URL. /w60 the exact path, /w? = with a query string, /w/ = anything below it.
+Disallow: /w$
+Disallow: /w?
+Disallow: /w/
 # Design candidates and superseded homepages (/v1 /v2 /v4 /v5 /aurora /cine…) are
 # NOT disallowed on purpose: they answer noindex (raw HTML + X-Robots-Tag), and a
 # crawler blocked here could never read that, so the bare URL could still get indexed.

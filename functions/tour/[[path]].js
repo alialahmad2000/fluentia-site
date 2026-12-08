@@ -33,6 +33,9 @@ export async function onRequest(context) {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "no-cache",
+      // Interactive client-only tour: never indexed (also noindex in tour.html). Pages' _headers
+      // file does not apply to Function responses, so the header is set here.
+      "X-Robots-Tag": "noindex, follow",
     },
   });
 }

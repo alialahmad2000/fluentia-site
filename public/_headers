@@ -77,8 +77,6 @@
   X-Robots-Tag: noindex, nofollow
 /booking/*
   X-Robots-Tag: noindex, nofollow
-/meeting
-  X-Robots-Tag: noindex, nofollow
 /meeting/*
   X-Robots-Tag: noindex, nofollow
 /meetings
