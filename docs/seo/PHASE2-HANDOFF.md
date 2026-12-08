@@ -22,7 +22,7 @@ Spec: `docs/seo/PHASE2-PROGRAM.md` (copy of ~/Downloads/FLUENTIA-SEO-GEO-DEEP-PR
 |---|---|---|---|
 | A | Deep baseline audit (read-only) + FACTS.md update | §1, §2 | DONE |
 | B | Technical fixes (prerender, hreflang, cannibalization 301s, STEP honesty, split sitemaps, IndexNow, perf, 404) | §3 | DONE |
-| C | Entity & brand (naming, Organization/Person schema, /about + /en/about, founder page, brand FAQ, wikidata json) | §4 | TODO |
+| C | Entity & brand (naming, Organization/Person schema, /about + /en/about, founder page, brand FAQ, wikidata json) | §4 | DONE |
 | D1 | Keyword research (§5.1) + commercial pages 1–4 of §5.2 (best-academy, comparisons, prices, employees) | §5.1, §5.2 | TODO |
 | D2 | Commercial pages 5–8 of §5.2 + original data asset §5.3 | §5.2, §5.3 | TODO |
 | D3 | Upgrade every existing guide/work-english/articles page (§5.4) + free-tools schema (§5.5) + llms sync (§5.6) | §5.4–5.6 | TODO |
@@ -61,3 +61,16 @@ Left for others:
 - /start: NOT 301'd (lead attribution by pathname + ad use); stays canonical -> /join and out of the sitemap.
 - Manual: Cloudflare token cannot change zone settings (Crawler Hints etc.). NEEDS-ALI #48 stands. Further perf (journal plate image, GTM deferral) needs design/tracking decisions.
 Commits: 08b2ccd 1d3657f e6a4e6c 189af9a 1f96cc2 6166662 0bf0cac, plus the closing commit with crawl.mjs + handoff.
+
+### Phase C — Entity & brand — DONE (2026-12-08)
+- Titles: `brandTitle()` in src/content/seo.js (also used by build-guide) appends «| أكاديمية طلاقة Fluentia Academy» once everywhere; home title «أكاديمية طلاقة Fluentia Academy | إنجليزي أونلاين للكبار في السعودية»; guide titles shortened (guide cores 40-55 chars; branded titles 60-90, the suffix alone is 34). /mac and /support static titles fixed. Logo alt = «شعار أكاديمية طلاقة Fluentia Academy». Footer legal line now carries the full «أكاديمية طلاقة (Fluentia Academy)» on every page.
+- Schema: ONE `#organization` (scripts/guide/org.mjs ORG_LD = index.html, build-gated) and ONE `#ali` Person (PERSON_LD, gated; sameAs X @qxsali). Organization: founder -> #ali, identifier CR, full address, areaServed GCC, sameAs TikTok/Instagram/App Store. Article, Journal, Verbs, About, guide pages reference both by `@id` (no inline author/publisher). `#founder` gone. No invented `nationality`.
+- /about and /en/about rewritten answer-first (facts table, 2021 origin «English Class with Ali», founder section `/about#ali`, packages, fluentia.us disambiguation). Removed unsourced team cards/credentials (NEEDS-ALI #49). No separate /about/ali page (no route, no sitemap change).
+- Brand FAQ: six brand Q&As merged at the top of /guide/about FAQPage (matches visible text; no new cannibal page). llms.txt/llms-full.txt Key facts now include the founder, 2021, Madinah, and the not-fluentia.us line (verified on prod).
+- docs/seo/wikidata-item.json created (item NOT created; manual list: Ali creates it, needs one independent reference). FACTS.md, NEEDS-ALI #49-53 updated.
+- FORBIDDEN gate in build-guide.mjs: lifted معهد/دورة/الأفضل-type commercial words (kept حبيبتي, كلاس تجريبي, فلون/فلوين, Telegram). Title-must-contain-طلاقة gate removed (suffix is added automatically); length warning now on the branded title.
+- Tool: `node scripts/seo/entity-check.mjs dist` (suffix, JSON-LD parse, foreign org/person, inline author, #founder, bilingual name). Last run: 69 pages, 3 flagged (/en/careers, /mac, /support lack the full bilingual name in text; minor).
+- Prod verified (curl -A GPTBot, deploy 6ec11080 for a2a5aef): home, /about, /guide/about, an article all emit `#organization` + `#ali`; new titles live; llms.txt has the founder.
+- Commits: 08b3e35, a2a5aef.
+- For D: use «أكاديمية طلاقة (Fluentia Academy)» in the first paragraph of every new page (build-guide warns); reference `#organization`/`#ali` via ORG_LD/PERSON_LD only; keep brandTitle cores short (<= 45 chars) to stay near 80 total; the /about page still has a runtime-only AboutPage JSON-LD (not in prerendered HTML beyond org/person).
+- Not done / for Ali: Wikidata item, GBP/Bing Places, look-alike domains (#36), brand X account (#53).
