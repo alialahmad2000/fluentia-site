@@ -3,13 +3,13 @@ slug: how-to-choose-online-english-academy
 order: 14
 section: decision
 title: كيف تختار أكاديمية إنجليزي أونلاين؟ | طلاقة
-description: قائمة أسئلة قبل الاشتراك في أكاديمية إنجليزي أونلاين: البث المباشر، وعدد المتعلّمين، والمتابعة، والإلغاء. وإجابات طلاقة: حتى 7 في الحصة وتواصل من فريقنا قبل أي دفع.
+description: كيف تختار أكاديمية إنجليزي أونلاين في السعودية: 7 معايير واضحة، من المدربين والمنهج إلى الأسعار وسياسة الإلغاء، وأسئلة تطرحها قبل الدفع.
 h1: كيف تختار أكاديمية إنجليزي أونلاين في السعودية؟
 crumb: اختيار أكاديمية أونلاين
 summary: قائمة فحص قبل الدفع لأي أكاديمية إنجليزي أونلاين، وجدول بإجابات طلاقة على كل سؤال، بما فيها أين لا تكون الخيار الأرخص.
 datePublished: 2026-10-27
-dateModified: 2026-10-27
-related: apps-vs-tutor-vs-academy, group-vs-private, is-fluentia-legit, pricing
+dateModified: 2026-12-08
+related: apps-vs-tutor-vs-academy, group-vs-private, is-fluentia-legit, pricing, best-online-english-academy-saudi
 cta: home
 howto: false
 lang: ar
@@ -70,6 +70,10 @@ lang: ar
 - يريد شهادة سريعة أكثر من طلاقة حقيقية.
 
 للمقارنة بين الفئات (تطبيقات، مصادر مجانية، مدرّس خاص، أكاديمية) يوجد دليل مستقل: [تطبيقات أم مدرّس خاص أم أكاديمية؟](/guide/apps-vs-tutor-vs-academy). وللاختيار بين المجموعة والحصص الفردية: [مجموعة أم حصص خاصة؟](/guide/group-vs-private).
+
+## مصادر وأرقام للتحقق
+
+- أرقام الأكاديمية في هذه الصفحة مأخوذة من الصفحات المنشورة: [الأسعار](/guide/pricing)، [الشروط](/terms)، [سياسة الاشتراك](/subscription-policy).
 
 ## أسئلة شائعة
 

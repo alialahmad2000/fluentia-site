@@ -2,14 +2,14 @@
 slug: cefr-levels
 order: 17
 section: learn
-title: مستويات CEFR في الإنجليزي من A1 إلى C2 | دليل طلاقة
+title: مستويات الإنجليزي A1 إلى C2 (CEFR)
 description: جدول مستويات CEFR الستة في الإنجليزي وما يستطيعه المتعلّم في كل مستوى، مع ساعات التعلّم التقريبية من Cambridge English، ومنها نحو 350–400 ساعة حتى B1.
 h1: مستويات CEFR في الإنجليزي (A1–C2): ماذا يعني كل مستوى وكم يحتاج؟
 crumb: مستويات CEFR
 summary: جدول مختصر لمستويات CEFR الستة وما يستطيعه المتعلّم في كل منها، مع ساعات التعلّم الموجَّه التقريبية من Cambridge English.
 datePublished: 2026-10-27
-dateModified: 2026-10-27
-related: how-long-to-learn-english, english-from-zero, ielts, step
+dateModified: 2026-12-08
+related: how-long-to-learn-english, english-from-zero, ielts, step, best-online-english-academy-saudi
 cta: home
 howto: false
 lang: ar
@@ -95,6 +95,11 @@ lang: ar
 ## ما المستويات التي يغطيها منهج أكاديمية طلاقة؟
 
 يغطي منهج أكاديمية طلاقة 6 مستويات من Pre-A1 إلى C1، في 72 وحدة و 144 نصاً للقراءة وأكثر من 12,000 كلمة. ولا يشمل المنهج مستوى C2، فهو مستوى متقدم جداً لا تحتاجه أغلب الأهداف المهنية والدراسية.
+
+## مصادر وأرقام للتحقق
+
+- يصف [Cambridge English](https://www.cambridgeenglish.org/exams-and-tests/cefr/) الإطار الأوروبي المرجعي بأنه مقياس من ست نقاط، من A1 للمبتدئين إلى C2.
+- وللمتعلّم أن يعرف مستواه على هذا المقياس مجاناً في [اختبار تحديد المستوى](/level-test).
 
 ## أسئلة شائعة
 

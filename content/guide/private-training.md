@@ -8,7 +8,7 @@ h1: التدريب الفردي في أكاديمية طلاقة: ماذا يش�
 crumb: التدريب الفردي
 summary: برنامجان فرديان: التدريب الفردي 2,000 ر.س، والمكثّف 3,000 ر.س بـ 12 حصة و8 جلسات ممارسة شهرياً مع معلّم ومرشد.
 datePublished: 2026-10-27
-dateModified: 2026-10-27
+dateModified: 2026-12-08
 related: pricing, group-vs-private, english-for-work, how-it-works, private-english-teacher-online, ielts-private-training
 cta: private
 howto: false
@@ -127,6 +127,11 @@ lang: ar
 4. في المكثّف تبدأ الرحلة بجلسة التشخيص المطوّلة، ثم المنهج المصمَّم والحصص والجلسات.
 
 الخطوات العامة في [كيف تبدأ الدراسة](/guide/how-it-works).
+
+## مصادر وأرقام للتحقق
+
+- أرقام الأكاديمية في هذه الصفحة مأخوذة من الصفحات المنشورة: [الأسعار](/guide/pricing)، [الشروط](/terms)، [سياسة الاشتراك](/subscription-policy).
+- صفحة الطلب والتفاصيل: [التدريب الفردي](/private).
 
 ## أسئلة شائعة
 

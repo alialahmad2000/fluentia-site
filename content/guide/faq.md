@@ -8,8 +8,8 @@ h1: الأسئلة الشائعة عن أكاديمية طلاقة
 crumb: الأسئلة الشائعة
 summary: 56 سؤالاً وجواباً عن التسجيل والأسعار والحصص والمنهج والمنصّة وIELTS في أكاديمية طلاقة.
 datePublished: 2026-10-27
-dateModified: 2026-10-27
-related: pricing, how-it-works, about, private-training
+dateModified: 2026-12-08
+related: pricing, how-it-works, about, private-training, best-online-english-academy-saudi
 cta: home
 howto: false
 faqAll: true
@@ -195,3 +195,7 @@ lang: ar
 
 ### كيف أتواصل مع أكاديمية طلاقة؟
 على واتساب +966 55 866 9974، أو بالبريد hi@fluentia.academy. وحسابات الأكاديمية: تيك توك @fluentia_ وإنستغرام @fluentia__.
+
+## مصادر وأرقام للتحقق
+
+- أرقام الأكاديمية في هذه الصفحة مأخوذة من الصفحات المنشورة: [الأسعار](/guide/pricing)، [الشروط](/terms)، [سياسة الاشتراك](/subscription-policy).

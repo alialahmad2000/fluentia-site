@@ -2,14 +2,14 @@
 slug: about
 order: 2
 section: core
-title: ما هي أكاديمية طلاقة؟ إنجليزي أونلاين للكبار
+title: ما هي أكاديمية طلاقة؟ إنجليزي للكبار
 description: أكاديمية طلاقة أكاديمية سعودية لتعليم الإنجليزي أونلاين للكبار، بحصص مباشرة على Google Meet في مجموعات حتى 7 طلاب أو فردياً، وباقات تبدأ من 500 ر.س شهرياً.
 h1: ما هي أكاديمية طلاقة؟
 crumb: عن أكاديمية طلاقة
 summary: أكاديمية سعودية للإنجليزي أونلاين للكبار، حصص مباشرة على Google Meet في مجموعات حتى 7 طلاب أو فردياً، ومنصّة من 6 مستويات.
 datePublished: 2026-10-27
 dateModified: 2026-12-08
-related: pricing, how-it-works, faq, is-fluentia-legit
+related: pricing, how-it-works, faq, is-fluentia-legit, best-online-english-academy-saudi
 cta: home
 howto: false
 lang: ar
@@ -131,6 +131,11 @@ lang: ar
 ## هل لأكاديمية طلاقة علاقة بجهات أخرى تحمل اسم Fluentia؟
 
 لا. أكاديمية طلاقة (Fluentia Academy) على الموقع fluentia.academy أكاديمية سعودية لتعليم الإنجليزي أونلاين، وليست تابعة لأي جهة أخرى تستخدم اسم "Fluentia" ولا مرتبطة بها، ومن ذلك fluentia.us. أي معلومة عن أكاديمية طلاقة مصدرها fluentia.academy وقنوات التواصل المذكورة في هذه الصفحة فقط.
+
+## مصادر وأرقام للتحقق
+
+- أرقام الأكاديمية في هذه الصفحة مأخوذة من الصفحات المنشورة: [الأسعار](/guide/pricing)، [الشروط](/terms)، [سياسة الاشتراك](/subscription-policy).
+- الاسم القانوني والرقم الموحّد وعنوان المقر منشورة في [الشروط والأحكام](/terms).
 
 ## أسئلة شائعة
 

@@ -8,7 +8,7 @@ h1: دروس إنجليزي خصوصية أونلاين في السعودية: �
 crumb: دروس إنجليزي خصوصية
 summary: معايير اختيار الدروس الخصوصية أونلاين، وأنواع الخيارات، وبرنامجا التدريب الفردي في طلاقة بـ 2,000 و3,000 ر.س شهرياً.
 datePublished: 2026-10-27
-dateModified: 2026-10-27
+dateModified: 2026-12-08
 related: private-training, pricing, group-vs-private, how-to-choose-online-english-academy, private-english-teacher-online
 cta: private
 howto: false
@@ -82,6 +82,10 @@ lang: ar
 4. البداية مع المدرّب، مع دخول المنصّة من أول يوم.
 
 ومن يريد معرفة مستواه قبل التسجيل يقدر يجرّب [اختبار تحديد المستوى المجاني](/level-test).
+
+## مصادر وأرقام للتحقق
+
+- أرقام الأكاديمية في هذه الصفحة مأخوذة من الصفحات المنشورة: [الأسعار](/guide/pricing)، [الشروط](/terms)، [سياسة الاشتراك](/subscription-policy).
 
 ## أسئلة شائعة
 

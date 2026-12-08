@@ -8,8 +8,8 @@ h1: كيف تبدأ الدراسة في أكاديمية طلاقة؟
 crumb: كيف تبدأ الدراسة
 summary: ست خطوات من التسجيل إلى الحصص، تبدأ بتواصل فريقنا معك قبل أي دفع وتنتهي بالمتابعة وقياس التقدّم على المنصّة.
 datePublished: 2026-10-27
-dateModified: 2026-10-27
-related: pricing, about, faq, private-training
+dateModified: 2026-12-08
+related: pricing, about, faq, private-training, best-online-english-academy-saudi
 cta: home
 howto: true
 lang: ar
@@ -64,6 +64,10 @@ lang: ar
 - لا يُسمح للمتعلّم بتسجيل محتوى الحصة أو نشره، وتسجيل الحصة متاح داخل الوحدة على المنصّة.
 - الحصة لا تُعاد بسبب التأخّر.
 - تغيير الباقة يكون في بداية الشهر التالي.
+
+## مصادر وأرقام للتحقق
+
+- أرقام الأكاديمية في هذه الصفحة مأخوذة من الصفحات المنشورة: [الأسعار](/guide/pricing)، [الشروط](/terms)، [سياسة الاشتراك](/subscription-policy).
 
 ## أسئلة شائعة
 

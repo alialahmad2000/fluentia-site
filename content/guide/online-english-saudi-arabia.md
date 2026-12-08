@@ -8,8 +8,8 @@ h1: تعلم الإنجليزي أونلاين في السعودية: الدلي
 crumb: تعلم الإنجليزي أونلاين
 summary: الدليل الشامل: طرق تعلم الإنجليزي أونلاين، والاختيار حسب الهدف، والوقت والتكلفة، وروابط كل صفحات دليل طلاقة.
 datePublished: 2026-10-27
-dateModified: 2026-10-27
-related: how-to-choose-online-english-academy, pricing, about, english-for-work, online-english-riyadh-jeddah-dammam
+dateModified: 2026-12-08
+related: how-to-choose-online-english-academy, pricing, english-for-work, online-english-riyadh-jeddah-dammam, best-online-english-academy-saudi, english-for-employees
 cta: home
 howto: false
 lang: ar
@@ -131,6 +131,10 @@ lang: ar
 **قبل القرار:** [كيف تُختار أكاديمية إنجليزي أونلاين](/guide/how-to-choose-online-english-academy) · [التطبيقات أم المدرّس أم الأكاديمية](/guide/apps-vs-tutor-vs-academy) · [مجموعة أم خاص](/guide/group-vs-private)
 
 **للتعلّم:** [مستويات CEFR](/guide/cefr-levels) · [كم يستغرق تعلم الإنجليزي](/guide/how-long-to-learn-english) · [الإنجليزي لمقابلات العمل](/guide/english-for-job-interviews) · [عبارات بيئة العمل](/guide/workplace-english-phrases) · [الأفعال الشاذة](/guide/irregular-verbs) · [الأخطاء الشائعة عند المتحدثين بالعربية](/guide/common-mistakes-arabic-speakers)
+
+## مصادر وأرقام للتحقق
+
+- بحسب [مؤشر EF لإتقان اللغة الإنجليزية](https://www.ef.com/wwen/epi/regions/middle-east/saudi-arabia/) (الإصدار المنشور في 2026، اطُّلع عليه في 8 ديسمبر 2026)، جاءت السعودية في المرتبة 107 بدرجة 406، والإصدار يشمل 117 دولة ومنطقة. المؤشر مبني على نتائج اختبار EF الذي يدخله من يختارون دخوله، فهو مؤشر عام وليس مسحاً للسكان.
 
 ## أسئلة شائعة
 

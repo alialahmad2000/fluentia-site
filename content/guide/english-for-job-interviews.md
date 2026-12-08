@@ -8,8 +8,8 @@ h1: التحضير لمقابلة العمل بالإنجليزي: خطة STAR �
 crumb: الإنجليزي لمقابلات العمل
 summary: أسئلة مقابلات العمل الشائعة بالإنجليزي وما تقيسه، وإطار STAR، وعبارات جاهزة بمعناها، وأخطاء متكررة عند متحدثي العربية.
 datePublished: 2026-10-27
-dateModified: 2026-10-27
-related: workplace-english-phrases, english-for-work, private-training
+dateModified: 2026-12-08
+related: workplace-english-phrases, english-for-work, private-training, english-for-employees
 cta: private
 howto: false
 lang: ar

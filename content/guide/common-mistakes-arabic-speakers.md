@@ -2,14 +2,14 @@
 slug: common-mistakes-arabic-speakers
 order: 22
 section: learn
-title: أخطاء متحدثي العربية الشائعة في الإنجليزي | دليل طلاقة
+title: أخطاء العرب الشائعة في الإنجليزي
 description: أخطاء شائعة عند متحدثي العربية في الإنجليزي مع الصواب وسببه: حذف is، و I am agree، و discuss about، و married with، و informations، ونطق p و v.
 h1: أخطاء شائعة عند متحدثي العربية في الإنجليزي وكيف تتجنبها
 crumb: أخطاء متحدثي العربية
 summary: جداول بأخطاء الإنجليزي الشائعة عند متحدثي العربية في القواعد والكلمات والنطق والكتابة، مع الصواب وسبب الخطأ بالعربي.
 datePublished: 2026-10-27
-dateModified: 2026-10-27
-related: speaking-fluency, irregular-verbs, workplace-english-phrases, saudi-english-mistakes-data
+dateModified: 2026-12-08
+related: speaking-fluency, irregular-verbs, workplace-english-phrases, saudi-english-mistakes-data, english-conversation-course
 cta: home
 howto: false
 lang: ar
@@ -80,6 +80,14 @@ lang: ar
 - **التصحيح من شخص آخر:** أغلب هذه الأخطاء لا يلاحظها صاحبها، لأن الجملة تبدو له صحيحة بمنطق العربية.
 
 ولأخطاء جمل العمل تحديداً، مثل make a meeting و in Sunday، توجد قائمة والعبارات الصحيحة البديلة في صفحة [جمل إنجليزية للعمل](/guide/workplace-english-phrases).
+
+## أدوات مجانية للتدرّب
+
+أخطاء الماضي وصيغه تُعالَج بقائمة [الأفعال الشاذة بالنطق والاختبار](/verbs)، ولمعرفة المستوى قبل اختيار ما يُراجَع أولاً يوجد [اختبار تحديد المستوى المجاني](/level-test).
+
+## مصادر وأرقام للتحقق
+
+- أرقام الأخطاء الفعلية في كلام المتعلّمين وكتابتهم في [بيانات أخطاء المتعلّمين في أكاديمية طلاقة](/guide/saudi-english-mistakes-data): 1,531 خطأ مرصوداً عند 33 متعلّماً، أكثرها اختيار الكلمة (18.5%). العيّنة صغيرة ومن متعلّمي الأكاديمية فقط، وطريقة الحساب في الصفحة نفسها.
 
 ## أسئلة شائعة
 

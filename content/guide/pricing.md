@@ -8,8 +8,8 @@ h1: كم أسعار أكاديمية طلاقة؟
 crumb: الأسعار والباقات
 summary: خمس باقات شهرية تبدأ من 500 ر.س، الدفع شهري مقدّماً، وإلغاء بأي وقت.
 datePublished: 2026-10-27
-dateModified: 2026-12-04
-related: private-training, group-vs-private, faq, how-it-works
+dateModified: 2026-12-08
+related: private-training, group-vs-private, faq, how-it-works, english-course-prices-saudi
 cta: home
 howto: false
 lang: ar
@@ -107,6 +107,11 @@ lang: ar
 - من يحتاج إيقاعاً يومياً تقريباً بمعلّم ومرشد: التدريب الفردي المكثّف.
 
 المقارنة الكاملة بين المجموعة والفردي في [الحصص الجماعية أم الفردية](/guide/group-vs-private).
+
+## مصادر وأرقام للتحقق
+
+- أرقام الأكاديمية في هذه الصفحة مأخوذة من الصفحات المنشورة: [الأسعار](/guide/pricing)، [الشروط](/terms)، [سياسة الاشتراك](/subscription-policy).
+- مقارنة الأسعار بخيارات السوق في [أسعار دورات الإنجليزي في السعودية](/guide/english-course-prices-saudi).
 
 ## أسئلة شائعة
 

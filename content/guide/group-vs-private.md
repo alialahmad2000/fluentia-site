@@ -8,8 +8,8 @@ h1: الحصص الجماعية أم الفردية: أيهما يناسبك؟
 crumb: جماعي أم فردي
 summary: اختيار بين المجموعة والفردي حسب وقت الكلام والوتيرة والجدول والميزانية، ومكان كل باقة في أكاديمية طلاقة.
 datePublished: 2026-10-27
-dateModified: 2026-10-27
-related: pricing, private-training, how-to-choose-online-english-academy, english-conversation-course
+dateModified: 2026-12-08
+related: pricing, private-training, how-to-choose-online-english-academy, english-conversation-course, private-english-teacher-online
 cta: home
 howto: false
 lang: ar
@@ -75,6 +75,11 @@ lang: ar
 4. **تواصل فريقنا معك:** يُعرف فيه المستوى والهدف والوقت، وتُرشَّح الباقة قبل أي دفع.
 
 ولأن تغيير الباقة ممكن في بداية الشهر التالي، يمكن البدء بالمجموعة ثم الانتقال إلى الفردي أو العكس. وللمقارنة بين الأكاديميات عموماً: [كيف تختار أكاديمية إنجليزي أونلاين](/guide/how-to-choose-online-english-academy).
+
+## مصادر وأرقام للتحقق
+
+- أرقام الأكاديمية في هذه الصفحة مأخوذة من الصفحات المنشورة: [الأسعار](/guide/pricing)، [الشروط](/terms)، [سياسة الاشتراك](/subscription-policy).
+- تفاصيل التدريب الفردي في صفحة [التدريب الفردي](/private).
 
 ## أسئلة شائعة
 
