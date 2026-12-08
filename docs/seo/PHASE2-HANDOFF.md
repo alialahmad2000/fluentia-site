@@ -24,7 +24,7 @@ Spec: `docs/seo/PHASE2-PROGRAM.md` (copy of ~/Downloads/FLUENTIA-SEO-GEO-DEEP-PR
 | B | Technical fixes (prerender, hreflang, cannibalization 301s, STEP honesty, split sitemaps, IndexNow, perf, 404) | §3 | DONE |
 | C | Entity & brand (naming, Organization/Person schema, /about + /en/about, founder page, brand FAQ, wikidata json) | §4 | DONE |
 | D1 | Keyword research (§5.1) + commercial pages 1–4 of §5.2 (best-academy, comparisons, prices, employees) | §5.1, §5.2 | DONE |
-| D2 | Commercial pages 5–8 of §5.2 + original data asset §5.3 | §5.2, §5.3 | TODO |
+| D2 | Commercial pages 5–8 of §5.2 + original data asset §5.3 | §5.2, §5.3 | DONE (2026-12-08) |
 | D3 | Upgrade every existing guide/work-english/articles page (§5.4) + free-tools schema (§5.5) + llms sync (§5.6) | §5.4–5.6 | DONE (2026-12-08) |
 | E | Measurement: AI panel, weekly-check.mjs, agent registration, lead-source check | §6 | DONE (2026-12-08) |
 | F | Final: §8 self-check across the site, IndexNow ping, re-crawl new/changed URLs, write `docs/seo/PHASE2-REPORT-DATA.md` (inputs for the §9 report: fixed issues, new URLs, bot results, NEEDS-ALI list, manual list with click steps, next 10 pages) | §8, §9 | DONE (2026-12-09) |
