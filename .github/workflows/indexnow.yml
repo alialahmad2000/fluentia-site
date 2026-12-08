@@ -1,0 +1,32 @@
+name: IndexNow ping
+# After every push to main: wait for the Cloudflare Pages deploy, then tell Bing/Yandex which URLs
+# changed (ChatGPT search leans on Bing). scripts/seo/indexnow.mjs maps the pushed diff to URLs.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/**"
+      - "src/content/**"
+      - "src/pages/**"
+      - "public/sitemap.xml"
+      - "scripts/seo-lastmod.json"
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Wait for the Cloudflare Pages deploy
+        run: sleep 300
+      - name: Ping IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then BEFORE=HEAD~1; fi
+          node scripts/seo/indexnow.mjs --since "$BEFORE" --send
