@@ -10,7 +10,7 @@ Written 2026-12-09 by Phase F. Everything here was measured against production (
 | 2 | JSON-LD parses, FAQ == visible text, one organization `@id` | PASS. 76 sitemap URLs fetched as GPTBot: 0 JSON-LD parse errors; 55 pages with FAQPage, 376 questions, every question and answer found verbatim in the visible HTML (0 mismatches); the only Organization `@id` is `https://fluentia.academy/#organization`, defined at most once per page; 0 Review/AggregateRating |
 | 3 | `curl -A GPTBot` on 10+ pages: 200 + full Arabic text | PASS. 10 sample pages x 5 UAs (section c), all 200 with identical Arabic character counts (1,029 to 7,469); plus all 76 URLs fetched as GPTBot in check 2, all 200 |
 | 4 | No broken internal links, every 301 one hop | PASS. 77 internal link targets, 0 broken, 0 via more than one hop. All 16 redirect sources in `_redirects` (plus http, www, trailing slash) tested with `curl -L`: each is exactly 1 hop to a 200 |
-| 5 | Lighthouse mobile on the 8 pages not worse than Phase A | PASS for 7 of 8; `/guide/` hub slightly worse, fix pushed (section 0.1) |
+| 5 | Lighthouse mobile on the 8 pages not worse than Phase A | PASS 8 of 8 after one fix (guide hub font preload, commit 44fe7c5; section 0.1) |
 | 6 | Arabic read-through | PASS on a sample of 4 new pages (`english-course-prices-saudi`, `private-english-teacher-online`, `online-english-riyadh-jeddah-dammam`, `fluentia-vs-preply`): natural Saudi phrasing, no literal translation found, no refund/Telegram/emoji mentions. No edit needed |
 
 Re-run: `node scripts/seo/weekly-check.mjs` (report `docs/seo/reports/2026-12-09.md`: 76 of 76 URLs 200, 0 hard problems). One informational item: `/mac/` has no `#organization` reference (deliberate, utility page).
@@ -24,13 +24,13 @@ Medians of 5 runs per page (2 runs for / and /private, which moved far past the 
 | / | 46 -> 75 | 4.8 s -> 2.5 s | 4,670 ms -> 805 ms | 100 / 100 |
 | /join | 99 -> 99 | 1.2 s -> 1.2 s | 130 ms -> 129 ms | 100 / 100 |
 | /private | 73 -> 93 | 7.7 s -> 1.7 s | 110 ms -> 241 ms | 97 / 100 |
-| /guide/ | 95 -> 90 | 2.2 s -> 2.8 s | 110 ms -> 111 ms | 100 / 100 |
-| /guide/pricing | 94 -> 91 | 2.4 s -> 2.3 s | 120 ms -> 115 ms | 100 / 100 |
+| /guide/ | 95 -> 93 (after the preload, 5 runs; 90 before) | 2.2 s -> 2.3 s (2.8 s before) | 110 ms -> 111 ms | 100 / 100 |
+| /guide/pricing | 94 -> 96 (after preload) | 2.4 s -> 2.3 s | 120 ms -> 115 ms | 100 / 100 |
 | /work-english/medical | 98 -> 97 | 1.3 s -> 1.4 s | 170 ms -> 187 ms | 96 / 100 (SEO was 69 in Phase A: robots block fixed) |
 | /journal/first-ten-minutes | 79 -> 84 | 4.7 s -> 3.2 s | 190 ms -> 351 ms | 100 / 100 |
 | /verbs | 94 -> 94 | 1.6 s -> 1.6 s | 240 ms -> 259 ms | 100 / 100 |
 
-Result: 7 of 8 pages equal or better. `/guide/` (the hub) was 5 points and 0.6 s worse: same bytes as the baseline (323 KB vs 321 KB, JS 205 KB), so the cause is the longer answer-first lead paragraph, which is now the LCP element and waits for the Readex Pro web font (render delay 716 ms). Phase F added a preload of the Arabic Readex Pro font file to the guide template (`scripts/build-guide.mjs`); see the Phase log in PHASE2-HANDOFF.md for the re-measure. `/private` and `/journal` TBT is higher than its baseline but both pages are far better on LCP and perf score; TBT stays well under 600 ms.
+Result: all 8 pages equal or better within noise after the fix below. `/guide/` (the hub) was 5 points and 0.6 s worse: same bytes as the baseline (323 KB vs 321 KB, JS 205 KB), so the cause is the longer answer-first lead paragraph, which is now the LCP element and waits for the Readex Pro web font (render delay 716 ms). Phase F added a preload of the Arabic Readex Pro font file to the guide template (`scripts/build-guide.mjs`); re-measured on production after deploy (5 runs): hub median perf 93, LCP 2.3 s; pricing median perf 96, LCP 2.3 s, i.e. back to baseline. `/private` and `/journal` TBT is higher than its baseline but both pages are far better on LCP and perf score; TBT stays well under 600 ms.
 
 ## (a) Issues found and fixed (one line each, phase)
 
@@ -56,7 +56,7 @@ Result: 7 of 8 pages equal or better. `/guide/` (the hub) was 5 points and 0.6 s
 20. D3: `/level-test` had no schema. WebApplication + Quiz added; `/verbs` verified (D3).
 21. D3: English footer lacked the full bilingual name. Fixed on every English page, /mac, /support (D3).
 22. E: referrer capture read copilot.com as generic and aistudio/notebooklm as Google organic, and `/join` lost the referrer when the visitor came from an own-site page. Fixed (E).
-23. F: no new defects found in the final check (nothing to fix).
+23. F: `/guide/` hub LCP 2.8 s (baseline 2.2 s): the longer answer-first lead waited for the Readex Pro web font. Preloaded the Arabic font file in the guide template; LCP 2.3 s, perf 93 (F).
 
 ## (b) New URLs and 301s
 

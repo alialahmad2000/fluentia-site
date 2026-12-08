@@ -27,7 +27,7 @@ Spec: `docs/seo/PHASE2-PROGRAM.md` (copy of ~/Downloads/FLUENTIA-SEO-GEO-DEEP-PR
 | D2 | Commercial pages 5–8 of §5.2 + original data asset §5.3 | §5.2, §5.3 | TODO |
 | D3 | Upgrade every existing guide/work-english/articles page (§5.4) + free-tools schema (§5.5) + llms sync (§5.6) | §5.4–5.6 | DONE (2026-12-08) |
 | E | Measurement: AI panel, weekly-check.mjs, agent registration, lead-source check | §6 | DONE (2026-12-08) |
-| F | Final: §8 self-check across the site, IndexNow ping, re-crawl new/changed URLs, write `docs/seo/PHASE2-REPORT-DATA.md` (inputs for the §9 report: fixed issues, new URLs, bot results, NEEDS-ALI list, manual list with click steps, next 10 pages) | §8, §9 | TODO |
+| F | Final: §8 self-check across the site, IndexNow ping, re-crawl new/changed URLs, write `docs/seo/PHASE2-REPORT-DATA.md` (inputs for the §9 report: fixed issues, new URLs, bot results, NEEDS-ALI list, manual list with click steps, next 10 pages) | §8, §9 | DONE (2026-12-09) |
 
 ## Phase log
 (each phase appends: what it did, files changed, commit hash, blockers)
@@ -114,3 +114,9 @@ Commits: 08b2ccd 1d3657f e6a4e6c 189af9a 1f96cc2 6166662 0bf0cac, plus the closi
   Gaps fixed (site only): copilot.com was read as generic referral; aistudio/bard/notebooklm.google.com read as Google organic (now Gemini); /join and /start sent no referrer when the visitor arrived via an own-site page (now fall back to the stored first-touch referrer host in the existing `utm.referrer` field).
   Left for Ali (LMS side, not changed): CRM `crm_source_group` puts organic AI referrals (chatgpt.com etc.) in `web`, so the CRM report cannot split AI from other web unless it reads utm_source; Google AI Overview clicks are indistinguishable from Google organic (platform limit).
 - Commit: see git log "phase 2 — Measurement".
+
+### Phase F — Final self-check + report data — DONE (2026-12-09)
+- §8 on production: numbers trace (179 untraced-by-literal numbers all cited or from saudi-mistakes.json); 76 URLs, 0 JSON-LD errors, 55 FAQ pages / 376 Q&A identical to visible text, single `#organization`; 5 UAs x 10 pages all 200 with identical Arabic text; 77 link targets 0 broken; all 16 redirect sources + http/www/slash are one hop; Arabic read-through of 4 new pages clean; Lighthouse x5 on 8 pages: 7 equal or better, `/guide/` hub was -5 / +0.6 s LCP (font wait on the longer lead), fixed by preloading the Arabic Readex Pro file in `scripts/build-guide.mjs`; re-measured perf 93, LCP 2.3 s.
+- IndexNow: 68 URLs (all changed since 070d95c^, retired articles, sitemap) HTTP 200. Weekly check re-run as post-program report: `docs/seo/reports/2026-12-09.md`, 76 of 76 URLs 200, 0 hard problems.
+- Wrote `docs/seo/PHASE2-REPORT-DATA.md` (a to g of §9, with Lighthouse table, outreach list from WebSearch, click-by-click manual list).
+- Commits: 44fe7c5 plus the closing handoff commit. Nothing failing. Open for Ali: the questions in section (d) and the manual list (e).
