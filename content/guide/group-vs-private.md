@@ -9,7 +9,7 @@ crumb: جماعي أم فردي
 summary: اختيار بين المجموعة والفردي حسب وقت الكلام والوتيرة والجدول والميزانية، ومكان كل باقة في أكاديمية طلاقة.
 datePublished: 2026-10-27
 dateModified: 2026-10-27
-related: pricing, private-training, how-to-choose-online-english-academy
+related: pricing, private-training, how-to-choose-online-english-academy, english-conversation-course
 cta: home
 howto: false
 lang: ar

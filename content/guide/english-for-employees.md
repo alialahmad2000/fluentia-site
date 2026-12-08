@@ -9,7 +9,7 @@ crumb: إنجليزي للموظفين
 summary: مسارات تعلّم الإنجليزي للموظفين في أكاديمية طلاقة: مجموعات بعد الساعة 8 مساءً، وتدريب فردي لمجال العمل، ومصطلحات 11 مجالاً مهنياً مجاناً.
 datePublished: 2026-12-08
 dateModified: 2026-12-08
-related: english-for-work, english-for-job-interviews, workplace-english-phrases, private-training, best-online-english-academy-saudi
+related: english-for-work, english-for-job-interviews, workplace-english-phrases, private-training, best-online-english-academy-saudi, online-english-riyadh-jeddah-dammam
 cta: home
 howto: false
 lang: ar

@@ -9,7 +9,7 @@ crumb: التحضير لـ IELTS
 summary: مهارات IELTS الأربع، والفرق بين Academic وGeneral Training، ومقياس 0–9، وكيف يُخطَّط للتحضير، ودور طلاقة فيه.
 datePublished: 2026-10-27
 dateModified: 2026-10-27
-related: how-it-works, private-training, cefr-levels, pricing, step
+related: how-it-works, private-training, cefr-levels, pricing, step, ielts-private-training
 cta: home
 howto: false
 lang: ar
@@ -57,6 +57,8 @@ IELTS اختبار دولي لقياس الكفاءة في الإنجليزية�
 6. **ملاحظات على الكتابة والمحادثة.** مقال يُصحَّح ويُعاد كتابته يعلّم أكثر من عشرة مقالات بلا تصحيح.
 
 ## ما دور أكاديمية طلاقة في التحضير لـ IELTS؟
+
+لتفاصيل السعر وكيف يسير التحضير الخصوصي: [التحضير لـ IELTS خصوصي أونلاين](/guide/ielts-private-training).
 
 IELTS أحد الأهداف المعروضة في صفحة [التدريب الفردي](/private). لا توجد باقة IELTS منفصلة بسعر خاص؛ التحضير يجري داخل باقتي التدريب الفردي فقط، ويُحدَّد الشكل المناسب عند تواصل فريقنا معك بعد معرفة المستوى والهدف والوقت المتاح.
 

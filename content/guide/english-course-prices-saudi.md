@@ -9,7 +9,7 @@ crumb: أسعار دورات الإنجليزي في السعودية
 summary: أسعار دورات الإنجليزي أونلاين في السعودية 2026 بحسب ما تنشره الجهات علناً، مع المصادر وتاريخ الاطلاع، وأسعار أكاديمية طلاقة الشهرية.
 datePublished: 2026-12-08
 dateModified: 2026-12-08
-related: pricing, best-online-english-academy-saudi, apps-vs-tutor-vs-academy, group-vs-private, how-to-choose-online-english-academy
+related: pricing, best-online-english-academy-saudi, apps-vs-tutor-vs-academy, group-vs-private, how-to-choose-online-english-academy, ielts-private-training, online-english-riyadh-jeddah-dammam
 cta: home
 howto: false
 lang: ar

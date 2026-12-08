@@ -9,7 +9,7 @@ crumb: أفضل أكاديمية إنجليزي أونلاين
 summary: معايير لاختيار أكاديمية إنجليزي أونلاين في السعودية، وأين تناسب أكاديمية طلاقة وأين لا تناسب: STEP وTOEFL غير متوفرين وIELTS في الفردي فقط.
 datePublished: 2026-12-08
 dateModified: 2026-12-08
-related: how-to-choose-online-english-academy, apps-vs-tutor-vs-academy, english-course-prices-saudi, pricing, group-vs-private
+related: how-to-choose-online-english-academy, apps-vs-tutor-vs-academy, english-course-prices-saudi, pricing, group-vs-private, online-english-riyadh-jeddah-dammam, private-english-teacher-online
 cta: home
 howto: false
 lang: ar

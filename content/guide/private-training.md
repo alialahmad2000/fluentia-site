@@ -9,7 +9,7 @@ crumb: التدريب الفردي
 summary: برنامجان فرديان: التدريب الفردي 2,000 ر.س، والمكثّف 3,000 ر.س بـ 12 حصة و8 جلسات ممارسة شهرياً مع معلّم ومرشد.
 datePublished: 2026-10-27
 dateModified: 2026-10-27
-related: pricing, group-vs-private, english-for-work, how-it-works
+related: pricing, group-vs-private, english-for-work, how-it-works, private-english-teacher-online, ielts-private-training
 cta: private
 howto: false
 lang: ar

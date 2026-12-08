@@ -1,0 +1,303 @@
+{
+  "project": "nmjexpuycmqcxuxljier",
+  "ran_at": "2026-12-08",
+  "source": "student_mistake_occurrences + mistake_rules (aggregates only)",
+  "overview": [
+    {
+      "occurrences": 1531,
+      "students": 33,
+      "attempts": 285,
+      "first_date": "2026-04-04",
+      "last_date": "2026-12-05",
+      "rules_seen": 40
+    }
+  ],
+  "by_skill": [
+    {
+      "skill": "writing",
+      "occurrences": 788,
+      "students": 31,
+      "attempts": 151
+    },
+    {
+      "skill": "speaking",
+      "occurrences": 743,
+      "students": 26,
+      "attempts": 134
+    }
+  ],
+  "by_family": [
+    {
+      "family": "grammar",
+      "occurrences": 816,
+      "students": 32
+    },
+    {
+      "family": "vocabulary",
+      "occurrences": 471,
+      "students": 30
+    },
+    {
+      "family": "mechanics",
+      "occurrences": 223,
+      "students": 27
+    },
+    {
+      "family": "delivery",
+      "occurrences": 21,
+      "students": 10
+    }
+  ],
+  "by_rule": [
+    {
+      "rule_key": "word-choice",
+      "label_ar": "اختيار الكلمة",
+      "label_en": "Word choice",
+      "family": "vocabulary",
+      "occurrences": 283,
+      "students": 28,
+      "in_writing": 125,
+      "in_speaking": 158
+    },
+    {
+      "rule_key": "sentence-structure",
+      "label_ar": "بناء الجملة",
+      "label_en": "Sentence structure",
+      "family": "grammar",
+      "occurrences": 124,
+      "students": 25,
+      "in_writing": 51,
+      "in_speaking": 73
+    },
+    {
+      "rule_key": "spelling",
+      "label_ar": "الإملاء",
+      "label_en": "Spelling",
+      "family": "mechanics",
+      "occurrences": 105,
+      "students": 19,
+      "in_writing": 101,
+      "in_speaking": 4
+    },
+    {
+      "rule_key": "preposition-choice",
+      "label_ar": "حرف الجر",
+      "label_en": "Preposition",
+      "family": "grammar",
+      "occurrences": 99,
+      "students": 21,
+      "in_writing": 43,
+      "in_speaking": 56
+    },
+    {
+      "rule_key": "punctuation",
+      "label_ar": "علامات الترقيم",
+      "label_en": "Punctuation",
+      "family": "mechanics",
+      "occurrences": 88,
+      "students": 24,
+      "in_writing": 87,
+      "in_speaking": 1
+    },
+    {
+      "rule_key": "article-missing",
+      "label_ar": "أداة تعريف ناقصة",
+      "label_en": "Missing article",
+      "family": "grammar",
+      "occurrences": 69,
+      "students": 18,
+      "in_writing": 27,
+      "in_speaking": 42
+    },
+    {
+      "rule_key": "subject-verb-agreement",
+      "label_ar": "مطابقة الفعل للفاعل",
+      "label_en": "Subject–verb agreement",
+      "family": "grammar",
+      "occurrences": 64,
+      "students": 18,
+      "in_writing": 37,
+      "in_speaking": 27
+    },
+    {
+      "rule_key": "verb-tense-past",
+      "label_ar": "زمن الماضي",
+      "label_en": "Past tense",
+      "family": "grammar",
+      "occurrences": 60,
+      "students": 21,
+      "in_writing": 27,
+      "in_speaking": 33
+    },
+    {
+      "rule_key": "plural-form",
+      "label_ar": "صيغة الجمع",
+      "label_en": "Plural form",
+      "family": "grammar",
+      "occurrences": 59,
+      "students": 16,
+      "in_writing": 17,
+      "in_speaking": 42
+    },
+    {
+      "rule_key": "verb-tense-present",
+      "label_ar": "زمن المضارع",
+      "label_en": "Present tense",
+      "family": "grammar",
+      "occurrences": 53,
+      "students": 17,
+      "in_writing": 32,
+      "in_speaking": 21
+    },
+    {
+      "rule_key": "collocation",
+      "label_ar": "التلازم اللفظي",
+      "label_en": "Collocation",
+      "family": "vocabulary",
+      "occurrences": 49,
+      "students": 21,
+      "in_writing": 21,
+      "in_speaking": 28
+    },
+    {
+      "rule_key": "missing-word",
+      "label_ar": "كلمة ناقصة",
+      "label_en": "Missing word",
+      "family": "vocabulary",
+      "occurrences": 41,
+      "students": 17,
+      "in_writing": 20,
+      "in_speaking": 21
+    },
+    {
+      "rule_key": "gerund-vs-infinitive",
+      "label_ar": "المصدر أو الـ ing",
+      "label_en": "Gerund vs infinitive",
+      "family": "grammar",
+      "occurrences": 41,
+      "students": 13,
+      "in_writing": 18,
+      "in_speaking": 23
+    },
+    {
+      "rule_key": "pronoun-error",
+      "label_ar": "الضمائر",
+      "label_en": "Pronoun",
+      "family": "grammar",
+      "occurrences": 38,
+      "students": 13,
+      "in_writing": 13,
+      "in_speaking": 25
+    },
+    {
+      "rule_key": "word-form",
+      "label_ar": "اشتقاق الكلمة",
+      "label_en": "Word form",
+      "family": "vocabulary",
+      "occurrences": 31,
+      "students": 15,
+      "in_writing": 14,
+      "in_speaking": 17
+    },
+    {
+      "rule_key": "word-order",
+      "label_ar": "ترتيب الكلمات",
+      "label_en": "Word order",
+      "family": "grammar",
+      "occurrences": 30,
+      "students": 11,
+      "in_writing": 8,
+      "in_speaking": 22
+    },
+    {
+      "rule_key": "capitalisation",
+      "label_ar": "الحروف الكبيرة",
+      "label_en": "Capitalisation",
+      "family": "mechanics",
+      "occurrences": 27,
+      "students": 15,
+      "in_writing": 27,
+      "in_speaking": 0
+    },
+    {
+      "rule_key": "extra-word",
+      "label_ar": "كلمة زائدة",
+      "label_en": "Extra word",
+      "family": "vocabulary",
+      "occurrences": 24,
+      "students": 14,
+      "in_writing": 10,
+      "in_speaking": 14
+    },
+    {
+      "rule_key": "verb-form-after-modal",
+      "label_ar": "الفعل بعد الأفعال الناقصة",
+      "label_en": "Verb after a modal",
+      "family": "grammar",
+      "occurrences": 24,
+      "students": 12,
+      "in_writing": 20,
+      "in_speaking": 4
+    },
+    {
+      "rule_key": "article-unnecessary",
+      "label_ar": "أداة تعريف زائدة",
+      "label_en": "Unnecessary article",
+      "family": "grammar",
+      "occurrences": 23,
+      "students": 13,
+      "in_writing": 12,
+      "in_speaking": 11
+    },
+    {
+      "rule_key": "register-tone",
+      "label_ar": "النبرة والأسلوب",
+      "label_en": "Register / tone",
+      "family": "vocabulary",
+      "occurrences": 21,
+      "students": 13,
+      "in_writing": 10,
+      "in_speaking": 11
+    },
+    {
+      "rule_key": "literal-translation",
+      "label_ar": "ترجمة حرفية",
+      "label_en": "Literal translation",
+      "family": "vocabulary",
+      "occurrences": 18,
+      "students": 7,
+      "in_writing": 4,
+      "in_speaking": 14
+    },
+    {
+      "rule_key": "relative-clause",
+      "label_ar": "جمل الوصل",
+      "label_en": "Relative clause",
+      "family": "grammar",
+      "occurrences": 17,
+      "students": 8,
+      "in_writing": 11,
+      "in_speaking": 6
+    },
+    {
+      "rule_key": "auxiliary-missing",
+      "label_ar": "فعل مساعد ناقص",
+      "label_en": "Missing auxiliary",
+      "family": "grammar",
+      "occurrences": 16,
+      "students": 11,
+      "in_writing": 7,
+      "in_speaking": 9
+    },
+    {
+      "rule_key": "question-formation",
+      "label_ar": "صياغة السؤال",
+      "label_en": "Question formation",
+      "family": "grammar",
+      "occurrences": 15,
+      "students": 9,
+      "in_writing": 5,
+      "in_speaking": 10
+    }
+  ]
+}

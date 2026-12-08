@@ -9,7 +9,7 @@ crumb: المحادثة والطلاقة
 summary: طريقة عملية لتطوير الكلام بالإنجليزي: وقت الكلام، والتصحيح، والترديد، وكسر الخوف من الخطأ، وأين تدخل أدوات طلاقة في ذلك.
 datePublished: 2026-10-27
 dateModified: 2026-10-27
-related: group-vs-private, private-training, common-mistakes-arabic-speakers
+related: group-vs-private, private-training, common-mistakes-arabic-speakers, english-conversation-course, saudi-english-mistakes-data
 cta: home
 howto: false
 lang: ar

@@ -9,7 +9,7 @@ crumb: دروس إنجليزي خصوصية
 summary: معايير اختيار الدروس الخصوصية أونلاين، وأنواع الخيارات، وبرنامجا التدريب الفردي في طلاقة بـ 2,000 و3,000 ر.س شهرياً.
 datePublished: 2026-10-27
 dateModified: 2026-10-27
-related: private-training, pricing, group-vs-private, how-to-choose-online-english-academy
+related: private-training, pricing, group-vs-private, how-to-choose-online-english-academy, private-english-teacher-online
 cta: private
 howto: false
 lang: ar
