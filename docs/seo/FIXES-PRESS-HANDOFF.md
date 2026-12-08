@@ -27,8 +27,8 @@ Also read: `docs/seo/PHASE2-HANDOFF.md`, `docs/seo/FACTS.md`, `docs/seo/NEEDS-AL
 |---|---|---|
 | 1 | Fact corrections (prompt §1): free trial, meeting = 50 SAR private-only, accreditation line, 500 SAR consistency, FACTS.md, regen llms + mirrors; push + verify live | DONE (2026-12-09) |
 | 2 | Press kit `/press` + `/en/press` (prompt §2): boilerplate, logos, real screenshots, key numbers, writers note, schema, footer link «للإعلام», sitemap, llms.txt; push + verify | DONE (2026-12-09) |
-| 3 | Citable comparisons (prompt §3): competitor rows in prices + best-academy guides (sourced, dated), new `/guide/fluentia-vs-british-council` + `/guide/fluentia-vs-wall-street-english`; push + verify | TODO |
-| 4 | Final verification + IndexNow (prompt §4): grep built output for every free-trial variant = 0, JSON-LD parses, FAQ schema == visible, `curl -A GPTBot` new pages 200 full text, run `scripts/seo/indexnow.mjs` for all changed URLs; write report data for Ali | TODO |
+| 3 | ~~Citable comparisons (prompt §3): competitor rows in prices + best-academy guides (sourced, dated), new `/guide/fluentia-vs-british-council` + `/guide/fluentia-vs-wall-street-english`; push + verify~~ | SUPERSEDED by PHASE3-WAR-PLAN (docs/seo/PHASE3-HANDOFF.md) |
+| 4 | ~~Final verification + IndexNow (prompt §4): grep built output for every free-trial variant = 0, JSON-LD parses, FAQ schema == visible, `curl -A GPTBot` new pages 200 full text, run `scripts/seo/indexnow.mjs` for all changed URLs; write report data for Ali~~ | SUPERSEDED by PHASE3-WAR-PLAN (docs/seo/PHASE3-HANDOFF.md) |
 
 ## Log
 (each phase appends: what was done, files changed, commit hash, blockers)
