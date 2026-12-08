@@ -106,6 +106,17 @@ export default function WorkEnglishPage() {
       g.terms.map((t) => ({ "@type": "DefinedTerm", name: t.en, description: t.ar, inDefinedTermSet: `${url}#terms` })),
     ),
   };
+  const articleLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: page.h1,
+    description: page.description,
+    inLanguage: "ar-SA",
+    dateModified: page.dateModified,
+    author: { "@id": `${SITE}/#ali` },
+    publisher: { "@id": `${SITE}/#organization` },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+  };
   const faqLd = page.faq?.length
     ? {
         "@context": "https://schema.org",
@@ -119,6 +130,7 @@ export default function WorkEnglishPage() {
       <Seo entry={workPageSeo(page)} />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(articleLd)}</script>
         <script type="application/ld+json">{JSON.stringify(termSetLd)}</script>
         {faqLd ? <script type="application/ld+json">{JSON.stringify(faqLd)}</script> : null}
       </Helmet>
@@ -133,6 +145,11 @@ export default function WorkEnglishPage() {
             <span>{page.field}</span>
           </nav>
           <h1 className="we-h1">{page.h1}</h1>
+          <p className="we-answer">
+            تقدّم أكاديمية طلاقة (Fluentia Academy) في هذه الصفحة {nTerms} مصطلحاً في {page.field} بالإنجليزي مع الترجمة العربية ومثال لكل مصطلح،
+            و{page.phrases.length} جملة جاهزة و{page.mistakes.length} أخطاء شائعة. القائمة مجانية وقابلة للطباعة بصيغة PDF، وبعدها درس مجاني من
+            المجال نفسه بدون حساب. آخر تحديث {page.dateModified}.
+          </p>
           <div className="we-intro">
             {page.intro.map((p, i) => <p key={i}>{p}</p>)}
           </div>
@@ -273,6 +290,17 @@ export default function WorkEnglishPage() {
             <a className="we-ghost" href="/level-test">اختبار تحديد المستوى</a>
           </div>
         </aside>
+
+        <section className="we-sec we-noprint">
+          <h2 className="we-h2">أدلة ذات صلة</h2>
+          <ul className="we-related">
+            <li><Link to="/guide/english-for-employees">دورة إنجليزي للموظفين أونلاين</Link></li>
+            <li><Link to="/guide/workplace-english-phrases">جمل إنجليزية للعمل</Link></li>
+            <li><Link to="/guide/english-for-job-interviews">التحضير لمقابلة العمل بالإنجليزي</Link></li>
+            <li><Link to="/guide/english-for-work">تعلم الإنجليزي للعمل والوظيفة</Link></li>
+            <li><Link to="/level-test">اختبار تحديد مستوى إنجليزي مجاني</Link></li>
+          </ul>
+        </section>
 
         <section className="we-sec we-noprint">
           <h2 className="we-h2">مصطلحات مجالات أخرى بالإنجليزي</h2>

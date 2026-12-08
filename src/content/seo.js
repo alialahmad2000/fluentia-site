@@ -379,10 +379,10 @@ export function workPageSeo(page) {
 export function articleSeo(article) {
   return normalizeSeo({
     path: `/articles/${article.slug}`,
-    title: `${article.title} | أكاديمية طلاقة`,
+    title: `${article.seoTitle || article.title} | أكاديمية طلاقة`,
     description: article.description,
     ogType: "article",
-    ogTitle: article.title,
+    ogTitle: article.seoTitle || article.title,
     ogDescription: article.description,
     keywords: article.keywords?.length ? article.keywords.join(", ") : null,
   });

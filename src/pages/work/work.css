@@ -19,6 +19,7 @@
 .we-crumbs a { color: var(--lp-text-muted); text-decoration: none; }
 .we-crumbs a:hover { color: var(--lp-amber-bright); }
 .we-h1 { font-family: var(--lp-font-display); font-size: var(--lp-h1); font-weight: 800; line-height: 1.35; color: var(--lp-text-strong); margin: 0; }
+.we-answer { font-size: var(--lp-body-l); line-height: 1.95; color: var(--lp-text-strong); margin: 18px 0 0; padding: 16px 20px; border-inline-start: 4px solid var(--lp-amber); background: var(--lp-bg-elevated); border-radius: var(--lp-radius-card); }
 .we-intro p { font-size: var(--lp-body-l); line-height: 1.95; color: var(--lp-text); margin: 18px 0 0; }
 .we-stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
 .we-stat { font-size: var(--lp-body-s); color: var(--lp-text-muted); border: 1px solid var(--lp-border-bold); border-radius: var(--lp-radius-pill); padding: 5px 14px; }

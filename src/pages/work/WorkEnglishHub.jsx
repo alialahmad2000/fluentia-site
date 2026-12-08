@@ -18,6 +18,18 @@ export default function WorkEnglishHub() {
   const guides = WORK_ARTICLE_SLUGS.map((s) => ARTICLES.find((a) => a.slug === s)).filter(Boolean);
   const trialHref = useTrialHref({ source: "work_english_hub" });
   const url = `${SITE}${WORK_HUB_PATH}`;
+  const HUB_UPDATED = "2026-12-08";
+  const HUB_FAQ = [
+    { q: "من وين أبدأ بمصطلحات الإنجليزي للعمل؟", a: `من صفحة مجالك: هنا ${WORK_PAGES.length} مجالاً مهنياً (الطب، التمريض، الصيدلة، المختبرات الطبية، المحاسبة، البنوك، الهندسة، تقنية المعلومات، التسويق، الموارد البشرية، والقانون)، وكل صفحة مرتبة حسب مواقف العمل الحقيقية.` },
+    { q: "هل القوائم مجانية وأقدر أطبعها PDF؟", a: "نعم، كل القوائم مجانية وبدون حساب، وفي كل صفحة زر للطباعة أو الحفظ بصيغة PDF." },
+    { q: "كيف أعرف نطق المصطلح؟", a: "في كل مصطلح وجملة زر تشغيل للنطق يعمل في المتصفحات التي تدعم النطق الصوتي." },
+    { q: "كيف أعرف مستواي في الإنجليزي قبل ما أبدأ؟", a: "باختبار تحديد المستوى المجاني على الموقع: 26 سؤالاً ونحو 10 دقائق، ونتيجته على مقياس CEFR من Pre-A1 إلى C1." },
+  ];
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: HUB_FAQ.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  };
 
   const collectionLd = {
     "@context": "https://schema.org",
@@ -50,6 +62,7 @@ export default function WorkEnglishHub() {
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(collectionLd)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
       </Helmet>
 
       <WorkBar />
@@ -60,6 +73,10 @@ export default function WorkEnglishHub() {
             <Link to="/">الرئيسية</Link><span aria-hidden>/</span><span>الإنجليزي للعمل</span>
           </nav>
           <h1 className="we-h1">الإنجليزي للعمل: مصطلحات كل مجال بالإنجليزي مع الترجمة</h1>
+          <p className="we-answer">
+            أكاديمية طلاقة (Fluentia Academy) تجمع هنا مصطلحات {WORK_PAGES.length} مجالاً مهنياً بالإنجليزي مع الترجمة العربية ومثال لكل مصطلح وجمل جاهزة للعمل،
+            والقوائم مجانية وقابلة للطباعة PDF. آخر تحديث {HUB_UPDATED}.
+          </p>
           <div className="we-intro">
             <p>
               في بيئات عمل كثيرة في المملكة تكون الإنجليزية لغة الملفات والاجتماعات والأنظمة، ولكل مجال
@@ -104,6 +121,16 @@ export default function WorkEnglishHub() {
           </section>
         ) : null}
 
+        <section className="we-sec">
+          <h2 className="we-h2">أدلة أكاديمية طلاقة للإنجليزي في العمل</h2>
+          <ul className="we-list">
+            <li><Link to="/guide/english-for-employees">دورة إنجليزي للموظفين أونلاين<small>الباقات والأسعار وما يناسب الموظف، مع روابط مصطلحات المجالات</small></Link></li>
+            <li><Link to="/guide/workplace-english-phrases">جمل إنجليزية للعمل<small>جمل جاهزة للإيميل والاجتماعات والمكالمات</small></Link></li>
+            <li><Link to="/guide/english-for-job-interviews">التحضير لمقابلة العمل بالإنجليزي<small>طريقة STAR وعبارات جاهزة وأخطاء شائعة</small></Link></li>
+            <li><Link to="/level-test">اختبار تحديد مستوى إنجليزي مجاني<small>26 سؤالاً ونحو 10 دقائق</small></Link></li>
+          </ul>
+        </section>
+
         <aside className="we-cta">
           <h2>مصطلحات المجال في درس حقيقي</h2>
           <p>
@@ -118,8 +145,18 @@ export default function WorkEnglishHub() {
           </div>
         </aside>
 
+        <section className="we-sec we-faq">
+          <h2 className="we-h2">أسئلة شائعة</h2>
+          {HUB_FAQ.map(({ q, a }) => (
+            <details key={q}>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </section>
+
         <footer className="we-foot">
-          أكاديمية طلاقة
+          أكاديمية طلاقة · آخر تحديث {HUB_UPDATED}
           <LegalFooter style={{ width: '100%', flexBasis: '100%', marginTop: 18 }} />
         </footer>
       </main>

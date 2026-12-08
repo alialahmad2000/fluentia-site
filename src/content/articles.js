@@ -7,6 +7,8 @@
  * public/sitemap.xml. No component changes needed.
  */
 
+import { ARTICLE_UPGRADES } from "./articleUpgrades.js";
+
 const ALL_ARTICLES = [
   {
     slug: "ليش-ما-تتكلم-انجليزي",
@@ -1395,9 +1397,10 @@ export const RETIRED_ARTICLES = {
   "مستويات-اللغة-الانجليزية": "/guide/cefr-levels",
   "تعلم-الانجليزية-من-الصفر": "/guide/english-from-zero",
   "جمل-انجليزية-للعمل": "/guide/workplace-english-phrases",
+  "ليش-ما-تتكلم-انجليزي": "/guide/speaking-fluency",
 };
 
-export const ARTICLES = ALL_ARTICLES.filter((a) => !(a.slug in RETIRED_ARTICLES));
+export const ARTICLES = ALL_ARTICLES.filter((a) => !(a.slug in RETIRED_ARTICLES)).map((a) => ({ ...a, ...(ARTICLE_UPGRADES[a.slug] || {}) }));
 
 export function getArticle(slug) {
   return ARTICLES.find((a) => a.slug === slug) || null;

@@ -249,12 +249,22 @@ export default function ArticlePage() {
     ],
   };
 
+  const faqLd = article.faq?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: article.faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+      }
+    : null;
+  const updatedIso = article.dateModified || article.datePublished;
+
   return (
     <div className="lp-scope" style={{ minHeight: "100vh" }}>
       <Seo entry={articleSeo(article)} />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(articleLd)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>
+        {faqLd ? <script type="application/ld+json">{JSON.stringify(faqLd)}</script> : null}
       </Helmet>
 
       <ArticleBar />
@@ -262,6 +272,11 @@ export default function ArticlePage() {
       <article style={{ paddingBlock: "var(--lp-space-3xl)" }}>
         <Container text>
           <Reveal>
+            <nav aria-label="مسار التنقل" style={{ fontSize: "var(--lp-body-s)", color: "var(--lp-text-faint)", marginBottom: "var(--lp-space-md)" }}>
+              <a href="/" style={{ color: "inherit" }}>الرئيسية</a> <span aria-hidden>/</span>{" "}
+              <a href="/articles" style={{ color: "inherit" }}>المقالات</a> <span aria-hidden>/</span>{" "}
+              <span>{article.seoTitle || article.title}</span>
+            </nav>
             <EyebrowLabel>{article.eyebrow}</EyebrowLabel>
             <h1
               style={{
@@ -295,7 +310,29 @@ export default function ArticlePage() {
               <time dateTime={article.datePublished}>{formatDate(article.datePublished)}</time>
               <span aria-hidden>·</span>
               <span>{article.readingMinutes} دقائق قراءة</span>
+              {article.dateModified ? (
+                <>
+                  <span aria-hidden>·</span>
+                  <span>آخر تحديث <time dateTime={updatedIso}>{formatDate(updatedIso)}</time></span>
+                </>
+              ) : null}
             </div>
+            {article.answer ? (
+              <p
+                style={{
+                  margin: "0 0 var(--lp-space-2xl)",
+                  padding: "var(--lp-space-lg) var(--lp-space-xl)",
+                  borderInlineStart: "4px solid var(--lp-amber)",
+                  background: "var(--lp-bg-elevated)",
+                  borderRadius: "var(--lp-radius-card)",
+                  fontSize: "var(--lp-body-l)",
+                  lineHeight: 1.9,
+                  color: "var(--lp-text-strong)",
+                }}
+              >
+                {article.answer}
+              </p>
+            ) : null}
           </Reveal>
 
           <Reveal delay={0.08}>
@@ -305,6 +342,49 @@ export default function ArticlePage() {
               ))}
             </div>
           </Reveal>
+
+          {article.faq?.length ? (
+            <section aria-labelledby="art-faq">
+              <h2 id="art-faq" style={{ fontFamily: "var(--lp-font-display)", fontSize: "var(--lp-h2)", fontWeight: 800, color: "var(--lp-text-strong)", margin: "var(--lp-space-2xl) 0 var(--lp-space-md)" }}>
+                أسئلة شائعة
+              </h2>
+              {article.faq.map(({ q, a }) => (
+                <details key={q} style={{ borderBottom: "1px solid var(--lp-border-subtle)", padding: "var(--lp-space-md) 0" }}>
+                  <summary style={{ cursor: "pointer", fontWeight: 700, fontSize: "var(--lp-body-l)", color: "var(--lp-text-strong)", lineHeight: 1.7 }}>{q}</summary>
+                  <p style={{ margin: "var(--lp-space-sm) 0 0", fontSize: "var(--lp-body-l)", color: "var(--lp-text)", lineHeight: 1.9 }}>{a}</p>
+                </details>
+              ))}
+            </section>
+          ) : null}
+
+          {article.sources?.length ? (
+            <section aria-labelledby="art-src">
+              <h2 id="art-src" style={{ fontFamily: "var(--lp-font-display)", fontSize: "var(--lp-h3)", fontWeight: 800, color: "var(--lp-text-strong)", margin: "var(--lp-space-2xl) 0 var(--lp-space-md)" }}>
+                مصادر وأرقام للتحقق
+              </h2>
+              <ul style={{ margin: 0, paddingInlineStart: "1.2em", color: "var(--lp-text)", lineHeight: 1.9, fontSize: "var(--lp-body)" }}>
+                {article.sources.map((s) => (
+                  <li key={s.href}>
+                    {s.text} <a href={s.href} style={{ color: "var(--lp-amber-bright)" }}>{s.label}</a>. {s.note}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          {article.related?.length ? (
+            <nav aria-labelledby="art-rel">
+              <h2 id="art-rel" style={{ fontFamily: "var(--lp-font-display)", fontSize: "var(--lp-h3)", fontWeight: 800, color: "var(--lp-text-strong)", margin: "var(--lp-space-2xl) 0 var(--lp-space-md)" }}>
+                صفحات ذات صلة
+              </h2>
+              <ul style={{ margin: 0, paddingInlineStart: "1.2em", lineHeight: 2, fontSize: "var(--lp-body-l)" }}>
+                {article.related.map((r) => (
+                  <li key={r.href}><a href={r.href} style={{ color: "var(--lp-amber-bright)" }}>{r.label}</a></li>
+                ))}
+                <li><a href="/level-test" style={{ color: "var(--lp-amber-bright)" }}>اختبار تحديد مستوى إنجليزي مجاني</a></li>
+              </ul>
+            </nav>
+          ) : null}
 
           {/* End CTA */}
           <Reveal delay={0.1}>
