@@ -8,7 +8,7 @@ h1: Fluentia Academy (أكاديمية طلاقة) — Online English Academy in
 crumb: About Fluentia (English)
 summary: Saudi online English academy for adults. Live Google Meet classes, groups of up to 7 or 1:1, five monthly packages from SAR 500.
 datePublished: 2026-10-27
-dateModified: 2026-12-04
+dateModified: 2026-12-08
 related: about, pricing, faq
 cta: home
 howto: false
@@ -30,6 +30,10 @@ Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy
 | One-to-one | available in three packages |
 | Prices | five monthly packages, from SAR 500 |
 | First step | send your details, then our team contacts you; no commitment |
+
+## Who founded Fluentia Academy, and where is it based?
+
+Fluentia Academy (أكاديمية طلاقة) was founded in 2021 by Ali Alahmad (Dr. Ali Alahmad), and began as "English Class with Ali". He still teaches in the academy and writes about learning English in [the Fluentia journal](/journal) (Arabic). The academy is based in Al Mabuth district, Madinah, Saudi Arabia, and trades under the registered entity attalaqah walmaarifah Institute (Arabic: معهد الطلاقة والمعرفة), CR / Unified National No. 7052299927. Classes themselves are fully online. See also [About Fluentia in Arabic](/about).
 
 ## Is Fluentia Academy related to fluentia.us or other "Fluentia" brands?
 
@@ -132,6 +136,9 @@ A maximum of 7, all at the same level.
 
 ### Do I have to pay before the team contacts me?
 No. Our team contacts you before any payment, and there is no commitment.
+
+### Where is Fluentia Academy based, and who founded it?
+Fluentia Academy (أكاديمية طلاقة) is based in Madinah, Saudi Arabia, and was founded in 2021 by Ali Alahmad. It is a Saudi online English academy for adults; classes run live on Google Meet, so learners can join from any city in Saudi Arabia or the Gulf.
 
 ### Is Fluentia Academy the same as fluentia.us?
 No. Fluentia Academy (fluentia.academy) is an independent Saudi academy with no connection to any other organisation named "Fluentia".

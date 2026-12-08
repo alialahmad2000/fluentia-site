@@ -1,0 +1,37 @@
+{
+  "_note": "Prepared by SEO/GEO Phase C (2026-12-08). NOT created on Wikidata: Ali creates it by hand (see the manual list). Only facts from docs/seo/FACTS.md. Notability: Wikidata needs at least one independent reference (press, registry, app store listing); the App Store page and the commercial registry are the realistic ones. Q-ids are Wikidata's own; verify each before use.",
+  "labels": {
+    "ar": "أكاديمية طلاقة",
+    "en": "Fluentia Academy"
+  },
+  "aliases": {
+    "ar": ["طلاقة", "أكاديمية طلاقة للغة الإنجليزية", "معهد الطلاقة والمعرفة"],
+    "en": ["Fluentia", "Fluentia Academy Saudi", "Attalaqah Walmaarifah Institute"]
+  },
+  "descriptions": {
+    "ar": "أكاديمية سعودية أونلاين لتعليم اللغة الإنجليزية للكبار، تأسست عام 2021",
+    "en": "Saudi online English-language academy for adults, founded in 2021 (not related to fluentia.us)"
+  },
+  "statements": {
+    "instance of (P31)": [
+      { "value": "online school", "qid_hint": "search «online school» / «language school» (Q3914 is «school»); pick the most specific that exists" },
+      { "value": "language school" }
+    ],
+    "country (P17)": { "value": "Saudi Arabia", "qid": "Q851" },
+    "headquarters location (P159)": { "value": "Medina", "qid": "Q35484" },
+    "inception (P571)": { "value": "2021", "precision": "year" },
+    "official website (P856)": { "value": "https://fluentia.academy/", "language": "ar" },
+    "founded by (P112)": { "value": "Ali Alahmad (علي الأحمد)", "note": "create a human item only if independently referenced; otherwise omit this statement" },
+    "language of work or name (P407)": [{ "value": "Arabic", "qid": "Q13955" }, { "value": "English", "qid": "Q1860" }],
+    "legal form / owned by": { "value": "sole establishment «معهد الطلاقة والمعرفة», commercial registration 7052299927", "note": "put the registration number in a reference or the Commons-style identifier property for Saudi commercial registration if one exists; do not invent a property" },
+    "TikTok username (P7085)": "fluentia_",
+    "Instagram username (P2003)": "fluentia__",
+    "App Store app ID (P3861)": "6830312311",
+    "X username (founder only)": "qxsali"
+  },
+  "references_to_use": [
+    "https://fluentia.academy/about",
+    "https://apps.apple.com/sa/app/fluentia-academy/id6830312311"
+  ],
+  "do_not_add": ["ratings", "student counts", "accreditations", "prices"]
+}

@@ -92,3 +92,11 @@ Raised by `docs/seo/audit-2026-12/`. None of these is published; each answer goe
 46. **`/tour` demo**: keep indexable (needs a static text version) or hide from search? → sitemap
 47. **Google Business Profile / Bing Places**: does either exist for «أكاديمية طلاقة» at the Madinah address, and who owns it? → manual list
 48. **Search Console / Bing data**: please export Performance (queries and pages, 90 days) to `~/Downloads`; the audit had no access and cannibalization winners (#3, #4 of `cannibalization.md`) wait on it. → keywords.md
+
+## Added by Phase C (entity and brand), 2026-12-08
+
+49. **Team names removed from `/about`**: the old page listed «د. محمد شربات» and «هاجر» as team members and described Ali's past teaching «داخل الجامعات والمعاهد». None of this is in FACTS.md and staff changed since, so the rewrite names only the founder. Do you want named trainers/staff back (which names, which wording)? → /about
+50. **`/about#ali` is the founder section** (no separate `/about/ali` page). It states only: founded 2021 (started as «English Class with Ali»), teaches in the academy himself, writes in مجلة طلاقة, X @qxsali, paid meeting. If you want a fuller founder page (education, years teaching, published work) send the facts. → Person schema, /about
+51. **`alternateName` «طلاقة أكاديمي»** from the brief was NOT added: it is the exact collision phrase owned by other brands (talaka.app etc.) and the site never uses it. Added instead: «Fluentia Academy Saudi», «أكاديمية طلاقة للغة الإنجليزية», «Fluentia», «طلاقة». Say if you want it anyway.
+52. **`areaServed`** lists Saudi Arabia plus the five other GCC states (FACTS: «adults in Saudi Arabia and the Gulf»). Confirm students outside Saudi are really served. → Organization schema
+53. **X handle for the brand**: `twitter:site` still says `@fluentia_` (unconfirmed). Is there a brand X account? If not, the tag should be removed. → meta
