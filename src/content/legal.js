@@ -32,7 +32,7 @@ export const LEGAL = {
 
 /** The one-line legal identity every footer prints. */
 export const LEGAL_LINE_AR = `${LEGAL.brandAr} (${LEGAL.brandEn}) · ${LEGAL.nameAr} · ${LEGAL.crLabelAr}: ${LEGAL.cr} · ${LEGAL.addressShortAr}`;
-export const LEGAL_LINE_EN = `${LEGAL.nameEn} · CR (Unified No.): ${LEGAL.cr} · Al Mabuth Dist., Madinah 42362, Saudi Arabia`;
+export const LEGAL_LINE_EN = `${LEGAL.brandEn} (${LEGAL.brandAr}) · ${LEGAL.nameEn} · CR (Unified No.): ${LEGAL.cr} · Al Mabuth Dist., Madinah 42362, Saudi Arabia`;
 
 /** The four policy pages, in the order every footer lists them. */
 export const LEGAL_LINKS = [

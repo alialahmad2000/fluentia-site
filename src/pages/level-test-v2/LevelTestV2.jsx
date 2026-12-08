@@ -24,6 +24,33 @@ const faqLd = {
   mainEntity: FAQ.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 };
 
+const LT_SITE = 'https://fluentia.academy';
+const appLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'اختبار تحديد مستوى إنجليزي مجاني: أكاديمية طلاقة',
+  url: `${LT_SITE}/level-test`,
+  inLanguage: 'ar',
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Any',
+  isAccessibleForFree: true,
+  description: 'اختبار تكيّفي من 26 سؤالاً ونحو 10 دقائق، ونتيجته على مقياس CEFR من ما قبل A1 إلى C1.',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'SAR' },
+  provider: { '@id': `${LT_SITE}/#organization` },
+};
+const quizLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Quiz',
+  name: 'اختبار تحديد مستوى اللغة الإنجليزية (CEFR)',
+  url: `${LT_SITE}/level-test`,
+  inLanguage: 'ar',
+  educationalLevel: 'Pre-A1 to C1 (CEFR)',
+  about: { '@type': 'Thing', name: 'English language proficiency' },
+  isAccessibleForFree: true,
+  author: { '@id': `${LT_SITE}/#ali` },
+  publisher: { '@id': `${LT_SITE}/#organization` },
+};
+
 const MOCK_BARS = [
   { ar: 'المفردات', rel: 68, v: 'أقوى' },
   { ar: 'القواعد', rel: 52, v: '' },
@@ -64,6 +91,8 @@ export default function LevelTestV2() {
       <Seo path="/level-test" />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(appLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(quizLd)}</script>
       </Helmet>
 
       <header className="lt2-wrap lt2-wide lt2-bar">
