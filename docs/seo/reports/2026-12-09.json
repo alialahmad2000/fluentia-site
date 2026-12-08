@@ -1,0 +1,821 @@
+{
+ "date": "2026-12-09",
+ "site": "https://fluentia.academy",
+ "seconds": 32,
+ "sitemapCount": 76,
+ "pages": {
+  "https://fluentia.academy/": {
+   "status": 200,
+   "hops": 0,
+   "words": 1819,
+   "arChars": 7469,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "أكاديمية طلاقة Fluentia Academy | إنجليزي أونلاين للكبار في السعودية"
+  },
+  "https://fluentia.academy/join": {
+   "status": 200,
+   "hops": 0,
+   "words": 228,
+   "arChars": 1029,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "انضم لقائمة الانتظار | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/meeting": {
+   "status": 200,
+   "hops": 0,
+   "words": 391,
+   "arChars": 1667,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "اللقاء المبدئي للتدريب الفردي | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/private": {
+   "status": 200,
+   "hops": 0,
+   "words": 871,
+   "arChars": 3681,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "التدريب الفردي: برنامج إنجليزي مبني عليك | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/stories": {
+   "status": 200,
+   "hops": 0,
+   "words": 133,
+   "arChars": 606,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "قصص طلابنا: تجارب حقيقية مع الإنجليزي | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/level-test": {
+   "status": 200,
+   "hops": 0,
+   "words": 554,
+   "arChars": 2572,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "اختبار تحديد مستوى انجليزي مجاني | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/partners": {
+   "status": 200,
+   "hops": 0,
+   "words": 330,
+   "arChars": 1488,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "برنامج شركاء طلاقة: اربح بترشيح طلاب | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/partners/terms": {
+   "status": 200,
+   "hops": 0,
+   "words": 445,
+   "arChars": 2005,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "شروط برنامج شركاء طلاقة | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/about": {
+   "status": 200,
+   "hops": 0,
+   "words": 581,
+   "arChars": 2280,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "من نحن: ما هي أكاديمية طلاقة ومن مؤسسها | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/articles": {
+   "status": 200,
+   "hops": 0,
+   "words": 173,
+   "arChars": 916,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "مقالات تعلّم الإنجليزي للكبار | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/careers": {
+   "status": 200,
+   "hops": 0,
+   "words": 204,
+   "arChars": 1062,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "وظائف أونلاين: انضم لفريق طلاقة | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/privacy": {
+   "status": 200,
+   "hops": 0,
+   "words": 1849,
+   "arChars": 5424,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "سياسة الخصوصية | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/en/careers": {
+   "status": 200,
+   "hops": 0,
+   "words": 230,
+   "arChars": 20,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "Remote jobs: join the Fluentia team | Fluentia Academy (أكاديمية طلاقة)"
+  },
+  "https://fluentia.academy/subscription-policy": {
+   "status": 200,
+   "hops": 0,
+   "words": 982,
+   "arChars": 2250,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "سياسة الاشتراك والإلغاء والاسترداد | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/complaints": {
+   "status": 200,
+   "hops": 0,
+   "words": 613,
+   "arChars": 1489,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "سياسة الشكاوى والمقترحات | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/terms": {
+   "status": 200,
+   "hops": 0,
+   "words": 1142,
+   "arChars": 3306,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "الشروط والأحكام | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/verbs": {
+   "status": 200,
+   "hops": 0,
+   "words": 10477,
+   "arChars": 27782,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "جدول الأفعال الشاذة في الإنجليزية مع النطق | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/work-english/medical": {
+   "status": 200,
+   "hops": 0,
+   "words": 2383,
+   "arChars": 7049,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "مصطلحات طبية بالإنجليزي مترجمة مع أمثلة | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/work-english/nursing": {
+   "status": 200,
+   "hops": 0,
+   "words": 2389,
+   "arChars": 7034,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "مصطلحات تمريض بالإنجليزي مترجمة مع أمثلة | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/work-english/pharmacy": {
+   "status": 200,
+   "hops": 0,
+   "words": 2418,
+   "arChars": 7126,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "مصطلحات الصيدلة بالإنجليزي مترجمة مع أمثلة | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/work-english": {
+   "status": 200,
+   "hops": 0,
+   "words": 704,
+   "arChars": 3684,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "الإنجليزي للعمل: مصطلحات كل مجال مترجمة | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/work-english/medical-lab": {
+   "status": 200,
+   "hops": 0,
+   "words": 2483,
+   "arChars": 7474,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "مصطلحات مختبرات طبية بالإنجليزي مترجمة | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/work-english/accounting": {
+   "status": 200,
+   "hops": 0,
+   "words": 2814,
+   "arChars": 8475,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "مصطلحات محاسبية بالانجليزي مترجمة مع أمثلة | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/work-english/banking": {
+   "status": 200,
+   "hops": 0,
+   "words": 2486,
+   "arChars": 7113,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "مصطلحات بنكية بالانجليزي مترجمة مع أمثلة | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/work-english/engineering": {
+   "status": 200,
+   "hops": 0,
+   "words": 2957,
+   "arChars": 8733,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "مصطلحات هندسية بالإنجليزي مع الترجمة | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/work-english/marketing": {
+   "status": 200,
+   "hops": 0,
+   "words": 2745,
+   "arChars": 8342,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "مصطلحات التسويق بالإنجليزي مترجمة مع أمثلة | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/work-english/it": {
+   "status": 200,
+   "hops": 0,
+   "words": 2756,
+   "arChars": 8247,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "مصطلحات تقنية المعلومات بالإنجليزي مترجمة | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/work-english/legal": {
+   "status": 200,
+   "hops": 0,
+   "words": 2653,
+   "arChars": 7943,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "مصطلحات قانونية بالإنجليزي مترجمة | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/work-english/hr": {
+   "status": 200,
+   "hops": 0,
+   "words": 2512,
+   "arChars": 7603,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "مصطلحات الموارد البشرية بالإنجليزي مترجمة | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/mac/": {
+   "status": 200,
+   "hops": 0,
+   "words": 352,
+   "arChars": 1591,
+   "ldErrors": 0,
+   "org": false,
+   "ali": false,
+   "title": "تطبيق طلاقة للماك: تحميل | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/articles/%D8%A7%D8%B3%D8%A6%D9%84%D8%A9-%D9%85%D9%82%D8%A7%D8%A8%D9%84%D8%A9-%D8%B9%D9%85%D9%84-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A": {
+   "status": 200,
+   "hops": 0,
+   "words": 2666,
+   "arChars": 8617,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "أسئلة مقابلة عمل بالإنجليزي مع الإجابة | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/articles/%D8%A7%D9%8A%D9%85%D9%8A%D9%84-%D8%B1%D8%B3%D9%85%D9%8A-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A": {
+   "status": 200,
+   "hops": 0,
+   "words": 2350,
+   "arChars": 6844,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "كتابة إيميل رسمي بالإنجليزي: صيغ ونماذج | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/articles/%D8%B3%D9%8A%D8%B1%D8%A9-%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A": {
+   "status": 200,
+   "hops": 0,
+   "words": 1938,
+   "arChars": 7440,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "سيرة ذاتية بالإنجليزي: أقسام وصيغ جاهزة | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/": {
+   "status": 200,
+   "hops": 0,
+   "words": 1388,
+   "arChars": 6679,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "دليل طلاقة: كل ما تحتاج معرفته | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/about": {
+   "status": 200,
+   "hops": 0,
+   "words": 1653,
+   "arChars": 7723,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "ما هي أكاديمية طلاقة؟ إنجليزي للكبار | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/faq": {
+   "status": 200,
+   "hops": 0,
+   "words": 1973,
+   "arChars": 9240,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "الأسئلة الشائعة: الأسعار والحصص والمنصّة | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/pricing": {
+   "status": 200,
+   "hops": 0,
+   "words": 1388,
+   "arChars": 6383,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "أسعار الباقات الخمس وما تشمله كل باقة | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/how-it-works": {
+   "status": 200,
+   "hops": 0,
+   "words": 1059,
+   "arChars": 4856,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "كيف تبدأ الدراسة؟ الخطوات من التسجيل | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/private-training": {
+   "status": 200,
+   "hops": 0,
+   "words": 1424,
+   "arChars": 6951,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "التدريب الفردي: ما يشمله وكم سعره | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/english-for-work": {
+   "status": 200,
+   "hops": 0,
+   "words": 1441,
+   "arChars": 6905,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "إنجليزي للعمل والوظيفة أونلاين | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/english-from-zero": {
+   "status": 200,
+   "hops": 0,
+   "words": 1515,
+   "arChars": 7053,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "كورس إنجليزي من الصفر للكبار (تأسيس) | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/speaking-fluency": {
+   "status": 200,
+   "hops": 0,
+   "words": 1661,
+   "arChars": 7959,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "كيف تطوّر المحادثة بالإنجليزي؟ | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/ielts": {
+   "status": 200,
+   "hops": 0,
+   "words": 1295,
+   "arChars": 5746,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "التحضير لاختبار IELTS أونلاين | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/private-english-lessons-online": {
+   "status": 200,
+   "hops": 0,
+   "words": 1254,
+   "arChars": 6047,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "دروس إنجليزي خصوصية أونلاين: الأسعار | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/step": {
+   "status": 200,
+   "hops": 0,
+   "words": 1893,
+   "arChars": 8918,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "اختبار ستيب STEP: الأقسام والتحضير | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/online-english-saudi-arabia": {
+   "status": 200,
+   "hops": 0,
+   "words": 1785,
+   "arChars": 8564,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "تعلم الإنجليزي أونلاين في السعودية | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/how-to-choose-online-english-academy": {
+   "status": 200,
+   "hops": 0,
+   "words": 1283,
+   "arChars": 5923,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "كيف تختار أكاديمية إنجليزي أونلاين؟ | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/apps-vs-tutor-vs-academy": {
+   "status": 200,
+   "hops": 0,
+   "words": 1333,
+   "arChars": 6353,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "تطبيقات أم مدرس خاص أم أكاديمية؟ | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/group-vs-private": {
+   "status": 200,
+   "hops": 0,
+   "words": 1115,
+   "arChars": 5212,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "الحصص الجماعية أم الفردية؟ دليل الاختيار | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/cefr-levels": {
+   "status": 200,
+   "hops": 0,
+   "words": 1751,
+   "arChars": 8055,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "مستويات الإنجليزي A1 إلى C2 (CEFR) | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/how-long-to-learn-english": {
+   "status": 200,
+   "hops": 0,
+   "words": 1410,
+   "arChars": 6302,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "كم يحتاج تعلم الإنجليزي؟ المدة بالساعات | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/english-for-job-interviews": {
+   "status": 200,
+   "hops": 0,
+   "words": 1857,
+   "arChars": 6391,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "التحضير لمقابلة العمل بالإنجليزي: STAR | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/workplace-english-phrases": {
+   "status": 200,
+   "hops": 0,
+   "words": 2514,
+   "arChars": 8531,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "جمل إنجليزية للعمل: الإيميل والاجتماعات | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/common-mistakes-arabic-speakers": {
+   "status": 200,
+   "hops": 0,
+   "words": 1688,
+   "arChars": 5668,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "أخطاء العرب الشائعة في الإنجليزي | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/is-fluentia-legit": {
+   "status": 200,
+   "hops": 0,
+   "words": 1142,
+   "arChars": 5208,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "هل طلاقة موثوقة؟ حقائق تتحقق منها بنفسك | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/irregular-verbs": {
+   "status": 200,
+   "hops": 0,
+   "words": 1605,
+   "arChars": 5180,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "الأفعال الشاذة بالإنجليزي وطريقة حفظها | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/en/about": {
+   "status": 200,
+   "hops": 0,
+   "words": 1811,
+   "arChars": 603,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "Fluentia Academy (أكاديمية طلاقة) | Online English, Saudi"
+  },
+  "https://fluentia.academy/guide/best-online-english-academy-saudi": {
+   "status": 200,
+   "hops": 0,
+   "words": 1145,
+   "arChars": 5346,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "أفضل أكاديمية إنجليزي أونلاين في السعودية | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/fluentia-vs-preply": {
+   "status": 200,
+   "hops": 0,
+   "words": 891,
+   "arChars": 4126,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "طلاقة أم Preply؟ مقارنة لتعلم الإنجليزي | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/fluentia-vs-berlitz": {
+   "status": 200,
+   "hops": 0,
+   "words": 813,
+   "arChars": 3762,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "طلاقة أم Berlitz؟ مقارنة لتعلم الإنجليزي | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/fluentia-vs-ef": {
+   "status": 200,
+   "hops": 0,
+   "words": 789,
+   "arChars": 3548,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "طلاقة أم EF English Live؟ مقارنة | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/english-course-prices-saudi": {
+   "status": 200,
+   "hops": 0,
+   "words": 983,
+   "arChars": 4338,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "أسعار دورات الإنجليزي في السعودية 2026 | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/english-for-employees": {
+   "status": 200,
+   "hops": 0,
+   "words": 921,
+   "arChars": 4469,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "دورة إنجليزي للموظفين أونلاين في السعودية | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/fluentia-vs-passion": {
+   "status": 200,
+   "hops": 0,
+   "words": 870,
+   "arChars": 4021,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "طلاقة أم شغف؟ مقارنة لإنجليزي الموظفين | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/private-english-teacher-online": {
+   "status": 200,
+   "hops": 0,
+   "words": 993,
+   "arChars": 4699,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "مدرس إنجليزي خصوصي أونلاين للكبار | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/online-english-riyadh-jeddah-dammam": {
+   "status": 200,
+   "hops": 0,
+   "words": 912,
+   "arChars": 4293,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "إنجليزي أونلاين بالرياض وجدة والدمام | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/ielts-private-training": {
+   "status": 200,
+   "hops": 0,
+   "words": 915,
+   "arChars": 4114,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "دورة IELTS خصوصي أونلاين: السعر والتفاصيل | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/english-conversation-course": {
+   "status": 200,
+   "hops": 0,
+   "words": 906,
+   "arChars": 4223,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "كورس محادثة إنجليزي أونلاين للكبار | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/guide/saudi-english-mistakes-data": {
+   "status": 200,
+   "hops": 0,
+   "words": 1484,
+   "arChars": 5015,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "أكثر أخطاء الإنجليزي: بيانات من طلاقة | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/journal": {
+   "status": 200,
+   "hops": 0,
+   "words": 364,
+   "arChars": 1584,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "مجلة طلاقة: الإنجليزي كما يعيشه الموظف | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/journal/understand-but-cant-speak": {
+   "status": 200,
+   "hops": 0,
+   "words": 1610,
+   "arChars": 6430,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "ليش نفهم الإنجليزي.. وما نتكلم؟ | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/journal/words-that-betrayed-us": {
+   "status": 200,
+   "hops": 0,
+   "words": 1654,
+   "arChars": 5281,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "كلمات خانتنا: لما يفكّر العربي ويتكلم الإنجليزي | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/journal/first-ten-minutes": {
+   "status": 200,
+   "hops": 0,
+   "words": 1551,
+   "arChars": 5422,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "أول عشر دقائق في الاجتماع | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/journal/accent-is-not-the-problem": {
+   "status": 200,
+   "hops": 0,
+   "words": 1601,
+   "arChars": 6365,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "لكنتك مو مشكلتك | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/journal/fear-of-mistakes": {
+   "status": 200,
+   "hops": 0,
+   "words": 1566,
+   "arChars": 6110,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "الخوف من الغلط: ليش نسكت ونحن نعرف الجواب؟ | أكاديمية طلاقة Fluentia Academy"
+  },
+  "https://fluentia.academy/journal/adults-learn-differently": {
+   "status": 200,
+   "hops": 0,
+   "words": 1591,
+   "arChars": 6452,
+   "ldErrors": 0,
+   "org": true,
+   "ali": true,
+   "title": "الكبير ما يتعلم مثل الطفل.. وهذا لصالحه | أكاديمية طلاقة Fluentia Academy"
+  }
+ },
+ "brokenLinks": [],
+ "multiHop": [],
+ "robots": {
+  "Googlebot": 0,
+  "GPTBot": 0,
+  "OAI-SearchBot": 0,
+  "PerplexityBot": 0,
+  "ClaudeBot": 0
+ },
+ "botFail": [],
+ "serp": [
+  {
+   "q": "أكاديمية طلاقة",
+   "pos": 1,
+   "results": 10,
+   "http": 200
+  },
+  {
+   "q": "أكاديمية طلاقة انجليزي",
+   "pos": 1,
+   "results": 10,
+   "http": 200
+  },
+  {
+   "q": "طلاقة اكاديمية",
+   "pos": 1,
+   "results": 10,
+   "http": 200
+  },
+  {
+   "q": "Fluentia Academy",
+   "pos": 3,
+   "results": 10,
+   "http": 200
+  },
+  {
+   "q": "fluentia.academy",
+   "pos": 4,
+   "results": 10,
+   "http": 200
+  },
+  {
+   "q": "فلونتيا",
+   "pos": null,
+   "results": 10,
+   "http": 200
+  }
+ ],
+ "llms": {
+  "status": 200,
+  "bytes": 16191
+ },
+ "hard": []
+}
