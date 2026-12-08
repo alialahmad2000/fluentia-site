@@ -1,12 +1,12 @@
 {
- "date": "2026-12-08T18:54:32.088Z",
+ "date": "2026-12-08T19:28:43.237Z",
  "site": "https://fluentia.academy",
- "sitemapCount": 70,
+ "sitemapCount": 66,
  "records": [
   {
    "url": "https://fluentia.academy/",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/"
    ],
@@ -110,13 +110,13 @@
     "https://fluentia.academy/en/about",
     "https://fluentia.academy/verbs"
    ],
-   "inlinkCount": 67,
+   "inlinkCount": 64,
    "inlinks": [
     "https://fluentia.academy/",
-    "https://fluentia.academy/join",
     "https://fluentia.academy/meeting",
-    "https://fluentia.academy/private",
-    "https://fluentia.academy/stories"
+    "https://fluentia.academy/join",
+    "https://fluentia.academy/stories",
+    "https://fluentia.academy/private"
    ],
    "bots": {
     "Googlebot": {
@@ -149,7 +149,7 @@
   {
    "url": "https://fluentia.academy/about",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/about"
    ],
@@ -165,7 +165,20 @@
    "ogImage": "https://fluentia.academy/og/home-v2.png",
    "ogTitle": "من نحن | أكاديمية طلاقة",
    "htmlLang": "ar",
-   "hreflang": [],
+   "hreflang": [
+    {
+     "lang": "ar-SA",
+     "href": "https://fluentia.academy/about"
+    },
+    {
+     "lang": "en",
+     "href": "https://fluentia.academy/en/about"
+    },
+    {
+     "lang": "x-default",
+     "href": "https://fluentia.academy/about"
+    }
+   ],
    "jsonld": [
     {
      "ok": true,
@@ -186,7 +199,7 @@
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 39279,
+   "rawHtmlBytes": 39580,
    "rawWords": 515,
    "outLinks": [
     "https://fluentia.academy/",
@@ -229,7 +242,7 @@
   {
    "url": "https://fluentia.academy/articles",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/articles"
    ],
@@ -260,22 +273,19 @@
      "type": "CollectionPage"
     }
    ],
-   "words": 363,
+   "words": 245,
    "hasRootOnly": false,
-   "linkCount": 15,
+   "linkCount": 12,
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 41536,
-   "rawWords": 363,
+   "rawHtmlBytes": 37055,
+   "rawWords": 245,
    "outLinks": [
     "https://fluentia.academy/",
     "https://fluentia.academy/join",
     "https://fluentia.academy/work-english",
     "https://fluentia.academy/articles/%D9%84%D9%8A%D8%B4-%D9%85%D8%A7-%D8%AA%D8%AA%D9%83%D9%84%D9%85-%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
-    "https://fluentia.academy/articles/%D8%AA%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D8%B5%D9%81%D8%B1",
-    "https://fluentia.academy/articles/%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1-%D8%B3%D8%AA%D9%8A%D8%A8",
-    "https://fluentia.academy/articles/%D9%85%D8%B3%D8%AA%D9%88%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9",
     "https://fluentia.academy/articles/%D8%A7%D8%B3%D8%A6%D9%84%D8%A9-%D9%85%D9%82%D8%A7%D8%A8%D9%84%D8%A9-%D8%B9%D9%85%D9%84-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
     "https://fluentia.academy/articles/%D8%A7%D9%8A%D9%85%D9%8A%D9%84-%D8%B1%D8%B3%D9%85%D9%8A-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
     "https://fluentia.academy/articles/%D8%B3%D9%8A%D8%B1%D8%A9-%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
@@ -285,128 +295,38 @@
     "https://fluentia.academy/subscription-policy",
     "https://fluentia.academy/complaints"
    ],
-   "inlinkCount": 22,
+   "inlinkCount": 19,
    "inlinks": [
     "https://fluentia.academy/",
     "https://fluentia.academy/stories",
-    "https://fluentia.academy/journal",
-    "https://fluentia.academy/journal/words-that-betrayed-us",
-    "https://fluentia.academy/journal/first-ten-minutes"
+    "https://fluentia.academy/articles/%D9%84%D9%8A%D8%B4-%D9%85%D8%A7-%D8%AA%D8%AA%D9%83%D9%84%D9%85-%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
+    "https://fluentia.academy/verbs",
+    "https://fluentia.academy/articles/%D8%A7%D8%B3%D8%A6%D9%84%D8%A9-%D9%85%D9%82%D8%A7%D8%A8%D9%84%D8%A9-%D8%B9%D9%85%D9%84-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A"
    ],
    "bots": {
     "Googlebot": {
      "status": 200,
-     "words": 363,
+     "words": 245,
      "challenge": false
     },
     "GPTBot": {
      "status": 200,
-     "words": 363,
+     "words": 245,
      "challenge": false
     },
     "OAI-SearchBot": {
      "status": 200,
-     "words": 363,
+     "words": 245,
      "challenge": false
     },
     "PerplexityBot": {
      "status": 200,
-     "words": 363,
+     "words": 245,
      "challenge": false
     },
     "ClaudeBot": {
      "status": 200,
-     "words": 363,
-     "challenge": false
-    }
-   }
-  },
-  {
-   "url": "https://fluentia.academy/articles/%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1-%D8%B3%D8%AA%D9%8A%D8%A8",
-   "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
-   "chain": [
-    "200 https://fluentia.academy/articles/%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1-%D8%B3%D8%AA%D9%8A%D8%A8"
-   ],
-   "redirectHops": 0,
-   "status": 200,
-   "finalUrl": "https://fluentia.academy/articles/%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1-%D8%B3%D8%AA%D9%8A%D8%A8",
-   "title": "اختبار ستيب STEP: كل ما يلزم معرفته قبل التسجيل | أكاديمية طلاقة",
-   "description": "دليل اختبار ستيب STEP من الصفحة الرسمية لهيئة التقويم: الأقسام ونسبها، الرسوم، النتيجة وصلاحيتها، ما لا تذكره الهيئة عن المدة والدرجات، وخطة استعداد واقعية.",
-   "canonical": "https://fluentia.academy/articles/اختبار-ستيب",
-   "robotsMeta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-   "h1Count": 1,
-   "h1": "اختبار ستيب STEP: كل ما يلزم معرفته قبل التسجيل",
-   "ogImage": "https://fluentia.academy/og/home-v2.png",
-   "ogTitle": "اختبار ستيب STEP: كل ما يلزم معرفته قبل التسجيل",
-   "htmlLang": "ar",
-   "hreflang": [],
-   "jsonld": [
-    {
-     "ok": true,
-     "type": "EducationalOrganization"
-    },
-    {
-     "ok": true,
-     "type": "WebSite"
-    },
-    {
-     "ok": true,
-     "type": "Article"
-    },
-    {
-     "ok": true,
-     "type": "BreadcrumbList"
-    }
-   ],
-   "words": 1163,
-   "hasRootOnly": false,
-   "linkCount": 8,
-   "xRobots": null,
-   "lastModifiedHeader": null,
-   "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 52799,
-   "rawWords": 1163,
-   "outLinks": [
-    "https://fluentia.academy/",
-    "https://fluentia.academy/articles",
-    "https://fluentia.academy/join",
-    "https://fluentia.academy/level-test",
-    "https://fluentia.academy/terms",
-    "https://fluentia.academy/privacy",
-    "https://fluentia.academy/subscription-policy",
-    "https://fluentia.academy/complaints"
-   ],
-   "inlinkCount": 3,
-   "inlinks": [
-    "https://fluentia.academy/articles",
-    "https://fluentia.academy/guide/ielts",
-    "https://fluentia.academy/guide/step"
-   ],
-   "bots": {
-    "Googlebot": {
-     "status": 200,
-     "words": 1163,
-     "challenge": false
-    },
-    "GPTBot": {
-     "status": 200,
-     "words": 1163,
-     "challenge": false
-    },
-    "OAI-SearchBot": {
-     "status": 200,
-     "words": 1163,
-     "challenge": false
-    },
-    "PerplexityBot": {
-     "status": 200,
-     "words": 1163,
-     "challenge": false
-    },
-    "ClaudeBot": {
-     "status": 200,
-     "words": 1163,
+     "words": 245,
      "challenge": false
     }
    }
@@ -414,7 +334,7 @@
   {
    "url": "https://fluentia.academy/articles/%D8%A7%D8%B3%D8%A6%D9%84%D8%A9-%D9%85%D9%82%D8%A7%D8%A8%D9%84%D8%A9-%D8%B9%D9%85%D9%84-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/articles/%D8%A7%D8%B3%D8%A6%D9%84%D8%A9-%D9%85%D9%82%D8%A7%D8%A8%D9%84%D8%A9-%D8%B9%D9%85%D9%84-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A"
    ],
@@ -449,19 +369,20 @@
      "type": "BreadcrumbList"
     }
    ],
-   "words": 2378,
+   "words": 2388,
    "hasRootOnly": false,
-   "linkCount": 8,
+   "linkCount": 9,
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 85208,
-   "rawWords": 2378,
+   "rawHtmlBytes": 85430,
+   "rawWords": 2388,
    "outLinks": [
     "https://fluentia.academy/",
     "https://fluentia.academy/articles",
     "https://fluentia.academy/join",
     "https://fluentia.academy/level-test",
+    "https://fluentia.academy/guide/english-for-job-interviews",
     "https://fluentia.academy/terms",
     "https://fluentia.academy/privacy",
     "https://fluentia.academy/subscription-policy",
@@ -477,27 +398,27 @@
    "bots": {
     "Googlebot": {
      "status": 200,
-     "words": 2378,
+     "words": 2388,
      "challenge": false
     },
     "GPTBot": {
      "status": 200,
-     "words": 2378,
+     "words": 2388,
      "challenge": false
     },
     "OAI-SearchBot": {
      "status": 200,
-     "words": 2378,
+     "words": 2388,
      "challenge": false
     },
     "PerplexityBot": {
      "status": 200,
-     "words": 2378,
+     "words": 2388,
      "challenge": false
     },
     "ClaudeBot": {
      "status": 200,
-     "words": 2378,
+     "words": 2388,
      "challenge": false
     }
    }
@@ -505,7 +426,7 @@
   {
    "url": "https://fluentia.academy/articles/%D8%A7%D9%8A%D9%85%D9%8A%D9%84-%D8%B1%D8%B3%D9%85%D9%8A-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/articles/%D8%A7%D9%8A%D9%85%D9%8A%D9%84-%D8%B1%D8%B3%D9%85%D9%8A-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A"
    ],
@@ -594,98 +515,9 @@
    }
   },
   {
-   "url": "https://fluentia.academy/articles/%D8%AA%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D8%B5%D9%81%D8%B1",
-   "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
-   "chain": [
-    "200 https://fluentia.academy/articles/%D8%AA%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D8%B5%D9%81%D8%B1"
-   ],
-   "redirectHops": 0,
-   "status": 200,
-   "finalUrl": "https://fluentia.academy/articles/%D8%AA%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D8%B5%D9%81%D8%B1",
-   "title": "تعلم اللغة الإنجليزية من الصفر للكبار: خطة واقعية | أكاديمية طلاقة",
-   "description": "خطة واقعية لتعلم اللغة الإنجليزية من الصفر للكبار: من أين تكون البداية، وكم ساعة يحتاج الوصول إلى A2 حسب كامبريدج، وكيف يُبنى أسبوع دراسي يناسب الدوام.",
-   "canonical": "https://fluentia.academy/articles/تعلم-الانجليزية-من-الصفر",
-   "robotsMeta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-   "h1Count": 1,
-   "h1": "تعلم اللغة الإنجليزية من الصفر للكبار: خطة واقعية",
-   "ogImage": "https://fluentia.academy/og/home-v2.png",
-   "ogTitle": "تعلم اللغة الإنجليزية من الصفر للكبار: خطة واقعية",
-   "htmlLang": "ar",
-   "hreflang": [],
-   "jsonld": [
-    {
-     "ok": true,
-     "type": "EducationalOrganization"
-    },
-    {
-     "ok": true,
-     "type": "WebSite"
-    },
-    {
-     "ok": true,
-     "type": "Article"
-    },
-    {
-     "ok": true,
-     "type": "BreadcrumbList"
-    }
-   ],
-   "words": 1193,
-   "hasRootOnly": false,
-   "linkCount": 8,
-   "xRobots": null,
-   "lastModifiedHeader": null,
-   "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 51023,
-   "rawWords": 1193,
-   "outLinks": [
-    "https://fluentia.academy/",
-    "https://fluentia.academy/articles",
-    "https://fluentia.academy/join",
-    "https://fluentia.academy/level-test",
-    "https://fluentia.academy/terms",
-    "https://fluentia.academy/privacy",
-    "https://fluentia.academy/subscription-policy",
-    "https://fluentia.academy/complaints"
-   ],
-   "inlinkCount": 2,
-   "inlinks": [
-    "https://fluentia.academy/articles",
-    "https://fluentia.academy/guide/english-from-zero"
-   ],
-   "bots": {
-    "Googlebot": {
-     "status": 200,
-     "words": 1193,
-     "challenge": false
-    },
-    "GPTBot": {
-     "status": 200,
-     "words": 1193,
-     "challenge": false
-    },
-    "OAI-SearchBot": {
-     "status": 200,
-     "words": 1193,
-     "challenge": false
-    },
-    "PerplexityBot": {
-     "status": 200,
-     "words": 1193,
-     "challenge": false
-    },
-    "ClaudeBot": {
-     "status": 200,
-     "words": 1193,
-     "challenge": false
-    }
-   }
-  },
-  {
    "url": "https://fluentia.academy/articles/%D8%AC%D9%85%D9%84-%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/articles/%D8%AC%D9%85%D9%84-%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D9%85%D9%84"
    ],
@@ -777,7 +609,7 @@
   {
    "url": "https://fluentia.academy/articles/%D8%B3%D9%8A%D8%B1%D8%A9-%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/articles/%D8%B3%D9%8A%D8%B1%D8%A9-%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A"
    ],
@@ -867,7 +699,7 @@
   {
    "url": "https://fluentia.academy/articles/%D9%84%D9%8A%D8%B4-%D9%85%D8%A7-%D8%AA%D8%AA%D9%83%D9%84%D9%85-%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/articles/%D9%84%D9%8A%D8%B4-%D9%85%D8%A7-%D8%AA%D8%AA%D9%83%D9%84%D9%85-%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A"
    ],
@@ -954,98 +786,9 @@
    }
   },
   {
-   "url": "https://fluentia.academy/articles/%D9%85%D8%B3%D8%AA%D9%88%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9",
-   "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
-   "chain": [
-    "200 https://fluentia.academy/articles/%D9%85%D8%B3%D8%AA%D9%88%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9"
-   ],
-   "redirectHops": 0,
-   "status": 200,
-   "finalUrl": "https://fluentia.academy/articles/%D9%85%D8%B3%D8%AA%D9%88%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9",
-   "title": "مستويات اللغة الإنجليزية A1 إلى C2: وش يعني مستواك فعلياً؟ | أكاديمية طلاقة",
-   "description": "مستويات اللغة الإنجليزية من A1 إلى C2 بأمثلة من العمل والسفر: ماذا يعني كل مستوى، وكم ساعة يحتاج الانتقال بينها حسب كامبريدج، وكيف يُقدَّر المستوى باختبار.",
-   "canonical": "https://fluentia.academy/articles/مستويات-اللغة-الانجليزية",
-   "robotsMeta": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
-   "h1Count": 1,
-   "h1": "مستويات اللغة الإنجليزية A1 إلى C2: وش يعني مستواك فعلياً؟",
-   "ogImage": "https://fluentia.academy/og/home-v2.png",
-   "ogTitle": "مستويات اللغة الإنجليزية A1 إلى C2: وش يعني مستواك فعلياً؟",
-   "htmlLang": "ar",
-   "hreflang": [],
-   "jsonld": [
-    {
-     "ok": true,
-     "type": "EducationalOrganization"
-    },
-    {
-     "ok": true,
-     "type": "WebSite"
-    },
-    {
-     "ok": true,
-     "type": "Article"
-    },
-    {
-     "ok": true,
-     "type": "BreadcrumbList"
-    }
-   ],
-   "words": 1169,
-   "hasRootOnly": false,
-   "linkCount": 8,
-   "xRobots": null,
-   "lastModifiedHeader": null,
-   "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 45482,
-   "rawWords": 1169,
-   "outLinks": [
-    "https://fluentia.academy/",
-    "https://fluentia.academy/articles",
-    "https://fluentia.academy/join",
-    "https://fluentia.academy/level-test",
-    "https://fluentia.academy/terms",
-    "https://fluentia.academy/privacy",
-    "https://fluentia.academy/subscription-policy",
-    "https://fluentia.academy/complaints"
-   ],
-   "inlinkCount": 2,
-   "inlinks": [
-    "https://fluentia.academy/articles",
-    "https://fluentia.academy/guide/cefr-levels"
-   ],
-   "bots": {
-    "Googlebot": {
-     "status": 200,
-     "words": 1169,
-     "challenge": false
-    },
-    "GPTBot": {
-     "status": 200,
-     "words": 1169,
-     "challenge": false
-    },
-    "OAI-SearchBot": {
-     "status": 200,
-     "words": 1169,
-     "challenge": false
-    },
-    "PerplexityBot": {
-     "status": 200,
-     "words": 1169,
-     "challenge": false
-    },
-    "ClaudeBot": {
-     "status": 200,
-     "words": 1169,
-     "challenge": false
-    }
-   }
-  },
-  {
    "url": "https://fluentia.academy/careers",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-11",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/careers"
    ],
@@ -1063,7 +806,7 @@
    "htmlLang": "ar",
    "hreflang": [
     {
-     "lang": "ar",
+     "lang": "ar-SA",
      "href": "https://fluentia.academy/careers"
     },
     {
@@ -1091,7 +834,7 @@
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 68988,
+   "rawHtmlBytes": 68991,
    "rawWords": 199,
    "outLinks": [
     "https://fluentia.academy/",
@@ -1104,10 +847,10 @@
    "inlinkCount": 11,
    "inlinks": [
     "https://fluentia.academy/",
-    "https://fluentia.academy/private",
     "https://fluentia.academy/stories",
-    "https://fluentia.academy/journal",
-    "https://fluentia.academy/journal/words-that-betrayed-us"
+    "https://fluentia.academy/private",
+    "https://fluentia.academy/en/careers",
+    "https://fluentia.academy/journal"
    ],
    "bots": {
     "Googlebot": {
@@ -1140,7 +883,7 @@
   {
    "url": "https://fluentia.academy/complaints",
    "inSitemap": true,
-   "lastmodSitemap": "2026-12-04",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/complaints"
    ],
@@ -1183,13 +926,13 @@
     "https://fluentia.academy/privacy",
     "https://fluentia.academy/complaints"
    ],
-   "inlinkCount": 68,
+   "inlinkCount": 65,
    "inlinks": [
     "https://fluentia.academy/",
-    "https://fluentia.academy/join",
     "https://fluentia.academy/meeting",
-    "https://fluentia.academy/private",
-    "https://fluentia.academy/stories"
+    "https://fluentia.academy/join",
+    "https://fluentia.academy/stories",
+    "https://fluentia.academy/private"
    ],
    "bots": {
     "Googlebot": {
@@ -1222,7 +965,7 @@
   {
    "url": "https://fluentia.academy/en/about",
    "inSitemap": true,
-   "lastmodSitemap": "2026-12-04",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/en/about"
    ],
@@ -1245,11 +988,11 @@
     },
     {
      "lang": "ar-SA",
-     "href": "https://fluentia.academy/guide/about"
+     "href": "https://fluentia.academy/about"
     },
     {
      "lang": "x-default",
-     "href": "https://fluentia.academy/guide/about"
+     "href": "https://fluentia.academy/about"
     }
    ],
    "jsonld": [
@@ -1270,14 +1013,14 @@
      "type": "FAQPage"
     }
    ],
-   "words": 1650,
+   "words": 1653,
    "hasRootOnly": false,
    "linkCount": 23,
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 41444,
-   "rawWords": 1650,
+   "rawHtmlBytes": 41456,
+   "rawWords": 1653,
    "outLinks": [
     "https://fluentia.academy/",
     "https://fluentia.academy/guide/",
@@ -1305,32 +1048,32 @@
     "https://fluentia.academy/guide/about",
     "https://fluentia.academy/guide/",
     "https://fluentia.academy/guide/pricing",
-    "https://fluentia.academy/guide/how-it-works"
+    "https://fluentia.academy/guide/faq"
    ],
    "bots": {
     "Googlebot": {
      "status": 200,
-     "words": 1650,
+     "words": 1653,
      "challenge": false
     },
     "GPTBot": {
      "status": 200,
-     "words": 1650,
+     "words": 1653,
      "challenge": false
     },
     "OAI-SearchBot": {
      "status": 200,
-     "words": 1650,
+     "words": 1653,
      "challenge": false
     },
     "PerplexityBot": {
      "status": 200,
-     "words": 1650,
+     "words": 1653,
      "challenge": false
     },
     "ClaudeBot": {
      "status": 200,
-     "words": 1650,
+     "words": 1653,
      "challenge": false
     }
    }
@@ -1338,7 +1081,7 @@
   {
    "url": "https://fluentia.academy/en/careers",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-17",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/en/careers"
    ],
@@ -1356,7 +1099,7 @@
    "htmlLang": "en",
    "hreflang": [
     {
-     "lang": "ar",
+     "lang": "ar-SA",
      "href": "https://fluentia.academy/careers"
     },
     {
@@ -1384,7 +1127,7 @@
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 69254,
+   "rawHtmlBytes": 69257,
    "rawWords": 225,
    "outLinks": [
     "https://fluentia.academy/",
@@ -1429,7 +1172,7 @@
   {
    "url": "https://fluentia.academy/guide/",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/"
    ],
@@ -1469,14 +1212,14 @@
      "type": "BreadcrumbList"
     }
    ],
-   "words": 882,
+   "words": 883,
    "hasRootOnly": false,
    "linkCount": 39,
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 35270,
-   "rawWords": 882,
+   "rawHtmlBytes": 35275,
+   "rawWords": 883,
    "outLinks": [
     "https://fluentia.academy/",
     "https://fluentia.academy/private",
@@ -1518,34 +1261,34 @@
    "inlinks": [
     "https://fluentia.academy/",
     "https://fluentia.academy/stories",
-    "https://fluentia.academy/journal",
-    "https://fluentia.academy/journal/words-that-betrayed-us",
-    "https://fluentia.academy/journal/first-ten-minutes"
+    "https://fluentia.academy/guide/about",
+    "https://fluentia.academy/guide/",
+    "https://fluentia.academy/guide/pricing"
    ],
    "bots": {
     "Googlebot": {
      "status": 200,
-     "words": 882,
+     "words": 883,
      "challenge": false
     },
     "GPTBot": {
      "status": 200,
-     "words": 882,
+     "words": 883,
      "challenge": false
     },
     "OAI-SearchBot": {
      "status": 200,
-     "words": 882,
+     "words": 883,
      "challenge": false
     },
     "PerplexityBot": {
      "status": 200,
-     "words": 882,
+     "words": 883,
      "challenge": false
     },
     "ClaudeBot": {
      "status": 200,
-     "words": 882,
+     "words": 883,
      "challenge": false
     }
    }
@@ -1553,7 +1296,7 @@
   {
    "url": "https://fluentia.academy/guide/about",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/about"
    ],
@@ -1573,10 +1316,6 @@
     {
      "lang": "ar-SA",
      "href": "https://fluentia.academy/guide/about"
-    },
-    {
-     "lang": "en",
-     "href": "https://fluentia.academy/en/about"
     },
     {
      "lang": "x-default",
@@ -1601,14 +1340,14 @@
      "type": "FAQPage"
     }
    ],
-   "words": 1245,
+   "words": 1249,
    "hasRootOnly": false,
    "linkCount": 25,
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 39217,
-   "rawWords": 1245,
+   "rawHtmlBytes": 39164,
+   "rawWords": 1249,
    "outLinks": [
     "https://fluentia.academy/",
     "https://fluentia.academy/guide/",
@@ -1638,32 +1377,32 @@
     "https://fluentia.academy/guide/about",
     "https://fluentia.academy/guide/",
     "https://fluentia.academy/guide/pricing",
-    "https://fluentia.academy/guide/how-it-works"
+    "https://fluentia.academy/guide/faq"
    ],
    "bots": {
     "Googlebot": {
      "status": 200,
-     "words": 1245,
+     "words": 1249,
      "challenge": false
     },
     "GPTBot": {
      "status": 200,
-     "words": 1245,
+     "words": 1249,
      "challenge": false
     },
     "OAI-SearchBot": {
      "status": 200,
-     "words": 1245,
+     "words": 1249,
      "challenge": false
     },
     "PerplexityBot": {
      "status": 200,
-     "words": 1245,
+     "words": 1249,
      "challenge": false
     },
     "ClaudeBot": {
      "status": 200,
-     "words": 1245,
+     "words": 1249,
      "challenge": false
     }
    }
@@ -1671,7 +1410,7 @@
   {
    "url": "https://fluentia.academy/guide/apps-vs-tutor-vs-academy",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/apps-vs-tutor-vs-academy"
    ],
@@ -1782,7 +1521,7 @@
   {
    "url": "https://fluentia.academy/guide/cefr-levels",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/cefr-levels"
    ],
@@ -1826,18 +1565,17 @@
      "type": "FAQPage"
     }
    ],
-   "words": 1325,
+   "words": 1679,
    "hasRootOnly": false,
-   "linkCount": 26,
+   "linkCount": 25,
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 39006,
-   "rawWords": 1325,
+   "rawHtmlBytes": 41239,
+   "rawWords": 1679,
    "outLinks": [
     "https://fluentia.academy/",
     "https://fluentia.academy/guide/",
-    "https://fluentia.academy/articles/%D9%85%D8%B3%D8%AA%D9%88%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9",
     "https://fluentia.academy/guide/how-long-to-learn-english",
     "https://fluentia.academy/guide/ielts",
     "https://fluentia.academy/level-test",
@@ -1869,27 +1607,27 @@
    "bots": {
     "Googlebot": {
      "status": 200,
-     "words": 1325,
+     "words": 1679,
      "challenge": false
     },
     "GPTBot": {
      "status": 200,
-     "words": 1325,
+     "words": 1679,
      "challenge": false
     },
     "OAI-SearchBot": {
      "status": 200,
-     "words": 1325,
+     "words": 1679,
      "challenge": false
     },
     "PerplexityBot": {
      "status": 200,
-     "words": 1325,
+     "words": 1679,
      "challenge": false
     },
     "ClaudeBot": {
      "status": 200,
-     "words": 1325,
+     "words": 1679,
      "challenge": false
     }
    }
@@ -1897,7 +1635,7 @@
   {
    "url": "https://fluentia.academy/guide/common-mistakes-arabic-speakers",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/common-mistakes-arabic-speakers"
    ],
@@ -2011,21 +1749,21 @@
   {
    "url": "https://fluentia.academy/guide/english-for-job-interviews",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/english-for-job-interviews"
    ],
    "redirectHops": 0,
    "status": 200,
    "finalUrl": "https://fluentia.academy/guide/english-for-job-interviews",
-   "title": "الإنجليزي لمقابلات العمل: أسئلة وعبارات | دليل طلاقة",
-   "description": "أسئلة مقابلات العمل الشائعة بالإنجليزي وما تقيسه فعلاً، وطريقة STAR للإجابة بأربع خطوات، وعبارات جاهزة مترجمة، وأخطاء متكررة عند متحدثي العربية.",
+   "title": "التحضير لمقابلة العمل بالإنجليزي: STAR وعبارات | دليل طلاقة",
+   "description": "كيف تتحضّر لمقابلة عمل بالإنجليزي: ما تقيسه الأسئلة الشائعة فعلاً، وطريقة STAR للإجابة بأربع خطوات، وعبارات جاهزة مترجمة، وأخطاء متكررة عند متحدثي العربية.",
    "canonical": "https://fluentia.academy/guide/english-for-job-interviews",
    "robotsMeta": "index, follow, max-image-preview:large, max-snippet:-1",
    "h1Count": 1,
-   "h1": "الإنجليزي لمقابلات العمل: أسئلة شائعة وعبارات جاهزة",
+   "h1": "التحضير لمقابلة العمل بالإنجليزي: خطة STAR وعبارات جاهزة",
    "ogImage": "https://fluentia.academy/og/guide-v2.png",
-   "ogTitle": "الإنجليزي لمقابلات العمل: أسئلة شائعة وعبارات جاهزة",
+   "ogTitle": "التحضير لمقابلة العمل بالإنجليزي: خطة STAR وعبارات جاهزة",
    "htmlLang": "ar",
    "hreflang": [
     {
@@ -2055,14 +1793,14 @@
      "type": "FAQPage"
     }
    ],
-   "words": 1805,
+   "words": 1819,
    "hasRootOnly": false,
    "linkCount": 25,
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 43107,
-   "rawWords": 1805,
+   "rawHtmlBytes": 43266,
+   "rawWords": 1819,
    "outLinks": [
     "https://fluentia.academy/",
     "https://fluentia.academy/guide/",
@@ -2086,38 +1824,38 @@
     "https://fluentia.academy/subscription-policy",
     "https://fluentia.academy/complaints"
    ],
-   "inlinkCount": 6,
+   "inlinkCount": 7,
    "inlinks": [
+    "https://fluentia.academy/articles/%D8%A7%D8%B3%D8%A6%D9%84%D8%A9-%D9%85%D9%82%D8%A7%D8%A8%D9%84%D8%A9-%D8%B9%D9%85%D9%84-%D8%A8%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
     "https://fluentia.academy/guide/",
     "https://fluentia.academy/guide/faq",
     "https://fluentia.academy/guide/english-for-work",
-    "https://fluentia.academy/guide/private-english-lessons-online",
-    "https://fluentia.academy/guide/online-english-saudi-arabia"
+    "https://fluentia.academy/guide/private-english-lessons-online"
    ],
    "bots": {
     "Googlebot": {
      "status": 200,
-     "words": 1805,
+     "words": 1819,
      "challenge": false
     },
     "GPTBot": {
      "status": 200,
-     "words": 1805,
+     "words": 1819,
      "challenge": false
     },
     "OAI-SearchBot": {
      "status": 200,
-     "words": 1805,
+     "words": 1819,
      "challenge": false
     },
     "PerplexityBot": {
      "status": 200,
-     "words": 1805,
+     "words": 1819,
      "challenge": false
     },
     "ClaudeBot": {
      "status": 200,
-     "words": 1805,
+     "words": 1819,
      "challenge": false
     }
    }
@@ -2125,7 +1863,7 @@
   {
    "url": "https://fluentia.academy/guide/english-for-work",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/english-for-work"
    ],
@@ -2169,14 +1907,14 @@
      "type": "FAQPage"
     }
    ],
-   "words": 1345,
+   "words": 1346,
    "hasRootOnly": false,
    "linkCount": 28,
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 39947,
-   "rawWords": 1345,
+   "rawHtmlBytes": 39952,
+   "rawWords": 1346,
    "outLinks": [
     "https://fluentia.academy/",
     "https://fluentia.academy/guide/",
@@ -2214,27 +1952,27 @@
    "bots": {
     "Googlebot": {
      "status": 200,
-     "words": 1345,
+     "words": 1346,
      "challenge": false
     },
     "GPTBot": {
      "status": 200,
-     "words": 1345,
+     "words": 1346,
      "challenge": false
     },
     "OAI-SearchBot": {
      "status": 200,
-     "words": 1345,
+     "words": 1346,
      "challenge": false
     },
     "PerplexityBot": {
      "status": 200,
-     "words": 1345,
+     "words": 1346,
      "challenge": false
     },
     "ClaudeBot": {
      "status": 200,
-     "words": 1345,
+     "words": 1346,
      "challenge": false
     }
    }
@@ -2242,7 +1980,7 @@
   {
    "url": "https://fluentia.academy/guide/english-from-zero",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/english-from-zero"
    ],
@@ -2290,19 +2028,18 @@
      "type": "HowTo"
     }
    ],
-   "words": 1206,
+   "words": 1384,
    "hasRootOnly": false,
-   "linkCount": 24,
+   "linkCount": 23,
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 39524,
-   "rawWords": 1206,
+   "rawHtmlBytes": 40735,
+   "rawWords": 1384,
    "outLinks": [
     "https://fluentia.academy/",
     "https://fluentia.academy/guide/",
     "https://fluentia.academy/guide/cefr-levels",
-    "https://fluentia.academy/articles/%D8%AA%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D8%B5%D9%81%D8%B1",
     "https://fluentia.academy/level-test",
     "https://fluentia.academy/guide/how-long-to-learn-english",
     "https://fluentia.academy/guide/pricing",
@@ -2331,27 +2068,27 @@
    "bots": {
     "Googlebot": {
      "status": 200,
-     "words": 1206,
+     "words": 1384,
      "challenge": false
     },
     "GPTBot": {
      "status": 200,
-     "words": 1206,
+     "words": 1384,
      "challenge": false
     },
     "OAI-SearchBot": {
      "status": 200,
-     "words": 1206,
+     "words": 1384,
      "challenge": false
     },
     "PerplexityBot": {
      "status": 200,
-     "words": 1206,
+     "words": 1384,
      "challenge": false
     },
     "ClaudeBot": {
      "status": 200,
-     "words": 1206,
+     "words": 1384,
      "challenge": false
     }
    }
@@ -2359,7 +2096,7 @@
   {
    "url": "https://fluentia.academy/guide/faq",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/faq"
    ],
@@ -2403,14 +2140,14 @@
      "type": "FAQPage"
     }
    ],
-   "words": 1912,
+   "words": 1914,
    "hasRootOnly": false,
    "linkCount": 31,
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 54092,
-   "rawWords": 1912,
+   "rawHtmlBytes": 54100,
+   "rawWords": 1914,
    "outLinks": [
     "https://fluentia.academy/",
     "https://fluentia.academy/guide/",
@@ -2445,32 +2182,32 @@
     "https://fluentia.academy/guide/about",
     "https://fluentia.academy/guide/",
     "https://fluentia.academy/guide/pricing",
-    "https://fluentia.academy/guide/how-it-works"
+    "https://fluentia.academy/guide/faq"
    ],
    "bots": {
     "Googlebot": {
      "status": 200,
-     "words": 1912,
+     "words": 1914,
      "challenge": false
     },
     "GPTBot": {
      "status": 200,
-     "words": 1912,
+     "words": 1914,
      "challenge": false
     },
     "OAI-SearchBot": {
      "status": 200,
-     "words": 1912,
+     "words": 1914,
      "challenge": false
     },
     "PerplexityBot": {
      "status": 200,
-     "words": 1912,
+     "words": 1914,
      "challenge": false
     },
     "ClaudeBot": {
      "status": 200,
-     "words": 1912,
+     "words": 1914,
      "challenge": false
     }
    }
@@ -2478,7 +2215,7 @@
   {
    "url": "https://fluentia.academy/guide/group-vs-private",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/group-vs-private"
    ],
@@ -2589,7 +2326,7 @@
   {
    "url": "https://fluentia.academy/guide/how-it-works",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/how-it-works"
    ],
@@ -2637,14 +2374,14 @@
      "type": "HowTo"
     }
    ],
-   "words": 996,
+   "words": 1000,
    "hasRootOnly": false,
    "linkCount": 22,
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 37676,
-   "rawWords": 996,
+   "rawHtmlBytes": 37728,
+   "rawWords": 1000,
    "outLinks": [
     "https://fluentia.academy/",
     "https://fluentia.academy/guide/",
@@ -2671,32 +2408,32 @@
     "https://fluentia.academy/guide/about",
     "https://fluentia.academy/guide/",
     "https://fluentia.academy/guide/pricing",
-    "https://fluentia.academy/guide/how-it-works"
+    "https://fluentia.academy/guide/faq"
    ],
    "bots": {
     "Googlebot": {
      "status": 200,
-     "words": 996,
+     "words": 1000,
      "challenge": false
     },
     "GPTBot": {
      "status": 200,
-     "words": 996,
+     "words": 1000,
      "challenge": false
     },
     "OAI-SearchBot": {
      "status": 200,
-     "words": 996,
+     "words": 1000,
      "challenge": false
     },
     "PerplexityBot": {
      "status": 200,
-     "words": 996,
+     "words": 1000,
      "challenge": false
     },
     "ClaudeBot": {
      "status": 200,
-     "words": 996,
+     "words": 1000,
      "challenge": false
     }
    }
@@ -2704,7 +2441,7 @@
   {
    "url": "https://fluentia.academy/guide/how-long-to-learn-english",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/how-long-to-learn-english"
    ],
@@ -2817,7 +2554,7 @@
   {
    "url": "https://fluentia.academy/guide/how-to-choose-online-english-academy",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/how-to-choose-online-english-academy"
    ],
@@ -2930,7 +2667,7 @@
   {
    "url": "https://fluentia.academy/guide/ielts",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/ielts"
    ],
@@ -2938,7 +2675,7 @@
    "status": 200,
    "finalUrl": "https://fluentia.academy/guide/ielts",
    "title": "التحضير لاختبار IELTS أونلاين | أكاديمية طلاقة",
-   "description": "IELTS في أكاديمية طلاقة هدف يُختار عند التسجيل، وتُحدَّد خطته عند تواصل فريقنا معك، وفي التدريب الفردي 2,000 ر.س شهرياً يُبنى المنهج حول الهدف.",
+   "description": "التحضير لـ IELTS في أكاديمية طلاقة ضمن باقتي التدريب الفردي فقط (2,000 و3,000 ر.س شهرياً) ويُبنى المنهج حول هدفك، وباقات المجموعات لا تشمله.",
    "canonical": "https://fluentia.academy/guide/ielts",
    "robotsMeta": "index, follow, max-image-preview:large, max-snippet:-1",
    "h1Count": 1,
@@ -2974,14 +2711,14 @@
      "type": "FAQPage"
     }
    ],
-   "words": 1183,
+   "words": 1201,
    "hasRootOnly": false,
-   "linkCount": 25,
+   "linkCount": 24,
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 37721,
-   "rawWords": 1183,
+   "rawHtmlBytes": 37757,
+   "rawWords": 1201,
    "outLinks": [
     "https://fluentia.academy/",
     "https://fluentia.academy/guide/",
@@ -2990,11 +2727,10 @@
     "https://fluentia.academy/private",
     "https://fluentia.academy/guide/how-it-works",
     "https://fluentia.academy/guide/pricing",
-    "https://fluentia.academy/articles/%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1-%D8%B3%D8%AA%D9%8A%D8%A8",
+    "https://fluentia.academy/guide/step",
     "https://fluentia.academy/join",
     "https://fluentia.academy/level-test",
     "https://fluentia.academy/guide/private-training",
-    "https://fluentia.academy/guide/step",
     "https://fluentia.academy/guide/about",
     "https://fluentia.academy/guide/faq",
     "https://fluentia.academy/en/about",
@@ -3016,27 +2752,27 @@
    "bots": {
     "Googlebot": {
      "status": 200,
-     "words": 1183,
+     "words": 1201,
      "challenge": false
     },
     "GPTBot": {
      "status": 200,
-     "words": 1183,
+     "words": 1201,
      "challenge": false
     },
     "OAI-SearchBot": {
      "status": 200,
-     "words": 1183,
+     "words": 1201,
      "challenge": false
     },
     "PerplexityBot": {
      "status": 200,
-     "words": 1183,
+     "words": 1201,
      "challenge": false
     },
     "ClaudeBot": {
      "status": 200,
-     "words": 1183,
+     "words": 1201,
      "challenge": false
     }
    }
@@ -3044,7 +2780,7 @@
   {
    "url": "https://fluentia.academy/guide/irregular-verbs",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/irregular-verbs"
    ],
@@ -3159,7 +2895,7 @@
   {
    "url": "https://fluentia.academy/guide/is-fluentia-legit",
    "inSitemap": true,
-   "lastmodSitemap": "2026-12-04",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/is-fluentia-legit"
    ],
@@ -3269,7 +3005,7 @@
   {
    "url": "https://fluentia.academy/guide/online-english-saudi-arabia",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/online-english-saudi-arabia"
    ],
@@ -3391,7 +3127,7 @@
   {
    "url": "https://fluentia.academy/guide/pricing",
    "inSitemap": true,
-   "lastmodSitemap": "2026-12-04",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/pricing"
    ],
@@ -3489,7 +3225,7 @@
     "https://fluentia.academy/guide/about",
     "https://fluentia.academy/guide/",
     "https://fluentia.academy/guide/pricing",
-    "https://fluentia.academy/guide/how-it-works"
+    "https://fluentia.academy/guide/faq"
    ],
    "bots": {
     "Googlebot": {
@@ -3522,7 +3258,7 @@
   {
    "url": "https://fluentia.academy/guide/private-english-lessons-online",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/private-english-lessons-online"
    ],
@@ -3635,7 +3371,7 @@
   {
    "url": "https://fluentia.academy/guide/private-training",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/private-training"
    ],
@@ -3715,7 +3451,7 @@
     "https://fluentia.academy/guide/about",
     "https://fluentia.academy/guide/",
     "https://fluentia.academy/guide/pricing",
-    "https://fluentia.academy/guide/how-it-works"
+    "https://fluentia.academy/guide/faq"
    ],
    "bots": {
     "Googlebot": {
@@ -3748,7 +3484,7 @@
   {
    "url": "https://fluentia.academy/guide/speaking-fluency",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/speaking-fluency"
    ],
@@ -3861,7 +3597,7 @@
   {
    "url": "https://fluentia.academy/guide/step",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/step"
    ],
@@ -3905,18 +3641,17 @@
      "type": "FAQPage"
     }
    ],
-   "words": 1755,
+   "words": 1822,
    "hasRootOnly": false,
-   "linkCount": 25,
+   "linkCount": 24,
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 41925,
-   "rawWords": 1755,
+   "rawHtmlBytes": 42325,
+   "rawWords": 1822,
    "outLinks": [
     "https://fluentia.academy/",
     "https://fluentia.academy/guide/",
-    "https://fluentia.academy/articles/%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1-%D8%B3%D8%AA%D9%8A%D8%A8",
     "https://fluentia.academy/level-test",
     "https://fluentia.academy/guide/cefr-levels",
     "https://fluentia.academy/guide/how-it-works",
@@ -3945,27 +3680,27 @@
    "bots": {
     "Googlebot": {
      "status": 200,
-     "words": 1755,
+     "words": 1822,
      "challenge": false
     },
     "GPTBot": {
      "status": 200,
-     "words": 1755,
+     "words": 1822,
      "challenge": false
     },
     "OAI-SearchBot": {
      "status": 200,
-     "words": 1755,
+     "words": 1822,
      "challenge": false
     },
     "PerplexityBot": {
      "status": 200,
-     "words": 1755,
+     "words": 1822,
      "challenge": false
     },
     "ClaudeBot": {
      "status": 200,
-     "words": 1755,
+     "words": 1822,
      "challenge": false
     }
    }
@@ -3973,7 +3708,7 @@
   {
    "url": "https://fluentia.academy/guide/workplace-english-phrases",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/guide/workplace-english-phrases"
    ],
@@ -4017,14 +3752,14 @@
      "type": "FAQPage"
     }
    ],
-   "words": 1629,
+   "words": 1630,
    "hasRootOnly": false,
    "linkCount": 26,
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 42440,
-   "rawWords": 1629,
+   "rawHtmlBytes": 42445,
+   "rawWords": 1630,
    "outLinks": [
     "https://fluentia.academy/",
     "https://fluentia.academy/guide/",
@@ -4060,27 +3795,27 @@
    "bots": {
     "Googlebot": {
      "status": 200,
-     "words": 1629,
+     "words": 1630,
      "challenge": false
     },
     "GPTBot": {
      "status": 200,
-     "words": 1629,
+     "words": 1630,
      "challenge": false
     },
     "OAI-SearchBot": {
      "status": 200,
-     "words": 1629,
+     "words": 1630,
      "challenge": false
     },
     "PerplexityBot": {
      "status": 200,
-     "words": 1629,
+     "words": 1630,
      "challenge": false
     },
     "ClaudeBot": {
      "status": 200,
-     "words": 1629,
+     "words": 1630,
      "challenge": false
     }
    }
@@ -4088,7 +3823,7 @@
   {
    "url": "https://fluentia.academy/join",
    "inSitemap": true,
-   "lastmodSitemap": "2026-12-04",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/join"
    ],
@@ -4131,13 +3866,13 @@
     "https://fluentia.academy/subscription-policy",
     "https://fluentia.academy/complaints"
    ],
-   "inlinkCount": 60,
+   "inlinkCount": 57,
    "inlinks": [
     "https://fluentia.academy/",
     "https://fluentia.academy/meeting",
-    "https://fluentia.academy/private",
     "https://fluentia.academy/stories",
-    "https://fluentia.academy/journal"
+    "https://fluentia.academy/private",
+    "https://fluentia.academy/about"
    ],
    "bots": {
     "Googlebot": {
@@ -4170,7 +3905,7 @@
   {
    "url": "https://fluentia.academy/journal",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-12",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/journal"
    ],
@@ -4236,8 +3971,8 @@
     "https://fluentia.academy/",
     "https://fluentia.academy/stories",
     "https://fluentia.academy/journal",
-    "https://fluentia.academy/journal/words-that-betrayed-us",
-    "https://fluentia.academy/journal/first-ten-minutes"
+    "https://fluentia.academy/journal/first-ten-minutes",
+    "https://fluentia.academy/journal/words-that-betrayed-us"
    ],
    "bots": {
     "Googlebot": {
@@ -4270,7 +4005,7 @@
   {
    "url": "https://fluentia.academy/journal/accent-is-not-the-problem",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-12",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/journal/accent-is-not-the-problem"
    ],
@@ -4311,7 +4046,7 @@
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 173832,
+   "rawHtmlBytes": 173941,
    "rawWords": 1596,
    "outLinks": [
     "https://fluentia.academy/",
@@ -4367,7 +4102,7 @@
   {
    "url": "https://fluentia.academy/journal/adults-learn-differently",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-12",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/journal/adults-learn-differently"
    ],
@@ -4408,7 +4143,7 @@
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 167463,
+   "rawHtmlBytes": 167572,
    "rawWords": 1586,
    "outLinks": [
     "https://fluentia.academy/",
@@ -4463,7 +4198,7 @@
   {
    "url": "https://fluentia.academy/journal/fear-of-mistakes",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-12",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/journal/fear-of-mistakes"
    ],
@@ -4504,7 +4239,7 @@
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 189434,
+   "rawHtmlBytes": 189543,
    "rawWords": 1561,
    "outLinks": [
     "https://fluentia.academy/",
@@ -4527,8 +4262,8 @@
    "inlinkCount": 3,
    "inlinks": [
     "https://fluentia.academy/journal",
-    "https://fluentia.academy/journal/accent-is-not-the-problem",
-    "https://fluentia.academy/journal/understand-but-cant-speak"
+    "https://fluentia.academy/journal/understand-but-cant-speak",
+    "https://fluentia.academy/journal/accent-is-not-the-problem"
    ],
    "bots": {
     "Googlebot": {
@@ -4561,7 +4296,7 @@
   {
    "url": "https://fluentia.academy/journal/first-ten-minutes",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-12",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/journal/first-ten-minutes"
    ],
@@ -4602,7 +4337,7 @@
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 175523,
+   "rawHtmlBytes": 175632,
    "rawWords": 1546,
    "outLinks": [
     "https://fluentia.academy/",
@@ -4626,8 +4361,8 @@
    "inlinks": [
     "https://fluentia.academy/journal",
     "https://fluentia.academy/journal/words-that-betrayed-us",
-    "https://fluentia.academy/journal/accent-is-not-the-problem",
-    "https://fluentia.academy/journal/understand-but-cant-speak"
+    "https://fluentia.academy/journal/understand-but-cant-speak",
+    "https://fluentia.academy/journal/accent-is-not-the-problem"
    ],
    "bots": {
     "Googlebot": {
@@ -4660,7 +4395,7 @@
   {
    "url": "https://fluentia.academy/journal/understand-but-cant-speak",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-12",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/journal/understand-but-cant-speak"
    ],
@@ -4701,7 +4436,7 @@
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 169597,
+   "rawHtmlBytes": 169706,
    "rawWords": 1605,
    "outLinks": [
     "https://fluentia.academy/",
@@ -4724,10 +4459,10 @@
    "inlinkCount": 5,
    "inlinks": [
     "https://fluentia.academy/journal",
-    "https://fluentia.academy/journal/words-that-betrayed-us",
     "https://fluentia.academy/journal/first-ten-minutes",
-    "https://fluentia.academy/journal/adults-learn-differently",
-    "https://fluentia.academy/journal/fear-of-mistakes"
+    "https://fluentia.academy/journal/words-that-betrayed-us",
+    "https://fluentia.academy/journal/fear-of-mistakes",
+    "https://fluentia.academy/journal/adults-learn-differently"
    ],
    "bots": {
     "Googlebot": {
@@ -4760,7 +4495,7 @@
   {
    "url": "https://fluentia.academy/journal/words-that-betrayed-us",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-12",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/journal/words-that-betrayed-us"
    ],
@@ -4801,7 +4536,7 @@
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 172350,
+   "rawHtmlBytes": 172459,
    "rawWords": 1649,
    "outLinks": [
     "https://fluentia.academy/",
@@ -4858,7 +4593,7 @@
   {
    "url": "https://fluentia.academy/level-test",
    "inSitemap": true,
-   "lastmodSitemap": "2026-09-13",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/level-test"
    ],
@@ -4904,13 +4639,13 @@
     "https://fluentia.academy/subscription-policy",
     "https://fluentia.academy/complaints"
    ],
-   "inlinkCount": 46,
+   "inlinkCount": 43,
    "inlinks": [
     "https://fluentia.academy/",
     "https://fluentia.academy/articles/%D9%84%D9%8A%D8%B4-%D9%85%D8%A7-%D8%AA%D8%AA%D9%83%D9%84%D9%85-%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A",
-    "https://fluentia.academy/articles/%D9%85%D8%B3%D8%AA%D9%88%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9",
-    "https://fluentia.academy/articles/%D8%AA%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D8%B5%D9%81%D8%B1",
-    "https://fluentia.academy/articles/%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1-%D8%B3%D8%AA%D9%8A%D8%A8"
+    "https://fluentia.academy/verbs",
+    "https://fluentia.academy/work-english",
+    "https://fluentia.academy/work-english/medical"
    ],
    "bots": {
     "Googlebot": {
@@ -4943,7 +4678,7 @@
   {
    "url": "https://fluentia.academy/mac/",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-17",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/mac/"
    ],
@@ -4952,7 +4687,7 @@
    "finalUrl": "https://fluentia.academy/mac/",
    "title": "طلاقة لأجهزة الماك — تحميل التطبيق",
    "description": "تطبيق طلاقة لأجهزة الماك: المنصة نفسها وبالحساب نفسه في تطبيق مستقل، أسرع من المتصفح، وتصله التحديثات تلقائيًا. مجاني لطلاب أكاديمية طلاقة.",
-   "canonical": "https://fluentia.academy/mac",
+   "canonical": "https://fluentia.academy/mac/",
    "robotsMeta": null,
    "h1Count": 1,
    "h1": "طلاقة على جهاز الماك",
@@ -4967,7 +4702,7 @@
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 20187,
+   "rawHtmlBytes": 20189,
    "rawWords": 350,
    "outLinks": [
     "https://fluentia.academy/"
@@ -5010,7 +4745,7 @@
   {
    "url": "https://fluentia.academy/meeting",
    "inSitemap": true,
-   "lastmodSitemap": "2026-12-06",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/meeting"
    ],
@@ -5044,7 +4779,7 @@
    "words": 386,
    "hasRootOnly": false,
    "linkCount": 7,
-   "xRobots": "noindex, nofollow",
+   "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
    "rawHtmlBytes": 48402,
@@ -5093,7 +4828,7 @@
   {
    "url": "https://fluentia.academy/partners",
    "inSitemap": true,
-   "lastmodSitemap": "2026-04-15",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/partners"
    ],
@@ -5139,8 +4874,8 @@
    "inlinks": [
     "https://fluentia.academy/",
     "https://fluentia.academy/stories",
+    "https://fluentia.academy/partners/terms",
     "https://fluentia.academy/journal",
-    "https://fluentia.academy/journal/words-that-betrayed-us",
     "https://fluentia.academy/journal/first-ten-minutes"
    ],
    "bots": {
@@ -5174,7 +4909,7 @@
   {
    "url": "https://fluentia.academy/partners/terms",
    "inSitemap": true,
-   "lastmodSitemap": "2026-05-19",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/partners/terms"
    ],
@@ -5251,7 +4986,7 @@
   {
    "url": "https://fluentia.academy/privacy",
    "inSitemap": true,
-   "lastmodSitemap": "2026-12-04",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/privacy"
    ],
@@ -5294,13 +5029,13 @@
     "https://fluentia.academy/subscription-policy",
     "https://fluentia.academy/complaints"
    ],
-   "inlinkCount": 68,
+   "inlinkCount": 65,
    "inlinks": [
     "https://fluentia.academy/",
-    "https://fluentia.academy/join",
     "https://fluentia.academy/meeting",
-    "https://fluentia.academy/private",
-    "https://fluentia.academy/stories"
+    "https://fluentia.academy/join",
+    "https://fluentia.academy/stories",
+    "https://fluentia.academy/private"
    ],
    "bots": {
     "Googlebot": {
@@ -5333,7 +5068,7 @@
   {
    "url": "https://fluentia.academy/private",
    "inSitemap": true,
-   "lastmodSitemap": "2026-09-27",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/private"
    ],
@@ -5366,7 +5101,7 @@
    "xRobots": null,
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 108805,
+   "rawHtmlBytes": 109219,
    "rawWords": 866,
    "outLinks": [
     "https://fluentia.academy/join",
@@ -5384,7 +5119,7 @@
     "https://fluentia.academy/guide/about",
     "https://fluentia.academy/guide/",
     "https://fluentia.academy/guide/how-it-works",
-    "https://fluentia.academy/guide/english-for-work"
+    "https://fluentia.academy/guide/private-training"
    ],
    "bots": {
     "Googlebot": {
@@ -5417,7 +5152,7 @@
   {
    "url": "https://fluentia.academy/stories",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-03",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/stories"
    ],
@@ -5472,9 +5207,9 @@
    "inlinks": [
     "https://fluentia.academy/stories",
     "https://fluentia.academy/journal",
-    "https://fluentia.academy/journal/words-that-betrayed-us",
     "https://fluentia.academy/journal/first-ten-minutes",
-    "https://fluentia.academy/journal/accent-is-not-the-problem"
+    "https://fluentia.academy/journal/words-that-betrayed-us",
+    "https://fluentia.academy/journal/understand-but-cant-speak"
    ],
    "bots": {
     "Googlebot": {
@@ -5507,7 +5242,7 @@
   {
    "url": "https://fluentia.academy/subscription-policy",
    "inSitemap": true,
-   "lastmodSitemap": "2026-12-04",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/subscription-policy"
    ],
@@ -5550,13 +5285,13 @@
     "https://fluentia.academy/privacy",
     "https://fluentia.academy/subscription-policy"
    ],
-   "inlinkCount": 68,
+   "inlinkCount": 65,
    "inlinks": [
     "https://fluentia.academy/",
-    "https://fluentia.academy/join",
     "https://fluentia.academy/meeting",
-    "https://fluentia.academy/private",
-    "https://fluentia.academy/stories"
+    "https://fluentia.academy/join",
+    "https://fluentia.academy/stories",
+    "https://fluentia.academy/private"
    ],
    "bots": {
     "Googlebot": {
@@ -5589,7 +5324,7 @@
   {
    "url": "https://fluentia.academy/terms",
    "inSitemap": true,
-   "lastmodSitemap": "2026-12-04",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/terms"
    ],
@@ -5632,13 +5367,13 @@
     "https://fluentia.academy/terms",
     "https://fluentia.academy/privacy"
    ],
-   "inlinkCount": 68,
+   "inlinkCount": 65,
    "inlinks": [
     "https://fluentia.academy/",
-    "https://fluentia.academy/join",
     "https://fluentia.academy/meeting",
-    "https://fluentia.academy/private",
-    "https://fluentia.academy/stories"
+    "https://fluentia.academy/join",
+    "https://fluentia.academy/stories",
+    "https://fluentia.academy/private"
    ],
    "bots": {
     "Googlebot": {
@@ -5664,66 +5399,6 @@
     "ClaudeBot": {
      "status": 200,
      "words": 1137,
-     "challenge": false
-    }
-   }
-  },
-  {
-   "url": "https://fluentia.academy/tour",
-   "inSitemap": true,
-   "lastmodSitemap": "2026-09-13",
-   "chain": [
-    "200 https://fluentia.academy/tour"
-   ],
-   "redirectHops": 0,
-   "status": 200,
-   "finalUrl": "https://fluentia.academy/tour",
-   "title": "جولة داخل منصة طلاقة | شاهد وجرّب المنصة من الداخل",
-   "description": "ادخل منصة طلاقة قبل أن تشترك: وحدة دراسية حقيقية بقراءتها واستماعها ومفرداتها، درس قواعد بتمارينه، الأمثال والتعابير، سُلّم الأفعال، ورواية مصوّرة بصوت سينمائي.",
-   "canonical": "https://fluentia.academy/tour",
-   "robotsMeta": null,
-   "h1Count": 0,
-   "h1": null,
-   "ogImage": "https://fluentia.academy/og/home-v2.png",
-   "ogTitle": "جولة داخل منصة طلاقة",
-   "htmlLang": "ar",
-   "hreflang": [],
-   "jsonld": [],
-   "words": 0,
-   "hasRootOnly": false,
-   "linkCount": 0,
-   "xRobots": null,
-   "lastModifiedHeader": null,
-   "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 8936,
-   "rawWords": 0,
-   "outLinks": [],
-   "inlinkCount": 0,
-   "inlinks": [],
-   "bots": {
-    "Googlebot": {
-     "status": 200,
-     "words": 0,
-     "challenge": false
-    },
-    "GPTBot": {
-     "status": 200,
-     "words": 0,
-     "challenge": false
-    },
-    "OAI-SearchBot": {
-     "status": 200,
-     "words": 0,
-     "challenge": false
-    },
-    "PerplexityBot": {
-     "status": 200,
-     "words": 0,
-     "challenge": false
-    },
-    "ClaudeBot": {
-     "status": 200,
-     "words": 0,
      "challenge": false
     }
    }
@@ -5741,7 +5416,7 @@
    "title": "جولة داخل منصة طلاقة | شاهد وجرّب المنصة من الداخل",
    "description": "ادخل منصة طلاقة قبل أن تشترك: وحدة دراسية حقيقية بقراءتها واستماعها ومفرداتها، درس قواعد بتمارينه، الأمثال والتعابير، سُلّم الأفعال، ورواية مصوّرة بصوت سينمائي.",
    "canonical": "https://fluentia.academy/tour",
-   "robotsMeta": null,
+   "robotsMeta": "noindex, follow",
    "h1Count": 0,
    "h1": null,
    "ogImage": "https://fluentia.academy/og/home-v2.png",
@@ -5752,10 +5427,10 @@
    "words": 0,
    "hasRootOnly": false,
    "linkCount": 0,
-   "xRobots": null,
+   "xRobots": "noindex, follow",
    "lastModifiedHeader": null,
    "cfCache": "DYNAMIC",
-   "rawHtmlBytes": 8936,
+   "rawHtmlBytes": 9124,
    "rawWords": 0,
    "outLinks": [],
    "inlinkCount": 1,
@@ -5793,7 +5468,7 @@
   {
    "url": "https://fluentia.academy/verbs",
    "inSitemap": true,
-   "lastmodSitemap": "2026-10-06",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/verbs"
    ],
@@ -5856,7 +5531,7 @@
     "https://fluentia.academy/guide/about",
     "https://fluentia.academy/guide/",
     "https://fluentia.academy/guide/pricing",
-    "https://fluentia.academy/guide/how-it-works"
+    "https://fluentia.academy/guide/faq"
    ],
    "bots": {
     "Googlebot": {
@@ -5889,7 +5564,7 @@
   {
    "url": "https://fluentia.academy/work-english",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/work-english"
    ],
@@ -5960,9 +5635,9 @@
    "inlinks": [
     "https://fluentia.academy/",
     "https://fluentia.academy/stories",
-    "https://fluentia.academy/journal",
-    "https://fluentia.academy/journal/words-that-betrayed-us",
-    "https://fluentia.academy/journal/first-ten-minutes"
+    "https://fluentia.academy/articles",
+    "https://fluentia.academy/verbs",
+    "https://fluentia.academy/work-english"
    ],
    "bots": {
     "Googlebot": {
@@ -5995,7 +5670,7 @@
   {
    "url": "https://fluentia.academy/work-english/accounting",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/work-english/accounting"
    ],
@@ -6068,7 +5743,7 @@
     "https://fluentia.academy/work-english/medical",
     "https://fluentia.academy/work-english/nursing",
     "https://fluentia.academy/work-english/medical-lab",
-    "https://fluentia.academy/work-english/banking"
+    "https://fluentia.academy/work-english/pharmacy"
    ],
    "bots": {
     "Googlebot": {
@@ -6101,7 +5776,7 @@
   {
    "url": "https://fluentia.academy/work-english/banking",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/work-english/banking"
    ],
@@ -6174,7 +5849,7 @@
     "https://fluentia.academy/work-english/medical",
     "https://fluentia.academy/work-english/nursing",
     "https://fluentia.academy/work-english/medical-lab",
-    "https://fluentia.academy/work-english/accounting"
+    "https://fluentia.academy/work-english/pharmacy"
    ],
    "bots": {
     "Googlebot": {
@@ -6207,7 +5882,7 @@
   {
    "url": "https://fluentia.academy/work-english/engineering",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/work-english/engineering"
    ],
@@ -6280,7 +5955,7 @@
     "https://fluentia.academy/work-english/medical",
     "https://fluentia.academy/work-english/nursing",
     "https://fluentia.academy/work-english/medical-lab",
-    "https://fluentia.academy/work-english/banking"
+    "https://fluentia.academy/work-english/pharmacy"
    ],
    "bots": {
     "Googlebot": {
@@ -6313,7 +5988,7 @@
   {
    "url": "https://fluentia.academy/work-english/hr",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/work-english/hr"
    ],
@@ -6386,7 +6061,7 @@
     "https://fluentia.academy/work-english/medical",
     "https://fluentia.academy/work-english/nursing",
     "https://fluentia.academy/work-english/medical-lab",
-    "https://fluentia.academy/work-english/banking"
+    "https://fluentia.academy/work-english/pharmacy"
    ],
    "bots": {
     "Googlebot": {
@@ -6419,7 +6094,7 @@
   {
    "url": "https://fluentia.academy/work-english/it",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/work-english/it"
    ],
@@ -6492,7 +6167,7 @@
     "https://fluentia.academy/work-english/medical",
     "https://fluentia.academy/work-english/nursing",
     "https://fluentia.academy/work-english/medical-lab",
-    "https://fluentia.academy/work-english/banking"
+    "https://fluentia.academy/work-english/pharmacy"
    ],
    "bots": {
     "Googlebot": {
@@ -6525,7 +6200,7 @@
   {
    "url": "https://fluentia.academy/work-english/legal",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/work-english/legal"
    ],
@@ -6598,7 +6273,7 @@
     "https://fluentia.academy/work-english/medical",
     "https://fluentia.academy/work-english/nursing",
     "https://fluentia.academy/work-english/medical-lab",
-    "https://fluentia.academy/work-english/banking"
+    "https://fluentia.academy/work-english/pharmacy"
    ],
    "bots": {
     "Googlebot": {
@@ -6631,7 +6306,7 @@
   {
    "url": "https://fluentia.academy/work-english/marketing",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/work-english/marketing"
    ],
@@ -6704,7 +6379,7 @@
     "https://fluentia.academy/work-english/medical",
     "https://fluentia.academy/work-english/nursing",
     "https://fluentia.academy/work-english/medical-lab",
-    "https://fluentia.academy/work-english/banking"
+    "https://fluentia.academy/work-english/pharmacy"
    ],
    "bots": {
     "Googlebot": {
@@ -6737,7 +6412,7 @@
   {
    "url": "https://fluentia.academy/work-english/medical",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/work-english/medical"
    ],
@@ -6809,7 +6484,7 @@
     "https://fluentia.academy/work-english",
     "https://fluentia.academy/work-english/nursing",
     "https://fluentia.academy/work-english/medical-lab",
-    "https://fluentia.academy/work-english/banking",
+    "https://fluentia.academy/work-english/pharmacy",
     "https://fluentia.academy/work-english/accounting"
    ],
    "bots": {
@@ -6843,7 +6518,7 @@
   {
    "url": "https://fluentia.academy/work-english/medical-lab",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/work-english/medical-lab"
    ],
@@ -6915,7 +6590,7 @@
     "https://fluentia.academy/work-english",
     "https://fluentia.academy/work-english/medical",
     "https://fluentia.academy/work-english/nursing",
-    "https://fluentia.academy/work-english/banking",
+    "https://fluentia.academy/work-english/pharmacy",
     "https://fluentia.academy/work-english/accounting"
    ],
    "bots": {
@@ -6949,7 +6624,7 @@
   {
    "url": "https://fluentia.academy/work-english/nursing",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/work-english/nursing"
    ],
@@ -7021,7 +6696,7 @@
     "https://fluentia.academy/work-english",
     "https://fluentia.academy/work-english/medical",
     "https://fluentia.academy/work-english/medical-lab",
-    "https://fluentia.academy/work-english/banking",
+    "https://fluentia.academy/work-english/pharmacy",
     "https://fluentia.academy/work-english/accounting"
    ],
    "bots": {
@@ -7055,7 +6730,7 @@
   {
    "url": "https://fluentia.academy/work-english/pharmacy",
    "inSitemap": true,
-   "lastmodSitemap": "2026-11-14",
+   "lastmodSitemap": null,
    "chain": [
     "200 https://fluentia.academy/work-english/pharmacy"
    ],
@@ -7128,7 +6803,7 @@
     "https://fluentia.academy/work-english/medical",
     "https://fluentia.academy/work-english/nursing",
     "https://fluentia.academy/work-english/medical-lab",
-    "https://fluentia.academy/work-english/banking"
+    "https://fluentia.academy/work-english/accounting"
    ],
    "bots": {
     "Googlebot": {
@@ -7163,7 +6838,7 @@
   "/this-page-does-not-exist-xyz": {
    "status": 404,
    "ct": "text/html; charset=utf-8",
-   "bytes": 16169,
+   "bytes": 16875,
    "chain": [
     "404 https://fluentia.academy/this-page-does-not-exist-xyz"
    ],
@@ -7172,7 +6847,7 @@
   "/guide/does-not-exist-xyz": {
    "status": 404,
    "ct": "text/html; charset=utf-8",
-   "bytes": 16169,
+   "bytes": 16875,
    "chain": [
     "404 https://fluentia.academy/guide/does-not-exist-xyz"
    ],
@@ -7181,7 +6856,7 @@
   "/articles/zzz-not-real": {
    "status": 404,
    "ct": "text/html; charset=utf-8",
-   "bytes": 16169,
+   "bytes": 16875,
    "chain": [
     "404 https://fluentia.academy/articles/zzz-not-real"
    ],
@@ -7190,7 +6865,7 @@
   "/robots.txt": {
    "status": 200,
    "ct": "text/plain; charset=utf-8",
-   "bytes": 1447,
+   "bytes": 1656,
    "chain": [
     "200 https://fluentia.academy/robots.txt"
    ],
@@ -7208,7 +6883,7 @@
   "/llms-full.txt": {
    "status": 200,
    "ct": "text/plain; charset=utf-8",
-   "bytes": 171721,
+   "bytes": 175432,
    "chain": [
     "200 https://fluentia.academy/llms-full.txt"
    ],
@@ -7226,7 +6901,7 @@
   "/humans.txt": {
    "status": 404,
    "ct": "text/html; charset=utf-8",
-   "bytes": 16169,
+   "bytes": 16875,
    "chain": [
     "404 https://fluentia.academy/humans.txt"
    ],
@@ -7244,7 +6919,7 @@
   "/en": {
    "status": 404,
    "ct": "text/html; charset=utf-8",
-   "bytes": 16169,
+   "bytes": 16875,
    "chain": [
     "404 https://fluentia.academy/en"
    ],
@@ -7253,7 +6928,7 @@
   "/en/about": {
    "status": 200,
    "ct": "text/html; charset=utf-8",
-   "bytes": 41444,
+   "bytes": 41456,
    "chain": [
     "200 https://fluentia.academy/en/about"
    ],
@@ -7262,7 +6937,7 @@
   "/about/ali": {
    "status": 404,
    "ct": "text/html; charset=utf-8",
-   "bytes": 16169,
+   "bytes": 16875,
    "chain": [
     "404 https://fluentia.academy/about/ali"
    ],
@@ -7271,7 +6946,7 @@
   "/sitemap_index.xml": {
    "status": 404,
    "ct": "text/html; charset=utf-8",
-   "bytes": 16169,
+   "bytes": 16875,
    "chain": [
     "404 https://fluentia.academy/sitemap_index.xml"
    ],
@@ -7280,7 +6955,7 @@
   "/guide.md": {
    "status": 404,
    "ct": "text/html; charset=utf-8",
-   "bytes": 16169,
+   "bytes": 16875,
    "chain": [
     "404 https://fluentia.academy/guide.md"
    ],

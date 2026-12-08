@@ -25,7 +25,16 @@ const crawlable = (u) => {
 // sitemap
 const smRes = await fetch(`${SITE}/sitemap.xml`);
 const smXml = await smRes.text();
-const sitemap = [...smXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+let sitemap = [...smXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+// sitemap index (Phase B): follow child sitemaps
+if (/<sitemapindex/.test(smXml)) {
+  const kids = sitemap;
+  sitemap = [];
+  for (const k of kids) {
+    const x = await (await fetch(k)).text();
+    sitemap.push(...[...x.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim()));
+  }
+}
 const lastmod = {};
 for (const m of smXml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)) {
   const lm = m[2].match(/<lastmod>([^<]+)/);

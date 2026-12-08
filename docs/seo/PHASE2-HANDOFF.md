@@ -21,7 +21,7 @@ Spec: `docs/seo/PHASE2-PROGRAM.md` (copy of ~/Downloads/FLUENTIA-SEO-GEO-DEEP-PR
 | # | Phase | Spec § | Status |
 |---|---|---|---|
 | A | Deep baseline audit (read-only) + FACTS.md update | §1, §2 | DONE |
-| B | Technical fixes (prerender, hreflang, cannibalization 301s, STEP honesty, split sitemaps, IndexNow, perf, 404) | §3 | TODO |
+| B | Technical fixes (prerender, hreflang, cannibalization 301s, STEP honesty, split sitemaps, IndexNow, perf, 404) | §3 | DONE |
 | C | Entity & brand (naming, Organization/Person schema, /about + /en/about, founder page, brand FAQ, wikidata json) | §4 | TODO |
 | D1 | Keyword research (§5.1) + commercial pages 1–4 of §5.2 (best-academy, comparisons, prices, employees) | §5.1, §5.2 | TODO |
 | D2 | Commercial pages 5–8 of §5.2 + original data asset §5.3 | §5.2, §5.3 | TODO |
@@ -43,3 +43,21 @@ Key findings (read SUMMARY.md first, Phase B works from it):
 Blockers: Cloudflare token gets 403 on zone settings/bot management/rulesets (manual list in SUMMARY.md); no Search Console data (NEEDS-ALI #48); Lighthouse raw JSON kept out of git (7 MB), `lighthouse.md` has the numbers. Playwright is not a repo dependency: `render-gap.mjs` needs `PW_MODULE=<path to playwright-core>`.
 Re-run: `node scripts/seo/crawl.mjs && PW_MODULE=... node scripts/seo/render-gap.mjs && node scripts/seo/robots-test.mjs`.
 Commit: 070d95c (pushed to main).
+
+### Phase B — DONE 2026-12-08
+Did (all verified on production, deploy 0bf0cac Ready):
+- robots.txt: `Disallow: /w$`, `/w?`, `/w/` (so /work-english* is crawlable, /w unchanged). robots-test: 71 paths, 0 blocked.
+- /tour + /tour/unit: DECISION noindex,follow (meta in tour.html + X-Robots-Tag in the tour Function) and out of the sitemap; prerendering the tour was out of scope. /meeting: removed the noindex header rule (it is in the sitemap and is a sales page).
+- Cannibalization: 301 `/articles/<slug>` to /guide/step, /guide/cefr-levels, /guide/english-from-zero (generated into `_redirects` from `RETIRED_ARTICLES` in articles.js; one hop); the better article sections were merged into the guides first. Interview pair kept and differentiated (guide = preparation, article = the 15 questions, cross-linked).
+- IELTS: private packages only, fixed in guide/ielts, faq, how-it-works, about, en-about, and the level-test chip. STEP: guide/step already states no STEP prep/models/guarantee; kept informational with a CTA to the general path.
+- hreflang: /about <-> /en/about (ar-SA, en, x-default); careers pair ar -> ar-SA; /guide/about out of the pair. /mac canonical -> /mac/.
+- Sitemaps: index + sitemap-pages (35) / -guide (24) / -journal (7, with image entries); lastmod from git via committed `scripts/seo-lastmod.json` (refresh with `npm run seo:lastmod` after content commits, Cloudflare clones shallow). crawl.mjs now follows the index.
+- IndexNow: key file `/9a67e4ee55cd5b87ddd68469c337fb71.txt`, `scripts/seo/indexnow.mjs` (--since/--all/--urls, dry-run unless --send), `.github/workflows/indexnow.yml` on push to main (waits 300 s). Full ping of 66 URLs sent: HTTP 200.
+- 404: real 404 status, noscript static h1 + links to /guide/, /level-test, /join, /.
+- Perf: /private hero was opacity:0 until hydration; now CSS-animated, visible in prerendered HTML: LCP 4.1 s -> 1.4 s, perf 0.86 -> 0.98 (prod). Journal: preload of the Alexandria Arabic font (LCP ~3.1-3.7 s, noisy, remaining cost is the full-bleed plate image + TTFB). Home: prod now perf 0.77-0.97 (LCP 2.0-2.4 s, TBT 150-810 ms, varies run to run, mostly gtag/GTM); the audit baseline 46/4.8 s no longer reproduces. Not worse than baseline anywhere.
+Left for others:
+- C: /about rewrite + inlinks to it, brand suffix in titles, schema @id/sameAs/publisher links.
+- D1: work-phrases pair (/guide/workplace-english-phrases vs the article). D3: thin article ليش-ما-تتكلم-انجليزي -> /guide/speaking-fluency. D must relax the build-guide FORBIDDEN word gate (معهد, دورة, دورات, الأفضل...) before commercial copy.
+- /start: NOT 301'd (lead attribution by pathname + ad use); stays canonical -> /join and out of the sitemap.
+- Manual: Cloudflare token cannot change zone settings (Crawler Hints etc.). NEEDS-ALI #48 stands. Further perf (journal plate image, GTM deferral) needs design/tracking decisions.
+Commits: 08b2ccd 1d3657f e6a4e6c 189af9a 1f96cc2 6166662 0bf0cac, plus the closing commit with crawl.mjs + handoff.
