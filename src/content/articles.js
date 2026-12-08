@@ -7,7 +7,7 @@
  * public/sitemap.xml. No component changes needed.
  */
 
-export const ARTICLES = [
+const ALL_ARTICLES = [
   {
     slug: "ليش-ما-تتكلم-انجليزي",
     eyebrow: "تعلّم الإنجليزي",
@@ -465,6 +465,7 @@ export const ARTICLES = [
     datePublished: "2026-09-13",
     dateModified: "2026-09-13",
     readingMinutes: 10,
+    guide: { href: "/guide/english-for-job-interviews", label: "كيف تتحضّر للمقابلة: إطار STAR وعبارات جاهزة وأخطاء شائعة" },
     body: [
       {
         type: "p",
@@ -1381,6 +1382,21 @@ export const ARTICLES = [
     ],
   }
 ];
+
+/**
+ * Articles retired 2026-12-08 (SEO/GEO phase 2, docs/seo/audit-2026-12/cannibalization.md):
+ * each competed with a /guide page for the same query, so the guide won and its best
+ * content was merged into it. The text stays in ALL_ARTICLES (history, easy to revive),
+ * but the pages are no longer rendered, prerendered, listed or in the sitemap: the old
+ * URL 301s to the winner (scripts/cloudflare-routing.mjs reads this map).
+ */
+export const RETIRED_ARTICLES = {
+  "اختبار-ستيب": "/guide/step",
+  "مستويات-اللغة-الانجليزية": "/guide/cefr-levels",
+  "تعلم-الانجليزية-من-الصفر": "/guide/english-from-zero",
+};
+
+export const ARTICLES = ALL_ARTICLES.filter((a) => !(a.slug in RETIRED_ARTICLES));
 
 export function getArticle(slug) {
   return ARTICLES.find((a) => a.slug === slug) || null;

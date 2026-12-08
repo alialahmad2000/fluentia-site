@@ -364,6 +364,13 @@ export default function ArticlePage() {
                   أو البدء باختبار تحديد المستوى المجاني — نحو 10 دقائق ←
                 </a>
               </p>
+              {article.guide ? (
+                <p style={{ margin: "var(--lp-space-md) 0 0", fontSize: "var(--lp-body)" }}>
+                  <a href={article.guide.href} style={{ color: "var(--lp-amber-bright)" }}>
+                    {article.guide.label} ←
+                  </a>
+                </p>
+              ) : null}
             </div>
           </Reveal>
         </Container>

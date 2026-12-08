@@ -35,6 +35,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { PRERENDER_ROUTES } from "../src/content/seo.js";
+import { RETIRED_ARTICLES } from "../src/content/articles.js";
 import { WORK_HUB_PATH } from "../src/content/workEnglish.js";
 import { HOME_PREVIEW_ROUTES } from "../src/pages/landing-preview/routes.js";
 import { prerenderedPaths } from "./sync-vercel-rewrites.mjs";
@@ -99,6 +100,13 @@ export const REDIRECTS = [
   // the brochures at /packages/*.pdf are static files and keep serving.
   { from: "/packages", to: "/#fx-lanes", status: 301 },
   { from: "/pricing", to: "/#fx-lanes", status: 301 },
+  // 2026-12-08 cannibalization: articles that competed with a /guide page 301 to the winner
+  // (src/content/articles.js RETIRED_ARTICLES). Percent-encoded: _redirects matches the raw path.
+  ...Object.entries(RETIRED_ARTICLES).map(([slug, to]) => ({
+    from: `/articles/${encodeURIComponent(slug)}`,
+    to,
+    status: 301,
+  })),
 ];
 
 /**
