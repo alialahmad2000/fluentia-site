@@ -53,7 +53,7 @@ export async function urlSources() {
   for (const f of readdirSync(join(ROOT, "content/guide"))) {
     if (!f.endsWith(".md") || f === "README.md") continue;
     const slug = f.replace(/\.md$/, "");
-    src[slug === "index" ? "/guide/" : slug === "en-about" ? "/en/about" : `/guide/${slug}`] = [`content/guide/${f}`];
+    src[slug === "index" ? "/guide/" : slug === "en-about" ? "/en/about" : slug === "press" ? "/press" : slug === "en-press" ? "/en/press" : `/guide/${slug}`] = [`content/guide/${f}`];
   }
   for (const f of readdirSync(join(ROOT, "src/content/work-english"))) src[`/work-english/${f.replace(/\.js$/, "")}`] = [`src/content/work-english/${f}`];
   for (const f of readdirSync(join(ROOT, "src/content/journal"))) {

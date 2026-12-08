@@ -133,3 +133,21 @@ tbody tr+tr th,tbody tr+tr td{border-top:1px solid var(--line)}
   .cta{padding:22px 16px}
   .btn{width:100%}
 }
+
+/* press kit (/press, /en/press): flat — no gradient, glow or blur */
+body.press{background:var(--ground)}
+.press .lead{background:var(--panel);border:1px solid var(--line-2)}
+.press .press-logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-block:18px}
+.press figure{margin:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.press figcaption{display:flex;flex-direction:column;gap:4px;padding:12px 14px;font-size:14.5px;line-height:1.6;color:var(--text-2)}
+.press .dl{display:flex;gap:10px;font-size:14px}
+.press .stage{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;padding:24px}
+.press .stage img{width:auto;height:100%;max-height:170px}
+.press .stage--light{background:#ffffff}
+.press .stage--dark{background:#0a1020}
+.press .stage--tile{background:#233a5e}
+.press .stage--tile img{max-height:100%;height:100%}
+.press .press-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-block:18px}
+.press .press-shot img{width:100%;height:auto;background:var(--ground)}
+@media (max-width:520px){.press .press-shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.press .cta{background:var(--panel-2)}

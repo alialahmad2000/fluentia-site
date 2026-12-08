@@ -133,9 +133,11 @@ function parseFile(name, raw) {
     howto: fm.howto === "true",
     faqAll: fm.faqAll === "true",
     lang: fm.lang === "en" ? "en" : "ar",
+    kind: fm.kind === "press" ? "press" : "guide",
     body: m[2].replace(/\r/g, "").trim(),
   };
   page.path = page.slug === "index" ? "/guide/" : page.slug.startsWith("en/") ? `/${page.slug}` : `/guide/${page.slug}`;
+  if (fm.path) page.path = fm.path; // e.g. the press kit lives at /press, not /guide/press
   page.url = `${SITE}${page.path}`;
   page.mdPath = page.slug === "index" ? "/guide/index.md" : `${page.path}.md`;
   return page;
@@ -150,7 +152,10 @@ function blocks(md) {
     const line = lines[i];
     if (!line.trim()) { i += 1; continue; }
     let m;
-    if ((m = line.match(/^(#{2,3})\s+(.*)$/))) {
+    if ((m = line.match(/^\{\{(\w+)\}\}\s*$/))) {
+      out.push({ type: "slot", name: m[1] });
+      i += 1;
+    } else if ((m = line.match(/^(#{2,3})\s+(.*)$/))) {
       out.push({ type: m[1].length === 2 ? "h2" : "h3", text: m[2].trim() });
       i += 1;
     } else if (/^\|/.test(line)) {
@@ -173,7 +178,7 @@ function blocks(md) {
       out.push({ type: "ol", items });
     } else {
       const buf = [];
-      while (i < lines.length && lines[i].trim() && !/^(#{2,3}\s|\||>|[-*]\s|\d+[.)]\s)/.test(lines[i])) buf.push(lines[i++].trim());
+      while (i < lines.length && lines[i].trim() && !/^(#{2,3}\s|\||>|[-*]\s|\d+[.)]\s|\{\{)/.test(lines[i])) buf.push(lines[i++].trim());
       out.push({ type: "p", text: buf.join(" ") });
     }
   }
@@ -246,7 +251,40 @@ function extractHowto(bl) {
 
 // ── rendering ────────────────────────────────────────────────────────────────
 
-function renderBlocks(bl, toc) {
+// ── press kit assets (slots {{logos}} / {{shots}} in content/guide/press.md + en-press.md) ──
+const PRESS_LOGOS = [
+  { base: "fluentia-logo-on-light", tone: "light", w: 620, h: 780, ar: "الشعار على خلفية فاتحة", en: "Logo for light backgrounds", formats: ["svg", "png"] },
+  { base: "fluentia-logo-on-dark", tone: "dark", w: 620, h: 780, ar: "الشعار على خلفية داكنة", en: "Logo for dark backgrounds", formats: ["svg", "png"] },
+  { base: "fluentia-app-icon-512", tone: "tile", w: 512, h: 512, ar: "أيقونة التطبيق (512 × 512)", en: "App icon (512 × 512)", formats: ["png"] },
+];
+const PRESS_SHOTS = [
+  { file: "shot-curriculum", ar: "شاشة المنهج: المستوى B1، 3 من 12 وحدة مكتملة، التقدّم 29%", en: "Curriculum screen: level B1, 3 of 12 units complete, 29% progress" },
+  { file: "shot-plan", ar: "خطة اليوم: دقائق مستهدفة لكل مهارة (قواعد، قراءة، كتابة، استماع، محادثة)", en: "Today's plan: target minutes for each skill (grammar, reading, writing, listening, speaking)" },
+  { file: "shot-vocab", ar: "المفردات: بطاقة كلمة بمعناها بالعربي ومثال ونطق", en: "Vocabulary: a word card with its Arabic meaning, an example and audio" },
+  { file: "shot-shadow", ar: "الترديد بصوتك: جملة إنجليزية مع نسبة تطابق النطق", en: "Shadowing: an English sentence with a pronunciation match score" },
+];
+function pressSlot(name, lang) {
+  const en = lang === "en";
+  if (name === "logos") {
+    return `<div class="press-logos">${PRESS_LOGOS.map((l) => {
+      const img = `/brand/press/${l.base}.png`;
+      const links = l.formats.map((f) => `<a href="/brand/press/${l.base}.${f}" download>${f.toUpperCase()}</a>`).join(" · ");
+      return `<figure class="press-logo"><div class="stage stage--${l.tone}"><img src="${img}" width="${l.w}" height="${l.h}" alt="${esc(en ? `Fluentia Academy — ${l.en}` : `شعار أكاديمية طلاقة — ${l.ar}`)}" loading="lazy" decoding="async"></div><figcaption><span>${esc(en ? l.en : l.ar)}</span><span class="dl">${links}</span></figcaption></figure>`;
+    }).join("")}</div>`;
+  }
+  if (name === "shots") {
+    return `<div class="press-shots">${PRESS_SHOTS.map((s) => `<figure class="press-shot"><img src="/next/${s.file}.webp" width="1170" height="2532" alt="${esc(en ? `Fluentia platform: ${s.en}` : `منصّة طلاقة: ${s.ar}`)}" loading="lazy" decoding="async"><figcaption><span>${esc(en ? s.en : s.ar)}</span><span class="dl"><a href="/next/${s.file}.webp" download>WEBP</a></span></figcaption></figure>`).join("")}</div>`;
+  }
+  fail(`unknown slot {{${name}}}`);
+}
+function pressSlotMd(name, lang) {
+  const en = lang === "en";
+  if (name === "logos") return PRESS_LOGOS.map((l) => `- ${en ? l.en : l.ar}: ${l.formats.map((f) => `${SITE}/brand/press/${l.base}.${f}`).join(" , ")}`).join("\n");
+  if (name === "shots") return PRESS_SHOTS.map((s) => `- ${en ? s.en : s.ar}: ${SITE}/next/${s.file}.webp`).join("\n");
+  fail(`unknown slot {{${name}}}`);
+}
+
+function renderBlocks(bl, toc, lang) {
   let h2n = 0;
   return bl
     .map((b) => {
@@ -258,6 +296,7 @@ function renderBlocks(bl, toc) {
           return `<h2 id="${id}">${inline(b.text)}</h2>`;
         }
         case "h3": return `<h3>${inline(b.text)}</h3>`;
+        case "slot": return pressSlot(b.name, lang);
         case "p": return `<p>${inline(b.text)}</p>`;
         case "callout": return `<aside class="note"><p>${inline(b.text)}</p></aside>`;
         case "ul": return `<ul>${b.items.map((x) => `<li>${inline(x)}</li>`).join("")}</ul>`;
@@ -345,7 +384,25 @@ function jsonLd(page, faq, howto, pages) {
   const out = [
     ORG_LD,
     PERSON_LD,
-    {
+    page.kind === "press"
+      ? {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "@id": `${page.url}#webpage`,
+          url: page.url,
+          name: page.title,
+          headline: page.h1,
+          description: page.description,
+          inLanguage: page.lang === "en" ? "en" : "ar",
+          datePublished: page.datePublished,
+          dateModified: page.dateModified,
+          isPartOf: { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "أكاديمية طلاقة" },
+          about: { "@id": ORG_ID },
+          publisher: { "@id": ORG_ID },
+          primaryImageOfPage: { "@type": "ImageObject", url: `${SITE}/brand/press/fluentia-app-icon-512.png`, width: 512, height: 512 },
+          image: OG_GUIDE,
+        }
+      : {
       "@context": "https://schema.org",
       "@type": "Article",
       "@id": `${page.url}#article`,
@@ -404,7 +461,7 @@ function renderPage(page, pages, bySlug) {
   if (page.howto && (!howto || !howto.steps.length)) fail(`${page.file}: howto: true but no «## خطوات…» section with ### steps`);
   const toc = [];
   const [lead, ...rest] = bl;
-  const bodyHtml = renderBlocks(rest, toc);
+  const bodyHtml = renderBlocks(rest, toc, page.lang);
   const en = page.lang === "en";
   const dir = en ? "ltr" : "rtl";
   const enAlt = bySlug.get("en/about");
@@ -414,8 +471,11 @@ function renderPage(page, pages, bySlug) {
   // lists the same pair there); /guide/about is a guide page and stays out of the pair.
   const SITE_ABOUT = `${SITE}/about`;
   if (page.slug === "en/about") alternates.push(`<link rel="alternate" hreflang="ar-SA" href="${SITE_ABOUT}">`);
+  // press kit pair: /press (ar) <-> /en/press (en)
+  const pressPair = page.slug === "press" ? bySlug.get("en/press") : page.slug === "en/press" ? bySlug.get("press") : null;
+  if (pressPair) alternates.push(`<link rel="alternate" hreflang="${en ? "ar-SA" : "en"}" href="${pressPair.url}">`);
   alternates.unshift(`<link rel="alternate" hreflang="${en ? "en" : "ar-SA"}" href="${page.url}">`);
-  alternates.push(`<link rel="alternate" hreflang="x-default" href="${page.slug === "en/about" ? SITE_ABOUT : page.url}">`);
+  alternates.push(`<link rel="alternate" hreflang="x-default" href="${page.slug === "en/about" ? SITE_ABOUT : page.slug === "en/press" ? pressPair.url.replace("/en/press", "/press") : page.url}">`);
 
   const crumbHtml = en
     ? `<a href="/">Fluentia Academy</a><span aria-hidden="true">›</span><span aria-current="page">${esc(page.crumb)}</span>`
@@ -481,7 +541,7 @@ ${ld.join("\n")}
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-19G2SJ1WYL');</script>
 ${OPENAI_PIXEL}
 </head>
-<body>
+<body${page.kind === "press" ? ' class="press"' : ""}>
 <header class="top wrap">
   <a class="brand" href="/"><img src="/brand/app-tile-96.png" width="32" height="32" alt=""><span>${en ? "Fluentia Academy" : "أكاديمية طلاقة"}</span></a>
   <a class="top-link" href="${en ? "/guide/" : "/"}">${en ? "دليل طلاقة (Arabic)" : "الموقع الرئيسي"}</a>
@@ -512,7 +572,7 @@ ${bodyHtml}
   </div>
   <div class="foot-col">
     <p class="foot-h"><a href="/guide/">دليل طلاقة</a></p>
-    <ul>${footerGuide}<li><a href="/en/about">English</a></li></ul>
+    <ul>${footerGuide}<li><a href="/press">للإعلام</a></li><li><a href="/en/about">English</a></li></ul>
   </div>
   <div class="foot-col">
     <p class="foot-h">أدوات مجانية</p>
@@ -543,7 +603,7 @@ function legalRow(en) {
 
 function mirror(page) {
   const updated = page.lang === "en" ? `Last updated: ${page.dateModified}` : `آخر تحديث: ${page.dateModified}`;
-  return `# ${page.h1}\n\n> ${page.description}\n\n${updated} · ${page.url}\n\n${page.body.trim()}\n`;
+  return `# ${page.h1}\n\n> ${page.description}\n\n${updated} · ${page.url}\n\n${page.body.trim().replace(/^\{\{(\w+)\}\}\s*$/gm, (_, n) => pressSlotMd(n, page.lang))}\n`;
 }
 
 function priceLine(p) {

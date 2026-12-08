@@ -104,6 +104,7 @@ const GUIDE_LINKS = [
   { href: "/guide/how-it-works", label: "كيف تبدأ" },
   { href: "/guide/private-training", label: "التدريب الفردي" },
   { href: "/guide/about", label: "عن الأكاديمية" },
+  { href: "/press", label: "للإعلام" },
   { href: "/en/about", label: "English", lang: "en" },
 ];
 
