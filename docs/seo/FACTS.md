@@ -35,7 +35,10 @@ still says something different, the conflict is listed in the last column and in
 | IELTS | **Inside the private packages only** (التدريب الفردي 2,000 and المكثّف 3,000). No separate IELTS package or price | **CONFLICT:** `/guide/ielts` and `llms-full.txt` say IELTS prep also follows أساس 750 / تميّز 1,500 — correct in Phase B/D3 |
 | STEP and TOEFL | **Not offered** currently. STEP pages stay informational and say so (the live `/guide/step` does) | `/level-test` goal chip «STEP أو IELTS» to reword |
 | Subscription | Monthly, auto-renews; cancelling stops the next renewal and access stays to the end of the paid month; «المبالغ المدفوعة عن شهر بدأ غير قابلة للاسترداد» — **policy pages only** (/subscription-policy, /terms); never promote refunds elsewhere. No level/score guarantees | §5 below says «no refund policy stated»: superseded by /subscription-policy wording, which already exists on the site |
-| Paid initial meeting | **50 SAR** «رسوم تأكيد الجدية», deducted from the first month on subscribing; **15 to 20 minutes with Dr. Ali on Google Meet**; payment by bank transfer to the academy account; you send the receipt, the academy sends the time by email and WhatsApp; the learner does not pick the slot. Exact page: `/meeting` | the site's free «لقاء مبدئي مجاني» (§3) applies to the group path; the paid meeting is the 1:1 path — keep the two distinct, never write «free» next to the 50 SAR meeting |
+| Paid initial meeting | **50 SAR** «رسوم تأكيد الجدية», deducted from the first month on subscribing; **15 to 20 minutes with Dr. Ali on Google Meet**; payment by bank transfer to the academy account; you send the receipt, the academy sends the time by email and WhatsApp; the learner does not pick the slot. Exact page: `/meeting` | **Private packages only** (التدريب الفردي / المكثّف). Group packages have no meeting and no fee. /meeting already states the 50 SAR is deducted from the first month, so that wording stays. Never write «free» next to the meeting | |
+| No free trial | **We do NOT offer any free trial class or lesson.** Removed 2026-12-09 from /start, guides, FAQ + JSON-LD, llms files, mirrors, work-english pages, an article. Say: «ما عندنا حصة تجريبية مجانية، والاشتراك شهري، فأول شهر هو تجربتك الحقيقية» + the free level test | Ali, 2026-12-09 |
+| Accreditation | **No accreditation claim anywhere.** The provable line is «منشأة سعودية مسجّلة رسمياً بسجل تجاري (معهد الطلاقة والمعرفة)» (CR 7052299927); used on /start | Ali, 2026-12-09 |
+| Self-study 500 SAR (one description everywhere) | «المنصّة كاملة، بلا حصص مباشرة وبلا متابعة مدرّب، ويبدأ الوصول بعد مكالمة قصيرة مع الأكاديمية» (EN: full platform, no live classes, no trainer follow-up, access starts after a short call with the academy). Price and terms unchanged; Ali is still confirming the package (NEEDS-ALI) | 2026-12-09 |
 | Payment methods | **mada, Visa, Mastercard, Apple Pay via Moyasar** (brief; already published in the policy text and llms files). Subscription transfers/IBAN are used for the paid meeting | **Unverified live:** Moyasar auto-renewal was still test mode on 2026-12-06 (Ali's own notes). Do not add new card/Apple Pay claims on new pages until Ali confirms (NEEDS-ALI) |
 | Contact | WhatsApp **+966 55 866 9974** (`https://wa.me/966558669974`); **hi@fluentia.academy** (fluentia.sa@gmail.com appears in terms/about, see NEEDS-ALI #24) | matches §2 |
 | Socials | TikTok `https://www.tiktok.com/@fluentia_`, Instagram `https://www.instagram.com/fluentia__` (footer, `content.js`). No other brand profile may be linked or put in `sameAs` | X `@fluentia_` in twitter:site meta is NOT confirmed |
@@ -86,12 +89,12 @@ appears only in `twitter:site` meta — not confirmed as a real profile, see NEE
 
 | Fact | Source |
 |---|---|
-| Everything starts with a **free initial meeting** («لقاء مبدئي مجاني») with the trainer, **before any payment, no commitment** | `src/pages/next/copy.js` STEPS_LEDE «لقاء مبدئي مجاني قبل أي دفع، وبدون التزام.»; content.js PRICING.intro |
-| Steps: 01 register name + number (30 s) → 02 free initial meeting: «نعرف مستواك وهدفك ووقتك، ونرشّح لك المسار والباقة المناسبة» → 03 start: «في مجموعة صغيرة بمستواك أو حصص فردية مع مدرّبك، وتدخل المنصّة من أول يوم» | copy.js `STEPS` |
+| Everything starts with **team contact before any payment, no commitment** («فريقنا يتواصل معك ويوضح لك كل التفاصيل، وبدون التزام»). There is **no free meeting**. The initial meeting is paid (50 SAR) and **private packages only**; **group packages (أساس / تميّز) have no meeting**: they register directly and start with the trainer after paying | `src/pages/next/copy.js` STEPS_LEDE; `src/content/paidMeeting.js` MEETING_FAQ «هل اللقاء المبدئي للقروبات بعد؟» (2026-12-09 correction; the older «لقاء مبدئي مجاني» wording is retired) |
+| Steps: 01 register name + number (30 s) → 02 team contact (no payment yet; private packages: paid initial meeting, §0): «نعرف مستواك وهدفك ووقتك، ونرشّح لك المسار والباقة المناسبة» → 03 start: «في مجموعة صغيرة بمستواك أو حصص فردية مع مدرّبك، وتدخل المنصّة من أول يوم» | copy.js `STEPS` |
 | After the form, the academy contacts the person **on WhatsApp within hours** («نتواصل معك على واتساب خلال ساعات») | /join + /private forms |
 | The 1:1 programmes start with a «استشارة» booked on /private | `private` |
 | Free placement test at /level-test (see §9) — optional, can be sent to us on WhatsApp to get a plan | `/level-test` page |
-| Trust line: «لقاء مبدئي مجاني · إلغاء بأي وقت · لا التزام طويل» | content.js PRICING.trust |
+| Trust line: «إلغاء بأي وقت · لا التزام طويل» (the old «لقاء مبدئي مجاني» part is retired) | content.js PRICING.trust |
 
 ## 4. Packages and prices (monthly, SAR) — exactly what the homepage sells today
 
@@ -182,7 +185,7 @@ Pricing rules:
 | Irregular verbs | /verbs | `VERB_COUNT` (191) verbs, 3 forms, Arabic meaning, pronunciation audio, flashcards + quiz, free, no sign-up |
 | Work English | /work-english | 11 field glossaries (medical, nursing, pharmacy, medical lab, accounting, banking, engineering, IT, marketing, HR, legal) |
 | Articles | /articles | incl. English from zero for adults, the STEP test, English levels A1–C2 |
-| Free trial lesson | https://app.fluentia.academy/try | listed in llms.txt; live (HTTP 200 on 2026-10-27) |
+| Free trial class / lesson | **NONE** | There is no free trial class or lesson (Ali, 2026-12-09). Never write «درس/حصة/كلاس تجريبي مجاني», «درس أول مجاني», "free trial" for the academy. Correct line: «ما عندنا حصة تجريبية مجانية، والاشتراك شهري، فأول شهر هو تجربتك الحقيقية». `app.fluentia.academy/try` («درسك الأول») is a self-guided sample on the platform, no trainer: not linked from any AI-citable page. The free things are the level test, /verbs, /work-english |
 
 ## 10. Claims we will NOT repeat (published somewhere, but unverified or contradicted)
 

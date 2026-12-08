@@ -501,7 +501,7 @@ export default function StartPage() {
 
             <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 20px', display: 'grid', gap: 10 }}>
               {[
-                'كلاس تجريبي مجاني مع المدرب',
+                'اختبار تحديد مستوى مجاني',
                 'منصة ذكية + AI لتدريب يومي',
                 'نتائج تشوفها بالأرقام كل أسبوع',
               ].map(t => (
@@ -520,6 +520,8 @@ export default function StartPage() {
               <span>بدون التزام</span>
               <span style={{ opacity: 0.4 }}>·</span>
               <span>مجموعات حتى 7 طلاب</span>
+              <span style={{ opacity: 0.4 }}>·</span>
+              <span>منشأة سعودية مسجّلة رسمياً بسجل تجاري (معهد الطلاقة والمعرفة)</span>
             </div>
           </div>
 

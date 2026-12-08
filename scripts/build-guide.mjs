@@ -87,7 +87,8 @@ const SECTIONS = {
 // 2026-12-08 (SEO/GEO phase C, programme §1): the old banned-words list (معهد, دورة, دورات, مذهل, مميز,
 // استثنائي, الأفضل) is lifted: real Saudi searchers use them. Kept = integrity gates: brand misspellings,
 // the retired «كلاس تجريبي», a pet name, and Telegram (never mentioned on the site).
-const FORBIDDEN = [/حبيبتي/, /كلاس تجريبي/, /فلون/, /فلوين/, /تيليجرام|تلجرام|تليجرام|telegram/i];
+// 2026-12-09: no free trial class/lesson exists; only the negated line «ما عندنا حصة تجريبية مجانية» is allowed.
+const FORBIDDEN = [/حبيبتي/, /كلاس تجريبي/, /درس تجريبي/, /درس أول مجاني/, /درس مجاني/, /app\.fluentia\.academy\/try/, /free trial lesson/i, /(?<!ما عندنا )حصة تجريبية/, /فلون/, /فلوين/, /تيليجرام|تلجرام|تليجرام|telegram/i];
 
 const AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
 const EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];

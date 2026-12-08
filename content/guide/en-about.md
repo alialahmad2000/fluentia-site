@@ -88,7 +88,7 @@ Full text (Arabic with an English version): [Subscription, Cancellation & Refund
 
 1. **Register a name and phone number** on the website (about 30 seconds). The academy replies on WhatsApp within hours. For the one-to-one programmes, request the details on [the private training page](/private).
 2. **Our team contacts you** on WhatsApp before any payment and with no commitment (the academy's trainers are Saudi, men and women).
-3. **Level, goal and schedule** are identified in that meeting. The free [placement test](/level-test) is optional and its result can be sent on WhatsApp to get a plan.
+3. **Level, goal and schedule** are identified in that conversation. The free [placement test](/level-test) is optional and its result can be sent on WhatsApp to get a plan.
 4. **Track and package** are recommended. For Private training, the fixed SAR 2,000 plan (2 private classes and 1 practice session a week) is confirmed here.
 5. **Monthly payment, first classes and platform access.** Classes start at the beginning of each Gregorian month; learners can join any time and the trainer makes up what was missed. The platform is open from day one.
 6. **Follow-up and progress.** Follow-up, communication and the student community all happen inside the Fluentia platform and app; assessments are monthly in Asas and weekly in Tamayuz.
@@ -112,7 +112,8 @@ Tools include instant AI assessment of pronunciation and writing; spaced repetit
 - [Irregular verbs](/verbs): 191 verbs with the 3 forms, Arabic meaning, pronunciation audio, flashcards and a quiz; no sign-up.
 - [Work English](/work-english): 11 field glossaries (medical, nursing, pharmacy, medical lab, accounting, banking, engineering, IT, marketing, HR, legal).
 - [Articles](/articles), including English from zero for adults, the STEP test, and English levels.
-- A free trial lesson on the platform: app.fluentia.academy/try.
+
+There is no free trial class: the subscription is monthly, so the first month is your real trial. What is free is the placement test and the tools above.
 
 ## How do you contact Fluentia Academy?
 
