@@ -176,7 +176,7 @@ export default function PrivatePage() {
               <section id="top" className="p-hero">
                 <div className="v1-container p-hero-grid">
                   <div className="p-hero-copy">
-                    <Reveal>
+                    <div className="p-hero-rise">
                       <span className="p-badge">{HERO.badge}</span>
                       <h1 className="p-h1">{HERO.h1}</h1>
                       <p className="p-sub">{HERO.sub}</p>
@@ -186,7 +186,7 @@ export default function PrivatePage() {
                         </a>
                         <a href="#compare" className="v1-cta v1-cta-ghost p-ghost-gold">{HERO.secondary}</a>
                       </div>
-                    </Reveal>
+                    </div>
                   </div>
                   <TeamOrbit />
                 </div>

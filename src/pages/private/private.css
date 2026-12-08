@@ -262,3 +262,9 @@
   .private-page .p-orbit-line { animation: none; stroke-dashoffset: 0; }
   .private-page .p-orbit-node { animation: none; opacity: 1; }
 }
+
+/* Hero copy is the LCP element: it is visible in the prerendered HTML and rises with CSS,
+   not with a JS-driven opacity:0 that waits for hydration. Same motion as Reveal. */
+.private-page .p-hero-rise { animation: p-hero-rise 0.7s var(--v1-ease) both; }
+@keyframes p-hero-rise { from { transform: translateY(26px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .private-page .p-hero-rise { animation: none; } }
