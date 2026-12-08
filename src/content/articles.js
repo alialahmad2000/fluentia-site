@@ -1394,6 +1394,7 @@ export const RETIRED_ARTICLES = {
   "اختبار-ستيب": "/guide/step",
   "مستويات-اللغة-الانجليزية": "/guide/cefr-levels",
   "تعلم-الانجليزية-من-الصفر": "/guide/english-from-zero",
+  "جمل-انجليزية-للعمل": "/guide/workplace-english-phrases",
 };
 
 export const ARTICLES = ALL_ARTICLES.filter((a) => !(a.slug in RETIRED_ARTICLES));
