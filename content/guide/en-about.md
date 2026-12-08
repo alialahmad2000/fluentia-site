@@ -41,7 +41,7 @@ Fluentia Academy teaches adults. The one-to-one programmes are aimed at professi
 
 - foundation from zero,
 - improving conversation,
-- IELTS preparation,
+- IELTS preparation (private training only),
 - English for work,
 - study or a scholarship abroad,
 - travel and daily life.

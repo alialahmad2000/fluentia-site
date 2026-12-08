@@ -14,7 +14,7 @@ export const GOALS = [
   { id: 'work', ar: 'الشغل' },
   { id: 'study', ar: 'الدراسة' },
   { id: 'travel', ar: 'السفر' },
-  { id: 'ielts', ar: 'STEP أو IELTS' },
+  { id: 'ielts', ar: 'اختبار مثل IELTS' },
   { id: 'confidence', ar: 'الثقة بالكلام' },
 ];
 export const goalAr = (id) => GOALS.find((x) => x.id === id)?.ar || '—';
