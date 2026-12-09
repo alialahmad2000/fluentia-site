@@ -40,7 +40,7 @@ Its Phase 1 (free-trial removal across guide/articles/work-english/StartPage, 50
 | A | §1 + §2 Corrections: FACTS.md ground truth; audit + finish all 10 items of §2 (free trial leftovers, `/try` CTA naming, join-flow rewrite everywhere, /guide/step, «معتمدون», unsupported claims, comparison hardening, mistakes-data page, Arabic quality); §2.10 grep gate = 0; push + live verify | DONE (e6a97c8, 2026-12-09) |
 | B | §3 Money pages & entity: `/prices` (+ `/pricing` 301), `/business`, `/ai`, `/press` check/upgrade, `/private` upgrade, homepage sub-H1 + «آخر تحديث» + meta, title suffix «| طلاقة», waiting-list line, Organization sameAs/knowsAbout/slogan/areaServed + wikidata-item.json; push + verify | DONE (24a8a62 … 3c4667a, 2026-12-09) |
 | C1 | §4 content batch 1: items 1–3 (female tutor, comparison 2026, 3 × fluentia-vs pages incl. yalla); sources-phase3.md; push + verify | DONE (779d20b, 2026-12-09) |
-| C2 | §4 content batch 2: items 4–9 (scholarship, IELTS universities, nurses, test fee, academic vs general, free courses); push + verify | TODO |
+| C2 | §4 content batch 2: items 4–9 (scholarship, IELTS universities, nurses, test fee, academic vs general, free courses); push + verify | DONE (cfb920b + d046458, 2026-12-09) |
 | C3 | §4 content batch 3: items 10–15 (job-market stats, EF EPI + cities update, Aramco, ChatGPT, emails/presentations/meetings + hub, pronunciation); push + verify | TODO |
 | C4 | §4 quick wins: existing-page title/H1 fixes, course-prices rows, how-long Cambridge GLH, IELTS hub vs sales page, de-cannibalise the 3 clusters (301s single-hop), /stories noindex if <3 real stories; push + verify | TODO |
 | D | §5 + §6 + §8: regenerate llms/llms-full/.md mirrors + sitemaps with real lastmod; full §6 verification (grep gate, JSON-LD parse, FAQ schema == visible, GPTBot 10 new pages, broken links, 301 single-hop, Lighthouse mobile /, /prices, /private); run `scripts/seo/indexnow.mjs` for every changed/new URL; write `docs/seo/PHASE3-REPORT-DATA.md` (fixed list, new URLs, NEEDS-ALI numbered, next 10 page ideas) | TODO |
@@ -313,3 +313,144 @@ NEEDS-ALI added (#76–#89):
 - #87 the merge + 301
 - #88 «6 إلى 8 دقايق» vs «نحو 5 دقائق»
 - #89 Preply note corrected
+
+### Phase C2 — Content batch 2 (DONE 2026-12-09)
+Commits on main:
+- `cfb920b` Phase C2: content batch 2 (13 files)
+- `d046458` Phase C2: keep 5 internal links in each new page body (4 files).
+  - A re-read after the first push found 6 distinct body links on 4 pages, and the brief allows 3–5 plus the CTA.
+  - The links that were cut stay in `related:`.
+- plus this handoff commit
+- `git fetch` + `git merge origin/main` said "Already up to date" both times. The only foreign commit since C1 is `1757bdf` (Moyasar P2, 19:51), and it touches no file of this phase.
+
+What was done (war-plan §4 items 4–9):
+1. **6 new guide pages**, orders 45–50. Each one has:
+   - `author: organization`, so the Article author is `#organization`;
+   - an answer-first lead of 43–54 words naming «أكاديمية طلاقة (Fluentia Academy)» with a concrete fact;
+   - «آخر تحديث»;
+   - 5–6 FAQ items with FAQPage schema;
+   - exactly 5 distinct internal links in the body, plus the template CTA box and 6 `related:` items;
+   - sources with «راجعناها بتاريخ 9 ديسمبر 2026».
+   - `/guide/scholarship-english-requirements` (`cta: private`):
+     - the King Salman scholarship program's IELTS bands (moe.gov.sa conditions and FAQ pages);
+     - why unconditional admission matters;
+     - the health-specialties track bands;
+     - the Ministry of Health external scholarship plan 2025 as an employer example;
+     - which IELTS type to take;
+     - «IELTS والتوفل وSTEP: وش نقدّم في طلاقة؟».
+   - `/guide/ielts-requirements-saudi-universities` (`cta: private`):
+     - graduate-study bands at KSU, UQU and KKU, with each source page's date printed;
+     - STEP instead of IELTS: the KSU table pairs IELTS 6 with STEP 83;
+     - conditions that recur across university pages;
+     - what we offer.
+   - `/guide/ielts-for-nurses-health-saudi` (`cta: private`):
+     - the Ministry of Education nursing track;
+     - the language condition in the Ministry of Health scholarship;
+     - registration bands abroad from the regulators' own pages: NMC (UK), NMBI (Ireland), Nursing Council NZ, Ahpra;
+     - Academic vs General for nursing;
+     - OET as information only.
+   - `/guide/ielts-test-fee-saudi` (`cta: private`):
+     - 1,705 SAR computer-delivered at IDP and the British Council;
+     - One Skill Retake, with both British Council figures shown;
+     - what the fee covers;
+     - the test cities;
+     - preparation cost next to the test fee.
+   - `/guide/ielts-academic-vs-general` (`cta: private`):
+     - the difference between the two;
+     - which type each goal needs;
+     - IELTS for UKVI;
+     - the same fee for both types.
+   - `/guide/free-english-courses-saudi` (`cta: home`):
+     - what is free on Doroob;
+     - Fluentia's free tools: the level test, 191 irregular verbs, work English in 11 fields;
+     - whether free apps are enough;
+     - when paid learning is worth it, with the price range 750–3,000 SAR, no free trial and a monthly subscription, all from FACTS.
+2. **Offer rules on every page.**
+   - The 3 pages that mention TOEFL say «ما نقدّم تحضير التوفل»: scholarship, universities, nurses. TOEFL bands appear as information only.
+   - The pages that offer STEP use the exact line «لاختبار STEP دورة مستقلة منفصلة عن الباقات، وتفاصيلها وسعرها عند التواصل»: scholarship, universities.
+   - IELTS preparation is offered only inside the private packages (2,000 / 3,000 SAR), with no band guarantee.
+   - No price or details are given for STEP.
+3. **Hub.** `/guide/ielts` gained «## صفحات IELTS المفصّلة في دليل طلاقة», which links the 6 pages and ielts-private-training. Its related list and inline links were also updated.
+   - The related lists of `ielts-private-training` and `step` were updated.
+   - C4 still owns the hub vs sales split.
+4. **Sources.** `docs/seo/sources-phase3.md` gained «## Phase C2 (content batch 2), checked 2026-12-09»:
+   - 88 rows, each with URL, date and exact quote, third-party sources labelled as such;
+   - notes on the conflicts found (#92, #93, #99).
+   - `scratchpad/c2/tools/strictcheck-c2.py` checked every quoted fragment in those rows against the saved page text: 0 bad.
+   - Every number on the 6 pages is in that log or in FACTS.md.
+   - The MOH PDF's text layer is garbled, so it is quoted verbatim with a readable rendering in brackets.
+5. **Other docs.**
+   - `docs/seo/keywords.md`: clusters 2, 5, 8, 9 and 10 now point at the new pages. Cluster 10 is «STEP served; TOEFL not».
+   - `scripts/seo-lastmod.json`: +6 keys (86 → 92).
+
+Files:
+- `content/guide/`
+  - new: scholarship-english-requirements, ielts-requirements-saudi-universities, ielts-for-nurses-health-saudi, ielts-test-fee-saudi, ielts-academic-vs-general, free-english-courses-saudi
+  - edited: ielts, ielts-private-training, step
+- `docs/seo/`: NEEDS-ALI.md, keywords.md, sources-phase3.md, this file
+- `scripts/seo-lastmod.json`
+
+Local gates (fresh `npm run build` of the final content, exit 0):
+- **build-guide:** 50 pages (was 44), no warnings.
+  - Each new page is in html, .md, llms.txt, llms-full.txt and sitemap-guide.xml (45 URLs).
+  - Each has FAQPage JSON-LD and a link from the hub.
+- **`scratchpad/c2/tools/pagecheck.py`:** 0 errors on the 6 pages. It checks:
+  - lead 40–60 words, FAQ 4–6, internal links, related ≥ 3, sources section;
+  - length limits for title, description and summary;
+  - forbidden strings: معتمد, native, مضمون/نضمن, Arabic-Indic digits, «ما نقدّم تحضير ستيب», `app…/try`.
+- **Forbidden-claim residue:** 0.
+- **Retired-claim grep:** the same hits as main before C2 (journal, journey, preview, start/form, terms, and one llms-full line from an older guide). None is on a C2 page.
+- **JSON-LD:** 516 blocks in 105 files, 0 parse failures; 73 FAQPage blocks with 478 Q&A. The 2 mismatches are not on C2 pages:
+  - the known /verbs whitespace artifact;
+  - the homepage, new since C1 and caused by `1757bdf`: its visible FAQ says 53 SAR while the static JSON-LD in `index.html` says 50. See #105.
+- **Internal links:** 8,338 checked, 0 missing targets.
+- **Disk:** about 7.9 GB free after the build. `wt/dist` and `wt/dist-ssr`, my own build output, were deleted after the verify.
+
+Live verify:
+- `cfb920b`: pushed 20:31:45. GitHub check "Cloudflare Pages" success at 20:32:56 (+03).
+  - `scratchpad/c2/tools/liveverify-c2.py` uses curl -A GPTBot. It compares visible text and JSON-LD with the local build, compares text files byte for byte, and looks for one Arabic phrase per target in the raw response.
+  - Result: 1/21 at 20:32:48, **21/21 at 20:33:50**.
+- `d046458`: pushed 20:34:58. Check success at 20:36:03.
+  - Result: 12/21 at 20:35:25, **21/21 at 20:36:28**.
+- Targets:
+  - the 6 pages and their .md mirrors;
+  - /guide/, /guide/ielts and its .md, /guide/ielts-private-training, /guide/step;
+  - llms.txt, llms-full.txt, sitemap-guide.xml, sitemap.xml.
+- `scratchpad/c2/tools/bytecheck-c2.sh`: **21/21 live responses byte-identical** to the local build of `d046458`.
+
+Blockers: none. These gaps were kept off the site rather than guessed:
+- no SCFHS band found (#90);
+- the IRCC page failed, so there are no Canadian bands (#91);
+- hrdf.org.sa returned 500 (#97).
+
+For the next phases:
+- **C3:** same method as C2:
+  - `author: organization`;
+  - every external figure logged with URL, date and quote, then strictcheck;
+  - 3–5 body links, with the rest in `related:`.
+  - Keep the meeting fee at FACTS (50) until #105 is answered, and add no new fee mentions.
+- **C4:**
+  - the /guide/ielts hub vs sales split: the hub now has the detailed-pages section, and the sales copy still sits in /guide/ielts and /guide/ielts-private-training;
+  - sync the meeting fee everywhere once Ali answers #105.
+- **Phase D:**
+  - IndexNow for the 6 new URLs plus /guide/, /guide/ielts, /guide/ielts-private-training and /guide/step;
+  - the §6 "FAQ schema == visible" check will flag the homepage until #105 is synced;
+  - re-check the MOE, MOH, KSU, UQU, KKU, British Council, IDP and Doroob figures by March 2027.
+
+NEEDS-ALI added (#90–#105):
+- #90 no SCFHS IELTS band found
+- #91 Canada/IRCC failed, no bands
+- #92 British Council One Skill Retake 1,075 vs 1,099 SAR
+- #93 IDP test centres 31 vs 27
+- #94 the MOH 2025 plan may be replaced
+- #95 the MOE health track is dated 2021
+- #96 the MOE age rule contradicts itself (kept off)
+- #97 no open English program under HRDF/Doroob
+- #98 Doroob's new name
+- #99 KSU STEP 83 vs 85
+- #100 old KSU pages (2023)
+- #101 do we prepare for both Academic and General Training?
+- #102 OET
+- #103 IDP promo code kept off
+- #104 the scholarship site is «تحت التحديث»
+- **#105 meeting fee 50 vs 53 SAR** (`1757bdf`; FACTS and all SEO surfaces say 50, /meeting and the homepage's visible FAQ say 53)
