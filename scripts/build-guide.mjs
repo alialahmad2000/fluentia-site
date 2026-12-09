@@ -141,6 +141,9 @@ function parseFile(name, raw) {
     // own URL via `path:`, no «دليل طلاقة» crumb, WebPage schema (or `schema:`), full brand title.
     kind: fm.kind === "press" ? "press" : fm.kind === "page" ? "page" : "guide",
     schema: fm.schema || null,
+    // phase 3 C1: war plan §4 asks «author Organization» on its new content pages (`author: organization`);
+    // every other page keeps the founder (#ali) as Article author.
+    author: fm.author === "organization" ? "organization" : "founder",
     body: m[2].replace(/\r/g, "").trim(),
   };
   page.path = page.slug === "index" ? "/guide/" : page.slug.startsWith("en/") ? `/${page.slug}` : `/guide/${page.slug}`;
@@ -426,7 +429,7 @@ function jsonLd(page, faq, howto, pages) {
       inLanguage: page.lang === "en" ? "en" : "ar",
       datePublished: page.datePublished,
       dateModified: page.dateModified,
-      author: { "@id": ALI_ID },
+      author: { "@id": page.author === "organization" ? ORG_ID : ALI_ID },
       publisher: { "@id": ORG_ID },
       mainEntityOfPage: page.url,
       image: OG_GUIDE,

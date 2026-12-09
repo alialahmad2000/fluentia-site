@@ -9,7 +9,7 @@ crumb: طلاقة مقابل EF
 summary: مقارنة عادلة بين أكاديمية طلاقة وEF English Live: الصيغة والتسعير والمتابعة، مع مصادر معلومات EF وتاريخ المراجعة.
 datePublished: 2026-12-08
 dateModified: 2026-12-09
-related: best-online-english-academy-saudi, how-to-choose-online-english-academy, apps-vs-tutor-vs-academy, english-course-prices-saudi
+related: online-english-academies-saudi-compared-2026, how-to-choose-online-english-academy, apps-vs-tutor-vs-academy, english-course-prices-saudi
 cta: home
 howto: false
 lang: ar

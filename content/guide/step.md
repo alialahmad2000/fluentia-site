@@ -9,7 +9,7 @@ crumb: اختبار ستيب STEP
 summary: ما هو ستيب، من يطلبه، أقسامه، التسجيل، خطة التحضير حسب المستوى، وأخطاء المتحدثين بالعربية، ودورة ستيب المستقلة في أكاديمية طلاقة.
 datePublished: 2026-11-14
 dateModified: 2026-12-09
-related: ielts, cefr-levels, how-long-to-learn-english, how-it-works, private-training, best-online-english-academy-saudi
+related: ielts, cefr-levels, how-long-to-learn-english, how-it-works, private-training, online-english-academies-saudi-compared-2026
 cta: home
 howto: false
 lang: ar

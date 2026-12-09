@@ -9,7 +9,7 @@ crumb: الأسئلة الشائعة
 summary: 56 سؤالاً وجواباً عن الانضمام والأسعار والحصص والمنهج والمنصّة وIELTS في أكاديمية طلاقة.
 datePublished: 2026-10-27
 dateModified: 2026-12-09
-related: pricing, how-it-works, about, private-training, best-online-english-academy-saudi
+related: pricing, how-it-works, about, private-training, online-english-academies-saudi-compared-2026
 cta: home
 howto: false
 faqAll: true

@@ -9,7 +9,7 @@ crumb: كيف تبدأ الدراسة
 summary: ست خطوات من طلب الانضمام إلى الحصص: القروبات بدون دفع خلال الطلب، والتدريب الفردي يبدأ بلقاء مبدئي، وبعدها المتابعة وقياس التقدّم على المنصّة.
 datePublished: 2026-10-27
 dateModified: 2026-12-09
-related: pricing, about, faq, private-training, best-online-english-academy-saudi
+related: pricing, about, faq, private-training, online-english-academies-saudi-compared-2026
 cta: home
 howto: true
 lang: ar

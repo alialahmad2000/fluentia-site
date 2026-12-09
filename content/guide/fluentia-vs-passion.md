@@ -9,7 +9,7 @@ crumb: طلاقة مقابل شغف
 summary: مقارنة عادلة بين أكاديمية طلاقة وأكاديمية شغف للموظفين: برنامج أداء فردي مدته 30 يوماً مقابل اشتراك شهري، مع المصدر وتاريخ المراجعة.
 datePublished: 2026-12-08
 dateModified: 2026-12-09
-related: english-for-work, english-for-job-interviews, private-training, best-online-english-academy-saudi
+related: english-for-work, english-for-job-interviews, private-training, online-english-academies-saudi-compared-2026
 cta: private
 howto: false
 lang: ar

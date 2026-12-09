@@ -9,7 +9,7 @@ crumb: دليل طلاقة
 summary: فهرس صفحات الحقائق والأدلة: الأسعار، الباقات، طريقة البدء، الأسئلة الشائعة، وصفحات تعليمية.
 datePublished: 2026-10-27
 dateModified: 2026-12-09
-related: about, pricing, faq, best-online-english-academy-saudi
+related: about, pricing, faq, online-english-academies-saudi-compared-2026
 cta: home
 ---
 **أكاديمية طلاقة (Fluentia Academy)** أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للكبار: حصص مباشرة عبر Google Meet في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، متابعة يومية من المدرّب، ومنصّة تعلّم من Pre-A1 إلى C1. الحصص المباشرة من 750 إلى 3,000 ريال شهرياً، والانضمام بطلب لقائمة الانتظار على [صفحة الانضمام](/join).

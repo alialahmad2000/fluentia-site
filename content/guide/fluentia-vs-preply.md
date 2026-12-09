@@ -9,7 +9,7 @@ crumb: طلاقة مقابل Preply
 summary: مقارنة عادلة بين أكاديمية طلاقة ومنصّة Preply: سوق مدرّسين مستقلين مقابل أكاديمية بمنهج ومتابعة، مع مصادر معلومات Preply وتاريخ المراجعة.
 datePublished: 2026-12-08
 dateModified: 2026-12-09
-related: apps-vs-tutor-vs-academy, best-online-english-academy-saudi, private-english-lessons-online, english-course-prices-saudi
+related: apps-vs-tutor-vs-academy, online-english-academies-saudi-compared-2026, private-english-lessons-online, english-course-prices-saudi
 cta: home
 howto: false
 lang: ar

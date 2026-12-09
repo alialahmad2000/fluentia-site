@@ -9,7 +9,7 @@ crumb: اختيار أكاديمية أونلاين
 summary: قائمة فحص قبل الدفع لأي أكاديمية إنجليزي أونلاين، وجدول بإجابات طلاقة على كل سؤال، بما فيها أين لا تكون الخيار الأرخص.
 datePublished: 2026-10-27
 dateModified: 2026-12-09
-related: apps-vs-tutor-vs-academy, group-vs-private, is-fluentia-legit, pricing, best-online-english-academy-saudi
+related: apps-vs-tutor-vs-academy, group-vs-private, is-fluentia-legit, pricing, online-english-academies-saudi-compared-2026
 cta: home
 howto: false
 lang: ar

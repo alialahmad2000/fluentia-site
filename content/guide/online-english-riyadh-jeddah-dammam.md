@@ -9,7 +9,7 @@ crumb: إنجليزي أونلاين في مدن السعودية
 summary: لماذا لا تحتاج أكاديمية إنجليزي حضورية في مدينتك، وكيف تعمل حصص طلاقة أونلاين لمن في الرياض وجدة والدمام وغيرها.
 datePublished: 2026-12-08
 dateModified: 2026-12-09
-related: online-english-saudi-arabia, best-online-english-academy-saudi, english-course-prices-saudi, private-english-teacher-online, english-for-employees, group-vs-private
+related: online-english-saudi-arabia, online-english-academies-saudi-compared-2026, english-course-prices-saudi, private-english-teacher-online, english-for-employees, group-vs-private
 cta: home
 howto: false
 lang: ar
@@ -55,7 +55,7 @@ lang: ar
 3. في القروبات (أساس وتميّز) ما فيه أي دفع خلال الطلب ولا لقاء مبدئي: تدفع لما ينفتح لك مقعد، ويوصلك واتساب وعندك 48 ساعة تأكّد فيها مقعدك.
 4. في التدريب الفردي (الفردي والمكثّف) أول خطوة لقاء مبدئي مع علي الأحمد، مؤسس أكاديمية طلاقة، رسومه 50 ريال وتُخصم من أول شهر: بعد الطلب مباشرة تحوّل الرسوم وترفع الإيصال، ونرسل لك موعد اللقاء ([كيف يمشي اللقاء](/meeting)).
 
-للمقارنة مع خيارات أخرى: [أفضل أكاديمية إنجليزي أونلاين في السعودية](/guide/best-online-english-academy-saudi) و[تعلّم الإنجليزي أونلاين في السعودية](/guide/online-english-saudi-arabia).
+للمقارنة مع خيارات أخرى: [مقارنة أكاديميات الإنجليزي أونلاين في السعودية 2026](/guide/online-english-academies-saudi-compared-2026) و[تعلّم الإنجليزي أونلاين في السعودية](/guide/online-english-saudi-arabia).
 
 ## أسئلة شائعة
 

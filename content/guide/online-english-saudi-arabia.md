@@ -9,7 +9,7 @@ crumb: تعلم الإنجليزي أونلاين
 summary: الدليل الشامل: طرق تعلم الإنجليزي أونلاين، والاختيار حسب الهدف، والوقت والتكلفة، وروابط كل صفحات دليل طلاقة.
 datePublished: 2026-10-27
 dateModified: 2026-12-09
-related: how-to-choose-online-english-academy, pricing, english-for-work, online-english-riyadh-jeddah-dammam, best-online-english-academy-saudi, english-for-employees
+related: how-to-choose-online-english-academy, pricing, english-for-work, online-english-riyadh-jeddah-dammam, online-english-academies-saudi-compared-2026, english-for-employees
 cta: home
 howto: false
 lang: ar

@@ -106,6 +106,11 @@ export const REDIRECTS = [
   { from: "/guide/pricing", to: "/prices", status: 301 },
   { from: "/guide/pricing/", to: "/prices", status: 301 },
   { from: "/guide/pricing.md", to: "/prices.md", status: 301 },
+  // 2026-12-09 (SEO/GEO phase 3 C1): the «best academy» page merged into the dated comparison page
+  // (one primary per intent). Same three forms as /guide/pricing, each one hop.
+  { from: "/guide/best-online-english-academy-saudi", to: "/guide/online-english-academies-saudi-compared-2026", status: 301 },
+  { from: "/guide/best-online-english-academy-saudi/", to: "/guide/online-english-academies-saudi-compared-2026", status: 301 },
+  { from: "/guide/best-online-english-academy-saudi.md", to: "/guide/online-english-academies-saudi-compared-2026.md", status: 301 },
   // 2026-12-08 cannibalization: articles that competed with a /guide page 301 to the winner
   // (src/content/articles.js RETIRED_ARTICLES). Percent-encoded: _redirects matches the raw path.
   ...Object.entries(RETIRED_ARTICLES).map(([slug, to]) => ({

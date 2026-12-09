@@ -9,7 +9,7 @@ crumb: طلاقة مقابل Berlitz
 summary: مقارنة عادلة بين أكاديمية طلاقة وBerlitz السعودية: الصيغ وعدد الطلاب في الحصة والأسعار المنشورة، مع المصادر وتاريخ المراجعة.
 datePublished: 2026-12-08
 dateModified: 2026-12-09
-related: best-online-english-academy-saudi, how-to-choose-online-english-academy, group-vs-private, english-course-prices-saudi
+related: online-english-academies-saudi-compared-2026, how-to-choose-online-english-academy, group-vs-private, english-course-prices-saudi
 cta: home
 howto: false
 lang: ar

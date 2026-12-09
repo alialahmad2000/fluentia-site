@@ -9,7 +9,7 @@ crumb: مدرس إنجليزي خصوصي أونلاين
 summary: كيف تعمل الحصص الفردية مع مدرّب سعودي أونلاين، والفرق بين الفردي والمكثّف، ومن تناسبه، وأي مدينة تخدم الأكاديمية.
 datePublished: 2026-12-08
 dateModified: 2026-12-09
-related: private-english-lessons-online, private-training, group-vs-private, apps-vs-tutor-vs-academy, english-course-prices-saudi, online-english-riyadh-jeddah-dammam
+related: private-english-lessons-online, female-english-tutor-online, private-training, group-vs-private, apps-vs-tutor-vs-academy, english-course-prices-saudi, online-english-riyadh-jeddah-dammam
 cta: private
 howto: false
 lang: ar

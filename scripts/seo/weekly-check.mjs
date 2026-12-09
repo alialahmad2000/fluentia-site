@@ -138,7 +138,7 @@ const smPaths = [...sitemapSet].map((u) => new URL(u).pathname);
 const robots = {};
 for (const bot of Object.keys(BOTS)) robots[bot] = smPaths.filter((p) => !robotsAllowed(bot, p)).length;
 const html200 = Object.entries(pages).filter(([, r]) => r.status === 200 && r.words !== undefined && !/noindex/i.test(`${r.robotsMeta || ""} ${r.xRobots || ""}`)).map(([u]) => u);
-const sample = ["/", "/about", "/private", "/join", "/level-test", "/guide", "/guide/best-online-english-academy-saudi", "/guide/english-course-prices-saudi", "/guide/ielts-private-training", "/work-english"]
+const sample = ["/", "/about", "/private", "/join", "/level-test", "/guide", "/guide/online-english-academies-saudi-compared-2026", "/guide/english-course-prices-saudi", "/guide/ielts-private-training", "/work-english"]
   .map((p) => SITE + p).filter((u) => html200.includes(u) || html200.includes(u.replace(/\/$/, "") + "/") || u === SITE + "/");
 const bots = {};
 await pool(sample, 2, async (u) => {

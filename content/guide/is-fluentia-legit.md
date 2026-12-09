@@ -9,7 +9,7 @@ crumb: هل طلاقة موثوقة؟
 summary: حقائق قابلة للتحقق: أسعار وشروط منشورة، وانضمام بطلب لقائمة الانتظار بلا دفع خلال الطلب في القروبات، وأدوات مجانية يجرّبها أي شخص.
 datePublished: 2026-10-27
 dateModified: 2026-12-09
-related: about, pricing, faq, how-it-works, best-online-english-academy-saudi
+related: about, pricing, faq, how-it-works, online-english-academies-saudi-compared-2026
 cta: home
 howto: false
 lang: ar
