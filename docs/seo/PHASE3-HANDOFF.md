@@ -46,7 +46,7 @@ Its Phase 1 (free-trial removal across guide/articles/work-english/StartPage, 50
 | C3 | §4 content batch 3: items 10–15 (job-market stats, EF EPI + cities update, Aramco, ChatGPT, emails/presentations/meetings + hub, pronunciation); push + verify | DONE (bff0648, 07ed634, cfa23a2, ec6e279 → 320e077, 2026-12-09) |
 | C4 | §4 quick wins: existing-page title/H1 fixes, course-prices rows, how-long Cambridge GLH, IELTS hub vs sales page, de-cannibalise the 3 clusters (301s single-hop), /stories noindex if <3 real stories; push + verify | DONE (8e4e2f1, 89b29e3, 7008904, 1b591a8, 7704a6b, 112039b, 2026-12-10) |
 | D | §5 + §6 + §8: regenerate llms/llms-full/.md mirrors + sitemaps with real lastmod; full §6 verification (grep gate, JSON-LD parse, FAQ schema == visible, GPTBot 10 new pages, broken links, 301 single-hop, Lighthouse mobile /, /prices, /private); run `scripts/seo/indexnow.mjs` for every changed/new URL; write `docs/seo/PHASE3-REPORT-DATA.md` (fixed list, new URLs, NEEDS-ALI numbered, next 10 page ideas) | DONE (fc1edad … 810905a + report, 2026-12-10) |
-| E | Ali's answers (2026-12-10 02:05), see «Ali's answers» below: apply all, push, verify live | TODO |
+| E | Ali's answers (2026-12-10 02:05), see «Ali's answers» below: apply all, push, verify live | DONE (575eb03, 2026-12-10) |
 
 ## Ali's answers 2026-12-10 (Phase E applies these; they OVERRIDE FACTS / NEEDS-ALI)
 1. Public prices = 780 / 1,555 / 2,070 / 3,100. The figures 750 / 1,500 / 2,000 / 3,000 are INTERNAL ONLY: they must not appear on any public surface (pages, llms, .md mirrors, JSON-LD, sitemap-adjacent text, /press, /ai, brochures served by the site). In FACTS.md, mark them internal and say never publish.
@@ -679,3 +679,63 @@ FYI for whoever comes next:
 - /start/form still renders Arabic-Indic digits (noindex; `StartPage.jsx` is another session's).
 - The homepage impact band (12,000 / 8,700 / 7,900 / 500) is a 2026-11-16 snapshot: refresh it before quoting it anywhere else.
 - Re-check dates: competitor figures by March 2027; MOH plan mid-2027; EF EPI and ETS at their next editions; Aramco CDPNE when registration opens; British Council, EF Riyadh and Al-Faisal prices next season.
+
+---
+
+## Log — Phase E (Ali's answers 2026-12-10), DONE 2026-12-10 02:20
+
+Commit **575eb03** pushed to main 02:20 (no merge needed, main was 0375ebe); live 02:21:54. Build: all gates pass, 57 guide pages, llms, 97 sitemap URLs.
+
+Applied:
+- **1 Public prices**: every public surface prints only 780 / 1,555 / 2,070 / 3,100. `/legacy` (`src/App.jsx`) hard-coded 2,000 → `PRICES.fardi`, its "us" comparison row → the live range, and the `privateContent.js` comment → 3,100. A new RETIRED gate in `scripts/build-guide.mjs` blocks 750 / 1,500 / 2,000 / 3,000 written as a price (ر.س / ريال / SAR) in guides. FACTS §000 #1 marks them INTERNAL and says never publish. Brochure PDFs carry no prices (checked).
+- **2 No VAT/tax**:
+  - Removed from 5 guides, including the British Council «77 ر.س قبل الضريبة» lines and the job-interview example.
+  - The 3 VAT example sentences in `src/content/articles.js` were rewritten.
+  - The CR example in `work-english/legal.js` was rewritten.
+  - A RETIRED gate `/ضريب|VAT|tax/` now runs on guides.
+- **3 Meeting payment, card + bank transfer**:
+  - The pages changed: `paidMeeting.js` (steps + FAQ), `MeetingExplainer.jsx`, the homepage FAQ in `index.html` and `JoinHome.jsx`, 15 guides and `build-guide.mjs` (the llms meeting lines).
+  - The transfer/receipt RETIRED patterns were removed.
+  - Checkout logic is untouched.
+- **5 No native speaker**: already clean; 0 hits live.
+- **7 Self-study unlisted**:
+  - `PRICING.entryTier.unlisted = true`. Hide, don't delete: the code, route and `prices.js` data are kept.
+  - The tier is skipped in V1Pricing, PricingSection, cinema-preview More, landing-preview, joinContent TIERS, StartPage, the legacy App, the FORM tier options and the `org.mjs` `packages()` Course JSON-LD.
+  - The self-study Course block and its 500 Offer were removed from `index.html`.
+  - 23 guides updated (rows, sentences, FAQ).
+  - `{{price:self_study}}` and the self-study phrases fail the build.
+- **9 TOEFL**: `JoinApply.jsx` `SITE_LABEL` shows «التوفل (قريباً)». The stored value `toefl` and lms `questions.ts` are unchanged.
+- **10 /executive**:
+  - 7,000 and «3 موظفين» are gone from the page, FAQ, `seo.js` description and OG.
+  - The fee reads «عند الطلب» and «نرسل لك الرسوم بعد ما توصلنا رسالتك», and companies read «عرض حسب عدد الموظفين».
+  - The form label «(3 فأكثر)» and its min-3 check became ≥ 1. The server sprint-public has no minimum.
+  - `EXEC_PRICE_SAR` is kept in code, unpublished.
+- **4, 6, 8 (unanswered)**: nothing changed; they stay open in NEEDS-ALI (#105 fee, #42/#58 «د.», #76–#80).
+- **Docs**:
+  - FACTS.md has a new §000 «Ali's decisions 2026-12-10», which wins over every row.
+  - The old rows are patched with superseded/internal notes, and §4 is flagged INTERNAL with self-study UNLISTED.
+  - NEEDS-ALI.md marks #40, #57, #69, #70, #75, #84, #105 (payment part), #106 and #116 DECIDED, and adds #118–#123.
+
+Files: 29 `content/guide/*.md`, `index.html`, `scripts/build-guide.mjs`, `scripts/guide/org.mjs`, `src/App.jsx`, `src/content/{articles,paidMeeting,seo,sprintPages}.js`, `src/content/work-english/legal.js`, `src/pages/{AboutPage,StartPage}.jsx`, `src/pages/apply/JoinApply.jsx`, `src/pages/cinema-preview/More.jsx`, `src/pages/executive/ExecutivePage.jsx`, `src/pages/join/joinContent.js`, `src/pages/landing-preview/shared.jsx`, `src/pages/landing-v2/{PricingSection.jsx,content.js}`, `src/pages/meeting/MeetingExplainer.jsx`, `src/pages/next/JoinHome.jsx`, `src/pages/private/privateContent.js`, `src/pages/sprint/ExecutiveForm.jsx`, `src/pages/v1/V1Pricing.jsx`, `docs/seo/{FACTS,NEEDS-ALI}.md`.
+
+Live verify, `curl -A GPTBot` at 02:22:
+- Pages checked: /, /prices, /private, /meeting, /executive, /ai, /press, /en/press, /llms.txt, /llms-full.txt.
+- Every page: self-study 0, VAT/tax 0, internal price as SAR 0, «500 ر.س» 0, native 0, and only 780 / 1,555 / 2,070 / 3,100 present.
+- /: 4 Course JSON-LD blocks.
+- /meeting: «بتحويل بنكي» present.
+- /executive: «7,000» 0 (the only "7000" is a JS `setTimeout`), «3 موظفين» 0, «عند الطلب» ×2.
+- /join chunk `JoinApply-BHzfeSM8.js` contains «التوفل (قريباً)».
+
+IndexNow: 40 URLs sent at 02:23 and got **HTTP 200**: the 29 changed guides (by live path), /, /prices, /private, /meeting, /executive, /join, /about, /work-english, /work-english/legal, the CV article, llms.txt and llms-full.txt.
+
+Not applied, or exceptions (all in NEEDS-ALI #118–#123):
+- The VAT vocabulary in the accounting-English lesson `/work-english/accounting` (curriculum, kept).
+- The TikTok pixel default `value = 750`.
+- The legacy unrendered `pr:500` and the `whatsapp.js` `packageSelfLearn` text.
+- The /executive "30 days, daily session" definition.
+- lms `questions.ts` still says «TOEFL».
+- The /join application copy still says the meeting fee is card only (only the TOEFL label was authorised on /join), and the /meeting guest checkout is card-only by design.
+
+Build output deleted. Scripts are in scratchpad `e/` (not committed).
+
+Blockers: none.
