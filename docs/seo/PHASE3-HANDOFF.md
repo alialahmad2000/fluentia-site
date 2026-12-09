@@ -34,6 +34,8 @@ Its Phase 1 (free-trial removal across guide/articles/work-english/StartPage, 50
 - New guide pages set `author: organization` (opt-in added in C1).
 - Disk is tight (about 5.7 GB free at 19:18). Run `df -h /` before a build and delete only your own build copies.
 
+- **Meeting fee = 53 SAR, by card** (orchestrator, 20:45; mirrors live /meeting after Moyasar P2 1757bdf). Source: `src/content/paidMeeting.js`. 53 SAR includes VAT and payment fees. Pay by card (mada, Visa, Mastercard) or Apple Pay on the /meeting page, and a receipt is emailed. It is deducted from the first month. Private path only. This supersedes «50 SAR transfer» everywhere (FACTS.md, guides, /about, /private, /prices, /ai, /press, the homepage FAQ JSON-LD, llms). C3 syncs it FIRST, as its own commit. Keep it listed in NEEDS-ALI as "confirm", not as open.
+
 ## Phases
 | # | Phase (war-plan section) | Status |
 |---|---|---|
