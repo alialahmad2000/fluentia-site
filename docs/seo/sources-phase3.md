@@ -20,6 +20,10 @@ Pages that cite these sources:
 - `content/guide/ielts-test-fee-saudi.md` (Phase C2)
 - `content/guide/ielts-academic-vs-general.md` (Phase C2)
 - `content/guide/free-english-courses-saudi.md` (Phase C2)
+- `content/guide/english-saudi-job-market-stats.md` (Phase C3)
+- `content/guide/saudi-english-proficiency-ef-epi.md` (Phase C3)
+- `content/guide/learn-english-with-chatgpt.md` (Phase C3)
+- `content/guide/online-english-riyadh-jeddah-dammam.md` (Phase C3, EF EPI city scores)
 
 ## Phase A (corrections), checked 2026-12-09
 
@@ -359,3 +363,100 @@ Notes on Doroob:
 - The site no longer uses the name «دروب» on its own pages. It calls itself «منصة برنامج التدريب الإلكتروني», while the course pages on lms.doroob.sa still carry "Doroob" in their titles. Our page uses «دروب» because that is what people search for, and says what the site calls itself now (NEEDS-ALI #98).
 - The HRDF site (hrdf.org.sa) returned HTTP 500 when we read it, so no figure on our pages comes from it.
 - The conversation course is titled «للمبتدئين» but the page lists its level as «متوسط». Our table shows the level as written on the page.
+
+## Phase C3 (content batch 3), checked 2026-12-09
+
+Pages: `english-saudi-job-market-stats`, `saudi-english-proficiency-ef-epi`, `learn-english-with-chatgpt`, and the EF EPI city section of `online-english-riyadh-jeddah-dammam` (chunk 1). Fluentia's own numbers on these pages (the 26-question level test, the 11 work-English glossaries, the platform's AI assessment and «الترديد بصوتك», the free-alternatives line) come from `docs/seo/FACTS.md`. Every source below was opened on 2026-12-09. Press releases and news articles keep their own publication dates, given in the notes.
+
+### ETS: TOEIC Global English Skills Report, Saudi Arabia Insights (press release on Zawya)
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| Report name | https://www.zawya.com/en/press-release/research-studies/toeic-report-finds-english-proficiency-increasingly-critical-to-workforce-competitiveness-in-saudi-arabia-340121 | 2026-12-09 | "TOEIC Global English Skills Report: Saudi Arabia Insights" |
+| 69 HR decision makers in Saudi Arabia, surveyed 30 September to 10 October 2025; the global survey covered over 1,300 in 17 countries | same | 2026-12-09 | "surveyed over 1,300 HR decision makers across 17 countries" … "The Saudi Arabia insights are based on responses from 69 HR decision makers surveyed between September 30 and October 10, 2025." |
+| 94% say English is critical to the organisation's success; 90% say it is more important than five years ago | same | 2026-12-09 | "94% of employers believe English proficiency is critical to the success of their organization, while 90% say it is more important today than it was five years ago" |
+| 84% use English assessments for hiring and screening, 84% before training; 75% after training and for promotion readiness | same | 2026-12-09 | "Eighty-four percent of organizations currently use English assessments for hiring and screening, while the same percentage use them before training programs. Seventy-five percent use them for post-training evaluation and for promotion readiness." |
+| 42% require an English assessment for all new hires; 43% more expect it within five years | same | 2026-12-09 | "Forty-two percent of employers in Saudi Arabia said English assessments are already required for all new hires, while another 43% expect this to become standard practice within five years." |
+| 83% competitive disadvantage; 93% more efficient with stronger assessments in hiring | same | 2026-12-09 | "83% of employers believe lacking English proficiency creates a competitive disadvantage, while 93% said their organization would be more efficient if stronger English assessments were used during hiring." |
+| 83% say AI integration increases the need for workplace English; 99% say AI-driven role changes increase it | same | 2026-12-09 | "Eighty-three percent of HR leaders in Saudi Arabia said AI integration increases the need for workplace English proficiency, while 99% said shifts in role responsibilities due to AI automation are increasing the need for stronger English skills." |
+| Published 19 May 2026 | same | 2026-12-09 | «"datePublished":"2026-05-19T10:27:16.052Z"» (page metadata) |
+
+Notes on the ETS release: a quote in the release attributed to ETS says "The UAE findings", apparently copied from the UAE edition. We did not use that quote.
+
+### ETS: Middle East and global workforce mobility (ets.org)
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| Saudi Arabia: 90% more important than five years ago; 94% critical (the same figures as the release) | https://www.ets.org/insights-and-perspectives/middle-east-global-workforce-mobility.html | 2026-12-09 | "while in Saudi Arabia that figure rises to 90%" … "94% in Saudi Arabia say English proficiency is critical to their organization’s success" |
+| 97% of Saudi HR leaders cite the need to evaluate AI-generated information and write effective prompts | same | 2026-12-09 | "In Saudi Arabia, this is especially pronounced, with 97% of HR leaders citing the need to evaluate AI-generated information and generate effective prompts, and 99% pointing to AI-driven changes in roles" |
+
+### Pearson: English skills study, Saudi results (press release on Zawya)
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| Method: 5,000 people across Japan, Saudi Arabia, Brazil, Italy and Florida, by PSB Insights at the end of 2023; aged 18 to 64; learning or using English for work | https://www.zawya.com/en/press-release/research-studies/english-skills-have-life-changing-impact-opening-doors-to-wider-job-opportunities-and-fostering-stronger-friendships-533530 | 2026-12-09 | "Pearson’s study of 5,000 speakers of English as a second or additional language was conducted by PSB Insights at the end of 2023 across Japan, Saudi Arabia, Brazil, Italy and USA (Florida.)" … "Respondents were aged 18-64, who didn’t speak English as a first language, and were either: actively learning English, regularly using English at work, professionally motivated to learn English or believed English would make their job easier or improve their job prospects." |
+| 98% say English is essential for employment | same | 2026-12-09 | "98% of Saudi respondents perceive English proficiency as essential for employment" |
+| 93% say English is crucial to earning potential | same | 2026-12-09 | "a majority (93%) of Saudi respondents deem English proficiency as crucial in determining their earning potential" |
+| Over 300,000 SAR a year: 11% with limited English, 42% with high English | same | 2026-12-09 | "only 11% of those with limited English reported earning over 300,000 SAR per year, whereas for those with a high level of English proficiency, this figure rises to 42%" |
+| Management role: 43% with limited English, 82% with advanced English | same | 2026-12-09 | "43% of those with limited English proficiency are in a Management role vs 82% of those with advanced English skills" |
+| 80% hold an English qualification, 42% feel confident in all four skills | same | 2026-12-09 | "While 80% of respondents in Saudi stated that they had an English qualification, only a little more than a quarter (42%) feel confident across all four skills" |
+| 94% value learning and development; 44% of companies offer language upskilling | same | 2026-12-09 | "Despite 94% of workers expressing the importance of learning and development, only 44% of companies in Saudi Arabia currently offer language upskilling programs" |
+| 23% work for a company that adopted English as its working language | same | 2026-12-09 | "23% of respondents in Saudi Arabia working for a company that has adopted English as the working language" |
+| 49% learn English to offset the impact of AI and technology on their careers | same | 2026-12-09 | "49% of respondents are pursuing English language to mitigate the impact of AI and technology on their careers" |
+| 40% say school did not get them to a working level; over half (53%) put this down to teaching focused on grammar and vocabulary | same | 2026-12-09 | "40% felt their formal education failed to equip them with a good enough level of English to communicate properly. Over half (53%) said this was because their learning was focused on grammar and vocabulary, rather than using English in real-world situations." |
+| Published 13 March 2024 | same | 2026-12-09 | «"datePublished":"2024-03-13T11:54:24.058Z"» (page metadata) |
+
+Notes on Pearson:
+- The release does not give the number of Saudi respondents. Our pages say so.
+- The release calls 42% "a little more than a quarter". We use the figure (42%) and not that wording.
+- The Pearson Saudi report PDF that the war plan names (income of about 147k against 279k SAR) returned HTTP 404 on both paths we tried, and the Gulf Business article that repeats it returned 403. Those two income figures are not on any page (NEEDS-ALI #108).
+
+### Arab News, 26 May 2026
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| 92% of Saudi respondents say English matters more now than five years ago (ETS says 90%; our pages use 90% and explain the gap) | https://www.arabnews.com/business/saudi-firms-seek-english-skills-amid-ai-boom-but-arabic-still-leads-2645039 | 2026-12-09 | "included respondents from Saudi Arabia, with 92 percent saying English proficiency among employees is more important now than it was five years ago" … "Updated 26 May 2026 22:25" |
+| Anil Singh (TASC Outsourcing): Arabic stays fundamental; the expectation is working confidently in Arabic and English by context | same | 2026-12-09 | "Anil Singh, chief business officer for Saudi Arabia at TASC Outsourcing" … "Arabic remains fundamental to the region’s identity, business culture and customer engagement." … "a growing expectation for bilingual or multilingual capability, where professionals are able to operate confidently in both Arabic and English depending on the business context" |
+| Global ETS study (17 countries): about six in 10 say AI cannot make up for weak English skills; roughly nine in 10 say English is needed to use AI tools, write prompts and check AI output | same | 2026-12-09 | "Across speaking, listening, reading, and writing, about six in 10 employers said AI cannot compensate for a worker’s lack of competency." … "Roughly nine in 10 employers said English skills are necessary to use AI interfaces, generate effective prompts, and assess the accuracy of AI output." … "human resources decision-makers across 17 countries" |
+
+### EF EPI 2026: Saudi Arabia page (ef.com)
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| Rank 107 of 117; score 406, up 2 points; global average 485; band «very low» | https://www.ef.com/wwen/epi/regions/middle-east/saudi-arabia/ | 2026-12-09 | "Global ranking: #107" … "EF EPI score:406" … "2pt on previous score" … "Global average score:485" … «"proficiencySlug":"very-low","flag"» … «"trendSlug":"trending-up","trend":2,"countryPosition":107,"totalCountries":117» (page data) |
+| Skills: reading 423, listening 410, writing 339, speaking 409; skill scores do not average to the national score | same | 2026-12-09 | "Reading score: 423 Listening score: 410 Writing score: 339 Speaking score: 409" … "The scores by skill taken as an average do not equal the national score." |
+| Job functions (14 rows) | same | 2026-12-09 | "Accounting & Finance: 377 Admin & Clerical: 373 Customer Service: 376 Human Resources: 350 IT: 407 Legal: 393 Marketing: 402 Operations: 439 Sales: 427 Strategy & Project management: 477 Student: 426 Teacher: 494 Technicians/Maintenance: 397 Unspecified/unemployed: 393" |
+| Regions (12 rows) | same | 2026-12-09 | "Eastern Province 427 Qassim 422 Riyadh 420 Makkah 414 Al Jawf 405 Hail 392 Madinah 391 Al Bahah 388 Asir 386 Tabuk 384 Najran 378 Jizan 370" |
+| Cities (16 rows); Khobar alone in the «low» band | same | 2026-12-09 | "Khobar 452 Jeddah 433 Riyadh 430 Dammam 421 Medina 419 Jubail 408 Al Hafuf 402 Hail 401 Abha 396 Mecca 393 Taif 393 Al Bahah 391 Tabuk 387 Jizan 383 Yanbu 361 Najran 359" … «"slug":"khobar","proficiencySlug":"low","score":452» |
+
+### EF EPI 2026: About the EF EPI (method and proficiency bands)
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| Edition 2026, published annually; more than 2,300,000 test takers who took the EF SET in 2025; adults 18 and over in 117 countries and regions | https://www.ef.com/wwen/epi/about-epi/ | 2026-12-09 | "EF EPI 2026 scores have been found to correlate strongly" … "Published annually" … "This edition of the EF EPI is based on test data from more than 2,300,000 test takers around the world who took the EF SET in 2025." … "This year’s EF EPI includes adult test takers who are 18 years old and above from 117 countries and regions." |
+| At least 100 test takers per city or region, 700 per country | same | 2026-12-09 | "Only cities and regions with a minimum of 100 test takers were included in the Index, and only countries with a minimum of 700 test takers" |
+| Self-selected sample; the online format tends to pull scores up | same | 2026-12-09 | "The test-taking population represented in this Index is self-selected and not guaranteed to be representative." … "This sampling bias would tend to pull scores upward by excluding poorer and less educated people, and those living in areas with little or no internet connectivity." |
+| National score is a three-year rolling average | same | 2026-12-09 | "National EF EPI scores are calculated using a three-year rolling average." |
+| Skill scores: not all tests cover all skills; about 40% of 2025 test takers (worldwide) tested speaking and writing | same | 2026-12-09 | "A country’s skill scores do not necessarily average up to the national score because not all tests evaluate all skills. Approximately 40% of test takers in 2025 chose to test their speaking and writing skills" |
+| EF's CEFR table: 400 to 449 is B1 and «very low»; 300 to 399 is A2 | same | 2026-12-09 | "B1 450-499 Low B1 400-449 Very low A2 300-399 Very low" |
+| Band examples (not exhaustive); a band describes the average test taker | same | 2026-12-09 | "Very high proficiency EF EPI score 600+ Use nuanced and appropriate language in social situations Read advanced texts with ease" … "High proficiency EF EPI score 550 - 599 Make a presentation at work Understand TV shows Read a newspaper" … "Moderate proficiency EF EPI score 500 - 549 Participate in meetings in one’s area of expertise Understand song lyrics Write professional emails on familiar subjects" … "Low proficiency EF EPI score 450 - 499 Navigate an English-speaking country as a tourist Engage in small talk with colleagues Understand simple emails from colleagues" … "Very low proficiency EF EPI score < 450 Introduce oneself simply (name, age, country of origin) Understand simple signs Give basic directions to a foreign visitor" … "The selection of tasks is not meant to be exhaustive" … "a proficiency band merely indicates the skills of an average test taker" … "which necessitates overlooking individual strengths and weaknesses" |
+
+### EF EPI 2026: Saudi Arabia fact sheet (PDF)
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| Same figures as the Saudi page | https://www.ef.com/assetscdn/cefcom-epi-site/fact-sheets/2026/ef-epi-fact-sheet-saudi-arabia-english.pdf | 2026-12-09 | "Global ranking: #107" … "EF EPI score: 406" … "Global average score: 485" … "Reading score: 423" … "Writing score: 339" |
+
+Notes on EF EPI:
+- The fact sheet sits in a /2026/ folder and matches the 2026 page, but its footer still says "companion to the EF EPI 2025 edition report". The About page says "EF EPI 2026", so our pages call it the 2026 edition.
+- The year-by-year scores and the gender and age figures are drawn as charts on the page. We use only the current score, the "2pt on previous score" line and the tables printed as text.
+- One example in the «very high» band on the About page uses a phrase on our banned list (FACTS.md), so our band table leaves that example out.
+
+### OpenAI Help Center
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| ChatGPT can be wrong and sound confident; examples of errors; use it as a first draft | https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth | 2026-12-09 | "it can produce incorrect or misleading outputs. Sometimes, it might sound confident—even when it’s wrong." … "Incorrect definitions, dates, or facts" … "Fabricated quotes, studies, citations or references to non-existent sources" … "Present a single perspective as absolute truth" … "Oversimplify complex or nuanced issues" … "Use ChatGPT as a first draft, not a final source. Please check important information." |
+| ChatGPT Voice: speak and hear a spoken reply; limited on the free plan, limits may change; voice transcripts may be used for training when the setting is on | https://help.openai.com/en/articles/20001274-chatgpt-voice | 2026-12-09 | "ChatGPT Voice lets you speak with ChatGPT and hear a spoken response." … "Limited access to GPT-Live-1.1 Quip. Limits may change." … "If Improve the model for everyone is turned on, we may use transcripts and other files from your Voice conversations to train our models, depending on your plan and settings." |
+
+Notes on OpenAI: the old voice FAQ (https://help.openai.com/en/articles/8400625-voice-mode-faq) now redirects to the ChatGPT Voice article above. The page also says "Both Advanced and Standard voice are retiring on December 11, 2026." Our page names no voice mode, so the change does not affect it.
