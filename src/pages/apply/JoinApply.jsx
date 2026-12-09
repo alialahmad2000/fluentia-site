@@ -3,7 +3,7 @@ import Seo from '../../components/Seo';
 import { LegalLine, LegalLinks, LegalStyles } from '../../components/LegalFooter';
 import { MARK_BOX, MARK_PATHS } from '../../lib/brandMark';
 import { track } from '../../lib/track';
-import { fireLeadTracking } from '../../utils/tracking';
+import { fireLeadTracking, SUPABASE_URL, SUPABASE_ANON } from '../../utils/tracking';
 import {
   call, clearToken, isTestPhone, pinTokenInUrl, putSigned, readToken, saveToken, startContext, validToken,
 } from './api';
@@ -11,6 +11,7 @@ import Outcome from './Outcome';
 import { PRICES, fmt } from '../../content/prices.js';
 import './apply.css';
 
+import { redirectStartIfFlagged } from '../../lib/portal';
 /**
  * «انضم لقائمة الانتظار» — the application (fluentia-lms docs/join-system).
  * ONE component behind /join (canonical), /apply and /start. The edge function
@@ -373,6 +374,7 @@ export default function JoinApply({ seoPath = '/join' }) {
     try { t = new URLSearchParams(window.location.search).get('t'); } catch { /* none */ }
     if (!validToken(t)) t = readToken();
     if (t) begin(t);
+    else if (seoPath === '/start') redirectStartIfFlagged(SUPABASE_URL, SUPABASE_ANON); // no-op while the portal switch is off
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

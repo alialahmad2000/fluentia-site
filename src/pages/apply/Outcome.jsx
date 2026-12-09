@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { call, putSigned } from './api';
 
+import { portalResumeHref, withTouch } from '../../lib/portal';
 /**
  * What the applicant sees once the questions are done — one screen per
  * view.status (CONTRACT §1/§2). Every amount comes from the view the edge
@@ -260,6 +261,8 @@ export default function Outcome({ view, token, onView, onNew }) {
     if (meetingPage) window.location.replace(`/join/meeting/${encodeURIComponent(token)}`);
   }, [meetingPage, token]);
 
+  // Final CTA of /start: the portal picks the application up by its token (switch OFF = null = nothing shown).
+  const portalHref = ['seat_held', 'claim_offered', 'claim_expired', 'fee_pending', 'not_serious', 'payment_review', 'paid', 'meeting_pending', 'meeting_scheduled', 'enrolled', 'not_fit', 'cancelled'].includes(view.status) ? null : withTouch(portalResumeHref(token));
   let title = '';
   let lead = '';
   let body = null;
@@ -392,6 +395,9 @@ export default function Outcome({ view, token, onView, onNew }) {
       <h1 id="ja-out-title" className="ja-h1" tabIndex={-1}>{title}</h1>
       {lead && <p className="ja-lead">{lead}</p>}
       {body}
+      {portalHref && !meetingPage ? (
+        <p className="ja-portal"><a className="ja-btn ja-btn--primary" href={portalHref}>{x('كمّل', 'كمّلي')} طلبك في بوابة التسجيل</a></p>
+      ) : null}
       <Finish view={view} female={female} onNew={onNew} />
     </section>
   );

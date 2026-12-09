@@ -1,5 +1,6 @@
 import BrandMark from "./BrandMark";
 
+import { toPortal } from "../lib/portal";
 /**
  * SiteHeader — the compact brand header for the secondary pages (/about,
  * /articles, 404, legal). Same pattern as the homepage header: the blue
@@ -29,7 +30,7 @@ export default function SiteHeader({ src = "site" }) {
           <BrandMark size={28} />
           <span>طلاقة</span>
         </a>
-        <a href={`/join?src=header_${src}`} className="sh-cta" aria-label="انضم لقائمة الانتظار">
+        <a href={toPortal(`/join?src=header_${src}`)} className="sh-cta" aria-label="انضم لقائمة الانتظار">
           <span className="sh-long" aria-hidden="true">انضم لقائمة الانتظار</span>
           <span className="sh-short" aria-hidden="true">انضم للقائمة</span>
         </a>

@@ -6,6 +6,7 @@ import { articleSeo } from "../../content/seo";
 import Seo from "../../components/Seo";
 import LegalFooter from "../../components/LegalFooter";
 
+import { toPortal } from "../../lib/portal";
 const SITE = "https://fluentia.academy";
 
 function formatDate(iso) {
@@ -423,7 +424,7 @@ export default function ArticlePage() {
                 طلب الانضمام لقائمة الانتظار ياخذ نحو 5 دقائق. في القروبات ما فيه أي دفع خلال الطلب، وتدفع لما ينفتح لك مقعد. والتدريب الفردي يبدأ بلقاء مبدئي رسومه 53 ريال تُخصم من أول شهر.
               </p>
               {/* Plain <a>: the prerendered page must work before hydration. */}
-              <PrimaryCTA href={`/join?src=article_${encodeURIComponent(article.slug)}`} data-cta="article_book">
+              <PrimaryCTA href={toPortal(`/join?src=article_${encodeURIComponent(article.slug)}`)} data-cta="article_book">
                 انضم لقائمة الانتظار
                 <span aria-hidden style={{ fontSize: "1.1em" }}>
                   ←

@@ -40,6 +40,7 @@ import StoriesFeature from "../../components/stories/StoriesFeature";
 import storiesCss from "../../components/stories/stories.css?inline";
 import { storiesFor } from "../../data/stories";
 
+import { toPortal } from "../../lib/portal";
 // Stories from 1:1 students — beside «منهج مبني على مجالك».
 const PRIVATE_STORIES = storiesFor("private");
 import {
@@ -81,7 +82,7 @@ const SERVICE_LD = {
 };
 
 const JOIN_LABEL = "انضم لقائمة الانتظار";
-const joinHref = (pkg) => `/join?src=private&pkg=${encodeURIComponent(pkg || "fardi")}`;
+const joinHref = (pkg) => toPortal(`/join?src=private&pkg=${encodeURIComponent(pkg || "fardi")}`);
 const COOKIE_DIALOG = '[aria-labelledby="fluentia-cookie-title"]';
 const TEAM_ICONS = { teacher: UserRound, mentor: Compass, platform: LayoutGrid };
 

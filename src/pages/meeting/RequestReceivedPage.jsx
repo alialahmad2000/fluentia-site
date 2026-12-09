@@ -7,6 +7,7 @@ import { Helmet } from "react-helmet-async";
 import BrandMark from "../../components/BrandMark";
 import css from "../careers/careers.css?inline";
 
+import { toPortal } from "../../lib/portal";
 export default function RequestReceivedPage() {
   return (
     <div className="cr-root pl-page" dir="rtl" lang="ar" style={{ "--rise": 0.6 }}>
@@ -23,7 +24,7 @@ export default function RequestReceivedPage() {
           <h2>شكرًا لاهتمامك</h2>
           <p className="cr-lead">إذا أرسلت بياناتك، فهي وصلتنا — بنراجعها ونتواصل معك قريب إن شاء الله.</p>
           <div className="cr-actions">
-            <a className="cr-btn cr-btn-primary" href="/join?src=request_received">انضم لقائمة الانتظار</a>
+            <a className="cr-btn cr-btn-primary" href={toPortal("/join?src=request_received")}>انضم لقائمة الانتظار</a>
             <a className="cr-btn cr-btn-ghost" href="/">الصفحة الرئيسية</a>
           </div>
         </div>

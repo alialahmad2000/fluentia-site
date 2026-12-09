@@ -14,12 +14,14 @@
  * `[data-open-form]`; that listener keeps working for it, and `isModifiedClick`
  * below lets a new-tab click through.
  */
+import { toPortal } from "./portal";
+
 export const BOOKING_PATH = "/join";
 /** A general «انضم لقائمة الانتظار» on the site. */
-export const HOME_BOOKING = `${BOOKING_PATH}?src=site_home`;
+export const HOME_BOOKING = toPortal(`${BOOKING_PATH}?src=site_home`);
 
 export function bookingHref(tier) {
-  return tier ? `${BOOKING_PATH}?src=site_pricing&pkg=${encodeURIComponent(tier)}` : HOME_BOOKING;
+  return tier ? toPortal(`${BOOKING_PATH}?src=site_pricing&pkg=${encodeURIComponent(tier)}`) : HOME_BOOKING;
 }
 
 /**
