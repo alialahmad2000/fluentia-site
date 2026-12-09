@@ -20,7 +20,9 @@ const OUT = join(ROOT, "scripts", "seo-lastmod.json");
 const gitDate = (paths) => {
   const ex = paths.filter((p) => existsSync(join(ROOT, p)));
   if (!ex.length) return null;
-  const d = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...ex], { cwd: ROOT, encoding: "utf8" }).trim();
+  // A commit whose message says «byte-identical» changed the source but not the rendered page (e.g. a price
+  // written as {{price:*}} instead of the digits): it is not a content change, so it does not move lastmod.
+  const d = execFileSync("git", ["log", "-1", "--format=%cs", "--invert-grep", "--grep=byte-identical", "--", ...ex], { cwd: ROOT, encoding: "utf8" }).trim();
   return d || null;
 };
 
