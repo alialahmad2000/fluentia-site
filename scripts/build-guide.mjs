@@ -487,6 +487,10 @@ function businessServiceLd(page) {
   };
 }
 
+// Font preloads in the <head> below: BOTH subsets of Readex Pro (Google Fonts v27 URLs: keep them equal to
+// what css2?family=Readex+Pro returns) and both Kufam files. Every page needs the latin subsets (spaces, digits,
+// brackets). Without the preload they land after first paint and a long lead re-wraps: CLS 0.095 on /prices,
+// 6 of 6 runs; with it 0 of 6 (phase 3 B).
 const CSS = await readFile(join(ROOT, "scripts", "guide", "guide.css"), "utf8");
 
 function renderPage(page, pages, bySlug) {
@@ -574,6 +578,8 @@ ${alternates.join("\n")}
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="https://fonts.gstatic.com/s/readexpro/v27/SLXYc1bJ7HE5YDoGPuzj_dh8uc7wUy8ZQQyX2Iw1ZEzehiB9Q1U.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/kufam-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/readexpro/v27/SLXYc1bJ7HE5YDoGPuzj_dh8uc7wUy8ZQQyX2IwwZEzehiB9.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/kufam-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>${CSS}</style>
 ${ld.join("\n")}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-19G2SJ1WYL"></script>
