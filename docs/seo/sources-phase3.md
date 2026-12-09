@@ -24,6 +24,9 @@ Pages that cite these sources:
 - `content/guide/saudi-english-proficiency-ef-epi.md` (Phase C3)
 - `content/guide/learn-english-with-chatgpt.md` (Phase C3)
 - `content/guide/online-english-riyadh-jeddah-dammam.md` (Phase C3, EF EPI city scores)
+- `content/guide/english-work-emails.md` (Phase C3)
+- `content/guide/english-presentations.md` (Phase C3)
+- `content/guide/english-meetings-calls.md` (Phase C3)
 
 ## Phase A (corrections), checked 2026-12-09
 
@@ -366,7 +369,7 @@ Notes on Doroob:
 
 ## Phase C3 (content batch 3), checked 2026-12-09
 
-Pages: `english-saudi-job-market-stats`, `saudi-english-proficiency-ef-epi`, `learn-english-with-chatgpt`, and the EF EPI city section of `online-english-riyadh-jeddah-dammam` (chunk 1). Fluentia's own numbers on these pages (the 26-question level test, the 11 work-English glossaries, the platform's AI assessment and «الترديد بصوتك», the free-alternatives line) come from `docs/seo/FACTS.md`. Every source below was opened on 2026-12-09. Press releases and news articles keep their own publication dates, given in the notes.
+Pages: `english-saudi-job-market-stats`, `saudi-english-proficiency-ef-epi`, `learn-english-with-chatgpt`, and the EF EPI city section of `online-english-riyadh-jeddah-dammam` (chunk 1). Chunk 2: `english-work-emails`, `english-presentations`, `english-meetings-calls`; the hub `workplace-english-phrases` only gained links to them and no new figure. The EF band examples, the Arab News quote and the OpenAI quote on the chunk 2 pages come from the rows below. Numbers inside English example sentences on those pages (sales figures, dates, prices in templates) are illustrations, not data. Fluentia's own numbers on these pages (the 26-question level test, the 11 work-English glossaries, the platform's AI assessment and «الترديد بصوتك», the free-alternatives line) come from `docs/seo/FACTS.md`. Every source below was opened on 2026-12-09. Press releases and news articles keep their own publication dates, given in the notes.
 
 ### ETS: TOEIC Global English Skills Report, Saudi Arabia Insights (press release on Zawya)
 
@@ -460,3 +463,19 @@ Notes on EF EPI:
 | ChatGPT Voice: speak and hear a spoken reply; limited on the free plan, limits may change; voice transcripts may be used for training when the setting is on | https://help.openai.com/en/articles/20001274-chatgpt-voice | 2026-12-09 | "ChatGPT Voice lets you speak with ChatGPT and hear a spoken response." … "Limited access to GPT-Live-1.1 Quip. Limits may change." … "If Improve the model for everyone is turned on, we may use transcripts and other files from your Voice conversations to train our models, depending on your plan and settings." |
 
 Notes on OpenAI: the old voice FAQ (https://help.openai.com/en/articles/8400625-voice-mode-faq) now redirects to the ChatGPT Voice article above. The page also says "Both Advanced and Standard voice are retiring on December 11, 2026." Our page names no voice mode, so the change does not affect it.
+
+### Fluentia mistakes data (our own published data page and its JSON)
+
+Fluentia's own data, published at /guide/saudi-english-mistakes-data and as JSON. The check script reads the repository copies of these two files.
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| Sample: 1,531 cases from 285 attempts, April to December 2026 | https://fluentia.academy/guide/saudi-english-mistakes-data | 2026-12-09 | «1,531 حالة رصد، من 285 محاولة (151 كتابة و134 تسجيلاً صوتياً)» … «بين أبريل وديسمبر 2026» |
+| Form mistakes are almost all in writing: spelling 96%, punctuation 99%, capital letters 100% (english-work-emails) | same | 2026-12-09 | «الإملاء 96% منها في الكتابة، والترقيم 99%، والحروف الكبيرة 100%» |
+| Grammar mistakes seen more in speech: word order 73%, plural 71%, pronouns 66%, missing article 61% (english-presentations) | same | 2026-12-09 | «ترتيب الكلمات (73% منها في الكلام)، وصيغة الجمع (71%)، والضمائر (66%)، وأداة التعريف الناقصة (61%)» |
+| Example sentences taken from the data page (english-work-emails) | same | 2026-12-09 | «I will recieve the file. ← I will receive the file.» … «I work in Riyadh I live in Jeddah. ← I work in Riyadh, but I live in Jeddah.» |
+| Question formation: 10 of 15 cases in speaking (english-meetings-calls) | https://fluentia.academy/data/fluentia-english-mistakes-2026-12.json | 2026-12-09 | «"rule_key": "question-formation", "label_ar": "صياغة السؤال", "label_en": "Question formation", "family": "grammar", "occurrences": 15, "students": 9, "in_writing": 5, "in_speaking": 10» |
+| Literal translation: 14 of 18 cases in speaking (english-meetings-calls) | same | 2026-12-09 | «"rule_key": "literal-translation", "label_ar": "ترجمة حرفية", "label_en": "Literal translation", "family": "vocabulary", "occurrences": 18, "students": 7, "in_writing": 4, "in_speaking": 14» |
+| Word order: 22 of 30 cases in speaking (english-meetings-calls) | same | 2026-12-09 | «"rule_key": "word-order", "label_ar": "ترتيب الكلمات", "label_en": "Word order", "family": "grammar", "occurrences": 30, "students": 11, "in_writing": 8, "in_speaking": 22» |
+
+Notes on the mistakes data: the data page says its example sentences are general sentences written to show each pattern, not quotes from any learner. The chunk 2 pages say the same, and their other example sentences are illustrations of the same kinds of mistakes. The pages give no causal claim and no student count beyond the sample size.
