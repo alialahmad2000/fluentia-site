@@ -34,7 +34,7 @@ Its Phase 1 (free-trial removal across guide/articles/work-english/StartPage, 50
 |---|---|---|
 | A | §1 + §2 Corrections: FACTS.md ground truth; audit + finish all 10 items of §2 (free trial leftovers, `/try` CTA naming, join-flow rewrite everywhere, /guide/step, «معتمدون», unsupported claims, comparison hardening, mistakes-data page, Arabic quality); §2.10 grep gate = 0; push + live verify | DONE (e6a97c8, 2026-12-09) |
 | B | §3 Money pages & entity: `/prices` (+ `/pricing` 301), `/business`, `/ai`, `/press` check/upgrade, `/private` upgrade, homepage sub-H1 + «آخر تحديث» + meta, title suffix «| طلاقة», waiting-list line, Organization sameAs/knowsAbout/slogan/areaServed + wikidata-item.json; push + verify | DONE (24a8a62 … 3c4667a, 2026-12-09) |
-| C1 | §4 content batch 1: items 1–3 (female tutor, comparison 2026, 3 × fluentia-vs pages incl. yalla); sources-phase3.md; push + verify | TODO |
+| C1 | §4 content batch 1: items 1–3 (female tutor, comparison 2026, 3 × fluentia-vs pages incl. yalla); sources-phase3.md; push + verify | DONE (779d20b, 2026-12-09) |
 | C2 | §4 content batch 2: items 4–9 (scholarship, IELTS universities, nurses, test fee, academic vs general, free courses); push + verify | TODO |
 | C3 | §4 content batch 3: items 10–15 (job-market stats, EF EPI + cities update, Aramco, ChatGPT, emails/presentations/meetings + hub, pronunciation); push + verify | TODO |
 | C4 | §4 quick wins: existing-page title/H1 fixes, course-prices rows, how-long Cambridge GLH, IELTS hub vs sales page, de-cannibalise the 3 clusters (301s single-hop), /stories noindex if <3 real stories; push + verify | TODO |
@@ -197,3 +197,114 @@ NEEDS-ALI added:
 - #73 slogan / knowsAbout
 - #74 /prices title, short or full brand
 - #75 /executive numbers not in FACTS
+
+### Phase C1 — Content batch 1 (DONE 2026-12-09)
+Commits on main:
+- `779d20b` Phase C1: content batch 1 (32 files)
+- plus this handoff commit
+- main had not moved since `73a5bd2`, so the push needed no merge.
+
+What was done (war-plan §4 items 1–3):
+1. **5 new guide pages.** Each one has:
+   - an answer-first lead of 42–48 words naming «أكاديمية طلاقة (Fluentia Academy)» with a concrete fact;
+   - «آخر تحديث»;
+   - 5–6 FAQ items with FAQPage schema;
+   - exactly 5 distinct internal links in the body, plus the template's related list and CTA box;
+   - sources with «راجعناها بتاريخ 9 ديسمبر 2026».
+   - `/guide/female-english-tutor-online` (`cta: private`): how to ask for a female trainer through the required /join question «مدرب ولا مدربة؟» (chips مدرب / مدربة / ما يفرق, from the `join-apply` edge function), group vs private table, prices from FACTS. It makes no promise of availability or a match and no women-only groups (NEEDS-ALI #76–#80). It names no competitor.
+   - `/guide/online-english-academies-saudi-compared-2026` (order 25, `cta: home`): a dated table of 9 providers: Fluentia, BC English Online, BC centres, WSE, Berlitz, Al-Faisal, EF English Live, EF Riyadh, Cambly, Preply, Yalla.
+     - Columns: format, Saudi teachers?, Arabic-speaking?, class size, published price, per hour or per class where computable, who it suits.
+     - A price is shown only when it is on the provider's own page; otherwise «غير منشور».
+     - «متى تكون جهة ثانية أنسب من طلاقة؟» names 8 cases plainly:
+       - a TVTC-certified certificate: Al-Faisal;
+       - sitting IELTS: BC (17 sites) or IDP (20 cities);
+       - in-person centres;
+       - classes at any hour;
+       - the lowest price per hour: Al-Faisal remote 18.7 SAR/h, Yalla about 30 SAR/h;
+       - TOEFL;
+       - children;
+       - paying by card or in instalments today.
+     - A section lists who advertises female teachers or women's branches.
+     - Detailed comparisons are linked through `related:`.
+   - `/guide/fluentia-vs-british-council`, `/guide/fluentia-vs-wall-street-english`, `/guide/fluentia-vs-yalla-english`: fair, cited and dated.
+     - The Yalla page quotes Yalla's own llms.txt: no Saudi teacher at present.
+     - BC: women's schools, all ages, IELTS testing.
+     - WSE: 27 centres incl. women's centres; price is a personal quote, so «غير منشور».
+2. **One primary per intent.** `/guide/best-online-english-academy-saudi` merged into the comparison page.
+   - The file was deleted.
+   - Single-hop 301 for the bare, `/` and `.md` forms (`scripts/cloudflare-routing.mjs`).
+   - 17 guides repointed (`related:` plus 2 body links).
+   - Its lastmod key was removed. `keywords.md` clusters 1, 11 and 12 were updated, as was the `weekly-check.mjs` sample URL.
+3. **Template.** New optional frontmatter `author: organization`, which makes the Article author `#organization` (the war plan §4 rule).
+   - Used by the 5 new pages. Every other page keeps `#ali` and builds byte-identical.
+   - Documented in `content/guide/README.md`. **C2/C3 pages should set it too.**
+4. **Sources.** `docs/seo/sources-phase3.md` gained a «Phase C1» section. Every competitor figure is logged with its URL, the date checked (2026-12-09) and the exact quote:
+   - Yalla: llms.txt, pricing, teachers;
+   - BC: English Online plans, schools, IELTS;
+   - IDP;
+   - WSE;
+   - Al-Faisal: online and in-person 1,495, TVTC, the course menu;
+   - EF Riyadh;
+   - Cambly;
+   - Preply, re-read; the Phase A note on its 25/50 lessons was corrected (#89).
+   - Every quoted fragment on the pages was machine-checked against the saved source text: 138 fragments, 0 bad.
+5. **FACTS.md** gained 2 rows:
+   - the /join trainer-preference question (what is publishable and what is not);
+   - the competitor-facts rule.
+
+Files:
+- `content/guide/`
+  - new: female-english-tutor-online, online-english-academies-saudi-compared-2026, fluentia-vs-british-council, fluentia-vs-wall-street-english, fluentia-vs-yalla-english
+  - deleted: best-online-english-academy-saudi
+  - edited: README, about, cefr-levels, english-course-prices-saudi, english-for-employees, faq, fluentia-vs-berlitz, fluentia-vs-ef, fluentia-vs-passion, fluentia-vs-preply, how-it-works, how-to-choose-online-english-academy, index, is-fluentia-legit, online-english-riyadh-jeddah-dammam, online-english-saudi-arabia, private-english-teacher-online, step
+- `docs/seo/`: FACTS.md, NEEDS-ALI.md, keywords.md, sources-phase3.md, this file
+- `scripts/`: build-guide.mjs, cloudflare-routing.mjs, seo-lastmod.json, seo/weekly-check.mjs
+
+Local gates (fresh `npm run build`, exit 0; 44 guide pages, 86 sitemap URLs, no build-guide warnings):
+- Forbidden-claim residue: 0.
+- Retired-claim grep: identical to the `73a5bd2` baseline build. Nothing new.
+- JSON-LD: 486 blocks in 99 files, 0 parse failures. 67 FAQPage blocks / 447 Q&A equal the visible text; the one mismatch is the known /verbs whitespace artifact.
+- Internal links: 7,771 checked, 0 missing targets.
+- dist vs the `73a5bd2` baseline:
+  - 10 files added (5 pages + .md), 2 removed (best-online).
+  - 23 changed: the 18 guide html/md whose related lists or links changed, /guide/, llms.txt, llms-full.txt, sitemap-guide.xml, _redirects.
+  - **/, /prices and /private are byte-identical, with the same asset files, so their Lighthouse cannot change from this phase.**
+- `scripts/seo/entity-check.mjs` flags the new pages only for "title suffix", like every other guide page in the baseline. That check still expects the Phase 2 full suffix; Phase B moved guide titles to «| طلاقة».
+
+Live verify:
+- Pushed 18:45, GitHub check run "Cloudflare Pages" success at 18:46:50 (+03).
+- `scratchpad/c1/tools/liveverify-c1.py` (curl -A GPTBot; visible text + JSON-LD vs the local build, text files byte for byte, plus one Arabic phrase per new page in the raw response) went 3/25 at 18:46, 22/25 at 18:47 and **25/25 at 18:48**:
+  - the 5 new pages and their .md mirrors;
+  - /guide/, about, english-for-employees, online-english-riyadh-jeddah-dammam, private-english-teacher-online, step;
+  - /, /prices, /private;
+  - llms.txt, llms-full.txt, sitemap-guide.xml.
+- Redirects: `/guide/best-online-english-academy-saudi`, `…/` and `….md` each give one 301 straight to the comparison page (or its .md), which answers 200 with the new Arabic text.
+- `scratchpad/c1/tools/bytecheck-c1.sh`: 17 of 17 live responses are byte-identical to the local build: /, /prices, /private, /guide/, the 5 pages + .md, llms.txt, llms-full.txt, sitemap-guide.xml.
+  - /, /prices and /private were already byte-identical to the pre-C1 build, so production serves them unchanged. No Lighthouse re-run was needed.
+- llms.txt lists the 5 new pages and no longer lists best-online.
+- Disk note: the Mac's Data volume hit 100% (121 MB free) during this phase. I deleted only my own baseline build copy (`c1/dist-base`, 142 MB). Check `df` before the next phase's build.
+
+Blockers: none.
+
+For the next phases:
+- C2/C3: use `author: organization`. Log every external figure in `sources-phase3.md` the same way. Keep 3–5 internal links in the body, with the rest in `related:`.
+- Phase D:
+  - IndexNow for the 5 new URLs, `/guide/best-online-english-academy-saudi` (now a 301), `/guide/` and the 17 edited guides.
+  - Update the entity-check `SUFFIX` to the Phase B «| طلاقة» rule.
+- The comparison page is dated. Re-check every competitor figure by March 2027 (#86).
+
+NEEDS-ALI added (#76–#89):
+- #76 what we may promise about a female trainer
+- #77 women-only or mixed groups
+- #78 who hosts the 50 SAR meeting for women
+- #79 camera
+- #80 mentor gender
+- #81 language of explanation
+- #82 class length
+- #83 children on the join form
+- #84 the TOEFL chip on /join vs «ما نقدّم تحضير التوفل»
+- #85 certificate
+- #86 re-check date
+- #87 the merge + 301
+- #88 «6 إلى 8 دقايق» vs «نحو 5 دقائق»
+- #89 Preply note corrected
