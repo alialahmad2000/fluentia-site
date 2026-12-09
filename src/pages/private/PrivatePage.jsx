@@ -238,14 +238,17 @@ export default function PrivatePage() {
                         </a>
                         <a href="#compare" className="v1-cta v1-cta-ghost p-ghost-gold">{HERO.secondary}</a>
                       </div>
-                      {/* Answer-first facts (phase 3 B): under the buttons so the CTA stays in the first screen. */}
-                      <p style={{ margin: "22px 0 0", maxWidth: "52ch", fontSize: "0.9rem", lineHeight: 1.9, color: "var(--v1-t-mute)" }}>
-                        <AnswerText text={ANSWER.text} /> {ANSWER.waitlist}{" "}
-                        <span style={{ whiteSpace: "nowrap" }}>آخر تحديث: <time dateTime={ANSWER.updated.iso}>{ANSWER.updated.ar}</time>.</span>
-                      </p>
                     </div>
                   </div>
                   <TeamOrbit />
+                </div>
+                {/* Answer-first facts (phase 3 B): the first text block after the hero. Kept out of the copy column
+                    so the font swap re-wrapping this long paragraph cannot shift the first screen (CLS). */}
+                <div className="v1-container">
+                  <p className="p-hero-answer">
+                    <AnswerText text={ANSWER.text} /> {ANSWER.waitlist}{" "}
+                    <span style={{ whiteSpace: "nowrap" }}>آخر تحديث: <time dateTime={ANSWER.updated.iso}>{ANSWER.updated.ar}</time>.</span>
+                  </p>
                 </div>
               </section>
 

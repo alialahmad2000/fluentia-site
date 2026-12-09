@@ -13,6 +13,10 @@
   display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 40px 64px; align-items: center;
 }
+.private-page .p-hero-answer {
+  margin: clamp(28px, 4vw, 44px) 0 0; max-width: 62ch;
+  font-size: 0.9rem; line-height: 1.9; color: var(--v1-t-mute);
+}
 .private-page .p-badge {
   display: inline-flex; align-items: center;
   font: 700 0.78rem/1 var(--v1-display); letter-spacing: 0.04em; color: var(--v1-gold-soft);
@@ -208,6 +212,7 @@
   .private-page .p-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .private-page .p-hero-copy { text-align: center; }
   .private-page .p-sub { margin-inline: auto; }
+  .private-page .p-hero-answer { margin-inline: auto; text-align: center; }
   .private-page .p-hero-ctas { justify-content: center; }
   .private-page .p-orbit { max-width: 400px; }
   .private-page .p-team { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
