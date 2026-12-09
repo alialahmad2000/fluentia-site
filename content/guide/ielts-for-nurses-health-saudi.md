@@ -57,7 +57,7 @@ author: organization
 
 ## IELTS Academic أم General للتمريض؟
 
-الهيئات الأربع في الجدول تطلب IELTS Academic، وموقع ielts.org يذكر أن Academic هو الاختبار المناسب للتسجيل المهني للأطباء والممرضين. أما قائمة British Council لوزارة الصحة فتذكر حداً أدنى للنوعين. التفصيل في [IELTS Academic أم General Training؟](/guide/ielts-academic-vs-general)، ورسوم الاختبار في [رسوم اختبار IELTS في السعودية](/guide/ielts-test-fee-saudi).
+الهيئات الأربع في الجدول تطلب IELTS Academic، وموقع ielts.org يذكر أن Academic هو الاختبار المناسب للتسجيل المهني للأطباء والممرضين. أما قائمة British Council لوزارة الصحة فتذكر حداً أدنى للنوعين. التفصيل في [IELTS Academic أم General Training؟](/guide/ielts-academic-vs-general).
 
 ## وش نقدّم في طلاقة للتمريض؟
 

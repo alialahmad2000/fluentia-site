@@ -56,7 +56,7 @@ author: organization
 
 ## أي نوع IELTS يُطلب للابتعاث؟
 
-للدراسة الجامعية والدراسات العليا يُطلب عادة IELTS Academic، والموقع الرسمي للاختبار يقول إنه للدراسة في البكالوريوس والدراسات العليا وللتسجيل المهني مثل الأطباء والممرضين. التفصيل في [IELTS Academic أم General Training؟](/guide/ielts-academic-vs-general)، والرسوم في [رسوم اختبار IELTS في السعودية](/guide/ielts-test-fee-saudi)، وكل صفحات IELTS في [دليل IELTS](/guide/ielts).
+للدراسة الجامعية والدراسات العليا يُطلب عادة IELTS Academic، والموقع الرسمي للاختبار يقول إنه للدراسة في البكالوريوس والدراسات العليا وللتسجيل المهني مثل الأطباء والممرضين. التفصيل في [IELTS Academic أم General Training؟](/guide/ielts-academic-vs-general)، وكل صفحات IELTS في [دليل IELTS](/guide/ielts).
 
 ## IELTS والتوفل وSTEP: وش نقدّم في طلاقة؟
 

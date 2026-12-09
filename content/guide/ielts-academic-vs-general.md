@@ -41,7 +41,7 @@ author: organization
 | الهجرة إلى أستراليا أو كندا أو نيوزيلندا أو بريطانيا | General Training | ielts.org وIDP يذكران General Training لمن يهاجر لهذه الدول، والدرجة تحدّدها جهة الهجرة |
 | العمل أو التدريب أو الدراسة دون البكالوريوس في دولة ناطقة بالإنجليزية | General Training | ielts.org |
 
-التفاصيل والأرقام في [شروط اللغة للابتعاث](/guide/scholarship-english-requirements) و[متطلبات IELTS في الجامعات السعودية](/guide/ielts-requirements-saudi-universities) و[IELTS للتمريض والتخصصات الصحية](/guide/ielts-for-nurses-health-saudi).
+التفاصيل والأرقام في [شروط اللغة للابتعاث](/guide/scholarship-english-requirements) و[IELTS للتمريض والتخصصات الصحية](/guide/ielts-for-nurses-health-saudi).
 
 ## وش هو IELTS for UKVI؟
 
