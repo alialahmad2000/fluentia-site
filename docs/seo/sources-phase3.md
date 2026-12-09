@@ -29,6 +29,9 @@ Pages that cite these sources:
 - `content/guide/english-meetings-calls.md` (Phase C3)
 - `content/guide/aramco-english-requirements.md` (Phase C3)
 - `content/guide/english-pronunciation-arabic-speakers.md` (Phase C3)
+- `content/guide/english-course-prices-saudi.md` (Phase C4: British Council, EF Riyadh, Al-Faisal and Saudi Council of Engineers rows added)
+- `content/guide/how-long-to-learn-english.md` (Phase C4, Cambridge English guided learning hours)
+- `content/guide/english-for-job-interviews.md` (Phase C4, Fluentia mistakes data)
 
 ## Phase A (corrections), checked 2026-12-09
 
@@ -562,3 +565,51 @@ Notes on Rehman et al.: the running text says /v/ "occurred only 46 times, it wa
 | Past tense: 33 of 60 in speech | same | 2026-12-09 | «"rule_key": "verb-tense-past", "label_ar": "زمن الماضي", "label_en": "Past tense", "family": "grammar", "occurrences": 60, "students": 21, "in_writing": 27, "in_speaking": 33» |
 
 Notes on chunk 3 data: the log has no pronunciation or sound category (see NEEDS-ALI #110), so the page takes every sound figure from Rehman et al. and says plainly that our data does not measure sounds. It links the plural and past-tense counts to word endings only as a pattern, with no causal claim.
+
+## Phase C4 (quick wins on existing pages), checked 2026-12-09, re-read 2026-12-10
+
+The price rows on `english-course-prices-saudi` reuse the Phase C1 sources above (British Council, EF English Center Riyadh, Al-Faisal). Each page was opened again on 2026-12-10 and every figure below was still on it. Fluentia's own figures on the page come only from price tokens (`{{price:*}}`, `{{perclass:*}}`, `{{permeet:fardi_intensive}}`), never typed.
+
+### British Council Saudi Arabia (re-read for C4)
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| 4-week course, 24 hours, Riyadh, Jeddah and Khobar, from 2,898 SAR incl. VAT; about 121 SAR an hour (our division, 2,898 ÷ 24) | https://saudiarabia.britishcouncil.org/en/english/courses-adults/classes | 2026-12-09, re-read 2026-12-10 | "4-week English courses designed for all levels. 24 class hours in total, 6 hours a week. Available in Riyadh, Jeddah and Khobar. Prices start from SAR 2,898." |
+| Credit packages: 30 hours = 3,795 SAR incl. VAT (126.5 SAR an hour, our division 3,795 ÷ 30); "from as little as 77 SAR per hour" = the 90-hour package before VAT (6,950 ÷ 90 = 77.2, our division) | https://saudiarabia.britishcouncil.org/en/english/courses-adults/classes/programmes-pricing | 2026-12-09, re-read 2026-12-10 | "You can learn English with us from as little as 77 SAR per hour, with no hidden registration or course fees." … "Package Validity Hours Regular Fee - (VAT Exclusive ) SAR Regular Fee - (VAT Inclusive ) SAR 20 Credits 2 months 30 3300 3795 40 Credits 4 months 60 5250 6037.50 60 Credits 6 months 90 6950 7992.50" |
+
+### EF English Center Riyadh (re-read for C4)
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| 6 weeks 3,425 SAR; 12 weeks 6,530 SAR; IELTS preparation 4,183 SAR; Business English 4,667 SAR; hours and VAT not stated, so no price per hour | https://www.ef.com/saen/campaign/riyadh-local-english-school/prices-promos/ | 2026-12-09, re-read 2026-12-10 | "English language course for 6 weeks 3,425 SAR English language course for 12 weeks 6,530 SAR IELTS preparation course 4183 SAR Business English courses 4,667 SAR" (the word "VAT" does not appear on the page) |
+
+Note: the same page goes on to describe the teachers' first language. Our pages do not repeat that claim on the prices page.
+
+### Al-Faisal International Academy (re-read for C4)
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| 748 SAR a level online (one month, 40 hours), 18.7 SAR an hour; about 12.5 SAR an hour in bundles (3 months, 120 hours, 1,496 SAR); 1,495 SAR a level in person in Riyadh; prices include VAT | https://www.alfac.edu.sa/pages/english-online-course | 2026-12-09, re-read 2026-12-10 | «748 ريال للمستوى الواحد (شهر) 40 ساعة ساعتان يومياً، الأحد إلى الخميس مباشر مع مدرّس، وليس فيديو مسجلاً» … «مستوى واحد عن بعد شهر 40 748 18.7» … «3 أشهر 120 1,496 12.5» … «الأسعار شاملة ضريبة القيمة المضافة» … «سعر المستوى 748 ريال 1,495 ريال» |
+
+### Saudi Council of Engineers (الهيئة السعودية للمهندسين): EF agreement, news of 17 November 2020
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| A dated note only: English programmes for SCE members and their direct family "from 299 SAR", in person or remote, at least two weeks per programme; no current price published | https://www.saudieng.sa/Arabic/MediaCenter/News/Pages/299CoursesTraining.aspx | 2026-12-09, re-read 2026-12-10 | «17 نوفمبر 2020» … «تعزيزاً لتطوير اللغة الإنجليزية لدى أعضائها وأسرهم تقدم الهيئة السعودية للمهندسين برامج تدريبية تبدأ من 299 ريالاً، وذلك عقب اتفاقية الهيئة مع شركة "اي اف اديوكيشن فيرست المحدودة" لتقديم دورات متعددة المستويات لهم، مع إتاحة أداء الدورات حضورياً أو عن بعد وبأسعار وخصومات مميزة» … «على أن تكون مدة البرنامج الواحد لا تقل عن أسبوعين» … «يشمل أعضاء الهيئة السعودية للمهندسين وأفراد الأسرة المباشرين للعضو كالزوج، والأخ، والأبناء، والآباء» |
+
+Note: the news is five years old and we found no current price, so the page presents it as an old offer to ask about, not as a current price (see NEEDS-ALI).
+
+### Cambridge English: Guided learning hours (support article 202838506)
+
+The HTML page answers 403 to scripts; the same article was read through the help centre's public API, `https://support.cambridgeenglish.org/api/v2/help_center/en-gb/articles/202838506.json` (edited 2023-10-23).
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| About 200 guided learning hours to move up one CEFR level; the B2 First to C1 Advanced example | https://support.cambridgeenglish.org/hc/en-gb/articles/202838506-Guided-learning-hours | 2026-12-09, re-read 2026-12-10 | "It takes approximately 200 guided learning hours for a language learner to progress from one level of the Common European Framework of Reference (CEFR) to the next. For example, a candidate who has passed B2 First … might need approximately 200 hours of lessons and supervised study to prepare for the C1 Advanced" |
+| Four factors: learning background, intensity, age, study and exposure outside lessons | same | 2026-12-09, re-read 2026-12-10 | "your language learning background the intensity of your study your age the amount of study/exposure outside of lesson times" |
+| The figures are a guideline only | same | 2026-12-09, re-read 2026-12-10 | "These figures are intended as a guideline only. You may require more or less time and support depending on your own needs." |
+| Cumulative hours from beginner: A1 90–100, A2 180–200, B1 350–400, B2 500–600, C1 700–800, C2 1,000–1,200 | same | 2026-12-09, re-read 2026-12-10 | "The numbers of hours shown in the table below are cumulative" … "C2 … 1,000—1,200 C1 … 700—800 B2 … 500—600 B1 … 350—400 A2 … 180—200 A1 … 90—100" |
+
+### Fluentia mistakes data (english-for-job-interviews, C4)
+
+The interview guide quotes the sample size from our own data page, the same figures as the C3 entry above: «رصدت منصّة طلاقة 1,531 خطأ عند 33 متعلّماً», linked to /guide/saudi-english-mistakes-data.
