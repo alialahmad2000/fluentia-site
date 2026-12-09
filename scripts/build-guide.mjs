@@ -97,7 +97,7 @@ const FORBIDDEN = [/حبيبتي/, /كلاس تجريبي/, /درس تجريبي
 // C3 (2026-12-09): the initial meeting costs 53 SAR (live /meeting); the old «50 ريال» wording is retired.
 const RETIRED = [/30 ثانية/, /قبل أي دفع/, /لن تدفع شيئاً/, /بلا دفع قبل/, /لقاء مبدئي مجاني/, /تبدأ من 500|الباقات من 500|من 500 ر/, /الباقات الخمس|خمس باقات|5 باقات/, /متحدث أصلي|native speaker/i, /معتمدون/, /بداية كل شهر ميلادي/, /المحادثة مع ليلى/, /د\. ?علي الأحمد|Dr\.? Ali/, /مرشّح السعر/, /الكتابة الميكانيكية/, /للراشدين/, /رسومه 50 (ريال|ر\.س)|(?<![\d,])50 ريال تُخصم|SAR 50(?![\d,])|(?<![\d,])50 SAR\b/,
   // Ali 2026-12-10: (1) 750/1,500/2,000/3,000 are internal prices, never published; (2) no VAT/tax wording
-  // anywhere public; (7) the self-study tier is unlisted (four public packages). Card AND bank transfer are
+  // anywhere public; (7) there is no self-study tier (four public packages). Card AND bank transfer are
   // both public meeting-payment methods now, so the old transfer/receipt patterns are lifted.
   /(?<![\d,.])(750|1,500|1500|2,000|2000|3,000|3000) ?(ر\.س|ريال|SAR)|SAR ?(750|1,500|1500|2,000|2000|3,000|3000)(?![\d,])/,
   /ضريب|\bVAT\b|\btax\b/i,
@@ -120,8 +120,6 @@ const PER_CLASS = { asas: 8, tamayuz: 12, fardi: 8, fardi_intensive: 12 };
 function priceTokens(name, raw) {
   const num = (key, div) => {
     if (!(key in PRICES)) fail(`${name}: unknown price token «${key}»`);
-    // Ali 2026-12-10: self-study is unlisted (PRICING.entryTier.unlisted); four public packages only.
-    if (key === "self_study") fail(`${name}: «self_study» is unlisted since 2026-12-10 — public pages show the four live-class packages only`);
     return fmt(div ? Math.round(PRICES[key] / div) : PRICES[key]);
   };
   return raw

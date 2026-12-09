@@ -46,7 +46,7 @@ const GLANCE_ROWS = [
    eyebrow and headline; everything else is exactly the homepage's. */
 export default function V1Pricing({ embedded = false } = {}) {
   const cta = useCta();
-  const { entryTier: entry, tiers, vipTier: vip, intensiveTier: intensive } = PRICING;
+  const { tiers, vipTier: vip, intensiveTier: intensive } = PRICING;
   const heroId = (tiers.find((t) => t.isHero) || tiers[0]).id;
   const [active, setActive] = useState(heroId);
   // The visitor's query string (utm_*), read after mount so the prerendered markup matches.
@@ -235,26 +235,6 @@ export default function V1Pricing({ embedded = false } = {}) {
             ))}
           </div>
         </Reveal>
-
-        {/* ── platform only (unlisted since 2026-12-10, see PRICING.entryTier.unlisted) ── */}
-        {!solo && !entry.unlisted && (
-        <Reveal delay={0.05}>
-          <article className="v1p-self" aria-labelledby="v1p-self-name">
-            <div className="v1p-self-copy">
-              <span className="v1p-self-kicker">{entry.badge}</span>
-              <h3 id="v1p-self-name" className="v1p-self-name">{entry.name}</h3>
-              <p className="v1p-self-line">{entry.tagline}</p>
-            </div>
-            <div className="v1p-self-price">
-              <span className="v1p-self-amount v1-num">{fmt(entry.price)}</span>
-              <span className="v1p-per">ر.س / شهرياً</span>
-            </div>
-            <a href={bookingHref(entry.id)} {...(cta ? { "data-open-form": true, "data-tier": entry.id } : {})} className="v1-cta v1-cta-ghost v1p-self-cta">
-              {cta ? entry.ctaLabel : JOIN_LABEL}
-            </a>
-          </article>
-        </Reveal>
-        )}
 
         <Reveal delay={0.05}>
           <AutoRenewNote className="v1p-renew" />

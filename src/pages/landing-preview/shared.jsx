@@ -256,7 +256,7 @@ function privateHref(id) {
 }
 
 export function Pricing({ title }) {
-  const { entryTier: entry, tiers, vipTier: vip, intensiveTier: intensive } = PRICING;
+  const { tiers, vipTier: vip, intensiveTier: intensive } = PRICING;
   return (
     <section id="pv-pricing" className="pv-sec pv-pricing" aria-labelledby="pv-pricing-h">
       <div className="pv-wrap">
@@ -331,23 +331,6 @@ export function Pricing({ title }) {
             </article>
           ))}
         </div>
-
-        {!entry.unlisted && (
-        <article className="pv-self pv-rv">
-          <div className="pv-self-main">
-            <p className="pv-vip-badge">{entry.badge}</p>
-            <h3 className="pv-tier-name">{entry.name}</h3>
-            <p className="pv-tier-tag">{entry.tagline}</p>
-          </div>
-          <p className="pv-price">
-            <span className="pv-price-n" dir="ltr">{fmt(entry.price)}</span>
-            <span className="pv-price-s">{entry.priceSuffix}</span>
-          </p>
-          <Cta href={bookingHref(entry.id)} className="pv-cta--ghost" arrow={false}>
-            {entry.ctaLabel}
-          </Cta>
-        </article>
-        )}
 
         <AutoRenewNote className="pv-pricing-foot pv-rv" />
         <p className="pv-pricing-foot pv-rv">

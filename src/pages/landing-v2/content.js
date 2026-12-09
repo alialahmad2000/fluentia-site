@@ -250,35 +250,6 @@ export const PRICING = {
   intro: `الحصص المباشرة من ${fmt(PRICES.asas)} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً. تبدأ بطلب الانضمام لقائمة الانتظار: في القروبات ما فيه أي دفع خلال الطلب، وتدفع لما ينفتح لك مقعد. والفردي يبدأ بلقاء مبدئي رسومه ${PRICES.meeting} ريال تُخصم من أول شهر.`,
   trust: "اشتراك شهري · بدون التزام طويل · إلغاء بأي وقت",
 
-  // Wide entry card (sits ABOVE the 3-tier grid) — platform only; access starts after a short call (the button opens the advisor chat).
-  // UNLISTED 2026-12-10 (Ali): exactly four public packages. The tier, its route and its code stay
-  // working (hide, don't delete); every public renderer skips an `unlisted` entry tier, and the
-  // guide build (scripts/guide/org.mjs packages()) leaves it out of the JSON-LD and llms.
-  entryTier: {
-    unlisted: true,
-    id: "self_study",
-    badge: "ابدأ بنفسك · تفعيل بعد مكالمة قصيرة",
-    name: "التعلم الذاتي",
-    tagline: "المنصة الذكية كاملة، تتعلّم بوتيرتك الخاصة — بدون حصص مباشرة.",
-    price: PRICES.self_study,
-    originalPrice: 700,
-    savings: 200,
-    priceSuffix: "ر.س / شهرياً",
-    features: [
-      "وصول كامل للمنصة الذكية",
-      "منهج 6 مستويات (Pre-A1 → C1) · 72 وحدة · +12,000 كلمة",
-      "تمارين قواعد + مفردات + قراءة + استماع",
-      "مساعد AI للتدريب على المحادثة والنطق",
-      "تقدّمك بنظام نقاط ومكافآت",
-    ],
-    whoFor: {
-      title: "لمن هذي الباقة؟",
-      body: "للي عنده انضباط ذاتي ويبي يتعلّم بمفرده على المنصة — بدون حصص مباشرة أو متابعة من مدرب.",
-      note: "تبي كلاسات مباشرة ومتابعة؟ ابدأ من باقة «أساس».",
-    },
-    ctaLabel: "اشترك الآن",
-  },
-
   // 3-tier grid — every tier here includes live group classes.
   // originalPrice/savings are kept as history but NOT rendered anywhere (2026-09-14): a struck-through
   // "before" price is a standing discount claim, and it made the premium tiers read as clearance stock.
@@ -506,8 +477,6 @@ export const FORM = {
     goal: { label: "هدفك (اختياري)", placeholder: "مثال: تطوير الإنجليزي للعمل / IELTS / السفر" },
   },
   tierOptions: [
-    // «التعلم الذاتي» unlisted 2026-12-10 (see PRICING.entryTier.unlisted):
-    // { value: "self_study", label: `التعلم الذاتي · ${fmt(PRICES.self_study)} ر.س / شهر`, price: PRICES.self_study },
     { value: "asas", label: `أساس · ${fmt(PRICES.asas)} ر.س / شهر`, price: PRICES.asas },
     // «طلاقة» hidden 2026-10-04 (see PRICING.hiddenTiers):
     // { value: "talaqa", label: "طلاقة · 1,200 ر.س / شهر", price: 1200 },

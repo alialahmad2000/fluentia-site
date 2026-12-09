@@ -37,7 +37,6 @@ export const T = {
   borderH: 'rgba(56,189,248,0.25)',
 
   // Accents per tier
-  selfStudy: '#94a3b8',
   asas:      '#64748b',
   talaqa:    '#38bdf8',
   tamayuz:   '#fbbf24',
@@ -58,25 +57,6 @@ export const FONTS = {
    PACKAGES (source of truth — also drives form dropdown)
    ═══════════════════════════════════════════════════════════════ */
 const PACKAGES = [
-  {
-    id: 'self_study',
-    unlisted: true, // Ali 2026-12-10: four public packages; kept so old links still resolve
-    name: 'تعلم ذاتي',
-    sub: 'للي يبي يبدأ بنفسه',
-    price: PRICES.self_study,
-    oldPrice: 700,
-    tier: 'self_study',
-    accent: T.selfStudy,
-    badge: null,
-    features: [
-      'وصول كامل للمنصة الذكية',
-      'منهج 6 مستويات (Pre-A1 → C1)',
-      'تمارين قرامر + مفردات + قراءة',
-      'مساعد AI للتدريب على المحادثة',
-      'تقدّمك بنظام نقاط ومكافآت',
-    ],
-    cta: 'ابدأ بنفسك',
-  },
   {
     id: 'asas',
     name: 'أساس',
@@ -228,7 +208,7 @@ export default function StartPage() {
   const nameInputRef = useRef(null);
 
   // Derived
-  const selectedPackage = PACKAGES.find(p => p.id === pkgId) || PACKAGES[2];
+  const selectedPackage = PACKAGES.find(p => p.id === pkgId) || PACKAGES[1];
   const isNameValid  = name.trim().length >= 2;
   const isPhoneValid = phone.length === 9 && phone.startsWith('5');
   const isPathValid  = !!path;
@@ -242,10 +222,10 @@ export default function StartPage() {
     }
   }, []);
 
-  /* ── IELTS path → auto-select tamayuz ── */
+  /* ── IELTS path → private training only (fardi / fardi_intensive), never a group package ── */
   useEffect(() => {
-    if (path === 'IELTS' && pkgId !== 'tamayuz' && pkgId !== 'fardi' && pkgId !== 'fardi_intensive') {
-      setPkgId('tamayuz');
+    if (path === 'IELTS' && pkgId !== 'fardi' && pkgId !== 'fardi_intensive') {
+      setPkgId('fardi');
     }
   }, [path]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -636,7 +616,7 @@ export default function StartPage() {
                         backgroundColor: '#0d1a2d',
                       }}
                     >
-                      {PACKAGES.filter(p => !p.unlisted).map(p => (
+                      {PACKAGES.filter(p => path !== 'IELTS' || p.tier === 'fardi').map(p => (
                         <option
                           key={p.id}
                           value={p.id}
@@ -827,7 +807,7 @@ export default function StartPage() {
 
         <div className="sp-pkg-wrap">
           <div className="sp-pkg-grid">
-            {PACKAGES.filter(p => !p.unlisted).map(pkg => (
+            {PACKAGES.map(pkg => (
               <PackageCard key={pkg.id} pkg={pkg} onClick={() => jumpToForm(pkg.id)} />
             ))}
           </div>
@@ -1277,12 +1257,6 @@ function PackageCard({ pkg, onClick }) {
 
 function getTierStyles(pkg) {
   switch (pkg.tier) {
-    case 'self_study':
-      return {
-        card: { background: 'rgba(148,163,184,0.04)', border: '1px solid rgba(148,163,184,0.12)' },
-        cta:  { background: 'transparent', border: `1px solid ${T.selfStudy}`, color: T.selfStudy },
-        badge:{ background: 'rgba(148,163,184,0.18)', color: T.selfStudy },
-      };
     case 'asas':
       return {
         card: { background: 'rgba(100,116,139,0.04)', border: `1px solid ${T.border}` },

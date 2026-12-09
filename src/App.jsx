@@ -191,9 +191,6 @@ const reviews = [
 ];
 const pkgs = [
   // ═══ القسم 1: للبداية والمرونة ═══
-  { id:1, section:"starter", unlisted:true /* Ali 2026-12-10 */, nm:"التعلم الذاتي", sub:"للتعلم بوتيرتك الخاصة", pr:500, pop:false, prem:false, seats:null, f:[
-    {t:"وصول كامل للمنصة التعليمية",ok:1,hl:1},{t:"جميع التسجيلات والدروس المسجلة",ok:1,hl:1},{t:"المنهج الكامل + المواد التعليمية",ok:1},{t:"التمارين والأنشطة التفاعلية",ok:1},{t:"اختبارات قياس المستوى",ok:1},{t:"كلاسات لايف جماعية",ok:0},{t:"متابعة مع مدرب",ok:0},{t:"حصص فردية",ok:0}
-  ], cta:"اشترك الآن", note:"بدون التزام · دفع شهري"},
   { id:2, section:"starter", nm:"أساس", sub:"للبداية مع الكلاسات الجماعية", pr:PRICES.asas, pop:false, prem:false, seats:5, f:[
     {t:"8 كلاسات جماعية شهرياً",sub:"ساعة - ساعتين لكل كلاس",ok:1,hl:1},{t:"وصول كامل للمنصة التعليمية",ok:1},{t:"7 طلاب كحد أقصى",ok:1},{t:"التمارين والأنشطة التفاعلية",ok:1},{t:"مجتمع طلاب داعم داخل المنصة والتطبيق",ok:1},{t:"تقييم شهري",ok:1},{t:"متابعة يومية مع المدرب",ok:0},{t:"حصص فردية",ok:0}
   ], cta:"ابدأ الآن", note:"بدون التزام · دفع شهري"},
@@ -471,7 +468,6 @@ function RegForm({pkg:initPkg,path:initPath,onClose}){
     {id:"IELTS",icon:"📙",title:"IELTS",desc:"تدريب مكثف على الاختبار",recPkg:`دورة IELTS (${fmt(PRICES.fardi)} ر.س)`,color:GOLD,warn:"ينصح بأساس متين قبل الدخول"},
   ];
   const pkgOpts=form.path==="IELTS"?[{nm:"IELTS",pr:fmt(PRICES.fardi),desc:"تدريب مكثف + اختبارات تجريبية + حصص فردية",color:"#ef4444"}]:[
-    // «التعلم الذاتي» unlisted 2026-12-10 (Ali): {nm:"التعلم الذاتي",pr:"500",desc:"منصة كاملة + تسجيلات + منهج",color:"#64748b"},
     {nm:"أساس",pr:fmt(PRICES.asas),desc:"8 كلاسات + منصة",color:"#64748b"},
     {nm:"طلاقة",pr:"1,100",desc:"+ متابعة يومية + حصة فردية شهرية",color:SKY},
     {nm:"تميّز",pr:fmt(PRICES.tamayuz),desc:"+ 4 حصص فردية شهرياً",color:GOLD,pop:true,badge:"⭐ الأكثر طلباً"},
@@ -1065,7 +1061,7 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
       </div>
     </div></Reveal>
     <div style={{display:"flex",flexWrap:"wrap",justifyContent:"center",gap:"18px",maxWidth:"1100px",margin:"0 auto 56px",alignItems:"stretch"}}>
-      {pkgs.filter(p=>p.section==="starter"&&!p.unlisted).map((pk,idx)=>renderPackageCard(pk,idx))}
+      {pkgs.filter(p=>p.section==="starter").map((pk,idx)=>renderPackageCard(pk,idx))}
     </div>
 
     {/* ─── القسم الثاني: للجدية والتمكّن ─── */}

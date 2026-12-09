@@ -8,7 +8,7 @@
  * Attribution: every link carries `src=<where it came from>` (site_home,
  * site_pricing, header_<page>, article_<slug>, …), and a pricing card adds
  * `pkg=<tier id>` — the same ids the cards' `data-tier` carry (asas, tamayuz,
- * fardi, fardi_intensive, self_study).
+ * fardi, fardi_intensive).
  *
  * The frozen campaign page (/join-v1) still opens its own V1LeadModal through
  * `[data-open-form]`; that listener keeps working for it, and `isModifiedClick`

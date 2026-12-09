@@ -49,7 +49,7 @@ function Book({ id, children = CTA, className = "cv-btn", pkg }) {
 
 /** The plain definition band right under the hero (see DEF in copy.js). */
 export function Def() {
-  const from = Math.min(...(PRICING.entryTier.unlisted ? [] : [PRICING.entryTier.price]), ...PRICING.tiers.map((t) => t.price), PRICING.vipTier.price, PRICING.intensiveTier.price);
+  const from = Math.min(...PRICING.tiers.map((t) => t.price), PRICING.vipTier.price, PRICING.intensiveTier.price);
   return (
     <section className="cv-def" aria-label="عن أكاديمية طلاقة">
       <p className="cv-wrap cv-def-line">
@@ -399,7 +399,7 @@ function featText(f) {
 }
 
 export function Packages() {
-  const { entryTier: entry, tiers, vipTier: vip, intensiveTier: intensive } = PRICING;
+  const { tiers, vipTier: vip, intensiveTier: intensive } = PRICING;
   const trust = PRICING.trust.split("·").map((s) => s.trim()).filter(Boolean);
   const group = tiers;
   const solo = [vip, intensive].filter(Boolean);
@@ -464,19 +464,6 @@ export function Packages() {
           ))}
         </div>
 
-        {entry && !entry.unlisted && (
-          <article className="cv-pk-entry">
-            <div>
-              <p className="cv-pk-group is-inline">{PACKAGES.platformLabel}</p>
-              <h3 className="cv-pk-name">{entry.name}</h3>
-              <p className="cv-pk-tag">{entry.tagline}</p>
-            </div>
-            <Price n={entry.price} />
-            <Book id={`cv_pk_${entry.id}`} pkg={entry.id} className="cv-btn cv-btn-line">
-              {entry.ctaLabel}
-            </Book>
-          </article>
-        )}
         <AutoRenewNote className="cv-pk-help" />
         <p className="cv-pk-help">{PACKAGES.help}</p>
       </div>

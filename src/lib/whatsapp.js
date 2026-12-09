@@ -52,5 +52,4 @@ export const WA_MESSAGES = {
   packageTamayuz: `مرحباً، أبي أشترك في باقة التميّز (${fmt(PRICES.tamayuz)} ريال) 🌸`,
   packageVip: `مرحباً، أبي أشترك في باقة التدريب الفردي (${fmt(PRICES.fardi)} ريال شهرياً) 🌸`,
   packageIntensive: `مرحباً، أبي أشترك في باقة التدريب الفردي المكثّف (${fmt(PRICES.fardi_intensive)} ريال) 🌸`,
-  packageSelfLearn: "مرحباً، أبي أشترك في باقة التعلم الذاتي (500 ريال) 🌸",
 };
