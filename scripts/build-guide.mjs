@@ -508,10 +508,13 @@ function businessServiceLd(page) {
   };
 }
 
-// Font preloads in the <head> below: BOTH subsets of Readex Pro (Google Fonts v27 URLs: keep them equal to
-// what css2?family=Readex+Pro returns) and both Kufam files. Every page needs the latin subsets (spaces, digits,
-// brackets). Without the preload they land after first paint and a long lead re-wraps: CLS 0.095 on /prices,
-// 6 of 6 runs; with it 0 of 6 (phase 3 B).
+// Fonts are same-origin (phase 3 D): Readex Pro v27 is self-hosted in public/fonts/readex-pro-v27-*.woff2 (Google's
+// files, same subsets and unicode-ranges; @font-face at the top of guide.css), so no third-party CSS or connection.
+// The <head> preloads, first thing, the arabic + latin subsets of Readex Pro and both Kufam files: every page needs
+// the latin subsets (spaces, digits, brackets). The race: first paint uses the fallback, and a font that lands more than
+// ~0.6–0.9 s later re-wraps the long lead (CLS 0.085–0.10 on /prices in the lab; the occasional slow gstatic fetch
+// is what Lighthouse caught in phase 3 B). A new Google version = new files with a new version in the name
+// (public/_headers caches /fonts/readex-pro-v27-* for a year, immutable).
 const CSS = await readFile(join(ROOT, "scripts", "guide", "guide.css"), "utf8");
 
 function renderPage(page, pages, bySlug) {
@@ -568,6 +571,10 @@ function renderPage(page, pages, bySlug) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preload" href="/fonts/readex-pro-v27-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/kufam-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/readex-pro-v27-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/kufam-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <title>${esc(brandTitle(page.title, page.lang, titleBrand(page)))}</title>
 <meta name="description" content="${esc(page.description)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -594,13 +601,6 @@ ${alternates.join("\n")}
 <meta name="twitter:title" content="${esc(page.h1)}">
 <meta name="twitter:description" content="${esc(page.description)}">
 <meta name="twitter:image" content="${OG_GUIDE}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" href="https://fonts.gstatic.com/s/readexpro/v27/SLXYc1bJ7HE5YDoGPuzj_dh8uc7wUy8ZQQyX2Iw1ZEzehiB9Q1U.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/kufam-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="https://fonts.gstatic.com/s/readexpro/v27/SLXYc1bJ7HE5YDoGPuzj_dh8uc7wUy8ZQQyX2IwwZEzehiB9.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/kufam-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>${CSS}</style>
 ${ld.join("\n")}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-19G2SJ1WYL"></script>
