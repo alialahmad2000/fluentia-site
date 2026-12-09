@@ -65,7 +65,7 @@ export default function MeetingExplainer() {
         <section className="jx-fee" aria-labelledby="jx-fee-h">
           <h2 className="jx-h2" id="jx-fee-h">رسوم تأكيد الجدية</h2>
           <p className="jx-fee-n"><strong>{MEETING_FEE_SAR}</strong> ريال</p>
-          <p className="jx-fee-note">تُخصم من أول شهر عند اشتراكك. الدفع بالبطاقة (مدى، فيزا، ماستركارد، Apple Pay)، والمبلغ شامل الضريبة ورسوم الدفع.</p>
+          <p className="jx-fee-note">تُخصم من أول شهر عند اشتراكك. تدفع بمدى أو Apple Pay أو البطاقة (فيزا، ماستركارد) عبر صفحة آمنة من مُيسّر.</p>
         </section>
 
         <section aria-labelledby="jx-steps-h">
@@ -79,7 +79,7 @@ export default function MeetingExplainer() {
               </li>
             ))}
           </ol>
-          <p className="jx-note">ما تختار الموعد بنفسك: تكتب لنا الأوقات اللي تناسبك، ونحن نحدد الموعد ونرسله لك.</p>
+          <p className="jx-note">ما تختار الموعد بنفسك: تكتب لنا الأوقات اللي تناسبك، ويرسل لك د. علي الموعد بعد ما نراجع طلبك.</p>
         </section>
 
         <section aria-labelledby="jx-faq-h">

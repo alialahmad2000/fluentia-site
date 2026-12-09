@@ -40,6 +40,7 @@ const AboutPage = lazy(() => import('./pages/AboutPage'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./pages/TermsOfService'));
 import LegalFooter from './components/LegalFooter';
+import { PRICES, fmt } from './content/prices.js';
 const SubscriptionPolicy = lazy(() => import('./pages/SubscriptionPolicy'));
 const ComplaintsPolicy = lazy(() => import('./pages/ComplaintsPolicy'));
 const WhatsAppRedirect = lazy(() => import('./pages/WhatsAppRedirect'));
@@ -193,17 +194,17 @@ const pkgs = [
   { id:1, section:"starter", nm:"التعلم الذاتي", sub:"للتعلم بوتيرتك الخاصة", pr:500, pop:false, prem:false, seats:null, f:[
     {t:"وصول كامل للمنصة التعليمية",ok:1,hl:1},{t:"جميع التسجيلات والدروس المسجلة",ok:1,hl:1},{t:"المنهج الكامل + المواد التعليمية",ok:1},{t:"التمارين والأنشطة التفاعلية",ok:1},{t:"اختبارات قياس المستوى",ok:1},{t:"كلاسات لايف جماعية",ok:0},{t:"متابعة مع مدرب",ok:0},{t:"حصص فردية",ok:0}
   ], cta:"اشترك الآن", note:"بدون التزام · دفع شهري"},
-  { id:2, section:"starter", nm:"أساس", sub:"للبداية مع الكلاسات الجماعية", pr:750, pop:false, prem:false, seats:5, f:[
+  { id:2, section:"starter", nm:"أساس", sub:"للبداية مع الكلاسات الجماعية", pr:PRICES.asas, pop:false, prem:false, seats:5, f:[
     {t:"8 كلاسات جماعية شهرياً",sub:"ساعة - ساعتين لكل كلاس",ok:1,hl:1},{t:"وصول كامل للمنصة التعليمية",ok:1},{t:"7 طلاب كحد أقصى",ok:1},{t:"التمارين والأنشطة التفاعلية",ok:1},{t:"مجتمع طلاب داعم داخل المنصة والتطبيق",ok:1},{t:"تقييم شهري",ok:1},{t:"متابعة يومية مع المدرب",ok:0},{t:"حصص فردية",ok:0}
   ], cta:"ابدأ الآن", note:"بدون التزام · دفع شهري"},
   // ═══ القسم 2: للجدية والتمكّن ═══
   { id:3, section:"serious", nm:"طلاقة", sub:"نتائج حقيقية بتكلفة معقولة", pr:1100, pop:false, prem:false, seats:3, f:[
     {t:"8 كلاسات جماعية شهرياً",ok:1},{t:"7 طلاب كحد أقصى",ok:1},{t:"مواد شاملة + تمارين تفاعلية",ok:1},{t:"تقييم كل أسبوعين",sub:"ضعف التقدم",ok:1,hl:1},{t:"مدربك يصحح أخطاءك يومياً",ok:1,hl:1},{t:"دروس مسجلة ترجعلها أي وقت",ok:1,hl:1},{t:"حصة فردية شهرية مع مدربك",ok:1,hl:1},{t:"تقرير شهري — تشوف تطورك بالأرقام",ok:1,hl:1}
   ], cta:"ابدأ الآن", note:"بدون التزام · دفع شهري"},
-  { id:4, section:"serious", nm:"تميّز", sub:"نتائج مكثفة وسريعة", pr:1500, pop:true, prem:false, seats:2, f:[
+  { id:4, section:"serious", nm:"تميّز", sub:"نتائج مكثفة وسريعة", pr:PRICES.tamayuz, pop:true, prem:false, seats:2, f:[
     {t:"8 كلاسات جماعية شهرياً",ok:1},{t:"7 طلاب كحد أقصى",ok:1},{t:"مواد حصرية + بنك أسئلة كامل",ok:1},{t:"تقييم أسبوعي",sub:"4× أسرع تقدماً",ok:1,hl:1},{t:"متابعة مكثفة + ملاحظات شخصية يومياً",ok:1,hl:1},{t:"مكتبة دروس مسجلة غير محدودة",ok:1,hl:1},{t:"4 حصص فردية شهرياً",sub:"حصة كل أسبوع",ok:1,hl:1},{t:"تقرير أسبوعي + خطة تطوير شخصية",ok:1,hl:1}
   ], cta:"ابدأ الآن", note:"بدون التزام · دفع شهري"},
-  { id:5, section:"serious", nm:"التدريب الشخصي المباشر", sub:"الأفضل إطلاقاً — VIP", pr:"2,000", priceNote:"حصتان فرديتان + جلسة ممارسة أسبوعياً", pop:false, prem:true, seats:1, f:[
+  { id:5, section:"serious", nm:"التدريب الشخصي المباشر", sub:"الأفضل إطلاقاً — VIP", pr:fmt(PRICES.fardi), priceNote:"حصتان فرديتان + جلسة ممارسة أسبوعياً", pop:false, prem:true, seats:1, f:[
     {t:"كل مميزات باقة تميّز",ok:1},{t:"حصتان فرديتان + جلسة ممارسة أسبوعياً",sub:"الجلسة مع المرشد الأكاديمي",ok:1,hl:1},{t:"مدرب شخصي مخصص لك",ok:1,hl:1},{t:"تواصل مباشر مع مدربك 24/7",ok:1,hl:1},{t:"تدريب على مقابلات العمل بالإنجليزي",ok:1,hl:1},{t:"تدريب على العروض التقديمية",ok:1,hl:1},{t:"تدريب على التحدث أمام الجمهور",ok:1,hl:1},{t:"خطة دراسية شخصية حسب هدفك",ok:1,hl:1}
   ], cta:"ابدأ الآن", note:"بدون التزام · دفع شهري"},
 ];
@@ -447,7 +448,7 @@ function RegForm({pkg:initPkg,path:initPath,onClose}){
     // carry phone and get full EMQ via fireLeadTracking in utils/tracking.js.
     const eventId=`lead_${Date.now()}_${Math.random().toString(36).substring(2,9)}`;
     await fireTikTokLeadEvents({
-      value:750,
+      value:PRICES.asas,
       currency:'SAR',
       contentName:'Fluentia Registration',
       contentCategory:form.path||'general',
@@ -455,7 +456,7 @@ function RegForm({pkg:initPkg,path:initPath,onClose}){
       eventIdBase:eventId,
     });
     // TikTok Events API (server-side, non-blocking)
-    try{['Lead','CompleteRegistration'].forEach(ev=>fetch('https://nmjexpuycmqcxuxljier.supabase.co/functions/v1/tiktok-events-api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_name:ev,event_id:eventId,external_id:form.name||'',url:window.location.href,user_agent:navigator.userAgent,value:750,currency:'SAR'})}).then(r=>r.json()).then(r=>console.log('[TikTok Events API]',ev,r)).catch(()=>{}))}catch(e){}
+    try{['Lead','CompleteRegistration'].forEach(ev=>fetch('https://nmjexpuycmqcxuxljier.supabase.co/functions/v1/tiktok-events-api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_name:ev,event_id:eventId,external_id:form.name||'',url:window.location.href,user_agent:navigator.userAgent,value:PRICES.asas,currency:'SAR'})}).then(r=>r.json()).then(r=>console.log('[TikTok Events API]',ev,r)).catch(()=>{}))}catch(e){}
     // Google Analytics + Ads conversion
     if(window.gtag){window.gtag('event','generate_lead',{event_category:'registration',event_label:form.path||'general',value:1});window.gtag('event','conversion',{'send_to':'AW-9314838750','value':1.0,'currency':'SAR'})}
     // Save lead to Supabase (with affiliate attribution, non-blocking)
@@ -471,10 +472,10 @@ function RegForm({pkg:initPkg,path:initPath,onClose}){
   ];
   const pkgOpts=form.path==="IELTS"?[{nm:"IELTS",pr:"2,000",desc:"تدريب مكثف + اختبارات تجريبية + حصص فردية",color:"#ef4444"}]:[
     {nm:"التعلم الذاتي",pr:"500",desc:"منصة كاملة + تسجيلات + منهج",color:"#64748b"},
-    {nm:"أساس",pr:"750",desc:"8 كلاسات + منصة",color:"#64748b"},
+    {nm:"أساس",pr:fmt(PRICES.asas),desc:"8 كلاسات + منصة",color:"#64748b"},
     {nm:"طلاقة",pr:"1,100",desc:"+ متابعة يومية + حصة فردية شهرية",color:SKY},
-    {nm:"تميّز",pr:"1,500",desc:"+ 4 حصص فردية شهرياً",color:GOLD,pop:true,badge:"⭐ الأكثر طلباً"},
-    {nm:"التدريب الشخصي المباشر",pr:"2,000",desc:"VIP · حصتان فرديتان + جلسة ممارسة أسبوعياً",color:"#a855f7",badge2:"💎 VIP"},
+    {nm:"تميّز",pr:fmt(PRICES.tamayuz),desc:"+ 4 حصص فردية شهرياً",color:GOLD,pop:true,badge:"⭐ الأكثر طلباً"},
+    {nm:"التدريب الشخصي المباشر",pr:fmt(PRICES.fardi),desc:"VIP · حصتان فرديتان + جلسة ممارسة أسبوعياً",color:"#a855f7",badge2:"💎 VIP"},
   ];
   return(
     <div style={{position:"fixed",inset:0,zIndex:2000,background:"rgba(6,14,28,0.95)",backdropFilter:"blur(20px)",display:"flex",alignItems:"center",justifyContent:"center",padding:"20px"}} onClick={onClose}>
@@ -713,7 +714,7 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
 
 {/* STICKY CTA */}
 {scr&&<div style={{position:"fixed",top:"56px",left:0,right:0,zIndex:998,background:"var(--sticky-bg)",backdropFilter:"var(--glass-blur) saturate(1.5)",borderBottom:"1px solid var(--glass-b)",padding:"8px 20px",animation:"stickyIn 0.3s",display:"flex",alignItems:"center",justifyContent:"center",gap:"16px",flexWrap:"wrap"}}>
-  <span style={{fontSize:"1rem",color:"var(--t2)",fontWeight:600}}>بدون التزام · دفع شهري · الحصص المباشرة من 750 ر.س</span>
+  <span style={{fontSize:"1rem",color:"var(--t2)",fontWeight:600}}>بدون التزام · دفع شهري · الحصص المباشرة من {PRICES.asas} ر.س</span>
   <button onClick={goPrice} style={{background:SKY,color:"#060e1c",padding:"6px 18px",borderRadius:"100px",fontSize:"0.875rem",fontWeight:800,border:"none",cursor:"pointer",fontFamily:"'Tajawal',sans-serif",transition:"all 0.3s"}}>{smartCTA}</button>
 </div>}
 
@@ -899,7 +900,7 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
 <section style={{padding:"80px 28px"}}><div style={{...mx,maxWidth:"900px"}}><Reveal><div style={{borderRadius:"20px",overflow:"hidden",border:"1px solid var(--sky-b)"}}>
   <div style={{background:"var(--sky-bg)",padding:"18px",textAlign:"center"}}><span style={{fontFamily:"'Playfair Display',serif",fontSize:"1.125rem",fontWeight:900,color:"var(--t1)"}}>Fluentia مقابل <span style={{color:RED}}>المعاهد التقليدية</span></span></div>
   <div style={{padding:"4px"}}>{[
-    {f:"السعر",us:"500 — 2,000",them:"2,000 — 7,000+"},{f:"عدد الطلاب",us:"7 كحد أقصى",them:"15 — 30"},{f:"متابعة يومية",us:"✓ مباشرة",them:"✕"},{f:"المدرب",us:"سعودي متخصص",them:"غالباً غير سعودي"},{f:"فهم الشخصية",us:"✓ تقييم + قروب مناسب",them:"✕ عشوائي"},{f:"حصص فردية",us:"✓ مشمولة",them:"200+ ريال إضافي"},{f:"الالتزام",us:"شهري",them:"فصلي/سنوي"},
+    {f:"السعر",us:`500 — ${fmt(PRICES.fardi)}`,them:"2,000 — 7,000+"},{f:"عدد الطلاب",us:"7 كحد أقصى",them:"15 — 30"},{f:"متابعة يومية",us:"✓ مباشرة",them:"✕"},{f:"المدرب",us:"سعودي متخصص",them:"غالباً غير سعودي"},{f:"فهم الشخصية",us:"✓ تقييم + قروب مناسب",them:"✕ عشوائي"},{f:"حصص فردية",us:"✓ مشمولة",them:"200+ ريال إضافي"},{f:"الالتزام",us:"شهري",them:"فصلي/سنوي"},
   ].map((r,i)=>(<div key={i} style={{display:"grid",gridTemplateColumns:"1.2fr 1fr 1fr",gap:"4px",padding:"11px 14px",background:i%2===0?"var(--card)":"transparent",borderRadius:"6px"}}><div style={{fontSize:"0.875rem",color:"var(--t2)",fontWeight:600}}>{r.f}</div><div style={{fontSize:"0.875rem",color:SKY,fontWeight:700,textAlign:"center"}}>{r.us}</div><div style={{fontSize:"0.875rem",color:RED,textAlign:"center",opacity:0.6}}>{r.them}</div></div>))}</div>
 </div></Reveal></div></section>
 

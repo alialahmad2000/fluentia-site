@@ -3,6 +3,7 @@ import { buildWhatsAppUrl, WA_MESSAGES } from '../lib/whatsapp';
 import { Helmet } from 'react-helmet-async';
 import Seo from "../components/Seo";
 import LegalLayout from './_shared/LegalLayout';
+import { PRICES, fmt } from "../content/prices.js";
 
 const H1 = (props) => (
   <h1
@@ -263,8 +264,8 @@ export default function AboutPage() {
 
       <H2>الباقات والأسعار</H2>
       <P>
-        الحصص المباشرة من 750 إلى 3,000 ريال شهرياً: أساس 750، وتميّز 1,500، والتدريب الفردي 2,000،
-        والتدريب الفردي المكثّف 3,000. وباقة التعلم الذاتي (المنصّة فقط بدون حصص) 500 ريال. الاشتراك شهري
+        الحصص المباشرة من {PRICES.asas} إلى {fmt(PRICES.fardi_intensive)} ريال شهرياً: أساس {PRICES.asas}، وتميّز {fmt(PRICES.tamayuz)}، والتدريب الفردي {fmt(PRICES.fardi)}،
+        والتدريب الفردي المكثّف {fmt(PRICES.fardi_intensive)}. وباقة التعلم الذاتي (المنصّة فقط بدون حصص) 500 ريال. الاشتراك شهري
         ويُدفع مقدماً، ويبدأ شهر الاشتراك من تاريخ الدفع أو تاريخ البداية المتفق عليه، وتقدر تلغي التجديد
         بأي وقت. والبداية بطلب الانضمام لقائمة الانتظار على{' '}
         <a href="/join" style={{ color: '#38bdf8' }}>صفحة الانضمام</a>: في المجموعات (أساس وتميّز) ما فيه

@@ -5,18 +5,22 @@
  * their application (join_applications.price_sar); this is the public figure.
  *
  * Rules (Ali): no self-booking — we set the time; the fee is «رسوم تأكيد الجدية» and is
- * always said together with «تُخصم من أول شهر عند اشتراكك»; bank transfer only; no
+ * always said together with «تُخصم من أول شهر عند اشتراكك»; paid by card (mada / Apple Pay / Visa / Mastercard) through Moyasar, bank transfer only as a second option on request; no
  * refund talk, no guarantees, no scarcity.
  */
-export const MEETING_FEE_SAR = 53;
+import { PRICES } from "./prices.js";
+
+/** Gross SAR from the price table (src/content/prices.js, synced by scripts/sync-prices.mjs). */
+export const MEETING_FEE_SAR = PRICES.meeting;
 export const MEETING_HOST = "د. علي";
 export const MEETING_MINUTES = "15 إلى 20 دقيقة";
 
 export const MEETING_STEPS = [
   { k: "الطلب", t: "تقدّم على قائمة الانتظار في 5 دقائق. إذا كان التدريب الفردي هو الأنسب لك، يوصلك رابط اللقاء المبدئي." },
-  { k: "رسوم تأكيد الجدية", t: `تدفع ${MEETING_FEE_SAR} ريال بالبطاقة، وتكتب إيميلك والأوقات اللي تناسبك قبل الدفع.` },
-  { k: "نحدد الموعد", t: "نراجع الأوقات، ونرسل لك موعد اللقاء على الإيميل والواتساب مع ملف يضيفه لتقويمك." },
-  { k: "تأكيد أو وقت ثاني", t: "تأكد حضورك بضغطة، وإذا الوقت ما يناسبك تطلب وقت ثاني من نفس الرابط." },
+  { k: "رسوم تأكيد الجدية", t: `تكتب بياناتك والأوقات اللي تناسبك، وتدفع ${MEETING_FEE_SAR} ريال بمدى أو Apple Pay أو البطاقة عبر صفحة آمنة.` },
+  { k: "نراجع طلبك", t: "يوصلك الإيصال على إيميلك، ونراجع الأوقات اللي كتبتها." },
+  { k: "يوصلك الموعد من د. علي", t: "يوصلك موعد اللقاء على الإيميل والواتساب مع ملف يضيفه لتقويمك." },
+  { k: "تأكيد أو وقت ثاني", t: "تؤكد حضورك بضغطة، وإذا الوقت ما يناسبك تطلب وقت ثاني من نفس الرابط." },
   { k: "اللقاء", t: `${MEETING_MINUTES} مع ${MEETING_HOST} على Google Meet، وتطلع بخطة واضحة لمستواك وهدفك.` },
 ];
 
@@ -31,7 +35,7 @@ export const MEETING_FAQ = [
   },
   {
     q: "كيف أدفع؟",
-    a: "بالبطاقة (مدى، فيزا، ماستركارد) أو Apple Pay، من نفس صفحة اللقاء. المبلغ شامل الضريبة ورسوم الدفع، ويوصلك إيصال على الإيميل.",
+    a: "بمدى أو Apple Pay أو البطاقة (فيزا، ماستركارد)، من نفس صفحة اللقاء وعبر صفحة آمنة من مُيسّر. يوصلك الإيصال على إيميلك. وإذا تفضّل التحويل البنكي، كلمنا على واتساب ونرسل لك البيانات بنفس المبلغ.",
   },
   {
     q: "هل أختار موعد اللقاء بنفسي؟",

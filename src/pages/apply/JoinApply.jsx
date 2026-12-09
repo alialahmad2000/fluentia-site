@@ -8,6 +8,7 @@ import {
   call, clearToken, isTestPhone, pinTokenInUrl, putSigned, readToken, saveToken, startContext, validToken,
 } from './api';
 import Outcome from './Outcome';
+import { PRICES, fmt } from '../../content/prices.js';
 import './apply.css';
 
 /**
@@ -476,19 +477,19 @@ export default function JoinApply({ seoPath = '/join' }) {
                   <div className="ja-price-group">
                     <p className="ja-price-kind">القروبات <span>· حد أقصى 7 طلاب</span></p>
                     <dl className="ja-price-list">
-                      <div><dt>أساس</dt><dd><b>750</b> ريال شهرياً</dd></div>
-                      <div><dt>تميّز <span>القروب + 4 حصص فردية</span></dt><dd><b>1,500</b> ريال شهرياً</dd></div>
+                      <div><dt>أساس</dt><dd><b>{fmt(PRICES.asas)}</b> ريال شهرياً</dd></div>
+                      <div><dt>تميّز <span>القروب + 4 حصص فردية</span></dt><dd><b>{fmt(PRICES.tamayuz)}</b> ريال شهرياً</dd></div>
                     </dl>
                     <p className="ja-price-how">ما فيه أي دفع خلال الطلب. تدفع لما ينفتح لك مقعد.</p>
                   </div>
                   <div className="ja-price-group">
                     <p className="ja-price-kind">التدريب الفردي</p>
                     <dl className="ja-price-list">
-                      <div><dt>الفردي</dt><dd><b>2,000</b> ريال شهرياً</dd></div>
-                      <div><dt>الفردي المكثّف</dt><dd><b>3,000</b> ريال شهرياً</dd></div>
+                      <div><dt>الفردي</dt><dd><b>{fmt(PRICES.fardi)}</b> ريال شهرياً</dd></div>
+                      <div><dt>الفردي المكثّف</dt><dd><b>{fmt(PRICES.fardi_intensive)}</b> ريال شهرياً</dd></div>
                     </dl>
                     <p className="ja-price-how">
-                      أول خطوة لقاء مبدئي مع د. علي، رسومه <b>50 ريال</b> وتُخصم من أول شهر. بعد الطلب مباشرة تحوّل وترفع الإيصال، ونرسل لك موعد اللقاء. <a href="/meeting">كيف يمشي اللقاء</a>
+                      أول خطوة لقاء مبدئي مع د. علي، رسومه <b>{PRICES.meeting} ريال</b> وتُخصم من أول شهر. بعد الطلب تدفع بمدى أو Apple Pay أو البطاقة عبر صفحة آمنة، ونراجع طلبك ويرسل لك د. علي موعد اللقاء. <a href="/meeting">كيف يمشي اللقاء</a>
                     </p>
                   </div>
                 </div>
@@ -498,7 +499,7 @@ export default function JoinApply({ seoPath = '/join' }) {
               <ol className="ja-steps ja-steps--intro">
                 <li><strong>أسئلة قصيرة</strong><span>عنك وعن هدفك من الإنجليزي ووقتك المناسب.</span></li>
                 <li><strong>اختبار مستوى سريع</strong><span>10 أسئلة تقريباً، ونأكّد المستوى مع المدرب لاحقاً.</span></li>
-                <li><strong>النتيجة على طول</strong><span>للقروب: مقعد محجوز لك أو رقمك في القائمة. للفردي: صفحة الدفع والإيصال على طول.</span></li>
+                <li><strong>النتيجة على طول</strong><span>للقروب: مقعد محجوز لك أو رقمك في القائمة. للفردي: صفحة الدفع الآمنة على طول.</span></li>
               </ol>
               <Turnstile onToken={setTs} />
               <button type="button" className="ja-btn ja-btn--primary ja-btn--wide ja-btn--big" onClick={() => begin(null)} disabled={busy}>

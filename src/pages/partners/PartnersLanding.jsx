@@ -9,6 +9,7 @@ import ApplyForm from '../../components/partners/ApplyForm';
 import FAQList from './_shared/FAQList';
 import CommissionCalculator from './_shared/CommissionCalculator';
 import LegalFooter from "../../components/LegalFooter";
+import { PRICES, fmt } from "../../content/prices.js";
 
 /* ──── Brand tokens — blue/white only, NO GOLD ──── */
 const BG = '#060e1c';
@@ -102,7 +103,7 @@ export default function PartnersLanding() {
 
   const whyCards = [
     { icon: Target, title: 'منتج مطلوب', desc: 'طلب متزايد على تعلم الإنجليزي في السعودية — سوق ضخم ومتنامي.' },
-    { icon: Wallet, title: 'أسعار تنافسية', desc: 'باقات الحصص المباشرة من 750 إلى 3,000 ريال شهرياً — سهل الإقناع مقارنة بالمعاهد التقليدية.' },
+    { icon: Wallet, title: 'أسعار تنافسية', desc: `باقات الحصص المباشرة من ${PRICES.asas} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً — سهل الإقناع مقارنة بالمعاهد التقليدية.` },
     { icon: Star, title: 'سمعة قوية', desc: 'تقييمات حقيقية وطلاب سعداء — المنتج يبيع نفسه.' },
   ];
 

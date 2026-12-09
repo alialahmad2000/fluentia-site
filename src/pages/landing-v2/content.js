@@ -3,6 +3,7 @@
  * Ali edits this file when iterating on copy without touching component logic.
  */
 import { LEGAL } from "../../content/legal.js";
+import { PRICES, fmt } from "../../content/prices.js";
 
 
 export const HERO = {
@@ -246,7 +247,7 @@ export const PRICING = {
   eyebrow: "الباقات",
   headline: "باقات شهرية. ابدأ من حيث يناسبك.", // «طلاقة» sits in hiddenTiers
   // The /join flow, verbatim facts (src/pages/apply/JoinApply.jsx) — 2026-12-09.
-  intro: "الحصص المباشرة من 750 إلى 3,000 ريال شهرياً. تبدأ بطلب الانضمام لقائمة الانتظار: في القروبات ما فيه أي دفع خلال الطلب، وتدفع لما ينفتح لك مقعد. والفردي يبدأ بلقاء مبدئي رسومه 53 ريال تُخصم من أول شهر.",
+  intro: `الحصص المباشرة من ${fmt(PRICES.asas)} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً. تبدأ بطلب الانضمام لقائمة الانتظار: في القروبات ما فيه أي دفع خلال الطلب، وتدفع لما ينفتح لك مقعد. والفردي يبدأ بلقاء مبدئي رسومه ${PRICES.meeting} ريال تُخصم من أول شهر.`,
   trust: "اشتراك شهري · بدون التزام طويل · إلغاء بأي وقت",
 
   // Wide entry card (sits ABOVE the 3-tier grid) — platform only; access starts after a short call (the button opens the advisor chat).
@@ -255,7 +256,7 @@ export const PRICING = {
     badge: "ابدأ بنفسك · تفعيل بعد مكالمة قصيرة",
     name: "التعلم الذاتي",
     tagline: "المنصة الذكية كاملة، تتعلّم بوتيرتك الخاصة — بدون حصص مباشرة.",
-    price: 500,
+    price: PRICES.self_study,
     originalPrice: 700,
     savings: 200,
     priceSuffix: "ر.س / شهرياً",
@@ -284,7 +285,7 @@ export const PRICING = {
       name: "أساس",
       variant: "standard",
       tagline: "ابدأ مع مجموعة صغيرة وكلاسات مباشرة.",
-      price: 750,
+      price: PRICES.asas,
       originalPrice: 1050,
       savings: 300,
       priceSuffix: "ر.س / شهرياً",
@@ -304,7 +305,7 @@ export const PRICING = {
       variant: "hero",
       isHero: true,
       tagline: "أسرع تقدّم — متابعة مكثفة و4 حصص فردية شهرياً.",
-      price: 1500,
+      price: PRICES.tamayuz,
       originalPrice: 2200,
       savings: 700,
       priceSuffix: "ر.س / شهرياً",
@@ -356,9 +357,9 @@ export const PRICING = {
     name: "التدريب الفردي",
     audienceLabel: "للمهنيين ومن يريد منهجاً على مقاسه",
     tagline: "حصص فردية كاملة — أنت ومدربك فقط. منهج مخصّص، وتركيز كامل على هدفك.",
-    price: 2000,
+    price: PRICES.fardi,
     priceSuffix: "ر.س / شهرياً",
-    priceNote: "2,000 ر.س شهرياً ثابتة: حصتان فرديتان + جلسة ممارسة واحدة مع المرشد الأكاديمي أسبوعياً.",
+    priceNote: `${fmt(PRICES.fardi)} ر.س شهرياً ثابتة: حصتان فرديتان + جلسة ممارسة واحدة مع المرشد الأكاديمي أسبوعياً.`,
     features: [
       "حصتان فرديتان أسبوعياً (أنت ومدربك)",
       "جلسة ممارسة أسبوعية مع المرشد الأكاديمي (متابعة أخف من المكثّف)",
@@ -369,7 +370,7 @@ export const PRICING = {
     ],
     howPriced: {
       title: "كم السعر؟",
-      body: "2,000 ر.س شهرياً، ثابتة: حصتان فرديتان وجلسة ممارسة واحدة مع المرشد الأكاديمي كل أسبوع.",
+      body: `${fmt(PRICES.fardi)} ر.س شهرياً، ثابتة: حصتان فرديتان وجلسة ممارسة واحدة مع المرشد الأكاديمي كل أسبوع.`,
       note: "تبي برنامجاً أكثف بجلسات ممارسة أكثر ومتابعة أوسع من المرشد؟ اختر التدريب الفردي المكثّف.",
     },
     ctaLabel: "اطلب التفاصيل",
@@ -390,7 +391,7 @@ export const PRICING = {
     name: "التدريب الفردي المكثّف",
     audienceLabel: "لمن يريد أسرع تقدّم ممكن",
     tagline: "5 لقاءات كل أسبوع — تتكلّم الإنجليزي تقريباً كل يوم.",
-    price: 3000,
+    price: PRICES.fardi_intensive,
     priceSuffix: "ر.س / شهرياً",
     glance: [
       { value: "12", label: "حصة فردية", sub: "في الشهر · 3 أسبوعياً" },
@@ -501,13 +502,13 @@ export const FORM = {
     goal: { label: "هدفك (اختياري)", placeholder: "مثال: تطوير الإنجليزي للعمل / IELTS / السفر" },
   },
   tierOptions: [
-    { value: "self_study", label: "التعلم الذاتي · 500 ر.س / شهر", price: 500 },
-    { value: "asas", label: "أساس · 750 ر.س / شهر", price: 750 },
+    { value: "self_study", label: `التعلم الذاتي · ${fmt(PRICES.self_study)} ر.س / شهر`, price: PRICES.self_study },
+    { value: "asas", label: `أساس · ${fmt(PRICES.asas)} ر.س / شهر`, price: PRICES.asas },
     // «طلاقة» hidden 2026-10-04 (see PRICING.hiddenTiers):
     // { value: "talaqa", label: "طلاقة · 1,200 ر.س / شهر", price: 1200 },
-    { value: "tamayuz", label: "تميّز · 1,500 ر.س / شهر", price: 1500, recommended: true },
-    { value: "fardi", label: "التدريب الفردي · 2,000 ر.س / شهر", price: 2000 },
-    { value: "fardi_intensive", label: "التدريب الفردي المكثّف · 3,000 ر.س / شهر", price: 3000 },
+    { value: "tamayuz", label: `تميّز · ${fmt(PRICES.tamayuz)} ر.س / شهر`, price: PRICES.tamayuz, recommended: true },
+    { value: "fardi", label: `التدريب الفردي · ${fmt(PRICES.fardi)} ر.س / شهر`, price: PRICES.fardi },
+    { value: "fardi_intensive", label: `التدريب الفردي المكثّف · ${fmt(PRICES.fardi_intensive)} ر.س / شهر`, price: PRICES.fardi_intensive },
     { value: "unsure", label: "غير متأكد — ساعدوني أختار", price: 0 },
   ],
   submitLabel: "أرسل وانتقل إلى WhatsApp ←",
