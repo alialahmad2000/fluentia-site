@@ -96,6 +96,12 @@ export const REDIRECTS = [
   // v1.4 P8: fluentia.academy/invite is a universal link into the iPhone app (the signed-in person's own invite
   // page). Without the app it goes to the same page on the web platform. 302: the target is a signed-in page.
   { from: "/invite", to: "https://app.fluentia.academy/invite", status: 302 },
+  // 2026-12-09 Moyasar P2: the group payment page and the enrolment page live on the app. Sales shares the short
+  // fluentia.academy URL (with ?lead=...), so it must reach the app WITH its query string (Pages carries it across).
+  { from: "/join/group", to: "https://app.fluentia.academy/join/group", status: 301 },
+  { from: "/join/group/*", to: "https://app.fluentia.academy/join/group/:splat", status: 301 },
+  { from: "/enroll-b", to: "https://app.fluentia.academy/enroll-b", status: 301 },
+  { from: "/enroll-b/*", to: "https://app.fluentia.academy/enroll-b/:splat", status: 301 },
   // 2026-12-06 (paid-meeting polish): /packages and /pricing are typed and shared but 404'd. Exact paths only:
   // the brochures at /packages/*.pdf are static files and keep serving.
   { from: "/packages", to: "/#fx-lanes", status: 301 },

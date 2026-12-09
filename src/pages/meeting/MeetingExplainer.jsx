@@ -6,6 +6,7 @@ import { CTA_LABEL } from '../next/copy';
 import {
   MEETING_FEE_SAR, MEETING_HOST, MEETING_MINUTES, MEETING_STEPS, MEETING_FAQ, meetingFaqLd,
 } from '../../content/paidMeeting';
+import MeetingCheckout from './MeetingCheckout';
 import '../apply/apply.css';
 
 /**
@@ -64,7 +65,7 @@ export default function MeetingExplainer() {
         <section className="jx-fee" aria-labelledby="jx-fee-h">
           <h2 className="jx-h2" id="jx-fee-h">رسوم تأكيد الجدية</h2>
           <p className="jx-fee-n"><strong>{MEETING_FEE_SAR}</strong> ريال</p>
-          <p className="jx-fee-note">تُخصم من أول شهر عند اشتراكك. الدفع بتحويل بنكي على حساب الأكاديمية.</p>
+          <p className="jx-fee-note">تُخصم من أول شهر عند اشتراكك. الدفع بالبطاقة (مدى، فيزا، ماستركارد، Apple Pay)، والمبلغ شامل الضريبة ورسوم الدفع.</p>
         </section>
 
         <section aria-labelledby="jx-steps-h">
@@ -92,6 +93,8 @@ export default function MeetingExplainer() {
             ))}
           </div>
         </section>
+
+        <MeetingCheckout />
 
         <section className="jx-cta" aria-labelledby="jx-cta-h">
           <h2 className="jx-h2" id="jx-cta-h">تبدأ من الطلب</h2>

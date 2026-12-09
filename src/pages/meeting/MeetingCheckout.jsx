@@ -1,0 +1,142 @@
+import { useEffect, useRef, useState } from 'react';
+import { guestCall, loadMoyasar } from '../../lib/guestCheckout';
+import { MEETING_FEE_SAR } from '../../content/paidMeeting';
+
+/**
+ * Pay for the initial meeting by card (mada / Visa / Mastercard / Apple Pay) without an account.
+ * Name + phone + email + free-text times are collected BEFORE paying; there is no slot picker (Ali sets the time).
+ * After the payment Moyasar returns to /meeting?cid=…&id=…&status=… and this component verifies it server-side.
+ * Flat: ja-* classes only.
+ */
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i;
+const toWestern = (s) => String(s || '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x0660)).replace(/[۰-۹]/g, (c) => String(c.charCodeAt(0) - 0x06f0));
+const ERR = {
+  bad_name: 'اكتب اسمك الكامل.',
+  bad_phone: 'اكتب رقم جوال سعودي صحيح، مثل 0501234567.',
+  bad_email: 'اكتب إيميل صحيح، عليه نرسل لك الإيصال وموعد اللقاء.',
+  times_required: 'اكتب الأوقات اللي تناسبك للقاء.',
+  too_many: 'حاولت أكثر من مرة. انتظر دقائق وجرّب من جديد.',
+  card_unavailable: 'الدفع بالبطاقة غير متاح الآن. راسلنا على واتساب ونرتبها.',
+  network: 'الاتصال انقطع. تأكد من النت وجرّب مرة ثانية.',
+};
+const WA = '966558669974';
+
+export default function MeetingCheckout() {
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [times, setTimes] = useState('');
+  const [hp, setHp] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const [bad, setBad] = useState({});
+  const [co, setCo] = useState(null);
+  const [result, setResult] = useState(null); // null | 'checking' | { paid, message }
+  const holder = useRef(null);
+
+  // Back from Moyasar: verify on the server (never trust the URL).
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const cid = q.get('cid'); const id = q.get('id');
+    if (!cid || !id) return undefined;
+    let off = false;
+    setResult('checking');
+    guestCall({ action: 'verify', checkout_id: cid, id }).then((r) => {
+      if (off) return;
+      setResult({ paid: !!(r && r.ok && r.paid), message: (r && r.message) || q.get('message') || '' });
+    });
+    return () => { off = true; };
+  }, []);
+
+  useEffect(() => {
+    if (!co || !holder.current) return undefined;
+    let cancelled = false;
+    const el = holder.current;
+    loadMoyasar().then((Moyasar) => {
+      if (cancelled || !el) return;
+      el.innerHTML = '';
+      const mount = document.createElement('div');
+      el.appendChild(mount);
+      Moyasar.init({
+        element: mount,
+        amount: co.amount_halalas,
+        currency: 'SAR',
+        description: co.description,
+        publishable_api_key: co.publishable_key,
+        callback_url: `${window.location.origin}/meeting?cid=${encodeURIComponent(co.checkout_id)}`,
+        language: 'ar',
+        methods: ['creditcard', 'applepay'],
+        supported_networks: ['mada', 'visa', 'mastercard'],
+        metadata: { guest_checkout_id: co.checkout_id, purpose: 'meeting' },
+        credit_card: { save_card: false },
+        apple_pay: { country: 'SA', label: 'Fluentia Academy', validate_merchant_url: 'https://api.moyasar.com/v1/applepay/initiate' },
+      });
+    }).catch(() => { if (!cancelled) setErr('تعذّر تحميل نموذج الدفع. تأكد من اتصالك وحدّث الصفحة.'); });
+    return () => { cancelled = true; el.innerHTML = ''; };
+  }, [co]);
+
+  const submit = async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    setErr('');
+    const ph = toWestern(phone).replace(/\D/g, '');
+    const b = {};
+    if (name.trim().length < 3) b.name = true;
+    if (!/^(?:966|0)?5\d{8}$/.test(ph)) b.phone = true;
+    if (!EMAIL_RE.test(email.trim())) b.email = true;
+    if (times.trim().length < 3) b.times = true;
+    setBad(b);
+    const first = Object.keys(b)[0];
+    if (first) { setErr(ERR[`${first === 'name' ? 'bad_name' : first === 'phone' ? 'bad_phone' : first === 'email' ? 'bad_email' : 'times_required'}`]); return; }
+    setBusy(true);
+    const r = await guestCall({ action: 'meeting_start', name: name.trim(), phone: ph, email: email.trim(), note: times.trim(), hp });
+    setBusy(false);
+    if (!r || !r.ok) { setErr(ERR[r && r.error] || 'ما قدرنا نبدأ الدفع. جرّب مرة ثانية أو راسلنا على واتساب.'); return; }
+    setCo(r);
+  };
+
+  const wa = `https://wa.me/${WA}?text=${encodeURIComponent('مرحباً، واجهت مشكلة في دفع رسوم اللقاء المبدئي')}`;
+  if (result === 'checking') {
+    return <section className="jx-cta" id="pay" aria-live="polite"><h2 className="jx-h2">نتأكد من دفعتك</h2><p>لحظات…</p></section>;
+  }
+  if (result && result.paid) {
+    return (
+      <section className="jx-cta" id="pay" data-testid="meeting-paid">
+        <h2 className="jx-h2">وصلتنا دفعتك، شكراً لك</h2>
+        <p>أرسلنا لك الإيصال على إيميلك. نراجع الأوقات اللي كتبتها، ونرسل لك موعد اللقاء مع د. علي على الإيميل والواتساب قريباً.</p>
+        <p>المبلغ المدفوع يُخصم من اشتراكك عند اختيار الباقة.</p>
+      </section>
+    );
+  }
+  return (
+    <section className="jx-cta" id="pay" aria-labelledby="jx-pay-h">
+      <h2 className="jx-h2" id="jx-pay-h">احجز لقاءك المبدئي</h2>
+      {result && !result.paid && (
+        <p className="jm-warn" role="alert">{result.message ? `ما تمت عملية الدفع: ${result.message}` : 'ما تمت عملية الدفع، وما انسحب منك أي مبلغ.'} <a href={wa} target="_blank" rel="noopener noreferrer">راسلنا على واتساب</a> إذا تحتاج مساعدة.</p>
+      )}
+      {!co ? (
+        <form className="jm-form" onSubmit={submit} noValidate style={{ width: '100%' }}>
+          <p>اكتب بياناتك ثم ادفع رسوم اللقاء بالبطاقة. بعد الدفع نحدد لك الموعد.</p>
+          <label className="jm-label" htmlFor="mc-name">الاسم</label>
+          <input id="mc-name" className="ja-input" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={bad.name ? 'true' : undefined} />
+          <label className="jm-label" htmlFor="mc-phone">جوال الواتساب</label>
+          <input id="mc-phone" className="ja-input" dir="ltr" inputMode="tel" autoComplete="tel" placeholder="05XXXXXXXX" value={phone} onChange={(e) => setPhone(e.target.value)} aria-invalid={bad.phone ? 'true' : undefined} />
+          <label className="jm-label" htmlFor="mc-email">الإيميل</label>
+          <input id="mc-email" className="ja-input" dir="ltr" type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={bad.email ? 'true' : undefined} />
+          <label className="jm-label" htmlFor="mc-times">الأوقات اللي تناسبك للقاء</label>
+          <textarea id="mc-times" className="ja-input" rows={3} placeholder="مثال: الأحد والثلاثاء بعد العصر" value={times} onChange={(e) => setTimes(e.target.value)} aria-invalid={bad.times ? 'true' : undefined} />
+          <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)} style={{ position: 'absolute', insetInlineStart: '-9999px', width: 1, height: 1, opacity: 0 }} />
+          {err && <p className="jm-warn" role="alert">{err}</p>}
+          <button type="submit" className="ja-btn ja-btn--primary ja-btn--big" disabled={busy}>{busy ? 'لحظات…' : `الدفع بالبطاقة (${MEETING_FEE_SAR} ريال)`}</button>
+          <small>مدى، فيزا، ماستركارد، أو Apple Pay. بيانات بطاقتك تُدخل في نموذج مُيسّر الآمن ولا نحفظها.</small>
+        </form>
+      ) : (
+        <div style={{ width: '100%' }}>
+          <p>المبلغ: <strong>{co.amount_halalas / 100}</strong> ريال، شامل الضريبة ورسوم الدفع.</p>
+          {err && <p className="jm-warn" role="alert">{err}</p>}
+          <div ref={holder} dir="ltr" lang="ar" style={{ background: '#fff', borderRadius: 12, padding: 12 }} />
+        </div>
+      )}
+    </section>
+  );
+}
