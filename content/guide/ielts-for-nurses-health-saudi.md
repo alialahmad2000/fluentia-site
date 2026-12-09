@@ -8,8 +8,8 @@ h1: IELTS للتمريض والتخصصات الصحية: كم الدرجة ال
 crumb: IELTS للتمريض
 summary: درجات IELTS للتمريض والتخصصات الصحية: ابتعاث وزارة التعليم، وخطة وزارة الصحة، وهيئات التمريض في بريطانيا وأيرلندا ونيوزيلندا وأستراليا.
 datePublished: 2026-12-09
-dateModified: 2026-12-09
-related: ielts, scholarship-english-requirements, ielts-academic-vs-general, ielts-test-fee-saudi, ielts-private-training, english-for-work
+dateModified: 2026-12-10
+related: ielts, scholarship-english-requirements, ielts-academic-vs-general, ielts-test-fee-saudi, ielts-private-training, english-for-employees
 cta: private
 howto: false
 lang: ar

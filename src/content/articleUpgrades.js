@@ -28,7 +28,7 @@ export const ARTICLE_UPGRADES = {
       { href: "/articles/سيرة-ذاتية-بالانجليزي", label: "كتابة سيرة ذاتية بالإنجليزي" },
       { href: "/guide/english-for-job-interviews", label: "أسئلة مقابلة العمل بالإنجليزي وأجوبتها" },
       { href: "/guide/workplace-english-phrases", label: "جمل إنجليزية للعمل" },
-      { href: "/guide/english-for-work", label: "تعلم الإنجليزي للعمل والوظيفة" },
+      { href: "/guide/english-work-emails", label: "إيميلات العمل بالإنجليزي: 6 نماذج جاهزة" },
       { href: "/guide/english-for-employees", label: "دورة إنجليزي للموظفين أونلاين", commercial: true },
     ],
   },
@@ -50,7 +50,6 @@ export const ARTICLE_UPGRADES = {
     related: [
       { href: "/guide/english-for-job-interviews", label: "أسئلة مقابلة العمل بالإنجليزي وأجوبتها" },
       { href: "/articles/ايميل-رسمي-بالانجليزي", label: "كتابة إيميل رسمي بالإنجليزي" },
-      { href: "/guide/english-for-work", label: "تعلم الإنجليزي للعمل والوظيفة" },
       { href: "/guide/english-for-employees", label: "دورة إنجليزي للموظفين أونلاين", commercial: true },
     ],
   },

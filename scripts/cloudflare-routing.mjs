@@ -117,6 +117,11 @@ export const REDIRECTS = [
   { from: "/guide/best-online-english-academy-saudi", to: "/guide/online-english-academies-saudi-compared-2026", status: 301 },
   { from: "/guide/best-online-english-academy-saudi/", to: "/guide/online-english-academies-saudi-compared-2026", status: 301 },
   { from: "/guide/best-online-english-academy-saudi.md", to: "/guide/online-english-academies-saudi-compared-2026.md", status: 301 },
+  // 2026-12-10 (SEO/GEO phase 3 C4): english-for-work merged into english-for-employees, the primary work page
+  // (situations table, weekly plan, field curriculum and its unique FAQs moved over). Three forms, one hop each.
+  { from: "/guide/english-for-work", to: "/guide/english-for-employees", status: 301 },
+  { from: "/guide/english-for-work/", to: "/guide/english-for-employees", status: 301 },
+  { from: "/guide/english-for-work.md", to: "/guide/english-for-employees.md", status: 301 },
   // 2026-12-08 cannibalization: articles that competed with a /guide page 301 to the winner
   // (src/content/articles.js RETIRED_ARTICLES). Percent-encoded: _redirects matches the raw path.
   ...Object.entries(RETIRED_ARTICLES).map(([slug, to]) => ({

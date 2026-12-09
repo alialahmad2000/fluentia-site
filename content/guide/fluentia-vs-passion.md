@@ -8,8 +8,8 @@ h1: أكاديمية طلاقة أم أكاديمية شغف؟ مقارنة لإ
 crumb: طلاقة مقابل شغف
 summary: مقارنة عادلة بين أكاديمية طلاقة وأكاديمية شغف للموظفين: برنامج أداء فردي مدته 30 يوماً مقابل اشتراك شهري، مع المصدر وتاريخ المراجعة.
 datePublished: 2026-12-08
-dateModified: 2026-12-09
-related: english-for-work, english-for-job-interviews, private-training, online-english-academies-saudi-compared-2026
+dateModified: 2026-12-10
+related: english-for-employees, english-for-job-interviews, private-training, online-english-academies-saudi-compared-2026
 cta: private
 howto: false
 lang: ar
@@ -46,7 +46,7 @@ lang: ar
 
 - **تريد برنامجاً مدته 30 يوماً بتركيز كامل على مقابلة قريبة:** هذا الشكل المحدّد موجود عند شغف. في طلاقة يمكن التدريب على المقابلات ضمن التدريب الفردي، لكن الاشتراك شهري وليس برنامجاً بمدة محددة.
 - **تحتاج TOEFL:** غير متوفر لدينا. أما STEP فله [دورة ستيب مستقلة](/guide/step) منفصلة عن الباقات، وIELTS ضمن التدريب الفردي فقط.
-- **تتوقع نتيجة مضمونة:** لا توجد في طلاقة ضمانات لمستوى أو درجة.
+- **تتوقع نتيجة مؤكّدة مسبقاً:** لا توجد في طلاقة ضمانات لمستوى أو درجة.
 
 ## كيف تقارن الأسعار بإنصاف؟
 

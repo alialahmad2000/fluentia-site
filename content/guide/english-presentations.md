@@ -8,8 +8,8 @@ h1: العرض التقديمي بالإنجليزي في العمل: الهيك
 crumb: العرض التقديمي بالإنجليزي
 summary: عبارات العرض التقديمي بالإنجليزي مرتبة حسب مراحل العرض، مع لغة الأرقام والرسوم البيانية والرد على الأسئلة وطريقة التدرّب.
 datePublished: 2026-12-09
-dateModified: 2026-12-09
-related: workplace-english-phrases, english-meetings-calls, english-work-emails, speaking-fluency, english-for-work
+dateModified: 2026-12-10
+related: workplace-english-phrases, english-meetings-calls, english-work-emails, speaking-fluency, english-for-employees
 cta: private
 howto: false
 lang: ar

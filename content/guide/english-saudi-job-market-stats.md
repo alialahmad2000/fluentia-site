@@ -8,8 +8,8 @@ h1: الإنجليزي وسوق العمل في السعودية: ماذا تق�
 crumb: الإنجليزي وسوق العمل بالأرقام
 summary: أرقام ETS وPearson وArab News عن الإنجليزي في سوق العمل السعودي: التوظيف والاختبارات والدخل والذكاء الاصطناعي، مع حجم كل عيّنة.
 datePublished: 2026-12-09
-dateModified: 2026-12-09
-related: english-for-work, english-for-employees, saudi-english-proficiency-ef-epi, english-for-job-interviews, learn-english-with-chatgpt, workplace-english-phrases
+dateModified: 2026-12-10
+related: english-for-employees, saudi-english-proficiency-ef-epi, english-for-job-interviews, learn-english-with-chatgpt, workplace-english-phrases
 cta: home
 howto: false
 lang: ar

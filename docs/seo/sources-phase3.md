@@ -32,6 +32,7 @@ Pages that cite these sources:
 - `content/guide/english-course-prices-saudi.md` (Phase C4: British Council, EF Riyadh, Al-Faisal and Saudi Council of Engineers rows added)
 - `content/guide/how-long-to-learn-english.md` (Phase C4, Cambridge English guided learning hours)
 - `content/guide/english-for-job-interviews.md` (Phase C4, Fluentia mistakes data)
+- `content/guide/english-for-employees.md` (Phase C4, EF EPI 2026 sentence moved over from the retired `english-for-work`)
 
 ## Phase A (corrections), checked 2026-12-09
 
@@ -609,6 +610,14 @@ The HTML page answers 403 to scripts; the same article was read through the help
 | Four factors: learning background, intensity, age, study and exposure outside lessons | same | 2026-12-09, re-read 2026-12-10 | "your language learning background the intensity of your study your age the amount of study/exposure outside of lesson times" |
 | The figures are a guideline only | same | 2026-12-09, re-read 2026-12-10 | "These figures are intended as a guideline only. You may require more or less time and support depending on your own needs." |
 | Cumulative hours from beginner: A1 90–100, A2 180–200, B1 350–400, B2 500–600, C1 700–800, C2 1,000–1,200 | same | 2026-12-09, re-read 2026-12-10 | "The numbers of hours shown in the table below are cumulative" … "C2 … 1,000—1,200 C1 … 700—800 B2 … 500—600 B1 … 350—400 A2 … 180—200 A1 … 90—100" |
+
+### EF EPI 2026 on english-for-employees (C4 merge)
+
+The sources sentence moved from the retired `english-for-work` page (301 to `english-for-employees`). Same sources as the C3 rows «EF EPI 2026: Saudi Arabia page» and «About the EF EPI» above.
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| Rank 107, score 406; the edition covers 117 countries and regions; self-selected test takers | https://www.ef.com/wwen/epi/regions/middle-east/saudi-arabia/ | 2026-12-09 (C3), re-read 2026-12-10 | "Global ranking: #107" … "EF EPI score: 406". The count of 117 is the page data («"totalCountries":117») and the about page, both logged in C3 on 2026-12-09. |
 
 ### Fluentia mistakes data (english-for-job-interviews, C4)
 

@@ -8,8 +8,8 @@ h1: جمل إنجليزية للعمل: عبارات جاهزة للإيميلا
 crumb: جمل إنجليزية للعمل
 summary: جمل إنجليزية للعمل بمعناها ومتى تُستخدم: الإيميلات، والاجتماعات، والمكالمات، والتعارف، وطلب المساعدة، والاعتذار والرفض بلباقة.
 datePublished: 2026-10-27
-dateModified: 2026-12-09
-related: english-work-emails, english-presentations, english-meetings-calls, english-for-work, english-for-job-interviews, common-mistakes-arabic-speakers, english-for-employees
+dateModified: 2026-12-10
+related: english-work-emails, english-presentations, english-meetings-calls, english-for-job-interviews, common-mistakes-arabic-speakers, english-for-employees
 cta: home
 howto: false
 lang: ar

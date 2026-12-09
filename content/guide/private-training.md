@@ -9,7 +9,7 @@ crumb: التدريب الفردي
 summary: برنامجان فرديان: التدريب الفردي {{price:fardi}} ر.س، والمكثّف {{price:fardi_intensive}} ر.س بـ 12 حصة و8 جلسات ممارسة شهرياً مع معلّم ومرشد.
 datePublished: 2026-10-27
 dateModified: 2026-12-10
-related: pricing, group-vs-private, english-for-work, how-it-works, private-english-teacher-online, private-english-lessons-online, ielts-private-training
+related: pricing, group-vs-private, english-for-employees, how-it-works, private-english-teacher-online, private-english-lessons-online, ielts-private-training
 cta: private
 howto: false
 lang: ar
@@ -98,7 +98,7 @@ lang: ar
 - التسويق
 - التعليم
 
-وتختلف الأهداف بين العمل، والدراسة أو الابتعاث، وIELTS، والسفر والحياة. وللاطلاع على مفردات المجالات قبل البدء توجد قواميس [إنجليزي العمل](/work-english) المجانية لـ 11 مجالاً. وللإنجليزي في بيئة العمل تحديداً: [الإنجليزي للعمل](/guide/english-for-work).
+وتختلف الأهداف بين العمل، والدراسة أو الابتعاث، وIELTS، والسفر والحياة. وللاطلاع على مفردات المجالات قبل البدء توجد قواميس [إنجليزي العمل](/work-english) المجانية لـ 11 مجالاً. وللإنجليزي في بيئة العمل تحديداً: [الإنجليزي للموظفين](/guide/english-for-employees).
 
 ## لمن يناسب التدريب الفردي، ولمن لا يناسب؟
 

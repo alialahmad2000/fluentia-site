@@ -10,8 +10,8 @@ h1: إنجليزي للموظفين والشركات من أكاديمية طل�
 crumb: للشركات
 summary: الشركة تسجّل موظفيها في نفس الباقات (من {{price:asas}} إلى {{price:fardi_intensive}} ريال شهرياً للموظف)، والعرض حسب عدد الموظفين، وتقارير حضور وتقدّم من المنصّة.
 datePublished: 2026-12-09
-dateModified: 2026-12-09
-related: english-for-employees, english-for-work, pricing, group-vs-private, private-training, how-it-works
+dateModified: 2026-12-10
+related: english-for-employees, pricing, group-vs-private, private-training, how-it-works
 cta: home
 howto: false
 lang: ar
@@ -61,7 +61,7 @@ lang: ar
 - **IELTS:** التحضير ضمن التدريب الفردي والمكثّف فقط.
 - **STEP:** [دورة تحضير STEP مستقلة](/guide/step)، منفصلة عن الباقات، وتفاصيلها وسعرها عند التواصل. ولا نقدّم تحضير التوفل.
 
-المزيد عن تعلّم الإنجليزي وأنت موظف في [الإنجليزي للموظفين](/guide/english-for-employees) و[الإنجليزي للعمل](/guide/english-for-work).
+المزيد عن تعلّم الإنجليزي وأنت موظف في [الإنجليزي للموظفين](/guide/english-for-employees)، ومصطلحات المجالات المهنية مجاناً في [الإنجليزي للعمل](/work-english).
 
 ## أسئلة شائعة
 
