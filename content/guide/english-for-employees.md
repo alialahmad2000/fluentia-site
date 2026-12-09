@@ -52,7 +52,7 @@ lang: ar
 - [مصطلحات الموارد البشرية](/work-english/hr)
 - [مصطلحات قانونية](/work-english/legal)
 
-وللعبارات اليومية في الإيميل والاجتماع: [عبارات إنجليزي للعمل](/guide/workplace-english-phrases)، ولمقابلة العمل: [التحضير لمقابلة العمل بالإنجليزي](/guide/english-for-job-interviews).
+وللعبارات اليومية في الإيميل والاجتماع: [عبارات إنجليزي للعمل](/guide/workplace-english-phrases)، ولمقابلة العمل: [أسئلة مقابلة العمل بالإنجليزي وأجوبتها](/guide/english-for-job-interviews).
 
 ## كيف تبدأ؟
 

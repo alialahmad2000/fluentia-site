@@ -1398,6 +1398,9 @@ export const RETIRED_ARTICLES = {
   "تعلم-الانجليزية-من-الصفر": "/guide/english-from-zero",
   "جمل-انجليزية-للعمل": "/guide/workplace-english-phrases",
   "ليش-ما-تتكلم-انجليزي": "/guide/speaking-fluency",
+  // 2026-12-10 (SEO/GEO phase 3 C4): the guide took the title «أسئلة مقابلة العمل بالإنجليزي
+  // وأجوبتها» and all 15 model answers, so the two pages answered the same query.
+  "اسئلة-مقابلة-عمل-بالانجليزي": "/guide/english-for-job-interviews",
 };
 
 export const ARTICLES = ALL_ARTICLES.filter((a) => !(a.slug in RETIRED_ARTICLES)).map((a) => ({ ...a, ...(ARTICLE_UPGRADES[a.slug] || {}) }));

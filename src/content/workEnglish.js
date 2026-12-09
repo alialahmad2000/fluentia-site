@@ -44,7 +44,6 @@ export const termCount = (page) =>
 
 /** Articles that belong to the work-English cluster (shown on the hub when they exist). */
 export const WORK_ARTICLE_SLUGS = [
-  "اسئلة-مقابلة-عمل-بالانجليزي",
   "ايميل-رسمي-بالانجليزي",
   "سيرة-ذاتية-بالانجليزي",
 ];

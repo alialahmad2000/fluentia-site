@@ -297,7 +297,7 @@ export default function WorkEnglishPage() {
           <ul className="we-related">
             <li><Link to="/guide/english-for-employees">دورة إنجليزي للموظفين أونلاين</Link></li>
             <li><Link to="/guide/workplace-english-phrases">جمل إنجليزية للعمل</Link></li>
-            <li><Link to="/guide/english-for-job-interviews">التحضير لمقابلة العمل بالإنجليزي</Link></li>
+            <li><Link to="/guide/english-for-job-interviews">أسئلة مقابلة العمل بالإنجليزي وأجوبتها</Link></li>
             <li><Link to="/guide/english-for-work">تعلم الإنجليزي للعمل والوظيفة</Link></li>
             <li><Link to="/level-test">اختبار تحديد مستوى إنجليزي مجاني</Link></li>
           </ul>

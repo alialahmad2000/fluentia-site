@@ -126,7 +126,7 @@ export default function WorkEnglishHub() {
           <ul className="we-list">
             <li><Link to="/guide/english-for-employees">دورة إنجليزي للموظفين أونلاين<small>الباقات والأسعار وما يناسب الموظف، مع روابط مصطلحات المجالات</small></Link></li>
             <li><Link to="/guide/workplace-english-phrases">جمل إنجليزية للعمل<small>جمل جاهزة للإيميل والاجتماعات والمكالمات</small></Link></li>
-            <li><Link to="/guide/english-for-job-interviews">التحضير لمقابلة العمل بالإنجليزي<small>طريقة STAR وعبارات جاهزة وأخطاء شائعة</small></Link></li>
+            <li><Link to="/guide/english-for-job-interviews">أسئلة مقابلة العمل بالإنجليزي وأجوبتها<small>15 سؤالاً بإجابات مترجمة، وطريقة STAR، وأسئلة مقابلات البنوك</small></Link></li>
             <li><Link to="/level-test">اختبار تحديد مستوى إنجليزي مجاني<small>26 سؤالاً ونحو 10 دقائق</small></Link></li>
           </ul>
         </section>

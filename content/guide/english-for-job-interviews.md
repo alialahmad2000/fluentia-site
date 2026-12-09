@@ -2,19 +2,19 @@
 slug: english-for-job-interviews
 order: 19
 section: learn
-title: التحضير لمقابلة العمل بالإنجليزي: STAR
-description: كيف تتحضّر لمقابلة عمل بالإنجليزي: ما تقيسه الأسئلة الشائعة فعلاً، وطريقة STAR للإجابة بأربع خطوات، وعبارات جاهزة مترجمة، وأخطاء متكررة عند متحدثي العربية.
-h1: التحضير لمقابلة العمل بالإنجليزي: خطة STAR وعبارات جاهزة
-crumb: الإنجليزي لمقابلات العمل
-summary: أسئلة مقابلات العمل الشائعة بالإنجليزي وما تقيسه، وإطار STAR، وعبارات جاهزة بمعناها، وأخطاء متكررة عند متحدثي العربية.
+title: أسئلة مقابلة العمل بالإنجليزي وأجوبتها (مع طريقة STAR)
+description: أسئلة مقابلة العمل بالإنجليزي وأجوبتها: 15 سؤالاً بإجابات نموذجية مترجمة وما يختبره كل سؤال، وطريقة STAR، وأسئلة مقابلات البنوك، وأخطاء متحدثي العربية.
+h1: أسئلة مقابلة العمل بالإنجليزي وأجوبتها: 15 سؤالاً بإجابات مترجمة وطريقة STAR
+crumb: أسئلة مقابلة العمل بالإنجليزي
+summary: 15 سؤالاً من أسئلة مقابلات العمل بالإنجليزي بإجابات نموذجية مترجمة، وطريقة STAR للأسئلة السلوكية، وأسئلة مقابلات البنوك ومصطلحاتها، وأخطاء متكررة عند متحدثي العربية.
 datePublished: 2026-10-27
-dateModified: 2026-12-09
-related: workplace-english-phrases, english-for-work, private-training, english-for-employees
+dateModified: 2026-12-10
+related: workplace-english-phrases, english-for-employees, english-presentations, private-training
 cta: private
 howto: false
 lang: ar
 ---
-تعتمد مقابلة العمل بالإنجليزي على عدد محدود من الأسئلة المتكررة، مثل Tell me about yourself و Why should we hire you، وعلى قصص قصيرة من الخبرة تُبنى بطريقة STAR ذات الخطوات الأربع. في دليل أكاديمية طلاقة (Fluentia Academy) جدول بالأسئلة الشائعة وما تقيسه، وعبارات جاهزة مترجمة، وأخطاء متكررة عند متحدثي العربية، وطريقة التمرين.
+أسئلة مقابلة العمل بالإنجليزي محدودة ومتكررة: تبدأ غالباً بـ Tell me about yourself، وتمر بأسئلة الدافع ونقاط القوة، وتطلب قصصاً من خبرتك تُبنى بطريقة STAR ذات الخطوات الأربع. في دليل أكاديمية طلاقة (Fluentia Academy) 15 سؤالاً بإجابات نموذجية مترجمة، وما يختبره كل سؤال، وأسئلة مقابلات البنوك، وأخطاء متكررة عند متحدثي العربية.
 
 ## ما الأسئلة الأكثر تكراراً، وماذا تقيس فعلاً؟
 
@@ -33,20 +33,88 @@ lang: ar
 | What are your salary expectations? | هل التوقعات ضمن النطاق | نطاق مبني على بحث، مع مرونة |
 | Do you have any questions for us? | الاهتمام والجدية | سؤالان محضّران عن الدور أو الفريق |
 
-هذا الدليل للتحضير: ما يقيسه المُقابِل وكيف تبني إجابتك. أما قائمة الأسئلة نفسها، فللاطلاع على 15 سؤالاً بإجابات نموذجية مترجمة كاملة يوجد مقال [أسئلة مقابلة عمل بالإنجليزي مع الإجابة](/articles/اسئلة-مقابلة-عمل-بالانجليزي).
+وفي الأقسام التالية إجابة نموذجية لكل سؤال بإنجليزي طبيعي كما يُقال في مقابلة حقيقية، مع معناها بالعربي. الإجابات قوالب لا نصوص للحفظ: المُقابِل المتمرّس يلاحظ الإجابة المحفوظة حرفياً من إيقاعها الثابت، وتتعطّل عند أول سؤال متابعة. الأنفع أن تفهم بنية الإجابة، ثم تعيد كتابتها بتفاصيل حقيقية من خبرتك، ثم تقولها بصوت مرتفع حتى تألفها.
 
-## كيف تُبنى إجابة Tell me about yourself؟
+## السؤال 1: كيف تجاوب على Tell me about yourself؟
 
-الإطار الأوضح: الحاضر، ثم الماضي، ثم المستقبل. ليست الإجابة سرداً للسيرة الذاتية، بل ملخّصاً موجّهاً للوظيفة المطلوبة. مثال من مجال المحاسبة:
+هذا غالباً أول سؤال، وليس دعوة لسرد السيرة الذاتية. المطلوب ملخّص مهني في 60–90 ثانية يربط خبرتك بالوظيفة المعروضة، بثلاثة أجزاء: الحاضر، ثم الماضي، ثم سبب اهتمامك بهذه الوظيفة. ولا حاجة لذكر العمر أو الحالة الاجتماعية أو الهوايات إلا إذا كانت مرتبطة بالعمل. مثال من مجال المحاسبة:
 
-- I'm an accountant with five years of experience in retail. — أعمل في المحاسبة منذ خمس سنوات في قطاع التجزئة.
-- At the moment, I manage the month-end close for twelve branches. — حالياً أدير إقفال نهاية الشهر لاثني عشر فرعاً.
-- Before that, I worked in audit, which taught me to spot problems early. — قبل ذلك عملت في التدقيق، وتعلّمت منه اكتشاف المشكلات مبكراً.
-- Now I'm looking for a role in financial planning, and that's why this position caught my attention. — والآن أبحث عن دور في التخطيط المالي، ولهذا لفتت هذه الوظيفة انتباهي.
+- I'm an accountant with six years of experience, currently at a logistics company in Riyadh, where I handle the month-end close and VAT returns. — أعمل في المحاسبة منذ 6 سنوات، وحالياً في شركة لوجستية في الرياض، ومن مهامي إقفال الحسابات الشهري وإقرارات ضريبة القيمة المضافة.
+- Before that, I spent two years in audit at an accounting firm, which gave me a solid grounding in controls and reporting. — وقبل ذلك عملت سنتين في التدقيق لدى مكتب محاسبة، وهذا أعطاني أساساً متيناً في الرقابة الداخلية وإعداد التقارير.
+- I'm now looking for a role with more responsibility for financial planning, and that's what caught my attention about this position. — وأبحث الآن عن دور فيه مسؤولية أكبر في التخطيط المالي، وهذا ما لفت انتباهي في هذه الوظيفة.
+
+ولحديث التخرّج البنية نفسها مع تبديل المحتوى: التخصص والمشروع أو التدريب الأبرز مكان الخبرة، ثم مهارة واحدة واضحة، ثم سبب الاهتمام بالوظيفة. وما يختبره المُقابِل هنا: هل تلخّص نفسك بوضوح وثقة، وهل تعرف لماذا تقدّمت لهذه الوظيفة تحديداً.
+
+## أسئلة الدافع: لماذا هذه الوظيفة ولماذا الآن؟
+
+### السؤال 2: Why do you want to work here?
+
+ما الذي يجذبك للعمل لدينا؟
+
+- I've followed your expansion into the Eastern Province over the past two years, and I'd like to be part of a team that's growing. — تابعت توسّع شركتكم في المنطقة الشرقية خلال السنتين الماضيتين، ويهمني أن أكون جزءاً من فريق في مرحلة نمو.
+- The role also matches what I do best: building reports that help managers make faster decisions. — والوظيفة أيضاً قريبة مما أجيده: إعداد تقارير تساعد المديرين على اتخاذ قرارات أسرع.
+
+ما يختبره السؤال: هل بحثت عن الشركة فعلاً، أم أن إجابتك تصلح لأي شركة. والتفصيلة في المثال تُستبدل بمعلومة حقيقية عن الجهة: مشروع أعلنت عنه، أو خدمة جديدة، أو قيمة مذكورة في موقعها.
+
+### السؤال 3: Why should we hire you?
+
+لماذا نختارك لهذه الوظيفة؟
+
+- The role needs someone who can manage supplier contracts from day one, and I've been doing exactly that for four years. — الوظيفة تحتاج إلى شخص يدير عقود الموردين من اليوم الأول، وهذا بالضبط ما أعمله منذ 4 سنوات.
+- Last year, I renegotiated our three largest contracts, which cut costs by 12%. — وفي العام الماضي أعدت التفاوض على أكبر 3 عقود لدينا، وخفّض ذلك التكاليف بنسبة 12%.
+
+ما يختبره السؤال: الربط بين متطلبات الوظيفة المعلنة وخبرتك بدليل ملموس، لا بصفات عامة مثل hard-working التي يقولها الجميع.
+
+### السؤال 4: Why are you leaving your current job?
+
+ما سبب رغبتك في ترك عملك الحالي؟
+
+- I've learned a lot in my current role, and I'm grateful for that. — تعلّمت الكثير في عملي الحالي، وأقدّر ذلك.
+- But I've reached a point where there isn't much room to grow, and I'm looking for broader responsibilities. — لكني وصلت إلى مرحلة لم تعد فيها مساحة كبيرة للتطور، وأبحث عن مسؤوليات أوسع.
+
+ما يختبره السؤال: هل ستتحدث بسلبية عن جهة عملك. الإجابة الآمنة تتجه إلى ما هو قادم، لا إلى الشكوى مما مضى، حتى لو كانت أسباب المغادرة حقيقية.
+
+## أسئلة المهارات ونقاط القوة والضعف
+
+### السؤال 5: What are your strengths?
+
+ما نقاط قوتك؟
+
+- I'd say my main strength is organization. — أظن أن أبرز نقاط قوتي التنظيم.
+- In my current job, I set up a shared tracker for project deadlines, and since then we haven't missed a single client submission. — في عملي الحالي أنشأت جدول متابعة مشتركاً لمواعيد المشاريع، ومنذ ذلك الحين لم يفُتنا أي موعد تسليم لعميل.
+
+ما يختبره السؤال: هل خلف الصفة مثال يثبتها. نقطة قوة واحدة مع قصة قصيرة أقوى من خمس صفات متتالية بلا دليل.
+
+### السؤال 6: What's your greatest weakness?
+
+ما أكبر نقطة ضعف لديك؟
+
+- Public speaking used to be a weakness of mine, and I would avoid presenting in meetings. — التحدث أمام الآخرين كان نقطة ضعف عندي، وكنت أتجنب العرض في الاجتماعات.
+- So last year, I started volunteering to present our monthly updates, and it's become much easier. — فبدأت في العام الماضي أتطوع لعرض التحديث الشهري للفريق، وأصبح الأمر أسهل بكثير.
+
+ما يختبره السؤال: الوعي بالذات والقدرة على التحسن. إجابة I'm a perfectionist مستهلكة ولا تُقنع، وذكر ضعف في صميم الوظيفة يضر أكثر مما ينفع. الأفضل ضعف حقيقي لكنه غير أساسي للدور، مع خطوة عملية اتُّخذت لعلاجه.
+
+### السؤال 7: What's your biggest achievement so far?
+
+ما أبرز إنجاز حققته حتى الآن؟
+
+- Last year, I led our switch from paper expense claims to an online system. — في العام الماضي قُدت انتقالنا من مطالبات المصروفات الورقية إلى نظام إلكتروني.
+- It took about three months, and claims now take two days to process instead of two weeks. — استغرق المشروع نحو 3 أشهر، وأصبحت معالجة المطالبات تأخذ يومين بدل أسبوعين.
+
+ما يختبره السؤال: حجم الأثر، ودورك أنت فيه. استخدام I حين يكون الدور فعلاً دوراً شخصياً ليس غروراً؛ المُقابِل يريد أن يعرف ما فعلته أنت لا ما فعله الفريق كله.
+
+### السؤال 8: How do you handle pressure?
+
+كيف تتعامل مع ضغط العمل؟
+
+- I break the work down by priority, and if something is at risk, I flag it to my manager early. — أقسّم العمل حسب الأولوية، وإذا كان هناك ما قد يتأخر أنبّه مديري مبكراً.
+- During our year-end audit, for example, the team and I worked from a daily checklist, and we delivered everything on time. — مثلاً، أثناء تدقيق نهاية السنة عملنا أنا والفريق وفق قائمة مهام يومية، وسلّمنا كل شيء في موعده.
+
+ما يختبره السؤال: هل عندك طريقة عملية لإدارة الضغط، أم مجرد عبارة جاهزة مثل I work well under pressure لا تقول شيئاً.
 
 ## ما طريقة STAR وكيف تُستخدم؟
 
-الأسئلة التي تبدأ بـ Tell me about a time أو Give me an example of تطلب قصة حقيقية من الماضي. وطريقة STAR تبنيها في أربع خطوات:
+الأسئلة التي تبدأ بـ Tell me about a time أو Give me an example of تطلب قصة حقيقية من الماضي، لأن التصرّف السابق مؤشر على التصرّف المتوقع. وطريقة STAR تبنيها في أربع خطوات:
 
 | الحرف | المعنى | ماذا يُقال | مثال |
 |---|---|---|---|
@@ -59,9 +127,137 @@ lang: ar
 
 ثلاث ملاحظات على STAR:
 
-- الجزء الأطول هو التصرّف (Action)، والخطأ الشائع إطالة وصف الموقف.
+- الجزء الأطول هو التصرّف (Action)، والخطأ الشائع إطالة وصف الموقف ثم إنهاء القصة دون نتيجة.
 - القصة كلها في الماضي البسيط: led و trained و finished، لا lead و train.
-- التصرّف يُروى بـ I لا We، لأن السؤال عن دور المتحدّث نفسه، ثم تأتي We في النتيجة إن كانت نتيجة الفريق.
+- التصرّف يُروى بـ I لا We، لأن السؤال عن دورك أنت، ثم تأتي We في النتيجة إن كانت نتيجة الفريق.
+
+### السؤال 9: Tell me about a time you faced a challenge at work.
+
+ما موقف واجهت فيه تحدياً في العمل، وكيف تعاملت معه؟
+
+- Last Ramadan, our biggest client brought a delivery deadline forward by a full week. — في رمضان الماضي قدّم أكبر عملائنا موعد التسليم أسبوعاً كاملاً.
+- I reorganized the team's shifts, split the order into two shipments, and updated the client every day. — أعدت تنظيم مناوبات الفريق، وقسمت الطلب إلى شحنتين، وكنت أحدّث العميل يومياً.
+- We delivered the first shipment on the new date, and the client renewed their contract that year. — سلّمنا الشحنة الأولى في الموعد الجديد، وجدّد العميل عقده في ذلك العام.
+
+ما يختبره السؤال: القدرة على التصرف بخطوات واضحة تحت ظرف غير متوقع، وهل تنتهي القصة بنتيجة يمكن قياسها.
+
+### السؤال 10: Tell me about a time you disagreed with a colleague.
+
+ما موقف اختلفت فيه مع زميل، وكيف انتهى؟
+
+- A colleague and I disagreed on how to price a new service. — اختلفت مع زميل على طريقة تسعير خدمة جديدة.
+- Instead of arguing it out in the meeting, I suggested we go through the numbers together afterwards. — وبدل أن نتجادل في الاجتماع، اقترحت أن نراجع الأرقام معاً بعده.
+- We ended up combining parts of both ideas, and the final pricing worked well. — وانتهينا إلى الجمع بين أجزاء من الفكرتين، ونجح التسعير النهائي.
+
+ما يختبره السؤال: التعامل مع الخلاف باحترام، والتركيز على الحل لا على من كان محقاً.
+
+### السؤال 11: Tell me about a mistake you made at work.
+
+ما خطأ وقعت فيه في العمل، وماذا تعلّمت منه؟
+
+- Early in my career, I sent a report to a client without double-checking one of the figures. — في بداية مسيرتي أرسلت تقريراً لعميل دون مراجعة أحد الأرقام مرة ثانية.
+- I told my manager straight away and sent a corrected version within the hour. — أبلغت مديري فوراً، وأرسلت نسخة مصححة خلال ساعة.
+- Since then, I always have a colleague review anything that goes out to a client. — ومنذ ذلك الوقت أطلب من زميل مراجعة أي شيء يُرسل إلى عميل.
+
+ما يختبره السؤال: الأمانة وتحمّل المسؤولية. إنكار وجود أي خطأ يثير الشك أكثر من خطأ صغير عولج بطريقة ناضجة.
+
+## أسئلة المستقبل والراتب وموعد المباشرة
+
+### السؤال 12: Where do you see yourself in five years?
+
+ما تصورك لمسارك المهني بعد 5 سنوات؟
+
+- I'd like to have grown into a team lead role, with deeper expertise in financial analysis. — أطمح إلى الوصول لدور قيادة فريق، مع خبرة أعمق في التحليل المالي.
+- I see this position as a strong step in that direction. — وأرى هذه الوظيفة خطوة قوية في هذا الاتجاه.
+
+ما يختبره السؤال: هل طموحك منسجم مع الوظيفة، وهل يُتوقع أن تبقى مدة معقولة. ذكر رغبة في تأسيس مشروع خاص بعد سنة مثلاً يرسل رسالة غير مقصودة.
+
+### السؤال 13: What are your salary expectations?
+
+ما الراتب المتوقع لديك؟
+
+- Based on the responsibilities and what similar roles pay, I'm looking for a total package of around 15,000 riyals a month. — بناءً على المسؤوليات وما تقدمه الوظائف المشابهة، أتوقع إجمالي راتب في حدود 15,000 ريال شهرياً.
+- That said, I'm open to discussion, depending on the full benefits package. — ومع ذلك، الرقم قابل للنقاش حسب المزايا المقدَّمة كاملة.
+
+ما يختبره السؤال: هل توقعك واقعي ومبني على معرفة بالسوق. والرقم في المثال للتوضيح فقط وليس مرجعاً للرواتب. وفي كثير من الشركات داخل المملكة يتكوّن الراتب من أساسي وبدلات مثل السكن والنقل، لذلك وضّح هل الرقم الذي تذكره إجمالي أم أساسي.
+
+### السؤال 14: When can you start?
+
+متى يمكنك المباشرة؟
+
+- My contract has a one-month notice period, so I could start about a month after accepting an offer. — عقدي الحالي فيه فترة إشعار مدتها شهر، لذلك يمكنني المباشرة بعد نحو شهر من قبول العرض.
+
+ما يختبره السؤال: الجدية واحترام الالتزامات الحالية. الالتزام بفترة الإشعار نقطة تُحسب لك لا عليك.
+
+## السؤال 15: ماذا تسأل حين يقول المُقابِل Do you have any questions for us؟
+
+هذا السؤال يأتي عادة في النهاية، وإجابة No, I think you covered everything تضيّع فرصة حقيقية. الأسئلة الجيدة تُظهر اهتماماً بالعمل نفسه، وتعطيك معلومات تحتاجها للقرار. هذه أسئلة مناسبة لأغلب الوظائف:
+
+- What does a typical day look like in this role? — كيف يبدو يوم العمل المعتاد في هذه الوظيفة؟
+- What would success look like in the first six months? — ما الذي يُعدّ نجاحاً في هذه الوظيفة خلال الأشهر الستة الأولى؟
+- What are the biggest challenges the team is facing right now? — ما أبرز التحديات التي يواجهها الفريق حالياً؟
+- Who would I be working with most closely? — مع من سيكون أغلب عملي اليومي؟
+- How is performance reviewed here? — كيف يُقيَّم الأداء لديكم؟
+- What are the next steps in the process? — ما الخطوات التالية في عملية التوظيف؟
+
+أما الأسئلة عن الإجازات والبدلات بالتفصيل فمكانها الطبيعي مرحلة العرض الوظيفي، لا المقابلة الأولى، إلا إذا فتح المُقابِل الموضوع بنفسه.
+
+## كيف تتحضّر لمقابلة عمل في بنك بالإنجليزي؟
+
+مقابلات وظائف البنوك، مثل خدمة العملاء في الفرع ومركز الاتصال والعمليات والامتثال، تأتي فيها الأسئلة العامة السابقة نفسها، ويميّزها سؤال عن التعامل مع العميل، وسؤال عن السرية، وسؤال عن الالتزام بالإجراءات، وقد يُطلب منك موقف تمثيلي قصير مع «عميل». والإنجليزي هنا دقيق: مصطلحات مثل KYC و AML و source of funds تُستخدم كما هي، والخطأ في معناها يلفت النظر أكثر من خطأ في القواعد.
+
+### How would you deal with an angry customer?
+
+كيف تتعامل مع عميل غاضب؟
+
+- I'd listen first and let the customer explain the problem without interrupting. — أستمع أولاً وأترك العميل يشرح المشكلة دون مقاطعة.
+- Then I'd apologize for the inconvenience, explain what I can do today, and give a clear time for anything that needs to be escalated. — ثم أعتذر عن الإزعاج، وأوضح ما أستطيع فعله اليوم، وأحدد وقتاً واضحاً لما يحتاج رفعه لجهة أعلى.
+- At my previous job, a customer was upset about a delayed refund, so I checked the status while he was still at the counter and called him back the same day with the reference number. — في عملي السابق كان عميل منزعجاً من تأخر استرداد مبلغ، فراجعت حالة الطلب وهو عند الكاونتر، واتصلت به في اليوم نفسه برقم المرجع.
+
+ما يختبره السؤال: الهدوء، وأن تعد العميل بما تملكه فقط، ثم تتابع.
+
+### What would you do if a customer asked you to skip a verification step?
+
+ماذا تفعل لو طلب منك عميل تجاوز خطوة التحقق؟
+
+- I'd politely explain that verification protects the customer's own account, so I can't skip it. — أوضح بلطف أن التحقق يحمي حساب العميل نفسه، فلا أستطيع تجاوزه.
+- Then I'd help him complete it as quickly as possible, for example by checking which documents he already has with him. — ثم أساعده على إكماله بأسرع ما يمكن، مثلاً بمعرفة المستندات التي معه.
+
+ما يختبره السؤال: الالتزام بإجراءات «اعرف عميلك» (KYC) دون أن تخسر لطف التعامل.
+
+### Why is confidentiality important in banking?
+
+لماذا السرية مهمة في العمل البنكي؟
+
+- Customers trust the bank with their money and their personal information. — العملاء يأتمنون البنك على أموالهم وبياناتهم الشخصية.
+- So I never discuss a customer's account with anyone who isn't authorized, even a relative, and I never ask a customer for their OTP. — لذلك لا أناقش حساب عميل مع أي شخص غير مخوَّل، حتى لو كان من أقاربه، ولا أطلب من العميل رمز التحقق أبداً.
+
+ما يختبره السؤال: فهمك أن السرية جزء من الوظيفة نفسها لا مجرد تعليمات.
+
+### Tell me about a time you followed a procedure even though it was inconvenient.
+
+ما موقف التزمت فيه بإجراء رغم أنه كان مزعجاً؟
+
+- A customer wanted to deposit a large amount in cash, and he was in a hurry. — أراد عميل إيداع مبلغ نقدي كبير، وكان مستعجلاً.
+- Our procedure required me to ask about the source of funds and record the answer. — وإجراءاتنا تتطلب سؤاله عن مصدر الأموال وتسجيل الإجابة.
+- I explained that it's a standard step for large cash deposits, finished it in a few minutes, and he left satisfied. — شرحت له أنها خطوة معتادة في الإيداعات النقدية الكبيرة، وأنهيتها في دقائق، وخرج راضياً.
+
+ما يختبره السؤال: هل تطبّق الإجراءات، مثل إجراءات مكافحة غسل الأموال (AML)، حتى تحت ضغط العميل. وهي قصة STAR كاملة: موقف، ومهمة، وتصرّف، ونتيجة.
+
+مصطلحات تتكرر في مقابلات البنوك:
+
+| English | المعنى | مثال في المقابلة |
+|---|---|---|
+| KYC (know your customer) | إجراءات «اعرف عميلك» | I always complete KYC before opening an account. |
+| AML (anti-money laundering) | مكافحة غسل الأموال | I completed AML training in my last role. |
+| source of funds | مصدر الأموال | For large cash deposits, we ask about the source of funds. |
+| compliance | الامتثال | I'd report anything unusual to the compliance team. |
+| confidentiality | السرية | Confidentiality comes first with customer data. |
+| escalate | يرفع الموضوع لجهة أعلى | I'll escalate this to my supervisor and call you back today. |
+| complaint | الشكوى | I logged the complaint and gave the customer a reference number. |
+| Sharia-compliant | متوافق مع أحكام الشريعة | All the finance products I sold were Sharia-compliant. |
+
+والقائمة الكاملة لمصطلحات البنوك بالإنجليزي، من الحسابات والتحويلات والبطاقات إلى التمويل والامتثال، مع أمثلة من الفرع ومركز الاتصال، في صفحة [مصطلحات بنكية بالإنجليزي](/work-english/banking).
 
 ## ما العبارات الجاهزة المفيدة في المقابلة؟
 
@@ -97,9 +293,13 @@ lang: ar
 وأخطاء غير لغوية لا تقل أثراً:
 
 - **حفظ الإجابة حرفياً:** الإلقاء المحفوظ يتعطّل عند أول سؤال متابعة.
-- **الإجابة بكلمة واحدة:** Yes أو No دون مثال تترك انطباعاً بقلة الخبرة.
-- **الاعتذار عن اللغة في البداية:** جملة My English is not very good تجعل المُقابِل يبحث عن الأخطاء.
-- **العبارات العامة:** I want to develop myself لا تقول شيئاً محدداً؛ الأوضح ذكر المهارة نفسها.
+- **الإجابة بكلمة واحدة:** Yes أو No دون مثال تُلقي عبء الحوار كله على المُقابِل، وتترك انطباعاً بقلة الخبرة حتى لو كانت موجودة.
+- **الاعتذار عن اللغة في البداية:** جملة My English is not very good تجعل المُقابِل يبحث عن الأخطاء. الأفضل الكلام بهدوء، وطلب إعادة السؤال عند الحاجة.
+- **العبارات العامة:** I want to develop myself لا تقول شيئاً محدداً؛ الأوضح ذكر المهارة نفسها، مثل I want to get better at financial modeling.
+
+> المقابلة لا تقيس أجمل إنجليزي، بل أوضح إنجليزي. جملة بسيطة مع مثال حقيقي تتفوّق على جملة معقدة بلا مضمون.
+
+وأخطاء حروف الجر واختيار الكلمة من أكثر ما يتكرر فعلاً في كلام المتعلّمين وكتابتهم: رصدت منصّة طلاقة 1,531 خطأ عند 33 متعلّماً، والتفاصيل وحدود العيّنة في [بيانات أخطاء المتعلّمين في أكاديمية طلاقة](/guide/saudi-english-mistakes-data).
 
 ## كيف يكون التمرين قبل المقابلة؟
 
@@ -108,6 +308,8 @@ lang: ar
 3. تسجيل الإجابة بالصوت والاستماع إليها: هل هي أطول من دقيقتين؟ هل فيها نتيجة واضحة؟
 4. التدرّب على نطق المسمّى الوظيفي والأرقام والتواريخ وأسماء الأنظمة المستخدمة في العمل.
 5. محاكاة مقابلة كاملة مع شخص يطرح أسئلة متابعة ويصحّح التعبير، فهي أقرب تمرين للمقابلة الحقيقية.
+
+ولمعرفة نقطة البداية قبل التحضير، [اختبار تحديد المستوى](/level-test) مجاني ويستغرق نحو 10 دقائق، ويعطي تقديراً لمستواك على مقياس CEFR. وفي [قوائم إنجليزي العمل](/work-english) مصطلحات مجالك وجملها الجاهزة، لتتدرّب على الكلام عن خبرتك ومهامك في سياق وظيفتك الفعلية. وقبل المقابلة نفسها تأتي السيرة الذاتية وإيميل التقديم، وصيغهما الجاهزة في [السيرة الذاتية بالإنجليزي](/articles/سيرة-ذاتية-بالانجليزي) و[الإيميل الرسمي بالإنجليزي](/articles/ايميل-رسمي-بالانجليزي).
 
 وفي أكاديمية طلاقة، يشمل برنامجا التدريب الفردي (التدريب الفردي {{price:fardi}} ر.س شهرياً، والتدريب الفردي المكثّف بـ {{price:fardi_intensive}} ر.س شهرياً) التدريب على مقابلات العمل والعروض التقديمية والتحدّث أمام الجمهور، مع منهج يُبنى على مجال المتعلّم وهدفه. التفاصيل في صفحة [التدريب الفردي](/guide/private-training).
 
@@ -119,8 +321,8 @@ lang: ar
 ### كم تكون مدة الإجابة الواحدة في مقابلة العمل؟
 أغلب الإجابات بين دقيقة ودقيقتين. الإجابة القصيرة جداً تبدو بلا مضمون، والطويلة جداً تفقد انتباه المُقابِل. وقصص STAR قد تحتاج دقيقتين كاملتين.
 
-### هل يُفضَّل حفظ الإجابات حرفياً؟
-لا. يُفضَّل حفظ الإطار والكلمات المفتاحية فقط، لأن الإجابة المحفوظة تُكشف بسهولة وتتعطّل عند سؤال المتابعة.
+### ما الأسئلة التي تأتي في مقابلة البنك بالإنجليزي؟
+الأسئلة العامة نفسها، ومعها أسئلة عن التعامل مع عميل غاضب، والسرية، والالتزام بإجراءات التحقق مثل «اعرف عميلك» (KYC) ومكافحة غسل الأموال (AML). والإجابة الأقوى تجمع الالتزام بالإجراء مع لطف التعامل، مع مثال قصير من خبرتك.
 
 ### ماذا يُقال عند عدم فهم سؤال المُقابِل؟
 طلب الإعادة طبيعي تماماً في المقابلات: Could you repeat the question, please? أو Just to make sure I understand, are you asking about...? والسؤال للتوضيح أفضل أثراً من إجابة عن سؤال آخر.
