@@ -43,7 +43,7 @@ Its Phase 1 (free-trial removal across guide/articles/work-english/StartPage, 50
 | B | §3 Money pages & entity: `/prices` (+ `/pricing` 301), `/business`, `/ai`, `/press` check/upgrade, `/private` upgrade, homepage sub-H1 + «آخر تحديث» + meta, title suffix «| طلاقة», waiting-list line, Organization sameAs/knowsAbout/slogan/areaServed + wikidata-item.json; push + verify | DONE (24a8a62 … 3c4667a, 2026-12-09) |
 | C1 | §4 content batch 1: items 1–3 (female tutor, comparison 2026, 3 × fluentia-vs pages incl. yalla); sources-phase3.md; push + verify | DONE (779d20b, 2026-12-09) |
 | C2 | §4 content batch 2: items 4–9 (scholarship, IELTS universities, nurses, test fee, academic vs general, free courses); push + verify | DONE (cfb920b + d046458, 2026-12-09) |
-| C3 | §4 content batch 3: items 10–15 (job-market stats, EF EPI + cities update, Aramco, ChatGPT, emails/presentations/meetings + hub, pronunciation); push + verify | TODO |
+| C3 | §4 content batch 3: items 10–15 (job-market stats, EF EPI + cities update, Aramco, ChatGPT, emails/presentations/meetings + hub, pronunciation); push + verify | DONE (bff0648, 07ed634, cfa23a2, ec6e279 → 320e077, 2026-12-09) |
 | C4 | §4 quick wins: existing-page title/H1 fixes, course-prices rows, how-long Cambridge GLH, IELTS hub vs sales page, de-cannibalise the 3 clusters (301s single-hop), /stories noindex if <3 real stories; push + verify | TODO |
 | D | §5 + §6 + §8: regenerate llms/llms-full/.md mirrors + sitemaps with real lastmod; full §6 verification (grep gate, JSON-LD parse, FAQ schema == visible, GPTBot 10 new pages, broken links, 301 single-hop, Lighthouse mobile /, /prices, /private); run `scripts/seo/indexnow.mjs` for every changed/new URL; write `docs/seo/PHASE3-REPORT-DATA.md` (fixed list, new URLs, NEEDS-ALI numbered, next 10 page ideas) | TODO |
 
@@ -456,3 +456,111 @@ NEEDS-ALI added (#90–#105):
 - #103 IDP promo code kept off
 - #104 the scholarship site is «تحت التحديث»
 - **#105 meeting fee 50 vs 53 SAR** (`1757bdf`; FACTS and all SEO surfaces say 50, /meeting and the homepage's visible FAQ say 53)
+
+### Phase C3 — Content batch 3 (DONE 2026-12-09)
+Commits on main (times +03):
+- `bff0648` (20:56) part (a): meeting fee synced to /meeting, 53 SAR by card or Apple Pay, deducted from the first month (48 files; details in its commit body).
+- `07ed634` (22:50) content batch 3 (1/3): job-market stats, EF EPI 2026, learn English with ChatGPT, EF city scores on the cities page.
+- `cfa23a2` (23:11) content batch 3 (2/3): work emails, presentations, meetings and calls, with workplace-english-phrases as their hub. Merged as `653f2b8` with P6 `4011081` + `8e87b7a`.
+- `ec6e279` (23:31) content batch 3 (3/3): Aramco, pronunciation. Merged as `320e077` with P6 `40da5f6` + `70343c9`.
+- plus this handoff commit.
+- Every merge was `git fetch` + `git merge origin/main`, with no conflicts. The P6 commits are another session's join-portal work. They touch none of this phase's new pages. `4011081` only turned price literals into `{{price:…}}` tokens on the 2 edited pages (the cities page and the workplace hub), outside the C3 sections.
+
+Part (a), meeting fee:
+- `bff0648` came from the interrupted earlier run. It changed FACTS.md and 37 guide pages, including /prices, /ai, /press and the English pages. It also changed the build-guide CTA box and added a RETIRED gate for the old 50/transfer/receipt wording. The homepage visible FAQ and its JSON-LD match again, and /about, /private, landing-v2, the article pages and the work-English pages were changed too.
+- Resume check on the final build (`320e077`): no «50 ريال/50 ر.س» meeting-fee mention and no transfer wording for the meeting anywhere in dist. Guide pages render «رسومه 53 ريال». The remaining "50" and transfer hits are unrelated:
+  - the STEP test fee 150/200;
+  - a competitor price of 6,950;
+  - an accounting example of 3,450;
+  - partner payouts by IBAN in /partners/terms.
+- After that, P6 `4011081` (another session) made /join card-first. `/join/meeting/<token>` and the outcome screen still offer bank transfer, so #106 is updated and stays open for the payment flow's owner.
+
+What was done (war-plan §4 items 10–15):
+1. **8 new guide pages**, orders 51–58. Each one has:
+   - `author: organization`, so the Article author is `#organization`;
+   - an answer-first lead of 49–57 words naming «أكاديمية طلاقة (Fluentia Academy)» with one concrete fact;
+   - «آخر تحديث»;
+   - 6 FAQ items with FAQPage schema;
+   - 4–5 internal links in the body plus the template CTA box;
+   - sources with «راجعناها بتاريخ 9 ديسمبر 2026».
+   - `/guide/english-saudi-job-market-stats` (item 10): the ETS Saudi report (May 2026: 42% of employers now require an English test for every new hire, and 43% more expect it within 5 years), plus Pearson and Arab News with sample sizes and dates. It explains why Arab News says 92% where ETS says 90% (#109). It makes no salary claim, because the Pearson PDF is gone (#108).
+   - `/guide/saudi-english-proficiency-ef-epi` (item 11): EF EPI 2026, Saudi Arabia 107 of 117, score 406, «very low»; the skill, city, region and job scores from EF's own page; what each band means and the limits of the index. The new EF city section on `/guide/online-english-riyadh-jeddah-dammam` gives the city scores.
+   - `/guide/learn-english-with-chatgpt` (item 13): where ChatGPT helps and where it fails, using OpenAI's own caveat, the ETS 83% figure, and how it fits with a trainer.
+   - `/guide/english-work-emails`, `/guide/english-presentations` (`cta: private`) and `/guide/english-meetings-calls` (item 14):
+     - ready phrases and full models, anchored on the EF EPI band descriptors;
+     - learner mistakes taken from our mistakes data, with example sentences labelled as illustrations;
+     - `/guide/workplace-english-phrases` is their hub, with links and related entries added.
+   - `/guide/aramco-english-requirements` (item 12): "honest" means:
+     - no IELTS band appears on the Aramco pages we read;
+     - the CDPNE tests come from Aramco's practice PDF: 3 tests in one 280-minute session, a 60-question English placement test, and its sections;
+     - the 2026 criteria: GPA 85%, Qudurat 90 or SAT Math 630 or ACT Math 27, age up to 22 Hijri;
+     - registration is closed;
+     - the CPP year in Dhahran includes IELTS preparation;
+     - the British Council listing is labelled as third-party;
+     - Fluentia is independent of Aramco and has no Aramco track;
+     - IELTS is offered only in the private packages, with no band guarantee;
+     - no SABIC.
+   - `/guide/english-pronunciation-arabic-speakers` (item 15):
+     - every sound figure comes from Rehman et al. 2020, Language Teaching Research (4 advanced speakers, 599 read sentences): p 27.8%, b 13%, v→f one-way, z 23%, r 35.1%, ð 21.7%, θ 16.8%, oʊ 27.5%, eɪ 15.2%, dʒ 40.1%; -ing + g/k 109 insertions (39.8%); 93.6% of inserted vowels in clusters; t/d deletions;
+     - the study's own priorities table and its limits;
+     - our mistakes log has no sound category (#110), so our data is used only for speech-side grammar endings (plural 42 of 59 in speech, past tense 33 of 60), with no causal claim;
+     - minimal pairs, the -ed rule, /verbs and the platform's pronunciation assessment.
+2. **Offer rules.**
+   - TOEFL is never offered. STEP gets no new mention.
+   - IELTS appears only inside the private packages, with no band guarantee.
+   - Every price is a `{{price:…}}` token. Since P6 `4011081` (prices from billing_price_points, gross), the tokens render 2,070 / 3,100 like the rest of the site.
+   - No new meeting-fee mention.
+3. **Sources.** `docs/seo/sources-phase3.md` has a «## Phase C3» section:
+   - 85 rows, each with URL, date and exact quote, third-party sources labelled;
+   - notes on the absence claims (Aramco), the illustrations, and the /v/ inconsistency in the study (#112).
+   - `scratchpad/c3/tools/strictcheck-c3.py` checked every quoted fragment against the saved source text: 185 fragments, 0 bad.
+   - The Aramco practice PDF breaks lam-alef in extraction, so the check compares letter skeletons. The study's tables are quoted from a layout-preserving extraction of the same PDF.
+4. `scripts/seo-lastmod.json`: +8 keys (92 → 100). The script also moved /join and /meeting to 2026-12-09, because other sessions changed them.
+
+Files:
+- `content/guide/`
+  - new: english-saudi-job-market-stats, saudi-english-proficiency-ef-epi, learn-english-with-chatgpt, english-work-emails, english-presentations, english-meetings-calls, aramco-english-requirements, english-pronunciation-arabic-speakers
+  - edited: online-english-riyadh-jeddah-dammam, workplace-english-phrases, plus the 37 pages of `bff0648`
+- `docs/seo/`: FACTS.md (`bff0648`), NEEDS-ALI.md, sources-phase3.md, this file
+- `scripts/`: seo-lastmod.json, build-guide.mjs (`bff0648`)
+- `bff0648` also changed `index.html` and these files under `src/pages/`: AboutPage, ArticlePage, landing-v2/content.js, JoinHome, PrivatePage + privateContent.js, WorkEnglishPage.
+
+Local gates (fresh `npm run build` of the merged `320e077`, exit 0):
+- **build-guide:** 58 pages. sitemap-guide.xml has 53 URLs. Each new page is in html, .md, llms.txt, llms-full.txt and sitemap-guide.xml.
+- **pagecheck:** 0 errors on the 8 new pages. On the 2 edited pages, 4 «معهد/دورات» flags sit in older text from `e6a97c8` and `551198b`, which compares physical institutes and links to the course-prices page. That text is not C3 work.
+- **distcheck:** on all 10 C3 pages the JSON-LD parses and the FAQPage has 6 items equal to the visible FAQ. The Article author is `#organization` on the 8 new pages. The 2 edited pages keep their existing author.
+- **Banned-claim scan of all 10 C3 pages (html + .md):** 0 hits. The only «توفل» is in the Aramco page's related card for the scholarship page, which is information, not an offer.
+- **Price literals:** none on any C3 page. The one literal left is self-study 500 on the cities page, which matches `prices.js`.
+- `wt/dist` and `wt/dist-ssr`, my own build output, were deleted after the verify.
+
+Live verify (`scratchpad/c3/tools/liveverify.py`, curl -A GPTBot; compares visible text and JSON-LD with the local build, checks the Arabic brand line, the .md mirrors, llms.txt and sitemap-guide.xml):
+- Chunk 1 `07ed634`: 8/8 identical.
+- Chunk 2: the GitHub check for `653f2b8` stayed "in_progress" because a newer build superseded it. `70343c9`, which contains it, deployed at 23:22:31. At about 23:30, all 4 pages + 4 .md, llms.txt and sitemap-guide.xml were identical: 0 problems.
+- Chunk 3 `320e077`: pushed about 23:33. The GitHub check "Cloudflare Pages" succeeded at 23:36:28. A final run then covered all 10 C3 pages, their 10 .md mirrors, llms.txt and sitemap-guide.xml: **22/22 identical, 0 problems**.
+  - That run includes chunks 1 and 2 again, now on top of the P6 merges.
+- The only difference between live and local is the Web Analytics beacon that Cloudflare injects.
+
+Blockers: none. These were kept off the site rather than guessed:
+- no Pearson salary figures, because the PDF is gone (#108);
+- no Aramco IELTS band (#111);
+- no Fluentia sound-level figures (#110);
+- the study's /v/ count (#112).
+
+For the next phases:
+- **C4:**
+  - the hub vs sales split for /guide/ielts;
+  - de-cannibalise. Watch the workplace-english-phrases hub against english-for-work and english-for-employees, and the new EF EPI page against the cities page's EF section.
+- **Phase D:**
+  - IndexNow for the 8 new URLs plus /guide/online-english-riyadh-jeddah-dammam and /guide/workplace-english-phrases, and the 37 pages of `bff0648`;
+  - re-check EF EPI and ETS when the next editions come out;
+  - re-check Aramco when CDPNE registration opens.
+
+NEEDS-ALI added in C3 (#106–#112):
+- #105 is now "confirm" (53 SAR by card)
+- #106 /join/meeting/<token> + outcome screen still by transfer (updated after P6)
+- #107 subscription payment line + VAT wording
+- #108 the Pearson Saudi PDF is gone
+- #109 ETS 90% vs Arab News 92%
+- #110 our mistakes log has no sound-level category
+- #111 Aramco publishes no IELTS band (FYI; re-check at registration)
+- #112 the /v/ count in the pronunciation study does not add up (FYI)
