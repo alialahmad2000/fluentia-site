@@ -12,6 +12,7 @@ import { track } from "../../lib/track";
 import "./work.css";
 import LegalFooter from "../../components/LegalFooter";
 
+import { toPortal } from "../../lib/portal";
 /* ============================================================================
  * /work-english/:slug — one field's work-English glossary.
  *
@@ -284,7 +285,7 @@ export default function WorkEnglishPage() {
             طلب الانضمام لقائمة الانتظار ياخذ نحو 5 دقائق. في القروبات ما فيه أي دفع خلال الطلب، وتدفع لما ينفتح لك مقعد. والتدريب الفردي يبدأ بلقاء مبدئي رسومه 53 ريال تُخصم من أول شهر.
           </p>
           <div className="links">
-            <PrimaryCTA href={`/join?src=work_${page.slug}`} data-cta={`work_${page.slug}_book`}>
+            <PrimaryCTA href={toPortal(`/join?src=work_${page.slug}`)} data-cta={`work_${page.slug}_book`}>
               انضم لقائمة الانتظار ←
             </PrimaryCTA>
             <a className="we-ghost" href="/level-test">اختبار تحديد المستوى</a>

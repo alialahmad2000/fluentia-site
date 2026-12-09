@@ -9,6 +9,7 @@ import {
 import MeetingCheckout from './MeetingCheckout';
 import '../apply/apply.css';
 
+import { toPortal } from "../../lib/portal";
 /**
  * /meeting — «اللقاء المبدئي للتدريب الفردي» explained (2026-12-06).
  * Prerendered + indexable (PAGE_SEO["/meeting"]). There is no booking here on purpose:
@@ -99,7 +100,7 @@ export default function MeetingExplainer() {
         <section className="jx-cta" aria-labelledby="jx-cta-h">
           <h2 className="jx-h2" id="jx-cta-h">تبدأ من الطلب</h2>
           <p>الطلب ياخذ 5 دقائق تقريباً. إذا كان التدريب الفردي هو الأنسب لك، يوصلك رابط اللقاء المبدئي في آخره.</p>
-          <a className="ja-btn ja-btn--primary ja-btn--big" href="/join?src=meeting_page">{CTA_LABEL}</a>
+          <a className="ja-btn ja-btn--primary ja-btn--big" href={toPortal("/join?src=meeting_page")}>{CTA_LABEL}</a>
           <a className="jx-sub-link" href="/#fx-lanes">قارن القروب والفردي</a>
         </section>
       </main>

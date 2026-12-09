@@ -4,6 +4,7 @@ import { Play, Volume2, VolumeX, X, ChevronUp, ChevronDown, RotateCcw } from "lu
 import { lockScroll, unlockScroll, popOverlayEntry } from "../../lib/scrollLock";
 import { track } from "../../lib/track";
 
+import { toPortal } from "../../lib/portal";
 /**
  * StoriesProvider — owns the ONE full-screen viewer for a page and the one
  * <video> element it plays in.
@@ -267,7 +268,7 @@ export default function StoriesProvider({ stories, children }) {
     track("story_cta_click", { story_id: openIdRef.current, page_path: window.location.pathname });
     // The one call to action is the waiting-list application: go to /join once
     // the viewer and its history entry are gone.
-    close(() => window.location.assign("/join?src=stories"));
+    close(() => window.location.assign(toPortal("/join?src=stories")));
   };
 
   const ctx = useMemo(() => ({ open, stories }), [open, stories]);

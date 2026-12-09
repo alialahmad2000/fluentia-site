@@ -54,7 +54,8 @@ import './index.css'
 import './styles/typography.css'
 import App from './App.jsx'
 import { captureRefFromUrl } from './utils/affiliateTracking'
-import { captureAttribution } from './lib/attribution'
+import { captureAttribution, getAttribution } from './lib/attribution'
+import { installPortalLinks } from './lib/portal'
 import { installWhatsAppClickTracking } from './lib/track'
 
 // Capture affiliate ref code on first load
@@ -63,6 +64,7 @@ captureRefFromUrl()
 // string, and count every WhatsApp tap (the site's main conversion path).
 captureAttribution()
 installWhatsAppClickTracking()
+installPortalLinks(getAttribution) // no-op while the join portal switch is off (src/lib/portal.js)
 
 const tree = (
   <React.StrictMode>

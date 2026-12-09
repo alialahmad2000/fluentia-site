@@ -13,6 +13,7 @@ import {
 } from "../../content/journal/index.js";
 import Shell, { Art, pad2, useReveal } from "./shell";
 
+import { toPortal } from "../../lib/portal";
 const to = (a) => journalPath(a.slug);
 const plate = (a) => `plate-${a.slug}`;
 
@@ -161,7 +162,7 @@ export default function JournalIndex() {
           <div className="g-wrap">
             <h2 className="g-rv">خطوة وحدة، ونسمع وين يوقف إنجليزيكم.</h2>
             <p className="g-rv">بدون وعود كبيرة. يتواصل معكم فريقنا، ونقول لكم بصراحة وش الخطوة الجاية. وبعدها القرار لكم.</p>
-            <a href="/join?src=journal" className="g-cta g-rv" style={{ textDecoration: "none" }}>انضم لقائمة الانتظار</a>
+            <a href={toPortal("/join?src=journal")} className="g-cta g-rv" style={{ textDecoration: "none" }}>انضم لقائمة الانتظار</a>
           </div>
         </section>
       </main>

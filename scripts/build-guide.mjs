@@ -34,6 +34,7 @@ import { brandTitle } from "../src/content/seo.js";
 import { PRICES, fmt } from "../src/content/prices.js";
 import { PAYMENT_MARKS } from "../src/content/paymentMarks.js";
 
+import { toPortal } from "../src/lib/portal.js";
 import {
   DISAMBIGUATION_AR,
   DISAMBIGUATION_EN,
@@ -352,8 +353,8 @@ function bookingLinks(page) {
   // One destination for every start button: the waiting-list application at
   // /join (src= feeds attribution). The 1:1 pages also carry pkg=fardi.
   const bookHref = page.cta === "private"
-    ? `/join?src=guide_${campaign}&pkg=fardi`
-    : `/join?src=guide_${campaign}`;
+    ? toPortal(`/join?src=guide_${campaign}&pkg=fardi`)
+    : toPortal(`/join?src=guide_${campaign}`);
   const waText =
     page.cta === "private"
       ? `السلام عليكم، أبي أعرف تفاصيل التدريب الفردي\nالمصدر: دليل طلاقة · ${page.slug}`

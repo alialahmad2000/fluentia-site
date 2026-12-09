@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import Seo from '../../components/Seo';
 import SprintShell from './SprintShell';
 import { PRICES, fmt } from "../../content/prices.js";
+import { toPortal } from "../../lib/portal";
 import {
   CLASS_TIME_AR, FALLBACK_WAVES, WAVES_FAQ, WAVE_PACKAGES, sprintPost, waveParts, wavesFaqLd,
 } from '../../content/sprintPages';
@@ -34,7 +35,7 @@ function WaveCard({ wave, seats, loaded }) {
                     : <span>اكتملت المقاعد. التقديم يضعك في قائمة الانتظار.</span>)
                     : <span className="jw-muted">تعذّر عرض المقاعد الآن</span>}
               </div>
-              <a className="ja-btn ja-btn--primary jw-btn" href={`/join?src=december_waves&wave=${wave.date}&pkg=${pk.id}`}>
+              <a className="ja-btn ja-btn--primary jw-btn" href={toPortal(`/join?src=december_waves&wave=${wave.date}&pkg=${pk.id}`)}>
                 التقديم على {pk.name}
               </a>
             </div>
@@ -105,7 +106,7 @@ export default function WavesPage() {
       <section className="jx-cta" aria-labelledby="jw-cta-h">
         <h2 className="jx-h2" id="jw-cta-h">تقديم الطلب</h2>
         <p>الطلب يأخذ 5 دقائق تقريباً، وبعده نحجز لك مقعداً في القروب المناسب لمستواك ووقتك إن توفر، أو تأخذ رقمك في قائمة الانتظار.</p>
-        <a className="ja-btn ja-btn--primary ja-btn--big" href="/join?src=december_waves">انضم لقائمة الانتظار</a>
+        <a className="ja-btn ja-btn--primary ja-btn--big" href={toPortal("/join?src=december_waves")}>انضم لقائمة الانتظار</a>
       </section>
     </SprintShell>
   );

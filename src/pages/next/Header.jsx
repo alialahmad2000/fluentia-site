@@ -10,6 +10,7 @@ import { useCta } from "../v1/ctaContext";
 import { bookingHref } from "../../lib/booking";
 import MENU_CSS from "./menu.css?inline";
 
+import { toPortal } from "../../lib/portal";
 /**
  * Header — fixed. The wordmark on the right; on the left the primary action
  * («انضم لقائمة الانتظار» → the application at /join). On wide screens the
@@ -342,7 +343,7 @@ export default function Header({ page = "home", solidAt = 80 }) {
                 className="fxm-cta"
                 onClick={() => closeMenu({
                   focusToggle: false,
-                  then: campaign ? triggerOpenForm : () => window.location.assign("/join?src=site_menu"),
+                  then: campaign ? triggerOpenForm : () => window.location.assign(toPortal("/join?src=site_menu")),
                 })}
               >
                 {CTA_LABEL}
