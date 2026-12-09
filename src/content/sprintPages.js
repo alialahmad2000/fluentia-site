@@ -1,8 +1,9 @@
 import { PRICES, fmt } from "./prices.js";
 /**
- * Copy + helpers for /waves (دفعات ديسمبر) and /executive (برنامج التنفيذيين) — Sprint 100K P5, 2026-12-09.
+ * Copy + helpers for /waves (القروب القادم، بلا تاريخ بداية ثابت) and /executive (برنامج التنفيذيين) — Sprint 100K P5, 2026-12-09.
  * Rules: facts only (no testimonials, no urgency, no refund talk), Western numerals, brand «طلاقة».
- * Wave dates and seats come live from the sprint-public edge function (sprint_config.waves);
+ * P9 (Ali 2026-12-10): there is NO fixed start date. The group starts as soon as it is full and has a trainer.
+ * Seats come live from the sprint-public edge function (sprint_config.waves, one undated bucket);
  * FALLBACK_WAVES is only shown, without seat numbers, if that call fails.
  */
 export const SPRINT_ENDPOINT =
@@ -14,22 +15,10 @@ export const WAVE_PACKAGES = [
   { id: 'asas', name: 'أساس', price: PRICES.asas, note: 'شهرياً' },
   { id: 'tamayuz', name: 'تميّز', price: PRICES.tamayuz, note: 'شهرياً' },
 ];
+export const START_LINE_AR = 'القروب يبدأ أول ما يكتمل';
 export const FALLBACK_WAVES = [
-  { date: '2026-12-14', label_ar: 'الدفعة الأولى' },
-  { date: '2026-12-21', label_ar: 'الدفعة الثانية' },
+  { key: 'next', label_ar: 'القروب القادم' },
 ];
-
-/** Weekday and day-month computed from the date itself (Gregorian, Western numerals). Never hard-coded. */
-export function waveParts(dateStr) {
-  const d = new Date(`${dateStr}T12:00:00Z`);
-  const f = (opt) => new Intl.DateTimeFormat('ar-u-ca-gregory-nu-latn', { timeZone: 'UTC', ...opt }).format(d);
-  return {
-    weekday: f({ weekday: 'long' }),
-    day: f({ day: 'numeric' }),
-    month: f({ month: 'long' }),
-    year: f({ year: 'numeric' }),
-  };
-}
 
 export async function sprintPost(body) {
   try {
@@ -47,7 +36,7 @@ export async function sprintPost(body) {
 }
 
 export const WAVES_FAQ = [
-  { q: 'متى تكون الحصص؟', a: 'الحصص بعد الساعة 8 مساءً. موعد القروب بالتحديد نرسله لك بعد قبول مقعدك.' },
+  { q: 'متى يبدأ القروب؟', a: 'القروب يبدأ أول ما يكتمل ويكون فيه مدرب. الحصص بعد الساعة 8 مساءً، وجدول قروبك نرسله لك بعد قبول مقعدك.' },
   { q: 'من أين أعرف مستواي قبل الاشتراك؟', a: 'اختبار المستوى مجاني وقصير، ونتيجته تحدد القروب الأنسب لك. تجده في صفحة اختبار المستوى.' },
   { q: 'هل أرى عدد المقاعد الحقيقي؟', a: 'نعم. الرقم في الصفحة يُقرأ مباشرة من نظام الحجز عند فتحها، ويحسب المقاعد المحجوزة والمدفوعة.' },
   { q: 'ما الفرق بين أساس وتميّز؟', a: `أساس ${PRICES.asas} ريال شهرياً، وتميّز ${fmt(PRICES.tamayuz)} ريال شهرياً. التفاصيل الكاملة للباقتين في صفحة الباقات، ونشرحها لك أيضاً بعد تقديم الطلب.` },
