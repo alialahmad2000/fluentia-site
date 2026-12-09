@@ -46,6 +46,19 @@ Its Phase 1 (free-trial removal across guide/articles/work-english/StartPage, 50
 | C3 | §4 content batch 3: items 10–15 (job-market stats, EF EPI + cities update, Aramco, ChatGPT, emails/presentations/meetings + hub, pronunciation); push + verify | DONE (bff0648, 07ed634, cfa23a2, ec6e279 → 320e077, 2026-12-09) |
 | C4 | §4 quick wins: existing-page title/H1 fixes, course-prices rows, how-long Cambridge GLH, IELTS hub vs sales page, de-cannibalise the 3 clusters (301s single-hop), /stories noindex if <3 real stories; push + verify | DONE (8e4e2f1, 89b29e3, 7008904, 1b591a8, 7704a6b, 112039b, 2026-12-10) |
 | D | §5 + §6 + §8: regenerate llms/llms-full/.md mirrors + sitemaps with real lastmod; full §6 verification (grep gate, JSON-LD parse, FAQ schema == visible, GPTBot 10 new pages, broken links, 301 single-hop, Lighthouse mobile /, /prices, /private); run `scripts/seo/indexnow.mjs` for every changed/new URL; write `docs/seo/PHASE3-REPORT-DATA.md` (fixed list, new URLs, NEEDS-ALI numbered, next 10 page ideas) | DONE (fc1edad … 810905a + report, 2026-12-10) |
+| E | Ali's answers (2026-12-10 02:05), see «Ali's answers» below: apply all, push, verify live | TODO |
+
+## Ali's answers 2026-12-10 (Phase E applies these; they OVERRIDE FACTS / NEEDS-ALI)
+1. Public prices = 780 / 1,555 / 2,070 / 3,100. The figures 750 / 1,500 / 2,000 / 3,000 are INTERNAL ONLY: they must not appear on any public surface (pages, llms, .md mirrors, JSON-LD, sitemap-adjacent text, /press, /ai, brochures served by the site). In FACTS.md, mark them internal and say never publish.
+2. Never mention VAT/tax anywhere public: remove «شامل الضريبة» from /meeting (src/content/paidMeeting.js etc.) and every other mention of «الضريبة» / «ضريبة القيمة المضافة» / VAT on public surfaces. Ali allowed touching /meeting for this.
+3. Meeting page: card AND bank transfer with receipt upload, side by side. Do not remove the transfer option where it exists, and public pages say card or bank transfer.
+4. UNANSWERED (template left blank): the meeting fee stays as live (53, deducted from the first month). Leave it in NEEDS-ALI.
+5. No native speaker. Wording: «جلسة ممارسة مع المرشد الأكاديمي». Trainers are Saudi. Make sure no native-speaker claim remains.
+6. UNANSWERED: leave «د.» as it is now. Leave it in NEEDS-ALI.
+7. Remove the 500 self-study tier from ALL public pages: there are exactly 4 public packages. This covers the homepage cards, /prices, guides, llms, JSON-LD Course/Offer, FACTS «public» section, /press, /ai, «من X إلى Y» ranges and comparison tables. Keep the code/route working, only unlisted. Hide, don't delete.
+8. UNANSWERED: no promise on female trainer or group gender makeup. Leave it in NEEDS-ALI.
+9. TOEFL option in the /join goal question: keep it, labelled «التوفل (قريباً)» (label only, keep the stored value so the backend/CRM keep working). Public pages keep «ما نقدّم تحضير التوفل حالياً».
+10. /executive: remove every number or price for companies that is not in FACTS.md (e.g. 7,000 SAR, "from 3 employees"; check each). Keep the page working.
 
 ## Log
 (each phase appends: what was done, files changed, commit hash, live-verify result, blockers)
