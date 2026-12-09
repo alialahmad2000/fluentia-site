@@ -5,20 +5,20 @@ import SprintShell from './SprintShell';
 import { PRICES, fmt } from "../../content/prices.js";
 import { toPortal } from "../../lib/portal";
 import {
-  CLASS_TIME_AR, FALLBACK_WAVES, WAVES_FAQ, WAVE_PACKAGES, sprintPost, waveParts, wavesFaqLd,
+  CLASS_TIME_AR, FALLBACK_WAVES, START_LINE_AR, WAVES_FAQ, WAVE_PACKAGES, sprintPost, wavesFaqLd,
 } from '../../content/sprintPages';
 
 /**
- * /waves — «دفعات ديسمبر»: the two real start dates, the live remaining seats per package
+ * /waves — the next group: no fixed start date («القروب يبدأ أول ما يكتمل»), the live remaining seats per package
  * (sprint-public → sprint_wave_seats: seats only, no personal data), and the one door: /join.
  */
 function WaveCard({ wave, seats, loaded }) {
-  const p = waveParts(wave.date);
+  const wkey = wave.key || 'next';
   return (
     <article className="jw-wave" aria-label={wave.label_ar}>
       <p className="jw-wave-k">{wave.label_ar}</p>
-      <h3 className="jw-wave-d">{p.weekday} {p.day} {p.month} {p.year}</h3>
-      <p className="jw-wave-t">الحصص {CLASS_TIME_AR}</p>
+      <h3 className="jw-wave-d">{START_LINE_AR}</h3>
+      <p className="jw-wave-t">ويكون فيه مدرب. الحصص {CLASS_TIME_AR}</p>
       <div className="jw-pk">
         {WAVE_PACKAGES.map((pk) => {
           const s = seats?.[pk.id];
@@ -35,7 +35,7 @@ function WaveCard({ wave, seats, loaded }) {
                     : <span>اكتملت المقاعد. التقديم يضعك في قائمة الانتظار.</span>)
                     : <span className="jw-muted">تعذّر عرض المقاعد الآن</span>}
               </div>
-              <a className="ja-btn ja-btn--primary jw-btn" href={toPortal(`/join?src=december_waves&wave=${wave.date}&pkg=${pk.id}`)}>
+              <a className="ja-btn ja-btn--primary jw-btn" href={toPortal(`/join?src=december_waves&wave=${wkey}&pkg=${pk.id}`)}>
                 التقديم على {pk.name}
               </a>
             </div>
@@ -56,28 +56,28 @@ export default function WavesPage() {
     });
     return () => { live = false; };
   }, []);
-  const list = state.waves || FALLBACK_WAVES;
+  const list = state.waves ? state.waves.slice(0, 1) : FALLBACK_WAVES;
   return (
-    <SprintShell chunk="WavesPage" waText="مرحباً، عندي سؤال عن دفعات ديسمبر">
+    <SprintShell chunk="WavesPage" waText="مرحباً، عندي سؤال عن القروبات الجماعية">
       <Seo path="/waves" />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(wavesFaqLd())}</script>
       </Helmet>
 
       <section className="jx-hero" aria-labelledby="jw-h">
-        <p className="ja-kicker">دفعات ديسمبر</p>
-        <h1 className="ja-h1" id="jw-h">دفعتان تبدأان في ديسمبر</h1>
+        <p className="ja-kicker">القروبات الجماعية</p>
+        <h1 className="ja-h1" id="jw-h">انضم إلى القروب القادم</h1>
         <p className="ja-lead">
           قروبات إنجليزي مباشرة أونلاين مع مدربين ومدربات سعوديين، والحصص {CLASS_TIME_AR}.
-          يمكنك اختيار الدفعة والباقة وتقديم طلبك في 5 دقائق تقريباً.
+          يمكنك اختيار الباقة وتقديم طلبك في 5 دقائق تقريباً.
         </p>
       </section>
 
       <section aria-labelledby="jw-waves-h">
-        <h2 className="jx-h2" id="jw-waves-h">مواعيد البداية والمقاعد</h2>
+        <h2 className="jx-h2" id="jw-waves-h">المقاعد المتبقية في القروب القادم</h2>
         <div className="jw-waves">
           {list.map((w) => (
-            <WaveCard key={w.date} wave={w} seats={state.waves ? w.packages : null} loaded={state.loaded} />
+            <WaveCard key={w.key || w.date || "next"} wave={w} seats={state.waves ? w.packages : null} loaded={state.loaded} />
           ))}
         </div>
         <p className="jx-note">
@@ -92,7 +92,7 @@ export default function WavesPage() {
       </section>
 
       <section aria-labelledby="jw-faq-h">
-        <h2 className="jx-h2" id="jw-faq-h">أسئلة عن الدفعات</h2>
+        <h2 className="jx-h2" id="jw-faq-h">أسئلة عن القروبات</h2>
         <div className="jx-faq">
           {WAVES_FAQ.map((f) => (
             <details key={f.q} className="jx-qa">
