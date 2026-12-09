@@ -8,8 +8,8 @@ h1: التدريب الفردي في أكاديمية طلاقة: ماذا يش�
 crumb: التدريب الفردي
 summary: برنامجان فرديان: التدريب الفردي {{price:fardi}} ر.س، والمكثّف {{price:fardi_intensive}} ر.س بـ 12 حصة و8 جلسات ممارسة شهرياً مع معلّم ومرشد.
 datePublished: 2026-10-27
-dateModified: 2026-12-09
-related: pricing, group-vs-private, english-for-work, how-it-works, private-english-teacher-online, ielts-private-training
+dateModified: 2026-12-10
+related: pricing, group-vs-private, english-for-work, how-it-works, private-english-teacher-online, private-english-lessons-online, ielts-private-training
 cta: private
 howto: false
 lang: ar
@@ -110,7 +110,7 @@ lang: ar
 | يستطيع الالتزام بـ 5 لقاءات أسبوعياً (في المكثّف) | يبحث عن أرخص خيار |
 | يريد متابعة شخصية كاملة | يتوقع التعلّم بلا ممارسة منتظمة |
 
-ومن يريد حصصاً فردية بإيقاع أخف يناسبه التدريب الفردي، لأن فيه حصتين فرديتين وجلسة ممارسة واحدة أسبوعياً. ومن يريد حصة فردية واحدة أسبوعياً مع حصص جماعية فباقة تميّز ({{price:tamayuz}} ر.س) فيها 4 حصص فردية شهرياً. المقارنة في [الحصص الجماعية أم الفردية](/guide/group-vs-private).
+ومن يريد حصصاً فردية بإيقاع أخف يناسبه التدريب الفردي، لأن فيه حصتين فرديتين وجلسة ممارسة واحدة أسبوعياً. ومن يريد حصة فردية واحدة أسبوعياً مع حصص جماعية فباقة تميّز ({{price:tamayuz}} ر.س) فيها 4 حصص فردية شهرياً. المقارنة في [الحصص الجماعية أم الفردية](/guide/group-vs-private). وإذا كنت لسه تقارن بين مدرّس مستقل ومنصّة حجز وأكاديمية، فالمعايير في [كيف تختار دروس إنجليزي خصوصية أونلاين؟](/guide/private-english-lessons-online).
 
 ## كم السعر؟
 

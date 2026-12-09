@@ -8,7 +8,7 @@ h1: دورة IELTS خصوصي أونلاين: كم السعر وكيف يسير 
 crumb: IELTS خصوصي أونلاين
 summary: التحضير لـ IELTS داخل برنامجي التدريب الفردي فقط في طلاقة: السعر، وما يشمله، ولمن يناسب، وما لا نقدّمه.
 datePublished: 2026-12-08
-dateModified: 2026-12-09
+dateModified: 2026-12-10
 related: ielts, ielts-test-fee-saudi, ielts-academic-vs-general, scholarship-english-requirements, private-training, cefr-levels, step, private-english-teacher-online, english-course-prices-saudi
 cta: private
 howto: false
@@ -18,7 +18,7 @@ lang: ar
 
 ## كيف يختلف هذا عن دليل IELTS العام؟
 
-هذه الصفحة للسؤال التجاري: كم السعر، وماذا يشمل، وهل يناسبني؟ أما شرح الاختبار نفسه، من مهاراته الأربع والفرق بين Academic وGeneral Training وكيف تُحسب الدرجة، ففي [التحضير لاختبار IELTS أونلاين](/guide/ielts).
+هذه الصفحة للسؤال التجاري: كم السعر، وماذا يشمل، وهل يناسبني؟ أما شرح الاختبار نفسه، من مهاراته الأربع والفرق بين Academic وGeneral Training وكيف تُحسب الدرجة، ففي [دليل اختبار IELTS: الرسوم والأنواع والدرجات](/guide/ielts).
 
 ## كم سعر التحضير لـ IELTS خصوصي؟
 

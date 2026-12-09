@@ -17,6 +17,7 @@
 
 import { VERB_COUNT } from "./irregularVerbs.js";
 import { PRICES, fmt } from "./prices.js";
+import { STORIES } from "../data/stories.js";
 
 export const SITE = "https://fluentia.academy";
 
@@ -263,7 +264,10 @@ export const PAGE_SEO = {
     ogImageAlt: "مجلة طلاقة",
   },
 
+  // War plan §4: /stories stays noindex (and out of the sitemap) until it holds 3+ real
+  // stories. It flips back to indexable on its own when the third entry lands in stories.js.
   "/stories": {
+    noindex: STORIES.length < 3,
     title: "قصص طلابنا: تجارب حقيقية مع الإنجليزي",
     description:
       "شاهد تجارب طلاب أكاديمية طلاقة بكلامهم: كيف بنينا لكل طالب منهج إنجليزي يخص مجاله وشغله، ووش تغيّر معه بعد التدريب.",
