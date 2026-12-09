@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Seo from '../../components/Seo';
 import SprintShell from './SprintShell';
+import { PRICES, fmt } from "../../content/prices.js";
 import {
   CLASS_TIME_AR, FALLBACK_WAVES, WAVES_FAQ, WAVE_PACKAGES, sprintPost, waveParts, wavesFaqLd,
 } from '../../content/sprintPages';
@@ -79,7 +80,7 @@ export default function WavesPage() {
           ))}
         </div>
         <p className="jx-note">
-          الأسعار شهرية: أساس 750 ريال، وتميّز 1,500 ريال. عدد المقاعد يُقرأ مباشرة من نظام الحجز عند فتح الصفحة.
+          الأسعار شهرية: أساس {PRICES.asas} ريال، وتميّز {fmt(PRICES.tamayuz)} ريال. عدد المقاعد يُقرأ مباشرة من نظام الحجز عند فتح الصفحة.
         </p>
       </section>
 

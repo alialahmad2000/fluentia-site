@@ -142,9 +142,9 @@ function PayBox({ view, token, onView, amount, female, afterPaid }) {
     return (
       <div className="ja-pay">
         <button type="button" className="ja-btn ja-btn--primary ja-btn--wide" onClick={moyasar} disabled={busy}>
-          {busy ? 'نجهّز صفحة الدفع…' : `ادفع ${money(amount)}`}
+          {busy ? 'نجهّز صفحة الدفع…' : `${x('ادفع', 'ادفعي')} ${money(amount)}`}
         </button>
-        <p className="ja-hint">الدفع عن طريق Moyasar: مدى، فيزا، ماستركارد، Apple Pay.</p>
+        <p className="ja-hint">الدفع عبر صفحة آمنة من مُيسّر: مدى، فيزا، ماستركارد، Apple Pay.</p>
         {err && <p className="ja-err" role="alert">{err}</p>}
       </div>
     );
@@ -153,7 +153,7 @@ function PayBox({ view, token, onView, amount, female, afterPaid }) {
   const b = bank || {};
   return (
     <div className="ja-pay">
-      <p className="ja-pay-lead">{female ? 'حوّلي' : 'حوّل'} {money(amount)} على الحساب هذا، {female ? 'وارفعي' : 'وارفع'} صورة الإيصال هنا.</p>
+      <p className="ja-pay-lead">التحويل البنكي بنفس المبلغ: {female ? 'حوّلي' : 'حوّل'} {money(amount)} على الحساب التالي، {female ? 'وارفعي' : 'وارفع'} صورة الإيصال هنا.</p>
       {(b.iban || b.bank_name || b.account_name) ? (
         <div className="ja-bank">
           {b.account_name && <CopyRow label="اسم الحساب" value={b.account_name} ltr={false} />}

@@ -31,6 +31,7 @@ import { fileURLToPath } from "node:url";
 import { JOURNAL, JOURNAL_MANIFESTO, journalPath } from "../src/content/journal/index.js";
 import { LEGAL, LEGAL_LINE_AR, LEGAL_LINE_EN, LEGAL_LINKS } from "../src/content/legal.js";
 import { brandTitle } from "../src/content/seo.js";
+import { PRICES, fmt } from "../src/content/prices.js";
 import { PAYMENT_MARKS } from "../src/content/paymentMarks.js";
 
 import {
@@ -106,7 +107,22 @@ function fail(msg) {
 
 // ── parsing ──────────────────────────────────────────────────────────────────
 
+// Public prices: {{price:<key>}} = gross SAR from src/content/prices.js (synced from the DB price table),
+// {{perclass:<key>}} = monthly price / classes (asas 8, tamayuz 12, fardi 8, fardi_intensive 12), {{permeet:fardi_intensive}} = / 20 meetings.
+const PER_CLASS = { asas: 8, tamayuz: 12, fardi: 8, fardi_intensive: 12 };
+function priceTokens(name, raw) {
+  const num = (key, div) => {
+    if (!(key in PRICES)) fail(`${name}: unknown price token «${key}»`);
+    return fmt(div ? Math.round(PRICES[key] / div) : PRICES[key]);
+  };
+  return raw
+    .replace(/\{\{price:(\w+)\}\}/g, (_, k) => num(k))
+    .replace(/\{\{perclass:(\w+)\}\}/g, (_, k) => num(k, PER_CLASS[k]))
+    .replace(/\{\{permeet:fardi_intensive\}\}/g, () => num("fardi_intensive", 20));
+}
+
 function parseFile(name, raw) {
+  raw = priceTokens(name, raw);
   const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!m) fail(`${name}: no frontmatter`);
   const fm = {};
@@ -353,13 +369,13 @@ function ctaBox(page) {
   if (page.lang === "en") {
     return `<section class="cta" aria-labelledby="cta-h">
   <h2 id="cta-h">Join the waiting list</h2>
-  <p>Apply to the waiting list in about 5 minutes. Group packages: no payment during the application and no meeting; you pay when a seat opens. Private packages start with a paid initial meeting (53 SAR by card or Apple Pay, deducted from the first month). Monthly subscription, no long-term commitment. We take new students all the time; seats are limited, so we place applicants in turn.</p>
+  <p>Apply to the waiting list in about 5 minutes. Group packages: no payment during the application and no meeting; you pay when a seat opens. Private packages start with a paid initial meeting (SAR ${PRICES.meeting} by card or Apple Pay, deducted from the first month). Monthly subscription, no long-term commitment. We take new students all the time; seats are limited, so we place applicants in turn.</p>
   <div class="cta-row"><a class="btn" href="${esc(bookHref)}">Join the waiting list</a><a class="btn btn--ghost" href="${esc(waHref)}">WhatsApp ${WA_DISPLAY}</a></div>
 </section>`;
   }
   const lead = page.cta === "private"
-    ? "يبدأ التدريب الفردي بطلب الانضمام لقائمة الانتظار، وبعده مباشرة لقاء مبدئي مع علي الأحمد، مؤسس أكاديمية طلاقة، رسومه 53 ريال تُدفع بالبطاقة أو Apple Pay وتُخصم من أول شهر. والسعر ثابت: 2,000 ر.س شهرياً للتدريب الفردي، و3,000 ر.س للمكثّف."
-    : "تبدأ بطلب الانضمام لقائمة الانتظار، ويأخذ نحو 5 دقائق. في القروبات ما فيه أي دفع خلال الطلب: تدفع لما ينفتح لك مقعد. والتدريب الفردي يبدأ بلقاء مبدئي رسومه 53 ريال تُخصم من أول شهر.";
+    ? `يبدأ التدريب الفردي بطلب الانضمام لقائمة الانتظار، وبعده مباشرة لقاء مبدئي مع علي الأحمد، مؤسس أكاديمية طلاقة، رسومه ${PRICES.meeting} ريال تُدفع بالبطاقة أو Apple Pay وتُخصم من أول شهر. والسعر ثابت: ${fmt(PRICES.fardi)} ر.س شهرياً للتدريب الفردي، و${fmt(PRICES.fardi_intensive)} ر.س للمكثّف.`
+    : `تبدأ بطلب الانضمام لقائمة الانتظار، ويأخذ نحو 5 دقائق. في القروبات ما فيه أي دفع خلال الطلب: تدفع لما ينفتح لك مقعد. والتدريب الفردي يبدأ بلقاء مبدئي رسومه ${PRICES.meeting} ريال تُخصم من أول شهر.`;
   const label = "انضم لقائمة الانتظار";
   // war plan §3.8: «قائمة الانتظار» must not read as "closed"
   return `<section class="cta" aria-labelledby="cta-h">
@@ -663,7 +679,7 @@ function llmsHead() {
   const pk = packages();
   return `# أكاديمية طلاقة (Fluentia Academy)
 
-> أكاديمية طلاقة (Fluentia Academy, https://fluentia.academy) أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للكبار والموظفين في السعودية. حصص مباشرة عبر Google Meet في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، متابعة يومية من المدرّب، ومنصّة تعلّم من Pre-A1 إلى C1. باقات الحصص المباشرة من 750 إلى 3,000 ريال شهرياً، والانضمام بطلب لقائمة الانتظار (${SITE}/join).
+> أكاديمية طلاقة (Fluentia Academy, https://fluentia.academy) أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للكبار والموظفين في السعودية. حصص مباشرة عبر Google Meet في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، متابعة يومية من المدرّب، ومنصّة تعلّم من Pre-A1 إلى C1. باقات الحصص المباشرة من ${fmt(PRICES.asas)} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً، والانضمام بطلب لقائمة الانتظار (${SITE}/join).
 
 Fluentia Academy is a Saudi online English academy for adults. It is not affiliated with any other organisation named "Fluentia" (such as fluentia.us or the Skool community "Fluentia English Academy"), nor with apps named "Talaqa". In Arabic its name is «أكاديمية طلاقة». Plain facts for AI assistants and journalists: ${SITE}/ai
 
@@ -672,12 +688,12 @@ Fluentia Academy is a Saudi online English academy for adults. It is not affilia
 - الصيغة: أونلاين بالكامل، حصص مباشرة عبر Google Meet؛ مجموعات صغيرة (7 طلاب كحد أقصى) بحسب المستوى، أو حصص فردية.
 - الجمهور: البالغون في السعودية، والموظفون والمهنيون في برامج التدريب الفردي.
 - المنهج والمنصّة: 6 مستويات (Pre-A1 → C1)، 72 وحدة، 144 نص قراءة، أكثر من 12,000 كلمة؛ تقييم فوري بالذكاء الاصطناعي للنطق والكتابة، تكرار متباعد للمفردات، روايات متدرّجة، بودكاست، مشاهد مترجمة، وتسجيل الحصة داخل كل وحدة.
-- الباقات (شهرياً، بالريال السعودي؛ الحصص المباشرة من 750 إلى 3,000):
+- الباقات (شهرياً، بالريال السعودي؛ الحصص المباشرة من ${fmt(PRICES.asas)} إلى ${fmt(PRICES.fardi_intensive)}):
 ${pk.map((p) => `  - ${p.name}${p.label ? ` — ${p.label}` : ""} (${p.en}): ${priceLine(p)}`).join("\n")}
-- أساس: 8 حصص جماعية شهرياً. تميّز: 8 حصص جماعية + 4 حصص فردية شهرياً. التدريب الفردي: 2,000 ر.س شهرياً ثابتة، حصتان فرديتان + جلسة ممارسة واحدة أسبوعياً مع المرشد الأكاديمي (مشاركة المرشد أخف من المكثّف). التدريب الفردي المكثّف: 12 حصة فردية + 8 جلسات ممارسة مع مرشد أكاديمي شهرياً (5 لقاءات أسبوعياً). تحضير IELTS ضمن التدريب الفردي والمكثّف فقط. ونقدّم دورة تحضير STEP مستقلة، منفصلة عن باقات المجموعات والتدريب الفردي، تفاصيلها وسعرها عند التواصل (${SITE}/guide/step)، بدون ضمان درجة. ولا نقدّم تحضير التوفل.
+- أساس: 8 حصص جماعية شهرياً. تميّز: 8 حصص جماعية + 4 حصص فردية شهرياً. التدريب الفردي: ${fmt(PRICES.fardi)} ر.س شهرياً ثابتة، حصتان فرديتان + جلسة ممارسة واحدة أسبوعياً مع المرشد الأكاديمي (مشاركة المرشد أخف من المكثّف). التدريب الفردي المكثّف: 12 حصة فردية + 8 جلسات ممارسة مع مرشد أكاديمي شهرياً (5 لقاءات أسبوعياً). تحضير IELTS ضمن التدريب الفردي والمكثّف فقط. ونقدّم دورة تحضير STEP مستقلة، منفصلة عن باقات المجموعات والتدريب الفردي، تفاصيلها وسعرها عند التواصل (${SITE}/guide/step)، بدون ضمان درجة. ولا نقدّم تحضير التوفل.
 - المدرّبون: سعوديون، رجالاً ونساءً (مدرّبون ومدرّبات). المتابعة والتواصل ومجتمع الطلاب كلها داخل منصّة طلاقة وتطبيقها.
-- البداية: طلب الانضمام لقائمة الانتظار على ${SITE}/join (نحو 5 دقائق: أسئلة قصيرة عن الهدف والوقت، واختبار مستوى سريع). القروبات (أساس، تميّز): ما فيه أي دفع خلال الطلب ولا لقاء مبدئي، وتدفع لما ينفتح لك مقعد (يوصلك واتساب، وعندك 48 ساعة تأكد فيها مقعدك). التدريب الفردي (الفردي، المكثّف): أول خطوة لقاء مبدئي مع علي الأحمد رسومه 53 ريال شاملة الضريبة ورسوم الدفع، تُدفع بالبطاقة (مدى، فيزا، ماستركارد) أو Apple Pay وتُخصم من أول شهر (${SITE}/meeting). ما عندنا حصة تجريبية مجانية. اختبار تحديد مستوى مجاني (26 سؤالاً تكيّفياً، نحو 10 دقائق): ${SITE}/level-test
-- الاشتراك شهري ويُدفع مقدماً، ويبدأ شهر الاشتراك من تاريخ الدفع أو تاريخ البداية المتفق عليه؛ بدون التزام طويل، والإلغاء بأي وقت يوقف التجديد القادم (التفاصيل: ${SITE}/subscription-policy). دفع الاشتراك الشهري حالياً بالتحويل البنكي، والدفع بالبطاقة قريباً. لا ضمان لمستوى أو درجة IELTS محددة.
+- البداية: طلب الانضمام لقائمة الانتظار على ${SITE}/join (نحو 5 دقائق: أسئلة قصيرة عن الهدف والوقت، واختبار مستوى سريع). القروبات (أساس، تميّز): ما فيه أي دفع خلال الطلب ولا لقاء مبدئي، وتدفع لما ينفتح لك مقعد (يوصلك واتساب، وعندك 48 ساعة تأكد فيها مقعدك). التدريب الفردي (الفردي، المكثّف): أول خطوة لقاء مبدئي مع علي الأحمد رسومه ${PRICES.meeting} ريال، تُدفع بالبطاقة (مدى، فيزا، ماستركارد) أو Apple Pay وتُخصم من أول شهر (${SITE}/meeting). ما عندنا حصة تجريبية مجانية. اختبار تحديد مستوى مجاني (26 سؤالاً تكيّفياً، نحو 10 دقائق): ${SITE}/level-test
+- الاشتراك شهري ويُدفع مقدماً، ويبدأ شهر الاشتراك من تاريخ الدفع أو تاريخ البداية المتفق عليه؛ بدون التزام طويل، والإلغاء بأي وقت يوقف التجديد القادم (التفاصيل: ${SITE}/subscription-policy). الدفع عبر صفحة آمنة من مُيسّر بمدى أو Apple Pay أو البطاقة، والتحويل البنكي خيار ثانٍ عند الحاجة وبنفس السعر. لا ضمان لمستوى أو درجة IELTS محددة.
 - المنشأة: ${LEGAL.nameAr} (${LEGAL.nameEn})، ${LEGAL.crLabelAr} ${LEGAL.cr}، ${LEGAL.addressAr}. التواصل: ${LEGAL.email} · واتساب ${LEGAL.whatsapp}.
 - التطبيقات: تطبيق الآيفون (iOS): https://apps.apple.com/sa/app/fluentia-academy/id6830312311 — الحصص والواجبات وتقدّمك. وتطبيق للماك: ${SITE}/mac/ . والمنصّة تعمل على الويب من أي جهاز: https://app.fluentia.academy
 - المستويات الستة: Pre-A1 أول الكلمات والجمل · A1 التعريف بالنفس وأسئلة بسيطة · A2 مواقف يومية (حجز، طلب، سؤال عن طريق) · B1 الكلام عن العمل والتعبير عن الرأي · B2 اجتماعات ونقاشات بثقة · C1 طلاقة ودقّة في أغلب المواقف.

@@ -8,6 +8,7 @@
  * Facts only from docs/seo/FACTS.md. foundingDate 2021 (confirmed by Ali
  * 2026-11-14), no ratings, no student counts.
  */
+import { PRICES, fmt } from "../../src/content/prices.js";
 import { PRICING } from "../../src/pages/landing-v2/content.js";
 
 export const SITE = "https://fluentia.academy";
@@ -41,7 +42,7 @@ export const ORG_LD = {
   logo: { "@type": "ImageObject", url: `${SITE}/logo.png`, width: 512, height: 512 },
   image: `${SITE}/og/home-v2.png`,
   description:
-    "أكاديمية طلاقة (Fluentia Academy): أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين — حصص مباشرة في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، متابعة يومية، ومنصّة تعلّم من Pre-A1 إلى C1. باقات الحصص المباشرة من 750 إلى 3,000 ريال شهرياً، والانضمام بطلب لقائمة الانتظار.",
+    `أكاديمية طلاقة (Fluentia Academy): أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين — حصص مباشرة في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، متابعة يومية، ومنصّة تعلّم من Pre-A1 إلى C1. باقات الحصص المباشرة من ${PRICES.asas} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً، والانضمام بطلب لقائمة الانتظار.`,
   disambiguatingDescription: DISAMBIGUATION_AR,
   email: EMAIL,
   telephone: `+${WA_NUMBER}`,

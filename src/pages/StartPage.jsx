@@ -6,6 +6,7 @@ import { fireLeadTracking, stripPhone, toLocalPhone, getUTM, buildWAMessage } fr
 import { buildWhatsAppUrl } from '../lib/whatsapp';
 import { trackOpenAILead } from '../lib/openaiPixel';
 import LegalFooter from "../components/LegalFooter";
+import { PRICES } from '../content/prices.js';
 
 /* ═══════════════════════════════════════════════════════════════
    DESIGN TOKENS (shared with future main landing redesign)
@@ -61,7 +62,7 @@ const PACKAGES = [
     id: 'self_study',
     name: 'تعلم ذاتي',
     sub: 'للي يبي يبدأ بنفسه',
-    price: 500,
+    price: PRICES.self_study,
     oldPrice: 700,
     tier: 'self_study',
     accent: T.selfStudy,
@@ -79,7 +80,7 @@ const PACKAGES = [
     id: 'asas',
     name: 'أساس',
     sub: 'للتطوير بوتيرة مريحة',
-    price: 750,
+    price: PRICES.asas,
     oldPrice: 1050,
     tier: 'asas',
     accent: T.asas,
@@ -116,7 +117,7 @@ const PACKAGES = [
     id: 'tamayuz',
     name: 'تميّز',
     sub: 'نتائج مكثفة وسريعة',
-    price: 1500,
+    price: PRICES.tamayuz,
     oldPrice: 2200,
     tier: 'tamayuz',
     accent: T.tamayuz,
@@ -134,7 +135,7 @@ const PACKAGES = [
     id: 'fardi',
     name: 'فردي',
     sub: 'أنت ومدربك فقط',
-    price: 2000,
+    price: PRICES.fardi,
     priceFrom: false,
     priceNote: 'حصتان فرديتان + جلسة ممارسة أسبوعياً',
     tier: 'fardi',
@@ -155,7 +156,7 @@ const PACKAGES = [
     id: 'fardi_intensive',
     name: 'فردي مكثّف',
     sub: 'أسرع تقدّم ممكن',
-    price: 3000,
+    price: PRICES.fardi_intensive,
     priceNote: '12 حصة فردية + 8 جلسات ممارسة شهرياً',
     tier: 'fardi',
     accent: T.fardi,

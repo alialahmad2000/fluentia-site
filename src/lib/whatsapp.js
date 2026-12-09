@@ -1,3 +1,4 @@
+import { PRICES, fmt } from '../content/prices.js';
 const WA_NUMBER = "966558669974";
 const REF_COOKIE_NAME = "flu_ref";
 const COOKIE_DAYS = 30;
@@ -46,10 +47,10 @@ export const WA_MESSAGES = {
   general: "مرحباً، أبي أستفسر عن أكاديمية طلاقة 🌸",
   subscribe: "مرحباً، أبي أشترك في أكاديمية طلاقة 🌸",
   placement: "مرحباً، خلّصت اختبار تحديد المستوى وأبي أعرف خطوتي الجاية 🌸",
-  packageAsas: "مرحباً، أبي أشترك في باقة الأساس (750 ريال) 🌸",
+  packageAsas: `مرحباً، أبي أشترك في باقة الأساس (${fmt(PRICES.asas)} ريال) 🌸`,
   packageTalaqa: "مرحباً، أبي أشترك في باقة الطلاقة (1200 ريال) 🌸",
-  packageTamayuz: "مرحباً، أبي أشترك في باقة التميّز (1500 ريال) 🌸",
-  packageVip: "مرحباً، أبي أشترك في باقة التدريب الفردي (2000 ريال شهرياً) 🌸",
-  packageIntensive: "مرحباً، أبي أشترك في باقة التدريب الفردي المكثّف (3000 ريال) 🌸",
+  packageTamayuz: `مرحباً، أبي أشترك في باقة التميّز (${fmt(PRICES.tamayuz)} ريال) 🌸`,
+  packageVip: `مرحباً، أبي أشترك في باقة التدريب الفردي (${fmt(PRICES.fardi)} ريال شهرياً) 🌸`,
+  packageIntensive: `مرحباً، أبي أشترك في باقة التدريب الفردي المكثّف (${fmt(PRICES.fardi_intensive)} ريال) 🌸`,
   packageSelfLearn: "مرحباً، أبي أشترك في باقة التعلم الذاتي (500 ريال) 🌸",
 };

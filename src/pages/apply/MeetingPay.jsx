@@ -125,12 +125,13 @@ function PayForm({ view, token, onView, x }) {
   return (
     <form className="jm-form" onSubmit={submit} noValidate>
       <ol className="jm-steps" aria-label="الخطوات">
-        <li><strong>1</strong><span>{x('حوّل', 'حوّلي')} {fee} ريال على الحساب.</span></li>
+        <li><strong>1</strong><span>{x('ادفع', 'ادفعي')} {fee} ريال بمدى أو Apple Pay أو البطاقة، أو {x('حوّل', 'حوّلي')} على الحساب.</span></li>
         <li><strong>2</strong><span>{x('ارفع', 'ارفعي')} الإيصال {x('واكتب', 'واكتبي')} إيميلك.</span></li>
-        <li><strong>3</strong><span>نرسل لك موعد اللقاء على الإيميل والواتساب.</span></li>
+        <li><strong>3</strong><span>نراجع طلبك، ويرسل لك د. علي موعد اللقاء على الإيميل والواتساب.</span></li>
       </ol>
 
-      <h2 className="jm-h2">بيانات التحويل</h2>
+      <h2 className="jm-h2">بيانات التحويل البنكي</h2>
+      <p className="ja-note">{x('تقدر', 'تقدرين')} الدفع بمدى أو Apple Pay أو البطاقة من <a href="/meeting#pay">صفحة اللقاء الآمنة</a>. التحويل البنكي خيار ثانٍ بنفس المبلغ.</p>
       {(bk.iban || bk.account_name) ? (
         <div className="ja-bank">
           {bk.account_name && <CopyRow label="اسم الحساب" value={bk.account_name} ltr={false} />}

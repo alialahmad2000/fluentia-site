@@ -1,3 +1,4 @@
+import { PRICES, fmt } from "./prices.js";
 /**
  * Copy + helpers for /waves (دفعات ديسمبر) and /executive (برنامج التنفيذيين) — Sprint 100K P5, 2026-12-09.
  * Rules: facts only (no testimonials, no urgency, no refund talk), Western numerals, brand «طلاقة».
@@ -10,8 +11,8 @@ export const SPRINT_ENDPOINT =
 
 export const CLASS_TIME_AR = 'بعد الساعة 8 مساءً';
 export const WAVE_PACKAGES = [
-  { id: 'asas', name: 'أساس', price: 750, note: 'شهرياً' },
-  { id: 'tamayuz', name: 'تميّز', price: 1500, note: 'شهرياً' },
+  { id: 'asas', name: 'أساس', price: PRICES.asas, note: 'شهرياً' },
+  { id: 'tamayuz', name: 'تميّز', price: PRICES.tamayuz, note: 'شهرياً' },
 ];
 export const FALLBACK_WAVES = [
   { date: '2026-12-14', label_ar: 'الدفعة الأولى' },
@@ -49,7 +50,7 @@ export const WAVES_FAQ = [
   { q: 'متى تكون الحصص؟', a: 'الحصص بعد الساعة 8 مساءً. موعد القروب بالتحديد نرسله لك بعد قبول مقعدك.' },
   { q: 'من أين أعرف مستواي قبل الاشتراك؟', a: 'اختبار المستوى مجاني وقصير، ونتيجته تحدد القروب الأنسب لك. تجده في صفحة اختبار المستوى.' },
   { q: 'هل أرى عدد المقاعد الحقيقي؟', a: 'نعم. الرقم في الصفحة يُقرأ مباشرة من نظام الحجز عند فتحها، ويحسب المقاعد المحجوزة والمدفوعة.' },
-  { q: 'ما الفرق بين أساس وتميّز؟', a: 'أساس 750 ريال شهرياً، وتميّز 1,500 ريال شهرياً. التفاصيل الكاملة للباقتين في صفحة الباقات، ونشرحها لك أيضاً بعد تقديم الطلب.' },
+  { q: 'ما الفرق بين أساس وتميّز؟', a: `أساس ${PRICES.asas} ريال شهرياً، وتميّز ${fmt(PRICES.tamayuz)} ريال شهرياً. التفاصيل الكاملة للباقتين في صفحة الباقات، ونشرحها لك أيضاً بعد تقديم الطلب.` },
 ];
 
 export const EXEC_PRICE_SAR = 7000;

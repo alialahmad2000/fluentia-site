@@ -15,6 +15,7 @@ import FinalCTASection from "./landing-v2/FinalCTASection";
 import LandingFooter from "./landing-v2/LandingFooter";
 import LeadFormModal from "./landing-v2/LeadFormModal";
 import { Helmet } from "react-helmet-async";
+import { PRICES } from "../content/prices.js";
 
 /**
  * LandingV2 — Modern Cinematic landing page (COMPLETE).
@@ -27,7 +28,7 @@ export default function LandingV2() {
         <title>أكاديمية طلاقة | تعلَّم الإنجليزي مع مدربين ومدربات سعوديين محترفين</title>
         <meta
           name="description"
-          content="أكاديمية طلاقة — دورات إنجليزي أونلاين بمجموعات صغيرة (7 طلاب) مع مدربين ومدربات سعوديين. متابعة يومية، حصص فردية، تقنيات ذكاء اصطناعي. الحصص المباشرة من 750 ريال شهرياً."
+          content={`أكاديمية طلاقة — دورات إنجليزي أونلاين بمجموعات صغيرة (7 طلاب) مع مدربين ومدربات سعوديين. متابعة يومية، حصص فردية، تقنيات ذكاء اصطناعي. الحصص المباشرة من ${PRICES.asas} ريال شهرياً.`}
         />
         <link rel="canonical" href="https://fluentia.academy/" />
         <meta property="og:type" content="website" />
@@ -35,7 +36,7 @@ export default function LandingV2() {
         <meta property="og:title" content="أكاديمية طلاقة | تعلَّم الإنجليزي بثقة" />
         <meta
           property="og:description"
-          content="دورات إنجليزي أونلاين بمجموعات صغيرة مع مدربين ومدربات سعوديين محترفين. متابعة يومية. حصص فردية. الحصص المباشرة من 750 ريال شهرياً."
+          content={`دورات إنجليزي أونلاين بمجموعات صغيرة مع مدربين ومدربات سعوديين محترفين. متابعة يومية. حصص فردية. الحصص المباشرة من ${PRICES.asas} ريال شهرياً.`}
         />
         <meta name="twitter:url" content="https://fluentia.academy/" />
         <meta name="twitter:title" content="أكاديمية طلاقة | تعلَّم الإنجليزي بثقة" />

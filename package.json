@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --config vite.ssr.config.js && node scripts/prerender-meta.mjs && node scripts/build-guide.mjs && node scripts/build-sitemaps.mjs",
+    "build": "node scripts/sync-prices.mjs && vite build && vite build --config vite.ssr.config.js && node scripts/prerender-meta.mjs && node scripts/build-guide.mjs && node scripts/build-sitemaps.mjs",
+    "prices": "node scripts/sync-prices.mjs",
     "guide": "node scripts/build-guide.mjs",
     "seo:lastmod": "node scripts/seo/lastmod.mjs",
     "seo:indexnow": "node scripts/seo/indexnow.mjs",
