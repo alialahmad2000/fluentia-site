@@ -1,0 +1,35 @@
+/* /waves and /executive (Sprint 100K P5). Builds on .ja/.jx from apply.css. Flat: 1px borders, no shadow, no gradient, no blur. */
+.jw-waves { display: grid; gap: 14px; }
+@media (min-width: 900px) { .jw-waves { grid-template-columns: 1fr 1fr; } }
+.jw-wave { padding: 22px 20px; background: var(--ja-card); border: 1px solid var(--ja-line); border-radius: var(--ja-radius); display: grid; gap: 6px; align-content: start; }
+.jw-wave-k { margin: 0; color: var(--ja-sky-soft); font-weight: 700; }
+.jw-wave-d { margin: 0; font-family: "Kufam", "Tajawal", sans-serif; font-weight: 800; font-size: clamp(22px, 4.6vw, 28px); line-height: 1.4; }
+.jw-wave-t { margin: 0 0 8px; color: var(--ja-muted); }
+.jw-pk { display: grid; gap: 10px; }
+.jw-pk-row { display: grid; gap: 8px; padding: 14px 16px; background: var(--ja-bg); border: 1px solid var(--ja-line); border-radius: 12px; }
+.jw-pk-row strong { font-size: 18px; margin-inline-end: 10px; }
+.jw-price { color: var(--ja-muted); }
+.jw-seats { font-size: 16px; }
+.jw-seats strong { font-size: 22px; margin-inline: 4px; color: var(--ja-sky-soft); }
+.jw-muted { color: var(--ja-muted); }
+.jw-btn { width: 100%; justify-content: center; min-height: 48px; }
+.jw-ghost { background: transparent; border: 1px solid var(--ja-line-strong); color: var(--ja-text); }
+.je-hero-cta { margin: 24px 0 0; }
+.je-inc { grid-template-columns: 1fr; }
+.je-inc span:last-child { color: var(--ja-muted); }
+.je-pts { margin: 6px 0 0; padding-inline-start: 18px; display: grid; gap: 6px; color: var(--ja-muted); }
+.je-teams { display: grid; gap: 14px; justify-items: start; padding: 28px 24px; background: var(--ja-card); border: 1px solid var(--ja-sky); border-radius: var(--ja-radius); }
+.je-teams .jx-h2 { margin-bottom: 0; }
+.je-teams p { margin: 0; max-width: 60ch; }
+.je-contact { justify-items: stretch; }
+.je-form { display: grid; gap: 14px; width: 100%; max-width: 520px; }
+.je-kind { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.je-kind button { min-height: 48px; border: 1px solid var(--ja-line-strong); border-radius: 12px; background: transparent; color: var(--ja-text); font: inherit; font-weight: 600; cursor: pointer; }
+.je-kind button.is-on { border-color: var(--ja-sky); background: var(--ja-raise); color: var(--ja-sky-soft); }
+.je-f { display: grid; gap: 6px; font-weight: 600; }
+.je-f .ja-input { font-weight: 400; }
+.je-hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.je-small { margin: 0; color: var(--ja-muted); font-size: 14px; }
+.je-done { padding: 20px; border: 1px solid var(--ja-sky); border-radius: var(--ja-radius); background: var(--ja-bg); }
+.je-done h3 { margin: 0 0 6px; }
+.je-done p { margin: 0; }

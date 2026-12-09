@@ -21,6 +21,8 @@ const CareersInvitePage = lazy(() => import('./pages/careers/CareersInvitePage')
 const MeetingConfirmPage = lazy(() => import('./pages/meeting/MeetingConfirmPage'));
 const RequestReceivedPage = lazy(() => import('./pages/meeting/RequestReceivedPage'));
 const MeetingExplainer = lazy(() => import('./pages/meeting/MeetingExplainer'));
+const WavesPage = lazy(() => import('./pages/sprint/WavesPage'));
+const ExecutivePage = lazy(() => import('./pages/executive/ExecutivePage'));
 const InvitePage = lazy(() => import('./pages/invite/InvitePage'));
 const PrivatePage = lazy(() => import('./pages/private/PrivatePage'));
 const StoriesPage = lazy(() => import('./pages/stories/StoriesPage'));
@@ -1317,6 +1319,9 @@ function AppRoutes(){
       <Route path="/booking" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />
       <Route path="/booking/:rest" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />
       {/* 2026-12-06: /meeting explains the private lane's initial meeting (prerendered, indexable). /meeting/* and /meetings keep the note. */}
+      {/* 2026-12-09 (Sprint 100K P5): December waves with live seats, and the executive/Teams program + contact form. Prerendered, indexable. */}
+      <Route path="/waves" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#060914'}} />}><WavesPage /></Suspense>} />
+      <Route path="/executive" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#060914'}} />}><ExecutivePage /></Suspense>} />
       <Route path="/meeting" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#060914'}} />}><MeetingExplainer /></Suspense>} />
       <Route path="/meeting/:rest" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />
       <Route path="/meetings" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />

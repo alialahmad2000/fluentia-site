@@ -15,7 +15,7 @@ export const ENDPOINT =
 
 export const TOKEN_KEY = 'fl_join_token';
 const TOKEN_RE = /^[A-Za-z0-9_-]{16,128}$/;
-const URL_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'ttclid', 'fbclid', 'gclid'];
+const URL_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'ttclid', 'fbclid', 'gclid', 'wave'];
 
 export function readToken() {
   try {
