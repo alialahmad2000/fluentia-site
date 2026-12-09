@@ -9,7 +9,7 @@ crumb: IELTS خصوصي أونلاين
 summary: التحضير لـ IELTS داخل برنامجي التدريب الفردي فقط في طلاقة: السعر، وما يشمله، ولمن يناسب، وما لا نقدّمه.
 datePublished: 2026-12-08
 dateModified: 2026-12-09
-related: ielts, private-training, cefr-levels, step, private-english-teacher-online, english-course-prices-saudi
+related: ielts, ielts-test-fee-saudi, ielts-academic-vs-general, scholarship-english-requirements, private-training, cefr-levels, step, private-english-teacher-online, english-course-prices-saudi
 cta: private
 howto: false
 lang: ar

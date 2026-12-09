@@ -14,6 +14,12 @@ Pages that cite these sources:
 - `content/guide/fluentia-vs-british-council.md` (Phase C1)
 - `content/guide/fluentia-vs-wall-street-english.md` (Phase C1)
 - `content/guide/fluentia-vs-yalla-english.md` (Phase C1)
+- `content/guide/scholarship-english-requirements.md` (Phase C2)
+- `content/guide/ielts-requirements-saudi-universities.md` (Phase C2)
+- `content/guide/ielts-for-nurses-health-saudi.md` (Phase C2)
+- `content/guide/ielts-test-fee-saudi.md` (Phase C2)
+- `content/guide/ielts-academic-vs-general.md` (Phase C2)
+- `content/guide/free-english-courses-saudi.md` (Phase C2)
 
 ## Phase A (corrections), checked 2026-12-09
 
@@ -183,3 +189,173 @@ Note on Cambly: the group page does not give the lesson length next to the SAR 1
 | Not on our pages, logged only to correct the Phase A note: a first lesson of 25 or 50 minutes | same | 2026-12-09 | "book a 25- or 50-minute trial lesson in the virtual classroom" |
 
 Correction to the Phase A note above: the same page, re-read for C1, does mention 25 minutes ("book a 25- or 50-minute trial lesson"). No Preply lesson length or price per hour appears on our pages, because the price is set by each tutor.
+
+## Phase C2 (content batch 2), checked 2026-12-09
+
+Pages: `scholarship-english-requirements`, `ielts-requirements-saudi-universities`, `ielts-for-nurses-health-saudi`, `ielts-test-fee-saudi`, `ielts-academic-vs-general`, `free-english-courses-saudi`. The hub `ielts` only gained links to these pages and no new external figure. Fluentia's own numbers on these pages (2,000 and 3,000 SAR, the 50 SAR first meeting, the level test, /verbs, /work-english) come from `docs/seo/FACTS.md`, not from this file.
+
+Most of these sources are official: the Ministry of Education, the Ministry of Health, the universities, the nursing regulators, ielts.org and the two IELTS test providers in Saudi Arabia (IDP and the British Council). One source is third-party, and the page labels it that way: the British Council's list of organisations that accept IELTS, used for the Ministry of Health row.
+
+### Ministry of Education: King Salman scholarship program (برنامج خادم الحرمين الشريفين للابتعاث)
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| From 2025-2026, a scholarship for the preparatory year before a bachelor's needs IELTS 5.5 or equivalent and a secondary-school average of at least 90% | https://sites.moe.gov.sa/scholarship-program/conditions/ | 2026-12-09 | «شروط إضافية يتم تطبيقها ابتداءً من العام الأكاديمي (2025-2026)» … «لدراسة السنة التحضيرية» … «ألا يقل المعدل التراكمي العام في الثانوية العامة عن %90» … «ألا تقل درجة اختبار اللغة (آيلتس) عن 5.5 أو ما يعادلها» |
+| China: IELTS 4.5 or equivalent, for a bachelor's with language-only conditional admission, and for a master's | same | 2026-12-09 | «للمتقدمين للدراسة في الصين» … «يتم تطبيق الشروط التالية على المتقدمين الحاصلين على قبول مشروط باللغة فقط» … «ألا تقل درجة اختبار اللغة (آيلتس) عن 4.5 أو ما يعادلها» |
+| Germany: A2 in a German language test | same | 2026-12-09 | «الحصول على (A2) في اختبار الكفاءة اللغوية للغة الألمانية» |
+| Final unconditional admission, except that in non-English-speaking countries admission may be conditional on studying the country's language | same | 2026-12-09 | «أن يكون القبول نهائياً غير مشروط» … «إلا إذا كانت الدولة غير ناطقة باللغة الإنجليزية فيمكن أن يكون القبول مشروطاً بدراسة لغة الدولة» |
+| Top 30 institutions (الرواد), top 200 (إمداد), top 200 for the doctorate (البحث والتطوير) | same | 2026-12-09 | «أن يكون القبول من أفضل 30 مؤسسة تعليمية حسب قائمة البرنامج» … «أن يكون القبول في أفضل 200 مؤسسة تعليمية» … «أن يكون القبول لدرجة الدكتوراه من أفضل 200 مؤسسة تعليمية» |
+| The scholarship does not include an English language year in countries that teach in English | same | 2026-12-09 | «هل يشمل الابتعاث دراسة سنة لغة انجليزية للدول التي دراستها باللغة بالإنجليزية» … «لا؛ لا يشمل ذلك» |
+| Four tracks: الرواد، البحث والتطوير، إمداد، واعد; the site is under update | https://sites.moe.gov.sa/scholarship-program/ | 2026-12-09 | «يشتمل برنامج خادم الحرمين الشريفين للابتعاث على ٤ مسارات» and «الموقع تحت التحديث» |
+| Health track: bachelor's in medicine 5.5 IELTS or 46 TOEFL iBT | https://moe.gov.sa/ar/education/study-abroad/scholarship | 2026-12-09 | «الحصول على (5.5) في (IELTS)، أو (46) في اختبار (TOFEL IBT)» (the page spells TOEFL as "TOFEL" here) |
+| Nursing master's: 5.5 IELTS or 46 TOEFL iBT, clinical programs only | same | 2026-12-09 | «الحصول على (5.5) في (IELTS) أو (46) في اختبار (TOEFL IBT)» … «أن تكون دراسة الماجستير في البرامج الإكلينيكية فقط» |
+| Medical and dental fellowships: 6 IELTS or the TOEFL equivalent, or B2 for European countries, French C2, German B2 | same | 2026-12-09 | «الحصول على درجة لا تقل عن (6) في اختبار (IELTS)، أو ما يعادلها في (TOEFL)، أو ما يعادلها (B2) للدول الأوروبية، ودرجة الفرنسي (C2)، والألماني (B2)» |
+| Health track: direct unconditional admission, not conditional on a language or a course | same | 2026-12-09 | «القبول المباشر غير المشروط بلغة أو دورة» |
+| Nursing track countries: USA, Canada, UK, Ireland, New Zealand, Australia, France; application start written as 15 August 2021 | same | 2026-12-09 | «مسار التخصصات الصحية (التمريض) بداية التقديم 15_08_2021م» and «الدول أمريكا - كندا - بريطانيا - ايرلندا - نيوزلندا - استراليا - فرنسا» |
+| Applications through Safeer 2, open all year | same | 2026-12-09 | «التقديم على هذه التخصصات إلكتروني، وذلك على الرابط الموحد» … «وهو متاح طوال العام» |
+| Excellence track 2025-2026: direct unconditional admission in the listed specialties and institutions | same | 2026-12-09 | «مسار التميز للابتعاث للعام الأكاديمي 2025-2026» and «الحصول على قبول مباشر غير مشروط في إحدى التخصصات، والمؤسسات التعليمية المحددة» |
+
+Notes on the Ministry of Education:
+- The nursing section is dated 2021 while the FAQ says applications are open all year. Both pages say to check the ministry's page at the time of applying, and NEEDS-ALI #95 records it.
+- The program site says it is under update («الموقع تحت التحديث»), so a page may change without notice.
+
+### Ministry of Health: external scholarship plan 2025, phase 2 (PDF)
+
+The PDF's Arabic text layer extracts with letter errors (for example «األطباء» for «الأطباء» and «شـرة» for «شرط»). The quotes below are the text layer exactly as extracted, which the check script matches. The reading of the rendered page is given in brackets.
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| The plan is the 2025 external scholarship plan, phase 2 | https://www.moh.gov.sa/Documents/15-7-2025.pdf | 2026-12-09 | «خطة االبتعاث الخارجي ( 2025المرحلة الثانية)» [خطة الابتعاث الخارجي 2025 (المرحلة الثانية)] |
+| IELTS 5 or the TOEFL iBT equivalent | same | 2026-12-09 | «حاصـال علـى درجـة ( )5فـي اختبـار ( )IELTSأو مـا يعادلهـا» [حاصلاً على درجة (5) في اختبار (IELTS) أو ما يعادلها] |
+| The language certificate must not be more than two years older than the application date | same | 2026-12-09 | «TOEFL - IBTعلى أال يتجاوز تاريخ شهادة تحديـد مسـتو اللغـة اإلنجليزيـة سنتين من تاريخ تقديم الطلب» [على ألا يتجاوز تاريخ شهادة تحديد مستوى اللغة الإنجليزية سنتين من تاريخ تقديم الطلب] |
+| Exemption for applicants with an admission that is not conditional on studying English | same | 2026-12-09 | «يسـتثنى مـن شـرة اللغـة الحاصـلون عل ـى قبـول غيـر مشـروة بدراسـة اللغ ـة» [يستثنى من شرط اللغة الحاصلون على قبول غير مشروط بدراسة اللغة] and «أن يكون القبول الدراسي للبرنامج (غيـر مشروة) بدراسة اللغة اإلنجليزية» [أن يكون القبول الدراسي للبرنامج (غير مشروط) بدراسة اللغة الإنجليزية] |
+| At least one year in government service, doctors excepted | same | 2026-12-09 | «أمضى سنة على األقذ في الخدمة الحكوميـة عنـد تقـديم طلب االبتعاث ويستثنى من ذلك فئة األطباء» [أمضى سنة على الأقل في الخدمة الحكومية عند تقديم طلب الابتعاث ويستثنى من ذلك فئة الأطباء] |
+| The plan covers English-speaking countries only | same | 2026-12-09 | «يقتصر على الدول الناطقة باللغة االنجليزية» [يقتصر على الدول الناطقة باللغة الانجليزية] |
+| Candidates under the health jobs regulations need a valid SCFHS professional registration and classification card | same | 2026-12-09 | «المشمولين بالئحة الوظـائت الصـحية بطاقـة تسـجيذ» … «وتصنيت مهني سارية المفعول من الهيئة السـعودية للتخصصـات الصـحية» [المشمولين بلائحة الوظائف الصحية بطاقة تسجيل وتصنيف مهني سارية المفعول من الهيئة السعودية للتخصصات الصحية], and in the document list «صورة سارية المفعول من سجذ التصنيت والتسجيذ المهني الصادر من هيئـة التخصصات الصحية للممارسين الصحيين» [صورة سارية المفعول من سجل التصنيف والتسجيل المهني الصادر من هيئة التخصصات الصحية للممارسين الصحيين] |
+
+### British Council recognising-organisations list (third-party, labelled «مصدر من طرف ثالث» on the page)
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| Ministry of Health, Riyadh: minimum 5.0 IELTS Academic and 5.0 IELTS General Training | https://takeielts.britishcouncil.org/ministry-health-saudi-arabia | 2026-12-09 | "Ministry of Health, Saudi Arabia" … "Location Riyadh, Saudi Arabia" … "IELTS academic minimum score: 5.00 IELTS general minimum score: 5.00" (read in a headless browser) |
+
+### Nursing regulators
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| UK (NMC): IELTS Academic, at least 7 in reading, listening and speaking and 6.5 in writing | https://www.nmc.org.uk/registration/joining-the-register/english-language-requirements/accepted-english-language-tests/ielts-academic/ | 2026-12-09 | "At least 7 for reading, listening, and speaking At least 6.5 for writing" |
+| NMC: paper or computer at a test centre; IELTS Academic UKVI accepted | same | 2026-12-09 | "We accept both the paper-based and computer-based IELTS Academic test delivered at a test centre." and "We accept IELTS Academic UKVI tests" |
+| NMC: no IELTS Online and no One Skill Retake | same | 2026-12-09 | "We also do not accept IELTS Online." and "We do not accept the IELTS One Skill Retake test." |
+| NMC: scores can be combined from two sittings, under conditions | same | 2026-12-09 | "You can combine scores across two IELTS test sittings" |
+| Ireland (NMBI): 7.0 overall, 7.0 in any three components and 6.5 in one | https://www.nmbi.ie/Registration/Qualified-outside-the-EU/Application-Process/English-Language-Requirements | 2026-12-09 | "Overall IELTS score of 7.0 with a minimum of 7.0 in any three components and 6.5 in any one component." |
+| NMBI: IELTS Academic, IELTS Academic for UKVI or OET; results under two years old; no One Skill Retake | same | 2026-12-09 | "NMBI accepts International English Language Testing System (IELTS) Academic Test, IELTS Academic Test for UKVI, and the Occupational English Language Test (OET)" … "We only accept IELTS/OET test results that are less than two years old." … "We do not accept IELTS One Skill Retake" |
+| New Zealand (NCNZ): IELTS Academic 7 in reading, listening and speaking, 6.5 in writing | https://www.nursingcouncil.org.nz/IQN/iqn/h5.aspx | 2026-12-09 | "For IELTS Academic, you must achieve a minimum score of 7 for reading, listening, and speaking; and a minimum score of 6.5 for writing." |
+| NCNZ: no online computer-based tests; a computer test inside an approved test centre is accepted | same | 2026-12-09 | "does not currently accept online computer-based tests. However, computer-based tests administered in an approved testing centre are accepted" |
+| Australia (Ahpra and the Nursing and Midwifery Board): for tests from 23 April 2026, IELTS Academic 7 overall, 7 in listening, reading and speaking, 6.5 in writing; paper or computer at a test centre only | https://www.ahpra.gov.au/Registration/Registration-Standards/English-language-skills/Accepted-English-language-tests.aspx | 2026-12-09 | "Table 2 Minimum test scores for tests taken on or after 23 April 2026." … "IELTS Academic (Academic paper and computer at test centre only) Overall: 7 Listening: 7 Reading: 7 Writing: 6.5 Speaking: 7" (read in a headless browser) |
+| Ahpra: up to two sittings in 12 months, under conditions | same | 2026-12-09 | "Test results accepted from one test sitting, or a maximum of two test sittings in a 12-month period only if" |
+
+### ielts.org (the official IELTS site)
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| Listening and Speaking are the same in both types; Reading and Writing differ | https://ielts.org/take-a-test/test-types | 2026-12-09 | "In both the General Training and the Academic tests, the Speaking and Listening sections are the same. However, the Reading and Writing sections of these tests differ." |
+| IELTS Academic is for undergraduate or postgraduate study and for professional registration, e.g. doctors and nurses | https://ielts.org/take-a-test/test-types/ielts-academic-test | 2026-12-09 | "Choose the IELTS Academic test if you wish to study at undergraduate or postgraduate levels, or if you are seeking professional registration, e.g. doctors and nurses." |
+| Listening takes about 30 minutes | same | 2026-12-09 | "Listening Time allowed: Approximately 30 minutes" |
+| General Training is for migration to an English-speaking country (e.g. Australia, Canada, New Zealand, UK) and for training or study below degree level | https://ielts.org/take-a-test/test-types/ielts-general-training-test | 2026-12-09 | "Choose this if you wish to migrate to an English-speaking country, (e.g. Australia, Canada, New Zealand, UK) or if you wish to train or study at below degree level." |
+| From mid-2026 IELTS is no longer offered on paper; all tests on computer, with Writing on Paper in selected markets; timing varies by market (announced 5 March 2026) | https://ielts.org/news-and-insights/updates-to-ielts-test-delivery | 2026-12-09 | "from mid-2026, we will no longer offer IELTS as a paper-based test. All IELTS tests will be delivered on computer. Exact timelines will vary by market." and "In selected markets, we will introduce 'Writing on Paper'" |
+| Earlier paper-based results stay valid until the end of the recommended two-year period | same | 2026-12-09 | "All current paper-based test results are not affected and will remain valid until the end of the recommended two-year period." |
+| IELTS for UKVI will be digital only | same | 2026-12-09 | "for UK Visas & Immigration purposes will only be available in the fully digital format" |
+
+### IDP IELTS Saudi Arabia (re-read for C2)
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| Academic or General Training at a test centre, writing on computer: 1,705 SAR | https://ielts.idp.com/saudiarabia/test-dates/en-gb | 2026-12-09 | "IELTS Academic & IELTS General Training – at the test centre (Writing on computer) 1,705 SAR" |
+| Writing on paper: 1,875 SAR | same | 2026-12-09 | "IELTS Academic & IELTS General Training – at the test centre (Writing on paper) 1,875 SAR" |
+| One Skill Retake: 1,075 SAR (computer) and 1,180 SAR (paper) | same | 2026-12-09 | "IELTS OSR – at the test centre (Writing on computer) 1,075 SAR" and "IELTS OSR – at the test centre (Writing on paper) 1,180 SAR" |
+| IELTS for UKVI: 1,815 SAR; UKVI One Skill Retake: 1,145 SAR | same | 2026-12-09 | "IELTS for UKVI Academic & IELTS for UKVI General Training – at the test centre 1,815 SAR" and "IELTS for UKVI Academic & IELTS for UKVI General Training – OSR 1,145 SAR" |
+| IELTS Life Skills: 897 SAR | same | 2026-12-09 | "IELTS Life Skills Test 897 SAR" |
+| Updated fees are on the test centre pages | same | 2026-12-09 | "For updated fees and pricing, please visit the dedicated test centres pages" |
+| Computer results in 1 to 5 days | same | 2026-12-09 | "You will get your IELTS on computer test results in 1 to 5 days after the test day." |
+| A valid passport or national ID, and the same document on test day | same | 2026-12-09 | "To register for your IELTS test, you need a valid passport or national ID, and you must bring the same document on test day." |
+| Test centres in cities including Riyadh, Jeddah, Dammam, Makkah, Madinah and Tabuk (no count on our page) | same | 2026-12-09 | "including cities like Riyadh, Jeddah, Dammam, Makkah, Madinah, and Tabuk" |
+| Academic Reading: 3 long texts from books, journals, magazines and newspapers, on topics met in undergraduate or postgraduate study or professional registration | https://ielts.idp.com/saudiarabia/about/which-test-do-i-take/academic/en-gb | 2026-12-09 | "The Academic Reading test is made up of 3 long texts which are taken from current books, journals, magazines and newspapers." |
+| Speaking: 11 to 14 minutes, face to face with an examiner | same | 2026-12-09 | "The Speaking test takes between 11 and 14 minutes" … "face-to-face with an IELTS-certified examiner" |
+| A band for each skill and an overall band that is the average of the four, rounded to the nearest half band | same | 2026-12-09 | "The overall band score is the average of the four section band scores rounded to the nearest half band." |
+| IELTS for UKVI is the same test; the difference is Home Office approval for work, study and migration, and a slightly different test report form | same | 2026-12-09 | "IELTS and IELTS for UKVI are exactly the same test in terms of format, content, scoring and level of difficulty. The only difference is an IELTS for UKVI test is approved by the UK Home Office for work, study and migration purposes." … "will be a little different to show that you have taken an IELTS for UKVI test at an approved IELTS test centre" |
+| General Training: Listening and Speaking the same as Academic, Reading and Writing differ | https://ielts.idp.com/saudiarabia/about/which-test-do-i-take/general-training/en-gb | 2026-12-09 | "While the Listening and Speaking parts of the IELTS General Training test are the same as the IELTS Academic test, the Reading and Writing parts differ." |
+| General Training Reading: 3 sections and 40 questions, from texts such as advertisements, timetables and company handbooks | same | 2026-12-09 | "The General Training Reading test consists of three sections and 40 questions." … "notices, advertisements, company handbooks and guidelines" … "These might be notices, advertisements or timetables." |
+| General Training Writing: Task 1 a letter to request information or explain a situation; Task 2 an essay in response to a point of view, argument or problem | same | 2026-12-09 | "you will need to write a letter to request information or explain a situation" and "You will be asked to write an essay in response to a point of view, argument or problem." |
+| General Training is accepted for migration by Australia, Canada, New Zealand and the UK | same | 2026-12-09 | "It is accepted for migration by the governments of Australia, Canada, New Zealand and the UK." |
+| Academic Writing: Task 1 describes a graph, table, chart or diagram in at least 150 words; Task 2 is an essay | https://ielts.idp.com/saudiarabia/prepare/article-academic-writing-free-practice-questions/en-gb | 2026-12-09 | "You will be presented with a graph, table, chart or diagram and asked to describe, summarise or explain the information in your own words." … "You will need to write a minimum of 150 words" … "In Task 2 of the Academic Writing test, you are asked to write an essay" |
+
+Notes on IDP:
+- The same page says "IDP Education has 31 IELTS test centres across Saudi Arabia", but its test-centre finder, lower on the page, says "Showing 27 test centres in Saudi Arabia". Our pages name the cities and give no count (NEEDS-ALI #93).
+- The page shows a promotion code ("150 SAR off IELTS registration fee"). We left it off the site because it expires and is not a fee.
+
+### British Council Saudi Arabia: IELTS (re-read for C2)
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| Academic or General Training on computer: 1,705 SAR | https://saudiarabia.britishcouncil.org/en/exam/ielts/book-test | 2026-12-09 | "IELTS on Computer - Academic and General Training SAR 1,705" |
+| IELTS for UKVI on computer, Academic and General Training: 1,815 SAR | same | 2026-12-09 | "IELTS for UK Visas and Immigration on computer (Academic and General Training) SAR 1,815" |
+| One Skill Retake 1,075 SAR on the booking page; UKVI One Skill Retake 1,145 SAR; IELTS for UKVI Life Skills (A1 and B1) 933 SAR | same | 2026-12-09 | "One Skill Retake SAR 1075" … "One Skill Retake for UKVI SAR 1145" … "IELTS for UKVI Life Skills (A1 and B1) SAR 933" |
+| Included in the fee: IELTS Ready Premium with 40 practice tests and free lessons, and five extra Test Report Forms sent free | same | 2026-12-09 | "Exclusive, free access to our IELTS Ready Premium which includes 40 free practice test and free lessons" and "Five extra Test Report Forms for free that we send free of charge to institutions you're applying to" |
+| One Skill Retake 1,099 SAR on the One Skill Retake page | https://saudiarabia.britishcouncil.org/en/exam/ielts/one-skill-retake | 2026-12-09 | "Price: SAR 1099" |
+| One skill, once per original test, within 60 days; the other scores stay the same | same | 2026-12-09 | "You can only retake one skill once per original test, and you must sit the One Skill Retake within 60 days of your original test." and "There will be no change to your other scores from your original test." |
+| 17 official test centre locations; computer tests at centres in Riyadh, Jeddah and Dammam | https://saudiarabia.britishcouncil.org/en/exam/ielts/dates-fees-locations | 2026-12-09 | "our 17 official IELTS test centre locations across Saudi Arabia" and "You can choose to take your IELTS test on computer at our test centres in Riyadh, Jeddah and Dammam." |
+| No IELTS for UKVI on paper in Saudi Arabia; UKVI on computer results within 1 to 5 days | same | 2026-12-09 | "The British Council no longer offer IELTS for UKVI on Paper in Saudi Arabia." and "IELTS for UKVI on Computer offers results within 1-5 days" |
+
+Note on the British Council: its booking page says 1,075 SAR for One Skill Retake and its One Skill Retake page says 1,099 SAR. Our page shows both and says the amount is confirmed at booking (NEEDS-ALI #92). The booking page lists no separate price for Writing on Paper, so our table says so.
+
+### King Saud University (جامعة الملك سعود)
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| Civil engineering master's: IELTS Academic 5.0 or equivalent; an exemption for an English-medium degree from a country where English is official; page updated 1 December 2026 | https://engineering.ksu.edu.sa/en/node/6643 | 2026-12-09 | "Applicants must achieve a minimum score of 5.0 on the IELTS Academic test or its equivalent." … "if they earned their qualifying degree through English-medium instruction in a country where English is an official language" … "Last updated on : December 1, 2026" |
+| Computer science PhD: IELTS 5.5 or equivalent (TOEFL iBT, TOEFL PBT, STEP); page updated 15 September 2024 | https://cs.ksu.edu.sa/en/phd-program | 2026-12-09 | "The applicant must have a score of at least (5.5) in the IELTS test or its equivalent (TOFEL iBT, TOFEL PBT, STEP)." … "Last updated on : September 15, 2024" |
+| Applied linguistics master's: overall 6.5 IELTS Academic and 5.5 in writing | https://graduatestudies.ksu.edu.sa/en/node/869 | 2026-12-09 | "Master of College of Humanities and Social Sciences in Applied Linguistics" … "An overall band score of at least 6.5 in the IELTS Academic test or equivalent in the TOEFL IBT test. A score of at least 5.5 in the writing section of the Academic IELTS test" |
+| Applied linguistics PhD: overall 7 IELTS Academic and 6 in writing | same | 2026-12-09 | "PhD in Applied Linguistics" … "An overall band score of at least 7 in the Academic IELTS test or equivalent in the TOEFL-IBT test. A score of at least 6 in the Academic IELTS test (writing section)" |
+| Comparative literature master's: 6 IELTS Academic or equivalent, STEP not accepted; page updated 12 January 2023 | same | 2026-12-09 | "Master of College of Humanities and Social Sciences in Comparative Literature" … "A score of at least 6 in the IELTS-Academic test or equivalent; STEP test shall not be accepted." … "Last updated on : January 12, 2023" |
+| Equivalency table STEP / IELTS Academic / TOEFL iBT / TOEFL PBT: 100/7/94/587, 97/6.5/79/550, 83/6/61/500, 75/5.5/53/475, 67/5/51/466, 64/4.5/48/458, 60/4/45/450; page updated 12 January 2023 | https://graduatestudies.ksu.edu.sa/ar/node/1821 | 2026-12-09 | "English tests accepted and equivalent scores" … "100 7 94 587 97 6.5 79 550 83 6 61 500 75 5.5 53 475 67 5 51 466 64 4.5 48 458 60 4 45 450" … «تاريخ آخر تحديث : January 12, 2023» |
+
+Notes on King Saud University:
+- KSU's own pages disagree on the STEP score that matches IELTS 6. Table node 1821 pairs IELTS 6 with STEP 83 and TOEFL iBT 61, while the graduate-studies initiative site (https://dgsinitiative.ksu.edu.sa/, read 2026-12-09) says "KSU requires a minimum TOEFL score of 61 on the IBT (Internet Based Test) or 6 on the IELTS (International English Language Testing System) or 85 on STEP". Our page quotes only node 1821, calls it KSU's table, and says other bodies may use a different one (NEEDS-ALI #99).
+- The fee-paying programs page (https://graduatestudies.ksu.edu.sa/ar/node/3089, read 2026-12-09) gives the same applied linguistics bands as node 869 (master's 6.5 with 5.5 in writing, PhD 7 with 6 in writing). We did not cite it because our page is about the regular programs.
+
+### Umm Al-Qura University (جامعة أم القرى)
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| Medical genetics master's (molecular genetic medicine): IELTS 5.5 or equivalent | https://uqu.edu.sa/gs/152446 | 2026-12-09 | «الوراثة الطبية (الطب الوراثي الجزيئي)» … «الحصول على درجة (5.5) في IELTS أو ما يعادلها» |
+| Clinical pharmacy and toxicology master's: IELTS 6 or the TOEFL equivalent; STEP not accepted as an alternative | https://uqu.edu.sa/pharmcol/postgraduate-studies | 2026-12-09 | «درجة الماجستير في الصيدلة السريرية» … «درجة الماجستير في السموم» … «أن يكون المتقدم حاصلاً على درجة 6 في ( IELTS) أو مايعادلها في اختبار (TOEFL) علما بأن عمادة الدراسات العليا لاتقبل اختبار (STEP) كبديل» |
+| Intellectual property, entrepreneurship and innovation master's: IELTS 4.5 or the TOEFL or STEP equivalent | https://uqu.edu.sa/gs/152453 | 2026-12-09 | «الملكية الفكرية وريادة الأعمال والابتكار» … «درجة ( 4.5 ) في اختبار IELTS أو ما يعادلها في اختبار TOFEL أو اختبار STEP» |
+
+### King Khalid University (جامعة الملك خالد)
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| Physics master's: IELTS 4 or equivalent | https://dps.kku.edu.sa/ar/ap/faq_ap_four | 2026-12-09 | «حاصلاً على على درجة البكالوريوس العلوم في تخصص الفيزياء. اجتياز اختبار اللغة الإنجليزية IELTS بدرجة لا تقل عن (4) أو ما يعادلها» |
+| Applied linguistics, translation and TEFL master's: IELTS 5.5 or equivalent | https://dps.kku.edu.sa/ar/ap/faq_ap_five | 2026-12-09 | «الآداب في اللغويات التطبيقية - ماجستير» … «الآداب في تدريس اللغة الإنجليزية كلغة أجنبية - ماجستير» … «اجتياز اختبار اللغة الإنجليزية بدرجة لا تقل عن (5.5) في اختبار IELTS أو ما يعادلها» … «اجتياز اختبار كفاءة اللغة الإنجليزية بدرجة لا تقل عن (5.5) في اختبار ( IELTS)» |
+| Applied linguistics PhD: IELTS 7 or equivalent | same | 2026-12-09 | «الفلسفة في اللغويات التطبيقية - دكتوراه» … «اجتياز اختبار اللغة الإنجليزية بدرجة لا تقل عن (7) في اختبار IELTS» |
+| Clinical laboratory sciences master's: IELTS 5 or equivalent | https://dps.kku.edu.sa/ar/node/785 | 2026-12-09 | «اجتياز اختبار اللغة الإنجليزية (IELTS ) بدرجة لا تقل عن (5) أو ما يعادلها في الاختبارات الأخرى» |
+| General master's conditions: results from private institutes not accepted; one of TOEFL, IELTS or STEP; exemption for a bachelor's taken entirely in English in a country where English is the official language | https://dps.kku.edu.sa/ar/node/988 | 2026-12-09 | «لا تُقبل نتائج اختبارات اللغة الإنجليزية المقدمة من المعاهد الخاصة أو غير المعتمدة» … «تقديم نتيجة أحد اختبارات اللغة الإنجليزية المعتمدة وهي: TOEFL أوLELTS أو STEP» (the page misspells IELTS as "LELTS") … «ويُعفى المتقدم من هذا الشرط إذا كان حاصلاً على درجة البكالوريوس من مؤسسة تعليمية تقع في دولة تكون اللغة الإنجليزية لغتها الرسمية، وكانت الدراسة في تلك الدرجة قد تمت بالكامل باللغة الإنجليزية» |
+
+### Doroob (الآن «منصة برنامج التدريب الإلكتروني»), the HRDF e-training platform
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| An e-training platform and one of the HRDF initiatives; its pages now call it «منصة برنامج التدريب الإلكتروني» | https://doroob.sa/ar/individuals/faqs/ | 2026-12-09 | «ما هي منصة برنامج التدريب الإلكتروني؟ هي منصة للتدريب الإلكتروني، وإحدى مبادرات صندوق تنمية الموارد البشرية» (read in a headless browser) |
+| Free registration; HRDF pays the training costs | same | 2026-12-09 | «نعم، التسجيل في المنصة مجاني، ويتحمّل صندوق تنمية الموارد البشرية تكاليف البرامج التدريبية» |
+| Open to all Saudi citizens, employed or job-seeking; sign-in through Nafath | same | 2026-12-09 | «التسجيل متاح لجميع المواطنين والمواطنات السعوديين، سواء أكانوا موظفين أم باحثين عن عمل» and «سجّل الدخول عبر النفاذ الوطني الموحد (نفاذ)» |
+| Courses in Arabic, some in English | same | 2026-12-09 | «تُقدَّم الدورات باللغة العربية، ويتوفر بعضها باللغة الإنجليزية» |
+| Most courses stay available, except those inside supported programs | same | 2026-12-09 | «تظل معظم الدورات التدريبية متاحة بشكل مستمر» … «باستثناء الدورات المقدمة ضمن البرامج المدعومة» |
+| The old English-program link now opens the supported-programs page, which lists one program: «مسار إدارة المشاريع - المرحلة الأولى» | https://doroob.sa/ar/individuals/trainingProgram/public-supported-program/ | 2026-12-09 | «البرامج المدعومة مبادرات وبرامج مخصصة بدعم خاص للمستفيدين» … «مسار إدارة المشاريع - المرحلة الأولى» … «تاريخ آخر تعديل: 09/12/2026» (https://doroob.sa/ar/english_program/ redirects here) |
+| Course «أساسيات قواعد اللغة الإنجليزية»: level beginner, with King Khalid University, certificate at 70% in the final test | https://lms.doroob.sa/courses/Doroob/SC-KKU-P2-C3/2030/about | 2026-12-09 | «للحصول على شهادة إتمام الدورة، يجب اجتياز الاختبار النهائي بنسبة لا تقل عن 70%» … «بالتعاون مع: جامعة الملك خالد» … «المستوى مبتدئ» |
+| Course «مهارات المحادثة باللغة الإنجليزية للمبتدئين»: level intermediate on the page; greetings, introducing yourself, travel, directions; certificate at 70% | https://lms.doroob.sa/courses/Doroob/DRB-EL-PD1-009-EN01-00-00-En-2ed-002/2017/about | 2026-12-09 | «مثل التحية والوداع والتعريف بالنفس، واستخدام العبارات المهذبة، والسفر والمواصلات، والاستفسار عن الأماكن والاتجاهات» … «يجب اجتياز الاختبار النهائي بنسبة لا تقل عن 70%» … «المستوى متوسط» |
+| Session "Writing Formal Emails and Cover Letters": level beginner, with the British Council, certificate at 70% | https://lms.doroob.sa/courses/course-v1:Doroob+W.S-LNTRS004+JUL2026/about | 2026-12-09 | "Writing Formal Emails and Cover Letters" … ":Level .Beginner" … ":In collaboration with British Council" … "you must pass the requirements with a score of at least 70%" |
+
+Notes on Doroob:
+- The site no longer uses the name «دروب» on its own pages. It calls itself «منصة برنامج التدريب الإلكتروني», while the course pages on lms.doroob.sa still carry "Doroob" in their titles. Our page uses «دروب» because that is what people search for, and says what the site calls itself now (NEEDS-ALI #98).
+- The HRDF site (hrdf.org.sa) returned HTTP 500 when we read it, so no figure on our pages comes from it.
+- The conversation course is titled «للمبتدئين» but the page lists its level as «متوسط». Our table shows the level as written on the page.
