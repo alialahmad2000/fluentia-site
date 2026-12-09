@@ -27,6 +27,8 @@ Pages that cite these sources:
 - `content/guide/english-work-emails.md` (Phase C3)
 - `content/guide/english-presentations.md` (Phase C3)
 - `content/guide/english-meetings-calls.md` (Phase C3)
+- `content/guide/aramco-english-requirements.md` (Phase C3)
+- `content/guide/english-pronunciation-arabic-speakers.md` (Phase C3)
 
 ## Phase A (corrections), checked 2026-12-09
 
@@ -369,7 +371,7 @@ Notes on Doroob:
 
 ## Phase C3 (content batch 3), checked 2026-12-09
 
-Pages: `english-saudi-job-market-stats`, `saudi-english-proficiency-ef-epi`, `learn-english-with-chatgpt`, and the EF EPI city section of `online-english-riyadh-jeddah-dammam` (chunk 1). Chunk 2: `english-work-emails`, `english-presentations`, `english-meetings-calls`; the hub `workplace-english-phrases` only gained links to them and no new figure. The EF band examples, the Arab News quote and the OpenAI quote on the chunk 2 pages come from the rows below. Numbers inside English example sentences on those pages (sales figures, dates, prices in templates) are illustrations, not data. Fluentia's own numbers on these pages (the 26-question level test, the 11 work-English glossaries, the platform's AI assessment and «الترديد بصوتك», the free-alternatives line) come from `docs/seo/FACTS.md`. Every source below was opened on 2026-12-09. Press releases and news articles keep their own publication dates, given in the notes.
+Pages: `english-saudi-job-market-stats`, `saudi-english-proficiency-ef-epi`, `learn-english-with-chatgpt`, and the EF EPI city section of `online-english-riyadh-jeddah-dammam` (chunk 1). Chunk 2: `english-work-emails`, `english-presentations`, `english-meetings-calls`; the hub `workplace-english-phrases` only gained links to them and no new figure. The EF band examples, the Arab News quote and the OpenAI quote on the chunk 2 pages come from the rows below. Numbers inside English example sentences on those pages (sales figures, dates, prices in templates) are illustrations, not data. Fluentia's own numbers on these pages (the 26-question level test, the 11 work-English glossaries, the platform's AI assessment and «الترديد بصوتك», the free-alternatives line) come from `docs/seo/FACTS.md`. Chunk 3: `aramco-english-requirements` and `english-pronunciation-arabic-speakers`; their Fluentia facts (the level test, IELTS only in the private packages with prices as `{{price:…}}` tokens, /verbs, the platform's AI pronunciation assessment and «الترديد بصوتك») come from `docs/seo/FACTS.md`. Every source below was opened on 2026-12-09. Press releases and news articles keep their own publication dates, given in the notes.
 
 ### ETS: TOEIC Global English Skills Report, Saudi Arabia Insights (press release on Zawya)
 
@@ -479,3 +481,84 @@ Fluentia's own data, published at /guide/saudi-english-mistakes-data and as JSON
 | Word order: 22 of 30 cases in speaking (english-meetings-calls) | same | 2026-12-09 | «"rule_key": "word-order", "label_ar": "ترتيب الكلمات", "label_en": "Word order", "family": "grammar", "occurrences": 30, "students": 11, "in_writing": 8, "in_speaking": 22» |
 
 Notes on the mistakes data: the data page says its example sentences are general sentences written to show each pattern, not quotes from any learner. The chunk 2 pages say the same, and their other example sentences are illustrations of the same kinds of mistakes. The pages give no causal claim and no student count beyond the sample size.
+
+### Aramco: College Degree Program for Non-Employees (CDPNE) page
+
+The old CDPNE address (`/en/careers/saudi-applicants/non-employee-programs/high-school-and-diploma-graduates/cdpne`) and the college-programs address both redirect here. Absence noted on 2026-12-09: the page lists no IELTS score among the entry requirements; IELTS appears only as preparation inside the CPP after admission.
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| Entry is by the program's own English and Math test; no IELTS score is listed (aramco-english-requirements) | https://www.aramco.com/en/careers/for-saudi-applicants/student-opportunities/college-degree-program | 2026-12-09 | "based on the eligibility criteria and the program's English and Math test" … "Attend the English and Math test scheduled on May 01 to May 02" |
+| School stage: second semester of grade 12 in the General, Computer Science & Engineering or Health & Life Science path, or science track in other systems (current year or recent graduate) | same | 2026-12-09 | "must be currently enrolled in the second semester of grade 12 General path, Computer Science & Engineering path, or Health & Life Science path" … "or a science-track enrolled (or recent graduate) from alternative high school systems" |
+| GPA 85% or higher overall and 85% or higher in math and science | same | 2026-12-09 | "The applicant must hold a cumulative GPA of 85% or higher for the entire high school duration" … "a cumulative GPA of 85% or higher for math and science courses (math, physics, chemistry, and biology)" |
+| Qudurat (scientific) 90 or higher, from Qiyas | same | 2026-12-09 | "The applicant must have a Qudurat or GAT score of 90% or higher" … "Qudurat and GAT are scientific aptitude tests only provided by the Qiyas center" |
+| Age: not over 22 by the Hijri calendar | same | 2026-12-09 | "The applicant must not exceed the age of 22 years according to the Hijri calendar" |
+| Registration is closed now; the next period will be announced | same | 2026-12-09 | "Registration is currently closed. You can only register during the period that will be announced later." |
+| After admission: one full academic year of CPP in Dhahran, then a university outside the Kingdom in the assigned field; the CPP includes IELTS preparation and help with university applications | same | 2026-12-09 | "the accepted candidates join the College Preparatory Program (CPP) for a full academic year in Dhahran before commencing their scholarship" … "students are sponsored to attend an out-of-Kingdom university in their assigned field of study" … "Aramco’s CPP includes preparation for the International English Language Testing System (IELTS) and assistance with university applications" |
+| CPP exemption: admitted candidate with an unconditional offer from a QS top-30 university (by subject) in a major the company needs; case by case | same | 2026-12-09 | "Exemptions from attending the one-year College Preparatory Program (CPP) will be considered" … "The candidate has an unconditional acceptance from a Top 30 university (by subject) worldwide based on the QS ranking system for a study major required by the Company in the specific year" … "All CPP waiver applications will be reviewed on a case-by-case basis by the Company" |
+
+### Aramco: 2026 eligibility criteria, international high-school systems (PDF)
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| Scientific Qudurat/GAT 90 or higher, or SAT Math 630 or higher, or ACT Math 27 or higher; GPA 85.00% overall and in math and science; no IELTS among the three criteria | https://www.aramco.com/-/media/downloads/careers/2026_cdpne_eligibility_criteria_public-website.pdf | 2026-12-09 | "2026 applicants will be required to meet all of the three following criteria" … "A Scientific Qudurat/General Aptitude Test (GAT) score of 90 or higher" … "OR a Math score on SAT of 630 or higher OR a Math score on ACT of 27 or higher" … "A High-School Cumulative GPA of 85.00% or higher" … "A High-School Math & Science Cumulative GPA of 85.00% or higher" |
+
+### Aramco: CDPNE practice sample for the tests (PDF, 2025)
+
+The Arabic text in this PDF extracts with broken lam-alef («اإلنجليزية»); the check script compares letters without alef and lam forms.
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| Three tests in one session of 280 minutes | https://www.aramco.com/-/media/downloads/careers/cdpne-screening-test-preparation---02-20--2025.pdf | 2026-12-09 | «اختبار تحديد المستوى في اللغة الإنجليزية» … «اختبار تحديد المستوى في الرياضيات» … «اختبار مهارات اللغة الانجليزية والتفكير الاستقرائي والمنطق الاستنتاجي» … «وتعطى جميعها للمتقدمين والمتقدمات في جلسة واحدة مدتها 280 دقيقة» |
+| English placement test: 60 questions, 4 choices each, a question scores only when the right answer is chosen; its aim, in Aramco's words | same | 2026-12-09 | «60 سؤالاً لكل سؤال أربعة اختيارات» … «يتم احتساب درجة السؤال فقط عند اختيار الإجابة الصحيحة» … «يهدف هذا الاختبار إلى تحديد مستواك في اللغة الإنجليزية طبقاً للمستويات المعمول بها في شركة أرامكو السعودية» |
+| Math placement test: 60 questions | same | 2026-12-09 | «يتألف اختبار تحديد المستوى في الرياضيات من» … «60 سؤالاً. صممت هذه الأسئلة» |
+| Sections of the English sample: grammar, vocabulary, vocabulary in context, reading comprehension | same | 2026-12-09 | "GRAMMAR" … "VOCABULARY" … "VOCABULARY IN CONTEXT" … "READING COMPREHENSION" |
+| The answers are at the end of the file | same | 2026-12-09 | «مقارنة إجاباتك بالإجابات الصحيحة الموجودة في نهاية هذا الملف» |
+| Passing is not admission; final selection by the number needed, then GPA (overall and science), Qudurat, and the level in the admission tests | same | 2026-12-09 | «ولا يعني اجتياز الاختبارات ضمان القبول في البرنامج» … «العدد المطلوب من قبل أرامكو السعودية» … «عدد المتقدمين والمتقدمات الذين اجتازوا الاختبارات وحققوا متطلبات القبول» … «معدل المواد الكلي ومعدل المواد العلمية في الشهادة الثانوية» … «درجة اختبار القدرات العامة» … «مستوى المتقدم أو المتقدمة في اختبارات القبول» |
+
+### British Council: Saudi Aramco on takeielts.britishcouncil.org (third-party, labelled «مصدر من طرف ثالث» on the page)
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| Aramco listed as an employer in Dhahran that accepts IELTS, with no score: "contact organisation" | https://takeielts.britishcouncil.org/what-is-ielts/who-accepts-ielts/organisations-recognise-ielts/saudi-aramco | 2026-12-09 | "Organisation type Employer" … "Location Dhahran, Saudi Arabia" … "IELTS accepted. Contact organisation for score." |
+
+Notes on Aramco: no Aramco page we read states an IELTS band, so the page says so and gives none. No SABIC content. The page says Fluentia is independent of Aramco and has no Aramco track; IELTS preparation is described as in FACTS (private packages only, prices as `{{price:…}}` tokens, no band guarantee).
+
+### Rehman, Silpachai, Levis, Zhao and Gutierrez-Osuna (2020), Language Teaching Research (PDF)
+
+The PDF is the authors' copy on the Texas A&M lab site (DOI 10.1177/1362168820931888). Table rows are quoted from a layout-preserving text extraction of the same PDF.
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| Title, sample of 599 read sentences from 4 advanced Arabic speakers, compared with General American | https://psi.engr.tamu.edu/wp-content/uploads/2020/06/1362168820931888.pdf | 2026-12-09 | "The English pronunciation of Arabic speakers: A data-driven approach to segmental error identification" … "phonetic annotation of 599 sentences from four advanced Arabic speakers of English" … "pronunciation deviations from General American English" |
+| Speakers: two from Egypt (one man, one woman), one woman from Saudi Arabia, one man from Jordan | same | 2026-12-09 | "32 Male Egypt" … "40 Female Saudi Arabia" … "26 Female Egypt" … "24 Male Jordan" |
+| p: 27.8% (109 of 392), mostly b; p is not an Arabic phoneme | same | 2026-12-09 | "The phoneme /p/ had a total of 392 occurrences and 109 substitutions (27.8%), with /b/ as 101 of these substitutions (92.7%)" … "As /p/ is not phonemic in Arabic" |
+| b: 13% (44 of 339), all to p; two-way error | same | 2026-12-09 | "/b/ was substituted 44 times out of 339 occurrences (13%), 100% of those substitutions were /p/" … "bidirectional error for advanced learners" |
+| v: every v error was f; one-way, f only 3 of 440 (0.7%) | same | 2026-12-09 | "it was always pronounced as /f/" … "/f/ had only three substitutions out of 440 occurrences (0.7%)" … "/v/ 12.0% 7 /v/–/f/ /v/ is the problem" |
+| z: 23% (priorities table), heard as s, word endings; voicing and sibilant endings carry grammar | same | 2026-12-09 | "/z/ 23.0% 8 /z/–/s/ Word endings" … "voicing contrasts for pairs such as /v/–/f/, /p/–/b/, /k/–/g/, and /z/–/s/" … "carry grammatical meaning for number, possession, and third person singular present verbs at the ends of words" |
+| r: 35.1% (314 of 894), mostly the Arabic trilled r | same | 2026-12-09 | "The phoneme /ɹ/ had 314 errors (35.1%) out of 894 occurrences" … "the alveolar trill [r] was used instead of the postalveolar approximant /ɹ/ 289 times out of a total of 314 substitutions (92%)" |
+| ð: 21.7% (129 of 594), mostly z or d | same | 2026-12-09 | "The fricative /ð/ occurred 594 times, and there were 129 substitutions (21.7%). These substitutions were mostly /z/ (63 substitutions, or 48.8%) and /d/ (55 substitutions, or 42.6%)" |
+| θ: 16.8% (23 of 137), mostly s | same | 2026-12-09 | "/θ/ had 23 substitutions of a total of 137 occurrences (16.8%), and most (78.3%) of these substitutions involved /s/" |
+| oʊ: 27.5% (86 of 313), mostly ɔ | same | 2026-12-09 | "Out of 313 total occurrences, 86 were substituted (27.5%), and 72 (83.7%) of these substitutions were /ɔ/" |
+| eɪ: 15.2% (57 of 375), mostly ɛ | same | 2026-12-09 | "/eɪ/, which had 57 errors of 375 occurrences (15.2%). Of these 57 substitutions, 56 involved a monophthong, mostly /ɛ/ (44 times, or 77.2%)" |
+| ɪ and ɛ: two-way confusion | same | 2026-12-09 | "/ɛ/–/ɪ/ 10.6% /ɛ/ 9 /ɛ/–/ɪ/ Two-way confusion" |
+| dʒ: 40.1% (69 of 172), mostly ʒ or tʃ; common but low functional load | same | 2026-12-09 | "/dʒ/ or JH in ARPAbet symbols, was substituted 69 times out of a total of 172 occurrences (40.1%). This phoneme was mostly substituted by /ʒ/ (47 times, or 68.1%), or /tʃ/ (21 times, or 30.4%)" … "/dʒ/ 40.1% NA /dʒ/–/ʒ/ Common but low FL" |
+| ing: 109 g/k insertions (74 g, 35 k) = 39.8% of 274 insertions, all in -ing suffix words; two reasons | same | 2026-12-09 | "There were a total of 274 insertions" … "There were a total of 109 insertions of /g/ and /k/" … "sounds (74 and 35, respectively). This amounted to 39.8% of all insertions. All occurrences of [g] and [k] insertions were within words ending in the <ing> suffix" … "there is reportedly an orthographic influence on L1 Arabic learners of English" … "The final <g> is therefore more likely to be pronounced" … "because the velar nasal is not a phoneme in Arabic" |
+| Vowel insertion: 102 of 109 (93.6%) in consonant clusters, because English allows more complex clusters | same | 2026-12-09 | "Out of these 109 occurrences, 102 (or 93.6%) were in consonant clusters. Because English allows more complex consonant clusters than Arabic" |
+| Deletions: d 39 of 907 (4.3%), t 44 of 1,183 (3.7%), mostly past -ed or before th, t, d | same | 2026-12-09 | "with 39 deletions out of 907 occurrences (4.3%), and 44 deletions out of 1,183 occurrences (3.7%), respectively. Most of these deletions were related to either the grammatical morpheme which marks past tense (-ed), or they occurred at the end of the word when the following word began with dental fricatives or alveolar stops" |
+| Priorities table: likely, possible, unknown, unlikely; functional load = how much a contrast separates words; r «highly salient»; ð placed last and why | same | 2026-12-09 | "Likely priorities:" … "Possible priorities:" … "Unknown priorities:" … "Unlikely priorities:" … "Highly salient error" … "One crucial distinction between frequency and FL is that the latter encompasses semantic contrasts" … "One error is placed in the last group despite its FL of 7 (/z–ð/). This was done because of its frequency in unstressed function words and its variability even in L1 varieties of English" |
+| Limits: exploratory, limited in scope, for advanced learners; other varieties, levels or registers may differ | same | 2026-12-09 | "This exploratory study" … "Although necessarily limited in scope" … "the priorities are for persistent errors and are most appropriate for advanced pronunciation learners" … "It may be that Arabic learners of different proficiency levels would show a different distribution of errors or that a different spoken register would give results different from a reading task" … "While it is likely that Arabic speakers from different spoken varieties may face different challenges in pronouncing English" |
+
+Notes on Rehman et al.: the running text says /v/ "occurred only 46 times, it was always pronounced as /f/", while the priorities table gives 12.0% for /v/. Read literally the sentence means 100% wrong; it may mean 46 errors, but the paper does not say. So the page gives neither number: it says only that every /v/ error was /f/ and that /f/ itself was rarely wrong. The minimal pairs, the example words in the tables (pen, very, going, street …) and the -ed rule on the page are general teaching material, not findings of the study.
+
+### Fluentia mistakes data, chunk 3 (english-pronunciation-arabic-speakers)
+
+| Figure on our pages | Source URL | Checked | Quoted from the source |
+|---|---|---|---|
+| 743 of the 1,531 cases are in speech, from 134 recordings | https://fluentia.academy/guide/saudi-english-mistakes-data | 2026-12-09 | «والكلام 743 حالة (48.5%)» … «134 تسجيلاً صوتياً» |
+| The log's four families: grammar, vocabulary, mechanics, delivery (hesitation and unfinished sentences: 21 cases, 10 learners); no sound-level family | https://fluentia.academy/data/fluentia-english-mistakes-2026-12.json | 2026-12-09 | «"family": "grammar", "occurrences": 816» … «"family": "vocabulary", "occurrences": 471» … «"family": "mechanics", "occurrences": 223» … «"family": "delivery", "occurrences": 21, "students": 10» |
+| Delivery label on the data page; 33 learners in the sample | https://fluentia.academy/guide/saudi-english-mistakes-data | 2026-12-09 | «أداء الكلام: تردد وجمل غير مكتملة (Delivery)» … «لـ 33 متعلّماً» |
+| Plural form: 42 of 59 in speech (71%) | https://fluentia.academy/data/fluentia-english-mistakes-2026-12.json | 2026-12-09 | «"rule_key": "plural-form", "label_ar": "صيغة الجمع", "label_en": "Plural form", "family": "grammar", "occurrences": 59, "students": 16, "in_writing": 17, "in_speaking": 42» |
+| Past tense: 33 of 60 in speech | same | 2026-12-09 | «"rule_key": "verb-tense-past", "label_ar": "زمن الماضي", "label_en": "Past tense", "family": "grammar", "occurrences": 60, "students": 21, "in_writing": 27, "in_speaking": 33» |
+
+Notes on chunk 3 data: the log has no pronunciation or sound category (see NEEDS-ALI #110), so the page takes every sound figure from Rehman et al. and says plainly that our data does not measure sounds. It links the plural and past-tense counts to word endings only as a pattern, with no causal claim.
