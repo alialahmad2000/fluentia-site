@@ -246,7 +246,7 @@ export const PRICING = {
   eyebrow: "الباقات",
   headline: "باقات شهرية. ابدأ من حيث يناسبك.", // «طلاقة» sits in hiddenTiers
   // The /join flow, verbatim facts (src/pages/apply/JoinApply.jsx) — 2026-12-09.
-  intro: "الحصص المباشرة من 750 إلى 3,000 ريال شهرياً. تبدأ بطلب الانضمام لقائمة الانتظار: في القروبات ما فيه أي دفع خلال الطلب، وتدفع لما ينفتح لك مقعد. والفردي يبدأ بلقاء مبدئي رسومه 50 ريال تُخصم من أول شهر.",
+  intro: "الحصص المباشرة من 750 إلى 3,000 ريال شهرياً. تبدأ بطلب الانضمام لقائمة الانتظار: في القروبات ما فيه أي دفع خلال الطلب، وتدفع لما ينفتح لك مقعد. والفردي يبدأ بلقاء مبدئي رسومه 53 ريال تُخصم من أول شهر.",
   trust: "اشتراك شهري · بدون التزام طويل · إلغاء بأي وقت",
 
   // Wide entry card (sits ABOVE the 3-tier grid) — platform only; access starts after a short call (the button opens the advisor chat).

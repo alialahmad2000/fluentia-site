@@ -60,7 +60,7 @@ Names, exactly: «أكاديمية طلاقة» in Arabic and "Fluentia Academy"
 
 1. Apply to the waiting list at [fluentia.academy/join](/join): a few short questions and a quick level check, about 5 minutes in all.
 2. Group packages (Asas and Tamayuz): no payment during the application and no meeting. The learner gets a reserved seat or a place in the queue; when a seat opens, a WhatsApp message arrives and the learner has 48 hours to confirm and pay.
-3. One-to-one packages start with a paid initial meeting with Ali Alahmad, founder of Fluentia Academy: SAR 50, deducted from the first month. The learner transfers the fee and uploads the receipt right after applying; the meeting lasts 15 to 20 minutes on Google Meet.
+3. One-to-one packages start with a paid initial meeting with Ali Alahmad, founder of Fluentia Academy: SAR 53, including tax and payment fees, deducted from the first month. The learner pays by card (mada, Visa, Mastercard) or Apple Pay on the meeting page; the meeting lasts 15 to 20 minutes on Google Meet.
 
 We take new students all the time; seats are limited, so we place applicants in turn.
 

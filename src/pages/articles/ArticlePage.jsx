@@ -420,7 +420,7 @@ export default function ArticlePage() {
                   marginBottom: "var(--lp-space-lg)",
                 }}
               >
-                طلب الانضمام لقائمة الانتظار ياخذ نحو 5 دقائق. في القروبات ما فيه أي دفع خلال الطلب، وتدفع لما ينفتح لك مقعد. والتدريب الفردي يبدأ بلقاء مبدئي رسومه 50 ريال تُخصم من أول شهر.
+                طلب الانضمام لقائمة الانتظار ياخذ نحو 5 دقائق. في القروبات ما فيه أي دفع خلال الطلب، وتدفع لما ينفتح لك مقعد. والتدريب الفردي يبدأ بلقاء مبدئي رسومه 53 ريال تُخصم من أول شهر.
               </p>
               {/* Plain <a>: the prerendered page must work before hydration. */}
               <PrimaryCTA href={`/join?src=article_${encodeURIComponent(article.slug)}`} data-cta="article_book">
