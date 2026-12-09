@@ -112,8 +112,9 @@ export const PERSON_LD = {
 
 /** The packages on sale, read from the homepage's own pricing source so
  *  the guide can never quote a price the homepage does not show. The live-class
- *  packages come first; self-study (500, platform only) is last and labelled:
- *  it must never lead a list, intro or summary (SEO/GEO war plan §1, 2026-12-09). */
+ *  packages only: exactly four public packages (Ali 2026-12-10). The self-study
+ *  entry tier is `unlisted` and stays out of every list, JSON-LD and llms; its
+ *  code and route keep working (hide, don't delete). */
 export function packages() {
   const e = PRICING.entryTier;
   const v = PRICING.vipTier;
@@ -130,7 +131,7 @@ export function packages() {
     })),
     { id: v.id, name: v.name, en: "1-on-1 training", price: v.price, from: false, desc: `${v.tagline} ${v.priceNote} يشمل: ${list(v.features)}.` },
     { id: i.id, name: i.name, en: "Intensive 1-on-1 (12 classes + 8 practice sessions / month)", price: i.price, from: false, desc: `${i.tagline} ${i.priceNote} يشمل: ${list(i.features)}.` },
-    { id: e.id, name: e.name, label: "المنصّة فقط بدون حصص", en: "Self-study (platform only, no live classes)", price: e.price, from: false, desc: `${e.tagline} يشمل: ${list(e.features)}.` },
+    ...(e.unlisted ? [] : [{ id: e.id, name: e.name, label: "المنصّة فقط بدون حصص", en: "Self-study (platform only, no live classes)", price: e.price, from: false, desc: `${e.tagline} يشمل: ${list(e.features)}.` }]),
   ];
 }
 

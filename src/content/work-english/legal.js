@@ -317,8 +317,8 @@ export default {
         {
           "en": "commercial registration (CR)",
           "ar": "السجل التجاري",
-          "ex": "Please send a copy of your CR and VAT certificate.",
-          "exAr": "نرجو إرسال نسخة من السجل التجاري وشهادة ضريبة القيمة المضافة."
+          "ex": "Please send a copy of your CR and the authorized signatory's ID.",
+          "exAr": "نرجو إرسال نسخة من السجل التجاري وهوية المفوّض بالتوقيع."
         },
         {
           "en": "articles of association",

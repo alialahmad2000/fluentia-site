@@ -4,10 +4,10 @@ import Seo from '../../components/Seo';
 import SprintShell from '../sprint/SprintShell';
 import ExecutiveForm from '../sprint/ExecutiveForm';
 import {
-  EXEC_DAYS, EXEC_FACTS, EXEC_FAQ, EXEC_INCLUDES, EXEC_PRICE_SAR, EXEC_WEEKS, execFaqLd,
+  EXEC_DAYS, EXEC_FACTS, EXEC_FAQ, EXEC_FEE_LINE, EXEC_INCLUDES, EXEC_WEEKS, execFaqLd,
 } from '../../content/sprintPages';
 
-/** /executive — «الإنجليزية لبيئة العمل للتنفيذيين»: 30 days, 7,000 SAR, plan by week, Teams, contact form. */
+/** /executive — «الإنجليزية لبيئة العمل للتنفيذيين»: 30 days, fee on request (no public price, Ali 2026-12-10), plan by week, Teams, contact form. */
 export default function ExecutivePage() {
   const [kind, setKind] = useState('executive');
   const goForm = (k) => (e) => {
@@ -68,15 +68,14 @@ export default function ExecutivePage() {
 
       <section className="jx-fee" aria-labelledby="je-fee-h">
         <h2 className="jx-h2" id="je-fee-h">رسوم البرنامج</h2>
-        <p className="jx-fee-n"><strong><bdi>{EXEC_PRICE_SAR.toLocaleString('en-US')}</bdi></strong> ريال</p>
-        <p className="jx-fee-note">{EXEC_DAYS} يوماً، جلسة خاصة كل يوم، مع مرشد أكاديمي ومنهج مخصص.</p>
+        <p className="jx-fee-note">{EXEC_FEE_LINE}. {EXEC_DAYS} يوماً، جلسة خاصة كل يوم، مع مرشد أكاديمي ومنهج مخصص.</p>
       </section>
 
       <section className="je-teams" aria-labelledby="je-teams-h" id="teams">
         <p className="ja-kicker">للشركات</p>
         <h2 className="jx-h2" id="je-teams-h">فرق الشركات</h2>
         <p>
-          إذا سجّلت شركتك 3 موظفين أو أكثر، تصدر لها الفاتورة باسم الشركة. نرتب مع مسؤول الموارد البشرية
+          للشركات عرض حسب عدد الموظفين، والفاتورة باسم الشركة. نرتب مع مسؤول الموارد البشرية
           أو مدير الفريق مواعيد الجلسات وتشخيص كل موظف.
         </p>
         <a className="ja-btn ja-btn--big jw-ghost" href="#contact" onClick={goForm('teams')}>طلب عرض لفريقك</a>

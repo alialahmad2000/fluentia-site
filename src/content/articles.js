@@ -486,7 +486,7 @@ const ALL_ARTICLES = [
       {
         type: "list",
         items: [
-          "I'm an accountant with six years of experience, currently at a logistics company in Riyadh, where I handle the month-end close and VAT returns.\u200E — أعمل في المحاسبة منذ 6 سنوات، وحالياً في شركة لوجستية في الرياض، ومن مهامي إقفال الحسابات الشهري وإقرارات ضريبة القيمة المضافة.",
+          "I'm an accountant with six years of experience, currently at a logistics company in Riyadh, where I handle the month-end close and supplier payments.\u200E — أعمل في المحاسبة منذ 6 سنوات، وحالياً في شركة لوجستية في الرياض، ومن مهامي إقفال الحسابات الشهري ومدفوعات الموردين.",
           "Before that, I spent two years in audit at an accounting firm, which gave me a solid grounding in controls and reporting.\u200E — وقبل ذلك عملت سنتين في التدقيق لدى مكتب محاسبة، وهذا أعطاني أساساً متيناً في الرقابة الداخلية وإعداد التقارير.",
           "I'm now looking for a role with more responsibility for financial planning, and that's what caught my attention about this position.\u200E — وأبحث الآن عن دور فيه مسؤولية أكبر في التخطيط المالي، وهذا ما لفت انتباهي في هذه الوظيفة.",
         ],
@@ -1088,7 +1088,7 @@ const ALL_ARTICLES = [
         items: [
           "Senior Accountant, [Company Name], Riyadh | Mar 2022 – Present — السطر الأول: المسمى، ثم الجهة والمدينة، ثم الفترة",
           "Manage the month-end close for three business units, reporting to the Finance Manager — إدارة إقفال نهاية الشهر لثلاث وحدات أعمال، بالتبعية المباشرة للمدير المالي",
-          "Prepare quarterly VAT returns and coordinate with external auditors — إعداد إقرارات ضريبة القيمة المضافة الربعية، والتنسيق مع المراجعين الخارجيين",
+          "Prepare quarterly management reports and coordinate with external auditors — إعداد تقارير الإدارة الربعية، والتنسيق مع المراجعين الخارجيين",
           "Automated bank reconciliations in Excel, saving the team around 15 hours a month — أتمتة مطابقات الحسابات البنكية في إكسل، ما وفّر على الفريق نحو 15 ساعة شهرياً",
           "Reduced month-end closing time from 10 to 6 working days — خفض مدة إقفال نهاية الشهر من 10 إلى 6 أيام عمل",
         ],
@@ -1116,7 +1116,7 @@ const ALL_ARTICLES = [
       {
         type: "list",
         items: [
-          "Accountant with six years of experience in general ledger, month-end close and VAT compliance.\u200E — خبرة 6 سنوات في المحاسبة: دفتر الأستاذ العام، وإقفال نهاية الشهر، والامتثال لضريبة القيمة المضافة.",
+          "Accountant with six years of experience in general ledger, month-end close and bank reconciliations.\u200E — خبرة 6 سنوات في المحاسبة: دفتر الأستاذ العام، وإقفال نهاية الشهر، والتسويات البنكية.",
           "CMA certified, with hands-on experience in SAP and management reporting.\u200E — شهادة المحاسب الإداري المعتمد (CMA)، وخبرة عملية في نظام SAP والتقارير الإدارية.",
           "Cut month-end closing time from 10 to 6 working days by standardizing reconciliations.\u200E — خفض مدة إقفال نهاية الشهر من 10 إلى 6 أيام عمل عبر توحيد إجراءات المطابقة.",
         ],

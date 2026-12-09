@@ -236,8 +236,8 @@ export default function V1Pricing({ embedded = false } = {}) {
           </div>
         </Reveal>
 
-        {/* ── platform only ── */}
-        {!solo && (
+        {/* ── platform only (unlisted since 2026-12-10, see PRICING.entryTier.unlisted) ── */}
+        {!solo && !entry.unlisted && (
         <Reveal delay={0.05}>
           <article className="v1p-self" aria-labelledby="v1p-self-name">
             <div className="v1p-self-copy">

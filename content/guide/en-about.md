@@ -28,7 +28,7 @@ Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy
 | Delivery | 100% online, live classes on Google Meet |
 | Group size | maximum 7 students, all at the same level |
 | One-to-one | available in three packages |
-| Prices | live-class packages from SAR {{price:asas}} to SAR {{price:fardi_intensive}} a month; self-study (platform only, no live classes) SAR {{price:self_study}} |
+| Prices | live-class packages from SAR {{price:asas}} to SAR {{price:fardi_intensive}} a month |
 | First step | apply to the waiting list at fluentia.academy/join (about 5 minutes) |
 
 ## Who founded Fluentia Academy, and where is it based?
@@ -56,7 +56,7 @@ The academy is also explicit about who it does not suit: people looking for a sh
 
 ## How much does Fluentia Academy cost?
 
-All prices are monthly, in Saudi riyals (SAR). Four packages include live classes, from SAR {{price:asas}} to SAR {{price:fardi_intensive}}, and one is platform-only self-study:
+All prices are monthly, in Saudi riyals (SAR). There are four packages, all with live classes, from SAR {{price:asas}} to SAR {{price:fardi_intensive}}:
 
 | Package | Monthly price | What is included |
 |---|---|---|
@@ -64,7 +64,6 @@ All prices are monthly, in Saudi riyals (SAR). Four packages include live classe
 | Tamayuz (تميّز), the package the academy recommends | SAR {{price:tamayuz}} | everything in Asas, plus 4 private classes a month (one a week), intensive daily follow-up, weekly assessment and a personal development plan, exclusive question bank, full lesson library, recorded content |
 | Private training (التدريب الفردي) | SAR {{price:fardi}} (fixed) | 2 private classes a week plus 1 practice session a week with the academic mentor (lighter mentor involvement than the intensive); custom curriculum; direct daily follow-up with unlimited writing and pronunciation correction; job-interview, presentation and public-speaking training; priority replies |
 | Intensive private training (التدريب الفردي المكثّف) | SAR {{price:fardi_intensive}} | 12 private classes a month (3 a week) with a dedicated teacher, plus 8 practice sessions a month (2 a week) with an academic mentor, i.e. 5 meetings a week; extended diagnostic session; curriculum designed for the learner's field; full platform; everything in Private training |
-| Self-study, platform only, no live classes (التعلم الذاتي) | SAR {{price:self_study}} | full platform, no live classes, no trainer follow-up |
 
 The academic mentor in the intensive programme is a different person from the teacher. The SAR {{price:fardi}} programme includes one weekly practice session with the mentor, with lighter mentor involvement than the intensive. Private packages are priced monthly only. More detail in Arabic: [pricing](/prices) and [private training](/guide/private-training).
 
@@ -88,7 +87,7 @@ Full text (Arabic with an English version): [Subscription, Cancellation & Refund
 
 1. **Apply to the waiting list** at [fluentia.academy/join](/join): a few short questions about you, your goal and your schedule, plus a quick level check (about 10 questions). It takes about 5 minutes, and you see the result straight away.
 2. **Group packages (Asas and Tamayuz):** no payment during the application and no meeting. You get a reserved seat or your place in the queue. When a seat opens you get a WhatsApp message and have 48 hours to confirm it and pay.
-3. **Private packages (Private training and Intensive):** the first step is an initial meeting with Ali Alahmad, founder of Fluentia Academy. The fee is SAR 53 and is deducted from the first month: after applying you receive the meeting link, pay by card (mada, Visa, Mastercard) or Apple Pay, then receive the meeting time. The meeting lasts 15 to 20 minutes on Google Meet ([how the meeting works](/meeting), Arabic).
+3. **Private packages (Private training and Intensive):** the first step is an initial meeting with Ali Alahmad, founder of Fluentia Academy. The fee is SAR 53 and is deducted from the first month: after applying you receive the meeting link, pay by card (mada, Visa, Mastercard), Apple Pay or bank transfer, then receive the meeting time. The meeting lasts 15 to 20 minutes on Google Meet ([how the meeting works](/meeting), Arabic).
 4. **Monthly payment, first classes and platform access.** The subscription is monthly and paid in advance; the subscription month starts on the payment date or on the agreed start date. The platform is open from day one, and the academy's trainers are Saudi, men and women. The free [placement test](/level-test) is optional.
 5. **Follow-up and progress.** Follow-up, communication and the student community all happen inside the Fluentia platform and app; assessments are monthly in Asas and weekly in Tamayuz.
 
@@ -129,7 +128,7 @@ There is no free trial class: the subscription is monthly, so the first month is
 Fully online. Live classes run on Google Meet, and the learning platform is at app.fluentia.academy.
 
 ### How much does Fluentia Academy cost per month?
-Live-class packages: Asas SAR {{price:asas}}, Tamayuz SAR {{price:tamayuz}}, Private training SAR {{price:fardi}}, and Intensive private training SAR {{price:fardi_intensive}} per month. Self-study (platform only, no live classes) is SAR {{price:self_study}}.
+Live-class packages: Asas SAR {{price:asas}}, Tamayuz SAR {{price:tamayuz}}, Private training SAR {{price:fardi}}, and Intensive private training SAR {{price:fardi_intensive}} per month.
 
 ### How many students are in a group class?
 A maximum of 7, all at the same level.

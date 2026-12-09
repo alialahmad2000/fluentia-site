@@ -251,7 +251,11 @@ export const PRICING = {
   trust: "اشتراك شهري · بدون التزام طويل · إلغاء بأي وقت",
 
   // Wide entry card (sits ABOVE the 3-tier grid) — platform only; access starts after a short call (the button opens the advisor chat).
+  // UNLISTED 2026-12-10 (Ali): exactly four public packages. The tier, its route and its code stay
+  // working (hide, don't delete); every public renderer skips an `unlisted` entry tier, and the
+  // guide build (scripts/guide/org.mjs packages()) leaves it out of the JSON-LD and llms.
   entryTier: {
+    unlisted: true,
     id: "self_study",
     badge: "ابدأ بنفسك · تفعيل بعد مكالمة قصيرة",
     name: "التعلم الذاتي",
@@ -294,7 +298,7 @@ export const PRICING = {
       features: [
         { text: "8 حصص جماعية شهرياً", bold: true, inGlance: true },
         { text: "حد أقصى 7 طلاب في الكلاس", bold: false },
-        { text: "كل مزايا التعلم الذاتي (المنصة كاملة)", bold: false },
+        { text: "المنصة التعليمية كاملة", bold: false },
         { text: "تقييم شهري + متابعة من المدرّب", bold: false },
         { text: "مجتمع طلاب داعم داخل المنصة والتطبيق", bold: false },
       ],
@@ -502,7 +506,8 @@ export const FORM = {
     goal: { label: "هدفك (اختياري)", placeholder: "مثال: تطوير الإنجليزي للعمل / IELTS / السفر" },
   },
   tierOptions: [
-    { value: "self_study", label: `التعلم الذاتي · ${fmt(PRICES.self_study)} ر.س / شهر`, price: PRICES.self_study },
+    // «التعلم الذاتي» unlisted 2026-12-10 (see PRICING.entryTier.unlisted):
+    // { value: "self_study", label: `التعلم الذاتي · ${fmt(PRICES.self_study)} ر.س / شهر`, price: PRICES.self_study },
     { value: "asas", label: `أساس · ${fmt(PRICES.asas)} ر.س / شهر`, price: PRICES.asas },
     // «طلاقة» hidden 2026-10-04 (see PRICING.hiddenTiers):
     // { value: "talaqa", label: "طلاقة · 1,200 ر.س / شهر", price: 1200 },

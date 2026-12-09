@@ -60,6 +60,7 @@ export const FONTS = {
 const PACKAGES = [
   {
     id: 'self_study',
+    unlisted: true, // Ali 2026-12-10: four public packages; kept so old links still resolve
     name: 'تعلم ذاتي',
     sub: 'للي يبي يبدأ بنفسه',
     price: PRICES.self_study,
@@ -88,7 +89,7 @@ const PACKAGES = [
     features: [
       '8 حصص جماعية شهرياً',
       'حد أقصى 7 طلاب بالكلاس',
-      'كل مزايا تعلم ذاتي',
+      'المنصة التعليمية كاملة',
       'تقييم شهري + متابعة من المدرب',
       'مجتمع طلاب داعم داخل المنصة والتطبيق',
     ],
@@ -635,7 +636,7 @@ export default function StartPage() {
                         backgroundColor: '#0d1a2d',
                       }}
                     >
-                      {PACKAGES.map(p => (
+                      {PACKAGES.filter(p => !p.unlisted).map(p => (
                         <option
                           key={p.id}
                           value={p.id}
@@ -826,7 +827,7 @@ export default function StartPage() {
 
         <div className="sp-pkg-wrap">
           <div className="sp-pkg-grid">
-            {PACKAGES.map(pkg => (
+            {PACKAGES.filter(p => !p.unlisted).map(pkg => (
               <PackageCard key={pkg.id} pkg={pkg} onClick={() => jumpToForm(pkg.id)} />
             ))}
           </div>

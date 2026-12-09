@@ -49,7 +49,7 @@ function Book({ id, children = CTA, className = "cv-btn", pkg }) {
 
 /** The plain definition band right under the hero (see DEF in copy.js). */
 export function Def() {
-  const from = Math.min(PRICING.entryTier.price, ...PRICING.tiers.map((t) => t.price), PRICING.vipTier.price, PRICING.intensiveTier.price);
+  const from = Math.min(...(PRICING.entryTier.unlisted ? [] : [PRICING.entryTier.price]), ...PRICING.tiers.map((t) => t.price), PRICING.vipTier.price, PRICING.intensiveTier.price);
   return (
     <section className="cv-def" aria-label="عن أكاديمية طلاقة">
       <p className="cv-wrap cv-def-line">
@@ -464,7 +464,7 @@ export function Packages() {
           ))}
         </div>
 
-        {entry && (
+        {entry && !entry.unlisted && (
           <article className="cv-pk-entry">
             <div>
               <p className="cv-pk-group is-inline">{PACKAGES.platformLabel}</p>

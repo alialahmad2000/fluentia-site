@@ -30,7 +30,8 @@ export default function ExecutiveForm({ kind, setKind }) {
     if (v.name.trim().length < 2) return setErr('الاسم مطلوب.');
     if (!(phone.length === 9 && phone.startsWith('5'))) return setErr('رقم الجوال يجب أن يكون سعودياً ويبدأ بـ 5، مثل 5XXXXXXXX.');
     if (teams && !v.company.trim()) return setErr('اسم الشركة مطلوب.');
-    if (teams && !(Number(head) >= 3)) return setErr('اشتراك الشركات يبدأ من 3 موظفين.');
+    // Ali 2026-12-10: no published minimum («من 3 موظفين» removed); the company offer depends on headcount.
+    if (teams && !(Number(head) >= 1)) return setErr('اكتب عدد الموظفين.');
     setErr('');
     busy.current = true;
     setStatus('sending');
@@ -78,7 +79,7 @@ export default function ExecutiveForm({ kind, setKind }) {
         <input className="ja-input" value={v.role} onChange={set('role')} autoComplete="organization-title" maxLength={80} />
       </label>
       {teams && (
-        <label className="je-f">عدد الموظفين (3 فأكثر)
+        <label className="je-f">عدد الموظفين
           <input className="ja-input ja-input--num" dir="ltr" inputMode="numeric" value={v.headcount} onChange={set('headcount')} maxLength={4} />
         </label>
       )}

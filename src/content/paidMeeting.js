@@ -5,7 +5,8 @@
  * their application (join_applications.price_sar); this is the public figure.
  *
  * Rules (Ali): no self-booking — we set the time; the fee is «رسوم تأكيد الجدية» and is
- * always said together with «تُخصم من أول شهر عند اشتراكك»; paid by card (mada / Apple Pay / Visa / Mastercard) through Moyasar, bank transfer only as a second option on request; no
+ * always said together with «تُخصم من أول شهر عند اشتراكك»; paid by card (mada / Apple Pay / Visa / Mastercard) through Moyasar OR by bank transfer with a receipt upload on the
+ * meeting link (/join/meeting/<token>), side by side (Ali 2026-12-10); no
  * refund talk, no guarantees, no scarcity.
  */
 import { PRICES } from "./prices.js";
@@ -17,8 +18,8 @@ export const MEETING_MINUTES = "15 إلى 20 دقيقة";
 
 export const MEETING_STEPS = [
   { k: "الطلب", t: "تقدّم على قائمة الانتظار في 5 دقائق. إذا كان التدريب الفردي هو الأنسب لك، يوصلك رابط اللقاء المبدئي." },
-  { k: "رسوم تأكيد الجدية", t: `تكتب بياناتك والأوقات اللي تناسبك، وتدفع ${MEETING_FEE_SAR} ريال بمدى أو Apple Pay أو البطاقة عبر صفحة آمنة.` },
-  { k: "نراجع طلبك", t: "يوصلك الإيصال على إيميلك، ونراجع الأوقات اللي كتبتها." },
+  { k: "رسوم تأكيد الجدية", t: `تكتب بياناتك والأوقات اللي تناسبك، وتدفع ${MEETING_FEE_SAR} ريال بالبطاقة (مدى أو Apple Pay أو فيزا وماستركارد) أو بتحويل بنكي ترفع إيصاله من نفس الرابط.` },
+  { k: "نراجع طلبك", t: "نتأكد من الدفع، ونراجع الأوقات اللي كتبتها." },
   { k: "يوصلك الموعد من د. علي", t: "يوصلك موعد اللقاء على الإيميل والواتساب مع ملف يضيفه لتقويمك." },
   { k: "تأكيد أو وقت ثاني", t: "تؤكد حضورك بضغطة، وإذا الوقت ما يناسبك تطلب وقت ثاني من نفس الرابط." },
   { k: "اللقاء", t: `${MEETING_MINUTES} مع ${MEETING_HOST} على Google Meet، وتطلع بخطة واضحة لمستواك وهدفك.` },
@@ -35,7 +36,7 @@ export const MEETING_FAQ = [
   },
   {
     q: "كيف أدفع؟",
-    a: "بمدى أو Apple Pay أو البطاقة (فيزا، ماستركارد)، من نفس صفحة اللقاء وعبر صفحة آمنة من مُيسّر. يوصلك الإيصال على إيميلك. وإذا تفضّل التحويل البنكي، كلمنا على واتساب ونرسل لك البيانات بنفس المبلغ.",
+    a: "بالبطاقة أو بالتحويل البنكي، بنفس المبلغ. البطاقة (مدى أو Apple Pay أو فيزا وماستركارد) عبر صفحة آمنة من مُيسّر، ويوصلك الإيصال على إيميلك. والتحويل البنكي على حساب الأكاديمية، وترفع صورة الإيصال من رابط اللقاء اللي يوصلك بعد طلب الانضمام، أو كلمنا على واتساب ونرسل لك البيانات.",
   },
   {
     q: "هل أختار موعد اللقاء بنفسي؟",

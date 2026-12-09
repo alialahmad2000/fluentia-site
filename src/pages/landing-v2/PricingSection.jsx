@@ -122,11 +122,13 @@ export default function PricingSection() {
         </Reveal>
 
         {/* Entry tier — التعلم الذاتي (wide, access after a short call, leads with lowest price) */}
+        {!PRICING.entryTier.unlisted && (
         <Reveal delay={0.18}>
           <div style={{ marginBottom: "var(--lp-space-2xl)" }}>
             <EntryCard tier={PRICING.entryTier} />
           </div>
         </Reveal>
+        )}
 
         {/* 3 monthly group tiers */}
         <div

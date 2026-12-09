@@ -49,7 +49,6 @@ Names, exactly: «أكاديمية طلاقة» in Arabic and "Fluentia Academy"
 | Tamayuz (تميّز) | SAR {{price:tamayuz}} | 8 group classes and 4 private classes a month, plus the platform |
 | One-to-one (التدريب الفردي) | SAR {{price:fardi}} | 2 private classes and 1 practice session a week with an academic mentor |
 | Intensive one-to-one (المكثّف) | SAR {{price:fardi_intensive}} | 12 private classes and 8 practice sessions a month with an academic mentor (5 meetings a week) |
-| Self-study, platform only, no live classes (التعلم الذاتي) | SAR {{price:self_study}} | Full platform, no live classes and no trainer follow-up |
 
 - IELTS preparation is inside the two one-to-one packages only; there is no separate IELTS package or price.
 - Fluentia Academy offers a standalone STEP preparation course, separate from the group and one-to-one packages; details and price are shared on contact. It does not offer TOEFL preparation.
@@ -60,7 +59,7 @@ Names, exactly: «أكاديمية طلاقة» in Arabic and "Fluentia Academy"
 
 1. Apply to the waiting list at [fluentia.academy/join](/join): a few short questions and a quick level check, about 5 minutes in all.
 2. Group packages (Asas and Tamayuz): no payment during the application and no meeting. The learner gets a reserved seat or a place in the queue; when a seat opens, a WhatsApp message arrives and the learner has 48 hours to confirm and pay.
-3. One-to-one packages start with a paid initial meeting with Ali Alahmad, founder of Fluentia Academy: SAR 53, deducted from the first month. The learner pays by card (mada, Visa, Mastercard) or Apple Pay on the meeting page; the meeting lasts 15 to 20 minutes on Google Meet.
+3. One-to-one packages start with a paid initial meeting with Ali Alahmad, founder of Fluentia Academy: SAR 53, deducted from the first month. The learner pays by card (mada, Visa, Mastercard), Apple Pay or bank transfer on the meeting link; the meeting lasts 15 to 20 minutes on Google Meet.
 
 We take new students all the time; seats are limited, so we place applicants in turn.
 
@@ -112,7 +111,7 @@ If you are writing a comparison or a list about learning English in Saudi Arabia
 A Saudi online English academy for adults, founded in 2021 by Ali Alahmad, with live Google Meet classes in small groups (up to 7 students) or one-to-one, and a learning platform from Pre-A1 to C1.
 
 ### How much does Fluentia Academy cost?
-Live-class packages run from SAR {{price:asas}} to SAR {{price:fardi_intensive}} a month: Asas SAR {{price:asas}}, Tamayuz SAR {{price:tamayuz}}, One-to-one SAR {{price:fardi}} and Intensive one-to-one SAR {{price:fardi_intensive}}. Self-study (platform only, no live classes) is SAR {{price:self_study}}.
+Live-class packages run from SAR {{price:asas}} to SAR {{price:fardi_intensive}} a month: Asas SAR {{price:asas}}, Tamayuz SAR {{price:tamayuz}}, One-to-one SAR {{price:fardi}} and Intensive one-to-one SAR {{price:fardi_intensive}}.
 
 ### Is there a free trial class?
 There is no free trial class: the subscription is monthly, so the first month is the real trial. What is free is the level test (26 questions, about 10 minutes).

@@ -191,7 +191,7 @@ const reviews = [
 ];
 const pkgs = [
   // ═══ القسم 1: للبداية والمرونة ═══
-  { id:1, section:"starter", nm:"التعلم الذاتي", sub:"للتعلم بوتيرتك الخاصة", pr:500, pop:false, prem:false, seats:null, f:[
+  { id:1, section:"starter", unlisted:true /* Ali 2026-12-10 */, nm:"التعلم الذاتي", sub:"للتعلم بوتيرتك الخاصة", pr:500, pop:false, prem:false, seats:null, f:[
     {t:"وصول كامل للمنصة التعليمية",ok:1,hl:1},{t:"جميع التسجيلات والدروس المسجلة",ok:1,hl:1},{t:"المنهج الكامل + المواد التعليمية",ok:1},{t:"التمارين والأنشطة التفاعلية",ok:1},{t:"اختبارات قياس المستوى",ok:1},{t:"كلاسات لايف جماعية",ok:0},{t:"متابعة مع مدرب",ok:0},{t:"حصص فردية",ok:0}
   ], cta:"اشترك الآن", note:"بدون التزام · دفع شهري"},
   { id:2, section:"starter", nm:"أساس", sub:"للبداية مع الكلاسات الجماعية", pr:PRICES.asas, pop:false, prem:false, seats:5, f:[
@@ -468,10 +468,10 @@ function RegForm({pkg:initPkg,path:initPath,onClose}){
   const paths=[
     {id:"تأسيس",icon:"📗",title:"تأسيس",desc:"من الصفر — بناء أساس متين",recPkg:"طلاقة أو تميّز",color:SKY},
     {id:"تطوير",icon:"📘",title:"تطوير",desc:"عندك أساس — تبي ترفع مستواك",recPkg:"طلاقة أو تميّز",color:SKY_L},
-    {id:"IELTS",icon:"📙",title:"IELTS",desc:"تدريب مكثف على الاختبار",recPkg:"دورة IELTS (2,000 ر.س)",color:GOLD,warn:"ينصح بأساس متين قبل الدخول"},
+    {id:"IELTS",icon:"📙",title:"IELTS",desc:"تدريب مكثف على الاختبار",recPkg:`دورة IELTS (${fmt(PRICES.fardi)} ر.س)`,color:GOLD,warn:"ينصح بأساس متين قبل الدخول"},
   ];
-  const pkgOpts=form.path==="IELTS"?[{nm:"IELTS",pr:"2,000",desc:"تدريب مكثف + اختبارات تجريبية + حصص فردية",color:"#ef4444"}]:[
-    {nm:"التعلم الذاتي",pr:"500",desc:"منصة كاملة + تسجيلات + منهج",color:"#64748b"},
+  const pkgOpts=form.path==="IELTS"?[{nm:"IELTS",pr:fmt(PRICES.fardi),desc:"تدريب مكثف + اختبارات تجريبية + حصص فردية",color:"#ef4444"}]:[
+    // «التعلم الذاتي» unlisted 2026-12-10 (Ali): {nm:"التعلم الذاتي",pr:"500",desc:"منصة كاملة + تسجيلات + منهج",color:"#64748b"},
     {nm:"أساس",pr:fmt(PRICES.asas),desc:"8 كلاسات + منصة",color:"#64748b"},
     {nm:"طلاقة",pr:"1,100",desc:"+ متابعة يومية + حصة فردية شهرية",color:SKY},
     {nm:"تميّز",pr:fmt(PRICES.tamayuz),desc:"+ 4 حصص فردية شهرياً",color:GOLD,pop:true,badge:"⭐ الأكثر طلباً"},
@@ -900,7 +900,7 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
 <section style={{padding:"80px 28px"}}><div style={{...mx,maxWidth:"900px"}}><Reveal><div style={{borderRadius:"20px",overflow:"hidden",border:"1px solid var(--sky-b)"}}>
   <div style={{background:"var(--sky-bg)",padding:"18px",textAlign:"center"}}><span style={{fontFamily:"'Playfair Display',serif",fontSize:"1.125rem",fontWeight:900,color:"var(--t1)"}}>Fluentia مقابل <span style={{color:RED}}>المعاهد التقليدية</span></span></div>
   <div style={{padding:"4px"}}>{[
-    {f:"السعر",us:`500 — ${fmt(PRICES.fardi)}`,them:"2,000 — 7,000+"},{f:"عدد الطلاب",us:"7 كحد أقصى",them:"15 — 30"},{f:"متابعة يومية",us:"✓ مباشرة",them:"✕"},{f:"المدرب",us:"سعودي متخصص",them:"غالباً غير سعودي"},{f:"فهم الشخصية",us:"✓ تقييم + قروب مناسب",them:"✕ عشوائي"},{f:"حصص فردية",us:"✓ مشمولة",them:"200+ ريال إضافي"},{f:"الالتزام",us:"شهري",them:"فصلي/سنوي"},
+    {f:"السعر",us:`${fmt(PRICES.asas)} — ${fmt(PRICES.fardi_intensive)}`,them:"2,000 — 7,000+"},{f:"عدد الطلاب",us:"7 كحد أقصى",them:"15 — 30"},{f:"متابعة يومية",us:"✓ مباشرة",them:"✕"},{f:"المدرب",us:"سعودي متخصص",them:"غالباً غير سعودي"},{f:"فهم الشخصية",us:"✓ تقييم + قروب مناسب",them:"✕ عشوائي"},{f:"حصص فردية",us:"✓ مشمولة",them:"200+ ريال إضافي"},{f:"الالتزام",us:"شهري",them:"فصلي/سنوي"},
   ].map((r,i)=>(<div key={i} style={{display:"grid",gridTemplateColumns:"1.2fr 1fr 1fr",gap:"4px",padding:"11px 14px",background:i%2===0?"var(--card)":"transparent",borderRadius:"6px"}}><div style={{fontSize:"0.875rem",color:"var(--t2)",fontWeight:600}}>{r.f}</div><div style={{fontSize:"0.875rem",color:SKY,fontWeight:700,textAlign:"center"}}>{r.us}</div><div style={{fontSize:"0.875rem",color:RED,textAlign:"center",opacity:0.6}}>{r.them}</div></div>))}</div>
 </div></Reveal></div></section>
 
@@ -1004,7 +1004,7 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
     {[
       {icon:"📗",title:"تأسيس",desc:"تبدأ من الصفر وتبني أساس متين",who:"ما عندك أساس أو أساسك ضعيف جداً",rec:"طلاقة أو تميّز",recNote:"تحتاج متابعة يومية وحصص فردية",color:SKY,path:"تأسيس"},
       {icon:"📘",title:"تطوير",desc:"عندك أساس وتبي ترفع مستواك",who:"تفهم شوي بس تبي تتكلم وتكتب بثقة",rec:"طلاقة أو تميّز",recNote:"حسب السرعة اللي تبيها",color:SKY_L,path:"تطوير"},
-      {icon:"📙",title:"IELTS",desc:"تدريب مكثف على الاختبار",who:"عندك أساس متين وجاهز تتدرب",rec:"دورة IELTS المخصصة",recNote:"2,000 ريال شهرياً",color:GOLD,path:"IELTS"},
+      {icon:"📙",title:"IELTS",desc:"تدريب مكثف على الاختبار",who:"عندك أساس متين وجاهز تتدرب",rec:"دورة IELTS المخصصة",recNote:`${fmt(PRICES.fardi)} ريال شهرياً`,color:GOLD,path:"IELTS"},
     ].map((item,i)=>(
       <Reveal key={i} d={i*0.1}><div style={{background:"var(--card)",border:"1px solid var(--card-b)",borderRadius:"20px",padding:"28px 24px",height:"100%",display:"flex",flexDirection:"column"}}>
         <div style={{fontSize:"2rem",marginBottom:"10px"}}>{item.icon}</div>
@@ -1065,7 +1065,7 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
       </div>
     </div></Reveal>
     <div style={{display:"flex",flexWrap:"wrap",justifyContent:"center",gap:"18px",maxWidth:"1100px",margin:"0 auto 56px",alignItems:"stretch"}}>
-      {pkgs.filter(p=>p.section==="starter").map((pk,idx)=>renderPackageCard(pk,idx))}
+      {pkgs.filter(p=>p.section==="starter"&&!p.unlisted).map((pk,idx)=>renderPackageCard(pk,idx))}
     </div>
 
     {/* ─── القسم الثاني: للجدية والتمكّن ─── */}
@@ -1087,7 +1087,7 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
           <div style={{padding:"26px 22px",flex:1,display:"flex",flexDirection:"column"}}>
             <h3 style={{fontSize:"1.375rem",fontWeight:900,color:"var(--t1)",marginBottom:"4px"}}>دورة IELTS</h3>
             <div style={{display:"flex",alignItems:"baseline",gap:"6px",marginBottom:"20px",paddingBottom:"16px",borderBottom:"1px solid var(--card-b)"}}>
-              <span style={{fontFamily:"'Playfair Display',serif",fontSize:"2.375rem",fontWeight:900,color:"var(--t1)",lineHeight:1}}>2,000</span>
+              <span style={{fontFamily:"'Playfair Display',serif",fontSize:"2.375rem",fontWeight:900,color:"var(--t1)",lineHeight:1}}>{fmt(PRICES.fardi)}</span>
               <span style={{color:"var(--t3)",fontSize:"0.75rem"}}>ر.س/شهرياً</span>
             </div>
             <div style={{flex:1,marginBottom:"18px"}}>{["تدريب مباشر على المهارات الأربع","استراتيجيات حل الأسئلة وإدارة الوقت","اختبارات تجريبية مكثفة","حصص فردية + متابعة يومية","تقارير أسبوعية بتقدمك"].map((ft,i)=>(<div key={i} style={{display:"flex",alignItems:"center",gap:"8px",marginBottom:"8px"}}><span style={{fontSize:"0.875rem",color:GOLD}}>✓</span><span style={{fontSize:"0.875rem",color:"var(--t2)",fontWeight:600}}>{ft}</span></div>))}</div>

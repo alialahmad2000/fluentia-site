@@ -332,6 +332,7 @@ export function Pricing({ title }) {
           ))}
         </div>
 
+        {!entry.unlisted && (
         <article className="pv-self pv-rv">
           <div className="pv-self-main">
             <p className="pv-vip-badge">{entry.badge}</p>
@@ -346,6 +347,7 @@ export function Pricing({ title }) {
             {entry.ctaLabel}
           </Cta>
         </article>
+        )}
 
         <AutoRenewNote className="pv-pricing-foot pv-rv" />
         <p className="pv-pricing-foot pv-rv">
@@ -480,7 +482,7 @@ export function Footer({ mark = "mark" }) {
         </div>
         <p className="pv-foot-brief">
           <strong>باختصار:</strong> أكاديمية طلاقة (Fluentia Academy) أكاديمية سعودية لتعليم الإنجليزي أونلاين للبالغين — حصص
-          مباشرة عبر Google Meet في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، ومنصّة تعلّم من Pre-A1 إلى C1. الباقات من 500
+          مباشرة عبر Google Meet في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، ومنصّة تعلّم من Pre-A1 إلى C1. الباقات من {fmt(PRICING.tiers[0].price)}
           ر.س شهرياً، وقبل أي دفع، فريقنا يتواصل معك ويوضح لك كل التفاصيل.
         </p>
         <nav className="pv-foot-guide" aria-label="دليل طلاقة">

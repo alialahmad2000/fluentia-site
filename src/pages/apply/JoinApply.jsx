@@ -35,6 +35,11 @@ const ERRORS = {
 const errText = (r) => (r && r.message_ar) || ERRORS[r && r.error] || 'صار خلل عندنا. جرّب بعد لحظات، وإجاباتك محفوظة.';
 
 /** ٠١٢٣ / ۰۱۲۳ → 0123 */
+// Site-side label overrides for options the join-apply edge function sends (Ali 2026-12-10).
+// Only the shown label changes; the stored value (o.v) is untouched. The fluentia-lms
+// questions.ts label for 'toefl' is still «TOEFL».
+const SITE_LABEL = { toefl: 'التوفل (قريباً)' };
+const optLabel = (o) => SITE_LABEL[o.v] || o.label;
 const toAscii = (s) => String(s || '').replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
 
 /** Saudi mobile → 05XXXXXXXX; other countries kept as +<digits>. null when it can't be a phone. */
@@ -157,7 +162,7 @@ function Field({ q, initial, female, busy, onAnswer, onSkip }) {
               onClick={() => !busy && onAnswer(o.v)}
               disabled={busy}
             >
-              {o.label}
+              {optLabel(o)}
             </button>
           ))}
         </div>
@@ -176,7 +181,7 @@ function Field({ q, initial, female, busy, onAnswer, onSkip }) {
             const on = multi.includes(o.v);
             return (
               <button key={o.v} type="button" className={`ja-chip ja-chip--multi${on ? ' is-on' : ''}`} aria-pressed={on} onClick={() => toggle(o.v)}>
-                <span className="ja-tick" aria-hidden="true">{on ? '✓' : ''}</span>{o.label}
+                <span className="ja-tick" aria-hidden="true">{on ? '✓' : ''}</span>{optLabel(o)}
               </button>
             );
           })}

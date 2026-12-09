@@ -137,7 +137,7 @@ export const COMPARE = {
   h2: "قارن الباقتين",
   intro: "الباقتين فرديتين بالكامل. الفرق في الإيقاع، وفي جلسات الممارسة مع المرشد الأكاديمي.",
   rows: [
-    // no-break spaces keep «3,000 ر.س» and «/ شهرياً» whole when a phone column wraps
+    // no-break spaces keep «3,100 ر.س» and «/ شهرياً» whole when a phone column wraps
     { label: "السعر الشهري", vip: `${fmt(vip.price)}\u00a0ر.س /\u00a0شهرياً`, int: `${fmt(intensive.price)}\u00a0ر.س /\u00a0شهرياً`, strong: true },
     { label: "حصص فردية مع معلمك", vip: "حصتان أسبوعياً", int: "12 في الشهر · 3 أسبوعياً" },
     { label: "جلسات ممارسة مع المرشد الأكاديمي", vip: "جلسة واحدة أسبوعياً · متابعة أخف",  int: "8 في الشهر · 2 أسبوعياً" },
