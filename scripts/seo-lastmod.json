@@ -1,10 +1,12 @@
 {
   "/": "2026-12-09",
   "/about": "2026-12-09",
+  "/ai": "2026-12-09",
   "/articles": "2026-12-04",
   "/articles/اسئلة-مقابلة-عمل-بالانجليزي": "2026-12-08",
   "/articles/ايميل-رسمي-بالانجليزي": "2026-12-08",
   "/articles/سيرة-ذاتية-بالانجليزي": "2026-12-08",
+  "/business": "2026-12-09",
   "/careers": "2026-12-05",
   "/complaints": "2026-12-08",
   "/en/about": "2026-12-09",
@@ -38,7 +40,6 @@
   "/guide/is-fluentia-legit": "2026-12-09",
   "/guide/online-english-riyadh-jeddah-dammam": "2026-12-09",
   "/guide/online-english-saudi-arabia": "2026-12-09",
-  "/prices": "2026-12-09",
   "/guide/private-english-lessons-online": "2026-12-09",
   "/guide/private-english-teacher-online": "2026-12-09",
   "/guide/private-training": "2026-12-09",
@@ -60,6 +61,7 @@
   "/partners": "2026-12-09",
   "/partners/terms": "2026-12-09",
   "/press": "2026-12-09",
+  "/prices": "2026-12-09",
   "/privacy": "2026-12-08",
   "/private": "2026-12-09",
   "/stories": "2026-12-09",
@@ -78,7 +80,5 @@
   "/work-english/medical": "2026-12-08",
   "/work-english/medical-lab": "2026-12-08",
   "/work-english/nursing": "2026-12-08",
-  "/work-english/pharmacy": "2026-12-08",
-  "/business": "2026-12-09",
-  "/ai": "2026-12-09"
+  "/work-english/pharmacy": "2026-12-08"
 }

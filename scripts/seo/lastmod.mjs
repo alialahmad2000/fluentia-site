@@ -45,6 +45,9 @@ const map = {
   "/journal": ["src/pages/journal/JournalIndex.jsx", "src/content/journal/index.js"],
   "/articles": ["src/pages/articles/ArticlesIndex.jsx"],
   "/mac": ["public/mac"],
+  // Sprint 100K P5 pages (17fa41e)
+  "/waves": ["src/pages/sprint/WavesPage.jsx", "src/pages/sprint/SprintShell.jsx", "src/content/sprintPages.js"],
+  "/executive": ["src/pages/executive", "src/pages/sprint/ExecutiveForm.jsx", "src/content/sprintPages.js"],
 };
 
 /** url -> source files behind it (also used by indexnow.mjs to map a git diff to URLs). */
@@ -79,6 +82,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     }
     const d = gitDate(files);
     if (d) out[key] = d;
+  }
+  // Keep entries this script cannot compute (a page added by hand without a mapping above) instead of
+  // silently dropping them; add the page to `map` to have git date it.
+  if (existsSync(OUT)) {
+    const prev = JSON.parse(readFileSync(OUT, "utf8"));
+    const kept = Object.keys(prev).filter((k) => !(k in out));
+    for (const k of kept) out[k] = prev[k];
+    if (kept.length) console.log(`seo-lastmod: kept ${kept.length} unmapped url(s): ${kept.join(", ")}`);
   }
   const sorted = Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
   writeFileSync(OUT, JSON.stringify(sorted, null, 2) + "\n");

@@ -101,8 +101,10 @@ export const REDIRECTS = [
   { from: "/packages", to: "/#fx-lanes", status: 301 },
   // 2026-12-09 (SEO/GEO phase 3 B): /prices is the one price page (content/guide/pricing.md, `path: /prices`).
   // /pricing and the old guide URL (and its markdown twin) answer one 301 hop to it.
+  // `/guide/pricing/` too: _redirects matches the slash form separately, and it used to 308 to the old page.
   { from: "/pricing", to: "/prices", status: 301 },
   { from: "/guide/pricing", to: "/prices", status: 301 },
+  { from: "/guide/pricing/", to: "/prices", status: 301 },
   { from: "/guide/pricing.md", to: "/prices.md", status: 301 },
   // 2026-12-08 cannibalization: articles that competed with a /guide page 301 to the winner
   // (src/content/articles.js RETIRED_ARTICLES). Percent-encoded: _redirects matches the raw path.
