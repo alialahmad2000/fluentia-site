@@ -44,7 +44,7 @@ Its Phase 1 (free-trial removal across guide/articles/work-english/StartPage, 50
 | C1 | §4 content batch 1: items 1–3 (female tutor, comparison 2026, 3 × fluentia-vs pages incl. yalla); sources-phase3.md; push + verify | DONE (779d20b, 2026-12-09) |
 | C2 | §4 content batch 2: items 4–9 (scholarship, IELTS universities, nurses, test fee, academic vs general, free courses); push + verify | DONE (cfb920b + d046458, 2026-12-09) |
 | C3 | §4 content batch 3: items 10–15 (job-market stats, EF EPI + cities update, Aramco, ChatGPT, emails/presentations/meetings + hub, pronunciation); push + verify | DONE (bff0648, 07ed634, cfa23a2, ec6e279 → 320e077, 2026-12-09) |
-| C4 | §4 quick wins: existing-page title/H1 fixes, course-prices rows, how-long Cambridge GLH, IELTS hub vs sales page, de-cannibalise the 3 clusters (301s single-hop), /stories noindex if <3 real stories; push + verify | TODO |
+| C4 | §4 quick wins: existing-page title/H1 fixes, course-prices rows, how-long Cambridge GLH, IELTS hub vs sales page, de-cannibalise the 3 clusters (301s single-hop), /stories noindex if <3 real stories; push + verify | DONE (8e4e2f1, 89b29e3, 7008904, 1b591a8, 7704a6b, 112039b, 2026-12-10) |
 | D | §5 + §6 + §8: regenerate llms/llms-full/.md mirrors + sitemaps with real lastmod; full §6 verification (grep gate, JSON-LD parse, FAQ schema == visible, GPTBot 10 new pages, broken links, 301 single-hop, Lighthouse mobile /, /prices, /private); run `scripts/seo/indexnow.mjs` for every changed/new URL; write `docs/seo/PHASE3-REPORT-DATA.md` (fixed list, new URLs, NEEDS-ALI numbered, next 10 page ideas) | TODO |
 
 ## Log
@@ -564,3 +564,57 @@ NEEDS-ALI added in C3 (#106–#112):
 - #110 our mistakes log has no sound-level category
 - #111 Aramco publishes no IELTS band (FYI; re-check at registration)
 - #112 the /v/ count in the pronunciation study does not add up (FYI)
+
+### Phase C4 — Quick wins on existing pages (DONE 2026-12-10)
+Commits on main (times +03). Each push was a fast-forward after `git fetch` (origin/main had not moved since `78ef6b1`), so no merge was needed:
+- `8e4e2f1` (23:59, 9 Dec) quick wins (1/4): the interview guide is now «أسئلة مقابلة العمل بالإنجليزي وأجوبتها» (H1 «… 15 سؤالاً بإجابات مترجمة وطريقة STAR»). The 15 model answers of `/articles/اسئلة-مقابلة-عمل-بالانجليزي` moved into it, plus a banking-interview section, and the article 301s to it through `RETIRED_ARTICLES` (one hop; its vercel.json rewrite, work-English links and articleUpgrades entry removed). speaking-fluency → «تحسين المحادثة بالإنجليزي: كيف تطوّر الطلاقة في الكلام؟»; english-from-zero → «كورس إنجليزي من الصفر للكبار (تأسيس)», H1 «أبغى أتعلم إنجليزي من الصفر: من أين يبدأ الكبار؟».
+- `89b29e3` (00:08) (2/4): course-prices and how-long (details below); `docs/seo/sources-phase3.md` «Phase C4».
+- `7008904` (00:16) (3/4): IELTS hub vs sales page, private and choose clusters re-angled, /stories noindex.
+- `1b591a8` (00:23) (4/4): english-for-work merged into english-for-employees with a 301; every reference repointed; keywords.md; NEEDS-ALI #113–#115.
+- `7704a6b` (00:24) `npm run seo:lastmod` after the content commits (english-for-work key removed in `1b591a8`).
+- `112039b` (00:28) `{{price:self_study}}` on the last three C4-edited pages (how-to-choose, english-from-zero, ielts-private-training); rendered output byte-identical, so lastmod was not re-run.
+- plus this handoff commit.
+
+What was done, by war-plan §4 item:
+1. **Titles/H1** for interviews, speaking-fluency and english-from-zero (above). Existing authors kept (founder `#ali`).
+2. **course-prices**: rows for British Council (4 weeks, 24 h, from 2,898 SAR incl. VAT, about 121 SAR an hour; 30 h = 3,795; "from 77 SAR per hour" = the 90-hour package before VAT), EF English Center Riyadh (6 weeks 3,425; 12 weeks 6,530; IELTS 4,183; Business 4,667; no hours published, so no per-hour figure) and Al-Faisal (748 SAR a level online = 40 h, 18.7 SAR an hour; about 12.5 in bundles; 1,495 in person). A dated note on the Saudi Council of Engineers + EF offer (news of 17 Nov 2020, «تبدأ من 299 ريالاً»), presented as old and "ask first" (#114). Fluentia's price per class only from tokens (`{{perclass:*}}`, `{{permeet:fardi_intensive}}`). Every figure re-read on the provider's own page on 2026-12-10.
+3. **how-long**: Cambridge English guided learning hours (about 200 h per CEFR level, the cumulative A1 90–100 … C2 1,000–1,200 table, the four factors, "a guideline only"). The help-centre page answers 403 to scripts, so it was read through its public API (logged).
+4. **IELTS hub vs sales page**: `/guide/ielts` is the information hub, «دليل اختبار IELTS في السعودية: الرسوم والأنواع والدرجات» (H1 «دليل اختبار IELTS: الرسوم وAcademic أم General والدرجات المطلوبة في السعودية»). New fees section (1,705 / UKVI 1,815 / one-skill retake from 1,075) and required-scores section (scholarship 5.5 / 46 iBT, KSU, KKU, UK nursing) summarised from the C2 detail pages with links; 7 information FAQs; the sales copy is now a 2-line pointer to `/guide/ielts-private-training` (private packages only, no band guarantee), which stays the sales page. Anchors on faq and online-english-saudi-arabia follow the intent.
+5. **De-cannibalisation** (one primary per intent; the only 301 is the work page):
+   - *Private cluster, no 301*: `/private` is primary. private-training = what each 1:1 programme includes and costs; private-english-lessons-online = «كيف تختار دروس إنجليزي خصوصية أونلاين؟ 6 معايير» (criteria, independent tutor vs booking platform vs academy, questions before paying); private-english-teacher-online = how a 1:1 tutor works and who it suits (its duplicated comparison table became «أي برنامج فردي يناسبك؟»); group-vs-private and female-english-tutor-online unchanged.
+   - *Choose/cities cluster, no 301*: how-to-choose = «10 أسئلة قبل أن تدفع»; online-english-saudi-arabia = the overview (its evaluation checklist cut to a summary + link, the guide map re-anchored); the cities page keeps the local data. best-online-english-academy-saudi was already merged in C1.
+   - *Work cluster*: `/guide/english-for-work` → `/guide/english-for-employees` (bare, `/` and `.md`, one hop each, in `scripts/cloudflare-routing.mjs` after the C1 block). The unique content moved over: situations table with model sentences, the three things that make work English harder, the weekly plan, field curriculum, interviews/CV with unlimited correction, free materials (no hard-coded verb count), the package table with a "why" column, the EF EPI source (re-read 2026-12-10), and the two unique FAQs. New title «دورة إنجليزي للموظفين أونلاين: إنجليزي العمل والوظيفة», H1 «… ماذا يحتاج عملك وأي مسار يناسبك؟», 8 FAQs. Repointed: 10 guide pages (related lists and body links), the email and CV articles (`articleUpgrades.js`), the work-English page related list, the seo-lastmod key, keywords.md (clusters 1, 3, 4, 5, 6, 7; the interview-pair note is superseded).
+   - *Reviewed, kept separate*: the EF EPI page (national) vs the cities page's EF section (city scores), already cross-linked; workplace-english-phrases stays the phrases hub next to english-for-employees.
+6. **/stories**: `PAGE_SEO["/stories"].noindex = STORIES.length < 3` (1 story now), so it serves «noindex, nofollow» and leaves the sitemap; it flips back by itself at the third story (#115).
+7. **Self-study price**: `{{price:self_study}}` on every C4-edited page.
+
+Files (`78ef6b1..112039b`):
+- `content/guide/`: deleted english-for-work; edited business, english-course-prices-saudi, english-for-employees, english-for-job-interviews, english-from-zero, english-presentations, english-saudi-job-market-stats, english-work-emails, faq, fluentia-vs-passion, how-long-to-learn-english, how-to-choose-online-english-academy, ielts, ielts-for-nurses-health-saudi, ielts-private-training, online-english-saudi-arabia, private-english-lessons-online, private-english-teacher-online, private-training, speaking-fluency, workplace-english-phrases
+- `src/`: content/articles.js, content/articleUpgrades.js, content/seo.js, content/workEnglish.js, pages/work/WorkEnglishHub.jsx, pages/work/WorkEnglishPage.jsx
+- `scripts/`: cloudflare-routing.mjs, seo-lastmod.json; `vercel.json`
+- `docs/seo/`: NEEDS-ALI.md, keywords.md, sources-phase3.md, this file
+
+Local gates (fresh `npm run build` of `112039b`, exit 0):
+- build-guide 57 pages (58 − english-for-work); build-sitemaps 97 URLs (99 − /stories − english-for-work); `dist/_redirects` has the three new lines; no `{{` left in dist; `english-for-work` appears nowhere outside the 301s and docs history.
+- distcheck: JSON-LD parses on every C4 page and the FAQPage equals the visible FAQ (employees 8). Edited pages keep the founder author, as the rules require. `/business` (path `/business`) checked by hand.
+- pagecheck: fixed on the way «الأفضل» (employees FAQ) and «نتيجة مضمونة» (employees, fluentia-vs-passion). Accepted flags: «دورة/دورات» outside headings (FACTS line 81 allows them; mostly the official «دورة ستيب مستقلة»); older text in faq («هل في حصة تجريبية مجانية؟» answered «ما عندنا…», «التسجيل المعتمد» = the class recording, «نضمن» inside the STEP answer) and business («هل عندكم حصة تجريبية مجانية للموظفين؟» answered «ما عندنا حصة تجريبية مجانية»).
+- bancheck: only TOEFL as requirement facts or «ما نقدّم تحضير التوفل», and «ما عندنا حصة تجريبية».
+- `wt/dist` and `wt/dist-ssr` deleted after the verify.
+
+Live verify (curl -A GPTBot, after the "Cloudflare Pages" check succeeded):
+- `7704a6b` (check success 00:27): `scratchpad/c3/tools/liveverify.py` on the 20 C4 guide pages + 20 `.md` mirrors: **40/40 byte-identical to the local build** (beacon aside), brand line present, all 20 in llms.txt and sitemap-guide.xml, 0 problems.
+- `scratchpad/c4/livecheck.sh`: 4/4 single-hop 301s (english-for-work bare, `/`, `.md`, and the percent-encoded interview article; each target answers 200 directly); /stories serves «noindex, nofollow»; the new text is live on ielts, private-english-lessons-online, how-to-choose, english-for-employees, course-prices, how-long, interviews, speaking-fluency, english-from-zero, /business and /work-english/medical; sitemap-guide.xml and llms.txt no longer list english-for-work: 0 problems.
+- `112039b`: check success 00:32; liveverify on the 3 re-tokenised pages + english-for-employees (+ .md): 8/8 byte-identical, 0 problems. livecheck.sh: one run during the cut-over missed one check (not repeatable); the next 3 runs were 0 problems. The email and CV articles no longer link english-for-work (checked live).
+
+Blockers: none. FYI: the branch ref `feat/seo-geo-p3-war` now also exists on origin (pushed once with `1b591a8`); main is the deploy branch.
+
+For Phase D:
+- IndexNow for the C4 URLs: /guide/english-for-job-interviews, /guide/speaking-fluency, /guide/english-from-zero, /guide/english-course-prices-saudi, /guide/how-long-to-learn-english, /guide/ielts, /guide/ielts-private-training, /guide/private-english-lessons-online, /guide/private-english-teacher-online, /guide/private-training, /guide/how-to-choose-online-english-academy, /guide/online-english-saudi-arabia, /guide/faq, /guide/english-for-employees, /business, /guide/english-presentations, /guide/english-saudi-job-market-stats, /guide/english-work-emails, /guide/workplace-english-phrases, /guide/fluentia-vs-passion, /guide/ielts-for-nurses-health-saudi, /stories, the email and CV articles, /work-english/*; and the two 301 sources (/guide/english-for-work, the old interview article) so engines pick up the redirects.
+- §6 "301 single-hop": include the C1 and C4 redirects.
+- A literal «500» self-study price is still typed on 13 pages C4 did not touch (it matches `prices.js` today): apps-vs-tutor-vs-academy, ai, about, fluentia-vs-berlitz, fluentia-vs-ef, fluentia-vs-preply, group-vs-private, how-it-works, is-fluentia-legit, index, press, online-english-riyadh-jeddah-dammam, pricing. Swap in `{{price:self_study}}` in one pass (rendered output stays identical).
+- Re-check the British Council, EF Riyadh and Al-Faisal prices and the SCE note when the next price season starts.
+
+NEEDS-ALI added in C4 (#113–#115):
+- #113 FYI: the two 301s (interview article, english-for-work); open items #3, #10 and #19 now apply to english-for-employees
+- #114 is the Saudi Council of Engineers + EF offer (2020, from 299 SAR) still running?
+- #115 /stories is noindex until 3 real stories (1 now)
