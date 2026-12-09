@@ -45,7 +45,7 @@ Its Phase 1 (free-trial removal across guide/articles/work-english/StartPage, 50
 | C2 | §4 content batch 2: items 4–9 (scholarship, IELTS universities, nurses, test fee, academic vs general, free courses); push + verify | DONE (cfb920b + d046458, 2026-12-09) |
 | C3 | §4 content batch 3: items 10–15 (job-market stats, EF EPI + cities update, Aramco, ChatGPT, emails/presentations/meetings + hub, pronunciation); push + verify | DONE (bff0648, 07ed634, cfa23a2, ec6e279 → 320e077, 2026-12-09) |
 | C4 | §4 quick wins: existing-page title/H1 fixes, course-prices rows, how-long Cambridge GLH, IELTS hub vs sales page, de-cannibalise the 3 clusters (301s single-hop), /stories noindex if <3 real stories; push + verify | DONE (8e4e2f1, 89b29e3, 7008904, 1b591a8, 7704a6b, 112039b, 2026-12-10) |
-| D | §5 + §6 + §8: regenerate llms/llms-full/.md mirrors + sitemaps with real lastmod; full §6 verification (grep gate, JSON-LD parse, FAQ schema == visible, GPTBot 10 new pages, broken links, 301 single-hop, Lighthouse mobile /, /prices, /private); run `scripts/seo/indexnow.mjs` for every changed/new URL; write `docs/seo/PHASE3-REPORT-DATA.md` (fixed list, new URLs, NEEDS-ALI numbered, next 10 page ideas) | TODO |
+| D | §5 + §6 + §8: regenerate llms/llms-full/.md mirrors + sitemaps with real lastmod; full §6 verification (grep gate, JSON-LD parse, FAQ schema == visible, GPTBot 10 new pages, broken links, 301 single-hop, Lighthouse mobile /, /prices, /private); run `scripts/seo/indexnow.mjs` for every changed/new URL; write `docs/seo/PHASE3-REPORT-DATA.md` (fixed list, new URLs, NEEDS-ALI numbered, next 10 page ideas) | DONE (fc1edad … 810905a + report, 2026-12-10) |
 
 ## Log
 (each phase appends: what was done, files changed, commit hash, live-verify result, blockers)
@@ -618,3 +618,51 @@ NEEDS-ALI added in C4 (#113–#115):
 - #113 FYI: the two 301s (interview article, english-for-work); open items #3, #10 and #19 now apply to english-for-employees
 - #114 is the Saudi Council of Engineers + EF offer (2020, from 299 SAR) still running?
 - #115 /stories is noindex until 3 real stories (1 now)
+
+### Phase D — Regenerate, verify, IndexNow, report data (DONE 2026-12-10)
+Commits on main (times +03). Started with `git fetch` + `git merge origin/main` (`7495eee`); origin/main did not move during the phase, so every push was a fast-forward:
+- `fc1edad` (01:04) `{{price:self_study}}` on the 15 guide pages that still typed «500» (30 spots: about, ai, apps-vs-tutor-vs-academy, en-about, en-press, fluentia-vs-berlitz, fluentia-vs-ef, fluentia-vs-preply, group-vs-private, how-it-works, index, is-fluentia-legit, online-english-riyadh-jeddah-dammam, press, pricing); rendered output byte-identical. `scripts/seo/entity-check.mjs` accepts the Phase B «| طلاقة» suffix on /guide, /articles and /journal (full brand still required elsewhere).
+- `ebb98b8` (01:04) font-race CLS: Readex Pro v27 self-hosted (`public/fonts/readex-pro-v27-{arabic,latin,latin-ext,vietnamese}.woff2`, @font-face in `scripts/guide/guide.css`); `build-guide.mjs` preloads readex-arabic, kufam-800-arabic, readex-latin and kufam-800-latin at the top of `<head>` and no longer loads Google Fonts. `public/_headers`: `/fonts/*` `max-age=2592000`; `/fonts/readex-pro-v27-*` `public, max-age=31536000, immutable` (versioned names). Repo file only, no Cloudflare setting touched.
+- `f2ea55c` (01:14) `scripts/seo/lastmod.mjs` skips commits whose message says "byte-identical" (token-only edits no longer move lastmod). FACTS.md: a row for what pages print since P6 (gross prices 780 / 1,555 / 2,070 / 3,100, range, per-class figures, card-first wording) and a row for the homepage impact band (12,000 / 8,700 / 7,900 / 500 = platform counts of 2026-11-16 rounded down, `Acts.jsx` IMPACT_STATS, homepage only). NEEDS-ALI #75 gate result, #116, #117.
+- `fb4f501` (01:14) Western digits: article bylines (`ArticlePage.jsx`, `ar-EG-u-nu-latn`), /partners steps (`PartnersLanding.jsx`), form sections (`_shared/ApplicationForm.jsx`), commission calculator (`_shared/CommissionCalculator.jsx`, `en-US`).
+- `99e8b6a` (01:15) `npm run seo:lastmod`: /partners and /partners/terms → 2026-12-10.
+- `810905a` (01:18) NEEDS-ALI #75 note on its own line.
+- plus this commit: `docs/seo/PHASE3-REPORT-DATA.md` (new) and this file.
+
+Regenerated (by the build from the content, no hand edits): llms.txt, llms-full.txt, every `.md` mirror, sitemap.xml + sitemap-pages (38) / sitemap-guide (52) / sitemap-journal (7) = 97 URLs, lastmod from git (`npm run seo:lastmod`). llms.txt lists /prices, /business, /ai, /press, /en/press and the 2026 comparison page.
+
+Verification (§6), fresh `npm run build` of `810905a` (exit 0; sync-prices "prices.js matches the table"; build-guide 57 pages), then live after the deploy (push 01:18:55, GitHub check "Cloudflare Pages" success 01:20:31):
+
+| Check | Local build | Live |
+|---|---|---|
+| Forbidden-claim grep (§2.10) | 0 unintended; intended residue only (negated free trial, «العرض التجريبي» vocabulary, «د. علي الأحمد» on React pages + 2 article bylines #58, TOEFL negations/requirements, Laila tile #68, superlatives in advice/negations, legacy noindex #64) | same bytes (below) |
+| Numbers traceable (28 routes: 19 new guides, /prices, /business, /ai, /press, /en/press, /executive, /waves, /private, /) | 6 untraced, all explained: /press + /en/press «29%» screenshot caption and «512 × 512» icon size; /private «89 percent» in an English example; /executive «7,000» (#75) | same bytes |
+| JSON-LD parses / FAQ == visible | 465 blocks, 0 errors / 58 pages, 420 Q, 0 mismatches | same bytes |
+| GPTBot full text | n/a | 133/133 files byte-identical to the local build (beacon removed): 57 guide-template pages + 57 `.md`, llms.txt, llms-full.txt, 4 sitemaps, robots.txt, /, /private, /about, /partners, /executive, /waves, /start, /stories, /work-english, /work-english/it, 2 articles; min 1,003 visible chars, min 705 Arabic letters on Arabic pages |
+| Internal links | 3,282 links, 198 targets, 0 missing, 0 via redirect (5 `/tour/*` = Pages Function) | /tour/{unit,library,grammar,verbs,expressions} 200 |
+| 301s single-hop | 28 rules in `_redirects` | 28/28: one hop (26 × 301, 2 × 308), each target 200 directly |
+| entity-check | 100 pages, 0 problems | — |
+| Fonts | 57/57 guide pages preload readex-v27-arabic, 0 Google Fonts | readex-v27 `max-age=31536000, immutable`; alexandria `max-age=2592000`; bytes equal; 0 googleapis on live guide pages |
+| Arabic-Indic digits | only /start/form (noindex, `StartPage.jsx` belongs to another session) | — |
+
+Lighthouse mobile, production, 01:21–01:25, load average 6.9–19 (other sessions), benchmarkIndex 842–1,704:
+- /: median **84** (55, 67, 85, 86, 84) vs Phase B 69; LCP 2.62 s (2.5 s); CLS 0 ×5; TBT median 428 ms.
+- /prices: median **98** (98, 99, 98, 98, 99) vs 91; LCP 1.34 s (2.06 s); CLS 0 in 4 of 5, run 1 = 0.061 (the new font files' first fetch from a cold edge right after the deploy; runs 2–5 = 0). Before: one run of 5 at 0.29.
+- /private: median **99** (66, 99, 99, 99, 99) vs 90; LCP 1.28 s; CLS ≤ 0.003.
+- /guide/faq: 99, 98, 100 vs 96, 95, 78; CLS 0 ×3 (was 0.27 in one of 3).
+- No page worse. Runs 1 of / and /private lost on TBT only (host CPU). Scripts: `scratchpad/d/lh.sh`, `lhsum.py`.
+
+IndexNow: `node scripts/seo/indexnow.mjs --urls <95> --send` at 01:22 → **HTTP 200**, 95 URLs: everything changed or added since `5494433^` (FIXES Phase 1 onwards: guides, React pages, the 8 article URLs incl. the 6 retired ones, the data JSON), plus /start, the 11 /work-english field pages, and the 301 sources /pricing, /guide/pricing, /guide/best-online-english-academy-saudi, /guide/english-for-work. Key file live (200, text/plain). Future pushes: `.github/workflows/indexnow.yml` (sleep 300, `--since $BEFORE --send`).
+
+Report data: `docs/seo/PHASE3-REPORT-DATA.md` (verification, 43 fixed items, 22 new pages + 1 JSON + the 301s, NEEDS-ALI merged into 32 questions in the orchestrator's order with refs, next 10 page ideas from the autocomplete data).
+
+Scripts (scratchpad, not committed): `d/gatesD.py`, `d/classifyD.py`, `d/numbersD.py` + `d/routesD.txt`, `d/fontcov.py`, `d/liveD.py` (live byte compare, redirects, font headers, /tour), `d/lh.sh`, `d/lhsum.py`. `wt/dist`, `wt/dist-ssr` and the before/after build copies deleted after the verify.
+
+Blockers: none.
+
+NEEDS-ALI added in D: #116 new gross prices 780 / 1,555 / 2,070 / 3,100 (supersedes the per-class figures of #69); #117 card payment for subscriptions and the IBAN still on /join/meeting/<token> (extends #37, #59, #107; #106 otherwise settled). #75 gained the gate result (/executive is the only indexable page with numbers outside FACTS; not edited).
+
+FYI for whoever comes next:
+- /start/form still renders Arabic-Indic digits (noindex; `StartPage.jsx` is another session's).
+- The homepage impact band (12,000 / 8,700 / 7,900 / 500) is a 2026-11-16 snapshot: refresh it before quoting it anywhere else.
+- Re-check dates: competitor figures by March 2027; MOH plan mid-2027; EF EPI and ETS at their next editions; Aramco CDPNE when registration opens; British Council, EF Riyadh and Al-Faisal prices next season.
