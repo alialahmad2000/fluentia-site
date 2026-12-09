@@ -26,6 +26,9 @@ export const SEE_INSIDE = "شاهد المنصة من الداخل";
 
 // The quiet line under the hero's call (2026-11-12): what the call costs — nothing.
 export const HERO_TRUST = "بدون التزام · دفع شهري";
+// The descriptive line under the H1 (SEO/GEO phase 3 B, docs/seo/FACTS.md §00): says what the
+// academy IS in plain words, so the poetic H1 is never the only heading text a crawler reads.
+export const HERO_DESCRIPTOR = "أكاديمية طلاقة: دورات إنجليزي أونلاين مع مدربين ومدربات سعوديين للموظفين والكبار";
 
 export const TITLES = {
   pains: [

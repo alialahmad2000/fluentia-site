@@ -99,7 +99,11 @@ export const REDIRECTS = [
   // 2026-12-06 (paid-meeting polish): /packages and /pricing are typed and shared but 404'd. Exact paths only:
   // the brochures at /packages/*.pdf are static files and keep serving.
   { from: "/packages", to: "/#fx-lanes", status: 301 },
-  { from: "/pricing", to: "/#fx-lanes", status: 301 },
+  // 2026-12-09 (SEO/GEO phase 3 B): /prices is the one price page (content/guide/pricing.md, `path: /prices`).
+  // /pricing and the old guide URL (and its markdown twin) answer one 301 hop to it.
+  { from: "/pricing", to: "/prices", status: 301 },
+  { from: "/guide/pricing", to: "/prices", status: 301 },
+  { from: "/guide/pricing.md", to: "/prices.md", status: 301 },
   // 2026-12-08 cannibalization: articles that competed with a /guide page 301 to the winner
   // (src/content/articles.js RETIRED_ARTICLES). Percent-encoded: _redirects matches the raw path.
   ...Object.entries(RETIRED_ARTICLES).map(([slug, to]) => ({

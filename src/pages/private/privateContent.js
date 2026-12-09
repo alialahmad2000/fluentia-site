@@ -30,6 +30,17 @@ export const DEFAULT_PKG = intensive.id;
 export const CTA = "اطلب التفاصيل";
 export const INTENSIVE_TAG = "في الفردي المكثّف";
 
+/**
+ * The answer-first paragraph under the hero (SEO/GEO phase 3 B, war plan §3.5): brand +
+ * both prices in one quotable paragraph, then the waiting-list line and the date the
+ * facts were last checked against docs/seo/FACTS.md (hand-set; bump when they change).
+ */
+export const ANSWER = {
+  text: `باختصار: التدريب الفردي في أكاديمية طلاقة (Fluentia Academy) بـ ${fmt(vip.price)} ريال شهرياً (حصتان فرديتان وجلسة ممارسة واحدة أسبوعياً)، والتدريب الفردي المكثّف بـ ${fmt(intensive.price)} ريال شهرياً (12 حصة فردية و8 جلسات ممارسة)، أونلاين عبر Google Meet مع مدربين ومدربات سعوديين.`,
+  waitlist: "نستقبل طلاب جدد باستمرار، والمقاعد محدودة فنرتّب الانضمام بالدور.",
+  updated: { iso: "2026-12-09", ar: "9 ديسمبر 2026" },
+};
+
 export const HERO = {
   badge: "التدريب الفردي · VIP",
   h1: "برنامج إنجليزي مبني عليك أنت.",
@@ -188,6 +199,24 @@ export const FAQ_PRIVATE = {
     {
       q: "هل المنصّة مشمولة؟",
       a: "نعم. في الفردي المكثّف المنصّة التعليمية كاملة مفتوحة لك طوال اشتراكك.",
+    },
+    // Phase 3 B: the price, start, cancel and scope answers (facts: docs/seo/FACTS.md).
+    // The FAQPage JSON-LD in PrivatePage.jsx is built from these same strings.
+    {
+      q: "كم سعر التدريب الفردي في أكاديمية طلاقة؟",
+      a: `التدريب الفردي ${fmt(vip.price)} ريال شهرياً: حصتان فرديتان وجلسة ممارسة واحدة أسبوعياً مع المرشد الأكاديمي. والتدريب الفردي المكثّف ${fmt(intensive.price)} ريال شهرياً: 12 حصة فردية و8 جلسات ممارسة. الاشتراك شهري بلا التزام طويل.`,
+    },
+    {
+      q: "كيف أبدأ التدريب الفردي؟",
+      a: "تقدّم طلب الانضمام لقائمة الانتظار في نحو 5 دقائق، وبعده لقاء مبدئي مع علي الأحمد، مؤسس أكاديمية طلاقة، رسومه 50 ريال تُخصم من أول شهر. نستقبل طلاب جدد باستمرار، والمقاعد محدودة فنرتّب الانضمام بالدور.",
+    },
+    {
+      q: "هل أقدر أجرّب قبل ما أشترك؟",
+      a: "ما عندنا حصة تجريبية مجانية، والاشتراك شهري، فأول شهر هو تجربتك الحقيقية. وتقدر تلغي التجديد بأي وقت، ويستمر وصولك لين نهاية الشهر المدفوع.",
+    },
+    {
+      q: "هل يشمل التدريب الفردي تحضير IELTS؟",
+      a: "نعم، تحضير IELTS متاح ضمن التدريب الفردي والمكثّف فقط. وما نقدّم تحضير ستيب ولا التوفل حالياً، ولا نضمن درجة معيّنة: النتيجة تعتمد على التزامك وممارستك.",
     },
   ],
 };

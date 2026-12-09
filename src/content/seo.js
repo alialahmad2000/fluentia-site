@@ -46,9 +46,17 @@ export const BRAND_TITLE_SUFFIX = "أكاديمية طلاقة Fluentia Academy"
 export const BRAND_TITLE_SUFFIX_EN = "Fluentia Academy (أكاديمية طلاقة)";
 const BRAND_TAIL = /^(?:.*(?:طلاقة|Fluentia).*)$/i;
 
-export function brandTitle(title, lang = "ar") {
-  const suffix = lang === "en" ? BRAND_TITLE_SUFFIX_EN : BRAND_TITLE_SUFFIX;
-  if (title.includes(BRAND_TITLE_SUFFIX) || title.includes(BRAND_TITLE_SUFFIX_EN)) return title;
+/**
+ * Short suffix (Phase 3 B, 2026-12-09, war plan §3.7): guide, article and journal titles end
+ * «| طلاقة» (brand = "short"); the full bilingual suffix stays on /, /about, /prices, /ai, /press and
+ * every other site page. Short mode also strips a full suffix, so it is idempotent.
+ */
+export const BRAND_TITLE_SHORT = "طلاقة";
+
+export function brandTitle(title, lang = "ar", brand = "full") {
+  const short = brand === "short" && lang !== "en";
+  const suffix = short ? BRAND_TITLE_SHORT : lang === "en" ? BRAND_TITLE_SUFFIX_EN : BRAND_TITLE_SUFFIX;
+  if (!short && (title.includes(BRAND_TITLE_SUFFIX) || title.includes(BRAND_TITLE_SUFFIX_EN))) return title;
   let core = title.trim();
   for (;;) {
     const m = core.match(/^(.*\S)\s+(?:\||—|-|–)\s+([^|—–]+)$/);
@@ -226,7 +234,7 @@ export const PAGE_SEO = {
   "/private": {
     title: "التدريب الفردي: برنامج إنجليزي مبني عليك",
     description:
-      "معلم خاص، مرشد أكاديمي، ومنهج مصمم لمجالك. تجربة إنجليزي فردية مكثفة لأسرع تقدّم ممكن.",
+      "التدريب الفردي في أكاديمية طلاقة بـ2,000 ريال شهرياً، والمكثّف بـ3,000: معلم خاص، مرشد أكاديمي، ومنهج مصمم لمجالك، أونلاين مع مدربين ومدربات سعوديين.",
     ogTitle: "التدريب الفردي | برنامج إنجليزي مبني عليك",
   },
 
@@ -346,7 +354,7 @@ export function normalizeSeo(entry) {
     // `canonical`: a route that renders the same page as another names it here
     // (/start and /apply → /join), so search engines index one URL.
     url: `${SITE}${(entry.canonical || entry.path) === "/" ? "/" : entry.canonical || entry.path}`,
-    title: brandTitle(entry.title, entry.lang || "ar"),
+    title: brandTitle(entry.title, entry.lang || "ar", entry.brand),
     description: entry.description,
     ogType: entry.ogType || "website",
     ogTitle,
@@ -359,6 +367,8 @@ export function normalizeSeo(entry) {
     ogImageAlt: entry.ogImageAlt || null,
     lang: entry.lang || "ar",
     alternates: entry.alternates || null,
+    // kept so a second normalizeSeo() pass (<Seo entry>) yields the same title
+    brand: entry.brand || null,
   };
 }
 
@@ -380,6 +390,7 @@ export function articleSeo(article) {
   return normalizeSeo({
     path: `/articles/${article.slug}`,
     title: `${article.seoTitle || article.title} | أكاديمية طلاقة`,
+    brand: "short",
     description: article.description,
     ogType: "article",
     ogTitle: article.seoTitle || article.title,
@@ -393,6 +404,7 @@ export function journalSeo(article) {
   return normalizeSeo({
     path: `/journal/${article.slug}`,
     title: `${article.title} | مجلة طلاقة`,
+    brand: "short",
     description: article.description,
     ogType: "article",
     ogTitle: article.title,

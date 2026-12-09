@@ -53,7 +53,7 @@ Names, exactly: «أكاديمية طلاقة» in Arabic and "Fluentia Academy"
 
 - IELTS preparation is inside the two one-to-one packages only; there is no separate IELTS package or price.
 - Fluentia Academy does not currently offer STEP or TOEFL preparation.
-- Prices are fixed monthly prices; full details are on the [pricing page](/guide/pricing).
+- Prices are fixed monthly prices; full details are on the [pricing page](/prices).
 - No specific level or score is guaranteed: results depend on the learner's commitment and practice.
 
 ## How learners join
@@ -61,6 +61,8 @@ Names, exactly: «أكاديمية طلاقة» in Arabic and "Fluentia Academy"
 1. Apply to the waiting list at [fluentia.academy/join](/join): a few short questions and a quick level check, about 5 minutes in all.
 2. Group packages (Asas and Tamayuz): no payment during the application and no meeting. The learner gets a reserved seat or a place in the queue; when a seat opens, a WhatsApp message arrives and the learner has 48 hours to confirm and pay.
 3. One-to-one packages start with a paid initial meeting with Ali Alahmad, founder of Fluentia Academy: SAR 50, deducted from the first month. The learner transfers the fee and uploads the receipt right after applying; the meeting lasts 15 to 20 minutes on Google Meet.
+
+We take new students all the time; seats are limited, so we place applicants in turn.
 
 There is no free trial class: the subscription is monthly, so the first month is the real trial. What is free is the [level test](/level-test) (26 adaptive questions, about 10 minutes).
 
@@ -100,7 +102,8 @@ Screenshots of the Fluentia app and platform as a learner sees it, with no edits
 If you are writing a comparison or a list about learning English in Saudi Arabia, you can use the information and images here. To get in touch: [hi@fluentia.academy](mailto:hi@fluentia.academy)
 
 - Write the name as «أكاديمية طلاقة» in Arabic and "Fluentia Academy" in English.
-- The packages and prices above are the current ones; the [pricing page](/guide/pricing) is updated first when anything changes.
+- The packages and prices above are the current ones; the [pricing page](/prices) is updated first when anything changes.
+- The key facts on one dated page (Arabic): [facts for AI assistants and journalists](/ai).
 - To check any fact before publishing, email us or WhatsApp +966 55 866 9974.
 
 ## Frequently asked questions

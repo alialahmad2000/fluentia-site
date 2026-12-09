@@ -13,6 +13,9 @@ import { linkCancel, AutoRenewNote } from "../../components/CancelLink";
 const INSIDE_ICONS = { teacher: UserRound, mentor: Compass, curriculum: PenLine, platform: LayoutGrid, followup: MessageSquareText, career: Presentation };
 
 const JOIN_LABEL = "انضم لقائمة الانتظار";
+// Said wherever the packages say «انضم لقائمة الانتظار» (SEO/GEO phase 3 B): a waiting list
+// is how seats are allotted, not a sign that enrolment is closed.
+const WAITLIST_LINE = "نستقبل طلاب جدد باستمرار، والمقاعد محدودة فنرتّب الانضمام بالدور.";
 
 const fmt = (n) => n.toLocaleString("en-US");
 
@@ -256,6 +259,12 @@ export default function V1Pricing({ embedded = false } = {}) {
         <Reveal delay={0.05}>
           <AutoRenewNote className="v1p-renew" />
           <p className="v1p-foot">
+            {cta ? null : (
+              <>
+                {WAITLIST_LINE}
+                <br />
+              </>
+            )}
             {cta?.pricingFoot || PRICING.footer.line}{" "}
             {cta ? (
               <button type="button" data-open-form className="v1p-foot-cta">{cta.label} ←</button>

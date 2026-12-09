@@ -71,4 +71,4 @@ Berlitz شركة دولية بمراكز لغات في السعودية وصفو
 ## المصادر وتاريخ المراجعة
 
 - Berlitz السعودية: [الصفحة الرئيسية](https://www.berlitz.com/en-sa)، [الصفوف الجماعية أونلاين](https://www.berlitz.com/en-sa/adults/online/group-classes)، [الدروس الخاصة أونلاين](https://www.berlitz.com/en-sa/adults/online/private-classes). راجعناها بتاريخ 9 ديسمبر 2026 وقد تتغيّر.
-- معلومات طلاقة: [الأسعار](/guide/pricing) و[طريقة العمل](/guide/how-it-works) و[صفحة الانضمام](/join).
+- معلومات طلاقة: [الأسعار](/prices) و[طريقة العمل](/guide/how-it-works) و[صفحة الانضمام](/join).

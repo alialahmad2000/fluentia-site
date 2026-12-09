@@ -3,7 +3,7 @@ import { bookingHref } from "../../lib/booking";
 import { HERO, TRUSTED_LOGOS } from "../landing-v2/content";
 import { track } from "./scroll";
 import DawnSun from "./DawnSun";
-import { CTA_LABEL, HERO_LINES_HOME, HERO_TRUST, SEE_INSIDE } from "./copy";
+import { CTA_LABEL, HERO_DESCRIPTOR, HERO_LINES_HOME, HERO_TRUST, SEE_INSIDE } from "./copy";
 
 /**
  * «الفجر» hero — the homepage's first screen since 2026-11-14
@@ -171,6 +171,7 @@ export default function DawnHero() {
           <span className="dh-l"><span className="dh-l-in">{l1.text}</span></span>{" "}
           <span className="dh-l"><span className="dh-l-in dh-grad">{l2.text}</span></span>
         </h1>
+        <p className="dh-note dh-after" style={{ marginTop: 12 }}>{HERO_DESCRIPTOR}</p>
         <p className="dh-sub dh-after">{HERO.lead}</p>
         <div className="dh-actions dh-after">
           <a href={bookingHref()} data-open-form className="fx-btn fx-btn--primary dh-cta">

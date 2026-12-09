@@ -98,8 +98,12 @@ export function Final({ gl, children, dawn = false }) {
   );
 }
 
+// «آخر تحديث» under the homepage «باختصار» paragraph: the date its facts (prices, packages)
+// were last checked against docs/seo/FACTS.md. Hand-set like /about; never the build time.
+const HOME_UPDATED = { iso: "2026-12-09", ar: "9 ديسمبر 2026" };
+
 const GUIDE_LINKS = [
-  { href: "/guide/pricing", label: "الأسعار" },
+  { href: "/prices", label: "الأسعار" },
   { href: "/guide/faq", label: "الأسئلة الشائعة" },
   { href: "/guide/how-it-works", label: "كيف تبدأ" },
   { href: "/guide/private-training", label: "التدريب الفردي" },
@@ -132,6 +136,7 @@ export function Footer({ mode, onMode }) {
             <strong style={{ fontWeight: 600 }}>باختصار:</strong> أكاديمية طلاقة (Fluentia Academy) أكاديمية سعودية لتعليم
             الإنجليزي أونلاين للبالغين — حصص مباشرة عبر Google Meet في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي،
             ومنصّة تعلّم من Pre-A1 إلى C1. باقات الحصص المباشرة من 750 إلى 3,000 ر.س شهرياً، والانضمام بطلب لقائمة الانتظار.
+            {" "}آخر تحديث: <time dateTime={HOME_UPDATED.iso}>{HOME_UPDATED.ar}</time>.
           </p>
           {/* «دليل طلاقة» — the static fact pages at /guide/ (scripts/build-guide.mjs).
               Plain <a>: they are not router routes, so a full load is required. */}

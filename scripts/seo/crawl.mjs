@@ -91,11 +91,11 @@ await pool(pages, 4, async (rec) => {
 
 // extra probes: 404 behaviour, robots/llms files, www, http
 const probes = {};
-for (const p of ["/this-page-does-not-exist-xyz", "/guide/does-not-exist-xyz", "/articles/zzz-not-real", "/robots.txt", "/llms.txt", "/llms-full.txt", "/.well-known/security.txt", "/humans.txt", "/favicon.ico", "/en", "/en/about", "/about/ali", "/sitemap_index.xml", "/guide.md", "/guide/pricing.md"]) {
+for (const p of ["/this-page-does-not-exist-xyz", "/guide/does-not-exist-xyz", "/articles/zzz-not-real", "/robots.txt", "/llms.txt", "/llms-full.txt", "/.well-known/security.txt", "/humans.txt", "/favicon.ico", "/en", "/en/about", "/about/ali", "/sitemap_index.xml", "/guide.md", "/prices.md", "/guide/pricing", "/pricing"]) {
   const { chain, final } = await fetchChain(SITE + p, BOTS.Googlebot);
   probes[p] = { status: final ? final.status : chain.at(-1).status, ct: final?.ct, bytes: final?.body.length, chain: chain.map((c) => `${c.status} ${c.url}${c.location ? " -> " + c.location : ""}`), titleOrHead: final?.ct?.includes("html") ? (final.body.match(/<title[^>]*>([^<]*)/i) || [])[1] : (final?.body || "").slice(0, 120) };
 }
-for (const p of ["http://fluentia.academy/", "https://www.fluentia.academy/", "https://fluentia.academy/guide", "https://fluentia.academy/guide/pricing/", "https://fluentia.academy/Guide/pricing"]) {
+for (const p of ["http://fluentia.academy/", "https://www.fluentia.academy/", "https://fluentia.academy/guide", "https://fluentia.academy/guide/faq/", "https://fluentia.academy/Guide/faq"]) {
   const { chain, final } = await fetchChain(p, BOTS.Googlebot);
   probes[p] = { status: final ? final.status : chain.at(-1).status, chain: chain.map((c) => `${c.status} ${c.url}${c.location ? " -> " + c.location : ""}`) };
 }

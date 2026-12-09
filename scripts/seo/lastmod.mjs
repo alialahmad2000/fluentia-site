@@ -53,7 +53,9 @@ export async function urlSources() {
   for (const f of readdirSync(join(ROOT, "content/guide"))) {
     if (!f.endsWith(".md") || f === "README.md") continue;
     const slug = f.replace(/\.md$/, "");
-    src[slug === "index" ? "/guide/" : slug === "en-about" ? "/en/about" : slug === "press" ? "/press" : slug === "en-press" ? "/en/press" : `/guide/${slug}`] = [`content/guide/${f}`];
+    // a page with `path:` in its frontmatter lives there (/prices, /business, /ai: phase 3 B)
+    const fmPath = readFileSync(join(ROOT, "content/guide", f), "utf8").match(/^---\n[\s\S]*?^path:\s*(\S+)\s*$/m)?.[1];
+    src[fmPath || (slug === "index" ? "/guide/" : slug === "en-about" ? "/en/about" : slug === "press" ? "/press" : slug === "en-press" ? "/en/press" : `/guide/${slug}`)] = [`content/guide/${f}`];
   }
   for (const f of readdirSync(join(ROOT, "src/content/work-english"))) src[`/work-english/${f.replace(/\.js$/, "")}`] = [`src/content/work-english/${f}`];
   for (const f of readdirSync(join(ROOT, "src/content/journal"))) {

@@ -68,6 +68,17 @@ export const ORG_LD = {
     { "@type": "Country", name: "Oman" },
   ],
   knowsLanguage: ["ar", "en"],
+  // Phase 3 B (war plan §3.9): the homepage hero line, and the topics the academy teaches (FACTS §00).
+  slogan: "انجلش يبيض وجهك",
+  knowsAbout: [
+    "English as a foreign language for Arabic-speaking adults",
+    "تعليم الإنجليزي للكبار",
+    "Conversational English",
+    "English for work",
+    "IELTS preparation",
+    "CEFR levels Pre-A1 to C1",
+    "Live online English classes",
+  ],
   sameAs: [...PROFILES.map((p) => p.url), APP_STORE_URL],
   contactPoint: {
     "@type": "ContactPoint",

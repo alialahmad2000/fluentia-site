@@ -540,6 +540,10 @@ export const FOOTER = {
     { label: "الإنجليزي للعمل", href: "/work-english" },
     { label: "دخول الطلاب", href: "https://app.fluentia.academy" },
     { label: "برنامج الشركاء", href: "/partners" },
+    { label: "الأسعار", href: "/prices" },
+    { label: "للشركات", href: "/business" },
+    { label: "للإعلام", href: "/press" },
+    { label: "معلومات للذكاء الاصطناعي والصحافة", href: "/ai" },
   ],
   copyright: "© 2026 Fluentia Academy · طلاقة. كل الحقوق محفوظة.",
   // The registered entity, as printed on every student invoice and payment

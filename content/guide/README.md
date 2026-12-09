@@ -16,7 +16,7 @@ So a fact is edited in exactly one place. **Facts come only from
 
 ```
 ---
-slug: pricing                      # URL: /guide/pricing  (index.md → /guide/)
+slug: faq                          # URL: /guide/faq  (index.md → /guide/; `path: /prices` overrides it)
 order: 3                           # position in the hub list
 section: core                      # core | intent | decision | learn | trust
 title: أسعار أكاديمية طلاقة 2026: الباقات وما تشمله   # <title>, ≤ 60 chars, contains «طلاقة»

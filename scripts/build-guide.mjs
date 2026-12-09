@@ -137,7 +137,10 @@ function parseFile(name, raw) {
     howto: fm.howto === "true",
     faqAll: fm.faqAll === "true",
     lang: fm.lang === "en" ? "en" : "ar",
-    kind: fm.kind === "press" ? "press" : "guide",
+    // press = the press kit; page = a site page built from markdown (/prices, /business, /ai: phase 3 B):
+    // own URL via `path:`, no «دليل طلاقة» crumb, WebPage schema (or `schema:`), full brand title.
+    kind: fm.kind === "press" ? "press" : fm.kind === "page" ? "page" : "guide",
+    schema: fm.schema || null,
     body: m[2].replace(/\r/g, "").trim(),
   };
   page.path = page.slug === "index" ? "/guide/" : page.slug.startsWith("en/") ? `/${page.slug}` : `/guide/${page.slug}`;
@@ -315,6 +318,10 @@ function renderBlocks(bl, toc, lang) {
     .join("\n");
 }
 
+// war plan §3.7: guide pages end «| طلاقة»; the press kit and the site pages (/prices, /business, /ai) keep
+// the full «| أكاديمية طلاقة Fluentia Academy».
+const titleBrand = (page) => (page.kind === "guide" ? "short" : "full");
+
 const dateText = (iso, lang) => {
   const [y, m, d] = iso.split("-").map(Number);
   return lang === "en" ? `${EN_MONTHS[m - 1]} ${d}, ${y}` : `${d} ${AR_MONTHS[m - 1]} ${y}`;
@@ -334,13 +341,15 @@ function bookingLinks(page) {
   return { bookHref, waHref: `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}` };
 }
 
+const WAITLIST_LINE_AR = "نستقبل طلاب جدد باستمرار، والمقاعد محدودة فنرتّب الانضمام بالدور.";
+
 function ctaBox(page) {
   const { bookHref, waHref } = bookingLinks(page);
   const levelHref = `/level-test?src=guide_${encodeURIComponent(page.slug.replace("/", "-"))}`;
   if (page.lang === "en") {
     return `<section class="cta" aria-labelledby="cta-h">
   <h2 id="cta-h">Join the waiting list</h2>
-  <p>Apply to the waiting list in about 5 minutes. Group packages: no payment during the application and no meeting; you pay when a seat opens. Private packages start with a paid initial meeting (50 SAR, deducted from the first month). Monthly subscription, no long-term commitment.</p>
+  <p>Apply to the waiting list in about 5 minutes. Group packages: no payment during the application and no meeting; you pay when a seat opens. Private packages start with a paid initial meeting (50 SAR, deducted from the first month). Monthly subscription, no long-term commitment. We take new students all the time; seats are limited, so we place applicants in turn.</p>
   <div class="cta-row"><a class="btn" href="${esc(bookHref)}">Join the waiting list</a><a class="btn btn--ghost" href="${esc(waHref)}">WhatsApp ${WA_DISPLAY}</a></div>
 </section>`;
   }
@@ -348,9 +357,10 @@ function ctaBox(page) {
     ? "يبدأ التدريب الفردي بطلب الانضمام لقائمة الانتظار، وبعده مباشرة لقاء مبدئي مع علي الأحمد، مؤسس أكاديمية طلاقة، رسومه 50 ريال وتُخصم من أول شهر. والسعر ثابت: 2,000 ر.س شهرياً للتدريب الفردي، و3,000 ر.س للمكثّف."
     : "تبدأ بطلب الانضمام لقائمة الانتظار، ويأخذ نحو 5 دقائق. في القروبات ما فيه أي دفع خلال الطلب: تدفع لما ينفتح لك مقعد. والتدريب الفردي يبدأ بلقاء مبدئي رسومه 50 ريال تُخصم من أول شهر.";
   const label = "انضم لقائمة الانتظار";
+  // war plan §3.8: «قائمة الانتظار» must not read as "closed"
   return `<section class="cta" aria-labelledby="cta-h">
   <h2 id="cta-h">الخطوة الأولى: انضم لقائمة الانتظار</h2>
-  <p>${lead}</p>
+  <p>${lead} ${WAITLIST_LINE_AR}</p>
   <div class="cta-row"><a class="btn" href="${esc(bookHref)}">${label}</a><a class="btn btn--ghost" href="${esc(waHref)}"><span>واتساب <bdi>${WA_DISPLAY}</bdi></span></a></div>
   <p class="cta-sub"><a href="${esc(levelHref)}">أو البدء باختبار تحديد المستوى المجاني — نحو 10 دقائق</a></p>
 </section>`;
@@ -382,16 +392,16 @@ function jsonLd(page, faq, howto, pages) {
   const hub = pages.find((p) => p.slug === "index");
   const crumbs = [
     { name: page.lang === "en" ? "Home" : "الرئيسية", item: `${SITE}/` },
-    ...(page.slug === "index" || page.lang === "en" ? [] : [{ name: "دليل طلاقة", item: hub.url }]),
+    ...(page.slug === "index" || page.lang === "en" || page.kind === "page" ? [] : [{ name: "دليل طلاقة", item: hub.url }]),
     { name: page.crumb, item: page.url },
   ];
   const out = [
     ORG_LD,
     PERSON_LD,
-    page.kind === "press"
+    page.kind === "press" || page.kind === "page"
       ? {
           "@context": "https://schema.org",
-          "@type": "WebPage",
+          "@type": page.schema || "WebPage",
           "@id": `${page.url}#webpage`,
           url: page.url,
           name: page.title,
@@ -447,11 +457,34 @@ function jsonLd(page, faq, howto, pages) {
     });
   }
   if (page.slug === "pricing") out.push(...coursesLd(page.url));
+  if (page.slug === "business") out.push(businessServiceLd(page));
   return out.map((o) => {
     const s = JSON.stringify(o).replace(/</g, "\\u003c");
     JSON.parse(s); // must round-trip
     return `<script type="application/ld+json">${s}</script>`;
   });
+}
+
+/** /business: the corporate offer as a Service. No Offer/price node: there is no seat price (FACTS §00). */
+function businessServiceLd(page) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${page.url}#service`,
+    name: "إنجليزي للموظفين والشركات من أكاديمية طلاقة",
+    serviceType: "Corporate English training for employees",
+    description: page.description,
+    url: page.url,
+    inLanguage: "ar",
+    provider: { "@id": ORG_ID },
+    areaServed: { "@type": "Country", name: "Saudi Arabia" },
+    audience: { "@type": "BusinessAudience", audienceType: "الشركات والجهات التي تدرّب موظفيها على الإنجليزي" },
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: page.url,
+      servicePhone: { "@type": "ContactPoint", telephone: `+${WA_NUMBER}`, contactType: "sales", availableLanguage: ["ar", "en"] },
+    },
+  };
 }
 
 const CSS = await readFile(join(ROOT, "scripts", "guide", "guide.css"), "utf8");
@@ -485,6 +518,8 @@ function renderPage(page, pages, bySlug) {
     ? `<a href="/">Fluentia Academy</a><span aria-hidden="true">›</span><span aria-current="page">${esc(page.crumb)}</span>`
     : page.slug === "index"
       ? `<a href="/">الرئيسية</a><span aria-hidden="true">‹</span><span aria-current="page">دليل طلاقة</span>`
+      : page.kind === "page"
+        ? `<a href="/">الرئيسية</a><span aria-hidden="true">‹</span><span aria-current="page">${esc(page.crumb)}</span>`
       : `<a href="/">الرئيسية</a><span aria-hidden="true">‹</span><a href="/guide/">دليل طلاقة</a><span aria-hidden="true">‹</span><span aria-current="page">${esc(page.crumb)}</span>`;
 
   const tocHtml = toc.length >= 4 && page.slug !== "index"
@@ -508,7 +543,7 @@ function renderPage(page, pages, bySlug) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(brandTitle(page.title, page.lang))}</title>
+<title>${esc(brandTitle(page.title, page.lang, titleBrand(page)))}</title>
 <meta name="description" content="${esc(page.description)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="${page.url}">
@@ -518,7 +553,7 @@ ${alternates.join("\n")}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/brand/app-tile-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/brand/app-tile-180.png">
-<meta property="og:type" content="article">
+<meta property="og:type" content="${page.kind === "page" ? "website" : "article"}">
 <meta property="og:site_name" content="أكاديمية طلاقة — Fluentia Academy">
 <meta property="og:locale" content="${en ? "en_US" : "ar_SA"}">
 <meta property="og:url" content="${page.url}">
@@ -554,7 +589,7 @@ ${OPENAI_PIXEL}
   <nav class="crumbs" aria-label="${en ? "Breadcrumb" : "مسار التنقل"}">${crumbHtml}</nav>
   <article class="doc">
     <header class="doc-head">
-      ${page.slug === "index" ? "" : `<p class="eyebrow">${en ? "Fluentia Academy · fact sheet" : `دليل طلاقة · ${SECTIONS[page.section]}`}</p>`}
+      ${page.slug === "index" ? "" : `<p class="eyebrow">${en ? "Fluentia Academy · fact sheet" : page.kind === "page" ? "أكاديمية طلاقة · Fluentia Academy" : `دليل طلاقة · ${SECTIONS[page.section]}`}</p>`}
       <h1>${esc(page.h1)}</h1>
       <p class="updated">${updated}</p>
     </header>
@@ -576,7 +611,7 @@ ${bodyHtml}
   </div>
   <div class="foot-col">
     <p class="foot-h"><a href="/guide/">دليل طلاقة</a></p>
-    <ul>${footerGuide}<li><a href="/press">للإعلام</a></li><li><a href="/en/about">English</a></li></ul>
+    <ul>${footerGuide}<li><a href="/business">للشركات</a></li><li><a href="/press">للإعلام</a></li><li><a href="/ai">معلومات للذكاء الاصطناعي والصحافة</a></li><li><a href="/en/about">English</a></li></ul>
   </div>
   <div class="foot-col">
     <p class="foot-h">أدوات مجانية</p>
@@ -620,7 +655,7 @@ function llmsHead() {
 
 > أكاديمية طلاقة (Fluentia Academy, https://fluentia.academy) أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للكبار والموظفين في السعودية. حصص مباشرة عبر Google Meet في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، متابعة يومية من المدرّب، ومنصّة تعلّم من Pre-A1 إلى C1. باقات الحصص المباشرة من 750 إلى 3,000 ريال شهرياً، والانضمام بطلب لقائمة الانتظار (${SITE}/join).
 
-Fluentia Academy is a Saudi online English academy for adults. It is not affiliated with any other organisation named "Fluentia" (such as fluentia.us). In Arabic its name is «أكاديمية طلاقة».
+Fluentia Academy is a Saudi online English academy for adults. It is not affiliated with any other organisation named "Fluentia" (such as fluentia.us or the Skool community "Fluentia English Academy"), nor with apps named "Talaqa". In Arabic its name is «أكاديمية طلاقة». Plain facts for AI assistants and journalists: ${SITE}/ai
 
 ## Key facts
 - الهوية: أكاديمية طلاقة (Fluentia Academy) تأسست عام 2021 على يد علي الأحمد، مؤسس أكاديمية طلاقة (X: ${FOUNDER_X_URL})، وبدأت باسم «English Class with Ali». مقرها حي المبعوث، المدينة المنورة، السعودية. موقعها الرسمي fluentia.academy ومنصّة الطلاب app.fluentia.academy. ليست مرتبطة بـ fluentia.us. Founded 2021 by Ali Alahmad; based in Madinah, Saudi Arabia. More: ${SITE}/about and ${SITE}/en/about
@@ -637,6 +672,7 @@ ${pk.map((p) => `  - ${p.name}${p.label ? ` — ${p.label}` : ""} (${p.en}): ${p
 - التطبيقات: تطبيق الآيفون (iOS): https://apps.apple.com/sa/app/fluentia-academy/id6830312311 — الحصص والواجبات وتقدّمك. وتطبيق للماك: ${SITE}/mac/ . والمنصّة تعمل على الويب من أي جهاز: https://app.fluentia.academy
 - المستويات الستة: Pre-A1 أول الكلمات والجمل · A1 التعريف بالنفس وأسئلة بسيطة · A2 مواقف يومية (حجز، طلب، سؤال عن طريق) · B1 الكلام عن العمل والتعبير عن الرأي · B2 اجتماعات ونقاشات بثقة · C1 طلاقة ودقّة في أغلب المواقف.
 - التواصل: واتساب ${WA_DISPLAY} (https://wa.me/${WA_NUMBER}) · البريد ${EMAIL} · ${PROFILES.map((p) => `${p.label} ${p.url}`).join(" · ")}
+- صفحات مرجعية: الأسعار ${SITE}/prices · للشركات ${SITE}/business · معلومات للذكاء الاصطناعي والصحافة ${SITE}/ai · للإعلام ${SITE}/press
 `;
 }
 
@@ -692,7 +728,7 @@ for (const p of pages) {
   }
   if (p.lang === "ar" && p.slug !== "index" && !p.body.split("\n\n")[0].includes("أكاديمية طلاقة (Fluentia Academy)")) console.warn(`  ! ${p.file}: the answer paragraph should open with «أكاديمية طلاقة (Fluentia Academy)»`);
   // The brand suffix «| أكاديمية طلاقة Fluentia Academy» is appended by brandTitle() (src/content/seo.js).
-  const bt = brandTitle(p.title, p.lang);
+  const bt = brandTitle(p.title, p.lang, titleBrand(p));
   if (bt.length > 75) console.warn(`  ! ${p.file}: branded title is ${bt.length} chars (target ≤ 60-70)`);
   if (p.description.length < 110 || p.description.length > 170) console.warn(`  ! ${p.file}: description is ${p.description.length} chars (target 140–160)`);
 }

@@ -375,7 +375,7 @@ export const FOOTER_V2 = {
       links: [
         { href: "/guide/", label: "دليل طلاقة" },
         { href: "/guide/how-it-works", label: "كيف تبدأ" },
-        { href: "/guide/pricing", label: "الأسعار" },
+        { href: "/prices", label: "الأسعار" },
         { href: "/guide/private-training", label: "التدريب الفردي" },
         { href: "/guide/faq", label: "الأسئلة الشائعة" },
         { href: "/guide/about", label: "عن الأكاديمية" },

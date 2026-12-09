@@ -20,6 +20,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MotionConfig, AnimatePresence, motion } from "framer-motion";
 import { UserRound, Compass, LayoutGrid, Check, Minus } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 import Seo from "../../components/Seo";
 import BrandMark from "../../components/BrandMark";
 import "../../styles/v1-tokens.css";
@@ -43,13 +44,60 @@ import { storiesFor } from "../../data/stories";
 const PRIVATE_STORIES = storiesFor("private");
 import {
   PACKAGES, HERO, ORBIT, TEAM, CURRICULUM, WEEK, COMPARE,
-  FIT, FAQ_PRIVATE, FINAL, STICKY,
+  FIT, FAQ_PRIVATE, FINAL, STICKY, ANSWER,
 } from "./privateContent";
+
+// JSON-LD (SEO/GEO phase 3 B). The FAQPage is built from the very strings V1FAQ shows,
+// so schema and visible text can never drift. The Service lists the two real monthly
+// prices from PRICING (no «from» price, no rating). Provider = the one Organization node.
+const SITE = "https://fluentia.academy";
+const ORG = { "@id": `${SITE}/#organization` };
+const FAQ_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ_PRIVATE.items.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+};
+const SERVICE_LD = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${SITE}/private#service`,
+  name: "التدريب الفردي في الإنجليزي من أكاديمية طلاقة",
+  serviceType: "Private online English training",
+  description: ANSWER.text.replace(/^باختصار: /, ""),
+  url: `${SITE}/private`,
+  provider: ORG,
+  areaServed: { "@type": "Country", name: "Saudi Arabia" },
+  availableLanguage: ["ar", "en"],
+  offers: PACKAGES.map((p) => ({
+    "@type": "Offer",
+    name: p.name,
+    price: String(p.price),
+    priceCurrency: "SAR",
+    priceSpecification: { "@type": "UnitPriceSpecification", price: String(p.price), priceCurrency: "SAR", unitText: "شهرياً", billingDuration: "P1M" },
+    url: `${SITE}/private`,
+    availability: "https://schema.org/LimitedAvailability",
+    seller: ORG,
+  })),
+};
 
 const JOIN_LABEL = "انضم لقائمة الانتظار";
 const joinHref = (pkg) => `/join?src=private&pkg=${encodeURIComponent(pkg || "fardi")}`;
 const COOKIE_DIALOG = '[aria-labelledby="fluentia-cookie-title"]';
 const TEAM_ICONS = { teacher: UserRound, mentor: Compass, platform: LayoutGrid };
+
+/** «(Fluentia Academy)» inside Arabic text: one unbroken, isolated run so the brackets never flip. */
+function AnswerText({ text }) {
+  const BRAND = "(Fluentia Academy)";
+  const i = text.indexOf(BRAND);
+  if (i < 0) return text;
+  return (
+    <>
+      {text.slice(0, i)}
+      <span style={{ whiteSpace: "nowrap" }}>(<bdi>Fluentia Academy</bdi>)</span>
+      {text.slice(i + BRAND.length)}
+    </>
+  );
+}
 
 /** The shared cookie banner (AppShell) sits where the sticky bar would. */
 function useCookieBannerOpen() {
@@ -165,6 +213,10 @@ export default function PrivatePage() {
        <StoriesProvider stories={PRIVATE_STORIES}>
         <div className="v1-scope v5-scope join-page private-page" dir="rtl" lang="ar">
           <Seo path="/private" />
+          <Helmet>
+            <script type="application/ld+json">{JSON.stringify(SERVICE_LD)}</script>
+            <script type="application/ld+json">{JSON.stringify(FAQ_LD)}</script>
+          </Helmet>
           <style dangerouslySetInnerHTML={{ __html: joinCss }} />
           <style dangerouslySetInnerHTML={{ __html: privateCss }} />
           {PRIVATE_STORIES.length ? <style dangerouslySetInnerHTML={{ __html: storiesCss }} /> : null}
@@ -186,6 +238,11 @@ export default function PrivatePage() {
                         </a>
                         <a href="#compare" className="v1-cta v1-cta-ghost p-ghost-gold">{HERO.secondary}</a>
                       </div>
+                      {/* Answer-first facts (phase 3 B): under the buttons so the CTA stays in the first screen. */}
+                      <p style={{ margin: "22px 0 0", maxWidth: "52ch", fontSize: "0.9rem", lineHeight: 1.9, color: "var(--v1-t-mute)" }}>
+                        <AnswerText text={ANSWER.text} /> {ANSWER.waitlist}{" "}
+                        <span style={{ whiteSpace: "nowrap" }}>آخر تحديث: <time dateTime={ANSWER.updated.iso}>{ANSWER.updated.ar}</time>.</span>
+                      </p>
                     </div>
                   </div>
                   <TeamOrbit />

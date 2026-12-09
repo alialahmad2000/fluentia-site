@@ -67,4 +67,4 @@ EF English Live منصّة دولية بحصص فردية وجماعية وتم�
 ## المصادر وتاريخ المراجعة
 
 - EF English Live: [الرئيسية](https://englishlive.ef.com/en/) و[المعلّمون](https://englishlive.ef.com/en/teachers/) و[طريقة التعلّم](https://englishlive.ef.com/en/method/). راجعناها بتاريخ 9 ديسمبر 2026 وقد تتغيّر.
-- معلومات طلاقة: [الأسعار](/guide/pricing) و[طريقة العمل](/guide/how-it-works) و[صفحة الانضمام](/join).
+- معلومات طلاقة: [الأسعار](/prices) و[طريقة العمل](/guide/how-it-works) و[صفحة الانضمام](/join).

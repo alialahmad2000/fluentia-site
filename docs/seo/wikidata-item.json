@@ -23,6 +23,8 @@
     "official website (P856)": { "value": "https://fluentia.academy/", "language": "ar" },
     "founded by (P112)": { "value": "Ali Alahmad (علي الأحمد)", "note": "create a human item only if independently referenced; otherwise omit this statement" },
     "language of work or name (P407)": [{ "value": "Arabic", "qid": "Q13955" }, { "value": "English", "qid": "Q1860" }],
+    "motto text (P1451)": { "value": "انجلش يبيض وجهك", "language": "ar", "note": "the homepage hero line, same as Organization `slogan` (Phase 3 B, FACTS §00, NEEDS-ALI #73)" },
+    "main subject (P921)": [{ "value": "English as a second or foreign language", "qid_hint": "search the item; verify before use" }, { "value": "IELTS preparation (private packages only)", "qid_hint": "IELTS item; verify before use" }],
     "legal form / owned by": { "value": "sole establishment «معهد الطلاقة والمعرفة», commercial registration 7052299927", "note": "put the registration number in a reference or the Commons-style identifier property for Saudi commercial registration if one exists; do not invent a property" },
     "TikTok username (P7085)": "fluentia_",
     "Instagram username (P2003)": "fluentia__",
@@ -31,7 +33,9 @@
   },
   "references_to_use": [
     "https://fluentia.academy/about",
-    "https://apps.apple.com/sa/app/fluentia-academy/id6830312311"
+    "https://apps.apple.com/sa/app/fluentia-academy/id6830312311",
+    "https://fluentia.academy/ai",
+    "https://fluentia.academy/press"
   ],
   "do_not_add": ["ratings", "student counts", "accreditations", "prices"]
 }

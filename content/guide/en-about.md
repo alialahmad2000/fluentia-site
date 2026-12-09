@@ -66,7 +66,7 @@ All prices are monthly, in Saudi riyals (SAR). Four packages include live classe
 | Intensive private training (التدريب الفردي المكثّف) | SAR 3,000 | 12 private classes a month (3 a week) with a dedicated teacher, plus 8 practice sessions a month (2 a week) with an academic mentor, i.e. 5 meetings a week; extended diagnostic session; curriculum designed for the learner's field; full platform; everything in Private training |
 | Self-study, platform only, no live classes (التعلم الذاتي) | SAR 500 | full platform, no live classes, no trainer follow-up |
 
-The academic mentor in the intensive programme is a different person from the teacher. The SAR 2,000 programme includes one weekly practice session with the mentor, with lighter mentor involvement than the intensive. Private packages are priced monthly only. More detail in Arabic: [pricing](/guide/pricing) and [private training](/guide/private-training).
+The academic mentor in the intensive programme is a different person from the teacher. The SAR 2,000 programme includes one weekly practice session with the mentor, with lighter mentor involvement than the intensive. Private packages are priced monthly only. More detail in Arabic: [pricing](/prices) and [private training](/guide/private-training).
 
 ## What are the payment and cancellation rules?
 

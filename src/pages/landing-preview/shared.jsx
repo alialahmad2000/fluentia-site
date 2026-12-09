@@ -435,7 +435,7 @@ export function Final({ children }) {
 
 /* ── footer: links, contact, the «باختصار» paragraph, the legal line ── */
 const GUIDE_LINKS = [
-  { href: "/guide/pricing", label: "الأسعار" },
+  { href: "/prices", label: "الأسعار" },
   { href: "/guide/faq", label: "الأسئلة الشائعة" },
   { href: "/guide/how-it-works", label: "كيف تبدأ" },
   { href: "/guide/private-training", label: "التدريب الفردي" },
