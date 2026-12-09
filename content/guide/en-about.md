@@ -28,7 +28,7 @@ Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy
 | Delivery | 100% online, live classes on Google Meet |
 | Group size | maximum 7 students, all at the same level |
 | One-to-one | available in three packages |
-| Prices | live-class packages from SAR {{price:asas}} to SAR {{price:fardi_intensive}} a month; self-study (platform only, no live classes) SAR 500 |
+| Prices | live-class packages from SAR {{price:asas}} to SAR {{price:fardi_intensive}} a month; self-study (platform only, no live classes) SAR {{price:self_study}} |
 | First step | apply to the waiting list at fluentia.academy/join (about 5 minutes) |
 
 ## Who founded Fluentia Academy, and where is it based?
@@ -64,7 +64,7 @@ All prices are monthly, in Saudi riyals (SAR). Four packages include live classe
 | Tamayuz (تميّز), the package the academy recommends | SAR {{price:tamayuz}} | everything in Asas, plus 4 private classes a month (one a week), intensive daily follow-up, weekly assessment and a personal development plan, exclusive question bank, full lesson library, recorded content |
 | Private training (التدريب الفردي) | SAR {{price:fardi}} (fixed) | 2 private classes a week plus 1 practice session a week with the academic mentor (lighter mentor involvement than the intensive); custom curriculum; direct daily follow-up with unlimited writing and pronunciation correction; job-interview, presentation and public-speaking training; priority replies |
 | Intensive private training (التدريب الفردي المكثّف) | SAR {{price:fardi_intensive}} | 12 private classes a month (3 a week) with a dedicated teacher, plus 8 practice sessions a month (2 a week) with an academic mentor, i.e. 5 meetings a week; extended diagnostic session; curriculum designed for the learner's field; full platform; everything in Private training |
-| Self-study, platform only, no live classes (التعلم الذاتي) | SAR 500 | full platform, no live classes, no trainer follow-up |
+| Self-study, platform only, no live classes (التعلم الذاتي) | SAR {{price:self_study}} | full platform, no live classes, no trainer follow-up |
 
 The academic mentor in the intensive programme is a different person from the teacher. The SAR {{price:fardi}} programme includes one weekly practice session with the mentor, with lighter mentor involvement than the intensive. Private packages are priced monthly only. More detail in Arabic: [pricing](/prices) and [private training](/guide/private-training).
 
@@ -129,7 +129,7 @@ There is no free trial class: the subscription is monthly, so the first month is
 Fully online. Live classes run on Google Meet, and the learning platform is at app.fluentia.academy.
 
 ### How much does Fluentia Academy cost per month?
-Live-class packages: Asas SAR {{price:asas}}, Tamayuz SAR {{price:tamayuz}}, Private training SAR {{price:fardi}}, and Intensive private training SAR {{price:fardi_intensive}} per month. Self-study (platform only, no live classes) is SAR 500.
+Live-class packages: Asas SAR {{price:asas}}, Tamayuz SAR {{price:tamayuz}}, Private training SAR {{price:fardi}}, and Intensive private training SAR {{price:fardi_intensive}} per month. Self-study (platform only, no live classes) is SAR {{price:self_study}}.
 
 ### How many students are in a group class?
 A maximum of 7, all at the same level.
