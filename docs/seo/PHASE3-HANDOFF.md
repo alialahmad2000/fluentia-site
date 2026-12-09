@@ -29,6 +29,11 @@ Its Phase 1 (free-trial removal across guide/articles/work-english/StartPage, 50
 - `npm run seo:lastmod` (scripts/seo-lastmod.json) was not refreshed. Run it before regenerating sitemaps.
 - NEEDS-ALI already holds: keep /try on the homepage + /work-english?, the self-study 500 wording, the founder photo/bio, logo rules. Merge them into the final numbered list; don't duplicate.
 
+## Orchestrator decisions added mid-run (read before C2+)
+- **STEP IS OFFERED** (Ali, 2026-12-09, fixed site-wide in 73a5bd2): STEP prep is a standalone course, separate from the packages. Never give a price or invent details (duration, schedule, format). Use «تفاصيلها وسعرها عند التواصل» and make no score guarantee. The war plan's «ما نقدّم تحضير ستيب حالياً» is WRONG. **TOEFL is still NOT offered.** IELTS is still offered in the private packages only. FACTS.md is the source of truth.
+- New guide pages set `author: organization` (opt-in added in C1).
+- Disk is tight (about 5.7 GB free at 19:18). Run `df -h /` before a build and delete only your own build copies.
+
 ## Phases
 | # | Phase (war-plan section) | Status |
 |---|---|---|
