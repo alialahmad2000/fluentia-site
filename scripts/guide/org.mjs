@@ -76,6 +76,7 @@ export const ORG_LD = {
     "Conversational English",
     "English for work",
     "IELTS preparation",
+    "STEP test preparation",
     "CEFR levels Pre-A1 to C1",
     "Live online English classes",
   ],

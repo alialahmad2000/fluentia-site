@@ -11,6 +11,7 @@ Its Phase 1 (free-trial removal across guide/articles/work-english/StartPage, 50
 - `/press` exists: Phase B only verifies/upgrades it against the war plan; do not rebuild it.
 
 ## Rules for every phase
+- **STEP fact corrected by Ali 2026-12-09 (fix/step-fact):** STEP IS offered as a standalone course («دورة تحضير STEP مستقلة»), separate from the packages, no price, details on contact, no score guarantee. TOEFL still not offered. Never reintroduce «ما نقدّم تحضير ستيب». See FACTS.md.
 - Work ONLY in the worktree above. Never touch `~/projects/fluentia-site` (shared tree, 228 commits behind main, other sessions' WIP) or any other worktree.
 - If `node_modules` is missing in the worktree: `npm ci` (or `cp -Rc` it from `/Users/dr.ali/worktrees/seo-geo-p2/node_modules` if that exists and lockfiles match).
 - Ship to `main`: commit on the branch, then `git fetch origin && git merge origin/main` (resolve if needed), then `git push origin HEAD:main`. Never force-push.

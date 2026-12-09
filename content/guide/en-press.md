@@ -52,7 +52,7 @@ Names, exactly: «أكاديمية طلاقة» in Arabic and "Fluentia Academy"
 | Self-study, platform only, no live classes (التعلم الذاتي) | SAR 500 | Full platform, no live classes and no trainer follow-up |
 
 - IELTS preparation is inside the two one-to-one packages only; there is no separate IELTS package or price.
-- Fluentia Academy does not currently offer STEP or TOEFL preparation.
+- Fluentia Academy offers a standalone STEP preparation course, separate from the group and one-to-one packages; details and price are shared on contact. It does not offer TOEFL preparation.
 - Prices are fixed monthly prices; full details are on the [pricing page](/prices).
 - No specific level or score is guaranteed: results depend on the learner's commitment and practice.
 
