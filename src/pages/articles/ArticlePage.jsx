@@ -11,7 +11,8 @@ const SITE = "https://fluentia.academy";
 
 function formatDate(iso) {
   try {
-    return new Date(iso).toLocaleDateString("ar-EG", {
+    // -u-nu-latn: Arabic month names with Western digits («13 سبتمبر 2026»), like every other page.
+    return new Date(iso).toLocaleDateString("ar-EG-u-nu-latn", {
       year: "numeric",
       month: "long",
       day: "numeric",

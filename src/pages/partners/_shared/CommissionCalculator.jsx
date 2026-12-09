@@ -79,14 +79,14 @@ export default function CommissionCalculator({ theme = 'dark-gold' }) {
 
       <motion.div key={students} initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 20 }}>
         <p style={{ fontSize: 'clamp(36px,8vw,52px)', fontWeight: 900, color: t.accent, marginBottom: '4px', fontFamily: t.numberFont, lineHeight: 1.1 }}>
-          {(students * 100).toLocaleString('ar-SA')} ريال
+          {(students * 100).toLocaleString('en-US')} ريال
         </p>
         <p style={{ fontSize: '14px', color: t.muted, fontFamily: 'Tajawal' }}>شهرياً</p>
       </motion.div>
 
       <div style={{ marginTop: '16px', paddingTop: '16px', borderTop: `1px solid ${t.border}` }}>
         <p style={{ fontSize: '24px', fontWeight: 700, color: t.text, fontFamily: t.numberFont }}>
-          {(students * 1200).toLocaleString('ar-SA')} ريال
+          {(students * 1200).toLocaleString('en-US')} ريال
         </p>
         <p style={{ fontSize: '14px', color: t.muted, fontFamily: 'Tajawal' }}>سنوياً</p>
       </div>

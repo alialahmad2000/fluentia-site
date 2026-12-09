@@ -220,7 +220,7 @@ export default function ApplicationForm({ theme: _theme }) {
 
           {/* ── Section 1: Basic info ── */}
           <div>
-            <SectionHeader num="١" title="معلوماتك الأساسية" />
+            <SectionHeader num="1" title="معلوماتك الأساسية" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Field
                 label="الاسم الكامل"
@@ -262,7 +262,7 @@ export default function ApplicationForm({ theme: _theme }) {
 
           {/* ── Section 2: Social accounts ── */}
           <div>
-            <SectionHeader num="٢" title="حسابات التواصل" />
+            <SectionHeader num="2" title="حسابات التواصل" />
             <p className="text-xs text-slate-500 -mt-3 mb-4">
               حساب واحد على الأقل مطلوب — عشان نعرف جمهورك
             </p>
@@ -308,7 +308,7 @@ export default function ApplicationForm({ theme: _theme }) {
 
           {/* ── Section 3: Join details ── */}
           <div>
-            <SectionHeader num="٣" title="تفاصيل الانضمام" />
+            <SectionHeader num="3" title="تفاصيل الانضمام" />
             <div className="space-y-4">
 
               {/* Ref code with live preview link */}
