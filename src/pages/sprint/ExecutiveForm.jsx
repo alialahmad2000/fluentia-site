@@ -1,0 +1,103 @@
+import { useRef, useState } from 'react';
+import { sprintPost } from '../../content/sprintPages';
+import { stripPhone, toAsciiDigits, toLocalPhone } from '../../lib/leads/submitLead';
+
+/**
+ * Contact form of /executive. kind = executive | teams. One POST to sprint-public (executive_lead):
+ * a CRM lead (type b2b) + an email to the team. Honeypot field `hp`; the server rate-limits per IP.
+ * Nothing is auto-sent to the visitor: a person from the team answers.
+ */
+const ERR = {
+  network: 'تعذّر الاتصال. يرجى التحقق من الإنترنت وإعادة المحاولة.',
+  rate_limited: 'تم إرسال عدة طلبات خلال وقت قصير. يرجى الانتظار قليلاً ثم إعادة المحاولة.',
+  server: 'حصلت مشكلة عندنا. يرجى المحاولة بعد دقائق، أو مراسلتنا على واتساب.',
+};
+const FIELD_AR = { name: 'الاسم', phone: 'رقم الجوال', email: 'الإيميل', company: 'اسم الشركة', headcount: 'عدد الموظفين' };
+
+export default function ExecutiveForm({ kind, setKind }) {
+  const [v, setV] = useState({ name: '', company: '', role: '', phone: '', email: '', headcount: '', message: '', hp: '' });
+  const [status, setStatus] = useState('idle'); // idle | sending | done
+  const [err, setErr] = useState('');
+  const busy = useRef(false);
+  const teams = kind === 'teams';
+  const set = (k) => (e) => setV((o) => ({ ...o, [k]: e.target.value }));
+
+  async function onSubmit(e) {
+    e.preventDefault();
+    if (busy.current) return;
+    const phone = stripPhone(toAsciiDigits(v.phone));
+    const head = toAsciiDigits(v.headcount).replace(/\D/g, '');
+    if (v.name.trim().length < 2) return setErr('الاسم مطلوب.');
+    if (!(phone.length === 9 && phone.startsWith('5'))) return setErr('رقم الجوال يجب أن يكون سعودياً ويبدأ بـ 5، مثل 5XXXXXXXX.');
+    if (teams && !v.company.trim()) return setErr('اسم الشركة مطلوب.');
+    if (teams && !(Number(head) >= 3)) return setErr('اشتراك الشركات يبدأ من 3 موظفين.');
+    setErr('');
+    busy.current = true;
+    setStatus('sending');
+    const p = new URLSearchParams(window.location.search);
+    const utm = {};
+    for (const k of ['utm_source', 'utm_medium', 'utm_campaign']) { const x = p.get(k); if (x) utm[k] = x; }
+    const r = await sprintPost({
+      action: 'executive_lead', kind, hp: v.hp,
+      name: v.name.trim(), company: v.company.trim(), role: v.role.trim(), phone: toLocalPhone(phone),
+      email: v.email.trim(), headcount: teams ? head : '', message: v.message.trim(), page: '/executive', utm,
+    });
+    busy.current = false;
+    if (r && r.ok) { setStatus('done'); return; }
+    setStatus('idle');
+    if (r && r.error === 'invalid') setErr(`يرجى مراجعة حقل «${FIELD_AR[r.field] || 'البيانات'}» وإعادة المحاولة.`);
+    else setErr(ERR[r && r.error] || ERR.server);
+  }
+
+  if (status === 'done') {
+    return (
+      <div className="je-done" role="status">
+        <h3>وصل طلبك</h3>
+        <p>سيتواصل معك أحد أعضاء فريق طلاقة على الجوال الذي أدخلته، لترتيب التفاصيل.</p>
+      </div>
+    );
+  }
+
+  return (
+    <form className="je-form" onSubmit={onSubmit} noValidate>
+      <div className="je-kind" role="radiogroup" aria-label="نوع الطلب">
+        <button type="button" role="radio" aria-checked={!teams} className={!teams ? 'is-on' : ''} onClick={() => setKind('executive')}>لي شخصياً</button>
+        <button type="button" role="radio" aria-checked={teams} className={teams ? 'is-on' : ''} onClick={() => setKind('teams')}>لفريق في شركتي</button>
+      </div>
+
+      <label className="je-f">الاسم
+        <input className="ja-input" value={v.name} onChange={set('name')} autoComplete="name" maxLength={80} required />
+      </label>
+      <label className="je-f">رقم الجوال
+        <input className="ja-input" dir="ltr" inputMode="tel" autoComplete="tel" placeholder="5XXXXXXXX" value={v.phone} onChange={set('phone')} maxLength={20} required />
+      </label>
+      <label className="je-f">{teams ? 'اسم الشركة' : 'الشركة (اختياري)'}
+        <input className="ja-input" value={v.company} onChange={set('company')} autoComplete="organization" maxLength={120} />
+      </label>
+      <label className="je-f">المنصب (اختياري)
+        <input className="ja-input" value={v.role} onChange={set('role')} autoComplete="organization-title" maxLength={80} />
+      </label>
+      {teams && (
+        <label className="je-f">عدد الموظفين (3 فأكثر)
+          <input className="ja-input ja-input--num" dir="ltr" inputMode="numeric" value={v.headcount} onChange={set('headcount')} maxLength={4} />
+        </label>
+      )}
+      <label className="je-f">الإيميل (اختياري)
+        <input className="ja-input" dir="ltr" type="email" autoComplete="email" value={v.email} onChange={set('email')} maxLength={200} />
+      </label>
+      <label className="je-f">رسالتك (اختياري)
+        <textarea className="ja-input ja-textarea" value={v.message} onChange={set('message')} maxLength={800} />
+      </label>
+      {/* honeypot: people never see or fill it */}
+      <div className="je-hp" aria-hidden="true">
+        <label>لا تملأ هذا الحقل<input tabIndex={-1} autoComplete="off" value={v.hp} onChange={set('hp')} /></label>
+      </div>
+
+      {err && <p className="ja-err" role="alert">{err}</p>}
+      <button type="submit" className="ja-btn ja-btn--primary ja-btn--big" disabled={status === 'sending'}>
+        {status === 'sending' ? 'جارٍ الإرسال…' : 'أرسل الطلب'}
+      </button>
+      <p className="je-small">نستخدم بياناتك للرد على طلبك فقط، ولا نرسل لك رسائل تسويقية.</p>
+    </form>
+  );
+}

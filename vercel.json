@@ -163,6 +163,14 @@
       "destination": "/meeting.html"
     },
     {
+      "source": "/waves",
+      "destination": "/waves.html"
+    },
+    {
+      "source": "/executive",
+      "destination": "/executive.html"
+    },
+    {
       "source": "/join-v1",
       "destination": "/join-v1.html"
     },
