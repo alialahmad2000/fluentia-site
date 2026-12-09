@@ -355,7 +355,7 @@ export default function StoriesProvider({ stories, children }) {
         <button type="button" className="st-viewer-cta" onClick={onCta}>
           انضم لقائمة الانتظار
         </button>
-        <span className="st-viewer-note">مجاني وبدون التزام</span>
+        <span className="st-viewer-note">الطلب ياخذ 5 دقائق تقريباً</span>
       </div>
     </div>
   );

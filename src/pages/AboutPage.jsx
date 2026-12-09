@@ -123,7 +123,7 @@ const TeamCard = ({ name, role, text }) => (
 
 export default function AboutPage() {
   return (
-    <LegalLayout src="about" updated={{ iso: '2026-12-08', display: '8 ديسمبر 2026' }}>
+    <LegalLayout src="about" updated={{ iso: '2026-12-09', display: '9 ديسمبر 2026' }}>
       <Seo path="/about" />
       <Helmet>
         <script type="application/ld+json">{`
@@ -133,7 +133,7 @@ export default function AboutPage() {
             "name": "من نحن — أكاديمية طلاقة (Fluentia Academy)",
             "url": "https://fluentia.academy/about",
             "inLanguage": "ar-SA",
-            "dateModified": "2026-12-08",
+            "dateModified": "2026-12-09",
             "datePublished": "2026-03-23",
             "author": { "@id": "https://fluentia.academy/#ali" },
             "publisher": { "@id": "https://fluentia.academy/#organization" },
@@ -160,7 +160,7 @@ export default function AboutPage() {
         </span>
         <span>·</span>
         <span>
-          آخر تحديث: <time dateTime="2026-12-08">8 ديسمبر 2026</time>
+          آخر تحديث: <time dateTime="2026-12-09">9 ديسمبر 2026</time>
         </span>
       </div>
 
@@ -263,9 +263,13 @@ export default function AboutPage() {
 
       <H2>الباقات والأسعار</H2>
       <P>
-        الباقات شهرية بالريال السعودي: التعلم الذاتي 500، وأساس 750، وتميّز 1,500، والتدريب الفردي 2,000،
-        والتدريب الفردي المكثّف 3,000. الدفع مقدّماً كل شهر، والتجديد تلقائي ويمكن إلغاؤه بأي وقت. وقبل
-        أي دفع يتواصل معك فريقنا ويوضح لك التفاصيل. التفاصيل الكاملة في{' '}
+        الحصص المباشرة من 750 إلى 3,000 ريال شهرياً: أساس 750، وتميّز 1,500، والتدريب الفردي 2,000،
+        والتدريب الفردي المكثّف 3,000. وباقة التعلم الذاتي (المنصّة فقط بدون حصص) 500 ريال. الاشتراك شهري
+        ويُدفع مقدماً، ويبدأ شهر الاشتراك من تاريخ الدفع أو تاريخ البداية المتفق عليه، وتقدر تلغي التجديد
+        بأي وقت. والبداية بطلب الانضمام لقائمة الانتظار على{' '}
+        <a href="/join" style={{ color: '#38bdf8' }}>صفحة الانضمام</a>: في المجموعات (أساس وتميّز) ما فيه
+        أي دفع خلال الطلب، والتدريب الفردي يبدأ بلقاء مبدئي رسومه 50 ريال تُخصم من أول شهر. التفاصيل
+        الكاملة في{' '}
         <a href="/guide/pricing" style={{ color: '#38bdf8' }}>أسعار أكاديمية طلاقة</a>
         ، ومن أين تبدأ في <a href="/guide/how-it-works" style={{ color: '#38bdf8' }}>كيف تبدأ الدراسة</a>.
         ويمكنك البدء باختبار <a href="/level-test" style={{ color: '#38bdf8' }}>تحديد المستوى المجاني</a>.

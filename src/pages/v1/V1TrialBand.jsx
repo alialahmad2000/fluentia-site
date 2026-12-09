@@ -563,10 +563,10 @@ export default function V1TrialBand() {
             <>
             <a href={ctaHref} onClick={onCtaClick} data-cta="trial_band"
                className="v1-cta v1-cta-primary" style={{ textDecoration: "none" }}>
-              ادخل على تمرين من مجالك ←
+              شوف نموذج وحدة من مجالك ←
             </a>
             <span className="tb-note">
-              أو أي مهنة أخرى — تمرين كامل وتصحيح فوري بالعربية.
+              أو أي مهنة أخرى، مع أسئلة وتصحيح فوري بالعربية.
             </span>
             </>
             )}

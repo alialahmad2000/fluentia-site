@@ -14,6 +14,28 @@ source of truth the homepage renders through `V1Pricing.jsx`);
 
 ---
 
+## 00. Phase 3 war plan corrections (2026-12-09) — win over every row below
+
+Source: `~/Downloads/FLUENTIA-SEO-GEO-PHASE3-WAR-PLAN.md` §1, checked against the live site sources named here.
+
+| Fact | Publishable wording | Source / status |
+|---|---|---|
+| Price range | Lead with the live-class packages: «من 750 إلى 3,000 ريال شهرياً للحصص المباشرة». The 500 tier may stay listed but **never leads** an intro, title, summary or description, and is labelled «المنصّة فقط بدون حصص». No «الباقات الخمس» headline | war plan §1; 500 tier pending Ali (NEEDS-ALI #40) |
+| How to start (= `/join` exactly) | Everyone applies to the **waiting list** at `/join`: short questions about goal and time + a quick level test, about 5 minutes; at the end you know where you stand. **Groups (أساس، تميّز):** no payment during the application and **no meeting**; you pay when a seat opens (WhatsApp message, 48 hours to confirm the seat). **Private (الفردي، المكثّف):** the first step is a paid initial meeting with Ali: **50 SAR**, deducted from the first month, transferred right after the application with the receipt uploaded; the academy then sends the meeting time. Monthly subscription, no long commitment («بدون التزام طويل») | `src/pages/apply/JoinApply.jsx` (steps, «ما فيه أي دفع خلال الطلب. تدفع لما ينفتح لك مقعد.», «أول خطوة لقاء مبدئي… رسومه 50 ريال وتُخصم من أول شهر»), `src/content/paidMeeting.js` |
+| Retired flow wording | Never again: «تسجيل الاسم ورقم الجوال في نحو 30 ثانية», «قبل أي دفع فريقنا يتواصل معك», «لن تدفع شيئاً قبل أن يتواصل معك فريقنا», «هل أدفع شيئاً قبل…؟ لا», «بلا دفع قبل الاقتناع» | war plan §1, §2.3 |
+| Practice sessions | «جلسة ممارسة» with the academic mentor. **No native-speaker claim anywhere** (pages, schema, llms) until Ali confirms | pending Ali (NEEDS-ALI #57) |
+| Founder in schema, llms files, comparison pages | «علي الأحمد، مؤسس أكاديمية طلاقة» — Person `alternateName` without «د.»/"Dr.", no `honorificPrefix`. Visible bylines and UI copy (/meeting, /join, homepage FAQ) unchanged until Ali decides | pending Ali (NEEDS-ALI #42) |
+| Payment methods (outside policy pages) | «الدفع حالياً بالتحويل البنكي، والدفع بالبطاقة (مدى، Visa، Apple Pay) قريباً». `/meeting` says bank transfer | pending Ali (NEEDS-ALI #37); policy pages and the footer payment marks unchanged |
+| Billing month | Mirror `/terms` and `/subscription-policy`: «الاشتراك شهري ويُدفع مقدماً، ويبدأ شهر الاشتراك من تاريخ الدفع أو تاريخ البداية المتفق عليه». Never «بداية كل شهر ميلادي» | `src/pages/TermsOfService.jsx:102`, `src/pages/SubscriptionPolicy.jsx:31` |
+| Apps | Mirror the homepage: «تطبيق الآيفون: كل شي في جوالك: الحصص، الواجبات، وتقدّمك» (App Store link), plus the Mac app at /mac/ and the web platform app.fluentia.academy. Never name the Mac app alone | homepage feature list (dist/index.html), `public/mac/` |
+| STEP and TOEFL | Said flatly: «ما نقدّم تحضير ستيب حالياً» / «ولا تحضير التوفل». Informational STEP content stays | war plan §1 |
+| Accreditation | «منشأة سعودية مسجّلة رسمياً (معهد الطلاقة والمعرفة)», never «معتمدون» | war plan §2.5 |
+| Audience word | «للكبار» (not «للراشدين») | war plan §2.9 |
+| Removed claims | «≈ 3 شهور من كورس تقليدي في شهر واحد» (/private), «طلابنا من كبرى الجهات والجامعات» (homepage logo band label), «بمعايير عالمية» (homepage hero), «مجاني وبدون التزام» (/stories), English jargon «gamification», «certificate» on the homepage | war plan §2.6, §2.9 |
+| `/try` | `app.fluentia.academy/try` is a no-login, self-guided sample unit on the platform (a short text from the visitor's field, questions, Arabic correction; no trainer, no account). Call it «نموذج وحدة» («شوف نموذج وحدة من مجالك»), never a lesson, trial or free class | fluentia-lms `src/pages/public/trial/TrialLesson.jsx` (read-only); NEEDS-ALI (LMS title «درسك الأول») |
+
+---
+
 ## 0. Phase 2 brief (Ali, 2026-12-08) — wins over older rows below when they differ
 
 Source: `docs/seo/PHASE2-PROGRAM.md` §1 unless a site source is named. Where the live site
@@ -25,11 +47,11 @@ still says something different, the conflict is listed in the last column and in
 | Name | **أكاديمية طلاقة** · English **Fluentia Academy**. First mention on every page: «أكاديمية طلاقة (Fluentia Academy)». Brand in Arabic is «طلاقة» alone only after that first mention | Titles use 5 different suffixes; only 36/71 end «أكاديمية طلاقة» |
 | Legal entity | **معهد الطلاقة والمعرفة** (Attalaqah Walmaarifah Institute), unified number (السجل التجاري) **7052299927**, Al Madinah Al Munawwarah. The site states it is a «مؤسسة فردية» with trade name «أكاديمية طلاقة — Fluentia Academy», national address MADINAH 42362, short address DMPC3649 | on /terms, /subscription-policy, /about, /en/about; matches |
 | Founded | **2021**, started as «English Class with Ali» (the «English Class with Ali» origin is brief-only: not yet on the site) | foundingDate 2021 in JSON-LD; /about says «تأسست عام 2021» |
-| Founder | **Ali Alahmad (علي الأحمد)**. The site writes «د. علي الأحمد» / Dr. Ali Alahmad (header, /meeting, JSON-LD). Keep «د.» where the site already uses it; schema `name` = "Ali Alahmad", `alternateName` = «علي الأحمد», «د. علي الأحمد» | **Phase C:** one Person node `https://fluentia.academy/#ali` (scripts/guide/org.mjs PERSON_LD, copied into index.html, gated by build-guide); Organization `founder` and every article/journal `author` point to it; publisher = `/#organization` everywhere |
+| Founder | **Ali Alahmad (علي الأحمد)**. The site writes «د. علي الأحمد» / Dr. Ali Alahmad in visible UI (header, /meeting, /join). Since 2026-12-09 (§00): schema, llms files and comparison pages say «علي الأحمد، مؤسس أكاديمية طلاقة»; schema `name` = "Ali Alahmad", `alternateName` = «علي الأحمد» only | **Phase C:** one Person node `https://fluentia.academy/#ali` (scripts/guide/org.mjs PERSON_LD, copied into index.html, gated by build-guide); Organization `founder` and every article/journal `author` point to it; publisher = `/#organization` everywhere |
 | Founder X profile | **@qxsali** (`https://x.com/qxsali`) — to use as the founder's `sameAs` only; not a brand account | **Phase C:** now on `/about#ali` and Person `#ali` `sameAs` |
 | Delivery | Fully online, live classes on **Google Meet**; adults in Saudi Arabia and the Gulf; main audience: employees and professionals; also university students | matches terms §2 |
-| Trainers | All **Saudi, men and women** (مدربون ومدربات سعوديون). The intensive's practice-session mentor is usually a native English speaker (§10 below) | matches |
-| Packages (monthly, SAR) | **أساس 750** (group, 2 classes/week = 8 a month + platform; group times **after 8 pm**), **تميّز 1,500** (group + private classes), **التدريب الفردي 2,000**, **التدريب الفردي المكثّف 3,000**. The live site also sells **التعلم الذاتي 500** (full platform, no live classes): kept because it is live in `content.js`; Ali to confirm it stays in public copy (NEEDS-ALI) | prices match §4 |
+| Trainers | All **Saudi, men and women** (مدربون ومدربات سعوديون). Practice sessions: «جلسة ممارسة» with the academic mentor, no native-speaker claim (§00) | matches |
+| Packages (monthly, SAR) | **أساس 750** (group, 2 classes/week = 8 a month + platform; group times **after 8 pm**), **تميّز 1,500** (group + private classes), **التدريب الفردي 2,000**, **التدريب الفردي المكثّف 3,000**. The live site also sells **التعلم الذاتي 500** (full platform, no live classes): kept because it is live in `content.js`; Ali to confirm it stays in public copy (NEEDS-ALI). Ranges and leads: §00 | prices match §4 |
 | Group times | After 8 pm (brief). Days and slots still open (NEEDS-ALI #2) — say «بعد الساعة 8 مساءً» only, never specific days | the guides do not state this yet |
 | Placement | Group level is set by a placement test; free test at /level-test | matches |
 | IELTS | **Inside the private packages only** (التدريب الفردي 2,000 and المكثّف 3,000). No separate IELTS package or price | **CONFLICT:** `/guide/ielts` and `llms-full.txt` say IELTS prep also follows أساس 750 / تميّز 1,500 — correct in Phase B/D3 |
@@ -39,10 +61,10 @@ still says something different, the conflict is listed in the last column and in
 | No free trial | **We do NOT offer any free trial class or lesson.** Removed 2026-12-09 from /start, guides, FAQ + JSON-LD, llms files, mirrors, work-english pages, an article. Say: «ما عندنا حصة تجريبية مجانية، والاشتراك شهري، فأول شهر هو تجربتك الحقيقية» + the free level test | Ali, 2026-12-09 |
 | Accreditation | **No accreditation claim anywhere.** The provable line is «منشأة سعودية مسجّلة رسمياً بسجل تجاري (معهد الطلاقة والمعرفة)» (CR 7052299927); used on /start | Ali, 2026-12-09 |
 | Self-study 500 SAR (one description everywhere) | «المنصّة كاملة، بلا حصص مباشرة وبلا متابعة مدرّب، ويبدأ الوصول بعد مكالمة قصيرة مع الأكاديمية» (EN: full platform, no live classes, no trainer follow-up, access starts after a short call with the academy). Price and terms unchanged; Ali is still confirming the package (NEEDS-ALI) | 2026-12-09 |
-| Payment methods | **mada, Visa, Mastercard, Apple Pay via Moyasar** (brief; already published in the policy text and llms files). Subscription transfers/IBAN are used for the paid meeting | **Unverified live:** Moyasar auto-renewal was still test mode on 2026-12-06 (Ali's own notes). Do not add new card/Apple Pay claims on new pages until Ali confirms (NEEDS-ALI) |
+| Payment methods | Outside the policy pages: «الدفع حالياً بالتحويل البنكي، والدفع بالبطاقة (مدى، Visa، Apple Pay) قريباً» (§00). The policy pages (/subscription-policy, /terms) and the footer payment marks still list mada, Visa, Mastercard, Apple Pay via Moyasar | **Unverified live:** Moyasar auto-renewal was still test mode on 2026-12-06 (Ali's own notes); /meeting says bank transfer (NEEDS-ALI #37) |
 | Contact | WhatsApp **+966 55 866 9974** (`https://wa.me/966558669974`); **hi@fluentia.academy** (fluentia.sa@gmail.com appears in terms/about, see NEEDS-ALI #24) | matches §2 |
 | Socials | TikTok `https://www.tiktok.com/@fluentia_`, Instagram `https://www.instagram.com/fluentia__` (footer, `content.js`). No other brand profile may be linked or put in `sameAs` | X `@fluentia_` in twitter:site meta is NOT confirmed |
-| Apps | iOS app (App Store: `https://apps.apple.com/sa/app/fluentia-academy/id6830312311`, found in `src/pages/cinema-preview/copy.js` and `src/pages/invite/InvitePage.jsx`), Mac app (`https://fluentia.academy/mac/`), and web (app.fluentia.academy) | **Phase C:** App Store URL now in Organization `sameAs` (with TikTok, Instagram) |
+| Apps | iOS app (App Store: `https://apps.apple.com/sa/app/fluentia-academy/id6830312311`, found in `src/pages/cinema-preview/copy.js` and `src/pages/invite/InvitePage.jsx`; the homepage says «تطبيق الآيفون: كل شي في جوالك: الحصص، الواجبات، وتقدّمك»), Mac app (`https://fluentia.academy/mac/`), and web (app.fluentia.academy). Never name the Mac app alone | **Phase C:** App Store URL now in Organization `sameAs` (with TikTok, Instagram) |
 | Disambiguation | Not related to fluentia.us. Look-alike domains seen in search: fluentia-academy.com, fluentiaacademy.com, skool.com «Fluentia English Academy», coursetakers.com «Fluentia Academy» — **do not name any of them on the site** until Ali confirms they are unrelated (NEEDS-ALI) | brand-serp.md |
 
 Wording rules (brief §1): the old banned-words list is lifted; «أفضل»، «معهد»، «دورة»، «كورس» are allowed when natural.
@@ -62,13 +84,13 @@ texts, 12,000+ words, 26-question level test, 191 irregular verbs, 11 work-Engli
 | English name | Fluentia Academy | index.html JSON-LD, footer «© 2026 Fluentia Academy · طلاقة» |
 | Website | https://fluentia.academy | — |
 | Student platform (separate app) | https://app.fluentia.academy («دخول الطلاب» in the homepage header) | `src/pages/next/Header.jsx` |
-| What it is | أكاديمية سعودية لتعليم الإنجليزي أونلاين للراشدين | homepage hero «أكاديمية سعودية بمنهج علمي ومنصة تعلّم بمعايير عالمية» (`src/pages/next/copy.js` HERO.lead); footer «أكاديمية إنجليزي للراشدين السعوديين، مبنية على منهج علمي ومنصة تعلّم متكاملة» (`src/pages/next/Closing.jsx`) |
+| What it is | أكاديمية سعودية لتعليم الإنجليزي أونلاين للكبار | homepage hero «انجلش يبيض وجهك. أكاديمية سعودية بمنهج علمي ومنصة تعلّم متكاملة.» (`src/pages/landing-v2/content.js` HERO.lead, «بمعايير عالمية» removed 2026-12-09); footer «أكاديمية إنجليزي للكبار في السعودية، مبنية على منهج علمي ومنصة تعلّم متكاملة» (content.js FOOTER) |
 | Country | Saudi Arabia (area served: SA) | index.html JSON-LD `areaServed`, `geo.region=SA`; terms §10 (Saudi law, Riyadh courts) |
 | Delivery | 100% online; live classes via **Google Meet** | terms §2 (line 78), `src/pages/AboutPage.jsx:345` |
-| Founder | د. علي الأحمد (Dr. Ali Alahmad) | `/about`, index.html JSON-LD `founder` |
+| Founder | علي الأحمد (Ali Alahmad); visible UI writes «د. علي الأحمد», schema/llms/comparison pages «علي الأحمد، مؤسس أكاديمية طلاقة» (§00) | `/about`, index.html JSON-LD `founder` |
 | Founded | **2021** («منذ 2021» / «تأسست عام 2021») — Ali, 2026-11-14 | `/about`, JSON-LD `foundingDate` |
 | Trainers | **Saudi, men and women** («مدربون ومدربات سعوديون») — Ali, 2026-11-14 / 2026-11-17. Never write male-only wording | homepage meta, /start/form, guides |
-| Audience | adults («للكبار»، «للراشدين») — employees and professionals are the main 1:1 audience («للمهنيين ومن يريد منهجاً على مقاسه») | seo.js `/` description; content.js `vipTier.audienceLabel` |
+| Audience | adults («للكبار»; «للراشدين» retired 2026-12-09) — employees and professionals are the main 1:1 audience («للمهنيين ومن يريد منهجاً على مقاسه») | seo.js `/` description; content.js `vipTier.audienceLabel` |
 | Minimum age in the terms | 13+, or with a guardian's consent below that | terms §3 (line 87) |
 | Not affiliated with | any other organisation named "Fluentia" (e.g. fluentia.us) — **disambiguation statement, ours to make** | mission brief |
 
@@ -89,12 +111,12 @@ appears only in `twitter:site` meta — not confirmed as a real profile, see NEE
 
 | Fact | Source |
 |---|---|
-| Everything starts with **team contact before any payment, no commitment** («فريقنا يتواصل معك ويوضح لك كل التفاصيل، وبدون التزام»). There is **no free meeting**. The initial meeting is paid (50 SAR) and **private packages only**; **group packages (أساس / تميّز) have no meeting**: they register directly and start with the trainer after paying | `src/pages/next/copy.js` STEPS_LEDE; `src/content/paidMeeting.js` MEETING_FAQ «هل اللقاء المبدئي للقروبات بعد؟» (2026-12-09 correction; the older «لقاء مبدئي مجاني» wording is retired) |
-| Steps: 01 register name + number (30 s) → 02 team contact (no payment yet; private packages: paid initial meeting, §0): «نعرف مستواك وهدفك ووقتك، ونرشّح لك المسار والباقة المناسبة» → 03 start: «في مجموعة صغيرة بمستواك أو حصص فردية مع مدرّبك، وتدخل المنصّة من أول يوم» | copy.js `STEPS` |
-| After the form, the academy contacts the person **on WhatsApp within hours** («نتواصل معك على واتساب خلال ساعات») | /join + /private forms |
-| The 1:1 programmes start with a «استشارة» booked on /private | `private` |
+| **Superseded 2026-12-09 by §00 «How to start».** Everything starts with the waiting-list application at `/join` (about 5 minutes). Groups: no payment in the application, no meeting, pay when a seat opens. Private: paid initial meeting (50 SAR, deducted from the first month) with Ali, right after the application. There is **no free meeting**. The old «team contact before any payment» and «name + number in 30 s» flow is retired | `src/pages/apply/JoinApply.jsx`; `src/content/paidMeeting.js` MEETING_FAQ «هل اللقاء المبدئي للقروبات بعد؟» |
+| Retired: the 2026-09 «سجّل بياناتك · اسمك ورقمك، 30 ثانية» steps (copy.js `STEPS`) now live only on the frozen, noindex `/join-v1` | copy.js `STEPS` |
+| On a seat opening, the learner gets a WhatsApp message and has **48 hours** to confirm the seat | `JoinApply.jsx` («لما ينفتح مقعد يوصلك واتساب، وعندك 48 ساعة تأكد فيها مقعدك») |
+| The 1:1 programmes start with the paid initial meeting (/meeting) | `private`, `paidMeeting.js` |
 | Free placement test at /level-test (see §9) — optional, can be sent to us on WhatsApp to get a plan | `/level-test` page |
-| Trust line: «إلغاء بأي وقت · لا التزام طويل» (the old «لقاء مبدئي مجاني» part is retired) | content.js PRICING.trust |
+| Trust line: «اشتراك شهري · بدون التزام طويل · إلغاء بأي وقت» (the old «لقاء مبدئي مجاني» part is retired) | content.js PRICING.trust |
 
 ## 4. Packages and prices (monthly, SAR) — exactly what the homepage sells today
 
@@ -107,7 +129,7 @@ on 2026-10-04** (content.js `hiddenTiers`) — never list it.
 | **أساس** | **750 ر.س** | **8 group classes / month**; max **7 students** per class; everything in self-study (full platform); monthly assessment + trainer follow-up (follow-up cadence: monthly); supportive student community inside the Fluentia platform and app | content.js:276-294 |
 | **تميّز** (recommended — «ننصح بها») | **1,500 ر.س** | everything in أساس; **8 group classes + 4 private classes / month (one a week)**; intensive daily follow-up; weekly assessment + personal development plan; exclusive question bank + full lesson library; recorded content to go back to anytime | content.js:296-315 |
 | **التدريب الفردي** (1:1, «VIP · مرن») | **2,000 ر.س — fixed, never «from»** (Ali, 2026-11-17) | **2 private classes + 1 practice session with the academic mentor, per week**; the mentor's involvement is lighter than in the intensive; custom curriculum that adapts to the learner's goal; direct daily follow-up + unlimited written and pronunciation correction; training for job interviews, presentations and public speaking; priority replies + direct contact with the trainer | content.js:338-372 `vipTier` |
-| **التدريب الفردي المكثّف** (intensive 1:1, «VIP · مكثّف») | **3,000 ر.س** | **12 private classes / month (3 a week) with a dedicated teacher + 8 practice sessions / month (2 a week) with an academic mentor** → 5 meetings a week; practice sessions usually with a native English speaker; each practice session targets the learner's weak points; the mentor is a different person from the teacher; curriculum designed for the learner's field, starting with an extended diagnostic session; full platform access for the whole subscription; everything in التدريب الفردي, with more practice sessions and wider mentor involvement | content.js:375-398 `intensiveTier`; `private` |
+| **التدريب الفردي المكثّف** (intensive 1:1, «VIP · مكثّف») | **3,000 ر.س** | **12 private classes / month (3 a week) with a dedicated teacher + 8 practice sessions / month (2 a week) with an academic mentor** → 5 meetings a week; each practice session targets the learner's weak points; the mentor is a different person from the teacher; curriculum designed for the learner's field, starting with an extended diagnostic session; full platform access for the whole subscription; everything in التدريب الفردي, with more practice sessions and wider mentor involvement | content.js:375-398 `intensiveTier`; `private` |
 
 Also published on /private (`private`), usable verbatim:
 - The diagnostic session establishes where the learner needs English, where they stumble today, and the result they want; the curriculum is then built on their field and real situations.
@@ -126,14 +148,14 @@ Pricing rules:
 
 | Fact | Source |
 |---|---|
-| Payment is **monthly, in advance, at the start of each Gregorian month** | terms:93 |
+| Payment is **monthly, in advance**; the subscription month starts **on the payment date or the agreed start date** («يبدأ شهر الاشتراك من تاريخ الدفع أو تاريخ البداية المتفق عليه»). The old «start of each Gregorian month» row is retired (2026-12-09) | terms:102, subscription-policy:31 |
 | Prices in SAR and include everything in the chosen package | terms §4 |
 | **No long-term commitment** — stop at the end of any month | terms §4 |
 | Cancel any time: next month is not charged; the current month counts («لأن المدرّب فعلياً خصّص وقته لك») | content.js:657 (homepage FAQ) |
 | **Non-refund line (policy pages only):** «المبالغ المدفوعة عن شهر بدأ غير قابلة للاسترداد» — present on /subscription-policy (title «سياسة الاشتراك والإلغاء والاسترداد») and published in the policy text of `llms*.txt` (reinstated after Ali's 2026-11-17 removal; confirmed by the Phase 2 brief 2026-12-08). Never promise or promote refunds on any other page | `/subscription-policy`, brief §1 |
 | Package change: upgrade or downgrade at the **start of the next month**; no mid-month price change | terms §4 |
 | Card data is not stored by the academy; processed by payment providers | privacy §2 |
-| Courses start at the beginning of each Gregorian month; a learner can join any time and the trainer compensates | `src/pages/StartPage.jsx:188` (FAQ) |
+| ~~Courses start at the beginning of each Gregorian month~~ — retired 2026-12-09: contradicts /terms (month starts on the payment or agreed start date). Do not repeat | `src/pages/StartPage.jsx:188` (noindex /start/form) |
 | **No guarantee** of a specific level or IELTS band — results depend on the learner's commitment and practice | terms §8, content.js:653 |
 | The apps contain no payment; subscriptions are handled with the academy team | terms §12 |
 
@@ -165,7 +187,7 @@ Pricing rules:
 | مشاهد: short clips from real films/series with line-by-line synced Arabic subtitles | showcase:44 |
 | خطة اليوم (daily target minutes per skill); المفردات (words of the level, meaning, example, pronunciation, added to daily review); الترديد بصوتك (shadowing with a match score); تسجيل الحصة; المنهج (level, next unit, progress) | showcase:83-87 |
 | Tap any word in a reading for its meaning and pronunciation | homepage stage |
-| Native apps: **Mac app** downloadable at https://fluentia.academy/mac/ | `public/mac/index.html` (commit d39ad7e) |
+| Native apps: **iPhone app** on the App Store (homepage: «تطبيق الآيفون») and a **Mac app** at https://fluentia.academy/mac/; the platform also runs on the web | `public/mac/index.html` (commit d39ad7e), §0 Apps |
 
 ## 8. Tracks / goals the site offers
 
@@ -185,12 +207,13 @@ Pricing rules:
 | Irregular verbs | /verbs | `VERB_COUNT` (191) verbs, 3 forms, Arabic meaning, pronunciation audio, flashcards + quiz, free, no sign-up |
 | Work English | /work-english | 11 field glossaries (medical, nursing, pharmacy, medical lab, accounting, banking, engineering, IT, marketing, HR, legal) |
 | Articles | /articles | incl. English from zero for adults, the STEP test, English levels A1–C2 |
-| Free trial class / lesson | **NONE** | There is no free trial class or lesson (Ali, 2026-12-09). Never write «درس/حصة/كلاس تجريبي مجاني», «درس أول مجاني», "free trial" for the academy. Correct line: «ما عندنا حصة تجريبية مجانية، والاشتراك شهري، فأول شهر هو تجربتك الحقيقية». `app.fluentia.academy/try` («درسك الأول») is a self-guided sample on the platform, no trainer: not linked from any AI-citable page. The free things are the level test, /verbs, /work-english |
+| Free trial class / lesson | **NONE** | There is no free trial class or lesson (Ali, 2026-12-09). Never write «درس/حصة/كلاس تجريبي مجاني», «درس أول مجاني», "free trial" for the academy. Correct line: «ما عندنا حصة تجريبية مجانية، والاشتراك شهري، فأول شهر هو تجربتك الحقيقية». `app.fluentia.academy/try` is a no-login, self-guided **sample unit** on the platform (no trainer, no account): linked only as «شوف نموذج وحدة من مجالك» from /work-english and /private, never as a lesson or trial (§00). The free things are the level test, /verbs, /work-english |
 
 ## 10. Claims we will NOT repeat (published somewhere, but unverified or contradicted)
 
 - «4.9★ تقييم الأكاديمية», «+14 طالب نشط», «+100 شهادة نجاح» (/about) and «⭐ 4.9 · +50 طالب · معتمدون رسمياً» (/start) — no source for ratings, counts or accreditation. See AUDIT.md.
-- Note: the group and 1:1 trainers are Saudi (§1); the intensive's practice-session **mentor** is usually a native English speaker (/private). Don't write «all sessions with Saudi trainers» for the intensive.
-- «≈ 3 شهور من كورس تقليدي في شهر واحد» (/private) — a marketing estimate; may be quoted only as the academy's own description of the intensive rhythm, never as a measured result.
+- Native-speaker practice sessions («متحدث أصلي», «native speaker») — removed 2026-12-09 everywhere, pending Ali (NEEDS-ALI #57).
+- «≈ 3 شهور من كورس تقليدي في شهر واحد» (/private) — removed 2026-12-09 (war plan §2.6).
+- «طلابنا من كبرى الجهات والجامعات», «بمعايير عالمية», «معتمدون رسمياً» — removed 2026-12-09.
 - Laila AI voice conversation («المحادثة مع ليلى») — still on the homepage, but hidden from students since 2026-10-06. Not mentioned.
 - Number of trainers, trainer names, trainer credentials — not stated.

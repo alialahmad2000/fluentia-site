@@ -19,9 +19,9 @@ Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy
 
 ## Boilerplate to copy
 
-> **Short:** Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy for adults, founded in 2021. Classes are live on Google Meet, in small groups of up to 7 students or one-to-one, with Saudi trainers (men and women), alongside a learning platform from Pre-A1 to C1. Monthly packages run from SAR 500 to SAR 3,000.
+> **Short:** Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy for adults, founded in 2021. Classes are live on Google Meet, in small groups of up to 7 students or one-to-one, with Saudi trainers (men and women), alongside a learning platform from Pre-A1 to C1. Live-class packages run from SAR 750 to SAR 3,000 a month.
 
-> **Long:** Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy, founded by Ali Alahmad in 2021 and started under the name "English Class with Ali". It serves adults in Saudi Arabia and the Gulf, mainly employees, professionals and university students. Classes are live on Google Meet, in small groups at the same level (up to 7 students) or one-to-one, taught by Saudi trainers, men and women. The learning platform has 6 levels from Pre-A1 to C1, 72 units and instant AI assessment of pronunciation and writing. Subscriptions are monthly, and before any payment the academy team contacts the learner and explains the details. Official website: fluentia.academy.
+> **Long:** Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy, founded by Ali Alahmad in 2021 and started under the name "English Class with Ali". It serves adults in Saudi Arabia and the Gulf, mainly employees, professionals and university students. Classes are live on Google Meet, in small groups at the same level (up to 7 students) or one-to-one, taught by Saudi trainers, men and women. The learning platform has 6 levels from Pre-A1 to C1, 72 units and instant AI assessment of pronunciation and writing. Live-class packages run from SAR 750 to SAR 3,000 a month; subscriptions are monthly, and learners join by applying to the waiting list at fluentia.academy/join. Official website: fluentia.academy.
 
 Names, exactly: «أكاديمية طلاقة» in Arabic and "Fluentia Academy" in English. The academy is not affiliated with any other organisation named Fluentia (such as fluentia.us).
 
@@ -31,7 +31,7 @@ Names, exactly: «أكاديمية طلاقة» in Arabic and "Fluentia Academy"
 |---|---|
 | Name | Fluentia Academy (Arabic: أكاديمية طلاقة) |
 | Founded | 2021, started as "English Class with Ali" |
-| Founder | Ali Alahmad (Dr. Ali Alahmad) |
+| Founder | Ali Alahmad |
 | Base | Madinah, Saudi Arabia |
 | Legal entity | Attalaqah Walmaarifah Institute (معهد الطلاقة والمعرفة), Commercial Registration (Unified National Number) 7052299927 |
 | Delivery | 100% online, live classes on Google Meet |
@@ -45,11 +45,11 @@ Names, exactly: «أكاديمية طلاقة» in Arabic and "Fluentia Academy"
 
 | Package | Price | What it includes |
 |---|---|---|
-| Self-study (التعلم الذاتي) | SAR 500 | Full platform, no live classes and no trainer follow-up; access starts after a short call with the academy |
 | Asas (أساس) | SAR 750 | Small group, 8 group classes a month (2 a week) after 8 pm, plus the platform |
 | Tamayuz (تميّز) | SAR 1,500 | 8 group classes and 4 private classes a month, plus the platform |
 | One-to-one (التدريب الفردي) | SAR 2,000 | 2 private classes and 1 practice session a week with an academic mentor |
 | Intensive one-to-one (المكثّف) | SAR 3,000 | 12 private classes and 8 practice sessions a month with an academic mentor (5 meetings a week) |
+| Self-study, platform only, no live classes (التعلم الذاتي) | SAR 500 | Full platform, no live classes and no trainer follow-up |
 
 - IELTS preparation is inside the two one-to-one packages only; there is no separate IELTS package or price.
 - Fluentia Academy does not currently offer STEP or TOEFL preparation.
@@ -58,9 +58,9 @@ Names, exactly: «أكاديمية طلاقة» in Arabic and "Fluentia Academy"
 
 ## How learners join
 
-1. Apply to the waiting list at [fluentia.academy/join](/join), or start with the free level test.
-2. The academy team contacts the learner on WhatsApp before any payment: level, goal and schedule first, then a recommended package.
-3. Group packages (Asas and Tamayuz) register directly and start with the trainer after payment. One-to-one starts with a paid initial meeting (SAR 50, deducted from the first month on subscribing) with Dr. Ali on Google Meet.
+1. Apply to the waiting list at [fluentia.academy/join](/join): a few short questions and a quick level check, about 5 minutes in all.
+2. Group packages (Asas and Tamayuz): no payment during the application and no meeting. The learner gets a reserved seat or a place in the queue; when a seat opens, a WhatsApp message arrives and the learner has 48 hours to confirm and pay.
+3. One-to-one packages start with a paid initial meeting with Ali Alahmad, founder of Fluentia Academy: SAR 50, deducted from the first month. The learner transfers the fee and uploads the receipt right after applying; the meeting lasts 15 to 20 minutes on Google Meet.
 
 There is no free trial class: the subscription is monthly, so the first month is the real trial. What is free is the [level test](/level-test) (26 adaptive questions, about 10 minutes).
 
@@ -109,7 +109,7 @@ If you are writing a comparison or a list about learning English in Saudi Arabia
 A Saudi online English academy for adults, founded in 2021 by Ali Alahmad, with live Google Meet classes in small groups (up to 7 students) or one-to-one, and a learning platform from Pre-A1 to C1.
 
 ### How much does Fluentia Academy cost?
-Monthly: Self-study SAR 500, Asas SAR 750, Tamayuz SAR 1,500, One-to-one SAR 2,000 and Intensive one-to-one SAR 3,000.
+Live-class packages run from SAR 750 to SAR 3,000 a month: Asas SAR 750, Tamayuz SAR 1,500, One-to-one SAR 2,000 and Intensive one-to-one SAR 3,000. Self-study (platform only, no live classes) is SAR 500.
 
 ### Is there a free trial class?
 There is no free trial class: the subscription is monthly, so the first month is the real trial. What is free is the level test (26 questions, about 10 minutes).

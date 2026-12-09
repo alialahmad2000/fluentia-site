@@ -711,7 +711,7 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
 
 {/* STICKY CTA */}
 {scr&&<div style={{position:"fixed",top:"56px",left:0,right:0,zIndex:998,background:"var(--sticky-bg)",backdropFilter:"var(--glass-blur) saturate(1.5)",borderBottom:"1px solid var(--glass-b)",padding:"8px 20px",animation:"stickyIn 0.3s",display:"flex",alignItems:"center",justifyContent:"center",gap:"16px",flexWrap:"wrap"}}>
-  <span style={{fontSize:"1rem",color:"var(--t2)",fontWeight:600}}>بدون التزام · دفع شهري · 5 باقات تبدأ من 500 ر.س</span>
+  <span style={{fontSize:"1rem",color:"var(--t2)",fontWeight:600}}>بدون التزام · دفع شهري · الحصص المباشرة من 750 ر.س</span>
   <button onClick={goPrice} style={{background:SKY,color:"#060e1c",padding:"6px 18px",borderRadius:"100px",fontSize:"0.875rem",fontWeight:800,border:"none",cursor:"pointer",fontFamily:"'Tajawal',sans-serif",transition:"all 0.3s"}}>{smartCTA}</button>
 </div>}
 

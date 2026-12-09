@@ -41,7 +41,7 @@ export const ORG_LD = {
   logo: { "@type": "ImageObject", url: `${SITE}/logo.png`, width: 512, height: 512 },
   image: `${SITE}/og/home-v2.png`,
   description:
-    "أكاديمية طلاقة (Fluentia Academy): أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين — حصص مباشرة في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، متابعة يومية، ومنصّة تعلّم من Pre-A1 إلى C1. الباقات من 500 ر.س شهرياً، وفريقنا يتواصل معك على واتساب قبل أي دفع.",
+    "أكاديمية طلاقة (Fluentia Academy): أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين — حصص مباشرة في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، متابعة يومية، ومنصّة تعلّم من Pre-A1 إلى C1. باقات الحصص المباشرة من 750 إلى 3,000 ريال شهرياً، والانضمام بطلب لقائمة الانتظار.",
   disambiguatingDescription: DISAMBIGUATION_AR,
   email: EMAIL,
   telephone: `+${WA_NUMBER}`,
@@ -87,7 +87,8 @@ export const PERSON_LD = {
   "@type": "Person",
   "@id": ALI_ID,
   name: "Ali Alahmad",
-  alternateName: ["علي الأحمد", "د. علي الأحمد", "Dr. Ali Alahmad"],
+  // No «د.»/"Dr." and no honorificPrefix until Ali confirms the title (SEO/GEO war plan §1, NEEDS-ALI #42).
+  alternateName: ["علي الأحمد"],
   jobTitle: "Founder",
   description: "مؤسس أكاديمية طلاقة (Fluentia Academy)، أكاديمية سعودية لتعليم الإنجليزي أونلاين تأسست عام 2021، ويدرّس فيها بنفسه.",
   url: `${SITE}/about#ali`,
@@ -96,15 +97,16 @@ export const PERSON_LD = {
   sameAs: [FOUNDER_X_URL],
 };
 
-/** The five packages on sale, read from the homepage's own pricing source so
- *  the guide can never quote a price the homepage does not show. */
+/** The packages on sale, read from the homepage's own pricing source so
+ *  the guide can never quote a price the homepage does not show. The live-class
+ *  packages come first; self-study (500, platform only) is last and labelled:
+ *  it must never lead a list, intro or summary (SEO/GEO war plan §1, 2026-12-09). */
 export function packages() {
   const e = PRICING.entryTier;
   const v = PRICING.vipTier;
   const i = PRICING.intensiveTier;
   const list = (xs) => xs.map((x) => (typeof x === "string" ? x : x.text)).join("، ");
   return [
-    { id: e.id, name: e.name, en: "Self-study (platform only)", price: e.price, from: false, desc: `${e.tagline} يشمل: ${list(e.features)}.` },
     ...PRICING.tiers.map((t) => ({
       id: t.id,
       name: t.name,
@@ -115,6 +117,7 @@ export function packages() {
     })),
     { id: v.id, name: v.name, en: "1-on-1 training", price: v.price, from: false, desc: `${v.tagline} ${v.priceNote} يشمل: ${list(v.features)}.` },
     { id: i.id, name: i.name, en: "Intensive 1-on-1 (12 classes + 8 practice sessions / month)", price: i.price, from: false, desc: `${i.tagline} ${i.priceNote} يشمل: ${list(i.features)}.` },
+    { id: e.id, name: e.name, label: "المنصّة فقط بدون حصص", en: "Self-study (platform only, no live classes)", price: e.price, from: false, desc: `${e.tagline} يشمل: ${list(e.features)}.` },
   ];
 }
 

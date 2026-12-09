@@ -147,7 +147,7 @@ export default function WorkEnglishPage() {
           <h1 className="we-h1">{page.h1}</h1>
           <p className="we-answer">
             تقدّم أكاديمية طلاقة (Fluentia Academy) في هذه الصفحة {nTerms} مصطلحاً في {page.field} بالإنجليزي مع الترجمة العربية ومثال لكل مصطلح،
-            و{page.phrases.length} جملة جاهزة و{page.mistakes.length} أخطاء شائعة. القائمة مجانية وقابلة للطباعة بصيغة PDF، وبعدها تمرين ذاتي على نص من
+            و{page.phrases.length} جملة جاهزة و{page.mistakes.length} أخطاء شائعة. القائمة مجانية وقابلة للطباعة بصيغة PDF، وبعدها نموذج وحدة على نص من
             المجال نفسه بدون حساب. آخر تحديث {page.dateModified}.
           </p>
           <div className="we-intro">
@@ -172,7 +172,7 @@ export default function WorkEnglishPage() {
               data-cta={`work_${page.slug}_top`}
               onClick={() => track("trial_click", { source: "work_english", field: page.slug, position: "top" })}
             >
-              تمرين على نص من هذا المجال ←
+              شوف نموذج وحدة من هذا المجال ←
             </a>
           </div>
           <ul className="we-toc" aria-label="أقسام الصفحة">
@@ -248,8 +248,8 @@ export default function WorkEnglishPage() {
         <aside className="we-cta">
           <h2>القائمة تُحفظ… والطلاقة تُبنى بالاستخدام</h2>
           <p>
-            في تمرين المجال نصّ إنجليزي حقيقي من يوم العمل في {page.field}، ومصطلحاته، وأسئلة عليه،
-            والتصحيح بالعربية في نفس اللحظة — تمرين ذاتي بدون مدرّب ومن غير حساب. ولمعرفة المستوى بدقة قبل أي خطة،
+            في نموذج الوحدة نصّ إنجليزي حقيقي من يوم العمل في {page.field}، ومصطلحاته، وأسئلة عليه،
+            والتصحيح بالعربية في نفس اللحظة، بدون مدرّب ومن غير حساب. ولمعرفة المستوى بدقة قبل أي خطة،
             اختبار تحديد المستوى المجاني في عشر دقائق.
           </p>
           <div className="links">
@@ -258,7 +258,7 @@ export default function WorkEnglishPage() {
               data-cta={`work_${page.slug}_cta`}
               onClick={() => track("trial_click", { source: "work_english", field: page.slug, position: "bottom" })}
             >
-              ادخل على تمرين من مجال {page.field} ←
+              شوف نموذج وحدة من مجال {page.field} ←
             </PrimaryCTA>
             <a className="we-ghost" href="/level-test">اختبار تحديد المستوى</a>
           </div>
@@ -279,9 +279,9 @@ export default function WorkEnglishPage() {
         {/* Booking door for the reader who wants a plan, not just the glossary.
             Plain <a> so the prerendered page works before hydration. */}
         <aside className="we-cta">
-          <h2>الخطوة الأولى: نتواصل معك</h2>
+          <h2>الخطوة الأولى: طلب الانضمام</h2>
           <p>
-            يُحدَّد المستوى والهدف والوقت المتاح، ويُرشَّح المسار والباقة المناسبة — قبل أي دفع وبلا التزام.
+            طلب الانضمام لقائمة الانتظار ياخذ نحو 5 دقائق. في القروبات ما فيه أي دفع خلال الطلب، وتدفع لما ينفتح لك مقعد. والتدريب الفردي يبدأ بلقاء مبدئي رسومه 50 ريال تُخصم من أول شهر.
           </p>
           <div className="links">
             <PrimaryCTA href={`/join?src=work_${page.slug}`} data-cta={`work_${page.slug}_book`}>

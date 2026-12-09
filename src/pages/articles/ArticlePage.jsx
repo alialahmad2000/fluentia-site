@@ -409,7 +409,7 @@ export default function ArticlePage() {
                   marginBottom: "var(--lp-space-sm)",
                 }}
               >
-                الخطوة الأولى: نتواصل معك
+                الخطوة الأولى: طلب الانضمام
               </h2>
               <p
                 style={{
@@ -420,7 +420,7 @@ export default function ArticlePage() {
                   marginBottom: "var(--lp-space-lg)",
                 }}
               >
-                يُحدَّد المستوى والهدف والوقت المتاح، ويُرشَّح المسار والباقة المناسبة — قبل أي دفع وبلا التزام.
+                طلب الانضمام لقائمة الانتظار ياخذ نحو 5 دقائق. في القروبات ما فيه أي دفع خلال الطلب، وتدفع لما ينفتح لك مقعد. والتدريب الفردي يبدأ بلقاء مبدئي رسومه 50 ريال تُخصم من أول شهر.
               </p>
               {/* Plain <a>: the prerendered page must work before hydration. */}
               <PrimaryCTA href={`/join?src=article_${encodeURIComponent(article.slug)}`} data-cta="article_book">

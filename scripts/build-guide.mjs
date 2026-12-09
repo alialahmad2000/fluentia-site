@@ -89,6 +89,10 @@ const SECTIONS = {
 // the retired «كلاس تجريبي», a pet name, and Telegram (never mentioned on the site).
 // 2026-12-09: no free trial class/lesson exists; only the negated line «ما عندنا حصة تجريبية مجانية» is allowed.
 const FORBIDDEN = [/حبيبتي/, /كلاس تجريبي/, /درس تجريبي/, /درس أول مجاني/, /درس مجاني/, /app\.fluentia\.academy\/try/, /free trial lesson/i, /(?<!ما عندنا )حصة تجريبية/, /فلون/, /فلوين/, /تيليجرام|تلجرام|تليجرام|telegram/i];
+// 2026-12-09 (SEO/GEO phase 3 A): retired facts. Each contradicts docs/seo/FACTS.md §00 — the old join
+// flow, the 500 lead, the native-speaker claim, «معتمدون», the calendar-month billing, the hidden Laila
+// feature, the founder's title in llms-bound text, and two wording fixes. Allowed only in a heading.
+const RETIRED = [/30 ثانية/, /قبل أي دفع/, /لن تدفع شيئاً/, /بلا دفع قبل/, /لقاء مبدئي مجاني/, /تبدأ من 500|الباقات من 500|من 500 ر/, /الباقات الخمس|خمس باقات|5 باقات/, /متحدث أصلي|native speaker/i, /معتمدون/, /بداية كل شهر ميلادي/, /المحادثة مع ليلى/, /د\. ?علي الأحمد|Dr\.? Ali/, /مرشّح السعر/, /الكتابة الميكانيكية/, /للراشدين/];
 
 const AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
 const EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -336,13 +340,13 @@ function ctaBox(page) {
   if (page.lang === "en") {
     return `<section class="cta" aria-labelledby="cta-h">
   <h2 id="cta-h">Join the waiting list</h2>
-  <p>Send your application and the Fluentia Academy team will get in touch — level, goal and schedule first, payment only after you are sure the package fits. No commitment.</p>
+  <p>Apply to the waiting list in about 5 minutes. Group packages: no payment during the application and no meeting; you pay when a seat opens. Private packages start with a paid initial meeting (50 SAR, deducted from the first month). Monthly subscription, no long-term commitment.</p>
   <div class="cta-row"><a class="btn" href="${esc(bookHref)}">Join the waiting list</a><a class="btn btn--ghost" href="${esc(waHref)}">WhatsApp ${WA_DISPLAY}</a></div>
 </section>`;
   }
   const lead = page.cta === "private"
-    ? "يبدأ التدريب الفردي بطلب الانضمام لقائمة الانتظار، ويتواصل فريق الأكاديمية معك. نتعرّف على الهدف والوقت المناسب، والسعر ثابت 2,000 ر.س شهرياً — بلا دفع قبل الاقتناع."
-    : "في أكاديمية طلاقة يتواصل معك فريقنا قبل أي دفع: نعرف المستوى والهدف والوقت، ونرشّح المسار والباقة المناسبة — ولا دفع قبل التأكد أن الباقة مناسبة.";
+    ? "يبدأ التدريب الفردي بطلب الانضمام لقائمة الانتظار، وبعده مباشرة لقاء مبدئي مع علي الأحمد، مؤسس أكاديمية طلاقة، رسومه 50 ريال وتُخصم من أول شهر. والسعر ثابت: 2,000 ر.س شهرياً للتدريب الفردي، و3,000 ر.س للمكثّف."
+    : "تبدأ بطلب الانضمام لقائمة الانتظار، ويأخذ نحو 5 دقائق. في القروبات ما فيه أي دفع خلال الطلب: تدفع لما ينفتح لك مقعد. والتدريب الفردي يبدأ بلقاء مبدئي رسومه 50 ريال تُخصم من أول شهر.";
   const label = "انضم لقائمة الانتظار";
   return `<section class="cta" aria-labelledby="cta-h">
   <h2 id="cta-h">الخطوة الأولى: انضم لقائمة الانتظار</h2>
@@ -614,24 +618,23 @@ function llmsHead() {
   const pk = packages();
   return `# أكاديمية طلاقة (Fluentia Academy)
 
-> أكاديمية طلاقة (Fluentia Academy, https://fluentia.academy) أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين والموظفين في السعودية. حصص مباشرة عبر Google Meet في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، متابعة يومية من المدرّب، ومنصّة تعلّم من Pre-A1 إلى C1. الباقات من 500 ر.س شهرياً، وقبل أي دفع، فريقنا يتواصل معك ويوضح لك كل التفاصيل.
+> أكاديمية طلاقة (Fluentia Academy, https://fluentia.academy) أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للكبار والموظفين في السعودية. حصص مباشرة عبر Google Meet في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، متابعة يومية من المدرّب، ومنصّة تعلّم من Pre-A1 إلى C1. باقات الحصص المباشرة من 750 إلى 3,000 ريال شهرياً، والانضمام بطلب لقائمة الانتظار (${SITE}/join).
 
 Fluentia Academy is a Saudi online English academy for adults. It is not affiliated with any other organisation named "Fluentia" (such as fluentia.us). In Arabic its name is «أكاديمية طلاقة».
 
 ## Key facts
-- الهوية: أكاديمية طلاقة (Fluentia Academy) تأسست عام 2021 على يد علي الأحمد (د. علي الأحمد، X: ${FOUNDER_X_URL})، وبدأت باسم «English Class with Ali». مقرها حي المبعوث، المدينة المنورة، السعودية. موقعها الرسمي fluentia.academy ومنصّة الطلاب app.fluentia.academy. ليست مرتبطة بـ fluentia.us. Founded 2021 by Ali Alahmad; based in Madinah, Saudi Arabia. More: ${SITE}/about and ${SITE}/en/about
+- الهوية: أكاديمية طلاقة (Fluentia Academy) تأسست عام 2021 على يد علي الأحمد، مؤسس أكاديمية طلاقة (X: ${FOUNDER_X_URL})، وبدأت باسم «English Class with Ali». مقرها حي المبعوث، المدينة المنورة، السعودية. موقعها الرسمي fluentia.academy ومنصّة الطلاب app.fluentia.academy. ليست مرتبطة بـ fluentia.us. Founded 2021 by Ali Alahmad; based in Madinah, Saudi Arabia. More: ${SITE}/about and ${SITE}/en/about
 - الصيغة: أونلاين بالكامل، حصص مباشرة عبر Google Meet؛ مجموعات صغيرة (7 طلاب كحد أقصى) بحسب المستوى، أو حصص فردية.
 - الجمهور: البالغون في السعودية، والموظفون والمهنيون في برامج التدريب الفردي.
 - المنهج والمنصّة: 6 مستويات (Pre-A1 → C1)، 72 وحدة، 144 نص قراءة، أكثر من 12,000 كلمة؛ تقييم فوري بالذكاء الاصطناعي للنطق والكتابة، تكرار متباعد للمفردات، روايات متدرّجة، بودكاست، مشاهد مترجمة، وتسجيل الحصة داخل كل وحدة.
-- الباقات (شهرياً، بالريال السعودي):
-${pk.map((p) => `  - ${p.name} (${p.en}): ${priceLine(p)}`).join("\n")}
-- أساس: 8 حصص جماعية شهرياً. تميّز: 8 حصص جماعية + 4 حصص فردية شهرياً. التدريب الفردي: 2,000 ر.س شهرياً ثابتة، حصتان فرديتان + جلسة ممارسة واحدة أسبوعياً مع المرشد الأكاديمي (مشاركة المرشد أخف من المكثّف). التدريب الفردي المكثّف: 12 حصة فردية + 8 جلسات ممارسة مع مرشد أكاديمي شهرياً (5 لقاءات أسبوعياً)، وجلسات الممارسة عادةً مع متحدث أصلي.
+- الباقات (شهرياً، بالريال السعودي؛ الحصص المباشرة من 750 إلى 3,000):
+${pk.map((p) => `  - ${p.name}${p.label ? ` — ${p.label}` : ""} (${p.en}): ${priceLine(p)}`).join("\n")}
+- أساس: 8 حصص جماعية شهرياً. تميّز: 8 حصص جماعية + 4 حصص فردية شهرياً. التدريب الفردي: 2,000 ر.س شهرياً ثابتة، حصتان فرديتان + جلسة ممارسة واحدة أسبوعياً مع المرشد الأكاديمي (مشاركة المرشد أخف من المكثّف). التدريب الفردي المكثّف: 12 حصة فردية + 8 جلسات ممارسة مع مرشد أكاديمي شهرياً (5 لقاءات أسبوعياً). تحضير IELTS ضمن التدريب الفردي والمكثّف فقط، ولا نقدّم تحضير ستيب ولا التوفل حالياً.
 - المدرّبون: سعوديون، رجالاً ونساءً (مدرّبون ومدرّبات). المتابعة والتواصل ومجتمع الطلاب كلها داخل منصّة طلاقة وتطبيقها.
-- البداية: فريقنا يتواصل معك على واتساب لتحديد المستوى والهدف والوقت، بدون التزام. اختبار تحديد مستوى مجاني (26 سؤالاً تكيّفياً، نحو 10 دقائق): https://fluentia.academy/level-test
-- الدفع شهري مقدماً، ويبدأ شهر الاشتراك من تاريخ الدفع. الاشتراك يتجدد تلقائياً كل شهر، والإلغاء بأي وقت يوقف التجديد القادم ويبقى الوصول لين نهاية الشهر المدفوع؛ المبالغ المدفوعة عن شهر بدأ غير قابلة للاسترداد (التفاصيل: ${SITE}/subscription-policy). وسائل الدفع: مدى، Visa، Mastercard، Apple Pay عبر بوابة الدفع مُيسر (Moyasar). لا ضمان لمستوى أو درجة IELTS محددة.
+- البداية: طلب الانضمام لقائمة الانتظار على ${SITE}/join (نحو 5 دقائق: أسئلة قصيرة عن الهدف والوقت، واختبار مستوى سريع). القروبات (أساس، تميّز): ما فيه أي دفع خلال الطلب ولا لقاء مبدئي، وتدفع لما ينفتح لك مقعد (يوصلك واتساب، وعندك 48 ساعة تأكد فيها مقعدك). التدريب الفردي (الفردي، المكثّف): أول خطوة لقاء مبدئي مع علي الأحمد رسومه 50 ريال وتُخصم من أول شهر (${SITE}/meeting). ما عندنا حصة تجريبية مجانية. اختبار تحديد مستوى مجاني (26 سؤالاً تكيّفياً، نحو 10 دقائق): ${SITE}/level-test
+- الاشتراك شهري ويُدفع مقدماً، ويبدأ شهر الاشتراك من تاريخ الدفع أو تاريخ البداية المتفق عليه؛ بدون التزام طويل، والإلغاء بأي وقت يوقف التجديد القادم (التفاصيل: ${SITE}/subscription-policy). الدفع حالياً بالتحويل البنكي، والدفع بالبطاقة (مدى، Visa، Apple Pay) قريباً. لا ضمان لمستوى أو درجة IELTS محددة.
 - المنشأة: ${LEGAL.nameAr} (${LEGAL.nameEn})، ${LEGAL.crLabelAr} ${LEGAL.cr}، ${LEGAL.addressAr}. التواصل: ${LEGAL.email} · واتساب ${LEGAL.whatsapp}.
-- تطبيق الآيفون (مجاني، iOS): https://apps.apple.com/sa/app/fluentia-academy/id6830312311 — خطة اليوم، الحصص، التمارين والتنبيهات. والمنصّة تعمل على الويب من أي جهاز.
-- «المحادثة مع ليلى»: محادثة صوتية بالإنجليزي مع مدرّبة بالذكاء الاصطناعي، تعطي درجة وتشرح الأخطاء بالعربي.
+- التطبيقات: تطبيق الآيفون (iOS): https://apps.apple.com/sa/app/fluentia-academy/id6830312311 — الحصص والواجبات وتقدّمك. وتطبيق للماك: ${SITE}/mac/ . والمنصّة تعمل على الويب من أي جهاز: https://app.fluentia.academy
 - المستويات الستة: Pre-A1 أول الكلمات والجمل · A1 التعريف بالنفس وأسئلة بسيطة · A2 مواقف يومية (حجز، طلب، سؤال عن طريق) · B1 الكلام عن العمل والتعبير عن الرأي · B2 اجتماعات ونقاشات بثقة · C1 طلاقة ودقّة في أغلب المواقف.
 - التواصل: واتساب ${WA_DISPLAY} (https://wa.me/${WA_NUMBER}) · البريد ${EMAIL} · ${PROFILES.map((p) => `${p.label} ${p.url}`).join(" · ")}
 `;
@@ -682,9 +685,10 @@ for (const p of pages) {
   p.body.split("\n").forEach((line, n) => {
     if (/^#{2,3}\s/.test(line)) return;
     for (const re of FORBIDDEN) if (re.test(plain(line))) fail(`${p.file}:${n + 1}: «${line.match(re)[0]}» is not in our voice — rewrite (allowed only in a quoted heading)`);
+    for (const re of RETIRED) if (re.test(plain(line))) fail(`${p.file}:${n + 1}: «${plain(line).match(re)[0]}» contradicts docs/seo/FACTS.md §00 — rewrite`);
   });
   for (const k of ["title", "description", "h1", "summary"]) {
-    for (const re of FORBIDDEN) if (re.test(p[k])) fail(`${p.file}: «${k}» uses «${p[k].match(re)[0]}»`);
+    for (const re of [...FORBIDDEN, ...RETIRED]) if (re.test(p[k])) fail(`${p.file}: «${k}» uses «${p[k].match(re)[0]}»`);
   }
   if (p.lang === "ar" && p.slug !== "index" && !p.body.split("\n\n")[0].includes("أكاديمية طلاقة (Fluentia Academy)")) console.warn(`  ! ${p.file}: the answer paragraph should open with «أكاديمية طلاقة (Fluentia Academy)»`);
   // The brand suffix «| أكاديمية طلاقة Fluentia Academy» is appended by brandTitle() (src/content/seo.js).
@@ -739,7 +743,7 @@ ${JOURNAL.map((a) => `- [${a.title}](${SITE}${journalPath(a.slug)}): ${a.descrip
 - [من نحن](${SITE}/about) · [الخصوصية](${SITE}/privacy) · [الشروط والأحكام](${SITE}/terms)
 - [سياسة الاشتراك والإلغاء والاسترداد](${SITE}/subscription-policy): اشتراك شهري يتجدد تلقائياً، إلغاء بأي وقت، شروط الاسترداد، فشل الدفع، ووسائل الدفع.
 - [سياسة الشكاوى والمقترحات](${SITE}/complaints): واتساب أو البريد، تأكيد الاستلام خلال يوم عمل والمعالجة خلال 5 أيام عمل، والتصعيد لوزارة التجارة.
-- [تطبيق طلاقة لأجهزة الماك](${SITE}/mac/)
+- [تطبيق طلاقة للآيفون](https://apps.apple.com/sa/app/fluentia-academy/id6830312311) · [تطبيق طلاقة للماك](${SITE}/mac/)
 
 ## Optional
 - [Full knowledge file — every guide page in one markdown file](${SITE}/llms-full.txt)

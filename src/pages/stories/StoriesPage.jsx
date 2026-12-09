@@ -43,7 +43,7 @@ export default function StoriesPage() {
             <a href="/join?src=stories" className="fx-btn fx-btn--primary fx-btn--lg">
               انضم لقائمة الانتظار
             </a>
-            <p>مجاني وبدون التزام</p>
+            <p>الطلب ياخذ 5 دقائق تقريباً</p>
           </section>
         </main>
         <div className="fx-footer">

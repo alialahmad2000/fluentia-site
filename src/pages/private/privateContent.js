@@ -4,9 +4,10 @@
  *     the 2,000 plan's features and pricing note.
  *   - Ali's spec for the intensive plan (FLUENTIA-PRIVATE-PAGE-AND-CARDS, §2):
  *     12 private classes + 8 practice sessions a month, the academic mentor
- *     (usually a native speaker, a different person from the teacher), the long
- *     diagnostic session, the full platform, one month ≈ 3 months of a
- *     traditional course.
+ *     (a different person from the teacher), the long diagnostic session, the
+ *     full platform. 2026-12-09 (SEO/GEO phase 3 A): the «usually a native
+ *     speaker» and «one month ≈ 3 months of a traditional course» claims were
+ *     removed until Ali confirms them (docs/seo/NEEDS-ALI.md #57).
  * Items the repo does NOT state for the 2,000 plan (mentor, platform access)
  * are tagged «في الفردي المكثّف» rather than claimed for both.
  *
@@ -57,7 +58,7 @@ export const TEAM = {
     {
       icon: "mentor",
       title: "مرشدك الأكاديمي",
-      body: "غالباً متحدث أصلي للغة. يوجّهك ويتابعك، ويعطيك جلسات ممارسة خاصة تستهدف نقاط ضعفك بالذات.",
+      body: "يوجّهك ويتابعك، ويعطيك جلسات ممارسة خاصة تستهدف نقاط ضعفك بالذات.",
       note: "وهو شخص مختلف عن معلمك، عشان يشتغل عليك اثنين كل واحد بدوره.",
       tag: INTENSIVE_TAG,
     },
@@ -110,7 +111,7 @@ export const WEEK = {
   stats: [
     { value: "12", label: "حصة فردية في الشهر" },
     { value: "8", label: "جلسات ممارسة في الشهر" },
-    { value: "≈ 3", label: "شهور من كورس تقليدي في شهر واحد" },
+    { value: "5", label: "لقاءات كل أسبوع" },
   ],
 };
 
@@ -181,16 +182,8 @@ export const FAQ_PRIVATE = {
       a: "معلمك الخاص يعطيك الحصص الفردية على منهجك. مرشدك الأكاديمي شخص ثاني: يوجّهك ويتابع تقدمك، ويعطيك جلسات ممارسة خاصة تستهدف نقاط ضعفك بالذات. في الفردي عندك جلسة ممارسة أسبوعية مع المرشد، وفي الفردي المكثّف يشتغل عليك الاثنين بإيقاع أوسع: 3 حصص وجلستين ممارسة كل أسبوع.",
     },
     {
-      q: "هل المرشد متحدث أصلي؟",
-      a: "غالباً نعم.",
-    },
-    {
       q: "وش يصير في جلسة التشخيص؟",
       a: "جلسة مطوّلة في البداية، نحدد فيها بالضبط أهدافك من الإنجليزي: وين تحتاجه، وين تتعثر اليوم، ووش النتيجة اللي تبيها. منها نصمم منهجك على مجالك، عشان يبان أثر التعلم بسرعة في المكان اللي يهمك.",
-    },
-    {
-      q: "كيف شهر واحد يعادل 3 شهور؟",
-      a: "في الفردي المكثّف عندك 5 لقاءات كل أسبوع: 3 حصص فردية مع معلمك وجلستين ممارسة مع مرشدك، وكلها فردية بالكامل، أنت فقط. كورس تقليدي بمجموعة ولقاءات أقل ما يقرّب من هذا الإيقاع، ولهذا شهر واحد هنا يعادل تقريباً 3 شهور منه.",
     },
     {
       q: "هل المنصّة مشمولة؟",
@@ -202,7 +195,7 @@ export const FAQ_PRIVATE = {
 export const FINAL = {
   eyebrow: "الخطوة الأولى",
   headline: "ابدأ الآن، ونبني برنامجك عليك.",
-  sub: "اطلب التفاصيل، ونتواصل معك على واتساب خلال ساعات.",
+  sub: "الطلب ياخذ 5 دقائق تقريباً، وبعده لقاء مبدئي رسومه 50 ريال تُخصم من أول شهر.",
 };
 
 export const STICKY = { title: "التدريب الفردي", sub: "بدون التزام" };

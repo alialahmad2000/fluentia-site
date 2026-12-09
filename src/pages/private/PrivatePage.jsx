@@ -376,7 +376,7 @@ export default function PrivatePage() {
                 <div className="v1-container">
                   <div className="v1-card j-card p-form-card" id="private-form" ref={formRef} style={{ textAlign: "center" }}>
                     <p className="p-sub" style={{ margin: "0 auto 20px" }}>
-                      التدريب الفردي يبدأ بنفس الطلب: تعبّي بياناتك وهدفك، ويتواصل معك فريقنا.
+                      التدريب الفردي يبدأ بنفس الطلب: تعبّي بياناتك وهدفك، وأول خطوة بعده لقاء مبدئي مع د. علي، رسومه 50 ريال وتُخصم من أول شهر.
                     </p>
                     <a href={joinHref()} className="v1-cta v1-cta-primary">
                       {JOIN_LABEL} <span aria-hidden>←</span>
