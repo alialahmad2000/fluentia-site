@@ -8,6 +8,7 @@ import { Reveal, staggerParent, staggerItem } from "./motion";
 import { useCta } from "./ctaContext";
 import { bookingHref } from "../../lib/booking";
 import { UserRound, Compass, PenLine, LayoutGrid, MessageSquareText, Presentation } from "lucide-react";
+import BuyButton from "../checkout/BuyButton";
 import { linkCancel, AutoRenewNote } from "../../components/CancelLink";
 
 const INSIDE_ICONS = { teacher: UserRound, mentor: Compass, curriculum: PenLine, platform: LayoutGrid, followup: MessageSquareText, career: Presentation };
@@ -16,6 +17,9 @@ const JOIN_LABEL = "انضم لقائمة الانتظار";
 // Said wherever the packages say «انضم لقائمة الانتظار» (SEO/GEO phase 3 B): a waiting list
 // is how seats are allotted, not a sign that enrolment is closed.
 const WAITLIST_LINE = "نستقبل طلاب جدد باستمرار، والمقاعد محدودة فنرتّب الانضمام بالدور.";
+
+// Direct-checkout slug per tier id (طلاقة has none). Campaign pages (useCta) keep their own form flow.
+const BUY_SLUG = { asas: "asas", tamayuz: "tamayuz", vip: "private", fardi: "private", fardi_intensive: "intensive", intensive: "intensive" };
 
 const fmt = (n) => n.toLocaleString("en-US");
 
@@ -166,10 +170,11 @@ export default function V1Pricing({ embedded = false } = {}) {
                     ))}
                   </ul>
 
+                  {!cta && BUY_SLUG[t.id] && <BuyButton slug={BUY_SLUG[t.id]} src="pricing" className="v1p-buy" />}
                   <a
                     href={bookingHref(t.id)}
                     {...(cta ? { "data-open-form": true, "data-tier": t.id } : {})}
-                    className={`v1-cta ${hero ? "v1-cta-gold" : "v1-cta-ghost"} v1p-cta`}
+                    className={`v1-cta ${hero && !BUY_SLUG[t.id] ? "v1-cta-gold" : "v1-cta-ghost"} v1p-cta`}
                   >
                     {cta ? t.ctaLabel : JOIN_LABEL}
                   </a>
@@ -221,6 +226,7 @@ export default function V1Pricing({ embedded = false } = {}) {
                   </ul>
                 </div>
                 <div className="v1p-vip-actions">
+                  {!cta && BUY_SLUG[t.id] && <BuyButton slug={BUY_SLUG[t.id]} src="pricing" className="v1p-buy" />}
                   <a href={bookingHref(t.id)} {...(cta ? { "data-open-form": true, "data-tier": t.id } : {})} className="v1-cta v1-cta-ghost v1p-cta v1p-vip-cta">
                     {cta ? "اطلب التفاصيل" : JOIN_LABEL}
                   </a>
@@ -327,6 +333,11 @@ export default function V1Pricing({ embedded = false } = {}) {
         .v1-scope .v1p-feats li.is-bold { color: var(--v1-t-strong); font-weight: 600; }
         .v1-scope .v1p-feats svg { flex-shrink: 0; margin-top: 6px; }
         .v1-scope .v1p-cta { width: 100%; margin-top: 26px; }
+        .v1-scope .v1p-buy { margin-top: 26px; }
+        .v1-scope .v1p-buy .dcb-btn { width: 100%; }
+        .v1-scope .v1p-buy + .v1p-cta { margin-top: 10px; }
+        .v1-scope .v1p-vip-actions .v1p-buy { margin-top: 0; align-self: stretch; }
+        .v1-scope .v1p-vip-actions .v1p-buy + .v1p-cta { margin-top: 4px; }
 
         @media (hover: hover) {
           /* Framer leaves an inline transform on each card, so hover uses the separate translate property */

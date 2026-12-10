@@ -5,6 +5,7 @@ import { buildWhatsAppUrl, WA_MESSAGES } from './lib/whatsapp';
 import { fireTikTokLeadEvents, fireTikTokViewContent } from './lib/tiktokPixel';
 import { trackOpenAILead, trackOpenAIPageView } from './lib/openaiPixel';
 import CookieBanner from './components/CookieBanner';
+import BuyButton from './pages/checkout/BuyButton';
 
 import { getSource } from './utils/tracking';
 const PartnersLanding = lazy(() => import('./pages/partners/PartnersLanding'));
@@ -191,19 +192,20 @@ const reviews = [
   { n: "هوازن", r: "دورة IELTS", t: "الدكتور علي يتميّز بأسلوبه الراقي والمحفّز. مثال في المهنية والتمكن العلمي.", tag: "IELTS" },
   { n: "مها", r: "طالبة تمريض", t: "كتاب الـGrammar رهيب! والمصطلحات مره كويسه. بإذن الله نهكر اللغه!", tag: "القرامر" },
 ];
+// slug = the direct-checkout package (src/pages/checkout); طلاقة has none, so it keeps only the form button.
 const pkgs = [
   // ═══ القسم 1: للبداية والمرونة ═══
-  { id:2, section:"starter", nm:"أساس", sub:"للبداية مع الكلاسات الجماعية", pr:PRICES.asas, pop:false, prem:false, seats:5, f:[
+  { id:2, slug:"asas", section:"starter", nm:"أساس", sub:"للبداية مع الكلاسات الجماعية", pr:PRICES.asas, pop:false, prem:false, seats:5, f:[
     {t:"8 كلاسات جماعية شهرياً",sub:"ساعة - ساعتين لكل كلاس",ok:1,hl:1},{t:"وصول كامل للمنصة التعليمية",ok:1},{t:"7 طلاب كحد أقصى",ok:1},{t:"التمارين والأنشطة التفاعلية",ok:1},{t:"مجتمع طلاب داعم داخل المنصة والتطبيق",ok:1},{t:"تقييم شهري",ok:1},{t:"متابعة يومية مع المدرب",ok:0},{t:"حصص فردية",ok:0}
   ], cta:"ابدأ الآن", note:"بدون التزام · دفع شهري"},
   // ═══ القسم 2: للجدية والتمكّن ═══
   { id:3, section:"serious", nm:"طلاقة", sub:"نتائج حقيقية بتكلفة معقولة", pr:1100, pop:false, prem:false, seats:3, f:[
     {t:"8 كلاسات جماعية شهرياً",ok:1},{t:"7 طلاب كحد أقصى",ok:1},{t:"مواد شاملة + تمارين تفاعلية",ok:1},{t:"تقييم كل أسبوعين",sub:"ضعف التقدم",ok:1,hl:1},{t:"مدربك يصحح أخطاءك يومياً",ok:1,hl:1},{t:"دروس مسجلة ترجعلها أي وقت",ok:1,hl:1},{t:"حصة فردية شهرية مع مدربك",ok:1,hl:1},{t:"تقرير شهري — تشوف تطورك بالأرقام",ok:1,hl:1}
   ], cta:"ابدأ الآن", note:"بدون التزام · دفع شهري"},
-  { id:4, section:"serious", nm:"تميّز", sub:"نتائج مكثفة وسريعة", pr:PRICES.tamayuz, pop:true, prem:false, seats:2, f:[
+  { id:4, slug:"tamayuz", section:"serious", nm:"تميّز", sub:"نتائج مكثفة وسريعة", pr:PRICES.tamayuz, pop:true, prem:false, seats:2, f:[
     {t:"8 كلاسات جماعية شهرياً",ok:1},{t:"7 طلاب كحد أقصى",ok:1},{t:"مواد حصرية + بنك أسئلة كامل",ok:1},{t:"تقييم أسبوعي",sub:"4× أسرع تقدماً",ok:1,hl:1},{t:"متابعة مكثفة + ملاحظات شخصية يومياً",ok:1,hl:1},{t:"مكتبة دروس مسجلة غير محدودة",ok:1,hl:1},{t:"4 حصص فردية شهرياً",sub:"حصة كل أسبوع",ok:1,hl:1},{t:"تقرير أسبوعي + خطة تطوير شخصية",ok:1,hl:1}
   ], cta:"ابدأ الآن", note:"بدون التزام · دفع شهري"},
-  { id:5, section:"serious", nm:"التدريب الشخصي المباشر", sub:"الأفضل إطلاقاً — VIP", pr:fmt(PRICES.fardi), priceNote:"حصتان فرديتان + جلسة ممارسة أسبوعياً", pop:false, prem:true, seats:1, f:[
+  { id:5, slug:"private", section:"serious", nm:"التدريب الشخصي المباشر", sub:"الأفضل إطلاقاً — VIP", pr:fmt(PRICES.fardi), priceNote:"حصتان فرديتان + جلسة ممارسة أسبوعياً", pop:false, prem:true, seats:1, f:[
     {t:"كل مميزات باقة تميّز",ok:1},{t:"حصتان فرديتان + جلسة ممارسة أسبوعياً",sub:"الجلسة مع المرشد الأكاديمي",ok:1,hl:1},{t:"مدرب شخصي مخصص لك",ok:1,hl:1},{t:"تواصل مباشر مع مدربك 24/7",ok:1,hl:1},{t:"تدريب على مقابلات العمل بالإنجليزي",ok:1,hl:1},{t:"تدريب على العروض التقديمية",ok:1,hl:1},{t:"تدريب على التحدث أمام الجمهور",ok:1,hl:1},{t:"خطة دراسية شخصية حسب هدفك",ok:1,hl:1}
   ], cta:"ابدأ الآن", note:"بدون التزام · دفع شهري"},
 ];
@@ -1031,7 +1033,7 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
         <div style={{padding:"26px 22px",flex:1,display:"flex",flexDirection:"column"}}>
           <div style={{fontSize:"0.75rem",fontWeight:700,color:ac,marginBottom:"3px"}}>{pk.sub}</div>
           <h3 style={{fontSize:"1.375rem",fontWeight:900,color:"var(--t1)",marginBottom:"4px"}}>{pk.nm}</h3>
-          {pk.seats&&<span style={{display:"inline-block",width:"fit-content",marginBottom:"12px",fontSize:"0.75rem",fontWeight:700,color:RED,background:"rgba(239,68,68,0.1)",padding:"3px 8px",borderRadius:"100px"}}>باقي {pk.seats} مقاعد</span>}
+          {pk.seats&&!pk.slug&&<span style={{display:"inline-block",width:"fit-content",marginBottom:"12px",fontSize:"0.75rem",fontWeight:700,color:RED,background:"rgba(239,68,68,0.1)",padding:"3px 8px",borderRadius:"100px"}}>باقي {pk.seats} مقاعد</span>}
           <div style={{display:"flex",alignItems:"baseline",gap:"6px",marginBottom:"20px",paddingBottom:"16px",borderBottom:"1px solid var(--card-b)"}}>
             {typeof pk.pr==='string'?(<><span style={{fontSize:"2rem",fontWeight:800,color:"#f8fafc",lineHeight:1}}>{pk.pr}</span><span style={{color:"#94a3b8",fontSize:"1rem"}}>ر.س / شهرياً</span></>):(<><span style={{fontFamily:"'Playfair Display',serif",fontSize:"2.625rem",fontWeight:900,color:"var(--t1)",lineHeight:1}}>{pk.pr.toLocaleString()}</span><span style={{color:"var(--t3)",fontSize:"1.0625rem"}}>ريال / شهرياً</span></>)}
           </div>
@@ -1040,7 +1042,8 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
             <span style={{fontSize:"0.875rem",color:ft.ok?(ft.hl?ac:GREEN):RED,flexShrink:0,marginTop:"2px"}}>{ft.ok?"✓":"✗"}</span>
             <div><span style={{fontSize:"0.875rem",color:ft.ok?"var(--t2)":"var(--t4)",fontWeight:ft.hl?600:300,textDecoration:ft.ok?"none":"line-through"}}>{ft.t}</span>{ft.sub&&<div style={{fontSize:"0.75rem",color:ft.hl?ac:"var(--t4)",marginTop:"1px"}}>{ft.sub}</div>}</div>
           </div>))}</div>
-          <button onClick={()=>openReg(pk.nm,"")} style={{display:"block",textAlign:"center",width:"100%",padding:"13px",borderRadius:"14px",fontSize:"1rem",fontWeight:800,background:isP?C.sk:isPr?C.gd:"var(--card-h)",color:isP||isPr?"#060e1c":"var(--t2)",border:"none",cursor:"pointer",fontFamily:"'Tajawal',sans-serif"}}>{pk.cta||"ابدأ مجاناً"}</button>
+          {pk.slug&&<BuyButton slug={pk.slug} src="legacy_home" className="dcb-card"/>}
+          <button onClick={()=>openReg(pk.nm,"")} style={{display:"block",textAlign:"center",width:"100%",padding:"13px",marginTop:pk.slug?"10px":0,borderRadius:"14px",fontSize:"1rem",fontWeight:800,background:pk.slug?"transparent":isP?C.sk:isPr?C.gd:"var(--card-h)",color:pk.slug?"var(--t2)":isP||isPr?"#060e1c":"var(--t2)",border:pk.slug?"1px solid var(--glass-b)":"none",cursor:"pointer",fontFamily:"'Tajawal',sans-serif"}}>{pk.cta||"ابدأ مجاناً"}</button>
           <div style={{textAlign:"center",marginTop:"6px",color:"var(--t3)",fontSize:"0.75rem",lineHeight:1.5}}>{pk.note}</div>
         </div>
       </div>

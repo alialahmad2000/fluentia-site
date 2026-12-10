@@ -5,6 +5,7 @@ import { getSource } from '../utils/tracking';
 import { fireLeadTracking, stripPhone, toLocalPhone, getUTM, buildWAMessage } from '../lib/leads/submitLead';
 import { buildWhatsAppUrl } from '../lib/whatsapp';
 import { trackOpenAILead } from '../lib/openaiPixel';
+import BuyButton from './checkout/BuyButton';
 import LegalFooter from "../components/LegalFooter";
 import { PRICES } from '../content/prices.js';
 
@@ -1153,7 +1154,11 @@ function Section({ title, children, bg }) {
   );
 }
 
+// Direct-checkout slug per package; طلاقة has none (no buy button, form only).
+const BUY_SLUG = { asas: 'asas', tamayuz: 'tamayuz', fardi: 'private', fardi_intensive: 'intensive' };
+
 function PackageCard({ pkg, onClick }) {
+  const buySlug = BUY_SLUG[pkg.id];
   const tierStyles = getTierStyles(pkg);
   return (
     <div
@@ -1233,11 +1238,12 @@ function PackageCard({ pkg, onClick }) {
 
       <div style={{ flex: 1 }} />
 
+      {buySlug && <BuyButton slug={buySlug} src="start_form" />}
       <button
         type="button"
         onClick={onClick}
         style={{
-          marginTop: 16,
+          marginTop: buySlug ? 10 : 16,
           width: '100%',
           height: 48,
           borderRadius: 12,
@@ -1247,6 +1253,7 @@ function PackageCard({ pkg, onClick }) {
           cursor: 'pointer',
           transition: 'all .25s',
           ...tierStyles.cta,
+          ...(buySlug ? { background: 'transparent', border: `1px solid ${T.border}`, color: T.text } : null),
         }}
       >
         {pkg.cta}
