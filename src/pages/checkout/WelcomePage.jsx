@@ -1,0 +1,272 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Helmet } from 'react-helmet-async';
+import { fireTikTokCompletePayment } from '../../lib/tiktokPixel';
+import { checkoutCall, sarFromHalalas, saudiPhone, toWestern } from '../../lib/siteCheckout';
+import CheckoutMark from './CheckoutMark';
+import '../apply/apply.css';
+import './checkout.css';
+
+/**
+ * /checkout/welcome — after the card. Two entrances:
+ *   ?cid=<checkout>&id=<moyasar payment>&pkg=<slug>&status=…  (Moyasar's return): we ask the SERVER whether it is paid; the URL proves nothing.
+ *   ?ref=<opaque token>                                       (after verification, and the link the buyer can come back to).
+ * Paid → «تم الدفع»: name, email, age (+ guardian under 12), goal (optional) → success screen.
+ * CompletePayment fires here only, once per payment (localStorage guard), only for a server-verified paid checkout.
+ */
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i;
+const WA = '966558669974';
+const GOALS = [
+  { id: 'work', ar: 'شغل', server: 'professional', lt: 'work' },
+  { id: 'study', ar: 'دراسة', server: 'academic', lt: 'study' },
+  { id: 'exam', ar: 'اختبار', server: 'exam', lt: 'ielts' },
+  { id: 'travel', ar: 'سفر', server: 'personal', lt: 'travel' },
+  { id: 'other', ar: 'ثاني', server: 'personal', lt: '' },
+];
+const ERR = {
+  bad_name: 'اكتب اسمك الثلاثي.',
+  bad_email: 'اكتب إيميل صحيح، عليه نرسل لك الإيصال والتفاصيل.',
+  bad_age: 'اكتب عمرك بالأرقام.',
+  bad_goal: 'اختر هدفك من القائمة أو اتركه فاضي.',
+  guardian_required: 'تحت 12 سنة نحتاج اسم ورقم ولي الأمر.',
+  not_paid: 'ما لقينا دفعة مؤكدة على هالرابط.',
+  too_many: 'حاولت أكثر من مرة. انتظر دقيقة وجرّب.',
+  network: 'الاتصال انقطع. تأكد من النت وجرّب مرة ثانية.',
+};
+
+const waLink = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+const stripDigits = (s) => toWestern(s).replace(/[^\d]/g, '');
+
+/** Level-test prefill: same-origin localStorage, never in the URL. TestApp's freshRun() reads it (3 days). */
+function writeLevelTestPrefill({ name, phone, age, goal }) {
+  try {
+    const first = String(name || '').trim().split(/\s+/)[0] || '';
+    localStorage.setItem('lt2_prefill', JSON.stringify({ name: first.slice(0, 60), phone: phone || '', age: age || '', goal: goal || '', t: Date.now() }));
+  } catch { /* storage can be missing */ }
+}
+
+export default function WelcomePage() {
+  const [state, setState] = useState({ phase: 'checking' }); // checking | retry | bad | unpaid | form | done
+  const [info, setInfo] = useState(null);
+  const refRef = useRef('');
+  const heading = useRef(null);
+
+  const load = useCallback(async () => {
+    setState({ phase: 'checking' });
+    const q = new URLSearchParams(window.location.search);
+    let ref = q.get('ref') || '';
+    const cid = q.get('cid');
+    const id = q.get('id');
+    const pkg = q.get('pkg') || '';
+
+    if (!ref && cid) {
+      if (!id) { window.location.replace(`/checkout/${/^[a-z]+$/.test(pkg) ? pkg : 'asas'}?failed=1`); return; }
+      const v = await checkoutCall({ action: 'verify', checkout_id: cid, id });
+      if (v && v.ok && v.paid && v.ref) {
+        ref = v.ref;
+        try { window.history.replaceState(null, '', `/checkout/welcome?ref=${encodeURIComponent(ref)}`); } catch { /* fine */ }
+      } else if (v && v.ok && !v.paid) {
+        // a definite "not paid": back to the same checkout, retry possible, nothing marked paid
+        window.location.replace(`/checkout/${/^[a-z]+$/.test(pkg) ? pkg : 'asas'}?failed=1`);
+        return;
+      } else if (v && (v.error === 'amount_mismatch' || v.error === 'not_your_payment' || v.error === 'payment_not_found' || v.error === 'not_found')) {
+        setState({ phase: 'bad' });
+        return;
+      } else {
+        setState({ phase: 'retry' }); // the answer did not arrive: never claim a failure we have not seen
+        return;
+      }
+    }
+    if (!ref) { setState({ phase: 'bad' }); return; }
+
+    const g = await checkoutCall({ action: 'get', ref });
+    if (!g || !g.ok) { setState({ phase: 'retry' }); return; }
+    if (!g.found) { setState({ phase: 'bad' }); return; }
+    if (!g.paid) { setState({ phase: 'unpaid', pkg: g.package }); return; }
+    refRef.current = ref;
+    setInfo(g);
+    setState({ phase: g.registered ? 'done' : 'form' });
+
+    // CompletePayment: server says paid → once per payment on this device.
+    const key = `dc_paid_${ref.slice(0, 24)}`;
+    let seen = false;
+    try { seen = !!localStorage.getItem(key); } catch { /* none */ }
+    if (!seen && g.gross_halalas) {
+      try { localStorage.setItem(key, '1'); } catch { /* none */ }
+      fireTikTokCompletePayment({
+        contentId: `fluentia_${g.package}`, contentName: g.label_ar, value: Number(g.gross_halalas) / 100, phone: g.phone,
+        eventId: `dc_pay_${ref.slice(0, 24)}`,
+      });
+    }
+  }, []);
+
+  useEffect(() => { load(); }, [load]);
+  useEffect(() => { if (heading.current) heading.current.focus({ preventScroll: true }); }, [state.phase]);
+
+  return (
+    <div className="ja dc" dir="rtl" lang="ar" data-route-chunk="WelcomePage">
+      <Helmet>
+        <title>تم الدفع | أكاديمية طلاقة</title>
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
+      <header className="ja-top">
+        <div className="ja-wrap ja-top-in">
+          <a href="/" className="ja-brand" aria-label="أكاديمية طلاقة، الصفحة الرئيسية"><CheckoutMark size={24} /><span>طلاقة</span></a>
+          <a className="ja-top-help" href={waLink('مرحباً، عندي سؤال عن دفعتي في أكاديمية طلاقة')} target="_blank" rel="noopener noreferrer">مساعدة على واتساب</a>
+        </div>
+      </header>
+      <main className="dc-main" id="main">
+        <section className="dc-card" aria-labelledby="dc-wh">
+          {state.phase === 'checking' && (
+            <div role="status" aria-live="polite">
+              <h1 className="dc-h1" id="dc-wh" ref={heading} tabIndex={-1}>نتأكد من دفعتك</h1>
+              <p className="ja-p">لحظات، لا تسكّر الصفحة.</p>
+            </div>
+          )}
+          {state.phase === 'retry' && (
+            <div role="alert">
+              <h1 className="dc-h1" id="dc-wh" ref={heading} tabIndex={-1}>ما قدرنا نؤكد دفعتك الحين</h1>
+              <p className="ja-p">إذا انسحب المبلغ، ما راح يضيع. جرّب مرة ثانية، وإذا استمرت المشكلة راسلنا على واتساب ونأكدها لك.</p>
+              <div className="dc-actions">
+                <button type="button" className="ja-btn ja-btn--primary" onClick={load}>جرّب مرة ثانية</button>
+                <a className="ja-btn" href={waLink('مرحباً، دفعت ولم تظهر لي صفحة التأكيد')} target="_blank" rel="noopener noreferrer">راسلنا على واتساب</a>
+              </div>
+            </div>
+          )}
+          {state.phase === 'bad' && (
+            <div role="alert">
+              <h1 className="dc-h1" id="dc-wh" ref={heading} tabIndex={-1}>الرابط ما انفتح</h1>
+              <p className="ja-p">ما لقينا دفعة مرتبطة بهذا الرابط. إذا دفعت فعلاً، راسلنا على واتساب ونتأكد لك.</p>
+              <div className="dc-actions">
+                <a className="ja-btn ja-btn--primary" href={waLink('مرحباً، دفعت ولم يفتح لي رابط التسجيل')} target="_blank" rel="noopener noreferrer">راسلنا على واتساب</a>
+                <a className="ja-btn" href="/">الصفحة الرئيسية</a>
+              </div>
+            </div>
+          )}
+          {state.phase === 'unpaid' && (
+            <div role="alert">
+              <h1 className="dc-h1" id="dc-wh" ref={heading} tabIndex={-1}>الدفع ما اكتمل</h1>
+              <p className="ja-p">ما انسحب منك أي مبلغ. تقدر ترجع وتجرّب من جديد.</p>
+              <div className="dc-actions">
+                <a className="ja-btn ja-btn--primary" href={`/checkout/${state.pkg && /^[a-z]+$/.test(state.pkg) ? state.pkg : 'asas'}`}>رجوع للدفع</a>
+              </div>
+            </div>
+          )}
+          {state.phase === 'form' && info && <RegisterForm info={info} refToken={refRef.current} heading={heading} onDone={(patch) => { setInfo((i) => ({ ...i, ...patch })); setState({ phase: 'done' }); }} />}
+          {state.phase === 'done' && info && <Success info={info} heading={heading} />}
+        </section>
+      </main>
+    </div>
+  );
+}
+
+function RegisterForm({ info, refToken, heading, onDone }) {
+  const [name, setName] = useState(info.name || '');
+  const [email, setEmail] = useState('');
+  const [age, setAge] = useState(info.age ? String(info.age) : '');
+  const [goal, setGoal] = useState('');
+  const [gName, setGName] = useState('');
+  const [gPhone, setGPhone] = useState('');
+  const [hp, setHp] = useState('');
+  const [bad, setBad] = useState({});
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const ageN = Number(stripDigits(age));
+  const young = age !== '' && ageN > 0 && ageN < 12;
+
+  const submit = async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    const b = {};
+    if (name.trim().split(/\s+/).filter(Boolean).length < 2 || name.trim().length < 5) b.name = 'bad_name';
+    if (!EMAIL_RE.test(email.trim())) b.email = 'bad_email';
+    if (!(ageN >= 5 && ageN <= 99)) b.age = 'bad_age';
+    if (young && (gName.trim().length < 3 || !saudiPhone(gPhone))) b.guardian = 'guardian_required';
+    setBad(b);
+    const first = Object.keys(b)[0];
+    if (first) { setErr(ERR[b[first]]); return; }
+    setBusy(true); setErr('');
+    const g = GOALS.find((x) => x.id === goal);
+    const r = await checkoutCall({
+      action: 'register', ref: refToken, name: name.trim(), email: email.trim(), age: ageN, goal: g ? g.server : null,
+      guardian_name: young ? gName.trim() : null, guardian_phone: young ? saudiPhone(gPhone) : null, hp,
+    });
+    setBusy(false);
+    if (!r || !r.ok) { setErr(ERR[r && r.error] || 'صار خلل عندنا. جرّب بعد لحظات، ودفعتك محفوظة.'); return; }
+    onDone({ registered: true, name: name.trim(), age: ageN, goalLt: g ? g.lt : '' });
+  };
+
+  return (
+    <form onSubmit={submit} noValidate>
+      <p className="dc-ok"><span aria-hidden="true">✓</span> تم الدفع</p>
+      <h1 className="dc-h1" id="dc-wh" ref={heading} tabIndex={-1}>باقي خطوة وحدة عشان نجهز لك مقعدك</h1>
+      <p className="ja-p">اكتب بياناتك، وفريقنا يكمل معك.</p>
+
+      <div className="dc-fields">
+        <label className="dc-label" htmlFor="dw-name">الاسم الثلاثي</label>
+        <input id="dw-name" className="ja-input" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={bad.name ? 'true' : undefined} />
+
+        <label className="dc-label" htmlFor="dw-email">الإيميل</label>
+        <input id="dw-email" className="ja-input" dir="ltr" type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={bad.email ? 'true' : undefined} />
+
+        <label className="dc-label" htmlFor="dw-age">العمر</label>
+        <input id="dw-age" className="ja-input ja-input--num" dir="ltr" type="text" inputMode="numeric" autoComplete="off" maxLength={2} value={age} onChange={(e) => setAge(stripDigits(e.target.value).slice(0, 2))} aria-invalid={bad.age ? 'true' : undefined} />
+
+        {young && (
+          <div className="dc-guard">
+            <p>تحت 12 سنة؟ نحتاج بيانات ولي الأمر.</p>
+            <label className="dc-label" htmlFor="dw-gname">اسم ولي الأمر</label>
+            <input id="dw-gname" className="ja-input" value={gName} onChange={(e) => setGName(e.target.value)} aria-invalid={bad.guardian ? 'true' : undefined} />
+            <label className="dc-label" htmlFor="dw-gphone">جوال ولي الأمر</label>
+            <input id="dw-gphone" className="ja-input" dir="ltr" type="tel" inputMode="tel" placeholder="05XXXXXXXX" value={gPhone} onChange={(e) => setGPhone(e.target.value.slice(0, 18))} aria-invalid={bad.guardian ? 'true' : undefined} />
+          </div>
+        )}
+
+        <label className="dc-label" htmlFor="dw-goal">وش هدفك من الإنجليزي؟ <span className="dc-opt">(اختياري)</span></label>
+        <select id="dw-goal" className="ja-input dc-select" value={goal} onChange={(e) => setGoal(e.target.value)}>
+          <option value="">اختر</option>
+          {GOALS.map((g) => <option key={g.id} value={g.id}>{g.ar}</option>)}
+        </select>
+      </div>
+
+      <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)}
+        style={{ position: 'absolute', insetInlineStart: '-9999px', width: 1, height: 1, opacity: 0 }} />
+      {err && <p className="ja-err" role="alert">{err}</p>}
+      <button type="submit" className="ja-btn ja-btn--primary ja-btn--big dc-submit" disabled={busy}>{busy ? 'لحظات…' : 'أكّد التسجيل'}</button>
+    </form>
+  );
+}
+
+function Success({ info, heading }) {
+  const group = info.kind === 'group';
+  const goLevelTest = () => {
+    writeLevelTestPrefill({ name: info.name, phone: info.phone ? (saudiPhone(info.phone) || '') : '', age: info.age || '', goal: info.goalLt || '' });
+    window.location.assign('/level-test');
+  };
+  return (
+    <div>
+      <p className="dc-ok"><span aria-hidden="true">✓</span> تم التسجيل</p>
+      <h1 className="dc-h1" id="dc-wh" ref={heading} tabIndex={-1}>وصلنا طلبك{info.label_ar ? `، وباقة ${info.label_ar} لك` : ''}</h1>
+      {group ? (
+        <>
+          <p className="dc-next">القروب يبدأ أول ما يكتمل، ونتواصل معك قبلها على واتساب.</p>
+          <p className="ja-p">وفي الأثناء، خذ اختبار تحديد المستوى المجاني (نحو 10 دقائق) عشان نحطك في القروب المناسب.</p>
+          <div className="dc-actions">
+            <button type="button" className="ja-btn ja-btn--primary ja-btn--big" onClick={goLevelTest}>ابدأ اختبار تحديد المستوى</button>
+            <a className="ja-btn" href="/">الصفحة الرئيسية</a>
+          </div>
+        </>
+      ) : (
+        <>
+          <p className="dc-next">بنتواصل معك خلال ساعات عشان نرتب أوقات حصصك.</p>
+          <p className="ja-p">أرسلنا لك التفاصيل على إيميلك. إذا عندك أي سؤال، راسلنا على واتساب.</p>
+          <div className="dc-actions">
+            <a className="ja-btn ja-btn--primary" href={waLink('مرحباً، أنا اشتركت للتو في أكاديمية طلاقة')} target="_blank" rel="noopener noreferrer">راسلنا على واتساب</a>
+            <a className="ja-btn" href="/">الصفحة الرئيسية</a>
+          </div>
+        </>
+      )}
+      {info.gross_halalas ? <p className="dc-secure" style={{ marginTop: 18 }}>المبلغ المدفوع: {sarFromHalalas(info.gross_halalas)} ر.س</p> : null}
+    </div>
+  );
+}

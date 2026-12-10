@@ -22,11 +22,21 @@ import ResultView from './ResultView';
 const STAGE_SIZE = { 1: 6, 2: 11, 3: 5, 4: 8 };
 const AUDIO = (id) => `/audio/level-test-v2/${id}.mp3`;
 
+/** Name/phone/age/goal handed over by /checkout/welcome (same-origin localStorage, never in the URL; 3 days). */
+function readPrefill() {
+  try {
+    const p = JSON.parse(localStorage.getItem('lt2_prefill') || 'null');
+    if (!p || Date.now() - (p.t || 0) > 3 * 86400_000) return {};
+    return { name: String(p.name || '').slice(0, 60), phone: String(p.phone || ''), age: p.age ? String(p.age) : '', goal: GOALS.some((x) => x.id === p.goal) ? p.goal : '' };
+  } catch { return {}; }
+}
+
 function freshRun() {
+  const pre = readPrefill();
   return {
     v: 1, seed: (Math.random() * 2 ** 31) >>> 0, att: null, phase: 'q', stage: 1,
     queue: [], idx: 0, responses: [], trail: [],
-    name: '', gender: '', age: '', goal: '', phone: '',
+    name: pre.name || '', gender: '', age: pre.age || '', goal: pre.goal || '', phone: pre.phone || '',
     listen: null, listeningSkipped: false, writing: '', writingPasted: false, voice: 'none',
     tabSwitches: 0, startedAt: Date.now(), result: null, contacted: false, contactPending: false, done: false, booked: null,
   };
@@ -635,7 +645,7 @@ export function localPhone(raw) {
 }
 function Teaser({ run, onSubmit }) {
   const female = run.gender === 'female';
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState(run.phone || '');
   const [goal, setGoal] = useState(run.goal || '');
   const [age, setAge] = useState(run.age || '');
   const [err, setErr] = useState('');

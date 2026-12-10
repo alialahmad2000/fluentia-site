@@ -370,6 +370,8 @@ function bookingLinks(page) {
 
 const WAITLIST_LINE_AR = "نستقبل طلاب جدد باستمرار، والمقاعد محدودة فنرتّب الانضمام بالدور.";
 
+const campaign0 = (page) => encodeURIComponent(page.slug.replace("/", "-"));
+
 function ctaBox(page) {
   const { bookHref, waHref } = bookingLinks(page);
   const levelHref = `/level-test?src=guide_${encodeURIComponent(page.slug.replace("/", "-"))}`;
@@ -384,11 +386,13 @@ function ctaBox(page) {
     ? `يبدأ التدريب الفردي بطلب الانضمام لقائمة الانتظار، وبعده مباشرة لقاء مبدئي مع علي الأحمد، مؤسس أكاديمية طلاقة، رسومه ${PRICES.meeting} ريال تُدفع بالبطاقة أو Apple Pay أو بتحويل بنكي وتُخصم من أول شهر. والسعر ثابت: ${fmt(PRICES.fardi)} ر.س شهرياً للتدريب الفردي، و${fmt(PRICES.fardi_intensive)} ر.س للمكثّف.`
     : `تبدأ بطلب الانضمام لقائمة الانتظار، ويأخذ نحو 5 دقائق. في القروبات ما فيه أي دفع خلال الطلب: تدفع لما ينفتح لك مقعد. والتدريب الفردي يبدأ بلقاء مبدئي رسومه ${PRICES.meeting} ريال تُخصم من أول شهر.`;
   const label = "انضم لقائمة الانتظار";
+  // 2026-12-10 direct checkout: static link, price and seat line live on the checkout page (server-driven).
+  const buyHref = `/checkout/${page.cta === "private" ? "private" : "asas"}?src=guide_${campaign0(page)}`;
   // war plan §3.8: «قائمة الانتظار» must not read as "closed"
   return `<section class="cta" aria-labelledby="cta-h">
   <h2 id="cta-h">الخطوة الأولى: انضم لقائمة الانتظار</h2>
   <p>${lead} ${WAITLIST_LINE_AR}</p>
-  <div class="cta-row"><a class="btn" href="${esc(bookHref)}">${label}</a><a class="btn btn--ghost" href="${esc(waHref)}"><span>واتساب <bdi>${WA_DISPLAY}</bdi></span></a></div>
+  <div class="cta-row"><a class="btn" href="${esc(buyHref)}" data-cta="buy_guide">احجز مقعدك الحين</a><a class="btn btn--ghost" href="${esc(bookHref)}">${label}</a><a class="btn btn--ghost" href="${esc(waHref)}"><span>واتساب <bdi>${WA_DISPLAY}</bdi></span></a></div>
   <p class="cta-sub"><a href="${esc(levelHref)}">أو البدء باختبار تحديد المستوى المجاني — نحو 10 دقائق</a></p>
 </section>`;
 }

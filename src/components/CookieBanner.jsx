@@ -74,7 +74,9 @@ export default function CookieBanner() {
   const t = onEn ? TXT.en : TXT.ar;
   // /en/careers: the hiring chat's composer sits at the bottom too → slim bar that steps aside while typing.
   const onCareersEn = /^\/en\/careers\/?$/.test(pathname);
-  const onChat = /^\/start\/?$/.test(pathname);
+  // /checkout/*: the pay form is the page, so the slim bar sits at the TOP and steps aside while the form is focused.
+  const onCheckout = /^\/checkout(\/|$)/.test(pathname);
+  const onChat = /^\/start\/?$/.test(pathname) || onCheckout;
   const compact = onChat || onCareersEn || /^\/join\/?$/.test(pathname);
   // …and steps aside while a lead form is on screen or being filled, so it
   // never sits over the submit button. Hidden, not dismissed: nothing is written.
@@ -118,7 +120,7 @@ export default function CookieBanner() {
       raf = 0;
       const vh = window.innerHeight;
       // The chat's input is always on screen, so there only focus counts (typing → keyboard up).
-      const forms = document.querySelectorAll(onChat ? '.adv-compose, .adv-card' : onCareersEn ? '.cr-composer, .cr-form, .cr-card' : '#join-form, #join-form-bottom');
+      const forms = document.querySelectorAll(onCheckout ? '.dc-form' : onChat ? '.adv-compose, .adv-card' : onCareersEn ? '.cr-composer, .cr-form, .cr-card' : '#join-form, #join-form-bottom');
       const inView = !onChat && !onCareersEn && [...forms].some((f) => {
         const r = f.getBoundingClientRect();
         return r.top < vh && r.bottom > 0;

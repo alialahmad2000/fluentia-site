@@ -141,3 +141,7 @@
   X-Robots-Tag: noindex
 /status-data
   X-Robots-Tag: noindex
+
+# 2026-12-10 direct checkout: payer-specific pages, never indexed (the shell also says noindex).
+/checkout/*
+  X-Robots-Tag: noindex, nofollow

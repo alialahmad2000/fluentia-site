@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { BuyRow } from "../checkout/BuyButton";
 import Giant from "./Giant";
 import { V1FAQ } from "../v1/V1Closing";
 import { HOME_BOOKING } from "../../lib/booking";
@@ -150,6 +151,7 @@ export function GroupPrivate() {
             <ul className="jh-list">
               {l.pts.map((p) => <li key={p}>{p}</li>)}
             </ul>
+            <BuyRow slugs={l.id === "group" ? ["asas", "tamayuz"] : ["private", "intensive"]} src="site_home_lane" />
           </article>
         ))}
       </div>

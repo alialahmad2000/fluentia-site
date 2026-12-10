@@ -14,6 +14,8 @@ const StartPage = lazy(() => import('./pages/StartPage'));
 const AdvisorChat = lazy(() => import('./pages/start/AdvisorChat'));
 const JoinPage = lazy(() => import('./pages/join/JoinPage'));
 const JoinApply = lazy(() => import('./pages/apply/JoinApply'));
+const CheckoutPage = lazy(() => import('./pages/checkout/CheckoutPage'));
+const WelcomePage = lazy(() => import('./pages/checkout/WelcomePage'));
 const MeetingPayRoute = lazy(() => import('./pages/apply/MeetingPayRoute'));
 const CareersPage = lazy(() => import('./pages/careers/CareersPage'));
 const CareersPledgePage = lazy(() => import('./pages/careers/CareersPledgePage'));
@@ -1309,6 +1311,9 @@ function AppRoutes(){
       <Route path="/careers/invite/:token" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><CareersInvitePage /></Suspense>} />
       <Route path="/en/careers/invite/:token" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><CareersInvitePage lang="en" /></Suspense>} />
       {/* 2026-11-25 «لا حجز ذاتي»: confirm the ONE time Ali proposed (single-use token). noindex. */}
+      {/* 2026-12-10 direct «احجز مقعدك»: one-screen card checkout + the post-payment registration. noindex, client-only. */}
+      <Route path="/checkout/welcome" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#060914'}} />}><WelcomePage /></Suspense>} />
+      <Route path="/checkout/:pkg" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#060914'}} />}><CheckoutPage /></Suspense>} />
       <Route path="/m/:token" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><MeetingConfirmPage /></Suspense>} />
       {/* Old booking-style URLs never show slots or a 404 — just the neutral note. */}
       <Route path="/book" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />

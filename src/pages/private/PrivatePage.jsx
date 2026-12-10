@@ -17,6 +17,7 @@
  * prerendered and a lazy chunk's CSS only arrives with its JS. The root carries
  * `join-page` so /join's form, steps and converted-door rules apply as they are.
  */
+import BuyButton from "../checkout/BuyButton";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MotionConfig, AnimatePresence, motion } from "framer-motion";
 import { UserRound, Compass, LayoutGrid, Check, Minus } from "lucide-react";
@@ -403,11 +404,13 @@ export default function PrivatePage() {
                         <tr>
                           <td className="p-cmp-corner" />
                           <td className="is-int">
+                            <BuyButton slug="intensive" src="private_compare" />
                             <a href={joinHref(intensive.id)} className="v1-cta v1-cta-gold p-cmp-cta">
                               {JOIN_LABEL}
                             </a>
                           </td>
                           <td className="is-vip">
+                            <BuyButton slug="private" src="private_compare" />
                             <a href={joinHref(vip.id)} className="v1-cta v1-cta-ghost p-ghost-gold p-cmp-cta">
                               {JOIN_LABEL}
                             </a>

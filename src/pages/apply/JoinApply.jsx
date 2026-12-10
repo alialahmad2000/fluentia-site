@@ -9,6 +9,7 @@ import {
 } from './api';
 import Outcome from './Outcome';
 import { PRICES, fmt } from '../../content/prices.js';
+import { BuyRow } from '../checkout/BuyButton';
 import './apply.css';
 
 import { redirectStartIfFlagged } from '../../lib/portal';
@@ -488,6 +489,7 @@ export default function JoinApply({ seoPath = '/join' }) {
                       <div><dt>تميّز <span>القروب + 4 حصص فردية</span></dt><dd><b>{fmt(PRICES.tamayuz)}</b> ريال شهرياً</dd></div>
                     </dl>
                     <p className="ja-price-how">ما فيه أي دفع خلال الطلب. تدفع لما ينفتح لك مقعد.</p>
+                    <BuyRow slugs={['asas', 'tamayuz']} src="join_apply_prices" />
                   </div>
                   <div className="ja-price-group">
                     <p className="ja-price-kind">التدريب الفردي</p>
@@ -498,6 +500,7 @@ export default function JoinApply({ seoPath = '/join' }) {
                     <p className="ja-price-how">
                       أول خطوة لقاء مبدئي مع د. علي، رسومه <b>{PRICES.meeting} ريال</b> وتُخصم من أول شهر. بعد الطلب تدفع بمدى أو Apple Pay أو البطاقة عبر صفحة آمنة، ونراجع طلبك ويرسل لك د. علي موعد اللقاء. <a href="/meeting">كيف يمشي اللقاء</a>
                     </p>
+                    <BuyRow slugs={['private', 'intensive']} src="join_apply_prices" />
                   </div>
                 </div>
                 <p className="ja-hint">اشتراك شهري، بدون التزام طويل.</p>
