@@ -129,8 +129,8 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
         metadata: { guest_checkout_id: co.checkout_id, purpose: 'package' },
         credit_card: { save_card: true },
         apple_pay: { country: 'SA', label: 'Fluentia Academy', validate_merchant_url: 'https://api.moyasar.com/v1/applepay/initiate',
-          // Apple Pay card saving (Moyasar docs: apple_pay.save_card, needs Tokenization enabled on the account). Proven first on the hidden 1 SAR test, then switched on for real packages.
-          ...(testKey ? { save_card: true } : {}) },
+          // Apple Pay card saving (Moyasar docs: apple_pay.save_card; tokenization is enabled on the live account, proven on the 1 SAR test). Consent is required before paying.
+          save_card: true },
       });
     }).catch(() => { if (!cancelled) setErr('تعذّر تحميل نموذج الدفع. تأكد من اتصالك وحدّث الصفحة.'); });
     return () => { cancelled = true; el.innerHTML = ''; };
