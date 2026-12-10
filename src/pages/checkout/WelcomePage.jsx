@@ -259,7 +259,7 @@ function Success({ info, heading }) {
         </>
       ) : (
         <>
-          {/* top tiers: the server's line («علي بيتواصل معك بنفسه خلال ساعات عشان نبني خطتك») + the one-time note */}
+          {/* top tiers: the server's line («د. علي بيتواصل معك بنفسه خلال ساعات عشان نبني خطتك») + the one-time note */}
           <p className="dc-next">{info.success_ar || 'بنتواصل معك خلال ساعات عشان نرتب أوقات حصصك.'}</p>
           {info.one_time ? <p className="ja-p">دفعتك مرة وحدة وتغطي البرنامج كامل، وما فيه تجديد تلقائي.</p> : null}
           <p className="ja-p">أرسلنا لك التفاصيل على إيميلك. إذا عندك أي سؤال، راسلنا على واتساب.</p>

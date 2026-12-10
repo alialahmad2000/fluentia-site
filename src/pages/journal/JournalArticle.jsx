@@ -159,7 +159,7 @@ function ArticleView({ article }) {
                 </div>
               </div>
               <div className="g-meta g-rise" style={{ "--d": ".5s" }}>
-                <div><small>الكاتب</small>علي الأحمد</div>
+                <div><small>الكاتب</small>د. علي الأحمد</div>
                 <div><small>التاريخ</small><time dateTime={article.date}>{dateLabel(article.date)}</time></div>
                 <div><small>القراءة</small>{readLabel(article)}</div>
                 <div><small>المقال</small><span dir="ltr">{pad2(number)} / {pad2(JOURNAL.length)}</span></div>
@@ -201,7 +201,7 @@ function ArticleView({ article }) {
               <div className="g-12">
                 <div className="g-end-a">
                   <div className="g-author">
-                    <b>علي الأحمد</b> · مؤسس أكاديمية طلاقة
+                    <b>د. علي الأحمد</b> · مؤسس أكاديمية طلاقة
                     <br />
                     يكتب في {JOURNAL_NAME} عن الإنجليزي في بيئة العمل.
                   </div>

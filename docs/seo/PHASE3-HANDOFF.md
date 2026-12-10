@@ -54,7 +54,7 @@ Its Phase 1 (free-trial removal across guide/articles/work-english/StartPage, 50
 3. Meeting page: card AND bank transfer with receipt upload, side by side. Do not remove the transfer option where it exists, and public pages say card or bank transfer.
 4. UNANSWERED (template left blank): the meeting fee stays as live (53, deducted from the first month). Leave it in NEEDS-ALI.
 5. No native speaker. Wording: «جلسة ممارسة مع المرشد الأكاديمي». Trainers are Saudi. Make sure no native-speaker claim remains.
-6. UNANSWERED: leave «د.» as it is now. Leave it in NEEDS-ALI.
+6. ANSWERED 2026-12-10: اسم المؤسس يُكتب دائماً د. علي (pages, guides, llms, schema). NEEDS-ALI #42/#58 closed.
 7. Remove the 500 self-study tier from ALL public pages: there are exactly 4 public packages. This covers the homepage cards, /prices, guides, llms, JSON-LD Course/Offer, FACTS «public» section, /press, /ai, «من X إلى Y» ranges and comparison tables. Keep the code/route working, only unlisted. Hide, don't delete.
 8. UNANSWERED: no promise on female trainer or group gender makeup. Leave it in NEEDS-ALI.
 9. TOEFL option in the /join goal question: keep it, labelled «التوفل (قريباً)» (label only, keep the stored value so the backend/CRM keep working). Public pages keep «ما نقدّم تحضير التوفل حالياً».
@@ -67,7 +67,7 @@ Its Phase 1 (free-trial removal across guide/articles/work-english/StartPage, 50
 Commits on main: `e6a97c8` fix(seo/geo): phase 3 A — facts corrections (62 files), `d29112b` chore: refreshed `scripts/seo-lastmod.json` (`npm run seo:lastmod`, git dates).
 
 What was done (audit first, then fixed only what was still wrong):
-- **FACTS.md** is the ground truth again: price line «الحصص المباشرة من 750 إلى 3,000 ريال شهرياً» with التعلم الذاتي last as «(المنصّة فقط بدون حصص) 500»; billing «الاشتراك شهري ويُدفع مقدماً، ويبدأ شهر الاشتراك من تاريخ الدفع أو تاريخ البداية المتفق عليه»; payment «بالتحويل البنكي حالياً، والبطاقة (مدى، Visa، Apple Pay) قريباً»; founder in guides/llms/schema «علي الأحمد، مؤسس أكاديمية طلاقة»; trainers «مدربون ومدربات سعوديون»; §10 lists the claims we no longer repeat.
+- **FACTS.md** is the ground truth again: price line «الحصص المباشرة من 750 إلى 3,000 ريال شهرياً» with التعلم الذاتي last as «(المنصّة فقط بدون حصص) 500»; billing «الاشتراك شهري ويُدفع مقدماً، ويبدأ شهر الاشتراك من تاريخ الدفع أو تاريخ البداية المتفق عليه»; payment «بالتحويل البنكي حالياً، والبطاقة (مدى، Visa، Apple Pay) قريباً»; founder everywhere «د. علي الأحمد» (اسم المؤسس يُكتب دائماً د. علي, Ali 2026-12-10); trainers «مدربون ومدربات سعوديون»; §10 lists the claims we no longer repeat.
 - **§2.1 free trial**: §2.10 grep over a fresh `npm run build` (dist html/md/txt/xml/json + JS) leaves only intended hits: negated «ما عندنا حصة تجريبية مجانية» lines and their FAQ questions, mock tests (STEP/IELTS), staff probation (careers) and work-english vocabulary («العرض التجريبي», «نموذج تجريبي»). Scripts: `scratchpad/scripts/dist-residue.py` = 0.
 - **§2.2 `/try` naming**: «تمرين ذاتي» → «نموذج وحدة» on /work-english, its 11 field pages and the homepage band (NEEDS-ALI #61).
 - **§2.3 join flow** rewritten everywhere it was live: waiting list on /join (~5 minutes, quick level test), no payment in group requests, private starts with the 50 SAR paid meeting deducted from the first month, «ما عندنا حصة تجريبية مجانية». Removed «قبل أي دفع يتواصل معك فريقنا», «مجاني وبدون التزام», «لقاء مبدئي مجاني» from guides, llms, schema, `/`, /private, /stories, /about, articles and metas; /partners «باقات تبدأ من 500 ريال» → the canon price line. `build-guide.mjs` now fails the build on a RETIRED list (30 ثانية, قبل أي دفع, لقاء مبدئي مجاني, من 500, خمس باقات, متحدث أصلي, معتمدون, بداية كل شهر ميلادي, المحادثة مع ليلى, د. علي الأحمد, للراشدين …).
@@ -710,7 +710,7 @@ Applied:
   - The fee reads «عند الطلب» and «نرسل لك الرسوم بعد ما توصلنا رسالتك», and companies read «عرض حسب عدد الموظفين».
   - The form label «(3 فأكثر)» and its min-3 check became ≥ 1. The server sprint-public has no minimum.
   - `EXEC_PRICE_SAR` is kept in code, unpublished.
-- **4, 6, 8 (unanswered)**: nothing changed; they stay open in NEEDS-ALI (#105 fee, #42/#58 «د.», #76–#80).
+- **4, 8 (unanswered)**: nothing changed; they stay open in NEEDS-ALI (#105 fee, #76–#80). **6** answered 2026-12-10: اسم المؤسس يُكتب دائماً د. علي (#42/#58 closed).
 - **Docs**:
   - FACTS.md has a new §000 «Ali's decisions 2026-12-10», which wins over every row.
   - The old rows are patched with superseded/internal notes, and §4 is flagged INTERNAL with self-study UNLISTED.

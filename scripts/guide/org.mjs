@@ -99,9 +99,9 @@ export const PERSON_LD = {
   "@context": "https://schema.org",
   "@type": "Person",
   "@id": ALI_ID,
-  name: "Ali Alahmad",
-  // No «د.»/"Dr." and no honorificPrefix until Ali confirms the title (SEO/GEO war plan §1, NEEDS-ALI #42).
-  alternateName: ["علي الأحمد"],
+  // اسم المؤسس يُكتب دائماً د. علي (Ali 2026-12-10). index.html carries the same block (build-guide.mjs checks it).
+  name: "Dr. Ali Alahmad",
+  alternateName: ["د. علي الأحمد"],
   jobTitle: "Founder",
   description: "مؤسس أكاديمية طلاقة (Fluentia Academy)، أكاديمية سعودية لتعليم الإنجليزي أونلاين تأسست عام 2021، ويدرّس فيها بنفسه.",
   url: `${SITE}/about#ali`,
