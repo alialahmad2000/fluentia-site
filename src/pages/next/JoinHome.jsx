@@ -136,6 +136,10 @@ export function HowJoin() {
   );
 }
 
+/* Phase K (2026-12-10): the packages render ONCE on `/`, in #fx-pricing (V1Pricing: top tiers, ladder, badge, buttons, student line).
+   The lane cards here were a second copy; hidden, not deleted — set true to bring them back (and pass tops={false} to Pricing in NextLanding). */
+const SHOW_LANE_PRICES = false;
+
 /** «قروب أو فردي» + «وش تاخذ». */
 export function GroupPrivate() {
   return (
@@ -145,10 +149,12 @@ export function GroupPrivate() {
         <p className="jh-lede">الطلب واحد، وفي آخره نقول لك أي مسار يناسب هدفك ووقتك.</p>
       </div>
       {/* the price ladder, most expensive first: the two top tiers, then 1:1 (المكثّف, فردي), then groups (تميّز, أساس) */}
-      <div className="jh-wrap" style={{ marginTop: 48 }}>
-        <TopTiers src="site_home_top" />
-      </div>
-      <div className="jh-wrap jh-lanes" style={{ marginTop: 0 }}>
+      {SHOW_LANE_PRICES ? (
+        <div className="jh-wrap" style={{ marginTop: 48 }}>
+          <TopTiers src="site_home_top" />
+        </div>
+      ) : null}
+      <div className="jh-wrap jh-lanes" style={SHOW_LANE_PRICES ? { marginTop: 0 } : undefined}>
         {[...LANES].reverse().map((l) => (
           <article key={l.id} className={`jh-lane jh-lane--${l.id}`}>
             <h3 className="jh-lane-name">{l.name}</h3>
@@ -156,7 +162,7 @@ export function GroupPrivate() {
             <ul className="jh-list">
               {l.pts.map((p) => <li key={p}>{p}</li>)}
             </ul>
-            <BuyRow slugs={l.id === "group" ? ["tamayuz", "asas"] : ["intensive", "private"]} recommend="intensive" src="site_home_lane" />
+            {SHOW_LANE_PRICES ? <BuyRow slugs={l.id === "group" ? ["tamayuz", "asas"] : ["intensive", "private"]} recommend="intensive" src="site_home_lane" /> : null}
           </article>
         ))}
       </div>

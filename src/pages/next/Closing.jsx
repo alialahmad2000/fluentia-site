@@ -19,7 +19,7 @@ import { PRICES, fmt } from "../../content/prices.js";
  * homepage footer with the performance-mode control under it.
  */
 
-/* `tops={false}`: the page already shows the two top tiers above (the home's «قروب أو فردي»). */
+/* `tops` (default true): the one packages section on the page opens with the two top tiers. */
 export function Pricing({ tops = true } = {}) {
   return (
     <section id="fx-pricing" className="fx-block fx-block--pricing">

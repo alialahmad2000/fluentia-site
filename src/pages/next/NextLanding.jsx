@@ -437,7 +437,7 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
               already shows. «كيف تبدأ» — what happens after the form — takes its place. */}
           {campaign ? <Steps /> : <Stage gl={cfg} tier={tier} />}
           {campaign ? null : <GroupPrivate />}
-          <MemoPricing tops={false} />
+          <MemoPricing />
           {campaign ? null : <WaitlistHow />}
           {campaign ? null : <MemoStories />}
           {campaign ? <MemoFitFaq /> : <FitFaq faq={<HomeFaq />} />}
