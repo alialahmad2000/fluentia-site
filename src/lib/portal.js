@@ -16,7 +16,7 @@ function envFlag() {
   try {
     const v = (typeof import.meta !== "undefined" && import.meta.env && import.meta.env.VITE_PORTAL_LIVE)
       || (typeof process !== "undefined" && process.env && process.env.VITE_PORTAL_LIVE);
-    if (v === undefined || v === null || v === "") return null;
+    if (!v) return null; // no env var: the && chain above yields false/undefined in the browser, which must mean "unset" (otherwise the default is ignored client-side)
     return v === "1" || v === "true";
   } catch { return null; }
 }
