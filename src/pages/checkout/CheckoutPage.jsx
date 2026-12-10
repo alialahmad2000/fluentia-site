@@ -106,7 +106,6 @@ function CheckoutScreen({ slug, meta }) {
         metadata: { guest_checkout_id: co.checkout_id, purpose: 'package' },
         credit_card: { save_card: true },
         apple_pay: { country: 'SA', label: 'Fluentia Academy', validate_merchant_url: 'https://api.moyasar.com/v1/applepay/initiate' },
-        on_initiating: () => { if (!cancelled) setFailed(false); return Promise.resolve(true); },
         on_failure: () => { if (!cancelled) setFailed(true); },
       });
     }).catch(() => { if (!cancelled) setErr('تعذّر تحميل نموذج الدفع. تأكد من اتصالك وحدّث الصفحة.'); });
