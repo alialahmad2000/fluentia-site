@@ -49,6 +49,7 @@ export default function WelcomePage() {
   const [info, setInfo] = useState(null);
   const refRef = useRef('');
   const heading = useRef(null);
+  const offerRef = useRef(null);
 
   const load = useCallback(async () => {
     setState({ phase: 'checking' });
@@ -57,7 +58,10 @@ export default function WelcomePage() {
     const cid = q.get('cid');
     const id = q.get('id');
     const pkg = q.get('pkg') || '';
-    const back = (pk) => `/checkout/${/^[a-z]+(-[a-z]+)?$/.test(pk) ? pk : 'asas'}?failed=1${pk === 'test' && /^[0-9a-f]{24,64}$/.test(q.get('k') || '') ? `&k=${q.get('k')}` : ''}`;
+    // WA-LINK: a per-lead link (?o=<token>) goes back to the same link, so the retry keeps the person's own offer
+    const offer = /^[0-9a-f]{32,128}$/.test(q.get('o') || '') ? q.get('o') : '';
+    offerRef.current = offer ? { o: offer, pkg: /^[a-z]+(-[a-z]+)?$/.test(pkg) ? pkg : 'pay' } : null;
+    const back = (pk) => `/checkout/${/^[a-z]+(-[a-z]+)?$/.test(pk) ? pk : 'asas'}?failed=1${pk === 'test' && /^[0-9a-f]{24,64}$/.test(q.get('k') || '') ? `&k=${q.get('k')}` : ''}${offer ? `&o=${offer}` : ''}`;
 
     if (!ref && cid) {
       if (!id) { window.location.replace(back(pkg)); return; }
@@ -148,7 +152,7 @@ export default function WelcomePage() {
               <h1 className="dc-h1" id="dc-wh" ref={heading} tabIndex={-1}>الدفع ما اكتمل</h1>
               <p className="ja-p">ما انسحب منك أي مبلغ. تقدر ترجع وتجرّب من جديد.</p>
               <div className="dc-actions">
-                <a className="ja-btn ja-btn--primary" href={`/checkout/${state.pkg && /^[a-z]+(-[a-z]+)?$/.test(state.pkg) ? state.pkg : 'asas'}`}>رجوع للدفع</a>
+                <a className="ja-btn ja-btn--primary" href={offerRef.current ? `/checkout/${offerRef.current.pkg}?o=${offerRef.current.o}` : `/checkout/${state.pkg && /^[a-z]+(-[a-z]+)?$/.test(state.pkg) ? state.pkg : 'asas'}`}>رجوع للدفع</a>
               </div>
             </div>
           )}
@@ -247,7 +251,7 @@ function Success({ info, heading }) {
   return (
     <div>
       <p className="dc-ok"><span aria-hidden="true">✓</span> تم التسجيل</p>
-      <h1 className="dc-h1" id="dc-wh" ref={heading} tabIndex={-1}>وصلنا طلبك{info.label_ar ? `، وباقة ${info.label_ar} لك` : ''}</h1>
+      <h1 className="dc-h1" id="dc-wh" ref={heading} tabIndex={-1}>وصلنا طلبك{info.label_ar && !/^custom_/.test(info.package || '') ? `، وباقة ${info.label_ar} لك` : ''}</h1>
       {group ? (
         <>
           <p className="dc-next">القروب يبدأ أول ما يكتمل، ونتواصل معك قبلها على واتساب.</p>
