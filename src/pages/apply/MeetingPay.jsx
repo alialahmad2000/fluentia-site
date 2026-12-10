@@ -127,7 +127,7 @@ function PayForm({ view, token, onView, x }) {
       <ol className="jm-steps" aria-label="الخطوات">
         <li><strong>1</strong><span>{x('ادفع', 'ادفعي')} {fee} ريال بمدى أو Apple Pay أو البطاقة، أو {x('حوّل', 'حوّلي')} على الحساب.</span></li>
         <li><strong>2</strong><span>{x('ارفع', 'ارفعي')} الإيصال {x('واكتب', 'واكتبي')} إيميلك.</span></li>
-        <li><strong>3</strong><span>نراجع طلبك، ويرسل لك علي موعد اللقاء على الإيميل والواتساب.</span></li>
+        <li><strong>3</strong><span>نراجع طلبك، ويرسل لك د. علي موعد اللقاء على الإيميل والواتساب.</span></li>
       </ol>
 
       <h2 className="jm-h2">بيانات التحويل البنكي</h2>
@@ -276,7 +276,7 @@ export default function MeetingPay({ token }) {
   const first = view ? ((view.name || '').trim().split(/\s+/)[0] || '') : '';
   const hi = first ? `${first}، ` : '';
   const fee = view && ((view.payment && view.payment.amount_sar) || (view.meeting && view.meeting.fee_sar) || view.price_sar);
-  const host = (view && view.meeting && view.meeting.host_name) || 'علي';
+  const host = (view && view.meeting && view.meeting.host_name) || 'د. علي';
 
   const kicker = 'اللقاء المبدئي';
   let title = '';

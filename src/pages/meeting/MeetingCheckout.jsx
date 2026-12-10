@@ -103,7 +103,7 @@ export default function MeetingCheckout() {
     return (
       <section className="jx-cta" id="pay" data-testid="meeting-paid">
         <h2 className="jx-h2">وصلتنا دفعتك، شكراً لك</h2>
-        <p>أرسلنا لك الإيصال على إيميلك. نراجع الأوقات اللي كتبتها، ونرسل لك موعد اللقاء مع علي على الإيميل والواتساب قريباً.</p>
+        <p>أرسلنا لك الإيصال على إيميلك. نراجع الأوقات اللي كتبتها، ونرسل لك موعد اللقاء مع د. علي على الإيميل والواتساب قريباً.</p>
         <p>تُخصم رسوم تأكيد الجدية من أول شهر عند اشتراكك.</p>
       </section>
     );
@@ -116,7 +116,7 @@ export default function MeetingCheckout() {
       )}
       {!co ? (
         <form className="jm-form" onSubmit={submit} noValidate style={{ width: '100%' }}>
-          <p>اكتب بياناتك ثم ادفع رسوم اللقاء بمدى أو Apple Pay أو البطاقة. بعد الدفع نراجع طلبك ويرسل لك علي الموعد.</p>
+          <p>اكتب بياناتك ثم ادفع رسوم اللقاء بمدى أو Apple Pay أو البطاقة. بعد الدفع نراجع طلبك ويرسل لك د. علي الموعد.</p>
           <label className="jm-label" htmlFor="mc-name">الاسم</label>
           <input id="mc-name" className="ja-input" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={bad.name ? 'true' : undefined} />
           <label className="jm-label" htmlFor="mc-phone">جوال الواتساب</label>

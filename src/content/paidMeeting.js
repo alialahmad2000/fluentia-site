@@ -13,14 +13,14 @@ import { PRICES } from "./prices.js";
 
 /** Gross SAR from the price table (src/content/prices.js, synced by scripts/sync-prices.mjs). */
 export const MEETING_FEE_SAR = PRICES.meeting;
-export const MEETING_HOST = "علي";
+export const MEETING_HOST = "د. علي";
 export const MEETING_MINUTES = "15 إلى 20 دقيقة";
 
 export const MEETING_STEPS = [
   { k: "الطلب", t: "تقدّم على قائمة الانتظار في 5 دقائق. إذا كان التدريب الفردي هو الأنسب لك، يوصلك رابط اللقاء المبدئي." },
   { k: "رسوم تأكيد الجدية", t: `تكتب بياناتك والأوقات اللي تناسبك، وتدفع ${MEETING_FEE_SAR} ريال بالبطاقة (مدى أو Apple Pay أو فيزا وماستركارد) أو بتحويل بنكي ترفع إيصاله من نفس الرابط.` },
   { k: "نراجع طلبك", t: "نتأكد من الدفع، ونراجع الأوقات اللي كتبتها." },
-  { k: "يوصلك الموعد من علي", t: "يوصلك موعد اللقاء على الإيميل والواتساب مع ملف يضيفه لتقويمك." },
+  { k: "يوصلك الموعد من د. علي", t: "يوصلك موعد اللقاء على الإيميل والواتساب مع ملف يضيفه لتقويمك." },
   { k: "تأكيد أو وقت ثاني", t: "تؤكد حضورك بضغطة، وإذا الوقت ما يناسبك تطلب وقت ثاني من نفس الرابط." },
   { k: "اللقاء", t: `${MEETING_MINUTES} مع ${MEETING_HOST} على Google Meet، وتطلع بخطة واضحة لمستواك وهدفك.` },
 ];

@@ -491,7 +491,7 @@ export default function JoinApply({ seoPath = '/join' }) {
                       <div><dt>الفردي</dt><dd><b>{fmt(PRICES.fardi)}</b> ريال شهرياً</dd></div>
                     </dl>
                     <p className="ja-price-how">
-                      أول خطوة لقاء مبدئي مع علي، رسومه <b>{PRICES.meeting} ريال</b> وتُخصم من أول شهر. بعد الطلب تدفع بمدى أو Apple Pay أو البطاقة عبر صفحة آمنة، ونراجع طلبك ويرسل لك علي موعد اللقاء. <a href="/meeting">كيف يمشي اللقاء</a>
+                      أول خطوة لقاء مبدئي مع د. علي، رسومه <b>{PRICES.meeting} ريال</b> وتُخصم من أول شهر. بعد الطلب تدفع بمدى أو Apple Pay أو البطاقة عبر صفحة آمنة، ونراجع طلبك ويرسل لك د. علي موعد اللقاء. <a href="/meeting">كيف يمشي اللقاء</a>
                     </p>
                     <BuyRow slugs={['intensive', 'private']} recommend="intensive" src="join_apply_prices" />
                   </div>

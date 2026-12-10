@@ -216,7 +216,7 @@ export function V1Founder() {
               fontFamily: "'Aref Ruqaa', var(--v1-display)", fontSize: "2.5rem", fontWeight: 400,
               color: "var(--v1-gold-soft)", opacity: 0.9, lineHeight: 1.4,
             }}>
-              علي
+              د. علي
             </span>
           </div>
         </Reveal>
