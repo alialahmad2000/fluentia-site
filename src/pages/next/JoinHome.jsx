@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { BuyRow } from "../checkout/BuyButton";
+import TopTiers from "../../components/pricing/TopTiers";
 import Giant from "./Giant";
 import { V1FAQ } from "../v1/V1Closing";
 import { HOME_BOOKING } from "../../lib/booking";
@@ -143,15 +144,19 @@ export function GroupPrivate() {
         <Giant id="jh-lanes-h" lines={[{ text: "قروب", tone: "cream" }, { text: "أو فردي", tone: "gold" }]} className="fx-center-title" />
         <p className="jh-lede">الطلب واحد، وفي آخره نقول لك أي مسار يناسب هدفك ووقتك.</p>
       </div>
-      <div className="jh-wrap jh-lanes">
-        {LANES.map((l) => (
+      {/* the price ladder, most expensive first: the two top tiers, then 1:1 (المكثّف, فردي), then groups (تميّز, أساس) */}
+      <div className="jh-wrap" style={{ marginTop: 48 }}>
+        <TopTiers src="site_home_top" />
+      </div>
+      <div className="jh-wrap jh-lanes" style={{ marginTop: 0 }}>
+        {[...LANES].reverse().map((l) => (
           <article key={l.id} className={`jh-lane jh-lane--${l.id}`}>
             <h3 className="jh-lane-name">{l.name}</h3>
             <p className="jh-lane-sub">{l.sub}</p>
             <ul className="jh-list">
               {l.pts.map((p) => <li key={p}>{p}</li>)}
             </ul>
-            <BuyRow slugs={l.id === "group" ? ["asas", "tamayuz"] : ["private", "intensive"]} src="site_home_lane" />
+            <BuyRow slugs={l.id === "group" ? ["tamayuz", "asas"] : ["intensive", "private"]} recommend="intensive" src="site_home_lane" />
           </article>
         ))}
       </div>

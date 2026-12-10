@@ -13,7 +13,7 @@ import { PRICES } from "./prices.js";
 
 /** Gross SAR from the price table (src/content/prices.js, synced by scripts/sync-prices.mjs). */
 export const MEETING_FEE_SAR = PRICES.meeting;
-export const MEETING_HOST = "د. علي";
+export const MEETING_HOST = "علي";
 export const MEETING_MINUTES = "15 إلى 20 دقيقة";
 
 export const MEETING_STEPS = [

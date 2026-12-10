@@ -6,6 +6,7 @@ import { fireLeadTracking, stripPhone, toLocalPhone, getUTM, buildWAMessage } fr
 import { buildWhatsAppUrl } from '../lib/whatsapp';
 import { trackOpenAILead } from '../lib/openaiPixel';
 import BuyButton from './checkout/BuyButton';
+import TopTiers, { StudentLine } from '../components/pricing/TopTiers';
 import LegalFooter from "../components/LegalFooter";
 import { PRICES } from '../content/prices.js';
 
@@ -58,6 +59,66 @@ export const FONTS = {
    PACKAGES (source of truth — also drives form dropdown)
    ═══════════════════════════════════════════════════════════════ */
 const PACKAGES = [
+  // The price ladder (2026-12-10), most expensive first; the two top tiers render above (TopTiers).
+  {
+    id: 'fardi_intensive',
+    name: 'فردي مكثّف',
+    sub: 'أسرع تقدّم ممكن',
+    price: PRICES.fardi_intensive,
+    priceNote: '12 حصة فردية + 8 جلسات ممارسة شهرياً',
+    tier: 'fardi',
+    accent: T.fardi,
+    badge: 'ننصح فيه',
+    recommend: true,
+    premium: true,
+    features: [
+      '3 حصص فردية كل أسبوع (12 شهرياً)',
+      'جلستا ممارسة كل أسبوع (8 شهرياً)',
+      'جلسات الممارسة مع مرشد أكاديمي يتابع تقدّمك',
+      'كل جلسة ممارسة لتقوية نقاط ضعفك',
+      'كل مزايا التدريب الفردي',
+    ],
+    cta: 'ابدأ المكثّف',
+  },
+  {
+    id: 'fardi',
+    name: 'فردي',
+    sub: 'أنت ومدربك فقط',
+    price: PRICES.fardi,
+    priceFrom: false,
+    priceNote: 'حصتان فرديتان + جلسة ممارسة أسبوعياً',
+    tier: 'fardi',
+    accent: T.fardi,
+    badge: '👑 VIP',
+    premium: true,
+    features: [
+      'حصتان فرديتان أسبوعياً (أنت ومدربك)',
+      'جلسة ممارسة أسبوعية مع المرشد الأكاديمي',
+      'منهج مخصص يتكيف معك',
+      'متابعة يومية مباشرة',
+      'تصحيح كتابي ونطق غير محدود',
+      'أولوية في الرد + تواصل مباشر مع مدربك',
+    ],
+    cta: 'ابدأ VIP',
+  },
+  {
+    id: 'tamayuz',
+    name: 'تميّز',
+    sub: 'نتائج مكثفة وسريعة',
+    price: PRICES.tamayuz,
+    oldPrice: 2200,
+    tier: 'tamayuz',
+    accent: T.tamayuz,
+    badge: 'أسرع تقدّم',
+    features: [
+      'كل مزايا أساس',
+      '4 حصص فردية شهرياً',
+      'متابعة يومية مكثفة',
+      'تقييم أسبوعي + خطة تطوير شخصية',
+      'بنك أسئلة حصري + مكتبة دروس كاملة',
+    ],
+    cta: 'اختر تميّز',
+  },
   {
     id: 'asas',
     name: 'أساس',
@@ -84,8 +145,9 @@ const PACKAGES = [
     oldPrice: 1600,
     tier: 'talaqa',
     accent: T.talaqa,
-    badge: 'الأكثر طلباً',
-    popular: true,
+    badge: null,
+    // 2026-12-10: not sold any more (no price-table row) — hidden from the grid and the form, kept for old links.
+    hidden: true,
     features: [
       'كل مزايا أساس',
       'متابعة يومية مع المدرب',
@@ -95,65 +157,8 @@ const PACKAGES = [
     ],
     cta: 'اختر طلاقة',
   },
-  {
-    id: 'tamayuz',
-    name: 'تميّز',
-    sub: 'نتائج مكثفة وسريعة',
-    price: PRICES.tamayuz,
-    oldPrice: 2200,
-    tier: 'tamayuz',
-    accent: T.tamayuz,
-    badge: 'أسرع تقدّم',
-    features: [
-      'كل مزايا طلاقة',
-      '4 حصص فردية شهرياً',
-      'متابعة يومية مكثفة',
-      'تقييم أسبوعي + خطة تطوير شخصية',
-      'بنك أسئلة حصري + مكتبة دروس كاملة',
-    ],
-    cta: 'اختر تميّز',
-  },
-  {
-    id: 'fardi',
-    name: 'فردي',
-    sub: 'أنت ومدربك فقط',
-    price: PRICES.fardi,
-    priceFrom: false,
-    priceNote: 'حصتان فرديتان + جلسة ممارسة أسبوعياً',
-    tier: 'fardi',
-    accent: T.fardi,
-    badge: '👑 VIP',
-    premium: true,
-    features: [
-      'حصتان فرديتان أسبوعياً (أنت ومدربك)',
-      'جلسة ممارسة أسبوعية مع المرشد الأكاديمي',
-      'منهج مخصص يتكيف معك',
-      'متابعة يومية مباشرة',
-      'تصحيح كتابي ونطق غير محدود',
-      'أولوية في الرد + تواصل مباشر مع مدربك',
-    ],
-    cta: 'ابدأ VIP',
-  },
-  {
-    id: 'fardi_intensive',
-    name: 'فردي مكثّف',
-    sub: 'أسرع تقدّم ممكن',
-    price: PRICES.fardi_intensive,
-    priceNote: '12 حصة فردية + 8 جلسات ممارسة شهرياً',
-    tier: 'fardi',
-    accent: T.fardi,
-    badge: '👑 مكثّف',
-    premium: true,
-    features: [
-      '3 حصص فردية كل أسبوع (12 شهرياً)',
-      'جلستا ممارسة كل أسبوع (8 شهرياً)',
-      'جلسات الممارسة مع مرشد أكاديمي يتابع تقدّمك',
-      'كل جلسة ممارسة لتقوية نقاط ضعفك',
-      'كل مزايا التدريب الفردي',
-    ],
-    cta: 'ابدأ المكثّف',
-  },
 ];
+const VISIBLE_PACKAGES = PACKAGES.filter((p) => !p.hidden);
 
 const PATHS = ['تأسيس', 'تطوير', 'IELTS'];
 
@@ -188,7 +193,7 @@ export default function StartPage() {
   const [name, setName]     = useState('');
   const [phone, setPhone]   = useState(''); // 9-digit suffix after +966
   const [path, setPath]     = useState('');
-  const [pkgId, setPkgId]   = useState('talaqa'); // default: most popular
+  const [pkgId, setPkgId]   = useState('fardi_intensive'); // default: the recommended one («ننصح فيه»)
   const [goal, setGoal]     = useState('');
   const [consent, setConsent] = useState(false); // WhatsApp-contact consent — optional
   const [hp, setHp]         = useState('');      // honeypot — humans never see it
@@ -209,7 +214,7 @@ export default function StartPage() {
   const nameInputRef = useRef(null);
 
   // Derived
-  const selectedPackage = PACKAGES.find(p => p.id === pkgId) || PACKAGES[1];
+  const selectedPackage = VISIBLE_PACKAGES.find(p => p.id === pkgId) || VISIBLE_PACKAGES[0];
   const isNameValid  = name.trim().length >= 2;
   const isPhoneValid = phone.length === 9 && phone.startsWith('5');
   const isPathValid  = !!path;
@@ -362,19 +367,19 @@ export default function StartPage() {
 
         @media (min-width: 640px) {
           .sp-why-grid  { grid-template-columns: repeat(3, 1fr); gap: 16px; }
-          .sp-pkg-grid  { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+          .sp-pkg-grid  { grid-template-columns: repeat(2, 1fr); gap: 14px; }
           .sp-cta-row   { flex-direction: row; justify-content: center; gap: 14px; }
         }
         @media (min-width: 1024px) {
           .sp-hero-grid { grid-template-columns: 3fr 2fr; gap: 48px; align-items: center; }
           .sp-hero-text { order: 1; }
           .sp-hero-form { order: 2; }
-          .sp-pkg-grid  { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+          .sp-pkg-grid  { grid-template-columns: repeat(4, 1fr); gap: 14px; }
         }
 
         /* Mobile: package strip becomes horizontal-scroll snap */
         @media (max-width: 639px) {
-          .sp-pkg-wrap  { overflow-x: auto; overflow-y: visible; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 8px; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+          .sp-pkg-wrap  { overflow-x: auto; overflow-y: visible; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 8px; padding-top: 16px; margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
           .sp-pkg-grid  { display: flex; gap: 12px; grid-template-columns: none; width: max-content; }
           .sp-pkg-card  { scroll-snap-align: center; min-width: 78vw; max-width: 78vw; }
         }
@@ -479,7 +484,7 @@ export default function StartPage() {
             </h1>
 
             <p style={{ fontSize: 16, color: T.text, lineHeight: 1.8, marginBottom: 22 }}>
-              مدربون ومدربات سعوديون · مجموعات صغيرة (7 طلاب) · متابعة يومية · 5 باقات تناسبك
+              مدربون ومدربات سعوديون · مجموعات صغيرة (7 طلاب) · متابعة يومية · {VISIBLE_PACKAGES.length + 2} باقات تناسبك
             </p>
 
             <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 20px', display: 'grid', gap: 10 }}>
@@ -617,7 +622,7 @@ export default function StartPage() {
                         backgroundColor: '#0d1a2d',
                       }}
                     >
-                      {PACKAGES.filter(p => path !== 'IELTS' || p.tier === 'fardi').map(p => (
+                      {VISIBLE_PACKAGES.filter(p => path !== 'IELTS' || p.tier === 'fardi').map(p => (
                         <option
                           key={p.id}
                           value={p.id}
@@ -782,23 +787,8 @@ export default function StartPage() {
       {/* ─── 4. PACKAGES ─── */}
       <section id="packages" style={{ padding: '24px 20px 48px', maxWidth: 1200, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 28 }}>
-          <div style={{
-            display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 14,
-            padding: '6px 14px', borderRadius: 100,
-            background: 'rgba(251,191,36,0.10)', border: '1px solid rgba(251,191,36,0.28)',
-            color: T.gold, fontSize: 13, fontWeight: 700, fontFamily: FONTS.ar, letterSpacing: '0.02em',
-          }}>
-            🌙 عرض عيد الأضحى المبارك — لفترة محدودة
-          </div>
           <h2 style={{ fontFamily: FONTS.en, fontSize: 'clamp(28px, 5vw, 42px)', fontWeight: 900, color: T.white, margin: 0 }}>
-            <span
-              style={{
-                background: `linear-gradient(90deg, ${T.sky}, ${T.skyLt})`,
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
-            >5</span>{' '}
+            <span style={{ color: T.sky }}>{VISIBLE_PACKAGES.length + 2}</span>{' '}
             <span style={{ fontFamily: FONTS.ar }}>باقات — اختر اللي يناسبك</span>
           </h2>
           <p style={{ fontSize: 14, color: T.muted, marginTop: 10 }}>
@@ -806,13 +796,15 @@ export default function StartPage() {
           </p>
         </div>
 
+        <TopTiers src="start_form_top" />
         <div className="sp-pkg-wrap">
           <div className="sp-pkg-grid">
-            {PACKAGES.map(pkg => (
+            {VISIBLE_PACKAGES.map(pkg => (
               <PackageCard key={pkg.id} pkg={pkg} onClick={() => jumpToForm(pkg.id)} />
             ))}
           </div>
         </div>
+        <StudentLine style={{ color: T.text }} />
       </section>
 
       {/* ─── 5. SOCIAL PROOF ─── */}
@@ -1189,6 +1181,7 @@ function PackageCard({ pkg, onClick }) {
             fontWeight: 800,
             fontFamily: FONTS.ar,
             ...tierStyles.badge,
+            ...(pkg.recommend ? { background: '#ffb547', color: '#060914' } : null),
           }}
         >
           {pkg.badge}

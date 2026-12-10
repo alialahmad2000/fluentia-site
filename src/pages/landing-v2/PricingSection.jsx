@@ -263,29 +263,7 @@ function TierCard({ tier, availability, regStatus }) {
         e.currentTarget.style.borderColor = "var(--lp-border-subtle)";
       }}
     >
-      {/* "الأكثر طلباً" ribbon for the hero tier */}
-      {isHero && (
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            insetInlineEnd: "var(--lp-space-xl)",
-            transform: "translateY(-50%)",
-            paddingBlock: 5,
-            paddingInline: 12,
-            background: "linear-gradient(135deg, var(--lp-amber-bright), var(--lp-amber))",
-            color: "#0a0e1a",
-            borderRadius: "var(--lp-radius-pill)",
-            fontFamily: "var(--lp-font-display)",
-            fontSize: 11,
-            fontWeight: 800,
-            letterSpacing: "0.04em",
-            boxShadow: "0 6px 18px rgba(251,191,36,0.35)",
-          }}
-        >
-          ⭐ الأكثر طلباً
-        </div>
-      )}
+      {/* 2026-12-10: the hero-tier ribbon is gone (that wording is never used; the one recommendation is on المكثّف). */}
 
       {/* Availability badge */}
       <AvailabilityBadge availability={availability} regStatus={regStatus} />

@@ -19,13 +19,14 @@ import { PRICES, fmt } from "../../content/prices.js";
  * homepage footer with the performance-mode control under it.
  */
 
-export function Pricing() {
+/* `tops={false}`: the page already shows the two top tiers above (the home's «قروب أو فردي»). */
+export function Pricing({ tops = true } = {}) {
   return (
     <section id="fx-pricing" className="fx-block fx-block--pricing">
       <div className="fx-block-head">
         <Giant lines={TITLES.pricing} className="fx-center-title" />
       </div>
-      <V1Pricing />
+      <V1Pricing tops={tops} />
     </section>
   );
 }
@@ -137,6 +138,7 @@ export function Footer({ mode, onMode }) {
             <strong style={{ fontWeight: 600 }}>باختصار:</strong> أكاديمية طلاقة (Fluentia Academy) أكاديمية سعودية لتعليم
             الإنجليزي أونلاين للبالغين — حصص مباشرة عبر Google Meet في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي،
             ومنصّة تعلّم من Pre-A1 إلى C1. باقات الحصص المباشرة من {PRICES.asas} إلى {fmt(PRICES.fardi_intensive)} ر.س شهرياً، والانضمام بطلب لقائمة الانتظار.
+            {" "}وفوقها برنامجان بمقعد واحد: <a href="/elite" className="fx-quiet">الطلاقة الكاملة وبرنامج النخبة</a>.
             {" "}آخر تحديث: <time dateTime={HOME_UPDATED.iso}>{HOME_UPDATED.ar}</time>.
           </p>
           {/* «دليل طلاقة» — the static fact pages at /guide/ (scripts/build-guide.mjs).

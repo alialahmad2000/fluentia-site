@@ -10,6 +10,8 @@ import { bookingHref } from "../../lib/booking";
 import { UserRound, Compass, PenLine, LayoutGrid, MessageSquareText, Presentation } from "lucide-react";
 import BuyButton from "../checkout/BuyButton";
 import { linkCancel, AutoRenewNote } from "../../components/CancelLink";
+import TopTiers, { StudentLine } from "../../components/pricing/TopTiers";
+import RecommendBadge from "../../components/pricing/RecommendBadge";
 
 const INSIDE_ICONS = { teacher: UserRound, mentor: Compass, curriculum: PenLine, platform: LayoutGrid, followup: MessageSquareText, career: Presentation };
 
@@ -48,9 +50,12 @@ const GLANCE_ROWS = [
  */
 /* `embedded` (optional): a page that titles this section itself hides the
    eyebrow and headline; everything else is exactly the homepage's. */
-export default function V1Pricing({ embedded = false } = {}) {
+/* `tops` (default true): the two top tiers (TopTiers) open the ladder; false where the page already shows them.
+   Ladder order (2026-12-10), most expensive first: top tiers → المكثّف → فردي → تميّز → أساس. */
+export default function V1Pricing({ embedded = false, tops = true } = {}) {
   const cta = useCta();
-  const { tiers, vipTier: vip, intensiveTier: intensive } = PRICING;
+  const { vipTier: vip, intensiveTier: intensive } = PRICING;
+  const tiers = [...PRICING.tiers].sort((a, b) => b.price - a.price);
   const heroId = (tiers.find((t) => t.isHero) || tiers[0]).id;
   const [active, setActive] = useState(heroId);
   // The visitor's query string (utm_*), read after mount so the prerendered markup matches.
@@ -89,6 +94,66 @@ export default function V1Pricing({ embedded = false } = {}) {
               ))}
             </ul>
           </header>
+        </Reveal>
+
+        {!cta && tops && <div style={{ marginTop: "clamp(40px, 5vw, 64px)" }}><TopTiers src="pricing_top" /></div>}
+
+        {/* ── 1:1 programmes: intensive (recommended) then regular ── */}
+        <Reveal delay={0.05}>
+          <div className="v1p-solo">
+            {[
+              { t: intensive, id: "int", from: false, price: intensive.price, note: null, strong: true },
+              { t: vip, id: "vip", from: false, price: vip.price, note: vip.priceNote },
+            ].map(({ t, id, from, price, note, strong }) => (
+              <article key={t.id} className={`v1-card v1p-vip${strong ? " is-intensive" : ""}`} aria-labelledby={`v1p-${id}-name`}>
+                {strong && <div className="v1p-vip-line" aria-hidden />}
+                <div className="v1p-vip-head">
+                  <span className="v1p-vip-badge">{t.badge}</span>
+                  {strong && <RecommendBadge />}
+                  <h3 id={`v1p-${id}-name`} className="v1p-vip-name">{t.name}</h3>
+                  <p className="v1p-vip-promise">{t.promise}</p>
+                </div>
+                <div className="v1p-price">
+                  <div className="v1p-price-row">
+                    {from && <span className="v1p-from">من</span>}
+                    <span className="v1p-amount v1-num">{fmt(price)}</span>
+                    <span className="v1p-cur">ر.س</span>
+                    <span className="v1p-per">/ شهرياً</span>
+                  </div>
+                  {note && <p className="v1p-vip-note">{note}</p>}
+                </div>
+                <div className="v1p-inside">
+                  <div className="v1p-inside-label">داخل الباقة</div>
+                  <ul className="v1p-inside-list">
+                    {t.inside.map((r) => {
+                      const Icon = INSIDE_ICONS[r.icon] || UserRound;
+                      return (
+                        <li key={r.label} className="v1p-inside-row">
+                          <span className="v1p-inside-icon"><Icon size={18} strokeWidth={1.8} aria-hidden="true" /></span>
+                          <span className="v1p-inside-text">
+                            <b>{r.label}</b>
+                            <span className="v1-num">{r.detail}</span>
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+                <div className="v1p-vip-actions">
+                  {!cta && BUY_SLUG[t.id] && <BuyButton slug={BUY_SLUG[t.id]} src="pricing" className="v1p-buy" />}
+                  <a href={bookingHref(t.id)} {...(cta ? { "data-open-form": true, "data-tier": t.id } : {})} className="v1-cta v1-cta-ghost v1p-cta v1p-vip-cta">
+                    {cta ? "اطلب التفاصيل" : JOIN_LABEL}
+                  </a>
+                  {/* A campaign page (useCta) keeps the visitor on the page. */}
+                  {!cta && (
+                  <a href={privateHref(t.id, qs)} className="v1p-vip-more" data-cta={`pricing_private_${t.id}`}>
+                    اكتشف التجربة كاملة <span aria-hidden>←</span>
+                  </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
         </Reveal>
 
         {!solo && (
@@ -137,7 +202,6 @@ export default function V1Pricing({ embedded = false } = {}) {
 
                   <div className="v1p-tier-top">
                     <h3 id={`v1p-${t.id}-name`} className="v1p-tier-name">{t.name}</h3>
-                    {hero && <span className="v1p-rec">ننصح بها</span>}
                   </div>
                   <p className="v1p-tagline">{t.tagline}</p>
 
@@ -185,63 +249,6 @@ export default function V1Pricing({ embedded = false } = {}) {
         </div>
         )}
 
-        {/* ── 1:1 programmes: regular + intensive ── */}
-        <Reveal delay={0.05}>
-          <div className="v1p-solo">
-            {[
-              { t: vip, id: "vip", from: false, price: vip.price, note: vip.priceNote },
-              { t: intensive, id: "int", from: false, price: intensive.price, note: null, strong: true },
-            ].map(({ t, id, from, price, note, strong }) => (
-              <article key={t.id} className={`v1-card v1p-vip${strong ? " is-intensive" : ""}`} aria-labelledby={`v1p-${id}-name`}>
-                {strong && <div className="v1p-vip-line" aria-hidden />}
-                <div className="v1p-vip-head">
-                  <span className="v1p-vip-badge">{t.badge}</span>
-                  <h3 id={`v1p-${id}-name`} className="v1p-vip-name">{t.name}</h3>
-                  <p className="v1p-vip-promise">{t.promise}</p>
-                </div>
-                <div className="v1p-price">
-                  <div className="v1p-price-row">
-                    {from && <span className="v1p-from">من</span>}
-                    <span className="v1p-amount v1-num">{fmt(price)}</span>
-                    <span className="v1p-cur">ر.س</span>
-                    <span className="v1p-per">/ شهرياً</span>
-                  </div>
-                  {note && <p className="v1p-vip-note">{note}</p>}
-                </div>
-                <div className="v1p-inside">
-                  <div className="v1p-inside-label">داخل الباقة</div>
-                  <ul className="v1p-inside-list">
-                    {t.inside.map((r) => {
-                      const Icon = INSIDE_ICONS[r.icon] || UserRound;
-                      return (
-                        <li key={r.label} className="v1p-inside-row">
-                          <span className="v1p-inside-icon"><Icon size={18} strokeWidth={1.8} aria-hidden="true" /></span>
-                          <span className="v1p-inside-text">
-                            <b>{r.label}</b>
-                            <span className="v1-num">{r.detail}</span>
-                          </span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-                <div className="v1p-vip-actions">
-                  {!cta && BUY_SLUG[t.id] && <BuyButton slug={BUY_SLUG[t.id]} src="pricing" className="v1p-buy" />}
-                  <a href={bookingHref(t.id)} {...(cta ? { "data-open-form": true, "data-tier": t.id } : {})} className="v1-cta v1-cta-ghost v1p-cta v1p-vip-cta">
-                    {cta ? "اطلب التفاصيل" : JOIN_LABEL}
-                  </a>
-                  {/* A campaign page (useCta) keeps the visitor on the page. */}
-                  {!cta && (
-                  <a href={privateHref(t.id, qs)} className="v1p-vip-more" data-cta={`pricing_private_${t.id}`}>
-                    اكتشف التجربة كاملة <span aria-hidden>←</span>
-                  </a>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        </Reveal>
-
         <Reveal delay={0.05}>
           <AutoRenewNote className="v1p-renew" />
           <p className="v1p-foot">
@@ -260,6 +267,7 @@ export default function V1Pricing({ embedded = false } = {}) {
             </a>
             )}
           </p>
+          {!cta && <StudentLine style={{ color: "var(--v1-t-mute)" }} />}
         </Reveal>
       </div>
 

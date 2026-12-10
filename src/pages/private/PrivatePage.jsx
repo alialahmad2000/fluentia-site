@@ -18,6 +18,8 @@
  * `join-page` so /join's form, steps and converted-door rules apply as they are.
  */
 import BuyButton from "../checkout/BuyButton";
+import TopTiers, { StudentLine } from "../../components/pricing/TopTiers";
+import RecommendBadge from "../../components/pricing/RecommendBadge";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MotionConfig, AnimatePresence, motion } from "framer-motion";
 import { UserRound, Compass, LayoutGrid, Check, Minus } from "lucide-react";
@@ -375,6 +377,10 @@ export default function PrivatePage() {
                     <h2 id="p-cmp-h" className="v1-headline">{COMPARE.h2}</h2>
                     <p className="v1-intro">{COMPARE.intro}</p>
                   </Reveal>
+                  {/* the price ladder starts with the two top tiers, then المكثّف and فردي below */}
+                  <div style={{ marginTop: "clamp(32px, 4vw, 48px)" }}>
+                    <TopTiers src="private_top" />
+                  </div>
                   <Reveal delay={0.05}>
                     <table className="p-cmp">
                       <caption className="p-sr">مقارنة بين {intensive.name} و{vip.name}</caption>
@@ -384,6 +390,7 @@ export default function PrivatePage() {
                           <th scope="col" className="is-int">
                             <span className="p-cmp-badge">VIP · مكثّف</span>
                             {intensive.name}
+                            <RecommendBadge style={{ display: "table", margin: "8px auto 0" }} />
                           </th>
                           <th scope="col" className="is-vip">
                             <span className="p-cmp-badge">VIP · مرن</span>
@@ -419,6 +426,7 @@ export default function PrivatePage() {
                       </tfoot>
                     </table>
                     <p className="p-cmp-note">{vip.name}: {COMPARE.vipNote}</p>
+                    <StudentLine />
                   </Reveal>
                 </div>
               </section>
@@ -440,7 +448,7 @@ export default function PrivatePage() {
                 <div className="v1-container">
                   <div className="v1-card j-card p-form-card" id="private-form" ref={formRef} style={{ textAlign: "center" }}>
                     <p className="p-sub" style={{ margin: "0 auto 20px" }}>
-                      التدريب الفردي يبدأ بنفس الطلب: تعبّي بياناتك وهدفك، وأول خطوة بعده لقاء مبدئي مع د. علي، رسومه 53 ريال وتُخصم من أول شهر.
+                      التدريب الفردي يبدأ بنفس الطلب: تعبّي بياناتك وهدفك، وأول خطوة بعده لقاء مبدئي مع علي، رسومه 53 ريال وتُخصم من أول شهر.
                     </p>
                     <a href={joinHref()} className="v1-cta v1-cta-primary">
                       {JOIN_LABEL} <span aria-hidden>←</span>

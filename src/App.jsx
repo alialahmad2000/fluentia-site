@@ -203,7 +203,7 @@ const pkgs = [
   { id:3, section:"serious", nm:"طلاقة", sub:"نتائج حقيقية بتكلفة معقولة", pr:1100, pop:false, prem:false, seats:3, f:[
     {t:"8 كلاسات جماعية شهرياً",ok:1},{t:"7 طلاب كحد أقصى",ok:1},{t:"مواد شاملة + تمارين تفاعلية",ok:1},{t:"تقييم كل أسبوعين",sub:"ضعف التقدم",ok:1,hl:1},{t:"مدربك يصحح أخطاءك يومياً",ok:1,hl:1},{t:"دروس مسجلة ترجعلها أي وقت",ok:1,hl:1},{t:"حصة فردية شهرية مع مدربك",ok:1,hl:1},{t:"تقرير شهري — تشوف تطورك بالأرقام",ok:1,hl:1}
   ], cta:"ابدأ الآن", note:"بدون التزام · دفع شهري"},
-  { id:4, slug:"tamayuz", section:"serious", nm:"تميّز", sub:"نتائج مكثفة وسريعة", pr:PRICES.tamayuz, pop:true, prem:false, seats:2, f:[
+  { id:4, slug:"tamayuz", section:"serious", nm:"تميّز", sub:"نتائج مكثفة وسريعة", pr:PRICES.tamayuz, pop:false, prem:false, seats:2, f:[
     {t:"8 كلاسات جماعية شهرياً",ok:1},{t:"7 طلاب كحد أقصى",ok:1},{t:"مواد حصرية + بنك أسئلة كامل",ok:1},{t:"تقييم أسبوعي",sub:"4× أسرع تقدماً",ok:1,hl:1},{t:"متابعة مكثفة + ملاحظات شخصية يومياً",ok:1,hl:1},{t:"مكتبة دروس مسجلة غير محدودة",ok:1,hl:1},{t:"4 حصص فردية شهرياً",sub:"حصة كل أسبوع",ok:1,hl:1},{t:"تقرير أسبوعي + خطة تطوير شخصية",ok:1,hl:1}
   ], cta:"ابدأ الآن", note:"بدون التزام · دفع شهري"},
   { id:5, slug:"private", section:"serious", nm:"التدريب الشخصي المباشر", sub:"الأفضل إطلاقاً — VIP", pr:fmt(PRICES.fardi), priceNote:"حصتان فرديتان + جلسة ممارسة أسبوعياً", pop:false, prem:true, seats:1, f:[
@@ -475,7 +475,7 @@ function RegForm({pkg:initPkg,path:initPath,onClose}){
   const pkgOpts=form.path==="IELTS"?[{nm:"IELTS",pr:fmt(PRICES.fardi),desc:"تدريب مكثف + اختبارات تجريبية + حصص فردية",color:"#ef4444"}]:[
     {nm:"أساس",pr:fmt(PRICES.asas),desc:"8 كلاسات + منصة",color:"#64748b"},
     {nm:"طلاقة",pr:"1,100",desc:"+ متابعة يومية + حصة فردية شهرية",color:SKY},
-    {nm:"تميّز",pr:fmt(PRICES.tamayuz),desc:"+ 4 حصص فردية شهرياً",color:GOLD,pop:true,badge:"⭐ الأكثر طلباً"},
+    {nm:"تميّز",pr:fmt(PRICES.tamayuz),desc:"+ 4 حصص فردية شهرياً",color:GOLD},
     {nm:"التدريب الشخصي المباشر",pr:fmt(PRICES.fardi),desc:"VIP · حصتان فرديتان + جلسة ممارسة أسبوعياً",color:"#a855f7",badge2:"💎 VIP"},
   ];
   return(
@@ -1029,8 +1029,7 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
   const renderPackageCard=(pk,idx)=>{const isH=hC===pk.id,isP=pk.pop,isPr=pk.prem;const ac=isP?C.sk:isPr?C.gd:"var(--t3)";const isStarter=pk.section==="starter";return(
     <Reveal key={pk.id} d={idx*0.08} style={{flex:isStarter?"1 1 320px":"1 1 300px",maxWidth:isStarter?"380px":"340px",minWidth:"260px",display:"flex"}}>
       <div onMouseEnter={()=>setHC(pk.id)} onMouseLeave={()=>setHC(null)} style={{width:"100%",borderRadius:"20px",overflow:"hidden",background:"var(--glass)",backdropFilter:"var(--glass-blur)",border:isP?"2px solid "+C.sk+"44":isPr?"2px solid "+C.gd+"33":"1px solid var(--glass-b)",transform:isP?"scale(1.04)":isH?"scale(1.02)":"scale(1)",transition:"all 0.4s",boxShadow:isP?"0 25px 60px rgba(56,189,248,0.06), 0 0 0 1px rgba(56,189,248,0.1)":isPr?"0 25px 60px rgba(251,191,36,0.04)":isH?"0 15px 40px var(--shadow)":"none",animation:isP?"rgbBorder 4s ease-in-out infinite":isPr?"rgbBorder 4s ease-in-out infinite 2s":"none",display:"flex",flexDirection:"column"}}>
-        {isP&&<div style={{background:C.sk,color:"#060e1c",textAlign:"center",padding:"9px",fontSize:"0.75rem",fontWeight:800,letterSpacing:"2px"}}>⭐ الأكثر طلباً ⭐</div>}
-        {isPr&&<div style={{background:`linear-gradient(135deg,${C.gd},#d97706)`,color:"#060e1c",textAlign:"center",padding:"9px",fontSize:"0.75rem",fontWeight:800}}>💎 الأفضل إطلاقاً · VIP 💎</div>}
+                {isPr&&<div style={{background:`linear-gradient(135deg,${C.gd},#d97706)`,color:"#060e1c",textAlign:"center",padding:"9px",fontSize:"0.75rem",fontWeight:800}}>💎 الأفضل إطلاقاً · VIP 💎</div>}
         <div style={{padding:"26px 22px",flex:1,display:"flex",flexDirection:"column"}}>
           <div style={{fontSize:"0.75rem",fontWeight:700,color:ac,marginBottom:"3px"}}>{pk.sub}</div>
           <h3 style={{fontSize:"1.375rem",fontWeight:900,color:"var(--t1)",marginBottom:"4px"}}>{pk.nm}</h3>
@@ -1103,7 +1102,7 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
     {/* ─── مقارنة مختصرة ─── */}
     <Reveal d={0.2}><div style={{maxWidth:"900px",margin:"56px auto 0",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:"16px"}}>
       <div style={{background:"rgba(56,189,248,0.04)",border:"1px solid rgba(56,189,248,0.15)",borderRadius:"16px",padding:"22px 24px"}}>
-        <div style={{fontSize:"1rem",color:C.sk,fontWeight:700,marginBottom:"6px"}}>🌟 ليش تميّز هي الأكثر طلباً؟</div>
+        <div style={{fontSize:"1rem",color:C.sk,fontWeight:700,marginBottom:"6px"}}>🌟 ليش تميّز؟</div>
         <p style={{color:"#aabbcc",fontSize:"1rem",lineHeight:1.8,margin:0}}>لأنها توازن مثالي — نتائج مكثفة بسعر معقول. 4 حصص فردية مجدولة شهرياً + متابعة أسبوعية = تقدم ملموس في أقل وقت.</p>
       </div>
       <div style={{background:"rgba(251,191,36,0.04)",border:"1px solid rgba(251,191,36,0.2)",borderRadius:"16px",padding:"22px 24px"}}>

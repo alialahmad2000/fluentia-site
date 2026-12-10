@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CHECKOUT_PACKAGES, cachedCheckoutConfig, checkoutPath, fetchCheckoutConfig, priceUnit, sarFromHalalas, soldOut } from '../../lib/siteCheckout';
+import RecommendBadge from '../../components/pricing/RecommendBadge';
 import './checkout.css';
 
 /**
@@ -43,8 +44,8 @@ export default function BuyButton({ slug, price = false, className = '', src }) 
   );
 }
 
-/** A row of packages (name + price + button + seat line) for a lane. */
-export function BuyRow({ slugs, src }) {
+/** A row of packages (name + price + button + seat line) for a lane. `recommend` = the slug that gets «ننصح فيه». */
+export function BuyRow({ slugs, src, recommend }) {
   const cfg = useCheckoutConfig();
   return (
     <div className="dcb-row">
@@ -53,7 +54,7 @@ export function BuyRow({ slugs, src }) {
         const p = cfg && cfg.prices && cfg.prices[s];
         return (
           <div className="dcb-item" key={s}>
-            <p className="dcb-name">{(p && p.label_ar) || m.label}</p>
+            <p className="dcb-name">{(p && p.label_ar) || m.label}{recommend === s ? <> <RecommendBadge style={{ marginInlineStart: 6 }} /></> : null}</p>
             <BuyButton slug={s} price src={src} />
           </div>
         );
