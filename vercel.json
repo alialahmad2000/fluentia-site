@@ -247,6 +247,10 @@
       "destination": "/checkout/intensive.html"
     },
     {
+      "source": "/elite",
+      "destination": "/elite.html"
+    },
+    {
       "source": "/complaints",
       "destination": "/complaints.html"
     },
