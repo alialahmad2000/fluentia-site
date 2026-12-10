@@ -231,6 +231,22 @@
       "destination": "/subscription-policy.html"
     },
     {
+      "source": "/checkout/asas",
+      "destination": "/checkout/asas.html"
+    },
+    {
+      "source": "/checkout/tamayuz",
+      "destination": "/checkout/tamayuz.html"
+    },
+    {
+      "source": "/checkout/private",
+      "destination": "/checkout/private.html"
+    },
+    {
+      "source": "/checkout/intensive",
+      "destination": "/checkout/intensive.html"
+    },
+    {
       "source": "/complaints",
       "destination": "/complaints.html"
     },

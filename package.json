@@ -17,7 +17,8 @@
     "og:careers:en": "node scripts/og/render-careers-og.mjs en",
     "og:level-test": "node scripts/og/render-careers-og.mjs level-test",
     "og:home": "node scripts/og/render-careers-og.mjs home",
-    "og:guide": "node scripts/og/render-careers-og.mjs guide"
+    "og:guide": "node scripts/og/render-careers-og.mjs guide",
+    "og:checkout": "node scripts/og/render-checkout-og.mjs"
   },
   "dependencies": {
     "@fontsource/alexandria": "^5.2.8",

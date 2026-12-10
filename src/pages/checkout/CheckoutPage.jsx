@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import Seo from '../../components/Seo';
 import { Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { fireTikTokInitiateCheckout } from '../../lib/tiktokPixel';
 import {
@@ -144,10 +145,15 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
 
   return (
     <div className="ja dc" dir="rtl" lang="ar" data-route-chunk="CheckoutPage">
-      <Helmet>
-        <title>{`احجز مقعدك في ${label} | أكاديمية طلاقة`}</title>
-        <meta name="robots" content="noindex, nofollow" />
-      </Helmet>
+      {slug === 'test' ? (
+        <Helmet>
+          <title>{`احجز مقعدك في ${label} | أكاديمية طلاقة`}</title>
+          <meta name="robots" content="noindex, nofollow" />
+        </Helmet>
+      ) : (
+        // Same tags the prerendered HTML carries (src/content/seo.js), so hydration adopts them.
+        <Seo path={`/checkout/${slug}`} />
+      )}
       <header className="ja-top">
         <div className="ja-wrap ja-top-in">
           <a href="/" className="ja-brand" aria-label="أكاديمية طلاقة، الصفحة الرئيسية"><CheckoutMark size={24} /><span>طلاقة</span></a>

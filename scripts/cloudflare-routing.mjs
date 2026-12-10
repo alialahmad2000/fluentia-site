@@ -59,8 +59,11 @@ export const CLIENT_ONLY_ROUTES = [
   "/v4",
   "/v5",
   "/w",
-  // 2026-12-10 direct checkout: /checkout/welcome (the /checkout/<pkg> pages are the param route below). noindex.
+  // 2026-12-10 direct checkout: /checkout/welcome (the /checkout/<pkg> pages are prerendered). noindex.
   "/checkout/welcome",
+  // /checkout/test is the hidden admin-only 1 SAR page (shell, noindex). The four package pages are PRERENDERED
+  // (src/content/seo.js) so crawlers get their own og tags: no /checkout/* wildcard rewrite, which would beat them.
+  "/checkout/test",
   // 2026-11-25 «لا حجز ذاتي»: old booking-style URLs → the neutral note (RequestReceivedPage.jsx). noindex.
   "/book",
   "/booking",
@@ -158,9 +161,7 @@ export const UNPORTABLE_HOST_REDIRECTS = [
  *   /book/*, /booking/*, /meeting/*, /interview/*, /schedule/* — old booking-style URLs → neutral note (RequestReceivedPage.jsx).
  */
 export const CLIENT_ONLY_PARAM_ROUTES = ["/i/*", "/join/meeting/*", "/careers/pledge/*", "/en/careers/pledge/*", "/careers/invite/*", "/en/careers/invite/*", "/m/*",
-  "/book/*", "/booking/*", "/meeting/*", "/interview/*", "/schedule/*",
-  // 2026-12-10 direct checkout: /checkout/asas|tamayuz|private|intensive (CheckoutPage.jsx, noindex).
-  "/checkout/*"];
+  "/book/*", "/booking/*", "/meeting/*", "/interview/*", "/schedule/*"];
 
 export function cloudflareRedirectsFile() {
   const lines = [
