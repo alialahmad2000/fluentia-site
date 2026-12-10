@@ -109,6 +109,15 @@ function Tier({ tier, cfg, src }) {
   );
 }
 
+/**
+ * 2026-12-10 Phase M: the top tiers are HIDDEN next to the regular packages on every page (homepage band, /classic,
+ * /private, /start/form, /join, V1Pricing hosts). The panel round did not reach 9 for every member (no real founder
+ * photo, tone not decided by Ali), and Ali rejected top tiers as cards in the same row as the regular packages:
+ * «A mediocre premium section is worse than none». /elite stays live by direct link (sitemap, llms.txt, og, checkout).
+ * Flip to true to bring the band back; every host renders it only behind this flag. Component kept on purpose.
+ */
+export const SHOW_TOP_TIERS = false;
+
 /** `src` = checkout attribution (?src=), one value per page. */
 export default function TopTiers({ src = "pricing", className = "", bleed = false }) {
   const cfg = useLiveConfig();

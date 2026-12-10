@@ -10,7 +10,7 @@ import { bookingHref } from "../../lib/booking";
 import { UserRound, Compass, PenLine, LayoutGrid, MessageSquareText, Presentation } from "lucide-react";
 import BuyButton from "../checkout/BuyButton";
 import { linkCancel, AutoRenewNote } from "../../components/CancelLink";
-import TopTiers, { StudentLine } from "../../components/pricing/TopTiers";
+import TopTiers, { SHOW_TOP_TIERS, StudentLine } from "../../components/pricing/TopTiers";
 import RecommendBadge from "../../components/pricing/RecommendBadge";
 
 const INSIDE_ICONS = { teacher: UserRound, mentor: Compass, curriculum: PenLine, platform: LayoutGrid, followup: MessageSquareText, career: Presentation };
@@ -76,7 +76,7 @@ export default function V1Pricing({ embedded = false, tops = true } = {}) {
       <V5SectionFilm src="/home/film-pricing-1280.mp4" poster="/home/film-pricing-poster-1280.webp" side="center" strength={1.0} />
       {/* The two top tiers: their own full-width band (an invitation, not two more cards), above the regular packages
           and their header («باقات شهرية…» speaks for the regular four only). */}
-      {!cta && tops && <TopTiers src="pricing_top" bleed />}
+      {!cta && tops && SHOW_TOP_TIERS && <TopTiers src="pricing_top" bleed />}
       <div className="v1-container">
         <Reveal>
           <header className="v1p-head">

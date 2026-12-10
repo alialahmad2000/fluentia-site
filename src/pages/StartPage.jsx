@@ -6,7 +6,7 @@ import { fireLeadTracking, stripPhone, toLocalPhone, getUTM, buildWAMessage } fr
 import { buildWhatsAppUrl } from '../lib/whatsapp';
 import { trackOpenAILead } from '../lib/openaiPixel';
 import BuyButton from './checkout/BuyButton';
-import TopTiers, { StudentLine } from '../components/pricing/TopTiers';
+import TopTiers, { SHOW_TOP_TIERS, StudentLine } from '../components/pricing/TopTiers';
 import LegalFooter from "../components/LegalFooter";
 import { PRICES, fmt } from '../content/prices.js';
 
@@ -484,7 +484,7 @@ export default function StartPage() {
             </h1>
 
             <p style={{ fontSize: 16, color: T.text, lineHeight: 1.8, marginBottom: 22 }}>
-              مدربون ومدربات سعوديون · مجموعات صغيرة (7 طلاب) · متابعة يومية · {VISIBLE_PACKAGES.length + 2} باقات تناسبك
+              مدربون ومدربات سعوديون · مجموعات صغيرة (7 طلاب) · متابعة يومية · {VISIBLE_PACKAGES.length + (SHOW_TOP_TIERS ? 2 : 0)} باقات تناسبك
             </p>
 
             <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 20px', display: 'grid', gap: 10 }}>
@@ -788,7 +788,7 @@ export default function StartPage() {
       <section id="packages" style={{ padding: '24px 20px 48px', maxWidth: 1200, margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 28 }}>
           <h2 style={{ fontFamily: FONTS.en, fontSize: 'clamp(28px, 5vw, 42px)', fontWeight: 900, color: T.white, margin: 0 }}>
-            <span style={{ color: T.sky }}>{VISIBLE_PACKAGES.length + 2}</span>{' '}
+            <span style={{ color: T.sky }}>{VISIBLE_PACKAGES.length + (SHOW_TOP_TIERS ? 2 : 0)}</span>{' '}
             <span style={{ fontFamily: FONTS.ar }}>باقات — اختر اللي يناسبك</span>
           </h2>
           <p style={{ fontSize: 14, color: T.muted, marginTop: 10 }}>
@@ -796,7 +796,7 @@ export default function StartPage() {
           </p>
         </div>
 
-        <TopTiers src="start_form_top" />
+        {SHOW_TOP_TIERS && <TopTiers src="start_form_top" />}
         <div className="sp-pkg-wrap">
           <div className="sp-pkg-grid">
             {VISIBLE_PACKAGES.map(pkg => (

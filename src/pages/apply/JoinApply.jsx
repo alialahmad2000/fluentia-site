@@ -10,7 +10,7 @@ import {
 import Outcome from './Outcome';
 import { PRICES, fmt } from '../../content/prices.js';
 import { BuyRow } from '../checkout/BuyButton';
-import TopTiers, { StudentLine } from '../../components/pricing/TopTiers';
+import TopTiers, { SHOW_TOP_TIERS, StudentLine } from '../../components/pricing/TopTiers';
 import './apply.css';
 
 import { redirectStartIfFlagged } from '../../lib/portal';
@@ -482,7 +482,7 @@ export default function JoinApply({ seoPath = '/join' }) {
               </p>
               <section className="ja-prices" aria-labelledby="ja-prices-h">
                 <h2 className="ja-h3" id="ja-prices-h">الأسعار والدفع</h2>
-                <TopTiers src="join_apply_top" />
+                {SHOW_TOP_TIERS && <TopTiers src="join_apply_top" />}
                 <div className="ja-price-groups">
                   <div className="ja-price-group">
                     <p className="ja-price-kind">التدريب الفردي</p>

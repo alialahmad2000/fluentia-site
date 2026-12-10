@@ -138,7 +138,6 @@ export function Footer({ mode, onMode }) {
             <strong style={{ fontWeight: 600 }}>باختصار:</strong> أكاديمية طلاقة (Fluentia Academy) أكاديمية سعودية لتعليم
             الإنجليزي أونلاين للبالغين — حصص مباشرة عبر Google Meet في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي،
             ومنصّة تعلّم من Pre-A1 إلى C1. باقات الحصص المباشرة من {PRICES.asas} إلى {fmt(PRICES.fardi_intensive)} ر.س شهرياً، والانضمام بطلب لقائمة الانتظار.
-            {" "}وفوقها برنامجان بمقعد واحد: <a href="/elite" className="fx-quiet">الطلاقة الكاملة وبرنامج النخبة</a>.
             {" "}آخر تحديث: <time dateTime={HOME_UPDATED.iso}>{HOME_UPDATED.ar}</time>.
           </p>
           {/* «دليل طلاقة» — the static fact pages at /guide/ (scripts/build-guide.mjs).

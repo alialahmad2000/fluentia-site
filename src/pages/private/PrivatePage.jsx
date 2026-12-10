@@ -18,7 +18,7 @@
  * `join-page` so /join's form, steps and converted-door rules apply as they are.
  */
 import BuyButton from "../checkout/BuyButton";
-import TopTiers, { StudentLine } from "../../components/pricing/TopTiers";
+import TopTiers, { SHOW_TOP_TIERS, StudentLine } from "../../components/pricing/TopTiers";
 import RecommendBadge from "../../components/pricing/RecommendBadge";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MotionConfig, AnimatePresence, motion } from "framer-motion";
@@ -378,9 +378,11 @@ export default function PrivatePage() {
                     <p className="v1-intro">{COMPARE.intro}</p>
                   </Reveal>
                   {/* the price ladder starts with the two top tiers, then المكثّف and فردي below */}
-                  <div style={{ marginTop: "clamp(32px, 4vw, 48px)" }}>
-                    <TopTiers src="private_top" />
-                  </div>
+                  {SHOW_TOP_TIERS && (
+                    <div style={{ marginTop: "clamp(32px, 4vw, 48px)" }}>
+                      <TopTiers src="private_top" />
+                    </div>
+                  )}
                   <Reveal delay={0.05}>
                     <table className="p-cmp">
                       <caption className="p-sr">مقارنة بين {intensive.name} و{vip.name}</caption>
