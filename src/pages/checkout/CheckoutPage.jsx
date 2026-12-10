@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Navigate, useParams } from 'react-router-dom';
+import { Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { fireTikTokInitiateCheckout } from '../../lib/tiktokPixel';
 import {
   CHECKOUT_PACKAGES, cachedCheckoutConfig, checkoutCall, checkoutSrc, fetchCheckoutConfig, loadMoyasar,
@@ -28,12 +28,35 @@ const WA = '966558669974';
 
 export default function CheckoutPage() {
   const { pkg } = useParams();
+  if (pkg === 'test') return <TestGate />;
   const meta = CHECKOUT_PACKAGES[pkg];
   if (!meta) return <Navigate to="/" replace />;
   return <CheckoutScreen key={pkg} slug={pkg} meta={meta} />;
 }
 
-function CheckoutScreen({ slug, meta }) {
+// Hidden admin-only 1 SAR package: it is not in CHECKOUT_PACKAGES, not in the config prices, not linked anywhere.
+// The server decides: without the right key the page behaves exactly like an unknown package (redirect home).
+const TEST_META = { kind: 'group', label: 'تجربة الدفع', lines: ['صفحة تجربة داخلية للإدارة، المبلغ ريال واحد.'] };
+function TestGate() {
+  const [sp] = useSearchParams();
+  const k = (sp.get('k') || '').trim();
+  const [st, setSt] = useState(/^[0-9a-f]{24,64}$/.test(k) ? 'wait' : 'bad');
+  const [price, setPrice] = useState(null);
+  useEffect(() => {
+    if (st !== 'wait') return undefined;
+    let off = false;
+    checkoutCall({ action: 'test_check', key: k }).then((r) => {
+      if (off) return;
+      if (r && r.ok) { setPrice({ gross_halalas: r.gross_halalas, label_ar: r.label_ar }); setSt('ok'); } else setSt('bad');
+    });
+    return () => { off = true; };
+  }, [st, k]);
+  if (st === 'bad') return <Navigate to="/" replace />;
+  if (st === 'wait') return <div style={{ minHeight: '100dvh' }} />;
+  return <CheckoutScreen key="test" slug="test" meta={TEST_META} testKey={k} testPrice={price} />;
+}
+
+function CheckoutScreen({ slug, meta, testKey, testPrice }) {
   const [cfg, setCfg] = useState(() => cachedCheckoutConfig());
   const [phone, setPhone] = useState('');
   const [consent, setConsent] = useState(false);
@@ -52,7 +75,7 @@ function CheckoutScreen({ slug, meta }) {
     return () => { off = true; };
   }, []);
 
-  const price = cfg && cfg.prices && cfg.prices[slug];
+  const price = testKey ? testPrice : (cfg && cfg.prices && cfg.prices[slug]);
   const gross = price ? price.gross_halalas : null;
   const seat = cfg && cfg.scarcity && cfg.scarcity[slug];
   const label = (price && price.label_ar) || meta.label;
@@ -70,11 +93,11 @@ function CheckoutScreen({ slug, meta }) {
 
   const start = useCallback(async (ph) => {
     setBusy(true); setErr('');
-    const r = await checkoutCall({ action: 'start', package: slug, phone: ph, consent: true, hp, src: checkoutSrc({ page: `checkout_${slug}` }) });
+    const r = await checkoutCall({ action: 'start', package: slug, phone: ph, consent: true, hp, src: checkoutSrc({ page: `checkout_${slug}` }), ...(testKey ? { test_key: testKey } : {}) });
     setBusy(false);
     if (!r || !r.ok) { setErr(ERR[r && r.error] || 'ما قدرنا نبدأ الدفع. جرّب مرة ثانية أو راسلنا على واتساب.'); return; }
     setCo(r);
-  }, [slug, hp]);
+  }, [slug, hp, testKey]);
 
   // The payment form opens by itself once phone + consent are both there (one tap fewer).
   useEffect(() => {
@@ -99,7 +122,7 @@ function CheckoutScreen({ slug, meta }) {
         currency: 'SAR',
         description: co.description || label,
         publishable_api_key: co.publishable_key,
-        callback_url: `${window.location.origin}/checkout/welcome?cid=${encodeURIComponent(co.checkout_id)}&pkg=${slug}`,
+        callback_url: `${window.location.origin}/checkout/welcome?cid=${encodeURIComponent(co.checkout_id)}&pkg=${slug}${testKey ? `&k=${testKey}` : ''}`,
         language: 'ar',
         methods: ['creditcard', 'applepay'],
         supported_networks: ['mada', 'visa', 'mastercard'],
@@ -109,7 +132,7 @@ function CheckoutScreen({ slug, meta }) {
       });
     }).catch(() => { if (!cancelled) setErr('تعذّر تحميل نموذج الدفع. تأكد من اتصالك وحدّث الصفحة.'); });
     return () => { cancelled = true; el.innerHTML = ''; };
-  }, [co, slug, label]);
+  }, [co, slug, label, testKey]);
 
   const edit = () => { setCo(null); startedFor.current = ''; setErr(''); setFailed(false); };
   const retry = () => { setFailed(false); setErr(''); startedFor.current = ''; setCo(null); };

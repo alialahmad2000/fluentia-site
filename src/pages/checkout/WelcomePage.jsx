@@ -57,16 +57,17 @@ export default function WelcomePage() {
     const cid = q.get('cid');
     const id = q.get('id');
     const pkg = q.get('pkg') || '';
+    const back = (pk) => `/checkout/${/^[a-z]+$/.test(pk) ? pk : 'asas'}?failed=1${pk === 'test' && /^[0-9a-f]{24,64}$/.test(q.get('k') || '') ? `&k=${q.get('k')}` : ''}`;
 
     if (!ref && cid) {
-      if (!id) { window.location.replace(`/checkout/${/^[a-z]+$/.test(pkg) ? pkg : 'asas'}?failed=1`); return; }
+      if (!id) { window.location.replace(back(pkg)); return; }
       const v = await checkoutCall({ action: 'verify', checkout_id: cid, id });
       if (v && v.ok && v.paid && v.ref) {
         ref = v.ref;
         try { window.history.replaceState(null, '', `/checkout/welcome?ref=${encodeURIComponent(ref)}`); } catch { /* fine */ }
       } else if (v && v.ok && !v.paid) {
         // a definite "not paid": back to the same checkout, retry possible, nothing marked paid
-        window.location.replace(`/checkout/${/^[a-z]+$/.test(pkg) ? pkg : 'asas'}?failed=1`);
+        window.location.replace(back(pkg));
         return;
       } else if (v && (v.error === 'amount_mismatch' || v.error === 'not_your_payment' || v.error === 'payment_not_found' || v.error === 'not_found')) {
         setState({ phase: 'bad' });
