@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { call, putSigned } from './api';
+import PayTerms from '../../components/PayTerms';
 
 import { portalResumeHref, withTouch } from '../../lib/portal';
 /**
@@ -145,6 +146,7 @@ function PayBox({ view, token, onView, amount, female, afterPaid }) {
         <button type="button" className="ja-btn ja-btn--primary ja-btn--wide" onClick={moyasar} disabled={busy}>
           {busy ? 'نجهّز صفحة الدفع…' : `${x('ادفع', 'ادفعي')} ${money(amount)}`}
         </button>
+        <PayTerms />
         <p className="ja-hint">الدفع عبر صفحة آمنة من مُيسّر: مدى، فيزا، ماستركارد، Apple Pay.</p>
         {err && <p className="ja-err" role="alert">{err}</p>}
       </div>
@@ -178,6 +180,7 @@ function PayBox({ view, token, onView, amount, female, afterPaid }) {
         />
         {busy ? 'نرفع الإيصال…' : x('ارفع صورة الإيصال', 'ارفعي صورة الإيصال')}
       </label>
+      <PayTerms />
       {pay && pay.status === 'rejected' && <p className="ja-note">الإيصال السابق ما تطابق مع التحويل. {x('ارفع الإيصال الصحيح أو كلمنا.', 'ارفعي الإيصال الصحيح أو كلمينا.')}</p>}
       {err && <p className="ja-err" role="alert">{err}</p>}
     </div>

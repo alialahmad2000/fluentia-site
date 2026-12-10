@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Seo from '../../components/Seo';
 import { MARK_BOX, MARK_PATHS } from '../../lib/brandMark';
 import { call, putSigned, validToken } from './api';
+import PayTerms from '../../components/PayTerms';
 import './apply.css';
 
 /**
@@ -175,6 +176,7 @@ function PayForm({ view, token, onView, x }) {
       <button type="submit" className="ja-btn ja-btn--primary ja-btn--wide ja-btn--big" disabled={busy}>
         {busy ? 'نرسل الإيصال…' : x('أرسل الإيصال', 'أرسلي الإيصال')}
       </button>
+      <PayTerms />
       {err && <p className="ja-err" role="alert">{err}</p>}
     </form>
   );

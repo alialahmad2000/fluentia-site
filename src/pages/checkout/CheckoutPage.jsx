@@ -10,13 +10,16 @@ import {
 import { putSigned } from '../apply/api';
 import CheckoutMark from './CheckoutMark';
 import PriorityForm from './PriorityForm';
+import PayTerms from '../../components/PayTerms';
 import '../apply/apply.css';
 import './checkout.css';
 
 /**
- * /checkout/<asas|tamayuz|private|intensive> — one screen: package, price (from the server), phone, consent, pay.
+ * /checkout/<asas|tamayuz|private|intensive> — one screen: package, price (from the server), phone, pay.
  * Only the phone is asked before paying. The payment form (Apple Pay, mada, Visa, Mastercard) appears as soon as the
- * phone is valid and the renewal box is ticked. Paid is decided on the server (welcome page), never here.
+ * phone is valid. Paid is decided on the server (welcome page), never here.
+ * Phase H (2026-12-10): no consent checkbox. One small-print line under the pay area (PayTerms) says paying = agreeing to the
+ * terms + policies, no refunds, and (monthly) the automatic monthly renewal. Monthly packages always save the card (server side).
  * Flat: ja-* tokens + dc-* classes.
  * 2026-12-10 top tiers (elite, full-fluency): a one-time tier (server flag prices[slug].one_time) has no renewal consent and never
  * saves the card; a tier with prices[slug].transfer also offers «تحويل بنكي» (bank details from the config → receipt upload →
@@ -24,7 +27,6 @@ import './checkout.css';
  */
 const ERR = {
   bad_phone: 'اكتب رقم جوال سعودي صحيح، مثل 0501234567.',
-  consent_required: 'لازم توافق على التجديد التلقائي عشان تكمّل.',
   too_many: 'حاولت أكثر من مرة. انتظر دقائق وجرّب من جديد.',
   already_paid: 'هذا الرقم دافع لهذه الباقة قبل. راسلنا على واتساب وننهيها لك.',
   card_unavailable: 'الدفع بالبطاقة غير متاح الحين. راسلنا على واتساب ونرتبها لك.',
@@ -71,7 +73,6 @@ function TestGate() {
 function CheckoutScreen({ slug, meta, testKey, testPrice }) {
   const [cfg, setCfg] = useState(() => cachedCheckoutConfig());
   const [phone, setPhone] = useState('');
-  const [consent, setConsent] = useState(false);
   const [hp, setHp] = useState('');
   const [co, setCo] = useState(null); // the started checkout (server answer)
   const [method, setMethod] = useState('card'); // card | transfer (transfer only for a tier the server allows)
@@ -93,7 +94,6 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
   const gross = price ? price.gross_halalas : null;
   const seat = cfg && cfg.scarcity && cfg.scarcity[slug];
   const label = (price && price.label_ar) || meta.label;
-  const consentText = (cfg && cfg.consent_text) || 'أوافق على تجديد الاشتراك تلقائياً كل شهر، وأقدر ألغيه في أي وقت.';
   const oneTime = !testKey && isOneTime(slug, price);
   const canTransfer = !testKey && !!(price && price.transfer);
   const bank = (cfg && cfg.bank) || null;
@@ -118,7 +118,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
   }, [gross, slug, label]);
 
   const phoneOk = saudiPhone(phone);
-  const ready = !!phoneOk && (consent || oneTime) && gross != null && !!cfg && cfg.ready !== false && !sold;
+  const ready = !!phoneOk && gross != null && !!cfg && cfg.ready !== false && !sold;
 
   // one-time tier: never save the card (the server says so too: start → save_card:false)
   const keepCard = !oneTime && !(co && co.save_card === false);
@@ -132,7 +132,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
     setCo(r);
   }, [slug, hp, testKey, oneTime]);
 
-  // The payment form opens by itself once phone + consent are both there (one tap fewer).
+  // The payment form opens by itself once the phone is valid (one tap fewer).
   useEffect(() => {
     if (!ready || co || busy || err) return undefined;
     if (startedFor.current === phoneOk) return undefined;
@@ -162,7 +162,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
         metadata: { guest_checkout_id: co.checkout_id, purpose: 'package' },
         credit_card: { save_card: keepCard },
         apple_pay: { country: 'SA', label: 'Fluentia Academy', validate_merchant_url: 'https://api.moyasar.com/v1/applepay/initiate',
-          // Apple Pay card saving (Moyasar docs: apple_pay.save_card; tokenization is enabled on the live account, proven on the 1 SAR test). Consent is required before paying.
+          // Apple Pay card saving (Moyasar docs: apple_pay.save_card; tokenization is enabled on the live account, proven on the 1 SAR test). Paying = agreeing (PayTerms line).
           save_card: keepCard },
       });
     }).catch(() => { if (!cancelled) setErr('تعذّر تحميل نموذج الدفع. تأكد من اتصالك وحدّث الصفحة.'); });
@@ -174,9 +174,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
 
   const wa = useMemo(() => `https://wa.me/${WA}?text=${encodeURIComponent(`مرحباً، واجهت مشكلة في الدفع لباقة ${label}`)}`, [label]);
   const locked = !!co || busy;
-  const waitText = !phoneOk
-    ? (oneTime ? 'اكتب رقم جوالك، ويظهر لك الدفع.' : 'اكتب رقم جوالك وفعّل الموافقة، ويظهر لك الدفع.')
-    : !consent && !oneTime ? 'فعّل الموافقة على التجديد عشان يظهر الدفع.' : err ? 'صحّح الخطأ وجرّب.' : 'لحظات…';
+  const waitText = !phoneOk ? 'اكتب رقم جوالك، ويظهر لك الدفع.' : err ? 'صحّح الخطأ وجرّب.' : 'لحظات…';
 
   return (
     <div className="ja dc" dir="rtl" lang="ar" data-route-chunk="CheckoutPage">
@@ -243,18 +241,6 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
             </div>
             <p className="dc-note" id="dc-phone-note">عليه نوصلك ونرسل لك تفاصيل مقعدك.</p>
 
-            {oneTime ? (
-              <p className="dc-once">دفعة وحدة بدون تجديد تلقائي، وما نحفظ بطاقتك.</p>
-            ) : (
-              <label className="dc-consent" htmlFor="dc-consent">
-                <input id="dc-consent" type="checkbox" checked={consent} disabled={locked} onChange={(e) => setConsent(e.target.checked)} required />
-                <span>
-                  {consentText}{' '}
-                  <a href="/subscription-policy" target="_blank" rel="noopener noreferrer">سياسة الاشتراك</a>
-                </span>
-              </label>
-            )}
-
             <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)}
               style={{ position: 'absolute', insetInlineStart: '-9999px', width: 1, height: 1, opacity: 0 }} />
 
@@ -279,6 +265,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
                 <p className="dc-wait">{waitText}</p>
               )}
             </div>
+            <PayTerms monthly={!oneTime} />
             {canTransfer && !co && <p className="dc-note dc-center">تقدر تدفع بالبطاقة أو بتحويل بنكي.</p>}
           </form>
           </>
