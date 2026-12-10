@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CHECKOUT_PACKAGES, cachedCheckoutConfig, checkoutPath, fetchCheckoutConfig, sarFromHalalas } from '../../lib/siteCheckout';
+import { CHECKOUT_PACKAGES, cachedCheckoutConfig, checkoutPath, fetchCheckoutConfig, priceUnit, sarFromHalalas, soldOut } from '../../lib/siteCheckout';
 import './checkout.css';
 
 /**
@@ -19,6 +19,7 @@ export function useCheckoutConfig() {
 }
 
 export const BUY_LABEL = 'احجز مقعدك الحين';
+export const SOLD_LABEL = 'المقعد محجوز';
 
 export default function BuyButton({ slug, price = false, className = '', src }) {
   const cfg = useCheckoutConfig();
@@ -27,11 +28,17 @@ export default function BuyButton({ slug, price = false, className = '', src }) 
   const p = cfg && cfg.prices && cfg.prices[slug];
   const seat = cfg && cfg.scarcity && cfg.scarcity[slug];
   const href = src ? `${checkoutPath(slug)}?src=${encodeURIComponent(src)}` : checkoutPath(slug);
+  // a top tier with seats 0: the checkout page itself shows «المقعد محجوز» + «احجز أولويتك للفترة الجاية»
+  const sold = soldOut(slug, cfg);
   return (
     <div className={`dcb ${className}`.trim()} data-pkg={slug}>
-      {price && p ? <p className="dcb-price"><b dir="ltr">{sarFromHalalas(p.gross_halalas)}</b> ر.س / شهرياً</p> : null}
-      <a className="dcb-btn" href={href} data-cta={`buy_${slug}`}>{BUY_LABEL}<span className="dcb-sr"> — {(p && p.label_ar) || meta.label}</span></a>
-      {seat && seat.show && seat.text_ar ? <p className="dcb-seat">{seat.text_ar}</p> : null}
+      {price && p ? <p className="dcb-price"><b dir="ltr">{sarFromHalalas(p.gross_halalas)}</b> {priceUnit(slug, p)}</p> : null}
+      {sold ? (
+        <a className="dcb-btn dcb-btn--sold" href={href} data-cta={`priority_${slug}`}>{SOLD_LABEL}<span className="dcb-sr"> — {(p && p.label_ar) || meta.label}، احجز أولويتك للفترة الجاية</span></a>
+      ) : (
+        <a className="dcb-btn" href={href} data-cta={`buy_${slug}`}>{BUY_LABEL}<span className="dcb-sr"> — {(p && p.label_ar) || meta.label}</span></a>
+      )}
+      {sold ? <p className="dcb-seat">احجز أولويتك للفترة الجاية</p> : seat && seat.show && seat.text_ar ? <p className="dcb-seat">{seat.text_ar}</p> : null}
     </div>
   );
 }

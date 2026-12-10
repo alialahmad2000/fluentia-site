@@ -26,6 +26,43 @@ export const CHECKOUT_PACKAGES = {
     kind: 'private', label: 'التدريب الفردي المكثّف',
     lines: ['12 حصة فردية شهرياً مع مدربك', '8 جلسات ممارسة مع مرشد أكاديمي', 'منهج لمجالك وأسرع تقدّم ممكن'],
   },
+  // 2026-12-10 top tiers: shown, never advertised (private price rows, not in billing_public_prices). One seat each; the
+  // server owns price, seats, one_time/months and the bank-transfer option (config prices[slug].top/one_time/transfer).
+  elite: {
+    kind: 'private', label: 'برنامج النخبة', top: true,
+    lines: [
+      'حصة فردية كل يوم، 5 أيام في الأسبوع، وعلى وقتك حتى في الويكند',
+      'علي الأحمد، مؤسس طلاقة، يصمم خطتك ويتابعك بنفسه كل يوم',
+      'منهج مفصّل على شغلك أنت: اجتماعاتك، عروضك، إيميلاتك، مقابلاتك',
+      'تقرير تقدّم كل أسبوع، ورد على الواتساب في نفس اليوم',
+    ],
+  },
+  'full-fluency': {
+    kind: 'private', label: 'الطلاقة الكاملة', top: true, oneTime: true, compareWith: 'elite',
+    lines: [
+      'كل ما في برنامج النخبة لمدة 3 شهور',
+      'نحدد معك هدف واضح من أول يوم: اجتماعاتك بالإنجليزي، أو مقابلتك، أو ابتعاثك',
+      'إذا ما وصلت لهدفك خلال 3 شهور، نكمل معك الشهر الرابع مجاناً',
+    ],
+  },
+};
+
+/** One-time tier? Server flag first (config prices[slug].one_time), the label map as the fallback before it answers. */
+export const isOneTime = (slug, price) => (price && typeof price.one_time === 'boolean' ? price.one_time : !!(CHECKOUT_PACKAGES[slug] || {}).oneTime);
+
+/** «ر.س / شهرياً», or for a one-time tier «ر.س · دفعة وحدة لـ 3 شهور» (months from the server). */
+export function priceUnit(slug, price) {
+  if (!isOneTime(slug, price)) return 'ر.س / شهرياً';
+  const m = Number(price && price.months) || 0;
+  return m > 1 ? `ر.س · دفعة وحدة لـ ${m} شهور` : 'ر.س · دفعة وحدة';
+}
+
+/** A top tier with no seat left (admin set seats to 0): the button becomes «المقعد محجوز» + the priority form. */
+export const soldOut = (slug, cfg) => {
+  const m = CHECKOUT_PACKAGES[slug];
+  const p = cfg && cfg.prices && cfg.prices[slug];
+  const seat = cfg && cfg.scarcity && cfg.scarcity[slug];
+  return !!((p && p.top) || (m && m.top)) && !!seat && Number(seat.seats) === 0;
 };
 export const CHECKOUT_SLUGS = Object.keys(CHECKOUT_PACKAGES);
 export const checkoutPath = (slug) => `/checkout/${slug}`;

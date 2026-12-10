@@ -4,10 +4,12 @@ import Seo from '../../components/Seo';
 import { Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { fireTikTokInitiateCheckout } from '../../lib/tiktokPixel';
 import {
-  CHECKOUT_PACKAGES, cachedCheckoutConfig, checkoutCall, checkoutSrc, fetchCheckoutConfig, loadMoyasar,
-  saudiPhone, sarFromHalalas,
+  CHECKOUT_PACKAGES, cachedCheckoutConfig, checkoutCall, checkoutSrc, fetchCheckoutConfig, isOneTime, loadMoyasar,
+  priceUnit, saudiPhone, sarFromHalalas, soldOut,
 } from '../../lib/siteCheckout';
+import { putSigned } from '../apply/api';
 import CheckoutMark from './CheckoutMark';
+import PriorityForm from './PriorityForm';
 import '../apply/apply.css';
 import './checkout.css';
 
@@ -16,6 +18,9 @@ import './checkout.css';
  * Only the phone is asked before paying. The payment form (Apple Pay, mada, Visa, Mastercard) appears as soon as the
  * phone is valid and the renewal box is ticked. Paid is decided on the server (welcome page), never here.
  * Flat: ja-* tokens + dc-* classes.
+ * 2026-12-10 top tiers (elite, full-fluency): a one-time tier (server flag prices[slug].one_time) has no renewal consent and never
+ * saves the card; a tier with prices[slug].transfer also offers «تحويل بنكي» (bank details from the config → receipt upload →
+ * pending until an admin confirms). Seats 0 (or `start` → sold_out) → «المقعد محجوز» + the priority form.
  */
 const ERR = {
   bad_phone: 'اكتب رقم جوال سعودي صحيح، مثل 0501234567.',
@@ -24,8 +29,14 @@ const ERR = {
   already_paid: 'هذا الرقم دافع لهذه الباقة قبل. راسلنا على واتساب وننهيها لك.',
   card_unavailable: 'الدفع بالبطاقة غير متاح الحين. راسلنا على واتساب ونرتبها لك.',
   network: 'الاتصال انقطع. تأكد من النت وجرّب مرة ثانية.',
+  bad_file: 'ارفع صورة الإيصال أو ملف PDF، حتى 10 ميغا.',
+  not_open: 'هالطلب ما عاد مفتوح. حدّث الصفحة وابدأ من جديد.',
+  not_uploaded: 'ما اكتمل رفع الإيصال. جرّب مرة ثانية.',
+  upload_unavailable: 'ما قدرنا نجهّز رفع الإيصال. جرّب بعد شوي أو راسلنا على واتساب.',
 };
 const WA = '966558669974';
+const RECEIPT_MAX = 10 * 1024 * 1024;
+const RECEIPT_MIME = /^(image\/(jpeg|jpg|png|webp|heic|heif)|application\/pdf)$/;
 
 export default function CheckoutPage() {
   const { pkg } = useParams();
@@ -63,6 +74,8 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
   const [consent, setConsent] = useState(false);
   const [hp, setHp] = useState('');
   const [co, setCo] = useState(null); // the started checkout (server answer)
+  const [method, setMethod] = useState('card'); // card | transfer (transfer only for a tier the server allows)
+  const [gone, setGone] = useState(false); // start answered sold_out
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [failed, setFailed] = useState(() => (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('failed') === '1'));
@@ -81,6 +94,21 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
   const seat = cfg && cfg.scarcity && cfg.scarcity[slug];
   const label = (price && price.label_ar) || meta.label;
   const consentText = (cfg && cfg.consent_text) || 'أوافق على تجديد الاشتراك تلقائياً كل شهر، وأقدر ألغيه في أي وقت.';
+  const oneTime = !testKey && isOneTime(slug, price);
+  const canTransfer = !testKey && !!(price && price.transfer);
+  const bank = (cfg && cfg.bank) || null;
+  const top = !testKey && !!((price && price.top) || meta.top);
+  const sold = !testKey && (gone || soldOut(slug, cfg));
+  // «تدفع مرة وحدة وتوفر …»: both prices from the server, never a number in the code
+  const saving = useMemo(() => {
+    if (!meta.compareWith || !price || !cfg || !cfg.prices) return 0;
+    const base = cfg.prices[meta.compareWith];
+    const months = Number(price.months) || 0;
+    if (!base || !base.gross_halalas || months < 2) return 0;
+    const d = base.gross_halalas * months - price.gross_halalas;
+    return d > 0 ? d : 0;
+  }, [meta.compareWith, price, cfg]);
+  const compareLabel = (meta.compareWith && cfg && cfg.prices && cfg.prices[meta.compareWith] && cfg.prices[meta.compareWith].label_ar) || '';
 
   // InitiateCheckout once per page open, as soon as the server price is known.
   useEffect(() => {
@@ -90,15 +118,19 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
   }, [gross, slug, label]);
 
   const phoneOk = saudiPhone(phone);
-  const ready = !!phoneOk && consent && gross != null && !!cfg && cfg.ready !== false;
+  const ready = !!phoneOk && (consent || oneTime) && gross != null && !!cfg && cfg.ready !== false && !sold;
+
+  // one-time tier: never save the card (the server says so too: start → save_card:false)
+  const keepCard = !oneTime && !(co && co.save_card === false);
 
   const start = useCallback(async (ph) => {
     setBusy(true); setErr('');
-    const r = await checkoutCall({ action: 'start', package: slug, phone: ph, consent: true, hp, src: checkoutSrc({ page: `checkout_${slug}` }), ...(testKey ? { test_key: testKey } : {}) });
+    const r = await checkoutCall({ action: 'start', package: slug, phone: ph, consent: !oneTime, hp, src: checkoutSrc({ page: `checkout_${slug}` }), ...(testKey ? { test_key: testKey } : {}) });
     setBusy(false);
+    if (r && r.error === 'sold_out') { setGone(true); return; }
     if (!r || !r.ok) { setErr(ERR[r && r.error] || 'ما قدرنا نبدأ الدفع. جرّب مرة ثانية أو راسلنا على واتساب.'); return; }
     setCo(r);
-  }, [slug, hp, testKey]);
+  }, [slug, hp, testKey, oneTime]);
 
   // The payment form opens by itself once phone + consent are both there (one tap fewer).
   useEffect(() => {
@@ -109,7 +141,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
   }, [ready, phoneOk, co, busy, err, start]);
 
   useEffect(() => {
-    if (!co || !holder.current) return undefined;
+    if (!co || method !== 'card' || !holder.current) return undefined;
     let cancelled = false;
     const el = holder.current;
     loadMoyasar().then((Moyasar) => {
@@ -128,24 +160,28 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
         methods: ['creditcard', 'applepay'],
         supported_networks: ['mada', 'visa', 'mastercard'],
         metadata: { guest_checkout_id: co.checkout_id, purpose: 'package' },
-        credit_card: { save_card: true },
+        credit_card: { save_card: keepCard },
         apple_pay: { country: 'SA', label: 'Fluentia Academy', validate_merchant_url: 'https://api.moyasar.com/v1/applepay/initiate',
           // Apple Pay card saving (Moyasar docs: apple_pay.save_card; tokenization is enabled on the live account, proven on the 1 SAR test). Consent is required before paying.
-          save_card: true },
+          save_card: keepCard },
       });
     }).catch(() => { if (!cancelled) setErr('تعذّر تحميل نموذج الدفع. تأكد من اتصالك وحدّث الصفحة.'); });
     return () => { cancelled = true; el.innerHTML = ''; };
-  }, [co, slug, label, testKey]);
+  }, [co, slug, label, testKey, method, keepCard]);
 
-  const edit = () => { setCo(null); startedFor.current = ''; setErr(''); setFailed(false); };
+  const edit = () => { setCo(null); startedFor.current = ''; setErr(''); setFailed(false); setMethod('card'); };
   const retry = () => { setFailed(false); setErr(''); startedFor.current = ''; setCo(null); };
 
   const wa = useMemo(() => `https://wa.me/${WA}?text=${encodeURIComponent(`مرحباً، واجهت مشكلة في الدفع لباقة ${label}`)}`, [label]);
   const locked = !!co || busy;
+  const waitText = !phoneOk
+    ? (oneTime ? 'اكتب رقم جوالك، ويظهر لك الدفع.' : 'اكتب رقم جوالك وفعّل الموافقة، ويظهر لك الدفع.')
+    : !consent && !oneTime ? 'فعّل الموافقة على التجديد عشان يظهر الدفع.' : err ? 'صحّح الخطأ وجرّب.' : 'لحظات…';
 
   return (
     <div className="ja dc" dir="rtl" lang="ar" data-route-chunk="CheckoutPage">
-      {slug === 'test' ? (
+      {slug === 'test' || top ? (
+        // the hidden test page, and the top tiers (their link preview lives on /elite, not on the checkout)
         <Helmet>
           <title>{`احجز مقعدك في ${label} | أكاديمية طلاقة`}</title>
           <meta name="robots" content="noindex, nofollow" />
@@ -162,18 +198,19 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
       </header>
 
       <main className="dc-main" id="main">
-        <section className="dc-card" aria-labelledby="dc-h1">
-          <p className="dc-kicker">احجز مقعدك</p>
+        <section className={`dc-card${top ? ' dc-card--top' : ''}`} aria-labelledby="dc-h1">
+          <p className="dc-kicker">{sold ? 'المقعد محجوز' : 'احجز مقعدك'}</p>
           <h1 className="dc-h1" id="dc-h1">{label}</h1>
           <ul className="dc-lines">
             {meta.lines.map((l) => <li key={l}>{l}</li>)}
+            {saving > 0 && <li>{`تدفع مرة وحدة وتوفر ${sarFromHalalas(saving)} ريال مقارنة ب${compareLabel || 'النخبة'} ${Number(price.months)} شهور`}</li>}
           </ul>
 
           <div className="dc-price" aria-live="polite">
             {gross != null ? (
               <>
                 <span className="dc-price-n" dir="ltr" data-testid="dc-price">{sarFromHalalas(gross)}</span>
-                <span className="dc-price-u">ر.س / شهرياً</span>
+                <span className="dc-price-u">{testKey ? 'ر.س / شهرياً' : priceUnit(slug, price)}</span>
               </>
             ) : cfg === false ? (
               <span className="dc-price-u">تعذّر تحميل السعر. حدّث الصفحة.</span>
@@ -181,11 +218,15 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
               <span className="dc-skel" aria-busy="true" aria-label="جاري تحميل السعر" />
             )}
           </div>
-          {seat && seat.show && seat.text_ar ? <p className="dc-seat">{seat.text_ar}</p> : null}
+          {sold ? <p className="dc-seat">المقعد محجوز هالفترة</p> : seat && seat.show && seat.text_ar ? <p className="dc-seat">{seat.text_ar}</p> : null}
 
+          {sold ? (
+            <PriorityForm slug={slug} label={label} src={`checkout_${slug}_soldout`} />
+          ) : (
+          <>
           {failed && (
             <div className="dc-warn" role="alert">
-              <p>ما تمت عملية الدفع، وما انسحب منك أي مبلغ. جرّب مرة ثانية أو بطاقة ثانية.</p>
+              <p>ما تمت عملية الدفع، وما انسحب منك أي مبلغ. جرّب مرة ثانية أو بطاقة ثانية، أو اختر التحويل البنكي إذا كان متاح.</p>
               <button type="button" className="ja-btn ja-btn--small" onClick={retry}>جرّب مرة ثانية</button>
             </div>
           )}
@@ -202,13 +243,17 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
             </div>
             <p className="dc-note" id="dc-phone-note">عليه نوصلك ونرسل لك تفاصيل مقعدك.</p>
 
-            <label className="dc-consent" htmlFor="dc-consent">
-              <input id="dc-consent" type="checkbox" checked={consent} disabled={locked} onChange={(e) => setConsent(e.target.checked)} required />
-              <span>
-                {consentText}{' '}
-                <a href="/subscription-policy" target="_blank" rel="noopener noreferrer">سياسة الاشتراك</a>
-              </span>
-            </label>
+            {oneTime ? (
+              <p className="dc-once">دفعة وحدة بدون تجديد تلقائي، وما نحفظ بطاقتك.</p>
+            ) : (
+              <label className="dc-consent" htmlFor="dc-consent">
+                <input id="dc-consent" type="checkbox" checked={consent} disabled={locked} onChange={(e) => setConsent(e.target.checked)} required />
+                <span>
+                  {consentText}{' '}
+                  <a href="/subscription-policy" target="_blank" rel="noopener noreferrer">سياسة الاشتراك</a>
+                </span>
+              </label>
+            )}
 
             <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)}
               style={{ position: 'absolute', insetInlineStart: '-9999px', width: 1, height: 1, opacity: 0 }} />
@@ -216,21 +261,127 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
             {err && <p className="ja-err" role="alert">{err}</p>}
             {cfg && cfg.ready === false && !err && <p className="ja-err" role="alert">{ERR.card_unavailable}</p>}
 
+            {co && canTransfer && (
+              <div className="dc-methods" role="radiogroup" aria-label="طريقة الدفع">
+                <button type="button" role="radio" aria-checked={method === 'card'} className="dc-method" onClick={() => { setMethod('card'); setErr(''); }}>مدى أو Apple Pay أو بطاقة</button>
+                <button type="button" role="radio" aria-checked={method === 'transfer'} className="dc-method" onClick={() => { setMethod('transfer'); setErr(''); }}>تحويل بنكي</button>
+              </div>
+            )}
+
             <div className="dc-pay" aria-live="polite">
-              {co ? (
+              {co && method === 'transfer' ? (
+                <TransferPanel co={co} bank={bank} gross={gross} label={label} />
+              ) : co ? (
                 <div ref={holder} className="dc-moyasar" dir="ltr" lang="ar" data-testid="moyasar-holder" />
               ) : busy ? (
                 <p className="dc-wait">نجهّز الدفع…</p>
               ) : (
-                <p className="dc-wait">{!phoneOk ? 'اكتب رقم جوالك وفعّل الموافقة، ويظهر لك الدفع.' : !consent ? 'فعّل الموافقة على التجديد عشان يظهر الدفع.' : err ? 'صحّح الخطأ وجرّب.' : 'لحظات…'}</p>
+                <p className="dc-wait">{waitText}</p>
               )}
             </div>
+            {canTransfer && !co && <p className="dc-note dc-center">تقدر تدفع بالبطاقة أو بتحويل بنكي.</p>}
           </form>
+          </>
+          )}
 
-          <p className="dc-trust">اشتراك شهري بدون التزام · مدربين سعوديين يشرحون بالعربي · تقرير بعد كل حصة</p>
-          <p className="dc-secure">الدفع بمدى أو Apple Pay أو فيزا أو ماستركارد عبر صفحة مُيسّر الآمنة. بيانات بطاقتك ما تمر علينا.</p>
+          <p className="dc-trust">{oneTime
+            ? 'دفعة وحدة تغطي البرنامج كامل · بدون تجديد تلقائي · علي يتابعك بنفسه'
+            : top ? 'اشتراك شهري بدون التزام · علي يتابعك بنفسه كل يوم'
+              : 'اشتراك شهري بدون التزام · مدربين سعوديين يشرحون بالعربي · تقرير بعد كل حصة'}</p>
+          {!sold && <p className="dc-secure">الدفع بمدى أو Apple Pay أو فيزا أو ماستركارد عبر صفحة مُيسّر الآمنة. بيانات بطاقتك ما تمر علينا.</p>}
         </section>
       </main>
+    </div>
+  );
+}
+
+/**
+ * «تحويل بنكي» (a tier with prices[slug].transfer): the bank details from the config, then the receipt →
+ * transfer_url (signed upload) → PUT → transfer_done. Pending until an admin confirms the money arrived; nothing is "paid" here.
+ */
+function TransferPanel({ co, bank, gross, label }) {
+  const [file, setFile] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const [sent, setSent] = useState(false);
+  const pick = (f) => {
+    setErr('');
+    if (!f) { setFile(null); return; }
+    if (!RECEIPT_MIME.test((f.type || '').toLowerCase())) { setErr('ارفع صورة الإيصال أو ملف PDF.'); return; }
+    if (f.size > RECEIPT_MAX) { setErr('الملف أكبر من 10 ميغا. لقطة الشاشة تكفي.'); return; }
+    setFile(f);
+  };
+  const send = async () => {
+    if (!file || busy) { if (!file) setErr('ارفع صورة إيصال التحويل.'); return; }
+    setBusy(true); setErr('');
+    try {
+      const mime = (file.type || '').toLowerCase();
+      const u = await checkoutCall({ action: 'transfer_url', checkout_id: co.checkout_id, mime, size: file.size });
+      if (!u || !u.ok || !u.upload_url) { setErr(ERR[u && u.error] || ERR.upload_unavailable); return; }
+      const ok = await putSigned(u.upload_url, file, mime);
+      if (!ok) { setErr('ما اكتمل رفع الملف. تأكد من الاتصال وجرّب مرة ثانية.'); return; }
+      const d = await checkoutCall({ action: 'transfer_done', checkout_id: co.checkout_id, path: u.path });
+      if (!d || !d.ok) { setErr(ERR[d && d.error] || 'رفعنا الإيصال لكن ما تأكد الاستلام. راسلنا على واتساب ونرتبها.'); return; }
+      setSent(true);
+    } finally {
+      setBusy(false);
+    }
+  };
+  if (sent) {
+    return (
+      <div className="dc-sent" role="status">
+        <p className="dc-ok"><span aria-hidden="true">✓</span> وصلنا الإيصال</p>
+        <p className="dc-next">بنتأكد من وصول التحويل ونتواصل معك على واتساب خلال ساعات. علي بيتواصل معك بنفسه عشان نبني خطتك.</p>
+        <p className="dc-note">مقعدك في {label} محجوز لك لين نأكد التحويل.</p>
+      </div>
+    );
+  }
+  const bk = bank || {};
+  return (
+    <div className="dc-xfer">
+      <p className="dc-label">حوّل المبلغ على هذا الحساب، وبعدها ارفع الإيصال</p>
+      {(bk.iban || bk.account_name) ? (
+        <div className="ja-bank">
+          {bk.account_name && <CopyRow label="اسم الحساب" value={bk.account_name} ltr={false} />}
+          {bk.bank_name && <CopyRow label="البنك" value={bk.bank_name} ltr={false} />}
+          {bk.iban && <CopyRow label="الآيبان" value={bk.iban} />}
+          {gross != null && <CopyRow label="المبلغ (ريال)" value={String(gross / 100)} />}
+        </div>
+      ) : (
+        <p className="dc-note">بيانات التحويل ما وصلت. حدّث الصفحة، أو راسلنا على واتساب ونرسلها لك.</p>
+      )}
+      {bk.note_ar ? <p className="dc-note">{bk.note_ar}</p> : null}
+      <label className={`jm-file dc-file${file ? ' is-set' : ''}`}>
+        <input type="file" accept="image/*,application/pdf" className="ja-sr" onChange={(e) => pick(e.target.files && e.target.files[0])} disabled={busy} />
+        <span>{file ? file.name : 'اختر صورة الإيصال أو PDF'}</span>
+        <span className="jm-file-btn">{file ? 'تغيير' : 'اختيار'}</span>
+      </label>
+      <p className="dc-note">صورة أو PDF، حتى 10 ميغا. لقطة شاشة من تطبيق البنك تكفي.</p>
+      {err && <p className="ja-err" role="alert">{err}</p>}
+      <button type="button" className="ja-btn ja-btn--primary ja-btn--big dc-submit" disabled={busy} onClick={send}>{busy ? 'نرسل الإيصال…' : 'أرسل الإيصال'}</button>
+    </div>
+  );
+}
+
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch { /* old browsers */ }
+  try {
+    const el = document.createElement('textarea');
+    el.value = t; el.setAttribute('readonly', ''); el.style.position = 'absolute'; el.style.insetInlineStart = '-9999px';
+    document.body.appendChild(el); el.select(); const ok = document.execCommand('copy'); document.body.removeChild(el); return ok;
+  } catch { return false; }
+}
+
+function CopyRow({ label, value, ltr = true }) {
+  const [done, setDone] = useState(false);
+  return (
+    <div className="ja-copy">
+      <span className="ja-copy-label">{label}</span>
+      <span className="ja-copy-value" dir={ltr ? 'ltr' : undefined}>{value}</span>
+      <button type="button" className="ja-btn ja-btn--small" aria-label={`نسخ ${label}`}
+        onClick={async () => { if (await copyText(value)) { setDone(true); setTimeout(() => setDone(false), 1800); } }}>
+        {done ? 'تم النسخ' : 'نسخ'}
+      </button>
     </div>
   );
 }

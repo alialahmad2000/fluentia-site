@@ -38,6 +38,28 @@
 .dc-trust { margin: 20px 0 0; text-align: center; font-size: 14.5px; color: var(--ja-sky-soft); }
 .dc-secure { margin: 8px 0 0; text-align: center; font-size: 13.5px; color: var(--ja-muted); }
 
+/* top tiers (elite, full-fluency): same flat card, a thin solid accent rule on top; one-time note; card | transfer switch */
+.dc-card--top { border-block-start: 3px solid var(--ja-cta); }
+.dc-once { margin: 16px 0 0; padding: 12px 14px; border: 1px solid var(--ja-line-strong); border-radius: 12px; background: var(--ja-bg); font-size: 15.5px; line-height: 1.6; color: var(--ja-text); }
+.dc-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+.dc-method { min-height: 48px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--ja-line-strong); background: var(--ja-bg); color: var(--ja-text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.dc-method[aria-checked="true"] { background: var(--ja-cta); border-color: var(--ja-cta); color: var(--ja-cta-ink); font-weight: 700; }
+.dc-method:focus-visible { outline: 2px solid var(--ja-sky); outline-offset: 3px; }
+.dc-xfer { display: grid; gap: 12px; }
+.dc-xfer .dc-label { margin: 0; }
+.dc-xfer .dc-note { margin: 0; }
+.dc-xfer .dc-submit { margin-top: 4px; }
+.dc-sent { padding: 16px 14px; border: 1px solid var(--ja-line-strong); border-radius: 12px; background: var(--ja-bg); }
+.dc-sent .dc-next { margin-bottom: 6px; }
+
+/* «احجز أولويتك للفترة الجاية» (PriorityForm.jsx) */
+.dcp { position: relative; margin-top: 18px; padding: 16px 14px; border: 1px solid var(--ja-line-strong); border-radius: 12px; background: var(--ja-bg); display: grid; gap: 4px; }
+.dcp .dc-label { margin: 10px 0 4px; }
+.dcp-h { margin: 0; font-family: "Kufam", "Tajawal", sans-serif; font-weight: 800; font-size: 20px; line-height: 1.4; color: var(--ja-text); }
+.dcp-p { margin: 2px 0 0; font-size: 15.5px; line-height: 1.7; color: var(--ja-sky-soft); }
+.dcp .dc-submit { margin-top: 14px; }
+.dcp--done .dcp-h { color: var(--ja-cta); }
+
 /* welcome */
 .dc-ok { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 4px 14px; border-radius: 999px; background: var(--ja-raise); border: 1px solid var(--ja-line-strong); color: var(--ja-cta); font-weight: 700; font-size: 15px; }
 .dc-fields { display: grid; gap: 4px; margin-top: 8px; }
@@ -56,6 +78,7 @@
 .dcb-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 20px; border-radius: 12px; border: 1px solid #ffb547; background: #ffb547; color: #060914; font: inherit; font-size: 17px; font-weight: 700; text-decoration: none; text-align: center; }
 .dcb-btn:hover { background: #ffc46e; border-color: #ffc46e; }
 .dcb-btn:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
+.dcb-btn--sold, .dcb-btn--sold:hover { background: transparent; border-color: currentColor; color: inherit; }
 .dcb-seat { margin: 0; text-align: center; font-size: 14px; color: inherit; opacity: .85; }
 .dcb-price { margin: 0; text-align: center; font-size: 15px; color: inherit; }
 .dcb-price b { font-family: system-ui, -apple-system, sans-serif; font-size: 26px; color: #ffb547; font-weight: 800; }

@@ -57,7 +57,7 @@ export default function WelcomePage() {
     const cid = q.get('cid');
     const id = q.get('id');
     const pkg = q.get('pkg') || '';
-    const back = (pk) => `/checkout/${/^[a-z]+$/.test(pk) ? pk : 'asas'}?failed=1${pk === 'test' && /^[0-9a-f]{24,64}$/.test(q.get('k') || '') ? `&k=${q.get('k')}` : ''}`;
+    const back = (pk) => `/checkout/${/^[a-z]+(-[a-z]+)?$/.test(pk) ? pk : 'asas'}?failed=1${pk === 'test' && /^[0-9a-f]{24,64}$/.test(q.get('k') || '') ? `&k=${q.get('k')}` : ''}`;
 
     if (!ref && cid) {
       if (!id) { window.location.replace(back(pkg)); return; }
@@ -148,7 +148,7 @@ export default function WelcomePage() {
               <h1 className="dc-h1" id="dc-wh" ref={heading} tabIndex={-1}>الدفع ما اكتمل</h1>
               <p className="ja-p">ما انسحب منك أي مبلغ. تقدر ترجع وتجرّب من جديد.</p>
               <div className="dc-actions">
-                <a className="ja-btn ja-btn--primary" href={`/checkout/${state.pkg && /^[a-z]+$/.test(state.pkg) ? state.pkg : 'asas'}`}>رجوع للدفع</a>
+                <a className="ja-btn ja-btn--primary" href={`/checkout/${state.pkg && /^[a-z]+(-[a-z]+)?$/.test(state.pkg) ? state.pkg : 'asas'}`}>رجوع للدفع</a>
               </div>
             </div>
           )}
@@ -259,7 +259,9 @@ function Success({ info, heading }) {
         </>
       ) : (
         <>
-          <p className="dc-next">بنتواصل معك خلال ساعات عشان نرتب أوقات حصصك.</p>
+          {/* top tiers: the server's line («علي بيتواصل معك بنفسه خلال ساعات عشان نبني خطتك») + the one-time note */}
+          <p className="dc-next">{info.success_ar || 'بنتواصل معك خلال ساعات عشان نرتب أوقات حصصك.'}</p>
+          {info.one_time ? <p className="ja-p">دفعتك مرة وحدة وتغطي البرنامج كامل، وما فيه تجديد تلقائي.</p> : null}
           <p className="ja-p">أرسلنا لك التفاصيل على إيميلك. إذا عندك أي سؤال، راسلنا على واتساب.</p>
           <div className="dc-actions">
             <a className="ja-btn ja-btn--primary" href={waLink('مرحباً، أنا اشتركت للتو في أكاديمية طلاقة')} target="_blank" rel="noopener noreferrer">راسلنا على واتساب</a>
