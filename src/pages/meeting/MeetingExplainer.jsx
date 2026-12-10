@@ -80,7 +80,7 @@ export default function MeetingExplainer() {
               </li>
             ))}
           </ol>
-          <p className="jx-note">ما تختار الموعد بنفسك: تكتب لنا الأوقات اللي تناسبك، ويرسل لك د. علي الموعد بعد ما نراجع طلبك.</p>
+          <p className="jx-note">ما تختار الموعد بنفسك: تكتب لنا الأوقات اللي تناسبك، ويرسل لك علي الموعد بعد ما نراجع طلبك.</p>
         </section>
 
         <section aria-labelledby="jx-faq-h">

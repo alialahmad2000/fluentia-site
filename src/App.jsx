@@ -1029,7 +1029,7 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
   const renderPackageCard=(pk,idx)=>{const isH=hC===pk.id,isP=pk.pop,isPr=pk.prem;const ac=isP?C.sk:isPr?C.gd:"var(--t3)";const isStarter=pk.section==="starter";return(
     <Reveal key={pk.id} d={idx*0.08} style={{flex:isStarter?"1 1 320px":"1 1 300px",maxWidth:isStarter?"380px":"340px",minWidth:"260px",display:"flex"}}>
       <div onMouseEnter={()=>setHC(pk.id)} onMouseLeave={()=>setHC(null)} style={{width:"100%",borderRadius:"20px",overflow:"hidden",background:"var(--glass)",backdropFilter:"var(--glass-blur)",border:isP?"2px solid "+C.sk+"44":isPr?"2px solid "+C.gd+"33":"1px solid var(--glass-b)",transform:isP?"scale(1.04)":isH?"scale(1.02)":"scale(1)",transition:"all 0.4s",boxShadow:isP?"0 25px 60px rgba(56,189,248,0.06), 0 0 0 1px rgba(56,189,248,0.1)":isPr?"0 25px 60px rgba(251,191,36,0.04)":isH?"0 15px 40px var(--shadow)":"none",animation:isP?"rgbBorder 4s ease-in-out infinite":isPr?"rgbBorder 4s ease-in-out infinite 2s":"none",display:"flex",flexDirection:"column"}}>
-                {isPr&&<div style={{background:`linear-gradient(135deg,${C.gd},#d97706)`,color:"#060e1c",textAlign:"center",padding:"9px",fontSize:"0.75rem",fontWeight:800}}>💎 الأفضل إطلاقاً · VIP 💎</div>}
+        {isPr&&<div style={{background:C.gd,color:"#060e1c",textAlign:"center",padding:"9px",fontSize:"0.75rem",fontWeight:800}}>💎 الأفضل إطلاقاً · VIP 💎</div>}
         <div style={{padding:"26px 22px",flex:1,display:"flex",flexDirection:"column"}}>
           <div style={{fontSize:"0.75rem",fontWeight:700,color:ac,marginBottom:"3px"}}>{pk.sub}</div>
           <h3 style={{fontSize:"1.375rem",fontWeight:900,color:"var(--t1)",marginBottom:"4px"}}>{pk.nm}</h3>

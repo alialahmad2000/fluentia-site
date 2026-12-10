@@ -8,7 +8,7 @@ import { trackOpenAILead } from '../lib/openaiPixel';
 import BuyButton from './checkout/BuyButton';
 import TopTiers, { StudentLine } from '../components/pricing/TopTiers';
 import LegalFooter from "../components/LegalFooter";
-import { PRICES } from '../content/prices.js';
+import { PRICES, fmt } from '../content/prices.js';
 
 /* ═══════════════════════════════════════════════════════════════
    DESIGN TOKENS (shared with future main landing redesign)
@@ -628,7 +628,7 @@ export default function StartPage() {
                           value={p.id}
                           style={{ background: '#0d1a2d', color: '#f8fafc' }}
                         >
-                          {p.name} — {p.priceFrom ? 'من ' : ''}{p.price} ر.س/شهرياً
+                          {p.name} — {p.priceFrom ? 'من ' : ''}{fmt(p.price)} ر.س/شهرياً
                         </option>
                       ))}
                     </select>
@@ -1206,7 +1206,7 @@ function PackageCard({ pkg, onClick }) {
           {/* oldPrice is no longer shown (2026-09-14): no standing strikethrough discount claims. */}
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, flexWrap: 'wrap' }}>
             <span style={{ fontSize: 32, fontWeight: 900, color: T.white, fontFamily: FONTS.en }}>
-              {pkg.priceMax ? `${pkg.price}–${pkg.priceMax}` : pkg.priceFrom ? `من ${pkg.price}` : pkg.price}
+              {pkg.priceMax ? `${fmt(pkg.price)}–${fmt(pkg.priceMax)}` : pkg.priceFrom ? `من ${fmt(pkg.price)}` : fmt(pkg.price)}
             </span>
             <span style={{ fontSize: 12, color: T.muted }}>ر.س / شهرياً</span>
           </div>

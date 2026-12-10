@@ -327,7 +327,7 @@ export default function Outcome({ view, token, onView, onNew }) {
       break;
     case 'fee_pending': {
       tone = 'go';
-      title = `${hi}الخطوة الجاية: اللقاء المبدئي مع د. علي`;
+      title = `${hi}الخطوة الجاية: اللقاء المبدئي مع علي`;
       lead = `لقاء أونلاين 15 – 20 دقيقة يسمع فيه إنجليزيك ويقترح عليك الخطة. رسوم تأكيد الجدية ${money(amount)}، وتُخصم من أول شهر عند اشتراكك.`;
       body = (
         <>
