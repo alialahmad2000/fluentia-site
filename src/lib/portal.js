@@ -4,13 +4,13 @@
  *   PORTAL_LIVE = false  ->  every link is the legacy `/join?src=...` waiting-list application (nothing changes).
  *   PORTAL_LIVE = true   ->  the same links point at https://join.fluentia.academy/?src=site&cta=<where>[&pkg=...].
  *
- * It ships OFF because join.fluentia.academy does not resolve yet (Cloudflare DNS waits on Ali). To flip it (Phase 7):
+ * It shipped OFF until join.fluentia.academy resolved; it is ON since 2026-12-10. To turn it off again:
  *   either set the build env var VITE_PORTAL_LIVE=1 on the Cloudflare Pages project `fluentia-site` (Production) and redeploy,
  *   or change PORTAL_LIVE_DEFAULT below to true and push. Anything other than "1"/"true" in the env var keeps it OFF
  *   unless the default is true. The same build-time switch is read by scripts/build-guide.mjs (process.env.VITE_PORTAL_LIVE).
  *   Before flipping: `curl -I https://join.fluentia.academy` must answer 200.
  */
-const PORTAL_LIVE_DEFAULT = false;
+const PORTAL_LIVE_DEFAULT = true; // flipped ON 2026-12-10: join.fluentia.academy answers 200, cross-domain session proven. Rollback: false here, or VITE_PORTAL_LIVE=0 on the Pages project.
 
 function envFlag() {
   try {
