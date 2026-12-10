@@ -7,9 +7,11 @@ import { LEGAL, LEGAL_DATES } from '../content/legal';
 /**
  * /subscription-policy — سياسة الاشتراك والإلغاء والاسترداد.
  * Required for Moyasar activation (monthly auto-renewing card subscriptions)
- * and the Ministry of Commerce returns/refund criterion. Keep the refund
- * sentence in §5 verbatim, and keep §5's administrative refund in step with
- * /terms «إنهاء الخدمة».
+ * and the Ministry of Commerce returns/refund criterion.
+ * 2026-12-10 (top tiers Phase I): the wording matches the one line under every pay button (PayTerms, site + LMS):
+ * «المبالغ المدفوعة غير قابلة للاسترداد» + «يتجدد الاشتراك تلقائياً كل شهر بنفس المبلغ». No consent checkbox exists any
+ * more: paying is the agreement, and a monthly card payment always saves the card with Moyasar for the renewal.
+ * Keep §5's exceptions in step with /terms «إنهاء الخدمة».
  */
 export default function SubscriptionPolicy() {
   const updated = LEGAL_DATES.subscriptionUpdated;
@@ -21,23 +23,45 @@ export default function SubscriptionPolicy() {
       <Dates updated={updated} />
 
       <P>
-        هذي السياسة توضّح لك كيف يشتغل اشتراكك في {LEGAL.brandAr}: متى تدفع، كيف يتجدد، كيف تلغيه، ومتى يحق لك
-        استرداد المبلغ. هي جزء من <a href="/terms" style={LINK}>الشروط والأحكام</a>.
+        هذي السياسة توضّح لك كيف يشتغل اشتراكك في {LEGAL.brandAr}: متى تدفع، كيف يتجدد، وكيف تلغيه. هي جزء من{' '}
+        <a href="/terms" style={LINK}>الشروط والأحكام</a>، وإتمام الدفع يعني موافقتك عليها وعلى الشروط و
+        <a href="/privacy" style={LINK}>سياسة الخصوصية</a>.
       </P>
+
+      <H2>باختصار</H2>
+      <Ul>
+        <li><strong>المبالغ المدفوعة غير قابلة للاسترداد.</strong></li>
+        <li>
+          <strong>الاشتراك الشهري يتجدد تلقائياً كل شهر بنفس المبلغ</strong>، على بطاقتك المحفوظة بأمان لدى بوابة الدفع
+          مُيسر (Moyasar).
+        </li>
+        <li>
+          تقدر <strong>تلغي التجديد بأي وقت</strong> من صفحة «الاشتراك والدفع» في حسابك، أو برسالة واتساب أو بريد، ويستمر
+          وصولك لين نهاية الفترة المدفوعة.
+        </li>
+      </Ul>
 
       <H2>1. طبيعة الاشتراك</H2>
       <Ul>
         <li>الاشتراك <strong>شهري</strong>، ويُدفع <strong>مقدماً</strong> بالريال السعودي.</li>
         <li>يبدأ شهر الاشتراك من تاريخ الدفع، أو من تاريخ البداية اللي نتفق عليه معك.</li>
+        <li>
+          بعض الباقات تُدفع <strong>دفعة وحدة لمدة محددة</strong> (مثلاً 3 شهور)، وتوضّح صفحة الدفع ذلك. الدفعة الوحدة ما
+          تتجدد تلقائياً، إلا إذا ذكرت صفحة الدفع إن الاشتراك يتجدد بعدها شهرياً.
+        </li>
         <li>الأسعار المعلنة في الموقع هي المبلغ اللي تدفعه، بدون رسوم مخفية.</li>
       </Ul>
 
-      <H2>2. التجديد التلقائي</H2>
+      <H2>2. التجديد التلقائي وحفظ البطاقة</H2>
       <P>
-        يتجدد اشتراكك تلقائياً كل شهر في تاريخ التجديد، على البطاقة اللي حفظتها عند أول دفعة وبموافقتك.
-        بطاقتك تُحفظ بشكل آمن لدى بوابة الدفع مُيسر (Moyasar) بتقنية الترميز (Tokenization)؛ نحن ما نشوف
-        ولا نخزّن بيانات بطاقتك الكاملة، ونحتفظ فقط برمز الدفع وآخر 4 أرقام من البطاقة لإتمام التجديد وإصدار الإيصالات.
+        <strong>الاشتراك الشهري يتجدد تلقائياً كل شهر بنفس المبلغ</strong>، في تاريخ التجديد، لين تلغي التجديد.
       </P>
+      <P>
+        لما تدفع اشتراكاً شهرياً بالبطاقة، تُحفظ بطاقتك لدى بوابة الدفع مُيسر (Moyasar) للتجديد الشهري، وإتمام الدفع يعني
+        موافقتك على ذلك. البطاقة تُحفظ بشكل آمن بتقنية الترميز (Tokenization)؛ نحن ما نشوف ولا نخزّن بيانات بطاقتك
+        الكاملة، ونحتفظ فقط برمز الدفع وآخر 4 أرقام من البطاقة لإتمام التجديد وإصدار الإيصالات.
+      </P>
+      <P>الدفع بالتحويل البنكي، والدفعة الوحدة اللي ما يتبعها تجديد شهري، ما تُحفظ فيها بطاقة ولا تتجدد تلقائياً.</P>
 
       <H2>3. إذا تعذّر الدفع</H2>
       <P>
@@ -49,20 +73,23 @@ export default function SubscriptionPolicy() {
       <H2>4. الإلغاء</H2>
       <Ul>
         <li>
-          تقدر تلغي التجديد <strong>بأي وقت</strong> من حسابك في منصة طلاقة على الويب (app.fluentia.academy)، أو برسالة
-          على{' '}
+          تقدر تلغي التجديد <strong>بأي وقت</strong> من حسابك في منصة طلاقة على الويب: صفحة{' '}
+          <a href="https://app.fluentia.academy/student/billing" style={LINK}>«الاشتراك والدفع»</a> ثم زر «إلغاء التجديد
+          التلقائي». أو برسالة على{' '}
           <a href={LEGAL.waLink} target="_blank" rel="noopener noreferrer" style={LINK}>واتساب</a> أو{' '}
-          <a href={`mailto:${LEGAL.email}`} style={LINK}>البريد الإلكتروني</a>.
+          <a href={`mailto:${LEGAL.email}`} style={LINK}>البريد الإلكتروني</a>، ونلغيه لك.
         </li>
-        <li>الإلغاء يوقف التجديد القادم، ويستمر وصولك لين نهاية الشهر اللي دفعته.</li>
+        <li>الإلغاء يوقف التجديد القادم، ويستمر وصولك لين نهاية الفترة اللي دفعتها. وتقدر ترجّع التجديد قبل نهايتها.</li>
+        <li>الإلغاء ما يرجّع مبلغ الفترة المدفوعة.</li>
         <li>ما فيه رسوم إلغاء، ولا التزام طويل المدة.</li>
       </Ul>
 
       <H2>5. الاسترداد</H2>
       <P>
-        <strong>المبالغ المدفوعة عن شهر بدأ غير قابلة للاسترداد.</strong>
+        <strong>المبالغ المدفوعة غير قابلة للاسترداد.</strong> يشمل هذا الاشتراك الشهري والتجديد التلقائي والدفعة الوحدة
+        واللقاء المبدئي المدفوع، سواء دفعت بالبطاقة أو بالتحويل البنكي.
       </P>
-      <P>ويُستثنى من ذلك:</P>
+      <P>ويُستثنى من ذلك فقط:</P>
       <Ul>
         <li><strong>الخصم المكرر أو الخاطئ:</strong> أي مبلغ خُصم مرتين أو بسبب خطأ تقني يُعاد كاملاً إلى وسيلة الدفع نفسها.</li>
         <li>
@@ -71,8 +98,8 @@ export default function SubscriptionPolicy() {
         </li>
       </Ul>
       <P>
-        يُعاد المبلغ إلى وسيلة الدفع الأصلية نفسها. مدة وصوله تعتمد على البنك المصدر للبطاقة، وغالباً خلال مدة تصل إلى 14
-        يوم عمل من اعتماد الاسترداد.
+        في هذي الحالتين يُعاد المبلغ إلى وسيلة الدفع الأصلية نفسها. مدة وصوله تعتمد على البنك المصدر للبطاقة، وغالباً خلال
+        مدة تصل إلى 14 يوم عمل من اعتماد الاسترداد.
       </P>
 
       <H2>6. تغيير الباقة</H2>
@@ -86,7 +113,7 @@ export default function SubscriptionPolicy() {
       <H2>8. وسائل الدفع</H2>
       <P>
         نقبل الدفع بـ <strong>مدى</strong> و<strong>Visa</strong> و<strong>Mastercard</strong> و<strong>Apple Pay</strong>،
-        عبر بوابة الدفع {LEGAL.processorAr}.
+        عبر بوابة الدفع {LEGAL.processorAr}. وفي بعض صفحات الدفع يتوفر التحويل البنكي خياراً ثانياً بنفس المبلغ.
       </P>
 
       <H2>9. التواصل</H2>
@@ -106,32 +133,44 @@ export default function SubscriptionPolicy() {
       <EnglishVersion title="Subscription, Cancellation & Refund Policy — Fluentia Academy">
         <p><strong>Last updated:</strong> <time dateTime={updated.iso}>{updated.en}</time></p>
         <p>
-          This policy explains how your Fluentia Academy subscription works: when you pay, how it renews, how to cancel
-          and when you are entitled to a refund. It forms part of our <a href="/terms" style={LINK}>Terms &amp; Conditions</a>.
+          This policy explains how your Fluentia Academy subscription works: when you pay, how it renews and how to cancel.
+          It forms part of our <a href="/terms" style={LINK}>Terms &amp; Conditions</a>; completing a payment means you
+          agree to it, to the Terms and to the <a href="/privacy" style={LINK}>Privacy Policy</a>.
         </p>
+        <p><strong>In short:</strong> payments are non-refundable. Monthly subscriptions renew automatically every month
+          for the same amount, on your card saved securely with Moyasar. You can cancel renewal at any time from the
+          «Subscription &amp; payment» page in your account, or by WhatsApp or email; access continues until the end of
+          the paid period.</p>
         <p><strong>1. The subscription.</strong> Subscriptions are monthly and paid in advance in Saudi Riyals (SAR). The
-          subscription month starts on the payment date, or on the start date we agree with you. Prices shown on the site
-          are what you pay, with no hidden fees.</p>
-        <p><strong>2. Automatic renewal.</strong> Your subscription renews automatically every month on the renewal date,
-          charged to the card you saved at your first payment, with your consent. Cards
-          are stored securely by our payment gateway, Moyasar, using tokenization; we never see or store your full card
-          details — we keep only a payment token and the last 4 digits for renewals and receipts.</p>
+          subscription month starts on the payment date, or on the start date we agree with you. Some packages are paid
+          once for a fixed period (for example 3 months), as the payment page states; a one-time payment does not renew
+          unless the payment page says the subscription renews monthly afterwards. Prices shown on the site are what you
+          pay, with no hidden fees.</p>
+        <p><strong>2. Automatic renewal and card saving.</strong> Monthly subscriptions renew automatically every month
+          for the same amount on the renewal date, until you cancel. When you pay a monthly subscription by card, the
+          card is saved with our payment gateway, Moyasar, for the monthly renewal; completing the payment means you agree
+          to this. Cards are stored using tokenization; we never see or store your full card details — we keep only a
+          payment token and the last 4 digits for renewals and receipts. Bank transfers, and one-time payments that are
+          not followed by a monthly renewal, save no card and do not renew.</p>
         <p><strong>3. Failed payments.</strong> If a renewal charge fails, we retry automatically after 1 day, then 3 days,
           then 5 days, and notify you each time so you can update your card. If every retry fails, the account is paused
           until payment is completed; nothing is lost, and access returns as soon as the payment succeeds.</p>
         <p><strong>4. Cancellation.</strong> You can cancel renewal at any time from your account on the Fluentia web
-          platform (app.fluentia.academy), or by WhatsApp or email. Cancelling stops the next renewal; your access
-          continues until the end of the month you have already paid for. There are no cancellation fees and no long-term
-          commitment.</p>
-        <p><strong>5. Refunds.</strong> Amounts paid for a month that has already started are non-refundable. Exceptions:
-          (a) a duplicate charge, or a charge caused by a technical error, is refunded in full to the same payment method;
-          (b) if the academy ends a subscription administratively (see “Termination” in the Terms), the unused portion is
-          refunded pro rata. Refunds go back to the original payment method; timing depends on the card-issuing bank,
-          typically up to 14 business days after the refund is approved.</p>
+          platform (app.fluentia.academy → «Subscription &amp; payment» → «Cancel auto-renewal»), or by WhatsApp or email.
+          Cancelling stops the next renewal; your access continues until the end of the period you have already paid for,
+          and you can turn renewal back on before then. Cancelling does not refund the paid period. There are no
+          cancellation fees and no long-term commitment.</p>
+        <p><strong>5. Refunds.</strong> Payments are non-refundable. This covers monthly subscriptions, automatic
+          renewals, one-time payments and the paid intro meeting, whether paid by card or bank transfer. The only
+          exceptions: (a) a duplicate charge, or a charge caused by a technical error, is refunded in full to the same
+          payment method; (b) if the academy ends a subscription administratively (see “Termination” in the Terms), the
+          unused portion is refunded pro rata. Such refunds go back to the original payment method; timing depends on the
+          card-issuing bank, typically up to 14 business days after the refund is approved.</p>
         <p><strong>6. Changing package.</strong> Upgrades and downgrades take effect from the next renewal date.</p>
         <p><strong>7. Price changes.</strong> Any change to your package price is announced to you before your next
           renewal, and you may cancel before it applies.</p>
-        <p><strong>8. Payment methods.</strong> mada, Visa, Mastercard and Apple Pay, processed by {LEGAL.processorEn}.</p>
+        <p><strong>8. Payment methods.</strong> mada, Visa, Mastercard and Apple Pay, processed by {LEGAL.processorEn}. Some
+          payment pages also offer a bank transfer for the same amount.</p>
         <p><strong>9. Contact.</strong>{' '}
           <a href={`mailto:${LEGAL.email}`} style={LINK}>{LEGAL.email}</a> · WhatsApp {LEGAL.whatsapp} · complaints and
           suggestions: <a href="/complaints" style={LINK}>/complaints</a>.</p>

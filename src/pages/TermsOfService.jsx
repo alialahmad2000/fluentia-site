@@ -100,18 +100,24 @@ export default function TermsOfService() {
       <Ul>
         <li>
           <strong>الاشتراك شهري ويُدفع مقدماً</strong>، ويبدأ شهر الاشتراك من تاريخ الدفع أو تاريخ البداية المتفق عليه.
+          بعض الباقات تُدفع دفعة وحدة لمدة محددة تذكرها صفحة الدفع.
         </li>
         <li>الأسعار معلنة بالريال السعودي (SAR) وشاملة لكل ما يخص الباقة المختارة.</li>
         <li>
-          <strong>التجديد التلقائي:</strong> يتجدد الاشتراك تلقائياً كل شهر على البطاقة المحفوظة بموافقتك، حتى تلغي
-          التجديد.
+          <strong>التجديد التلقائي:</strong> الاشتراك الشهري يتجدد تلقائياً كل شهر بنفس المبلغ، على البطاقة اللي دفعت
+          فيها وتُحفظ بأمان لدى مُيسر، حتى تلغي التجديد. إتمام الدفع يعني موافقتك على ذلك.
+        </li>
+        <li>
+          <strong>الاسترداد:</strong> المبالغ المدفوعة غير قابلة للاسترداد، إلا في الحالتين المذكورتين في سياسة الاشتراك
+          (الخصم المكرر أو الخاطئ، والإنهاء الإداري).
         </li>
         <li>
           <strong>معالجة المدفوعات:</strong> تتم عبر بوابة الدفع {LEGAL.processorAr}، بمدى و Visa و Mastercard و Apple Pay.
           لا نخزّن بيانات بطاقتك لدينا.
         </li>
         <li>
-          <strong>لا يوجد التزام طويل الأمد</strong> — تقدر تلغي التجديد بأي وقت، ويستمر وصولك لين نهاية الشهر المدفوع.
+          <strong>لا يوجد التزام طويل الأمد</strong> — تقدر تلغي التجديد بأي وقت من صفحة «الاشتراك والدفع» في حسابك، ويستمر
+          وصولك لين نهاية الفترة المدفوعة.
         </li>
         <li>
           <strong>تغيير الباقة:</strong> الترقية أو التخفيض يسري من تاريخ التجديد القادم. لا يُعدَّل السعر في منتصف الشهر.
@@ -228,10 +234,13 @@ export default function TermsOfService() {
           </p>
           <p>
             <strong>Payment:</strong> monthly in advance, in Saudi Riyals (SAR); the subscription month starts on the
-            payment date or the agreed start date. Subscriptions <strong>renew automatically every month</strong> on the
-            card you saved with your consent, until you cancel. Payments are processed by {LEGAL.processorEn} (mada, Visa,
-            Mastercard, Apple Pay); we do not store card details. No long-term commitment: cancel renewal at any time and
-            keep access until the end of the paid month. Renewal, failed payments, cancellation and refunds are set out in
+            payment date or the agreed start date; some packages are paid once for a fixed period stated on the payment
+            page. Monthly subscriptions <strong>renew automatically every month for the same amount</strong> on the card
+            you paid with (saved securely with Moyasar), until you cancel; completing the payment means you agree to this.
+            <strong> Payments are non-refundable</strong>, except the two cases in the Subscription Policy (duplicate or
+            erroneous charges, administrative termination). Payments are processed by {LEGAL.processorEn} (mada, Visa,
+            Mastercard, Apple Pay); we do not store card details. No long-term commitment: cancel renewal at any time from
+            the «Subscription &amp; payment» page in your account and keep access until the end of the paid period. Renewal, failed payments, cancellation and refunds are set out in
             the <a href="/subscription-policy" style={{ color: '#38bdf8' }}>Subscription, Cancellation &amp; Refund Policy</a>.
           </p>
           <p>

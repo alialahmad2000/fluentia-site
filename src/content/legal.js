@@ -51,10 +51,10 @@ export const PAYMENT_METHODS = ["mada", "Visa", "Mastercard", "Apple Pay"];
  */
 export const LEGAL_DATES = {
   termsEffective: { iso: "2026-03-23", ar: "23 مارس 2026", en: "March 23, 2026" },
-  termsUpdated: { iso: "2026-12-04", ar: "4 ديسمبر 2026", en: "December 4, 2026" },
+  termsUpdated: { iso: "2026-12-10", ar: "10 ديسمبر 2026", en: "December 10, 2026" },
   privacyEffective: { iso: "2026-03-23", ar: "23 مارس 2026", en: "March 23, 2026" },
   privacyUpdated: { iso: "2026-12-04", ar: "4 ديسمبر 2026", en: "December 4, 2026" },
-  subscriptionUpdated: { iso: "2026-12-04", ar: "4 ديسمبر 2026", en: "December 4, 2026" },
+  subscriptionUpdated: { iso: "2026-12-10", ar: "10 ديسمبر 2026", en: "December 10, 2026" },
   complaintsUpdated: { iso: "2026-12-04", ar: "4 ديسمبر 2026", en: "December 4, 2026" },
 };
 
