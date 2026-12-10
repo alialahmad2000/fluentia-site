@@ -28,10 +28,6 @@
 .dc-edit { flex: none; }
 .dc-note { margin: 6px 0 0; font-size: 14px; color: var(--ja-muted); }
 
-.dc-consent { display: flex; gap: 12px; align-items: flex-start; margin-top: 16px; padding: 12px 14px; border: 1px solid var(--ja-line-strong); border-radius: 12px; background: var(--ja-bg); cursor: pointer; font-size: 15.5px; line-height: 1.6; color: var(--ja-text); }
-.dc-consent input { flex: none; width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--ja-cta); }
-.dc-consent a { color: var(--ja-sky-soft); text-underline-offset: 3px; }
-
 .dc-pay { margin-top: 18px; min-height: 72px; }
 .dc-wait { margin: 0; padding: 18px 14px; text-align: center; border: 1px dashed var(--ja-line-strong); border-radius: 12px; color: var(--ja-muted); font-size: 15.5px; }
 .dc-moyasar { background: #fff; border-radius: 12px; padding: 12px; color: #111; }
@@ -40,7 +36,6 @@
 
 /* top tiers (elite, full-fluency): same flat card, a thin solid accent rule on top; one-time note; card | transfer switch */
 .dc-card--top { border-block-start: 3px solid var(--ja-cta); }
-.dc-once { margin: 16px 0 0; padding: 12px 14px; border: 1px solid var(--ja-line-strong); border-radius: 12px; background: var(--ja-bg); font-size: 15.5px; line-height: 1.6; color: var(--ja-text); }
 .dc-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
 .dc-method { min-height: 48px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--ja-line-strong); background: var(--ja-bg); color: var(--ja-text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 .dc-method[aria-checked="true"] { background: var(--ja-cta); border-color: var(--ja-cta); color: var(--ja-cta-ink); font-weight: 700; }

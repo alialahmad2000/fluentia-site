@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { guestCall, loadMoyasar } from '../../lib/guestCheckout';
 import { MEETING_FEE_SAR } from '../../content/paidMeeting';
+import PayTerms from '../../components/PayTerms';
 
 /**
  * Pay for the initial meeting by card (mada / Visa / Mastercard / Apple Pay) without an account.
@@ -128,6 +129,7 @@ export default function MeetingCheckout() {
           <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)} style={{ position: 'absolute', insetInlineStart: '-9999px', width: 1, height: 1, opacity: 0 }} />
           {err && <p className="jm-warn" role="alert">{err}</p>}
           <button type="submit" className="ja-btn ja-btn--primary ja-btn--big" disabled={busy}>{busy ? 'لحظات…' : `ادفع ${MEETING_FEE_SAR} ريال`}</button>
+          <PayTerms />
           <small>مدى أو Apple Pay أو البطاقة (فيزا، ماستركارد) عبر صفحة مُيسّر الآمنة. بيانات بطاقتك ما تمر علينا ولا نحفظها.</small>
         </form>
       ) : (
@@ -135,6 +137,7 @@ export default function MeetingCheckout() {
           <p>المبلغ: <strong>{co.amount_halalas / 100}</strong> ريال.</p>
           {err && <p className="jm-warn" role="alert">{err}</p>}
           <div ref={holder} dir="ltr" lang="ar" style={{ background: '#fff', borderRadius: 12, padding: 12 }} />
+          <PayTerms />
         </div>
       )}
     </section>

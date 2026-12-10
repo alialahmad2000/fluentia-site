@@ -338,3 +338,8 @@
   .jx-facts li + li { border-block-start: 1px solid var(--ja-line); }
   .jx-cta .ja-btn { width: 100%; }
 }
+
+/* Phase H: the small-print line under every pay button (components/PayTerms.jsx) */
+.pay-terms { margin: 10px 0 0; text-align: center; font-size: 12.5px; line-height: 1.7; color: var(--ja-muted); }
+.pay-terms a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.pay-terms a:focus-visible { outline: 2px solid var(--ja-sky); outline-offset: 2px; border-radius: 2px; }
