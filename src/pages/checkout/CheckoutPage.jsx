@@ -35,13 +35,25 @@ const ERR = {
   not_open: 'هالطلب ما عاد مفتوح. حدّث الصفحة وابدأ من جديد.',
   not_uploaded: 'ما اكتمل رفع الإيصال. جرّب مرة ثانية.',
   upload_unavailable: 'ما قدرنا نجهّز رفع الإيصال. جرّب بعد شوي أو راسلنا على واتساب.',
+  offer_expired: 'هالرابط انتهى. راسلنا على واتساب ونرسل لك رابط جديد.',
+  offer_closed: 'هالرابط ما عاد يشتغل. راسلنا على واتساب ونرسل لك رابط جديد.',
+  offer_changed: 'هالرابط يحتاج تحديث. راسلنا على واتساب ونرسل لك رابط جديد.',
+  offer_not_found: 'هالرابط غير صحيح. راسلنا على واتساب ونرسل لك رابط جديد.',
+  not_found: 'هالرابط غير صحيح. راسلنا على واتساب ونرسل لك رابط جديد.',
 };
+// WA-LINK (2026-12-10): a per-lead link made by our team, /checkout/<pkg>?o=<token> or /checkout/pay?o=<token> for an agreed
+// monthly amount. The token is the only thing the page sends: name, phone, package and price come from the server.
+const OFFER_RE = /^[0-9a-f]{32,128}$/;
+const CUSTOM_META = { kind: 'group', label: 'اشتراكك الشهري في طلاقة', lines: ['المبلغ الشهري اللي اتفقنا عليه معك.', 'نفس المبلغ كل شهر، وتقدر توقف الاشتراك متى ما بغيت.'] };
 const WA = '966558669974';
 const RECEIPT_MAX = 10 * 1024 * 1024;
 const RECEIPT_MIME = /^(image\/(jpeg|jpg|png|webp|heic|heif)|application\/pdf)$/;
 
 export default function CheckoutPage() {
   const { pkg } = useParams();
+  const [sp] = useSearchParams();
+  const o = (sp.get('o') || '').trim();
+  if (OFFER_RE.test(o) && (pkg === 'pay' || CHECKOUT_PACKAGES[pkg])) return <OfferGate key={o} o={o} />;
   if (pkg === 'test') return <TestGate />;
   const meta = CHECKOUT_PACKAGES[pkg];
   if (!meta) return <Navigate to="/" replace />;
@@ -70,9 +82,65 @@ function TestGate() {
   return <CheckoutScreen key="test" slug="test" meta={TEST_META} testKey={k} testPrice={price} />;
 }
 
-function CheckoutScreen({ slug, meta, testKey, testPrice }) {
+// The per-lead link: the server says what the link is for (state open|paid|expired|canceled|replaced|changed).
+function OfferGate({ o }) {
+  const [v, setV] = useState(null);
+  useEffect(() => {
+    let off = false;
+    checkoutCall({ action: 'offer', o }).then((r) => { if (!off) setV(r && r.ok ? r : { found: false, failed: true }); });
+    return () => { off = true; };
+  }, [o]);
+  if (!v) return <div style={{ minHeight: '100dvh' }} />;
+  if (v.found && v.state === 'open' && v.gross_halalas) {
+    const slug = v.custom ? 'pay' : v.package;
+    const meta = v.custom ? CUSTOM_META : CHECKOUT_PACKAGES[v.package];
+    if (meta) return <CheckoutScreen key={`o-${slug}`} slug={slug} meta={meta} offer={{ o, ...v }} />;
+  }
+  return <OfferNotice v={v} />;
+}
+
+function OfferNotice({ v }) {
+  const paid = v.found && v.state === 'paid';
+  const title = v.failed ? 'ما قدرنا نفتح الرابط' : paid ? 'هالرابط مدفوع' : v.found ? 'هالرابط انتهى' : 'الرابط غير صحيح';
+  const body = v.failed ? 'تأكد من النت وحدّث الصفحة، أو راسلنا على واتساب.'
+    : paid ? 'وصلتنا دفعتك، شكراً لك. إذا عندك أي سؤال راسلنا على واتساب.'
+      : 'راسلنا على واتساب ونرسل لك رابط جديد.';
+  const wa = `https://wa.me/${WA}?text=${encodeURIComponent(paid ? 'مرحباً، دفعت من رابط الدفع وعندي سؤال' : 'مرحباً، أبغى رابط دفع جديد')}`;
+  return (
+    <div className="ja dc" dir="rtl" lang="ar" data-route-chunk="CheckoutPage">
+      <Helmet>
+        <title>رابط الدفع | أكاديمية طلاقة</title>
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
+      <header className="ja-top">
+        <div className="ja-wrap ja-top-in">
+          <a href="/" className="ja-brand" aria-label="أكاديمية طلاقة، الصفحة الرئيسية"><CheckoutMark size={24} /><span>طلاقة</span></a>
+        </div>
+      </header>
+      <main className="dc-main" id="main">
+        <section className="dc-card" aria-labelledby="dc-h1">
+          <h1 className="dc-h1" id="dc-h1">{title}</h1>
+          <p className="ja-p">{body}</p>
+          <div className="dc-actions">
+            {v.failed
+              ? <button type="button" className="ja-btn ja-btn--primary" onClick={() => window.location.reload()}>حدّث الصفحة</button>
+              : <a className="ja-btn ja-btn--primary" href={wa} target="_blank" rel="noopener noreferrer">راسلنا على واتساب</a>}
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
+
+// a friendly first name from the CRM, only when it looks like a real name
+const offerName = (n) => {
+  const t = String(n || '').trim();
+  return /^[\u0621-\u064Aa-zA-Z]{2,20}$/.test(t) && !/^(عميل|اختبار|تجربة|test)$/i.test(t) ? t : '';
+};
+
+function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
   const [cfg, setCfg] = useState(() => cachedCheckoutConfig());
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState(() => (offer && offer.phone) || '');
   const [hp, setHp] = useState('');
   const [co, setCo] = useState(null); // the started checkout (server answer)
   const [method, setMethod] = useState('card'); // card | transfer (transfer only for a tier the server allows)
@@ -90,15 +158,16 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
     return () => { off = true; };
   }, []);
 
-  const price = testKey ? testPrice : (cfg && cfg.prices && cfg.prices[slug]);
+  const price = testKey ? testPrice : offer ? { gross_halalas: offer.gross_halalas, label_ar: offer.custom ? meta.label : offer.label_ar } : (cfg && cfg.prices && cfg.prices[slug]);
   const gross = price ? price.gross_halalas : null;
-  const seat = cfg && cfg.scarcity && cfg.scarcity[slug];
+  const seat = !offer && cfg && cfg.scarcity && cfg.scarcity[slug];
   const label = (price && price.label_ar) || meta.label;
-  const oneTime = !testKey && isOneTime(slug, price);
-  const canTransfer = !testKey && !!(price && price.transfer);
+  const oneTime = !testKey && !offer && isOneTime(slug, price);
+  const canTransfer = !testKey && !offer && !!(price && price.transfer);
   const bank = (cfg && cfg.bank) || null;
-  const top = !testKey && !!((price && price.top) || meta.top);
-  const sold = !testKey && (gone || soldOut(slug, cfg));
+  const top = !testKey && !offer && !!((price && price.top) || meta.top);
+  const sold = !testKey && !offer && (gone || soldOut(slug, cfg));
+  const hello = offer ? offerName(offer.name) : '';
   // «تدفع مرة وحدة وتوفر …»: both prices from the server, never a number in the code
   const saving = useMemo(() => {
     if (!meta.compareWith || !price || !cfg || !cfg.prices) return 0;
@@ -125,12 +194,14 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
 
   const start = useCallback(async (ph) => {
     setBusy(true); setErr('');
-    const r = await checkoutCall({ action: 'start', package: slug, phone: ph, consent: !oneTime, hp, src: checkoutSrc({ page: `checkout_${slug}` }), ...(testKey ? { test_key: testKey } : {}) });
+    const r = offer
+      ? await checkoutCall({ action: 'start', offer: offer.o, hp, src: checkoutSrc({ page: `checkout_offer_${slug}` }) })
+      : await checkoutCall({ action: 'start', package: slug, phone: ph, consent: !oneTime, hp, src: checkoutSrc({ page: `checkout_${slug}` }), ...(testKey ? { test_key: testKey } : {}) });
     setBusy(false);
     if (r && r.error === 'sold_out') { setGone(true); return; }
     if (!r || !r.ok) { setErr(ERR[r && r.error] || 'ما قدرنا نبدأ الدفع. جرّب مرة ثانية أو راسلنا على واتساب.'); return; }
     setCo(r);
-  }, [slug, hp, testKey, oneTime]);
+  }, [slug, hp, testKey, oneTime, offer]);
 
   // The payment form opens by itself once the phone is valid (one tap fewer).
   useEffect(() => {
@@ -155,7 +226,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
         currency: 'SAR',
         description: co.description || label,
         publishable_api_key: co.publishable_key,
-        callback_url: `${window.location.origin}/checkout/welcome?cid=${encodeURIComponent(co.checkout_id)}&pkg=${slug}${testKey ? `&k=${testKey}` : ''}`,
+        callback_url: `${window.location.origin}/checkout/welcome?cid=${encodeURIComponent(co.checkout_id)}&pkg=${slug}${testKey ? `&k=${testKey}` : ''}${offer ? `&o=${offer.o}` : ''}`,
         language: 'ar',
         methods: ['creditcard', 'applepay'],
         supported_networks: ['mada', 'visa', 'mastercard'],
@@ -167,21 +238,21 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
       });
     }).catch(() => { if (!cancelled) setErr('تعذّر تحميل نموذج الدفع. تأكد من اتصالك وحدّث الصفحة.'); });
     return () => { cancelled = true; el.innerHTML = ''; };
-  }, [co, slug, label, testKey, method, keepCard]);
+  }, [co, slug, label, testKey, method, keepCard, offer]);
 
   const edit = () => { setCo(null); startedFor.current = ''; setErr(''); setFailed(false); setMethod('card'); };
   const retry = () => { setFailed(false); setErr(''); startedFor.current = ''; setCo(null); };
 
   const wa = useMemo(() => `https://wa.me/${WA}?text=${encodeURIComponent(`مرحباً، واجهت مشكلة في الدفع لباقة ${label}`)}`, [label]);
-  const locked = !!co || busy;
+  const locked = !!co || busy || !!offer;
   const waitText = !phoneOk ? 'اكتب رقم جوالك، ويظهر لك الدفع.' : err ? 'صحّح الخطأ وجرّب.' : 'لحظات…';
 
   return (
     <div className="ja dc" dir="rtl" lang="ar" data-route-chunk="CheckoutPage">
-      {slug === 'test' || top ? (
+      {slug === 'test' || top || offer ? (
         // the hidden test page, and the top tiers (their link preview lives on /elite, not on the checkout)
         <Helmet>
-          <title>{`احجز مقعدك في ${label} | أكاديمية طلاقة`}</title>
+          <title>{offer ? 'رابط الدفع | أكاديمية طلاقة' : `احجز مقعدك في ${label} | أكاديمية طلاقة`}</title>
           <meta name="robots" content="noindex, nofollow" />
         </Helmet>
       ) : (
@@ -197,7 +268,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
 
       <main className="dc-main" id="main">
         <section className={`dc-card${top ? ' dc-card--top' : ''}`} aria-labelledby="dc-h1">
-          <p className="dc-kicker">{sold ? 'المقعد محجوز' : 'احجز مقعدك'}</p>
+          <p className="dc-kicker">{sold ? 'المقعد محجوز' : offer ? (hello ? `أهلاً ${hello}، هذا رابط الدفع الخاص فيك` : 'رابط الدفع الخاص فيك') : 'احجز مقعدك'}</p>
           <h1 className="dc-h1" id="dc-h1">{label}</h1>
           <ul className="dc-lines">
             {meta.lines.map((l) => <li key={l}>{l}</li>)}
@@ -237,9 +308,9 @@ function CheckoutScreen({ slug, meta, testKey, testPrice }) {
                 placeholder="05XXXXXXXX" value={phone} onChange={(e) => { setPhone(e.target.value.slice(0, 18)); setErr(''); }}
                 readOnly={locked} aria-invalid={err && !phoneOk ? 'true' : undefined} aria-describedby="dc-phone-note"
               />
-              {co && <button type="button" className="ja-link dc-edit" onClick={edit}>تعديل</button>}
+              {co && !offer && <button type="button" className="ja-link dc-edit" onClick={edit}>تعديل</button>}
             </div>
-            <p className="dc-note" id="dc-phone-note">عليه نوصلك ونرسل لك تفاصيل مقعدك.</p>
+            <p className="dc-note" id="dc-phone-note">{offer ? 'رقمك اللي نتواصل معك عليه.' : 'عليه نوصلك ونرسل لك تفاصيل مقعدك.'}</p>
 
             <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)}
               style={{ position: 'absolute', insetInlineStart: '-9999px', width: 1, height: 1, opacity: 0 }} />

@@ -64,6 +64,8 @@ export const CLIENT_ONLY_ROUTES = [
   // /checkout/test is the hidden admin-only 1 SAR page (shell, noindex). The four package pages are PRERENDERED
   // (src/content/seo.js) so crawlers get their own og tags: no /checkout/* wildcard rewrite, which would beat them.
   "/checkout/test",
+  // WA-LINK 2026-12-10: /checkout/pay?o=<token> = a per-lead link for an agreed monthly amount (shell, noindex).
+  "/checkout/pay",
   // 2026-12-10 top tiers: /checkout/elite and /checkout/full-fluency are client-only shells (noindex, not in checkoutOg.js):
   // their link preview lives on /elite. Without these rules they would answer the 404 shell.
   "/checkout/elite",
