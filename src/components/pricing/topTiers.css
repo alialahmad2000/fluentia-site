@@ -1,64 +1,160 @@
 /*
- * The two top tiers on every page that lists packages (src/components/pricing/TopTiers.jsx).
- * The /elite palette and type (src/pages/elite/elite.css), flat solid colours only: no gradient, glow or blur.
- * Imported with ?inline and rendered in a <style> so the prerendered HTML is styled before the JS runs.
+ * The top-tier band on every page that lists packages (src/components/pricing/TopTiers.jsx), Phase L 2026-12-10.
+ * One invitation, not two more cards: the /elite palette and type, FLAT solid colours only (no gradient, glow, blur,
+ * shadow or translucency). Alexandria 300, Aref Ruqaa and Cormorant Garamond come from main.jsx (@fontsource);
+ * IBM Plex Sans Arabic is declared here. Imported with ?inline and rendered in a <style>, so the prerendered HTML
+ * is styled before the JS runs.
  */
-@font-face { font-family: "Kufam"; font-style: normal; font-weight: 800; font-display: swap; src: url(/fonts/kufam-800-arabic.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
-@font-face { font-family: "Kufam"; font-style: normal; font-weight: 800; font-display: swap; src: url(/fonts/kufam-800-latin.woff2) format("woff2"); unicode-range: U+0021-00FF, U+0131, U+0152-0153, U+2000-206F, U+2212, U+FEFF, U+FFFD; }
 @font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/plex-arabic-400-arabic.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
 @font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/plex-arabic-400-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/plex-arabic-500-arabic.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
 @font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/plex-arabic-500-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/plex-arabic-700-arabic.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
-@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/plex-arabic-700-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
+/* ── Tokens: the /elite palette. Each colour has one job. ──
+ * ground  the band            ivory  the type            muted  second voice
+ * rule    hairlines           brass  the ONE accent: the drawn frame, the seat mark, the button */
 .tt {
-  --tt-ground: #0d1f1a;
-  --tt-ivory: #f1ebdd;
-  --tt-muted: #a9b6ad;
-  --tt-rule: #2b433a;
-  --tt-brass: #d6b06a;
+  --tt-ground: #0d1f1a; --tt-ivory: #f1ebdd; --tt-muted: #a9b6ad; --tt-rule: #2b433a; --tt-brass: #d6b06a;
   --tt-ease: cubic-bezier(.22, .61, .21, 1);
-  margin: 0 auto 28px;
-  max-width: 1080px;
-  color: var(--tt-ivory);
-  font-family: "IBM Plex Sans Arabic", "Tajawal", system-ui, sans-serif;
-  line-height: 1.75;
-  text-align: start;
+  --tt-display: "Alexandria", "IBM Plex Sans Arabic", "Tajawal", sans-serif;
+  --tt-text: "IBM Plex Sans Arabic", "Tajawal", system-ui, sans-serif;
+  --tt-inset: clamp(12px, 1.8vw, 28px);
+  container: tt / inline-size;
+  position: relative; box-sizing: border-box;
+  background: var(--tt-ground); color: var(--tt-ivory);
+  font-family: var(--tt-text); font-weight: 400; text-align: center;
+  padding: clamp(72px, 9vw, 128px) clamp(32px, 5vw, 72px);
+  border-radius: 2px;
+  -webkit-font-smoothing: antialiased;
 }
+.tt--bleed { border-radius: 0; margin-block: 0 clamp(64px, 9vw, 128px); padding-block: clamp(80px, 10vw, 152px) clamp(64px, 8vw, 120px); }
 .tt *, .tt *::before, .tt *::after { box-sizing: border-box; }
-.tt :where(p, h3) { margin: 0; }
-.tt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.tt-for { display: flex; align-items: center; justify-content: center; gap: 10px; margin-block-end: 14px; color: inherit; font-size: 15.5px; font-weight: 500; text-align: center; opacity: .9; }
-.tt-for::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--tt-brass); }
-.tt-grid { display: grid; gap: 14px; }
-@media (min-width: 760px) { .tt-grid { grid-template-columns: 1fr 1fr; gap: 16px; } }
-.tt-card {
-  display: flex; flex-direction: column; padding: 26px 22px 22px;
-  background: var(--tt-ground); border: 1px solid var(--tt-rule); border-radius: 6px; color: var(--tt-ivory);
+.tt :where(h2, h3, p, ul, li) { margin: 0; padding: 0; } /* (0,1,0): every component rule below wins */
+.tt ul { list-style: none; }
+.tt-in { position: relative; max-width: 1080px; margin-inline: auto; }
+.tt-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* the engraved frame: four 1px brass lines, drawn slowly when the band arrives */
+.tt-frame { position: absolute; inset: var(--tt-inset); pointer-events: none; }
+.tt-f { position: absolute; display: block; background: var(--tt-brass); }
+.tt-f--top, .tt-f--bottom { inset-inline: 0; height: 1px; transform-origin: 50% 50%; }
+.tt-f--top { top: 0; }
+.tt-f--bottom { bottom: 0; }
+.tt-f--start, .tt-f--end { inset-block: 0; width: 1px; transform-origin: 50% 0; }
+.tt-f--start { inset-inline-start: 0; }
+.tt-f--end { inset-inline-end: 0; }
+
+/* 1 · who it's for + what changes */
+.tt-h { font-family: var(--tt-display); font-weight: 300; font-size: clamp(36px, 10vw, 96px); font-size: clamp(36px, 12.6cqi, 96px); line-height: 1.22; letter-spacing: 0; color: var(--tt-ivory); }
+.tt-h-line { display: block; white-space: nowrap; }
+.tt-for { margin: clamp(24px, 3vw, 36px) auto 0; max-width: 34ch; text-wrap: balance; color: var(--tt-muted); font-size: clamp(17px, 1.5vw, 19px); line-height: 1.95; }
+.tt-rule { display: block; width: 64px; height: 1px; margin: clamp(44px, 5vw, 64px) auto 0; background: var(--tt-brass); transform-origin: 50% 50%; }
+
+/* 2 · the experience: three facts, not a sequence (no numbers) */
+.tt-exp-wrap { margin-top: clamp(44px, 5vw, 64px); }
+.tt-exp li { padding-block: 22px; border-top: 1px solid var(--tt-rule); }
+.tt-exp li:first-child { border-top: 0; padding-top: 0; }
+.tt-exp-t { font-family: var(--tt-display); font-weight: 300; font-size: clamp(22px, 5.6vw, 26px); line-height: 1.5; color: var(--tt-ivory); }
+.tt-exp-d { margin: 8px auto 0; max-width: 30ch; text-wrap: balance; color: var(--tt-muted); font-size: 16px; line-height: 1.85; }
+.tt-sign { margin-top: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.tt-sign-name { font-family: "Aref Ruqaa", "IBM Plex Sans Arabic", serif; font-weight: 400; font-size: clamp(30px, 7.6vw, 38px); line-height: 1.5; color: var(--tt-ivory); }
+.tt-sign-role { color: var(--tt-muted); font-size: 14.5px; line-height: 1.6; }
+
+/* 3–5 · per tier: the seat (server), the name, one paragraph, the price (calm, small), one button */
+.tt-tiers { position: relative; margin-top: clamp(72px, 9vw, 120px); display: grid; }
+.tt-split { display: none; }
+.tt-tier { padding-block: 48px; border-top: 1px solid var(--tt-rule); }
+.tt-tier:last-child { padding-bottom: 0; }
+.tt-seat { margin-top: 30px; display: flex; justify-content: center; align-items: center; gap: 10px; color: var(--tt-ivory); font-size: 15px; line-height: 1.6; }
+.tt-seat-mark { flex: none; width: 7px; height: 7px; background: var(--tt-brass); }
+.tt-seat.is-sold { color: var(--tt-muted); }
+.tt-seat.is-sold .tt-seat-mark { background: transparent; border: 1px solid var(--tt-brass); }
+.tt-name { font-family: var(--tt-display); font-weight: 300; font-size: clamp(30px, 8.4vw, 44px); font-size: clamp(30px, 10cqi, 44px); line-height: 1.35; color: var(--tt-ivory); }
+.tt-brief { margin: 14px auto 0; max-width: 32ch; color: var(--tt-muted); font-size: 16.5px; line-height: 1.9; text-wrap: balance; }
+.tt-brief > span { display: block; }
+.tt-price { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 8px; row-gap: 2px; }
+.tt-price b { font-family: "Cormorant Garamond", "Times New Roman", serif; font-weight: 500; font-size: clamp(36px, 9vw, 42px); line-height: 1; letter-spacing: .01em; font-variant-numeric: lining-nums; color: var(--tt-ivory); }
+.tt-cur { font-size: 15px; color: var(--tt-ivory); }
+.tt-unit { flex-basis: 100%; color: var(--tt-muted); font-size: 14.5px; line-height: 1.7; margin-top: 6px; }
+.tt .tt-btn { /* .tt prefix: host pages style bare links (e.g. /join `.ja a { color: inherit }`) */
+  display: inline-flex; align-items: center; justify-content: center; min-height: 56px; min-width: min(100%, 248px);
+  margin-top: 28px; padding: 12px 36px; border: 1px solid var(--tt-brass); border-radius: 2px;
+  background: var(--tt-brass); color: var(--tt-ground); font: inherit; font-family: var(--tt-text); font-weight: 500; font-size: 17px; line-height: 1.4;
+  text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color .5s var(--tt-ease), color .5s var(--tt-ease), border-color .5s var(--tt-ease);
 }
-@media (min-width: 760px) { .tt-card { padding: 32px 30px 26px; } }
-.tt-term { color: var(--tt-muted); font-size: 15px; font-weight: 500; }
-.tt-name { margin-block-start: 4px; font-family: "Kufam", "Tajawal", sans-serif; font-weight: 800; font-size: 28px; line-height: 1.35; color: var(--tt-ivory); }
-.tt-line { margin-block-start: 10px; color: var(--tt-ivory); font-size: 16px; line-height: 1.75; opacity: .92; }
-.tt-price { display: flex; align-items: baseline; gap: 10px; margin-block-start: 20px; }
-.tt-price b { font-family: "Kufam", "Tajawal", sans-serif; font-weight: 800; font-size: 46px; line-height: 1.1; color: var(--tt-brass); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
-.tt-price span { font-size: 17px; font-weight: 500; color: var(--tt-ivory); }
-.tt-unit { margin-block-start: 4px; color: var(--tt-muted); font-size: 15px; line-height: 1.6; }
-.tt-fill { flex: 1 1 auto; min-height: 20px; }
-.tt-seat { display: flex; align-items: center; gap: 10px; padding-block: 12px; border-block: 1px solid var(--tt-rule); font-size: 15.5px; font-weight: 500; }
-.tt-seat-box { flex: none; width: 10px; height: 10px; background: var(--tt-brass); }
-.tt-seat.is-sold .tt-seat-box { background: transparent; border: 1px solid var(--tt-muted); }
-.tt .tt-btn {
-  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; margin-block-start: 18px; padding: 10px 20px;
-  border: 1px solid var(--tt-brass); border-radius: 4px; background: var(--tt-brass); color: var(--tt-ground);
-  font-family: inherit; font-size: 18px; font-weight: 700; line-height: 1.3; text-decoration: none; text-align: center;
-  transition: background-color .35s var(--tt-ease), border-color .35s var(--tt-ease);
-  -webkit-tap-highlight-color: transparent;
+.tt .tt-btn--quiet { background: transparent; color: var(--tt-ivory); }
+@media (hover: hover) {
+  .tt .tt-btn:hover { background: var(--tt-ivory); border-color: var(--tt-ivory); color: var(--tt-ground); }
+  .tt .tt-btn--quiet:hover { background: transparent; border-color: var(--tt-ivory); color: var(--tt-ivory); }
 }
-@media (hover: hover) { .tt .tt-btn:hover { background: var(--tt-ivory); border-color: var(--tt-ivory); color: var(--tt-ground); } }
-.tt .tt-btn:active { background: var(--tt-ivory); }
-.tt .tt-btn--sold, .tt .tt-btn--sold:hover { background: transparent; border-color: var(--tt-muted); color: var(--tt-ivory); }
-.tt .tt-more { display: inline-flex; align-items: center; align-self: center; min-height: 44px; margin-block-start: 6px; color: var(--tt-ivory); font-size: 15px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--tt-muted); }
-@media (hover: hover) { .tt .tt-more:hover { text-decoration-color: var(--tt-brass); } }
-.tt :focus-visible { outline: 2px solid var(--tt-ivory); outline-offset: 3px; border-radius: 2px; }
+.tt-btn:focus-visible, .tt-more a:focus-visible { outline: 2px solid var(--tt-ivory); outline-offset: 4px; }
+
+.tt-more { margin-top: clamp(48px, 6vw, 72px); }
+.tt .tt-more a {
+  display: inline-flex; align-items: center; min-height: 44px; color: var(--tt-muted); font-size: 15.5px;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; text-decoration-color: var(--tt-rule);
+  transition: color .5s var(--tt-ease), text-decoration-color .5s var(--tt-ease);
+}
+@media (hover: hover) { .tt .tt-more a:hover { color: var(--tt-ivory); text-decoration-color: var(--tt-brass); } }
+
+/* seat taken → the priority form in place, same palette (PriorityForm keeps its own markup) */
+.tt-prio {
+  --ja-bg: var(--tt-ground); --ja-card: var(--tt-ground); --ja-raise: #163029;
+  --ja-line: var(--tt-rule); --ja-line-strong: #3f5c50;
+  --ja-text: var(--tt-ivory); --ja-muted: var(--tt-muted);
+  --ja-sky: var(--tt-ivory); --ja-sky-soft: var(--tt-muted);
+  --ja-cta: var(--tt-brass); --ja-cta-ink: var(--tt-ground); --ja-err: #ff9e8c; --ja-radius: 2px;
+  max-width: 420px; margin: 24px auto 0; text-align: start; color: var(--tt-ivory);
+}
+.tt-prio[hidden] { display: none; }
+.tt-prio-wait { color: var(--tt-muted); font-size: 15px; padding-block: 16px; text-align: center; }
+.tt-prio .dcp { margin-top: 0; padding: 24px 0 0; border: 0; border-top: 1px solid var(--tt-rule); border-radius: 0; background: transparent; }
+.tt-prio .dcp-h { font-family: var(--tt-display); font-weight: 300; font-size: 24px; line-height: 1.5; color: var(--tt-ivory); }
+/* the button right above already says «احجز أولويتك للفترة الجاية»: the form heading stays for screen readers only (not the done state) */
+.tt-prio .dcp:not(.dcp--done) .dcp-h { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tt-prio .dcp-p { color: var(--tt-muted); font-size: 15.5px; }
+.tt-prio .dc-label { font-weight: 500; font-size: 15px; color: var(--tt-ivory); }
+.tt-prio .ja-input { min-height: 52px; border-radius: 2px; background: transparent; border-color: #3f5c50; font-size: 17px; }
+.tt-prio .ja-input::placeholder { color: #6f8277; }
+.tt-prio .ja-input:focus { outline: 1px solid var(--tt-brass); border-color: var(--tt-brass); }
+.tt-prio .ja-btn { border-radius: 2px; font-weight: 500; }
+@media (hover: hover) { .tt-prio .ja-btn--primary:hover { background: var(--tt-ivory); border-color: var(--tt-ivory); } }
+.tt-prio .dcp--done .dcp-h { color: var(--tt-brass); }
+
+/* wide: experience in three columns between hairlines, the tiers side by side on a drawn centre line */
+@container tt (min-width: 760px) {
+  .tt-exp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tt-exp li, .tt-exp li:first-child { padding: 4px 28px; border-top: 0; }
+  .tt-exp li + li { border-inline-start: 1px solid var(--tt-rule); }
+  .tt-exp-d { max-width: 30ch; }
+  .tt-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--tt-rule); }
+  .tt-split { display: block; position: absolute; top: 56px; bottom: 0; inset-inline-start: 50%; width: 1px; background: var(--tt-rule); transform-origin: 50% 0; }
+  .tt-tier, .tt-tier:last-child { display: flex; flex-direction: column; align-items: center; padding: 56px clamp(24px, 4vw, 56px) 0; border-top: 0; }
+  .tt-brief { flex: 1 0 auto; }
+}
+
+/* motion: one slow arrival per block (fade + 14px rise), the frame and rules drawn; never with reduced motion.
+ * .is-wait is set only for blocks below the fold, so without JS (or already in view) everything is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  .tt.is-wait .tt-f { transition: transform 2.4s var(--tt-ease); }
+  .tt.is-wait .tt-f--start, .tt.is-wait .tt-f--end { transition-delay: .35s; }
+  .tt.is-wait .tt-f--bottom { transition-delay: .7s; }
+  .tt.is-wait:not(.is-in) .tt-f--top, .tt.is-wait:not(.is-in) .tt-f--bottom { transform: scaleX(0); }
+  .tt.is-wait:not(.is-in) .tt-f--start, .tt.is-wait:not(.is-in) .tt-f--end { transform: scaleY(0); }
+
+  .tt-open.is-wait > :not(.tt-rule), .tt-exp-wrap.is-wait li, .tt-exp-wrap.is-wait .tt-sign, .tt-tiers.is-wait .tt-tier {
+    transition: opacity 1.3s var(--tt-ease), transform 1.5s var(--tt-ease);
+  }
+  .tt-open.is-wait:not(.is-in) > :not(.tt-rule), .tt-exp-wrap.is-wait:not(.is-in) li,
+  .tt-exp-wrap.is-wait:not(.is-in) .tt-sign, .tt-tiers.is-wait:not(.is-in) .tt-tier { opacity: 0; transform: translateY(14px); }
+  .tt-open.is-wait > :nth-child(2) { transition-delay: .25s; }
+  .tt-exp-wrap.is-wait li:nth-child(2) { transition-delay: .18s; }
+  .tt-exp-wrap.is-wait li:nth-child(3) { transition-delay: .36s; }
+  .tt-exp-wrap.is-wait .tt-sign { transition-delay: .6s; }
+  .tt-tiers.is-wait .tt-tier:last-child { transition-delay: .22s; }
+
+  .tt-open.is-wait .tt-rule, .tt-tiers.is-wait .tt-split { transition: transform 1.8s var(--tt-ease) .5s; }
+  .tt-open.is-wait:not(.is-in) .tt-rule { transform: scaleX(0); }
+  .tt-tiers.is-wait:not(.is-in) .tt-split { transform: scaleY(0); }
+}

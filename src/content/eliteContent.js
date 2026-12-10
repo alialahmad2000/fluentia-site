@@ -13,6 +13,27 @@ export const ELITE_HERO = {
   forWho: "لأصحاب الأعمال والمدراء واللي يبي أقوى نتيجة بأسرع وقت.",
 };
 
+/**
+ * The invitation that opens the top-tier band on every packages section (TopTiers.jsx) and the /elite experience block.
+ * Order of the read (REDESIGN §3): who it's for + what changes → the experience → the seat → the price → one button.
+ * Facts only, all from the spec: daily 1:1, a plan built on their work, daily follow-up from د. علي.
+ */
+export const TOP_INVITE = {
+  title: "إنجليزي على مقاس شغلك.",
+  titleLines: ["إنجليزي على", "مقاس شغلك."], // the same line, broken where it reads
+  forWho: "لأصحاب الأعمال والمدراء. اجتماعاتك ومقابلاتك وترقيتك الجاية، هي المنهج.",
+};
+
+/** Not a sequence (no numbers): three facts of the experience, each a short title + one line. */
+export const TOP_EXPERIENCE = [
+  { title: "حصة فردية كل يوم", text: "5 أيام في الأسبوع، على وقتك، حتى في الويكند." },
+  { title: "خطة مبنية على شغلك", text: "اجتماعاتك، عروضك، إيميلاتك، مقابلاتك." },
+  { title: "متابعة يومية من د. علي", text: "يصمم خطتك ويتابعك بنفسه كل يوم، ويرد عليك على الواتساب في نفس اليوم." },
+];
+
+/** The founder's signature under the experience (Aref Ruqaa, the site's signature face). */
+export const FOUNDER_SIGN = { name: "د. علي الأحمد", role: "مؤسس طلاقة" };
+
 /** Order = the price ladder (most expensive first). `slug` = the checkout slug, `priceKey` = PRICES key. */
 export const ELITE_TIERS = [
   {
@@ -24,6 +45,8 @@ export const ELITE_TIERS = [
     oneTime: true,
     unit: "دفعة وحدة لـ 3 شهور، بدون تجديد تلقائي",
     capacity: "مقعد واحد كل ربع سنة",
+    // one paragraph in the top-tier band (the 4th-month line is the ONLY guarantee allowed, and only here)
+    brief: ["التجربة كاملة لـ 3 شهور، بهدف واضح من أول يوم.", "إذا ما وصلت لهدفك خلال 3 شهور، نكمل معك الشهر الرابع مجاناً."],
     points: [
       { text: "كل ما في «برنامج النخبة» لمدة 3 شهور.", link: "#elite" },
       { text: "نحدد معك هدف واضح من أول يوم: اجتماعاتك بالإنجليزي، أو مقابلتك، أو ابتعاثك." },
@@ -41,6 +64,7 @@ export const ELITE_TIERS = [
     oneTime: false,
     unit: "شهرياً",
     capacity: "مقعد واحد كل شهر",
+    brief: ["التجربة كاملة، شهر بشهر.", "اشتراك شهري بدون التزام."],
     points: [
       { text: "حصة فردية كل يوم، 5 أيام في الأسبوع، وعلى وقتك حتى في الويكند." },
       { text: "منهج مفصّل على شغلك أنت: اجتماعاتك، عروضك، إيميلاتك، مقابلاتك." },

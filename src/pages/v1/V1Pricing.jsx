@@ -74,6 +74,9 @@ export default function V1Pricing({ embedded = false, tops = true } = {}) {
   return (
     <section className="v1-section v1p v5-has-film" id="pricing">
       <V5SectionFilm src="/home/film-pricing-1280.mp4" poster="/home/film-pricing-poster-1280.webp" side="center" strength={1.0} />
+      {/* The two top tiers: their own full-width band (an invitation, not two more cards), above the regular packages
+          and their header («باقات شهرية…» speaks for the regular four only). */}
+      {!cta && tops && <TopTiers src="pricing_top" bleed />}
       <div className="v1-container">
         <Reveal>
           <header className="v1p-head">
@@ -95,8 +98,6 @@ export default function V1Pricing({ embedded = false, tops = true } = {}) {
             </ul>
           </header>
         </Reveal>
-
-        {!cta && tops && <div style={{ marginTop: "clamp(40px, 5vw, 64px)" }}><TopTiers src="pricing_top" /></div>}
 
         {/* ── 1:1 programmes: intensive (recommended) then regular ── */}
         <Reveal delay={0.05}>

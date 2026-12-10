@@ -2,9 +2,12 @@
  * /elite — the two top tiers on one page: «الطلاقة الكاملة» (#full-fluency) then «برنامج النخبة» (#elite),
  * most expensive first (the price ladder). Prerendered + indexable (src/content/seo.js), never advertised.
  *
- * Design: a deep solid bottle-green ground, ivory type, ONE solid brass accent (button, numerals, price, seat).
- * Kufam 800 display + IBM Plex Sans Arabic text. Depth from 1px rules only. FLAT: no gradient, glow, blur, shadow.
- * Motion: one slow page-load sequence in CSS + a quiet fade/slide as each tier enters; none with reduced motion.
+ * Design (Phase L, 2026-12-10, the same language as the top-tier band on the packages, TopTiers.jsx): a deep solid
+ * bottle-green ground, ivory type, ONE brass accent (the drawn frame and rules, the seat mark, the button).
+ * Alexandria 300 display, IBM Plex Sans Arabic text, Cormorant Garamond numerals (small, calm), Aref Ruqaa for
+ * «د. علي»'s signature only. Depth from 1px rules only. FLAT: no gradient, glow, blur, shadow.
+ * Read order: who it's for → the two programmes (seat, price) → the experience + signature → each tier → after payment.
+ * Motion: the hero frame drawn once on load + a quiet fade as each block enters; none with reduced motion.
  *
  * Data: prices from the price table (PRICES, synced at build for the prerendered HTML) and then the live
  * site-checkout config (price, months, seat line, transfer flag). Buttons → the existing /checkout/<slug>.
@@ -15,11 +18,11 @@
 import { useEffect, useRef, useState } from "react";
 import Seo from "../../components/Seo";
 import { PRICES, fmt } from "../../content/prices";
-import { ELITE_AFTER, ELITE_HERO, ELITE_TIERS } from "../../content/eliteContent";
+import { ELITE_AFTER, ELITE_HERO, ELITE_TIERS, FOUNDER_SIGN, TOP_EXPERIENCE } from "../../content/eliteContent";
 import { MARK_BOX, MARK_PATHS } from "../../lib/brandMark";
 import { buildWhatsAppUrl } from "../../lib/whatsapp";
 import { checkoutPath, fetchCheckoutConfig, soldOut } from "../../lib/siteCheckout";
-import { BUY_LABEL, SOLD_LABEL } from "../checkout/BuyButton";
+import { SOLD_LABEL } from "../checkout/BuyButton";
 import PriorityForm from "../checkout/PriorityForm";
 import "../apply/apply.css"; // .ja-input / .ja-btn used by PriorityForm (tokens re-set on .el-prio)
 import eliteCss from "./elite.css?inline";
@@ -52,7 +55,7 @@ function useReveal() {
     el.classList.add("is-wait");
     const io = new IntersectionObserver((es) => {
       if (es.some((e) => e.isIntersecting)) { el.classList.add("is-in"); io.disconnect(); }
-    }, { rootMargin: "0px 0px -12% 0px" });
+    }, { rootMargin: "200% 0px -12% 0px" }); // already scrolled past (anchor jump, fast flick) counts as seen
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -114,27 +117,26 @@ function Tier({ tier, cfg, index }) {
           <h2 className="el-h2" id={hid}>{tier.name}</h2>
         </header>
 
-        <ol className="el-points">
+        <ul className="el-points">
           {points.map((p, i) => (
             <li key={i} style={{ "--el-d": i }}>
-              <span className="el-n" aria-hidden="true">{i + 1}</span>
               <p><PointText point={p} /></p>
             </li>
           ))}
-        </ol>
+        </ul>
 
         <div className="el-buy">
-          <p className="el-price"><b dir="ltr">{fmt(price)}</b><span>ر.س</span></p>
-          <p className="el-unit">{tier.oneTime ? `دفعة وحدة لـ ${months} شهور، بدون تجديد تلقائي` : tier.unit}</p>
           <p className={`el-seat${sold ? " is-sold" : ""}`}>
             <span className="el-seat-box" aria-hidden="true" />
             <span>{seatText}</span>
           </p>
+          <p className="el-price"><b dir="ltr">{fmt(price)}</b><span>ر.س</span></p>
+          <p className="el-unit">{tier.oneTime ? `دفعة وحدة لـ ${months} شهور، بدون تجديد تلقائي` : tier.unit}</p>
           {sold ? (
             <a className="el-btn el-btn--sold" href={`#priority-${tier.slug}`} data-cta={`priority_${tier.slug}`}>{SOLD_LABEL}</a>
           ) : (
             <a className="el-btn" href={href} data-cta={`buy_${tier.slug}`}>
-              {BUY_LABEL}<span className="el-sr"> في {tier.name}</span>
+              احجز المقعد<span className="el-sr"> في {tier.name}</span>
             </a>
           )}
           {transfer && !sold && tier.transferNote ? <p className="el-note">{tier.transferNote}</p> : null}
@@ -154,6 +156,7 @@ export default function ElitePage() {
   const [wa, setWa] = useState(WA_STATIC);
   useEffect(() => { setWa(buildWhatsAppUrl(ELITE_AFTER.waText)); }, []);
   const afterRef = useReveal();
+  const expRef = useReveal();
 
   return (
     <div className="el" dir="rtl" lang="ar">
@@ -172,25 +175,46 @@ export default function ElitePage() {
 
       <main>
         <section className="el-hero" aria-labelledby="el-h1">
-          <div className="el-wrap">
+          <div className="el-frame" aria-hidden="true">
+            <i className="el-f el-f--top" /><i className="el-f el-f--start" /><i className="el-f el-f--end" /><i className="el-f el-f--bottom" />
+          </div>
+          <div className="el-wrap el-hero-in">
             <h1 className="el-h1" id="el-h1" aria-label={ELITE_HERO.title}>
               {ELITE_HERO.titleLines.map((l) => <span className="el-h1-line" aria-hidden="true" key={l}>{l}</span>)}
             </h1>
             <p className="el-for">{ELITE_HERO.forWho}</p>
+            <span className="el-rule" aria-hidden="true" />
 
             <nav className="el-index" aria-label="البرنامجين">
               {ELITE_TIERS.map((t) => {
                 const s = soldOut(t.slug, cfg);
+                const seat = cfg && cfg.scarcity && cfg.scarcity[t.slug];
+                const seatText = s ? "المقعد محجوز هالفترة" : seat && seat.show && seat.text_ar ? seat.text_ar : t.capacity;
                 return (
                   <a className="el-index-row" href={`#${t.slug}`} key={t.slug}>
                     <span className="el-index-name">{t.name}</span>
-                    <span className="el-index-rule" aria-hidden="true" />
-                    <span className="el-index-price"><b dir="ltr">{fmt(priceOf(t, cfg))}</b> ر.س</span>
-                    <span className="el-index-term">{s ? "المقعد محجوز" : t.oneTime ? `${monthsOf(t, cfg)} شهور` : "شهرياً"}</span>
+                    <span className={`el-index-seat${s ? " is-sold" : ""}`}><span className="el-seat-box" aria-hidden="true" />{seatText}</span>
                   </a>
                 );
               })}
             </nav>
+          </div>
+        </section>
+
+        <section className="el-exp" aria-label="التجربة" ref={expRef}>
+          <div className="el-wrap">
+            <ul className="el-exp-list">
+              {TOP_EXPERIENCE.map((x, i) => (
+                <li key={x.title} style={{ "--el-d": i }}>
+                  <p className="el-exp-t">{x.title}</p>
+                  <p className="el-exp-d">{x.text}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="el-sign">
+              <span className="el-sign-name">{FOUNDER_SIGN.name}</span>
+              <span className="el-sign-role">{FOUNDER_SIGN.role}</span>
+            </p>
           </div>
         </section>
 
