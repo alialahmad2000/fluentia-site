@@ -61,7 +61,7 @@
 .tt-sign-role { color: var(--tt-muted); font-size: 14.5px; line-height: 1.6; }
 
 /* 3–5 · per tier: the seat (server), the name, one paragraph, the price (calm, small), one button */
-.tt-tiers { position: relative; margin-top: clamp(72px, 9vw, 120px); display: grid; }
+.tt-tiers { position: relative; margin-top: clamp(48px, 9vw, 120px); display: grid; }
 .tt-split { display: none; }
 .tt-tier { padding-block: 48px; border-top: 1px solid var(--tt-rule); }
 .tt-tier:last-child { padding-bottom: 0; }

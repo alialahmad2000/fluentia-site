@@ -86,7 +86,7 @@ function Tier({ tier, cfg, src }) {
       <p className="tt-price">
         <b dir="ltr">{fmt(price)}</b>
         <span className="tt-cur">ر.س</span>
-        <span className="tt-unit">{tier.oneTime ? `دفعة وحدة لـ ${months} شهور` : tier.unit}</span>
+        <span className="tt-unit">{tier.oneTime ? `دفعة وحدة تغطي ${months} شهور` : tier.unit}</span>
       </p>
       {sold ? (
         <>
