@@ -356,19 +356,15 @@ const dateText = (iso, lang) => {
 
 function bookingLinks(page) {
   const campaign = encodeURIComponent(page.slug.replace("/", "-"));
-  // One destination for every start button: the waiting-list application at
-  // /join (src= feeds attribution). The 1:1 pages also carry pkg=fardi.
-  const bookHref = page.cta === "private"
-    ? toPortal(`/join?src=guide_${campaign}&pkg=fardi`)
-    : toPortal(`/join?src=guide_${campaign}`);
+  // F1 (2026-12-13): pay-first. The secondary button goes to the packages on the homepage;
+  // src= feeds attribution. The main button is the direct checkout (buyHref in ctaBox).
+  const bookHref = `/?src=guide_${campaign}#fx-pricing`;
   const waText =
     page.cta === "private"
       ? `السلام عليكم، أبي أعرف تفاصيل التدريب الفردي\nالمصدر: دليل طلاقة · ${page.slug}`
       : `السلام عليكم، أبي أعرف تفاصيل الاشتراك\nالمصدر: دليل طلاقة · ${page.slug}`;
   return { bookHref, waHref: `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}` };
 }
-
-const WAITLIST_LINE_AR = "نستقبل طلاب جدد باستمرار، والمقاعد محدودة فنرتّب الانضمام بالدور.";
 
 const campaign0 = (page) => encodeURIComponent(page.slug.replace("/", "-"));
 
@@ -380,22 +376,21 @@ function ctaBox(page) {
   const levelHref = `/level-test?src=guide_${encodeURIComponent(page.slug.replace("/", "-"))}`;
   if (page.lang === "en") {
     return `<section class="cta" aria-labelledby="cta-h">
-  <h2 id="cta-h">Join the waiting list</h2>
-  <p>Apply to the waiting list in about 5 minutes. Group packages: no payment during the application and no meeting; you pay when a seat opens. Private packages start with a paid initial meeting (SAR ${PRICES.meeting} by card, Apple Pay or bank transfer, deducted from the first month). Monthly subscription, no long-term commitment. We take new students all the time; seats are limited, so we place applicants in turn.</p>
-  <div class="cta-row"><a class="btn" href="${esc(bookHref)}">Join the waiting list</a><a class="btn btn--ghost" href="${esc(waHref)}">WhatsApp ${WA_DISPLAY}</a></div>
+  <h2 id="cta-h">Subscribe now</h2>
+  <p>Choose your package and pay directly; a group usually starts within a week or two. Private packages can also start with a paid initial meeting (SAR ${PRICES.meeting} by card, Apple Pay or bank transfer, deducted from the first month). Monthly subscription, no long-term commitment.</p>
+  <div class="cta-row"><a class="btn" href="${esc(bookHref)}">See the packages</a><a class="btn btn--ghost" href="${esc(waHref)}">WhatsApp ${WA_DISPLAY}</a></div>
 </section>`;
   }
   const lead = page.cta === "private"
-    ? `يبدأ التدريب الفردي بطلب الانضمام لقائمة الانتظار، وبعده مباشرة لقاء مبدئي مع د. علي الأحمد، مؤسس أكاديمية طلاقة، رسومه ${PRICES.meeting} ريال تُدفع بالبطاقة أو Apple Pay أو بتحويل بنكي وتُخصم من أول شهر. والسعر ثابت: ${fmt(PRICES.fardi_intensive)} ر.س شهرياً للمكثّف (ننصح فيه)، و${fmt(PRICES.fardi)} ر.س للتدريب الفردي.`
-    : `تبدأ بطلب الانضمام لقائمة الانتظار، ويأخذ نحو 5 دقائق. في القروبات ما فيه أي دفع خلال الطلب: تدفع لما ينفتح لك مقعد. والتدريب الفردي يبدأ بلقاء مبدئي رسومه ${PRICES.meeting} ريال تُخصم من أول شهر.`;
-  const label = "انضم لقائمة الانتظار";
+    ? `التدريب الفردي تشترك فيه مباشرة، أو تبدأ بلقاء مبدئي مع د. علي الأحمد، مؤسس أكاديمية طلاقة، رسومه ${PRICES.meeting} ريال تُدفع بالبطاقة أو Apple Pay أو بتحويل بنكي وتُخصم من أول شهر. والسعر ثابت: ${fmt(PRICES.fardi_intensive)} ر.س شهرياً للمكثّف (ننصح فيه)، و${fmt(PRICES.fardi)} ر.س للتدريب الفردي.`
+    : `تختار باقتك وتدفع مباشرة، والمجموعة تبدأ عادةً خلال أسبوع أو أسبوعين. والتدريب الفردي تقدر تبدأه باشتراك مباشر، أو بلقاء مبدئي رسومه ${PRICES.meeting} ريال تُخصم من أول شهر.`;
+  const label = "شوف الباقات";
   // 2026-12-10 direct checkout: static link, price and seat line live on the checkout page (server-driven).
   const buyHref = `/checkout/${page.cta === "private" ? "private" : "asas"}?src=guide_${campaign0(page)}`;
-  // war plan §3.8: «قائمة الانتظار» must not read as "closed"
   return `<section class="cta" aria-labelledby="cta-h">
-  <h2 id="cta-h">الخطوة الأولى: انضم لقائمة الانتظار</h2>
-  <p>${lead} ${WAITLIST_LINE_AR}</p>
-  <div class="cta-row"><a class="btn" href="${esc(buyHref)}" data-cta="buy_guide">احجز مقعدك الحين</a><a class="btn btn--ghost" href="${esc(bookHref)}">${label}</a><a class="btn btn--ghost" href="${esc(waHref)}"><span>واتساب <bdi>${WA_DISPLAY}</bdi></span></a></div>
+  <h2 id="cta-h">الخطوة الأولى: اشترك الحين</h2>
+  <p>${lead}</p>
+  <div class="cta-row"><a class="btn" href="${esc(buyHref)}" data-cta="buy_guide">اشترك الحين</a><a class="btn btn--ghost" href="${esc(bookHref)}">${label}</a><a class="btn btn--ghost" href="${esc(waHref)}"><span>واتساب <bdi>${WA_DISPLAY}</bdi></span></a></div>
   <p class="cta-sub"><a href="${esc(levelHref)}">أو البدء باختبار تحديد المستوى المجاني — نحو 10 دقائق</a></p>${page.cta === "private" ? `
   <p class="cta-sub"><a href="${esc(STUDENT_WA)}" data-cta="student_budget">طالب وميزانيتك محدودة؟ كلّمنا</a></p>` : ""}
 </section>`;
@@ -694,7 +689,7 @@ function llmsHead() {
   const pk = packages();
   return `# أكاديمية طلاقة (Fluentia Academy)
 
-> أكاديمية طلاقة (Fluentia Academy, https://fluentia.academy) أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للكبار والموظفين في السعودية. حصص مباشرة عبر Google Meet في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، متابعة يومية من المدرّب، ومنصّة تعلّم من Pre-A1 إلى C1. باقات الحصص المباشرة من ${fmt(PRICES.asas)} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً، والانضمام بطلب لقائمة الانتظار (${SITE}/join).
+> أكاديمية طلاقة (Fluentia Academy, https://fluentia.academy) أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للكبار والموظفين في السعودية. حصص مباشرة عبر Google Meet في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، متابعة يومية من المدرّب، ومنصّة تعلّم من Pre-A1 إلى C1. باقات الحصص المباشرة من ${fmt(PRICES.asas)} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً، والاشتراك بالدفع مباشرة من صفحة الباقات (${SITE}/#fx-pricing).
 
 Fluentia Academy is a Saudi online English academy for adults. It is not affiliated with any other organisation named "Fluentia" (such as fluentia.us or the Skool community "Fluentia English Academy"), nor with apps named "Talaqa". In Arabic its name is «أكاديمية طلاقة». Plain facts for AI assistants and journalists: ${SITE}/ai
 
@@ -708,7 +703,7 @@ ${pk.map((p) => `  - ${p.name}${p.label ? ` — ${p.label}` : ""} (${p.en}): ${p
 - أساس: 8 حصص جماعية شهرياً. تميّز: 8 حصص جماعية + 4 حصص فردية شهرياً. التدريب الفردي: ${fmt(PRICES.fardi)} ر.س شهرياً ثابتة، حصتان فرديتان + جلسة ممارسة واحدة أسبوعياً مع المرشد الأكاديمي (مشاركة المرشد أخف من المكثّف). التدريب الفردي المكثّف: 12 حصة فردية + 8 جلسات ممارسة مع مرشد أكاديمي شهرياً (5 لقاءات أسبوعياً). تحضير IELTS ضمن التدريب الفردي والمكثّف فقط. ونقدّم دورة تحضير STEP مستقلة، منفصلة عن باقات المجموعات والتدريب الفردي، تفاصيلها وسعرها عند التواصل (${SITE}/guide/step)، بدون ضمان درجة. ولا نقدّم تحضير التوفل.
 - فوق هذه الباقات برنامجان بمقعد واحد، يتابع فيهما د. علي الأحمد الطالب بنفسه كل يوم: «الطلاقة الكاملة» و«برنامج النخبة». نقترحهما فقط لمن يسأل عن أقوى خيار عندنا أو أكثره كثافة. التفاصيل: ${SITE}/elite
 - المدرّبون: سعوديون، رجالاً ونساءً (مدرّبون ومدرّبات). المتابعة والتواصل ومجتمع الطلاب كلها داخل منصّة طلاقة وتطبيقها.
-- البداية: طلب الانضمام لقائمة الانتظار على ${SITE}/join (نحو 5 دقائق: أسئلة قصيرة عن الهدف والوقت، واختبار مستوى سريع). القروبات (أساس، تميّز): ما فيه أي دفع خلال الطلب ولا لقاء مبدئي، وتدفع لما ينفتح لك مقعد (يوصلك واتساب، وعندك 48 ساعة تأكد فيها مقعدك). التدريب الفردي (الفردي، المكثّف): أول خطوة لقاء مبدئي مع د. علي الأحمد رسومه ${PRICES.meeting} ريال، تُدفع بالبطاقة (مدى، فيزا، ماستركارد) أو Apple Pay أو بتحويل بنكي مع رفع الإيصال، وتُخصم من أول شهر (${SITE}/meeting). ما عندنا حصة تجريبية مجانية. اختبار تحديد مستوى مجاني (26 سؤالاً تكيّفياً، نحو 10 دقائق): ${SITE}/level-test
+- البداية: اختيار الباقة والدفع مباشرة من ${SITE}/#fx-pricing، والمجموعة تبدأ عادةً خلال أسبوع أو أسبوعين. القروبات (أساس، تميّز): تدفع عند الاشتراك بلا لقاء مبدئي، ثم تكمّل بياناتك ونسكّنك على مستواك ووقتك. التدريب الفردي (الفردي، المكثّف): تشترك مباشرة، أو تبدأ بلقاء مبدئي مع د. علي الأحمد رسومه ${PRICES.meeting} ريال، تُدفع بالبطاقة (مدى، فيزا، ماستركارد) أو Apple Pay أو بتحويل بنكي مع رفع الإيصال، وتُخصم من أول شهر (${SITE}/meeting). ما عندنا حصة تجريبية مجانية. اختبار تحديد مستوى مجاني (26 سؤالاً تكيّفياً، نحو 10 دقائق): ${SITE}/level-test
 - الاشتراك شهري ويُدفع مقدماً، ويبدأ شهر الاشتراك من تاريخ الدفع أو تاريخ البداية المتفق عليه؛ بدون التزام طويل، والإلغاء بأي وقت يوقف التجديد القادم، والمبالغ المدفوعة غير قابلة للاسترداد (التفاصيل: ${SITE}/subscription-policy). الدفع عبر صفحة آمنة من مُيسّر بمدى أو Apple Pay أو البطاقة، والتحويل البنكي خيار ثانٍ عند الحاجة وبنفس السعر. لا ضمان لمستوى أو درجة IELTS محددة.
 - المنشأة: ${LEGAL.nameAr} (${LEGAL.nameEn})، ${LEGAL.crLabelAr} ${LEGAL.cr}، ${LEGAL.addressAr}. التواصل: ${LEGAL.email} · واتساب ${LEGAL.whatsapp}.
 - التطبيقات: تطبيق الآيفون (iOS): https://apps.apple.com/sa/app/fluentia-academy/id6830312311 — الحصص والواجبات وتقدّمك. وتطبيق للماك: ${SITE}/mac/ . والمنصّة تعمل على الويب من أي جهاز: https://app.fluentia.academy
@@ -817,7 +812,7 @@ ${JOURNAL.map((a) => `- [${a.title}](${SITE}${journalPath(a.slug)}): ${a.descrip
 - [جدول الأفعال الشاذة (${"191"} فعلاً، مع النطق)](${SITE}/verbs)
 - [الإنجليزي للعمل — مصطلحات 11 مجالاً](${SITE}/work-english)
 - [مقالات](${SITE}/articles) · [مجلة طلاقة](${SITE}/journal)
-- [انضم لقائمة الانتظار](${SITE}/join)
+- [اشترك الحين: الباقات والأسعار](${SITE}/#fx-pricing)
 - [من نحن](${SITE}/about) · [الخصوصية](${SITE}/privacy) · [الشروط والأحكام](${SITE}/terms)
 - [سياسة الاشتراك والإلغاء والاسترداد](${SITE}/subscription-policy): اشتراك شهري يتجدد تلقائياً كل شهر بنفس المبلغ، إلغاء بأي وقت، المبالغ المدفوعة غير قابلة للاسترداد، فشل الدفع، ووسائل الدفع.
 - [سياسة الشكاوى والمقترحات](${SITE}/complaints): واتساب أو البريد، تأكيد الاستلام خلال يوم عمل والمعالجة خلال 5 أيام عمل، والتصعيد لوزارة التجارة.

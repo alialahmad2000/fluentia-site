@@ -12,7 +12,6 @@ import { track } from "../../lib/track";
 import "./work.css";
 import LegalFooter from "../../components/LegalFooter";
 
-import { toPortal } from "../../lib/portal";
 /* ============================================================================
  * /work-english/:slug — one field's work-English glossary.
  *
@@ -280,13 +279,13 @@ export default function WorkEnglishPage() {
         {/* Booking door for the reader who wants a plan, not just the glossary.
             Plain <a> so the prerendered page works before hydration. */}
         <aside className="we-cta">
-          <h2>الخطوة الأولى: طلب الانضمام</h2>
+          <h2>الخطوة الأولى: اشترك الحين</h2>
           <p>
-            طلب الانضمام لقائمة الانتظار ياخذ نحو 5 دقائق. في القروبات ما فيه أي دفع خلال الطلب، وتدفع لما ينفتح لك مقعد. والتدريب الفردي يبدأ بلقاء مبدئي رسومه 53 ريال تُخصم من أول شهر.
+            تختار باقتك وتدفع مباشرة، والمجموعة تبدأ عادةً خلال أسبوع أو أسبوعين. والتدريب الفردي تقدر تشترك فيه مباشرة، أو تبدأ بلقاء مبدئي رسومه 53 ريال تُخصم من أول شهر.
           </p>
           <div className="links">
-            <PrimaryCTA href={toPortal(`/join?src=work_${page.slug}`)} data-cta={`work_${page.slug}_book`}>
-              انضم لقائمة الانتظار ←
+            <PrimaryCTA href={`/prices?src=work_${page.slug}`} data-cta={`work_${page.slug}_book`}>
+              شوف الباقات ←
             </PrimaryCTA>
             <a className="we-ghost" href="/level-test">اختبار تحديد المستوى</a>
           </div>

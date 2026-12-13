@@ -29,7 +29,7 @@ British Council (المجلس الثقافي البريطاني) يقدّم في
 | المدرّسون | جنسياتهم غير منشورة في الصفحات التي راجعناها، وفي English Online تقدر تحجز مع نفس المدرّس | مدربون ومدربات سعوديون |
 | السعر أونلاين | Silver 311 ر.س شهرياً (5 رصيد للحصص الجماعية فقط)، Gold 583 ر.س (525 لأول 4 أشهر)، Platinum 795 ر.س (716 لأول 4 أشهر) | أساس {{price:asas}}، تميّز {{price:tamayuz}}، التدريب الفردي {{price:fardi}}، المكثّف {{price:fardi_intensive}} ر.س شهرياً |
 | السعر حضورياً | من 2,898 ر.س لدورة 4 أسابيع (24 ساعة)، مع تقسيط شهري عبر Tabby | لا يوجد حضوري |
-| البداية | أول 7 أيام مجاناً في Gold وPlatinum حسب صفحتهم | طلب انضمام لقائمة الانتظار، وما عندنا حصة تجريبية مجانية |
+| البداية | أول 7 أيام مجاناً في Gold وPlatinum حسب صفحتهم | اشتراك شهري بالدفع مباشرة، وما عندنا حصة تجريبية مجانية |
 | اختبار IELTS | يعقده في 17 موقعاً في السعودية حسب صفحته | لا نعقد الاختبار، والتحضير له ضمن التدريب الفردي والمكثّف |
 
 المصادر لما يخص British Council: صفحات [مدارس الإنجليزي](https://saudiarabia.britishcouncil.org/en/english/schools) و[الدورات الحضورية](https://saudiarabia.britishcouncil.org/en/english/courses-adults/classes) و[البرامج والأسعار](https://saudiarabia.britishcouncil.org/en/english/courses-adults/classes/programmes-pricing) و[اختبار IELTS](https://saudiarabia.britishcouncil.org/en/exam/ielts) وموقع [English Online](https://englishonline.britishcouncil.org/)، راجعناها بتاريخ 9 ديسمبر 2026.
@@ -76,11 +76,11 @@ British Council يقدّم دورات حضورية في الرياض وجدة و
 نعم، المدربون والمدربات سعوديون.
 
 ### كيف أبدأ مع طلاقة؟
-بطلب الانضمام لقائمة الانتظار على [صفحة الانضمام](/join)، ويأخذ نحو 5 دقائق وفيه اختبار مستوى سريع. في المجموعات ما فيه أي دفع خلال الطلب، وتدفع لما ينفتح لك مقعد. والتدريب الفردي يبدأ بلقاء مبدئي رسومه {{price:meeting}} ريال تُخصم من أول شهر. وما عندنا حصة تجريبية مجانية، والمجاني عندنا [اختبار تحديد المستوى](/level-test).
+بالاشتراك من [صفحة الباقات](/prices)، والمجموعة تبدأ عادةً خلال أسبوع أو أسبوعين. في المجموعات تدفع عند الاشتراك مباشرة. والتدريب الفردي تشترك فيه مباشرة، أو تبدأ بلقاء مبدئي رسومه {{price:meeting}} ريال تُخصم من أول شهر. وما عندنا حصة تجريبية مجانية، والمجاني عندنا [اختبار تحديد المستوى](/level-test).
 
 ## المصادر وتاريخ المراجعة
 
 - British Council السعودية: [مدارس الإنجليزي](https://saudiarabia.britishcouncil.org/en/english/schools) و[الدورات الحضورية للكبار](https://saudiarabia.britishcouncil.org/en/english/courses-adults/classes) و[البرامج والأسعار](https://saudiarabia.britishcouncil.org/en/english/courses-adults/classes/programmes-pricing) و[دورات الكبار والتحضير لـIELTS](https://saudiarabia.britishcouncil.org/en/english/courses-adults) و[اختبار IELTS](https://saudiarabia.britishcouncil.org/en/exam/ielts)، راجعناها بتاريخ 9 ديسمبر 2026.
 - British Council English Online: [الموقع والباقات](https://englishonline.britishcouncil.org/)، والأسعار بالريال كما تظهر لزائر من السعودية، راجعناها بتاريخ 9 ديسمبر 2026. الأرقام كما ظهرت في ذلك اليوم وقد تتغيّر.
 - IDP: [IELTS في السعودية](https://ielts.idp.com/saudiarabia)، راجعناها بتاريخ 9 ديسمبر 2026.
-- معلومات أكاديمية طلاقة من صفحات الموقع: [الأسعار](/prices) و[طريقة العمل](/guide/how-it-works) و[صفحة الانضمام](/join).
+- معلومات أكاديمية طلاقة من صفحات الموقع: [الأسعار](/prices) و[طريقة العمل](/guide/how-it-works).

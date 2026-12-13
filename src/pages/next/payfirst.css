@@ -33,3 +33,9 @@ html.fx-menu-open .fx-next .pf-bar { transform: translateY(110%); visibility: hi
   padding-block: 8px;
   overflow: visible;
 }
+
+/* F1 (CLS): on phones the CTA and the «see inside» link wrap onto two rows once Alexandria loads; with the fallback font they
+   fit on one, so the row grew by 50px and pushed the whole scene down. Same two-row layout from the first paint. */
+@media (max-width: 421px) {
+  .fx-dawn .dh-actions { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
+}

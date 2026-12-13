@@ -5,8 +5,8 @@
  * dividers, Reveal, card surfaces, the gold VIP accent. Homepage components are
  * reused where one fits (header, «لكل مهنة إنجليزيتها الخاصة», fit/not-fit,
  * FAQ, final CTA, footer), rendered under a CtaContext so every primary button
- * reads «انضم لقائمة الانتظار» and goes to the waiting-list application
- * (/join?src=private&pkg=…). Only the hero orbit, team cards, week strip,
+ * reads «اشترك الحين» and goes straight to checkout
+ * (/checkout/<pkg>?src=private). Only the hero orbit, team cards, week strip,
  * comparison and the closing note are this page's own.
  *
  * The on-page PrivateLeadForm is no longer rendered (file kept): private
@@ -43,7 +43,6 @@ import StoriesFeature from "../../components/stories/StoriesFeature";
 import storiesCss from "../../components/stories/stories.css?inline";
 import { storiesFor } from "../../data/stories";
 
-import { toPortal } from "../../lib/portal";
 // Stories from 1:1 students — beside «منهج مبني على مجالك».
 const PRIVATE_STORIES = storiesFor("private");
 import {
@@ -84,8 +83,8 @@ const SERVICE_LD = {
   })),
 };
 
-const JOIN_LABEL = "انضم لقائمة الانتظار";
-const joinHref = (pkg) => toPortal(`/join?src=private&pkg=${encodeURIComponent(pkg || "fardi")}`);
+const JOIN_LABEL = "اشترك الحين";
+const joinHref = (pkg) => `/checkout/${pkg === "fardi_intensive" ? "intensive" : "private"}?src=private`;
 const COOKIE_DIALOG = '[aria-labelledby="fluentia-cookie-title"]';
 const TEAM_ICONS = { teacher: UserRound, mentor: Compass, platform: LayoutGrid };
 
@@ -445,12 +444,12 @@ export default function PrivatePage() {
                 }
               />
 
-              {/* ── Start: the same waiting-list application ── */}
+              {/* ── Start: direct checkout ── */}
               <section className="v1-section p-sec p-form-sec" aria-label={JOIN_LABEL}>
                 <div className="v1-container">
                   <div className="v1-card j-card p-form-card" id="private-form" ref={formRef} style={{ textAlign: "center" }}>
                     <p className="p-sub" style={{ margin: "0 auto 20px" }}>
-                      التدريب الفردي يبدأ بنفس الطلب: تعبّي بياناتك وهدفك، وأول خطوة بعده لقاء مبدئي مع د. علي، رسومه 53 ريال وتُخصم من أول شهر.
+                      التدريب الفردي تشترك فيه مباشرة، وبعدها تكمّل بياناتك وهدفك ونرتّب معك أول حصة. وإذا تفضّل تبدأ بلقاء مبدئي مع د. علي، رسومه 53 ريال وتُخصم من أول شهر.
                     </p>
                     <a href={joinHref()} className="v1-cta v1-cta-primary">
                       {JOIN_LABEL} <span aria-hidden>←</span>

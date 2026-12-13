@@ -2,14 +2,12 @@ import { Helmet } from 'react-helmet-async';
 import Seo from '../../components/Seo';
 import { LegalLine, LegalLinks, LegalStyles } from '../../components/LegalFooter';
 import { MARK_BOX, MARK_PATHS } from '../../lib/brandMark';
-import { CTA_LABEL } from '../next/copy';
 import {
   MEETING_FEE_SAR, MEETING_HOST, MEETING_MINUTES, MEETING_STEPS, MEETING_FAQ, meetingFaqLd,
 } from '../../content/paidMeeting';
 import MeetingCheckout from './MeetingCheckout';
 import '../apply/apply.css';
 
-import { toPortal } from "../../lib/portal";
 /**
  * /meeting — «اللقاء المبدئي للتدريب الفردي» explained (2026-12-06).
  * Prerendered + indexable (PAGE_SEO["/meeting"]). There is no booking here on purpose:
@@ -66,7 +64,7 @@ export default function MeetingExplainer() {
         <section className="jx-fee" aria-labelledby="jx-fee-h">
           <h2 className="jx-h2" id="jx-fee-h">رسوم تأكيد الجدية</h2>
           <p className="jx-fee-n"><strong>{MEETING_FEE_SAR}</strong> ريال</p>
-          <p className="jx-fee-note">تُخصم من أول شهر عند اشتراكك. تدفع بالبطاقة (مدى أو Apple Pay أو فيزا وماستركارد) عبر صفحة آمنة من مُيسّر، أو بتحويل بنكي ترفع إيصاله من رابط اللقاء اللي يوصلك بعد طلب الانضمام.</p>
+          <p className="jx-fee-note">تُخصم من أول شهر عند اشتراكك. تدفع بالبطاقة (مدى أو Apple Pay أو فيزا وماستركارد) عبر صفحة آمنة من مُيسّر، أو بتحويل بنكي ترفع إيصاله من رابط اللقاء اللي يوصلك بعد طلب اللقاء.</p>
         </section>
 
         <section aria-labelledby="jx-steps-h">
@@ -98,9 +96,9 @@ export default function MeetingExplainer() {
         <MeetingCheckout />
 
         <section className="jx-cta" aria-labelledby="jx-cta-h">
-          <h2 className="jx-h2" id="jx-cta-h">تبدأ من الطلب</h2>
-          <p>الطلب ياخذ 5 دقائق تقريباً. إذا كان التدريب الفردي هو الأنسب لك، يوصلك رابط اللقاء المبدئي في آخره.</p>
-          <a className="ja-btn ja-btn--primary ja-btn--big" href={toPortal("/join?src=meeting_page")}>{CTA_LABEL}</a>
+          <h2 className="jx-h2" id="jx-cta-h">أو اشترك مباشرة</h2>
+          <p>اللقاء المبدئي اختياري. تقدر تختار باقتك وتدفع مباشرة، وتحدد معنا الخطة بعد الاشتراك.</p>
+          <a className="ja-btn ja-btn--primary ja-btn--big" href="/prices?src=meeting_page">اشترك الحين</a>
           <a className="jx-sub-link" href="/#fx-lanes">قارن القروب والفردي</a>
         </section>
       </main>

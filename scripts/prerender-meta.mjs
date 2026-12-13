@@ -237,7 +237,7 @@ const NOT_FOUND_STATIC = `<noscript>
         <p>الرابط اللي فتحته غير موجود أو انتقل لمكان ثاني. هذي أهم صفحات أكاديمية طلاقة:</p>
         <p><a href="/guide/" style="color:#7dd3fc">دليل طلاقة: شروحات وأسعار وأسئلة شائعة</a></p>
         <p><a href="/level-test" style="color:#7dd3fc">اختبار تحديد مستوى الإنجليزي المجاني</a></p>
-        <p><a href="/join" style="color:#7dd3fc">انضم لقائمة الانتظار</a></p>
+        <p><a href="/#fx-pricing" style="color:#7dd3fc">الباقات والاشتراك</a></p>
         <p><a href="/" style="color:#7dd3fc">الصفحة الرئيسية</a></p>
       </main>
     </noscript>`;

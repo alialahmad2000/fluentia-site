@@ -14,7 +14,7 @@ cta: home
 howto: false
 lang: en
 ---
-Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy for adults, with one-to-one programmes for employees and professionals. Classes are live on Google Meet, in a small group of up to 7 students at the same level or one-to-one. Live-class packages run from SAR {{price:asas}} to SAR {{price:fardi_intensive}} a month, and you join by applying to the waiting list at [fluentia.academy/join](/join).
+Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy for adults, with one-to-one programmes for employees and professionals. Classes are live on Google Meet, in a small group of up to 7 students at the same level or one-to-one. Live-class packages run from SAR {{price:asas}} to SAR {{price:fardi_intensive}} a month, and you join by choosing a package and paying directly at [fluentia.academy](/).
 
 ## What is Fluentia Academy?
 
@@ -29,7 +29,7 @@ Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy
 | Group size | maximum 7 students, all at the same level |
 | One-to-one | available in three packages |
 | Prices | live-class packages from SAR {{price:asas}} to SAR {{price:fardi_intensive}} a month |
-| First step | apply to the waiting list at fluentia.academy/join (about 5 minutes) |
+| First step | choose a package and pay directly at fluentia.academy |
 
 ## Who founded Fluentia Academy, and where is it based?
 
@@ -75,7 +75,7 @@ The academic mentor in the intensive programme is a different person from the te
 - No long-term commitment and no cancellation fee: cancelling stops the next renewal, and access continues to the end of the paid month.
 - Package changes (up or down) take effect from the next renewal date; no mid-month price change.
 - Payment is by mada, Apple Pay or card (Visa, Mastercard). Monthly subscriptions are paid the same way, on a secure Moyasar page; bank transfer is a second option at the same price.
-- Private packages start with a paid initial meeting: SAR 53, deducted from the first month. Group packages have no payment during the application.
+- Private packages can start with a paid initial meeting (SAR 53, deducted from the first month) or with a direct subscription. Group packages are paid directly when you subscribe.
 - The apps contain no payments.
 - No guarantee of a specific level or IELTS band: results depend on the learner's commitment and practice.
 - The terms are governed by Saudi law; disputes go to the competent courts of the Kingdom of Saudi Arabia.
@@ -85,9 +85,9 @@ Full text (Arabic with an English version): [Subscription, Cancellation & Refund
 
 ## How do you start at Fluentia Academy?
 
-1. **Apply to the waiting list** at [fluentia.academy/join](/join): a few short questions about you, your goal and your schedule, plus a quick level check (about 10 questions). It takes about 5 minutes, and you see the result straight away.
-2. **Group packages (Asas and Tamayuz):** no payment during the application and no meeting. You get a reserved seat or your place in the queue. When a seat opens you get a WhatsApp message and have 48 hours to confirm it and pay.
-3. **Private packages (Private training and Intensive):** the first step is an initial meeting with Dr. Ali Alahmad, founder of Fluentia Academy. The fee is SAR 53 and is deducted from the first month: after applying you receive the meeting link, pay by card (mada, Visa, Mastercard), Apple Pay or bank transfer, then receive the meeting time. The meeting lasts 15 to 20 minutes on Google Meet ([how the meeting works](/meeting), Arabic).
+1. **Subscribe** from the [packages page](/prices): choose your package and pay directly. A group usually starts within a week or two.
+2. **Group packages (Asas and Tamayuz):** you pay when you subscribe, with no meeting. After payment you complete your details and our team places you in a group that fits your level and schedule.
+3. **Private packages (Private training and Intensive):** you can subscribe directly, or start with an initial meeting with Dr. Ali Alahmad, founder of Fluentia Academy. The fee is SAR 53 and is deducted from the first month: after requesting the meeting you receive its link, pay by card (mada, Visa, Mastercard), Apple Pay or bank transfer, then receive the meeting time. The meeting lasts 15 to 20 minutes on Google Meet ([how the meeting works](/meeting), Arabic).
 4. **Monthly payment, first classes and platform access.** The subscription is monthly and paid in advance; the subscription month starts on the payment date or on the agreed start date. The platform is open from day one, and the academy's trainers are Saudi, men and women. The free [placement test](/level-test) is optional.
 5. **Follow-up and progress.** Follow-up, communication and the student community all happen inside the Fluentia platform and app; assessments are monthly in Asas and weekly in Tamayuz.
 
@@ -133,8 +133,8 @@ Live-class packages: Asas SAR {{price:asas}}, Tamayuz SAR {{price:tamayuz}}, Pri
 ### How many students are in a group class?
 A maximum of 7, all at the same level.
 
-### Do I pay anything when I apply?
-For group packages, no: there is no payment during the application, and you pay when a seat opens. Private packages start with an initial meeting whose SAR {{price:meeting}} fee is deducted from the first month.
+### When do I pay?
+Group packages are paid when you subscribe. Private packages can be subscribed to directly, or you can start with an initial meeting whose SAR {{price:meeting}} fee is deducted from the first month.
 
 ### Where is Fluentia Academy based, and who founded it?
 Fluentia Academy (أكاديمية طلاقة) is based in Madinah, Saudi Arabia, and was founded in 2021 by Dr. Ali Alahmad. It is a Saudi online English academy for adults; classes run live on Google Meet, so learners can join from any city in Saudi Arabia or the Gulf.
