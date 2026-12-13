@@ -124,12 +124,14 @@
       gtag('js', new Date());
       gtag('config', 'G-19G2SJ1WYL');
       gtag('config', 'AW-9314838750');
-      // On the level test the tags wait one step longer: until the visitor first
-      // touches, scrolls or types (every test step starts with a tap), or 7 s after
-      // load at the latest. Their ~350 KB of script would otherwise run while the
-      // first question is becoming tappable. Queued calls are sent unchanged.
+      // The tag scripts (gtag ~350 KB, plus the TikTok / ChatGPT pixels when the visitor
+      // consented) wait until after the page's load event AND the visitor first touches,
+      // scrolls or types, or 5 s after load at the latest (7 s on the level test, whose
+      // every step starts with a tap). Their script would otherwise run while the first
+      // screen is still settling. Queued calls (dataLayer / ttq / oaiq) are sent unchanged.
       window.__afterLoad = (function () {
-        var lazy = /^\/(level-test|test)(\/|$)/.test(location.pathname);
+        var lazy = true;
+        var wait = /^\/(level-test|test)(\/|$)/.test(location.pathname) ? 7000 : 5000;
         var queue = [], ready = false;
         function go() {
           if (ready) return;
@@ -141,7 +143,7 @@
         function onLoad() {
           if (!lazy) return go();
           ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (t) { addEventListener(t, go, { capture: true, passive: true }); });
-          setTimeout(go, 7000);
+          setTimeout(go, wait);
         }
         if (document.readyState === 'complete') onLoad();
         else addEventListener('load', onLoad, { once: true });
