@@ -84,6 +84,41 @@
       }
     </style>
 
+    <!-- /preview-light (private light preview, src/pages/preview-light/): every tracking
+         call below stays wired, but nothing leaves the browser. gtag's dataLayer, ttq and
+         oaiq become console loggers ("[preview] would fire: …") and __afterLoad never
+         loads gtag.js or the TikTok / ChatGPT pixel scripts. Any other path: returns at once. -->
+    <script>
+      (function (w) {
+        if (!/^\/preview-light(\/|$)/.test(location.pathname)) return;
+        w.__previewNoTrack = true;
+        function log(what, data) {
+          try { console.log('[preview] would fire: ' + what, data === undefined ? '' : data); } catch (e) {}
+        }
+        var dl = [];
+        dl.push = function () {
+          for (var i = 0; i < arguments.length; i++) {
+            var a = arguments[i] || [];
+            log('gtag ' + a[0] + (typeof a[1] === 'string' ? ' ' + a[1] : ''), a[2] || (typeof a[1] === 'object' ? a[1] : undefined));
+          }
+          return Array.prototype.push.apply(this, arguments);
+        };
+        w.dataLayer = dl;
+        var never = function (fn) {
+          log(fn && fn === w.__loadTikTok ? 'load TikTok pixel script' : fn ? 'load gtag.js script' : 'load ChatGPT pixel script');
+        };
+        Object.defineProperty(w, '__afterLoad', { get: function () { return never; }, set: function () {} });
+        var ttq = [];
+        ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group',
+          'enableCookie', 'disableCookie', 'holdConsent', 'revokeConsent', 'grantConsent', 'load', 'instance'].forEach(function (m) {
+          Object.defineProperty(ttq, m, { value: function (a, b) { log('ttq.' + m + (typeof a === 'string' ? ' ' + a : ''), b); return ttq; } });
+        });
+        Object.defineProperty(w, 'ttq', { get: function () { return ttq; }, set: function () {} });
+        var oaiq = function (a, b, c) { log('oaiq ' + a + (typeof b === 'string' ? ' ' + b : ''), typeof b === 'string' ? c : b); };
+        Object.defineProperty(w, 'oaiq', { get: function () { return oaiq; }, set: function () {} });
+      })(window);
+    </script>
+
     <!-- Consent first (Consent Mode v2 + TikTok holdConsent). Nothing measures or
          sets an ad/analytics cookie until the visitor says yes in the cookie banner
          (src/components/CookieBanner.jsx, localStorage "fluentia_cookie_consent_v1",

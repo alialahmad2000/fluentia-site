@@ -80,6 +80,9 @@ export const CLIENT_ONLY_ROUTES = [
   // Homepage visual-direction previews (/preview, /preview/a|b|c): client-rendered,
   // noindex (meta + the X-Robots-Tag in public/_headers), never in the sitemap.
   ...HOME_PREVIEW_ROUTES,
+  // 2026-12-13 private LIGHT preview of today's homepage (src/pages/preview-light/): client-only shell,
+  // noindex (shell meta + Helmet + X-Robots-Tag in public/_headers), not in the sitemap, robots.txt or llms.txt.
+  "/preview-light",
 ];
 
 /**

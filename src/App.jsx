@@ -38,6 +38,7 @@ const HomePreviewA = lazy(() => import('./pages/landing-preview/a/PreviewA'));
 const HomePreviewB = lazy(() => import('./pages/landing-preview/b/PreviewB'));
 const HomePreviewC = lazy(() => import('./pages/landing-preview/c/PreviewC'));
 const NextLanding = lazy(() => import('./pages/next/NextLanding'));
+const PreviewLight = lazy(() => import('./pages/preview-light/PreviewLight'));
 const AscentLanding = lazy(() => import('./pages/ascent/AscentLanding'));
 const JourneyLanding = lazy(() => import('./pages/journey/JourneyLanding'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
@@ -1285,6 +1286,9 @@ function AppRoutes(){
         : <Suspense fallback={VFallback}><V5Landing /></Suspense>} />
       {/* The homepage as it was before «الفجر» (2026-11-14), frozen for comparison and rollback. */}
       <Route path="/home-v1" element={<Suspense fallback={NEXT_FALLBACK}><NextLanding seoPath="/home-v1" /></Suspense>} />
+      {/* Private LIGHT preview of today's homepage: same component and copy, light skin (noindex, unlinked,
+          client-only, not in the sitemap; tracking suppressed by the /preview-light guard in index.html). */}
+      <Route path="/preview-light" element={<Suspense fallback={<div style={{ minHeight: '100vh', background: '#FAF8F4' }} />}><PreviewLight /></Suspense>} />
       <Route path="/classic" element={<Suspense fallback={VFallback}><V5Landing /></Suspense>} />
       {/* «مستشار طلاقة» — the AI admissions chat (admissions-bot edge function). The old
           form it replaced stays reachable at /start/form, linked at the bottom of the chat. */}

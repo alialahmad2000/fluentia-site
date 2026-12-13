@@ -182,8 +182,11 @@ const CAMPAIGN_CTA = { label: CTA_LABEL, pricingFoot: CAMPAIGN_PRICING_FOOT };
  *   unchanged) instead of the homepage modal; pricing buttons preselect their
  *   package. Homepage components read CtaContext and drop links that would
  *   leave the page.
+ * `themeClass` / `themeCss` — /preview-light only (src/pages/preview-light/): an
+ *   extra class on the root and one more stylesheet injected after all the others.
+ *   Both empty by default, so every other route renders exactly as before.
  */
-export default function NextLanding({ seoPath = "/next", campaign = false, dawn: dawnProp = false }) {
+export default function NextLanding({ seoPath = "/next", campaign = false, dawn: dawnProp = false, themeClass = "", themeCss = "" }) {
   const dawn = dawnProp && !campaign;
   // Pay-first: the packages right after the hero, «اشترك الحين» everywhere. Only the dawn homepage.
   const payFirst = dawn;
@@ -402,7 +405,7 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
      <CtaContext.Provider value={campaign ? CAMPAIGN_CTA : null}>
      <PayFirstContext.Provider value={payFirst}>
      <StoriesProvider stories={campaign ? [] : STORIES} payFirst={payFirst}>
-      <div ref={rootRef} className={`v1-scope v5-scope fx-next${campaign ? "" : " fx-home"}${dawn ? " fx-dawn" : ""}`} dir="rtl" data-campaign={campaign ? "" : undefined}>
+      <div ref={rootRef} className={`v1-scope v5-scope fx-next${campaign ? "" : " fx-home"}${dawn ? " fx-dawn" : ""}${themeClass ? ` ${themeClass}` : ""}`} dir="rtl" data-campaign={campaign ? "" : undefined}>
         {/* The client and server bundles may stringify boot() differently; the
             script has already run by the time React hydrates it. */}
         <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: BOOT }} />
@@ -411,6 +414,7 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
             giant type needs it (Kufam chosen by Ali, 2026-09-27). */}
         <link rel="preload" as="font" type="font/woff2" href="/fonts/kufam-800-arabic.woff2" crossOrigin="" />
         {campaign ? <style dangerouslySetInnerHTML={{ __html: JOIN_CSS + FORM_BLOCK_CSS }} /> : <style dangerouslySetInnerHTML={{ __html: STORIES_CSS }} />}
+        {themeCss ? <style dangerouslySetInnerHTML={{ __html: themeCss }} /> : null}
         <Seo path={seoPath} />
         {campaign ? (
           <Helmet>

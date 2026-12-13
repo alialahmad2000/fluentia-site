@@ -1,0 +1,74 @@
+/* ============================================================
+ * /preview-light — LP2 BASE layer: flat ground, no decoration that the
+ * FLAT rule forbids, readable text. LP3 designs each section on top of this
+ * (one block per section, in live order, under the headings below).
+ * Every selector starts with .theme-light, so nothing here reaches `/`.
+ * ============================================================ */
+
+/* ---- Global: page ground, no blur anywhere, no glow shadows ---- */
+html:has(.theme-light),
+body:has(.theme-light) { background: var(--bg-page); }
+.theme-light.fx-dawn.fx-next { background: var(--bg-page); color: var(--text-primary); }
+.theme-light *,
+.theme-light *::before,
+.theme-light *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  text-shadow: none !important;
+}
+.theme-light ::selection { background: var(--gold-cta); color: var(--text-primary); }
+.theme-light :focus-visible { outline-color: var(--sky); }
+
+/* primary call: solid gold fill, navy text (spec §3) */
+.theme-light .fx-btn--primary { background: var(--gold-cta); color: var(--text-primary); box-shadow: none; }
+
+/* ---- Nav (Header.jsx, menu.css) ---- */
+.theme-light .fx-head { background: var(--bg-page); }
+.theme-light .fx-head[data-solid] { background: var(--bg-surface); box-shadow: 0 1px 0 var(--border); }
+.theme-light .fx-head .fx-btn--nav { background: var(--gold-cta); color: var(--text-primary); }
+.theme-light .fx-menu-toggle { border-color: var(--border-strong); color: var(--text-primary); }
+
+/* ---- 0 Hero (DawnHero.jsx): no stars / glow / horizon / grain / bloom ---- */
+.theme-light .dh-stars,
+.theme-light .dh-glow,
+.theme-light .dh-horizon,
+.theme-light .dh-grain,
+.theme-light .dh-sky::after,
+.theme-light .dsun-bloom { display: none; }
+.theme-light .dh-title { color: var(--text-primary); }
+/* the gradient line becomes flat gold text (hero variant a/b is LP3's call) */
+.theme-light .dh-grad {
+  background: none;
+  color: var(--gold-text);
+  -webkit-text-fill-color: currentColor;
+}
+.theme-light .dh-sub { color: var(--text-secondary); }
+.theme-light .dh-level { color: var(--text-muted); }
+.theme-light .dh-note { color: var(--text-secondary); }
+/* floating cards around the phone: white + hairline, navy text (spec §4.2) */
+.theme-light .dh-card { background: var(--bg-surface); border-color: var(--border); color: var(--text-primary); }
+.theme-light .dh-card-k { color: var(--text-secondary); }
+.theme-light .dh-card--a .dh-card-v { color: var(--gold-text); }
+.theme-light .dh-card-ico--sky { background: var(--bg-sunken); }
+.theme-light .dh-card-ico--dawn { color: var(--gold-text); background: var(--bg-sunken); }
+.theme-light .dh-ring circle:first-child { stroke: var(--border); }
+/* the phone stays a dark device with the real (dark) app screen on the light page */
+.theme-light .dh-phone { background: var(--bg-inverse); box-shadow: 0 0 0 1px var(--bg-inverse); }
+/* trust logos: the mono-lg files are cream on transparent → one flat dark tone
+   (LP3: swap to clean colour/SVG sources, equal optical height) */
+.theme-light .dh-logos img { filter: brightness(0); opacity: 0.6; }
+
+/* ---- 1 Pricing (#fx-pricing) ---- */
+/* ---- 2 Platform (#fx-platform) ---- */
+/* ---- 3 Barrier (#fx-barrier) ---- */
+/* ---- 4 Stats (#fx-stats) ---- */
+/* ---- 5 Moonrise (#fx-between) ---- */
+/* ---- 6 Stage (.fx-stage) ---- */
+/* ---- 7 Rail (.fx-rail-sec) ---- */
+/* ---- 8 Lanes (#fx-lanes, joinhome.css reads --jh-* from tokens.css) ---- */
+/* ---- 9 Stories (#fx-stories) ---- */
+/* ---- 10 Fit (.fx-block--fit) ---- */
+/* ---- 11 FAQ (#fx-faq) ---- */
+/* ---- 12 Final (.fx-final--dawn) ---- */
+/* ---- Footer ---- */
+/* ---- PayBar (fixed bottom, payfirst.css) ---- */

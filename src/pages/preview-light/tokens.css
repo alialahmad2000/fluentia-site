@@ -1,0 +1,119 @@
+/* ============================================================
+ * /preview-light — the light token set (spec §3, starting values unchanged).
+ * Scoped to .theme-light, which only the /preview-light root carries
+ * (NextLanding themeClass). Nothing here can reach `/` or any other route.
+ *
+ * Part 1: the new tokens. Part 2: the existing dark variable sets
+ * (dawn-tokens.css, next.css --fx-*, v1-tokens.css --v1-*, joinhome --jh-*)
+ * re-declared onto them, so every rule that already reads a variable flips
+ * without being touched. Literal colours are handled in sections.css.
+ * ============================================================ */
+.theme-light {
+  --bg-page: #FAF8F4;      /* warm off-white page, never pure #FFF */
+  --bg-surface: #FFFFFF;   /* cards, nav on scroll */
+  --bg-sunken: #F3F0EA;    /* alternating sections, inputs */
+  --bg-inverse: #0F1B2D;   /* the ONE navy band (decided in LP3) */
+
+  --text-primary: #0F1B2D;   /* navy, not black */
+  --text-secondary: #4A5568;
+  --text-muted: #718096;
+  --text-inverse: #FAF8F4;
+
+  --border: #E6E1D8;         /* 1px hairlines instead of shadows */
+  --border-strong: #D4CEC2;
+
+  --gold-cta: #F2B544;       /* primary button fill, navy text on it */
+  --gold-text: #A8660F;      /* gold used AS TEXT on light ground (AA) */
+  --sky: #1F7AC4;            /* links, small accents (the logo's blue) */
+
+  /* motif + geometry (borrowed rules, DISCOVERY.md §6) */
+  --motif: #EFEAE1;          /* flat single-tone logo motif behind content */
+  --radius-card: 12px;
+  --radius-pill: 999px;
+  --btn-h: 48px;
+  --wrap: 1232px;
+}
+
+/* ---- Part 2: existing variable sets → light ------------------------------ */
+.theme-light.fx-dawn,
+.theme-light .v1-scope,
+.theme-light .fx-dawn {
+  /* dawn-tokens.css */
+  --night-950: var(--text-primary);  /* used as ink on gold fills and as page base; base is overridden in sections.css */
+  --night-900: var(--bg-sunken);
+  --indigo-800: var(--bg-surface);
+  --sky-400: var(--sky);
+  --sky-200: var(--sky);
+  --dawn-400: var(--gold-cta);       /* fills; gold-as-text is switched to --gold-text per rule */
+  --dawn-500: var(--gold-cta);
+  --ember-500: #C2410C;
+  --cream-50: var(--text-primary);
+  --sand-100: var(--bg-sunken);
+  --dawn-ink: var(--text-primary);
+  --hairline: var(--border);
+  --glass: var(--bg-surface);
+  --glass-top: 0 0 0 transparent;
+  --dawn-grad-text: none;
+
+  /* next.css + dawn.css --fx-* */
+  --fx-void: var(--bg-page);
+  --fx-navy: var(--bg-surface);
+  --fx-cream: var(--text-primary);
+  --fx-gold: var(--gold-text);
+  --fx-text: var(--text-secondary);
+  --fx-faint: var(--text-muted);
+  --fx-rule: var(--border);
+  --fx-sky: var(--sky);
+  --fx-ice: var(--sky);
+
+  /* v1-tokens.css --v1-* (pricing, fit, FAQ, footer) */
+  --v1-ink: var(--bg-page);
+  --v1-ink-2: var(--bg-sunken);
+  --v1-ink-3: var(--bg-surface);
+  --v1-raised: var(--bg-surface);
+  --v1-glass: var(--bg-surface);
+  --v1-azure: var(--sky);
+  --v1-azure-soft: var(--sky);
+  --v1-azure-deep: var(--sky);
+  --v1-azure-glow: transparent;
+  --v1-gold: var(--gold-text);
+  --v1-gold-soft: var(--gold-text);
+  --v1-gold-glow: transparent;
+  --v1-t-strong: var(--text-primary);
+  --v1-t: var(--text-primary);
+  --v1-t-mute: var(--text-secondary);
+  --v1-t-faint: var(--text-muted);
+  --v1-line: var(--border);
+  --v1-line-strong: var(--border-strong);
+  --v1-line-azure: var(--border-strong);
+  --v1-line-gold: var(--gold-cta);
+  --v1-green: #15803D;
+  --v1-red: #B91C1C;
+  --v1-shadow-card: none;
+  --v1-shadow-azure: 0 0 0 1px var(--border);
+  --v1-shadow-gold: 0 0 0 1px var(--gold-cta);
+
+  /* dawn.css FLAT block --flat-* (fallback vars, src/pages/next/dawn.css) */
+  --flat-ground: var(--bg-page);
+  --flat-card: var(--bg-surface);
+  --flat-raised: var(--bg-sunken);
+  --flat-line: var(--border);
+  --flat-gold: var(--gold-cta);
+  --flat-underline: var(--border-strong);
+
+  /* joinhome.css --jh-* (fallback vars, src/pages/next/joinhome.css) */
+  --jh-text: var(--text-secondary);
+  --jh-head: var(--text-primary);
+  --jh-body: var(--text-primary);
+  --jh-faint: var(--text-muted);
+  --jh-card: var(--bg-surface);
+  --jh-line: var(--border);
+  --jh-line-2: var(--border-strong);
+  --jh-num-bg: var(--bg-sunken);
+  --jh-soft: var(--sky);
+  --jh-dot: var(--sky);
+  --jh-gold-text: var(--gold-text);
+  --jh-gold-line: var(--gold-cta);
+
+  color: var(--text-primary);
+}
