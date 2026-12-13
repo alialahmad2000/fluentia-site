@@ -12,7 +12,6 @@ import StoriesProvider from "../../components/stories/StoriesProvider";
 import StoryCard from "../../components/stories/StoryCard";
 import { STORIES } from "../../data/stories";
 
-import { toPortal } from "../../lib/portal";
 /**
  * /stories — every student story, a grid of 9:16 cards. A card opens the
  * full-screen viewer; /stories?s=<id> opens it on arrival (StoriesProvider).
@@ -41,10 +40,10 @@ export default function StoriesPage() {
             </ul>
           </section>
           <section className="st-page-cta" aria-label="ابدأ">
-            <a href={toPortal("/join?src=stories")} className="fx-btn fx-btn--primary fx-btn--lg">
-              انضم لقائمة الانتظار
+            <a href="/#fx-pricing" className="fx-btn fx-btn--primary fx-btn--lg">
+              اشترك الحين
             </a>
-            <p>الطلب ياخذ 5 دقائق تقريباً</p>
+            <p>اشتراك شهري بدون التزام</p>
           </section>
         </main>
         <div className="fx-footer">

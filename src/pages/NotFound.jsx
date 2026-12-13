@@ -3,7 +3,6 @@ import { Helmet } from "react-helmet-async";
 import { Container } from "../components/landing";
 import SiteHeader from "../components/SiteHeader";
 
-import { toPortal } from "../lib/portal";
 /**
  * NotFound — the catch-all route.
  *
@@ -30,10 +29,10 @@ export default function NotFound() {
         </p>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--lp-space-sm)", marginTop: "var(--lp-space-xl)" }}>
           <a
-            href={toPortal("/join?src=404")}
+            href="/#fx-pricing"
             style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 52, padding: "0 32px", borderRadius: 999, background: "#38bdf8", color: "#03101e", fontWeight: 700, textDecoration: "none" }}
           >
-            انضم لقائمة الانتظار
+            اشترك الحين
           </a>
           <Link to="/level-test" style={{ display: "inline-flex", alignItems: "center", minHeight: 44, color: "var(--lp-amber-bright)", textDecoration: "none", fontWeight: 600 }}>
             أو اختبر مستواك مجاناً

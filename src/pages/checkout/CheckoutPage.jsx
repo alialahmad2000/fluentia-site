@@ -29,25 +29,25 @@ import './co.css';
  * pending until an admin confirms). Seats 0 (or `start` → sold_out) → «المقعد محجوز» + the priority form.
  */
 const ERR = {
-  bad_phone: 'اكتب رقم جوال سعودي صحيح، مثل 0501234567.',
-  too_many: 'حاولت أكثر من مرة. انتظر دقائق وجرّب من جديد.',
-  already_paid: 'هذا الرقم دافع لهذه الباقة قبل. راسلنا على واتساب وننهيها لك.',
-  card_unavailable: 'الدفع بالبطاقة غير متاح الحين. راسلنا على واتساب ونرتبها لك.',
-  network: 'الاتصال انقطع. تأكد من النت وجرّب مرة ثانية.',
-  bad_file: 'ارفع صورة الإيصال أو ملف PDF، حتى 10 ميغا.',
-  not_open: 'هالطلب ما عاد مفتوح. حدّث الصفحة وابدأ من جديد.',
-  not_uploaded: 'ما اكتمل رفع الإيصال. جرّب مرة ثانية.',
-  upload_unavailable: 'ما قدرنا نجهّز رفع الإيصال. جرّب بعد شوي أو راسلنا على واتساب.',
-  offer_expired: 'هالرابط انتهى. راسلنا على واتساب ونرسل لك رابط جديد.',
-  offer_closed: 'هالرابط ما عاد يشتغل. راسلنا على واتساب ونرسل لك رابط جديد.',
-  offer_changed: 'هالرابط يحتاج تحديث. راسلنا على واتساب ونرسل لك رابط جديد.',
-  offer_not_found: 'هالرابط غير صحيح. راسلنا على واتساب ونرسل لك رابط جديد.',
-  not_found: 'هالرابط غير صحيح. راسلنا على واتساب ونرسل لك رابط جديد.',
+  bad_phone: 'رقم الجوال لازم يكون سعودي، مثل 0501234567.',
+  too_many: 'كثرت المحاولات، تقدر تجرب بعد دقائق.',
+  already_paid: 'هذا الرقم دافع لهذه الباقة قبل. تقدر تراسلنا على واتساب وننهيها لك.',
+  card_unavailable: 'الدفع بالبطاقة غير متاح الحين. تقدر تراسلنا على واتساب ونرتبها لك.',
+  network: 'الاتصال انقطع. تقدر تتأكد من النت وتجرب مرة ثانية.',
+  bad_file: 'المطلوب صورة الإيصال أو ملف PDF، حتى 10 ميغا.',
+  not_open: 'هالطلب ما عاد مفتوح. لازم تحديث الصفحة والبدء من جديد.',
+  not_uploaded: 'ما اكتمل رفع الإيصال. تقدر تعيد المحاولة.',
+  upload_unavailable: 'ما قدرنا نجهّز رفع الإيصال. تقدر تعيد المحاولة بعد شوي أو تراسلنا على واتساب.',
+  offer_expired: 'هالرابط انتهى. تقدر تراسلنا على واتساب ونرسل لك رابط جديد.',
+  offer_closed: 'هالرابط ما عاد يشتغل. تقدر تراسلنا على واتساب ونرسل لك رابط جديد.',
+  offer_changed: 'هالرابط يحتاج تحديث. تقدر تراسلنا على واتساب ونرسل لك رابط جديد.',
+  offer_not_found: 'هالرابط غير صحيح. تقدر تراسلنا على واتساب ونرسل لك رابط جديد.',
+  not_found: 'هالرابط غير صحيح. تقدر تراسلنا على واتساب ونرسل لك رابط جديد.',
 };
 // WA-LINK (2026-12-10): a per-lead link made by our team, /checkout/<pkg>?o=<token> or /checkout/pay?o=<token> for an agreed
 // monthly amount. The token is the only thing the page sends: name, phone, package and price come from the server.
 const OFFER_RE = /^[0-9a-f]{32,128}$/;
-const CUSTOM_META = { kind: 'group', label: 'اشتراكك الشهري في طلاقة', lines: ['المبلغ الشهري اللي اتفقنا عليه معك.', 'نفس المبلغ كل شهر، وتقدر توقف الاشتراك متى ما بغيت.'] };
+const CUSTOM_META = { kind: 'group', label: 'اشتراكك الشهري في طلاقة', lines: ['المبلغ الشهري اللي اتفقنا عليه معك.', 'نفس المبلغ كل شهر، وتوقفه متى ما بغيت.'] };
 const WA = '966558669974';
 const RECEIPT_MAX = 10 * 1024 * 1024;
 const RECEIPT_MIME = /^(image\/(jpeg|jpg|png|webp|heic|heif)|application\/pdf)$/;
@@ -105,9 +105,9 @@ function OfferGate({ o }) {
 function OfferNotice({ v }) {
   const paid = v.found && v.state === 'paid';
   const title = v.failed ? 'ما قدرنا نفتح الرابط' : paid ? 'هالرابط مدفوع' : v.found ? 'هالرابط انتهى' : 'الرابط غير صحيح';
-  const body = v.failed ? 'تأكد من النت وحدّث الصفحة، أو راسلنا على واتساب.'
-    : paid ? 'وصلتنا دفعتك، شكراً لك. إذا عندك أي سؤال راسلنا على واتساب.'
-      : 'راسلنا على واتساب ونرسل لك رابط جديد.';
+  const body = v.failed ? 'تقدر تتأكد من النت وتحدّث الصفحة، أو تراسلنا على واتساب.'
+    : paid ? 'وصلتنا دفعتك، شكراً لك. إذا عندك أي سؤال تقدر تراسلنا على واتساب.'
+      : 'تقدر تراسلنا على واتساب ونرسل لك رابط جديد.';
   const wa = `https://wa.me/${WA}?text=${encodeURIComponent(paid ? 'مرحباً، دفعت من رابط الدفع وعندي سؤال' : 'مرحباً، أبغى رابط دفع جديد')}`;
   return (
     <div className="ja co" dir="rtl" lang="ar" data-route-chunk="CheckoutPage">
@@ -121,8 +121,8 @@ function OfferNotice({ v }) {
           <h1 className="co-notice-h" id="co-h1">{title}</h1>
           <p className="co-notice-p">{body}</p>
           {v.failed
-            ? <button type="button" className="co-btn" onClick={() => window.location.reload()}>حدّث الصفحة</button>
-            : <a className="co-btn" href={wa} target="_blank" rel="noopener noreferrer">راسلنا على واتساب</a>}
+            ? <button type="button" className="co-btn" onClick={() => window.location.reload()}>تحديث الصفحة</button>
+            : <a className="co-btn" href={wa} target="_blank" rel="noopener noreferrer">تواصل معنا على واتساب</a>}
         </section>
       </main>
     </div>
@@ -209,7 +209,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
       : await checkoutCall({ action: 'start', package: slug, phone: ph, consent: !oneTime, hp, ...invite, src: checkoutSrc({ page: `checkout_${slug}` }), ...(testKey ? { test_key: testKey } : {}) });
     setBusy(false);
     if (r && r.error === 'sold_out') { setGone(true); return; }
-    if (!r || !r.ok) { setErr(ERR[r && r.error] || 'ما قدرنا نبدأ الدفع. جرّب مرة ثانية أو راسلنا على واتساب.'); return; }
+    if (!r || !r.ok) { setErr(ERR[r && r.error] || 'ما قدرنا نبدأ الدفع. تقدر تعيد المحاولة أو تراسلنا على واتساب.'); return; }
     setCo(r);
   }, [slug, hp, testKey, oneTime, offer, code]);
 
@@ -249,7 +249,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
           // Apple Pay card saving (Moyasar docs: apple_pay.save_card; tokenization is enabled on the live account, proven on the 1 SAR test). Paying = agreeing (PayTerms line).
           save_card: keepCard },
       });
-    }).catch(() => { if (!cancelled) setErr('تعذّر تحميل نموذج الدفع. تأكد من اتصالك وحدّث الصفحة.'); });
+    }).catch(() => { if (!cancelled) setErr('تعذّر تحميل نموذج الدفع. تقدر تتأكد من اتصالك وتحدّث الصفحة.'); });
     return () => { cancelled = true; el.innerHTML = ''; };
   }, [co, slug, label, testKey, method, keepCard, offer]);
 
@@ -258,7 +258,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
 
   const wa = useMemo(() => `https://wa.me/${WA}?text=${encodeURIComponent(`مرحباً، واجهت مشكلة في الدفع لباقة ${label}`)}`, [label]);
   const locked = !!co || busy || !!offer;
-  const waitText = !phoneOk ? 'اكتب رقم جوالك، ويظهر لك الدفع.' : err ? 'صحّح الخطأ وجرّب.' : 'لحظات…';
+  const waitText = !phoneOk ? 'بعد رقم جوالك يظهر الدفع.' : err ? 'لازم تصحيح الخطأ أولاً.' : 'لحظات…';
   const total = gross != null ? `${sarFromHalalas(gross)} ر.س` : '';
   const phoneBad = touched && phone.trim() !== '' && !phoneOk && !offer;
   const unit = testKey ? 'ر.س / شهرياً' : priceUnit(slug, price);
@@ -290,7 +290,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                   <span className="co-price-u">{unit}</span>
                 </>
               ) : cfg === false ? (
-                <span className="co-price-u">تعذّر تحميل السعر. حدّث الصفحة.</span>
+                <span className="co-price-u">تعذّر تحميل السعر. تقدر تحدّث الصفحة.</span>
               ) : (
                 <span className="co-skel" aria-busy="true" aria-label="جاري تحميل السعر" />
               )}
@@ -316,9 +316,9 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                 <span className="co-total-n" dir="rtl">{total}</span>
               </div>
               <p className="co-trust">{oneTime
-                ? 'دفعة وحدة تغطي البرنامج كامل · بدون تجديد تلقائي · د. علي يتابعك بنفسه'
-                : top ? 'اشتراك شهري بدون التزام · د. علي يتابعك بنفسه كل يوم'
-                  : 'اشتراك شهري بدون التزام · مدربين سعوديين يشرحون بالعربي · تقرير بعد كل حصة'}</p>
+                ? 'دفعة وحدة للبرنامج كامل · بدون تجديد تلقائي'
+                : top ? 'اشتراك شهري بدون التزام · د. علي يتابعك بنفسه'
+                  : 'اشتراك شهري، وتقدر تلغيه متى ما بغيت'}</p>
             </div>
           </aside>
 
@@ -330,8 +330,8 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                 {failed && (
                   <div className="co-alert" role="alert">
                     <p className="co-alert-h">ما تمت عملية الدفع</p>
-                    <p className="co-alert-p">ما انسحب منك أي مبلغ. جرّب مرة ثانية أو بطاقة ثانية{canTransfer ? '، أو اختر التحويل البنكي' : ''}.</p>
-                    <button type="button" className="co-btn co-btn--small" onClick={retry}>جرّب مرة ثانية</button>
+                    <p className="co-alert-p">ما انسحب منك أي مبلغ. تقدر تعيد المحاولة أو تستخدم بطاقة ثانية{canTransfer ? '، أو تختار التحويل البنكي' : ''}.</p>
+                    <button type="button" className="co-btn co-btn--small" onClick={retry}>إعادة المحاولة</button>
                   </div>
                 )}
 
@@ -356,7 +356,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                   {err && (
                     <div className="co-alert" role="alert">
                       <p className="co-alert-p">{err}</p>
-                      {phoneOk && <button type="button" className="co-btn co-btn--small" onClick={retry}>جرّب مرة ثانية</button>}
+                      {phoneOk && <button type="button" className="co-btn co-btn--small" onClick={retry}>إعادة المحاولة</button>}
                     </div>
                   )}
                   {cfg && cfg.ready === false && !err && <p className="co-err" role="alert">{ERR.card_unavailable}</p>}
@@ -373,7 +373,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                       <TransferPanel co={co} bank={bank} gross={gross} label={label} />
                     ) : co ? (
                       <div ref={holder} className="co-moy" dir="ltr" lang="ar" data-testid="moyasar-holder"
-                        style={{ '--co-pay': `"ادفع ${sarFromHalalas(co.amount_halalas)} ر.س"`, '--co-paying': '"جاري الدفع…"', '--co-payfail': '"ما تمت العملية، جرّب من جديد"' }} />
+                        style={{ '--co-pay': `"ادفع ${sarFromHalalas(co.amount_halalas)} ر.س"`, '--co-paying': '"جاري الدفع…"', '--co-payfail': '"ما تمت العملية"' }} />
                     ) : busy ? (
                       <p className="co-wait">نجهّز الدفع…</p>
                     ) : (
@@ -388,8 +388,8 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                   <ul className="co-marks" aria-label="طرق الدفع">
                     <li>mada</li><li>Visa</li><li>Mastercard</li><li>Apple Pay</li>
                   </ul>
-                  <p className="co-secure"><Lock /><span>الدفع يتم بشكل آمن عبر مُيسّر. بيانات بطاقتك ما تمر علينا.</span></p>
-                  <a className="co-help" href={wa} target="_blank" rel="noopener noreferrer">تحتاج مساعدة؟ راسلنا على واتساب</a>
+                  <p className="co-secure"><Lock /><span>بيانات بطاقتك ما تمر علينا</span></p>
+                  <a className="co-help" href={wa} target="_blank" rel="noopener noreferrer">تحتاج مساعدة؟ تواصل معنا على واتساب</a>
                 </div>
               </>
             )}
@@ -412,21 +412,21 @@ function TransferPanel({ co, bank, gross, label }) {
   const pick = (f) => {
     setErr('');
     if (!f) { setFile(null); return; }
-    if (!RECEIPT_MIME.test((f.type || '').toLowerCase())) { setErr('ارفع صورة الإيصال أو ملف PDF.'); return; }
+    if (!RECEIPT_MIME.test((f.type || '').toLowerCase())) { setErr('المطلوب صورة الإيصال أو ملف PDF.'); return; }
     if (f.size > RECEIPT_MAX) { setErr('الملف أكبر من 10 ميغا. لقطة الشاشة تكفي.'); return; }
     setFile(f);
   };
   const send = async () => {
-    if (!file || busy) { if (!file) setErr('ارفع صورة إيصال التحويل.'); return; }
+    if (!file || busy) { if (!file) setErr('لازم ترفع صورة إيصال التحويل.'); return; }
     setBusy(true); setErr('');
     try {
       const mime = (file.type || '').toLowerCase();
       const u = await checkoutCall({ action: 'transfer_url', checkout_id: co.checkout_id, mime, size: file.size });
       if (!u || !u.ok || !u.upload_url) { setErr(ERR[u && u.error] || ERR.upload_unavailable); return; }
       const ok = await putSigned(u.upload_url, file, mime);
-      if (!ok) { setErr('ما اكتمل رفع الملف. تأكد من الاتصال وجرّب مرة ثانية.'); return; }
+      if (!ok) { setErr('ما اكتمل رفع الملف. تقدر تتأكد من الاتصال وتعيد المحاولة.'); return; }
       const d = await checkoutCall({ action: 'transfer_done', checkout_id: co.checkout_id, path: u.path });
-      if (!d || !d.ok) { setErr(ERR[d && d.error] || 'رفعنا الإيصال لكن ما تأكد الاستلام. راسلنا على واتساب ونرتبها.'); return; }
+      if (!d || !d.ok) { setErr(ERR[d && d.error] || 'رفعنا الإيصال لكن ما تأكد الاستلام. تقدر تراسلنا على واتساب ونرتبها.'); return; }
       setSent(true);
     } finally {
       setBusy(false);
@@ -444,7 +444,7 @@ function TransferPanel({ co, bank, gross, label }) {
   const bk = bank || {};
   return (
     <div className="co-xfer">
-      <p className="co-label">حوّل المبلغ على هذا الحساب، وبعدها ارفع الإيصال</p>
+      <p className="co-label">تحويل المبلغ على هذا الحساب، وبعده رفع الإيصال</p>
       {(bk.iban || bk.account_name) ? (
         <div className="ja-bank">
           {bk.account_name && <CopyRow label="اسم الحساب" value={bk.account_name} ltr={false} />}
@@ -453,12 +453,12 @@ function TransferPanel({ co, bank, gross, label }) {
           {gross != null && <CopyRow label="المبلغ (ريال)" value={String(gross / 100)} />}
         </div>
       ) : (
-        <p className="co-note">بيانات التحويل ما وصلت. حدّث الصفحة، أو راسلنا على واتساب ونرسلها لك.</p>
+        <p className="co-note">بيانات التحويل ما وصلت. تقدر تحدّث الصفحة، أو تراسلنا على واتساب ونرسلها لك.</p>
       )}
       {bk.note_ar ? <p className="co-note">{bk.note_ar}</p> : null}
       <label className={`jm-file co-file${file ? ' is-set' : ''}`}>
         <input type="file" accept="image/*,application/pdf" className="ja-sr" onChange={(e) => pick(e.target.files && e.target.files[0])} disabled={busy} />
-        <span>{file ? file.name : 'اختر صورة الإيصال أو PDF'}</span>
+        <span>{file ? file.name : 'صورة الإيصال أو PDF'}</span>
         <span className="jm-file-btn">{file ? 'تغيير' : 'اختيار'}</span>
       </label>
       <p className="co-note">صورة أو PDF، حتى 10 ميغا. لقطة شاشة من تطبيق البنك تكفي.</p>

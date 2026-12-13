@@ -191,7 +191,7 @@ export default function DawnHero() {
           </a>
           {/* The waiting-list application is still open, just not the main path any more. */}
           <a href={toPortal("/join?src=site_home_hero")} className="dh-level dh-waitlist" data-cta="hero_waitlist">
-            أو قدّم على قائمة الانتظار
+            أو التقديم على قائمة الانتظار
           </a>
         </div>
         <div className="dh-trust dh-after">

@@ -21,7 +21,7 @@ import { MEETING_FEE_SAR, MEETING_HOST, MEETING_MINUTES } from "../../content/pa
 export const HOME_FAQ = [
   {
     q: "كيف أشترك؟",
-    a: "اختر باقتك من الأعلى واضغط «اشترك الحين»، وادفع بمدى أو Apple Pay أو فيزا وماستركارد. بعد الدفع تكمّل بياناتك ويتواصل معك فريقنا لتسكينك على مستواك ووقتك.",
+    a: "تختار باقتك من الباقات فوق وتضغط «اشترك الحين»، وتدفع بمدى أو Apple Pay أو فيزا وماستركارد. بعد الدفع تكمّل بياناتك ويتواصل معك فريقنا لتسكينك على مستواك ووقتك.",
   },
   {
     q: "متى أبدأ بعد الاشتراك؟",
@@ -151,7 +151,7 @@ export function GroupPrivate() {
     <section id="fx-lanes" className="fx-block jh" aria-labelledby="jh-lanes-h">
       <div className="fx-block-head">
         <Giant id="jh-lanes-h" lines={[{ text: "قروب", tone: "cream" }, { text: "أو فردي", tone: "gold" }]} className="fx-center-title" />
-        <p className="jh-lede">اختر المسار اللي يناسب هدفك ووقتك، ونسكّنك على مستواك بعد الاشتراك.</p>
+        <p className="jh-lede">المسار اللي يناسب هدفك ووقتك موجود، ونسكّنك على مستواك بعد الاشتراك.</p>
       </div>
       {/* the price ladder, most expensive first: the two top tiers, then 1:1 (المكثّف, فردي), then groups (تميّز, أساس) */}
       {SHOW_LANE_PRICES ? (

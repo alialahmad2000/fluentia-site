@@ -31,7 +31,7 @@ const fmt = (n) => n.toLocaleString("en-US");
 // (and never «next month»). Prices in the intro come from the generated price table, like content.js.
 const GROUP_START_LINE = "المجموعة تبدأ عادةً خلال أسبوع أو أسبوعين";
 const GROUP_SLUGS = new Set(["asas", "tamayuz"]);
-const PAY_INTRO = `الحصص المباشرة من ${fmt(PRICES.asas)} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً. اختر باقتك واشترك مباشرة بمدى أو Apple Pay أو البطاقة.`;
+const PAY_INTRO = `الحصص المباشرة من ${fmt(PRICES.asas)} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً. تختار باقتك وتشترك مباشرة بمدى أو Apple Pay أو البطاقة.`;
 
 const GLANCE_ROWS = [
   { key: "group", label: "حصص جماعية شهرياً" },

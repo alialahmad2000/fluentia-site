@@ -9,9 +9,9 @@ import { cleanInviteCode, validateInviteCode } from '../../lib/siteCheckout';
  * The server alone decides what counts (start re-validates), this is only the buyer's side.
  */
 const MSG = {
-  invalid: 'الكود غير صحيح، تأكد منه',
-  throttled: 'حاولت أكثر من مرة. انتظر دقائق وجرّب من جديد.',
-  error: 'ما قدرنا نتحقق من الكود الحين. جرّب بعد شوي.',
+  invalid: 'الكود غير صحيح',
+  throttled: 'كثرت المحاولات، تقدر تجرب بعد دقائق.',
+  error: 'ما قدرنا نتحقق من الكود الحين. تقدر تجرب بعد شوي.',
 };
 
 export function useInviteCode() {
@@ -80,7 +80,7 @@ export default function InviteRow({ inv }) {
       <div className="co-code-row">
         <input
           id="co-code" className="co-code-in" dir="ltr" type="text" inputMode="text" autoCapitalize="characters" autoCorrect="off" autoComplete="off" spellCheck={false}
-          placeholder="اكتب الكود" maxLength={12} value={inv.text} autoFocus
+          placeholder="الكود" maxLength={12} value={inv.text} autoFocus
           onChange={(e) => inv.setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); inv.apply(); } }}
           aria-invalid={bad ? 'true' : undefined} aria-describedby={bad ? 'co-code-msg' : undefined}

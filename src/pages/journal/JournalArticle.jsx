@@ -18,7 +18,6 @@ import {
 } from "../../content/journal/index.js";
 import Shell, { Art, Inline, pad2, useReveal } from "./shell";
 
-import { toPortal } from "../../lib/portal";
 // Below-the-fold art loads in its own chunks. The prerendered HTML already
 // holds their markup, so hydration waits for the chunk without repainting.
 const Scene = lazy(() => import("./scenes"));
@@ -229,9 +228,9 @@ function ArticleView({ article }) {
                 <div className="g-end-b">
                   <div className="g-invite-s">
                     <p>
-                      إذا حسّيتوا إن المقال يتكلم عنكم، فالخطوة الجاية بسيطة: قدّموا طلب الانضمام لقائمة الانتظار ويتواصل معكم فريقنا، ونسمع وين يوقف الإنجليزي عندكم، ووين تبونه يوصل. وبعدها القرار لكم.
+                      إذا حسّيتوا إن المقال يتكلم عنكم، فالخطوة الجاية بسيطة: اختاروا الباقة اللي تناسبكم واشتركوا، ونسمع وين يوقف الإنجليزي عندكم، ووين تبونه يوصل. وتقدرون توقفون الاشتراك متى ما بغيتم.
                     </p>
-                    <a href={toPortal(`/join?src=journal_${encodeURIComponent(article.slug)}`)} className="g-cta" style={{ textDecoration: "none" }}>انضم لقائمة الانتظار</a>
+                    <a href="/#fx-pricing" className="g-cta" style={{ textDecoration: "none" }}>اشترك الحين</a>
                   </div>
                 </div>
               </div>
