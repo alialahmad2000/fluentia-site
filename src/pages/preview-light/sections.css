@@ -11,11 +11,11 @@
  *     9 stories sunken · 10 fit page · 11 FAQ sunken
  *     12 final + footer = the navy band (one continuous block)
  *   cards       #FFF + 1px #E6E1D8 on either ground; no shadow
- *   text        headings navy #0F1B2D · body #4A5568 · meta #718096
- *   chapter titles  line 1 navy, line 2 #718096 (two-tone, one weight)
+ *   text        headings navy #0F1B2D · body #4A5568 · meta #5F6B7E
+ *   chapter titles  line 1 navy, line 2 #5F6B7E (two-tone, one weight)
  *   gold        #F2B544 FILL only: primary buttons (navy text), the «ننصح فيه»
- *               badge · #A8660F TEXT only: the hero key word, small labels
- *   sky #1F7AC4 links, focus rings, small numerals
+ *               badge · #9A5B0B TEXT only: the hero key word, small labels
+ *   sky #1B6EB0 links, focus rings, small numerals
  *   motif #EFEAE1  the flat F behind the hero
  *   recommended plan (3,100 intensive): the only navy CARD — set apart once
  *   devices     dark phones/screens kept (real app), navy frame, no glow
@@ -178,9 +178,8 @@ body:has(.theme-light) { background: var(--bg-page); }
 .theme-light.v1-scope .v1p--pay .v1p-switch-btn.is-hero[aria-selected="true"] { color: var(--text-inverse); }
 
 /* ---- 2 Platform (#fx-platform) ---- */
-.theme-light .hs-pop-word { color: var(--text-primary); }
-.theme-light .hs-speak { background: var(--bg-surface); border-color: var(--border-strong); color: var(--text-primary); }
-.theme-light .hs-track { background: var(--border); }
+/* (LP4) the reading demo inside the phone is the real dark app: its word card, «استمع»
+   pill and tab tracks keep the app's own colours (see the .hs block in the LP4 section) */
 /* «بعض طلابنا يعملون في هذه الجهات»: white plates on a hairline, logos in grey,
    full strength (no dimmed plate, no faded edges) */
 .theme-light .fx-logos-view { -webkit-mask-image: none; mask-image: none; }
@@ -300,11 +299,11 @@ body:has(.theme-light) { background: var(--bg-page); }
 body:has(.theme-light) .fxm {
   --m-void: #0F1B2D;
   --m-panel: #FFFFFF;
-  --m-sky: #1F7AC4;
-  --m-ice: #1F7AC4;
+  --m-sky: #1B6EB0;
+  --m-ice: #1B6EB0;
   --m-cream: #0F1B2D;
   --m-text: #0F1B2D;
-  --m-faint: #718096;
+  --m-faint: #5F6B7E;
   --m-rule: #E6E1D8;
 }
 /* no dim, no blur: the sheet stands on a 1px edge (FLAT) */
@@ -329,13 +328,112 @@ body:has(.theme-light) [aria-describedby="fluentia-cookie-body"] {
 body:has(.theme-light) #fluentia-cookie-title,
 body:has(.theme-light) .flu-cookie-toggle div[style*="font-weight: 700"] { color: #0F1B2D !important; }
 body:has(.theme-light) #fluentia-cookie-body { color: #4A5568 !important; }
-body:has(.theme-light) #fluentia-cookie-body a { color: #1F7AC4 !important; }
-body:has(.theme-light) .flu-cookie-toggle div[style*="0.8125rem"] { color: #718096 !important; }
-body:has(.theme-light) .flu-cookie-toggle span[style] { color: #1F7AC4 !important; }
+body:has(.theme-light) #fluentia-cookie-body a { color: #1B6EB0 !important; }
+body:has(.theme-light) .flu-cookie-toggle div[style*="0.8125rem"] { color: #5F6B7E !important; }
+body:has(.theme-light) .flu-cookie-toggle span[style] { color: #1B6EB0 !important; }
 body:has(.theme-light) .flu-cookie-toggle { background: #FAF8F4; border-color: #E6E1D8; }
 body:has(.theme-light) .flu-cookie-btn-primary { background: #F2B544; color: #0F1B2D; }
 body:has(.theme-light) .flu-cookie-btn-primary:hover { background: #F2B544; }
 body:has(.theme-light) .flu-cookie-btn-secondary,
 body:has(.theme-light) .flu-cookie-btn-secondary:hover { background: #FFFFFF; color: #0F1B2D; border-color: #D4CEC2; }
 body:has(.theme-light) .flu-cookie-btn-ghost { color: #4A5568; }
-body:has(.theme-light) .flu-cookie-btn-ghost:hover { color: #1F7AC4; }
+body:has(.theme-light) .flu-cookie-btn-ghost:hover { color: #1B6EB0; }
+
+/* ============================================================
+ * LP4 review fixes (round 1: own read + premium-ui-critic + axe + contrast audit)
+ * ============================================================ */
+/* hero: the F motif and the phone no longer fade into a horizon (a mask gradient);
+   both stand flat and whole */
+.theme-light .dh-depth,
+.theme-light .dh-depth--sun,
+.theme-light .dh-depth--phone { -webkit-mask-image: none; mask-image: none; }
+
+/* app UI rendered live inside a device (platform showcase, stage «مشاهد» demo): it is the
+   real dark app, so it keeps the app's own dark text colours (solid ones only, no glow).
+   Without this the light tokens painted navy text on the app's near-black screen. */
+.theme-light .hs,
+.theme-light .fx-dev-screen {
+  --v1-ink: #04070e;
+  --v1-ink-2: #060b16;
+  --v1-ink-3: #0a1220;
+  --v1-raised: #0a1220;
+  --v1-glass: #0a1220;
+  --v1-azure: #38bdf8;
+  --v1-azure-soft: #7dd3fc;
+  --v1-azure-deep: #0284c7;
+  --v1-gold: #f2c14e;
+  --v1-gold-soft: #f7d789;
+  --v1-t-strong: #f4f8fd;
+  --v1-t: #e9f1fa;
+  --v1-t-mute: #a9b6c6;
+  --v1-t-faint: #8391a3;
+  --v1-line: #1a2434;
+  --v1-line-strong: #27344a;
+  --v1-line-azure: #1f5f84;
+  --v1-line-gold: #6b5a2e;
+  --fx-cream: #f3ede2;
+  --fx-text: #d6d1c8;
+  --fx-faint: #a39f98;
+  --fx-gold: #fbbf24;
+  --fx-sky: #38bdf8;
+  --fx-ice: #7dd3fc;
+  --fx-rule: #1a2434;
+  --flat-ground: #060914;
+  --flat-card: #0b1024;
+  --flat-raised: #141a3e;
+  --flat-line: #232c5c;
+  color: #f3ede2;
+}
+
+/* stage «بودكاست طلاقة» transcript (light panel): words not yet spoken were cream at 62%
+   (invisible on white); now muted grey, spoken = navy, the current word white on sky */
+.theme-light .fx-panel .fx-pod-en { color: var(--text-muted); }
+.theme-light .fx-panel .fx-pod-en span[data-done] { color: var(--text-primary); }
+.theme-light .fx-panel .fx-pod-en span[data-now] { color: #FFFFFF; background: var(--sky); }
+
+/* the navy 3,100 card: its text link is cream + underline (gold stays for the badge
+   and the button only, so the card carries one gold call) */
+.theme-light.v1-scope .v1p--pay .v1p-vip.is-intensive .v1p-vip-more {
+  color: #FAF8F4;
+  text-decoration: underline;
+  text-decoration-color: #3A4A63;
+  text-underline-offset: 4px;
+}
+
+/* payment-methods label on navy: was #94A3B8 at opacity .7 (3.97:1); full strength = 6.74 */
+.theme-light .lf-pay-label { opacity: 1; color: #94A3B8; }
+
+/* open mobile menu: the sheet takes the full width (no strip of page beside it,
+   no translucent scrim: FLAT) */
+body:has(.theme-light) .fxm-sheet { width: 100vw; border-inline-end: 0; }
+
+/* ---- LP4 round 2: flat leaks the LP3 audit could not see (pseudo-elements, multi-layer
+   shadows) — story card, its halo, the avatar, and the page grain ---- */
+.theme-light.v1-scope::after { display: none; } /* fractal-noise grain over the whole page */
+.theme-light .st-card { box-shadow: 0 0 0 1px #26364F; }
+.theme-light .st-card:hover { transform: none; }
+.theme-light .st-spread .st-card-wrap::before { display: none; } /* blurred sky halo */
+.theme-light .st-avatar { background: var(--sky); }
+.theme-light .st-live { background: #7DD3FC; }
+/* scrim: a solid ink panel under the copy instead of the fade (hard edge + 1px rule) */
+.theme-light .st-card::after {
+  background: #050B16;
+  inset: auto 0 0 0;
+  height: 40%;
+  border-top: 1px solid #1A2434;
+}
+.theme-light .st-chip { background: #050B16; border-color: #26364F; }
+.theme-light .st-play { background: #F3EDE2; border-color: #F3EDE2; color: #0F1B2D; }
+
+/* pricing / lanes / fit cards: the pointer spotlight (radial glow under the cursor) is off */
+.theme-light .v1-card::before { display: none; }
+/* eyebrow rule: a solid 1px sky line, not a fade */
+.theme-light .v1-eyebrow::before { background: var(--sky); }
+/* scenes demo poster inside the device: a solid ink ground instead of the radial glow */
+.theme-light .fx-sc-ph { background: #050b16; }
+
+/* 44px taps at 390 (spec §5): the hero's two secondary links (40px) and the pricing
+   «إلغاء بأي وقت» link (26px) get the height; negative margins keep the layout as it was */
+.theme-light.fx-dawn .dh-minor .dh-level { min-height: 44px; margin-block: -2px; }
+.theme-light.v1-scope .v1p--pay li > a[href*="policy"],
+.theme-light.v1-scope .v1p--pay li > a[href*="subscription"] { display: flex; align-items: center; min-height: 44px; margin-block: -9px; }

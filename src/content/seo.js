@@ -221,6 +221,16 @@ export const PAGE_SEO = {
     noindex: true,
   },
 
+  // Private LIGHT skin of today's homepage (src/pages/preview-light/), for Ali's review.
+  // Prerendered like `/` so its hero paints from the HTML (LCP parity with `/`); noindex,
+  // never in the sitemap, robots.txt or llms.txt. Same description as `/`: it is the same page.
+  "/preview-light": {
+    title: "معاينة الصفحة الرئيسية الفاتحة | أكاديمية طلاقة",
+    description:
+      `دورات إنجليزي أونلاين للكبار في السعودية مع مدربين ومدربات سعوديين: مجموعات صغيرة (7 طلاب) أو حصص فردية ومتابعة يومية. الحصص المباشرة من ${PRICES.asas} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً.`,
+    noindex: true,
+  },
+
   // Public careers page (admissions/sales + trainers). Indexable, in the sitemap.
   "/careers": {
     title: "وظائف أونلاين: انضم لفريق طلاقة",

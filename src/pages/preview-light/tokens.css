@@ -16,15 +16,15 @@
 
   --text-primary: #0F1B2D;   /* navy, not black */
   --text-secondary: #4A5568;
-  --text-muted: #718096;
+  --text-muted: #5F6B7E;     /* LP4: spec #718096 was 3.53:1 on --bg-sunken, 3.79 on page; now 4.75 / 5.09 */
   --text-inverse: #FAF8F4;
 
   --border: #E6E1D8;         /* 1px hairlines instead of shadows */
   --border-strong: #D4CEC2;
 
   --gold-cta: #F2B544;       /* primary button fill, navy text on it */
-  --gold-text: #A8660F;      /* gold used AS TEXT on light ground (AA) */
-  --sky: #1F7AC4;            /* links, small accents (the logo's blue) */
+  --gold-text: #9A5B0B;      /* gold AS TEXT (AA). LP4: spec #A8660F was 4.04:1 on --bg-sunken; now 4.76 */
+  --sky: #1B6EB0;            /* links, small accents (the logo's blue). LP4: spec #1F7AC4 was 3.98:1 on --bg-sunken; now 4.73 */
 
   /* motif + geometry (borrowed rules, DISCOVERY.md §6) */
   --motif: #EFEAE1;          /* flat single-tone logo motif behind content */
