@@ -124,11 +124,9 @@
       gtag('js', new Date());
       gtag('config', 'G-19G2SJ1WYL');
       gtag('config', 'AW-9314838750');
-      // The tag scripts (gtag ~350 KB, plus the TikTok / ChatGPT pixels when the visitor
-      // consented) wait until after the page's load event AND the visitor first touches,
-      // scrolls or types, or 5 s after load at the latest (7 s on the level test, whose
-      // every step starts with a tap). Their script would otherwise run while the first
-      // screen is still settling. Queued calls (dataLayer / ttq / oaiq) are sent unchanged.
+      // Only the Google tag (gtag ~350 KB) waits until after the page's load event AND the
+      // visitor first touches, scrolls or types, or 5 s after load at the latest (7 s on the
+      // level test, whose every step starts with a tap). Queued dataLayer calls are sent unchanged.
       window.__afterLoad = (function () {
         var lazy = true;
         var wait = /^\/(level-test|test)(\/|$)/.test(location.pathname) ? 7000 : 5000;
@@ -147,6 +145,21 @@
         }
         if (document.readyState === 'complete') onLoad();
         else addEventListener('load', onLoad, { once: true });
+        return function (fn) { if (ready) setTimeout(fn, 0); else queue.push(fn); };
+      })();
+      // Non-GA tags (TikTok, ChatGPT Ads pixels) run at the page's load event, with no
+      // wait for interaction: only Google Analytics is deferred. Queued ttq / oaiq calls
+      // made before then are sent unchanged once the SDK arrives.
+      window.__atLoad = (function () {
+        var queue = [], ready = false;
+        function go() {
+          if (ready) return;
+          ready = true;
+          queue.forEach(function (fn) { setTimeout(fn, 0); });
+          queue = [];
+        }
+        if (document.readyState === 'complete') go();
+        else addEventListener('load', go, { once: true });
         return function (fn) { if (ready) setTimeout(fn, 0); else queue.push(fn); };
       })();
       window.__afterLoad(function () {
@@ -175,8 +188,8 @@
         ttq.page();
       };
 
-      // Same as gtag: the pixel script loads after the page's load event; calls queue until then.
-      if (c.marketing) w.__afterLoad(w.__loadTikTok);
+      // The pixel script loads at the page's load event (not deferred further); calls queue until then.
+      if (c.marketing) w.__atLoad(w.__loadTikTok);
     }(window, document, 'ttq');
 
     // The banner's choice, applied the moment it is made (and on later visits via __consent above).
@@ -192,7 +205,7 @@
       });
       gtag('set', 'ads_data_redaction', m !== 'granted');
       if (window.ttq) {
-        if (d.marketing) { window.ttq.grantConsent(); window.__afterLoad(window.__loadTikTok); }
+        if (d.marketing) { window.ttq.grantConsent(); window.__atLoad(window.__loadTikTok); }
         else window.ttq.revokeConsent();
       }
     });
@@ -240,7 +253,7 @@
           if (ref) init.oppref = ref;
         } catch (e) { /* storage blocked — the SDK still reads ?oppref itself */ }
         oaiq("init", init);
-        var later = w.__afterLoad || function (fn) { fn(); }; // tour.html has no __afterLoad
+        var later = w.__atLoad || function (fn) { fn(); }; // tour.html has no __afterLoad
         // Mirror the marketing choice to app.fluentia.academy (its public /try, /enroll, /join
         // pages load this pixel only when this cookie says yes). Production host only.
         var share = function (ok) { try { if (/(^|\.)fluentia\.academy$/.test(location.hostname))
