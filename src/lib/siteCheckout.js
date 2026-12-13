@@ -160,3 +160,19 @@ export function saudiPhone(raw) {
   if (d.startsWith('0')) d = d.slice(1);
   return /^5\d{8}$/.test(d) ? `0${d}` : null;
 }
+
+/* ── invite codes (attribution only, no discount). The server answers valid/invalid and nothing else about the code. ── */
+/** letters + digits only, uppercase, max 12 (same cleaning as ?ref=). */
+export const cleanInviteCode = (s) => toWestern(s).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+
+/** → 'valid' | 'invalid' | 'throttled' | 'error'. Gives up after 5 s ('error') so the page never waits on it. */
+export async function validateInviteCode(raw) {
+  const code = cleanInviteCode(raw);
+  if (code.length < 3) return 'invalid';
+  const r = await Promise.race([
+    checkoutCall({ action: 'validate_code', code }),
+    new Promise((res) => setTimeout(() => res({ ok: false, error: 'network' }), 5000)),
+  ]);
+  if (r && r.ok) return r.valid ? 'valid' : 'invalid';
+  return r && r.error === 'too_many' ? 'throttled' : 'error';
+}

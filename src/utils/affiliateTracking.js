@@ -1,6 +1,6 @@
 const REF_COOKIE = 'flu_ref';
 const VISITOR_COOKIE = 'flu_vid';
-const COOKIE_DAYS = 30;
+const COOKIE_DAYS = 60; // 2026-12-13: invite codes live 60 days (was 30)
 const SUPABASE_URL = 'https://nmjexpuycmqcxuxljier.supabase.co';
 
 // localStorage THROWS (not just returns null) when site data is blocked —
@@ -53,6 +53,8 @@ export function getStoredRef() {
 }
 
 export function captureRefFromUrl() {
+  // /checkout/welcome?ref=<opaque payment token> is NOT an invite code
+  if (/^\/checkout\/welcome\/?$/.test(window.location.pathname)) return getStoredRef();
   const params = new URLSearchParams(window.location.search);
   const ref = params.get('ref');
   if (!ref) return getStoredRef();
@@ -82,6 +84,12 @@ export function rememberInviteRef(code) {
   setCookie(REF_COOKIE, clean, COOKIE_DAYS);
   lsSet(REF_COOKIE, JSON.stringify({ code: clean, at: Date.now() }));
   return clean;
+}
+
+/** The buyer removed the code on the checkout: forget it everywhere (cookie + localStorage), so it is not re-applied. */
+export function clearStoredRef() {
+  document.cookie = `${REF_COOKIE}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;SameSite=Lax`;
+  lsRemove(REF_COOKIE);
 }
 
 async function fireClickTracker(refCode) {

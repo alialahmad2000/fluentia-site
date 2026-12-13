@@ -2,9 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { fireTikTokCompletePayment } from '../../lib/tiktokPixel';
 import { checkoutCall, sarFromHalalas, saudiPhone, toWestern } from '../../lib/siteCheckout';
-import CheckoutMark from './CheckoutMark';
+import CoHeader from './CoHeader';
 import '../apply/apply.css';
 import './checkout.css';
+import './co.css';
 
 /**
  * /checkout/welcome — after the card. Two entrances:
@@ -108,17 +109,12 @@ export default function WelcomePage() {
   useEffect(() => { if (heading.current) heading.current.focus({ preventScroll: true }); }, [state.phase]);
 
   return (
-    <div className="ja dc" dir="rtl" lang="ar" data-route-chunk="WelcomePage">
+    <div className="ja co dc" dir="rtl" lang="ar" data-route-chunk="WelcomePage">
       <Helmet>
         <title>تم الدفع | أكاديمية طلاقة</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
-      <header className="ja-top">
-        <div className="ja-wrap ja-top-in">
-          <a href="/" className="ja-brand" aria-label="أكاديمية طلاقة، الصفحة الرئيسية"><CheckoutMark size={24} /><span>طلاقة</span></a>
-          <a className="ja-top-help" href={waLink('مرحباً، عندي سؤال عن دفعتي في أكاديمية طلاقة')} target="_blank" rel="noopener noreferrer">مساعدة على واتساب</a>
-        </div>
-      </header>
+      <CoHeader end={<a className="co-top-help" href={waLink('مرحباً، عندي سؤال عن دفعتي في أكاديمية طلاقة')} target="_blank" rel="noopener noreferrer">مساعدة على واتساب</a>} />
       <main className="dc-main" id="main">
         <section className="dc-card" aria-labelledby="dc-wh">
           {state.phase === 'checking' && (

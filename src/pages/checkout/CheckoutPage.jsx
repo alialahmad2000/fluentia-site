@@ -8,11 +8,13 @@ import {
   priceUnit, saudiPhone, sarFromHalalas, soldOut,
 } from '../../lib/siteCheckout';
 import { putSigned } from '../apply/api';
-import CheckoutMark from './CheckoutMark';
+import CoHeader from './CoHeader';
+import InviteRow, { useInviteCode } from './InviteCode';
 import PriorityForm from './PriorityForm';
 import PayTerms from '../../components/PayTerms';
 import '../apply/apply.css';
 import './checkout.css';
+import './co.css';
 
 /**
  * /checkout/<asas|tamayuz|private|intensive> — one screen: package, price (from the server), phone, pay.
@@ -20,7 +22,8 @@ import './checkout.css';
  * phone is valid. Paid is decided on the server (welcome page), never here.
  * Phase H (2026-12-10): no consent checkbox. One small-print line under the pay area (PayTerms) says paying = agreeing to the
  * terms + policies, no refunds, and (monthly) the automatic monthly renewal. Monthly packages always save the card (server side).
- * Flat: ja-* tokens + dc-* classes.
+ * P5 redesign (2026-12-13): light flat page (co.css, built to docs/checkout/REFERENCES.md): summary on the start side, payment on the
+ * end side, collapsible «تفاصيل الطلب» bar on mobile, invite code row (attribution only; sent to the server as invite_code).
  * 2026-12-10 top tiers (elite, full-fluency): a one-time tier (server flag prices[slug].one_time) has no renewal consent and never
  * saves the card; a tier with prices[slug].transfer also offers «تحويل بنكي» (bank details from the config → receipt upload →
  * pending until an admin confirms). Seats 0 (or `start` → sold_out) → «المقعد محجوز» + the priority form.
@@ -107,25 +110,19 @@ function OfferNotice({ v }) {
       : 'راسلنا على واتساب ونرسل لك رابط جديد.';
   const wa = `https://wa.me/${WA}?text=${encodeURIComponent(paid ? 'مرحباً، دفعت من رابط الدفع وعندي سؤال' : 'مرحباً، أبغى رابط دفع جديد')}`;
   return (
-    <div className="ja dc" dir="rtl" lang="ar" data-route-chunk="CheckoutPage">
+    <div className="ja co" dir="rtl" lang="ar" data-route-chunk="CheckoutPage">
       <Helmet>
         <title>رابط الدفع | أكاديمية طلاقة</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
-      <header className="ja-top">
-        <div className="ja-wrap ja-top-in">
-          <a href="/" className="ja-brand" aria-label="أكاديمية طلاقة، الصفحة الرئيسية"><CheckoutMark size={24} /><span>طلاقة</span></a>
-        </div>
-      </header>
-      <main className="dc-main" id="main">
-        <section className="dc-card" aria-labelledby="dc-h1">
-          <h1 className="dc-h1" id="dc-h1">{title}</h1>
-          <p className="ja-p">{body}</p>
-          <div className="dc-actions">
-            {v.failed
-              ? <button type="button" className="ja-btn ja-btn--primary" onClick={() => window.location.reload()}>حدّث الصفحة</button>
-              : <a className="ja-btn ja-btn--primary" href={wa} target="_blank" rel="noopener noreferrer">راسلنا على واتساب</a>}
-          </div>
+      <CoHeader />
+      <main className="co-main co-main--narrow" id="main">
+        <section className="co-notice" aria-labelledby="co-h1">
+          <h1 className="co-notice-h" id="co-h1">{title}</h1>
+          <p className="co-notice-p">{body}</p>
+          {v.failed
+            ? <button type="button" className="co-btn" onClick={() => window.location.reload()}>حدّث الصفحة</button>
+            : <a className="co-btn" href={wa} target="_blank" rel="noopener noreferrer">راسلنا على واتساب</a>}
         </section>
       </main>
     </div>
@@ -138,19 +135,29 @@ const offerName = (n) => {
   return /^[\u0621-\u064Aa-zA-Z]{2,20}$/.test(t) && !/^(عميل|اختبار|تجربة|test)$/i.test(t) ? t : '';
 };
 
+const Check = () => (
+  <svg className="co-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+);
+const Lock = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+);
+
 function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
   const [cfg, setCfg] = useState(() => cachedCheckoutConfig());
   const [phone, setPhone] = useState(() => (offer && offer.phone) || '');
+  const [touched, setTouched] = useState(false);
   const [hp, setHp] = useState('');
   const [co, setCo] = useState(null); // the started checkout (server answer)
   const [method, setMethod] = useState('card'); // card | transfer (transfer only for a tier the server allows)
   const [gone, setGone] = useState(false); // start answered sold_out
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  const [sumOpen, setSumOpen] = useState(false); // mobile «تفاصيل الطلب» bar, closed by default
   const [failed, setFailed] = useState(() => (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('failed') === '1'));
   const holder = useRef(null);
   const startedFor = useRef('');
   const initFired = useRef(false);
+  const inv = useInviteCode();
 
   useEffect(() => {
     let off = false;
@@ -187,21 +194,27 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
   }, [gross, slug, label]);
 
   const phoneOk = saudiPhone(phone);
-  const ready = !!phoneOk && gross != null && !!cfg && cfg.ready !== false && !sold;
+  // the stored invite code is checked first (a moment), so the very first start already carries it
+  const ready = !!phoneOk && gross != null && !!cfg && cfg.ready !== false && !sold && !inv.busy;
 
   // one-time tier: never save the card (the server says so too: start → save_card:false)
   const keepCard = !oneTime && !(co && co.save_card === false);
 
+  const code = inv.applied;
   const start = useCallback(async (ph) => {
     setBusy(true); setErr('');
+    const invite = code ? { invite_code: code } : {};
     const r = offer
-      ? await checkoutCall({ action: 'start', offer: offer.o, hp, src: checkoutSrc({ page: `checkout_offer_${slug}` }) })
-      : await checkoutCall({ action: 'start', package: slug, phone: ph, consent: !oneTime, hp, src: checkoutSrc({ page: `checkout_${slug}` }), ...(testKey ? { test_key: testKey } : {}) });
+      ? await checkoutCall({ action: 'start', offer: offer.o, hp, ...invite, src: checkoutSrc({ page: `checkout_offer_${slug}` }) })
+      : await checkoutCall({ action: 'start', package: slug, phone: ph, consent: !oneTime, hp, ...invite, src: checkoutSrc({ page: `checkout_${slug}` }), ...(testKey ? { test_key: testKey } : {}) });
     setBusy(false);
     if (r && r.error === 'sold_out') { setGone(true); return; }
     if (!r || !r.ok) { setErr(ERR[r && r.error] || 'ما قدرنا نبدأ الدفع. جرّب مرة ثانية أو راسلنا على واتساب.'); return; }
     setCo(r);
-  }, [slug, hp, testKey, oneTime, offer]);
+  }, [slug, hp, testKey, oneTime, offer, code]);
+
+  // The invite code changed (applied / removed) after the payment form opened: the checkout record carries the code, so start again.
+  useEffect(() => { setCo(null); startedFor.current = ''; }, [code]);
 
   // The payment form opens by itself once the phone is valid (one tap fewer).
   useEffect(() => {
@@ -246,9 +259,12 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
   const wa = useMemo(() => `https://wa.me/${WA}?text=${encodeURIComponent(`مرحباً، واجهت مشكلة في الدفع لباقة ${label}`)}`, [label]);
   const locked = !!co || busy || !!offer;
   const waitText = !phoneOk ? 'اكتب رقم جوالك، ويظهر لك الدفع.' : err ? 'صحّح الخطأ وجرّب.' : 'لحظات…';
+  const total = gross != null ? `${sarFromHalalas(gross)} ر.س` : '';
+  const phoneBad = touched && phone.trim() !== '' && !phoneOk && !offer;
+  const unit = testKey ? 'ر.س / شهرياً' : priceUnit(slug, price);
 
   return (
-    <div className="ja dc" dir="rtl" lang="ar" data-route-chunk="CheckoutPage">
+    <div className={`ja co${top ? ' co--top' : ''}`} dir="rtl" lang="ar" data-route-chunk="CheckoutPage">
       {slug === 'test' || top || offer ? (
         // the hidden test page, and the top tiers (their link preview lives on /elite, not on the checkout)
         <Helmet>
@@ -259,95 +275,126 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
         // Same tags the prerendered HTML carries (src/content/seo.js), so hydration adopts them.
         <Seo path={`/checkout/${slug}`} />
       )}
-      <header className="ja-top">
-        <div className="ja-wrap ja-top-in">
-          <a href="/" className="ja-brand" aria-label="أكاديمية طلاقة، الصفحة الرئيسية"><CheckoutMark size={24} /><span>طلاقة</span></a>
-          <a className="ja-top-help" href={wa} target="_blank" rel="noopener noreferrer">مساعدة على واتساب</a>
-        </div>
-      </header>
+      <CoHeader />
 
-      <main className="dc-main" id="main">
-        <section className={`dc-card${top ? ' dc-card--top' : ''}`} aria-labelledby="dc-h1">
-          <p className="dc-kicker">{sold ? 'المقعد محجوز' : offer ? (hello ? `أهلاً ${hello}، هذا رابط الدفع الخاص فيك` : 'رابط الدفع الخاص فيك') : 'احجز مقعدك'}</p>
-          <h1 className="dc-h1" id="dc-h1">{label}</h1>
-          <ul className="dc-lines">
-            {meta.lines.map((l) => <li key={l}>{l}</li>)}
-            {saving > 0 && <li>{`تدفع مرة وحدة وتوفر ${sarFromHalalas(saving)} ريال مقارنة ب${compareLabel || 'النخبة'} ${Number(price.months)} شهور`}</li>}
-          </ul>
+      <main className="co-main" id="main">
+        <div className="co-grid">
+          <aside className={`co-sum${top ? ' co-sum--dark' : ''}`} aria-label="ملخص الطلب">
+            <p className="co-kicker">{sold ? 'المقعد محجوز' : offer ? (hello ? `أهلاً ${hello}، هذا رابط الدفع الخاص فيك` : 'رابط الدفع الخاص فيك') : 'احجز مقعدك'}</p>
+            <h1 className="co-h1" id="co-h1">{label}</h1>
 
-          <div className="dc-price" aria-live="polite">
-            {gross != null ? (
-              <>
-                <span className="dc-price-n" dir="ltr" data-testid="dc-price">{sarFromHalalas(gross)}</span>
-                <span className="dc-price-u">{testKey ? 'ر.س / شهرياً' : priceUnit(slug, price)}</span>
-              </>
-            ) : cfg === false ? (
-              <span className="dc-price-u">تعذّر تحميل السعر. حدّث الصفحة.</span>
-            ) : (
-              <span className="dc-skel" aria-busy="true" aria-label="جاري تحميل السعر" />
-            )}
-          </div>
-          {sold ? <p className="dc-seat">المقعد محجوز هالفترة</p> : seat && seat.show && seat.text_ar ? <p className="dc-seat">{seat.text_ar}</p> : null}
-
-          {sold ? (
-            <PriorityForm slug={slug} label={label} src={`checkout_${slug}_soldout`} />
-          ) : (
-          <>
-          {failed && (
-            <div className="dc-warn" role="alert">
-              <p>ما تمت عملية الدفع، وما انسحب منك أي مبلغ. جرّب مرة ثانية أو بطاقة ثانية، أو اختر التحويل البنكي إذا كان متاح.</p>
-              <button type="button" className="ja-btn ja-btn--small" onClick={retry}>جرّب مرة ثانية</button>
-            </div>
-          )}
-
-          <form className="dc-form" onSubmit={(e) => e.preventDefault()} noValidate>
-            <label className="dc-label" htmlFor="dc-phone">رقم الجوال (واتساب)</label>
-            <div className="dc-phone-row">
-              <input
-                id="dc-phone" className="ja-input dc-phone" dir="ltr" type="tel" inputMode="tel" autoComplete="tel-national"
-                placeholder="05XXXXXXXX" value={phone} onChange={(e) => { setPhone(e.target.value.slice(0, 18)); setErr(''); }}
-                readOnly={locked} aria-invalid={err && !phoneOk ? 'true' : undefined} aria-describedby="dc-phone-note"
-              />
-              {co && !offer && <button type="button" className="ja-link dc-edit" onClick={edit}>تعديل</button>}
-            </div>
-            <p className="dc-note" id="dc-phone-note">{offer ? 'رقمك اللي نتواصل معك عليه.' : 'عليه نوصلك ونرسل لك تفاصيل مقعدك.'}</p>
-
-            <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)}
-              style={{ position: 'absolute', insetInlineStart: '-9999px', width: 1, height: 1, opacity: 0 }} />
-
-            {err && <p className="ja-err" role="alert">{err}</p>}
-            {cfg && cfg.ready === false && !err && <p className="ja-err" role="alert">{ERR.card_unavailable}</p>}
-
-            {co && canTransfer && (
-              <div className="dc-methods" role="radiogroup" aria-label="طريقة الدفع">
-                <button type="button" role="radio" aria-checked={method === 'card'} className="dc-method" onClick={() => { setMethod('card'); setErr(''); }}>مدى أو Apple Pay أو بطاقة</button>
-                <button type="button" role="radio" aria-checked={method === 'transfer'} className="dc-method" onClick={() => { setMethod('transfer'); setErr(''); }}>تحويل بنكي</button>
-              </div>
-            )}
-
-            <div className="dc-pay" aria-live="polite">
-              {co && method === 'transfer' ? (
-                <TransferPanel co={co} bank={bank} gross={gross} label={label} />
-              ) : co ? (
-                <div ref={holder} className="dc-moyasar" dir="ltr" lang="ar" data-testid="moyasar-holder" />
-              ) : busy ? (
-                <p className="dc-wait">نجهّز الدفع…</p>
+            <div className={`co-price${gross != null ? ' co-price--ok' : ''}`} aria-live="polite">
+              {gross != null ? (
+                <>
+                  <span className="co-price-n" dir="ltr" data-testid="dc-price">{sarFromHalalas(gross)}</span>
+                  <span className="co-price-u">{unit}</span>
+                </>
+              ) : cfg === false ? (
+                <span className="co-price-u">تعذّر تحميل السعر. حدّث الصفحة.</span>
               ) : (
-                <p className="dc-wait">{waitText}</p>
+                <span className="co-skel" aria-busy="true" aria-label="جاري تحميل السعر" />
               )}
             </div>
-            <PayTerms monthly={!oneTime} />
-            {canTransfer && !co && <p className="dc-note dc-center">تقدر تدفع بالبطاقة أو بتحويل بنكي.</p>}
-          </form>
-          </>
-          )}
+            {sold ? <p className="co-seat">المقعد محجوز هالفترة</p> : seat && seat.show && seat.text_ar ? <p className="co-seat">{seat.text_ar}</p> : null}
 
-          <p className="dc-trust">{oneTime
-            ? 'دفعة وحدة تغطي البرنامج كامل · بدون تجديد تلقائي · د. علي يتابعك بنفسه'
-            : top ? 'اشتراك شهري بدون التزام · د. علي يتابعك بنفسه كل يوم'
-              : 'اشتراك شهري بدون التزام · مدربين سعوديين يشرحون بالعربي · تقرير بعد كل حصة'}</p>
-          {!sold && <p className="dc-secure">الدفع بمدى أو Apple Pay أو فيزا أو ماستركارد عبر صفحة مُيسّر الآمنة. بيانات بطاقتك ما تمر علينا.</p>}
-        </section>
+            <button type="button" className="co-bar" aria-expanded={sumOpen} aria-controls="co-det" onClick={() => setSumOpen((v) => !v)}>
+              <span className="co-bar-l">
+                <span>تفاصيل الطلب</span>
+                <svg className="co-bar-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+              <span className="co-bar-t">{gross != null ? <><span dir="ltr">{sarFromHalalas(gross)}</span> {unit}</> : null}</span>
+            </button>
+
+            <div className={`co-det${sumOpen ? ' is-open' : ''}`} id="co-det">
+              <ul className="co-lines">
+                {meta.lines.map((l) => <li key={l}><Check /><span>{l}</span></li>)}
+                {saving > 0 && <li><Check /><span>{`تدفع مرة وحدة وتوفر ${sarFromHalalas(saving)} ريال مقارنة ب${compareLabel || 'النخبة'} ${Number(price.months)} شهور`}</span></li>}
+              </ul>
+              {!testKey && <InviteRow inv={inv} />}
+              <div className="co-total">
+                <span className="co-total-l">الإجمالي اليوم</span>
+                <span className="co-total-n" dir="rtl">{total}</span>
+              </div>
+              <p className="co-trust">{oneTime
+                ? 'دفعة وحدة تغطي البرنامج كامل · بدون تجديد تلقائي · د. علي يتابعك بنفسه'
+                : top ? 'اشتراك شهري بدون التزام · د. علي يتابعك بنفسه كل يوم'
+                  : 'اشتراك شهري بدون التزام · مدربين سعوديين يشرحون بالعربي · تقرير بعد كل حصة'}</p>
+            </div>
+          </aside>
+
+          <section className="co-pay" aria-label="الدفع">
+            {sold ? (
+              <PriorityForm slug={slug} label={label} src={`checkout_${slug}_soldout`} />
+            ) : (
+              <>
+                {failed && (
+                  <div className="co-alert" role="alert">
+                    <p className="co-alert-h">ما تمت عملية الدفع</p>
+                    <p className="co-alert-p">ما انسحب منك أي مبلغ. جرّب مرة ثانية أو بطاقة ثانية{canTransfer ? '، أو اختر التحويل البنكي' : ''}.</p>
+                    <button type="button" className="co-btn co-btn--small" onClick={retry}>جرّب مرة ثانية</button>
+                  </div>
+                )}
+
+                <form className="co-form" onSubmit={(e) => e.preventDefault()} noValidate>
+                  <label className="co-label" htmlFor="dc-phone">رقم الجوال (واتساب)</label>
+                  <div className="co-phone-row">
+                    <input
+                      id="dc-phone" className="co-input" dir="ltr" type="tel" inputMode="tel" autoComplete="tel-national"
+                      placeholder="05XXXXXXXX" value={phone} onChange={(e) => { setPhone(e.target.value.slice(0, 18)); setErr(''); }}
+                      onBlur={() => setTouched(true)}
+                      readOnly={locked} aria-invalid={(err && !phoneOk) || phoneBad ? 'true' : undefined} aria-describedby="dc-phone-note"
+                    />
+                    {co && !offer && <button type="button" className="co-link" onClick={edit}>تعديل</button>}
+                  </div>
+                  {phoneBad
+                    ? <p className="co-err" id="dc-phone-note" role="alert">{ERR.bad_phone}</p>
+                    : <p className="co-note" id="dc-phone-note">{offer ? 'رقمك اللي نتواصل معك عليه.' : 'عليه نوصلك ونرسل لك تفاصيل مقعدك.'}</p>}
+
+                  <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)}
+                    style={{ position: 'absolute', insetInlineStart: '-9999px', width: 1, height: 1, opacity: 0 }} />
+
+                  {err && (
+                    <div className="co-alert" role="alert">
+                      <p className="co-alert-p">{err}</p>
+                      {phoneOk && <button type="button" className="co-btn co-btn--small" onClick={retry}>جرّب مرة ثانية</button>}
+                    </div>
+                  )}
+                  {cfg && cfg.ready === false && !err && <p className="co-err" role="alert">{ERR.card_unavailable}</p>}
+
+                  {co && canTransfer && (
+                    <div className="co-methods" role="radiogroup" aria-label="طريقة الدفع">
+                      <button type="button" role="radio" aria-checked={method === 'card'} className="co-method" onClick={() => { setMethod('card'); setErr(''); }}>مدى أو Apple Pay أو بطاقة</button>
+                      <button type="button" role="radio" aria-checked={method === 'transfer'} className="co-method" onClick={() => { setMethod('transfer'); setErr(''); }}>تحويل بنكي</button>
+                    </div>
+                  )}
+
+                  <div className="co-payarea" aria-live="polite">
+                    {co && method === 'transfer' ? (
+                      <TransferPanel co={co} bank={bank} gross={gross} label={label} />
+                    ) : co ? (
+                      <div ref={holder} className="co-moy" dir="ltr" lang="ar" data-testid="moyasar-holder"
+                        style={{ '--co-pay': `"ادفع ${sarFromHalalas(co.amount_halalas)} ر.س"`, '--co-paying': '"جاري الدفع…"', '--co-payfail': '"ما تمت العملية، جرّب من جديد"' }} />
+                    ) : busy ? (
+                      <p className="co-wait">نجهّز الدفع…</p>
+                    ) : (
+                      <p className="co-wait">{waitText}</p>
+                    )}
+                  </div>
+                  <PayTerms monthly={!oneTime} />
+                  {canTransfer && !co && <p className="co-note co-center">تقدر تدفع بالبطاقة أو بتحويل بنكي.</p>}
+                </form>
+
+                <div className="co-assure">
+                  <ul className="co-marks" aria-label="طرق الدفع">
+                    <li>mada</li><li>Visa</li><li>Mastercard</li><li>Apple Pay</li>
+                  </ul>
+                  <p className="co-secure"><Lock /><span>الدفع يتم بشكل آمن عبر مُيسّر. بيانات بطاقتك ما تمر علينا.</span></p>
+                  <a className="co-help" href={wa} target="_blank" rel="noopener noreferrer">تحتاج مساعدة؟ راسلنا على واتساب</a>
+                </div>
+              </>
+            )}
+          </section>
+        </div>
       </main>
     </div>
   );
@@ -387,17 +434,17 @@ function TransferPanel({ co, bank, gross, label }) {
   };
   if (sent) {
     return (
-      <div className="dc-sent" role="status">
-        <p className="dc-ok"><span aria-hidden="true">✓</span> وصلنا الإيصال</p>
-        <p className="dc-next">بنتأكد من وصول التحويل ونتواصل معك على واتساب خلال ساعات. د. علي بيتواصل معك بنفسه عشان نبني خطتك.</p>
-        <p className="dc-note">مقعدك في {label} محجوز لك لين نأكد التحويل.</p>
+      <div className="co-sent" role="status">
+        <p className="co-sent-h"><Check /> وصلنا الإيصال</p>
+        <p className="co-sent-p">بنتأكد من وصول التحويل ونتواصل معك على واتساب خلال ساعات. د. علي بيتواصل معك بنفسه عشان نبني خطتك.</p>
+        <p className="co-note">مقعدك في {label} محجوز لك لين نأكد التحويل.</p>
       </div>
     );
   }
   const bk = bank || {};
   return (
-    <div className="dc-xfer">
-      <p className="dc-label">حوّل المبلغ على هذا الحساب، وبعدها ارفع الإيصال</p>
+    <div className="co-xfer">
+      <p className="co-label">حوّل المبلغ على هذا الحساب، وبعدها ارفع الإيصال</p>
       {(bk.iban || bk.account_name) ? (
         <div className="ja-bank">
           {bk.account_name && <CopyRow label="اسم الحساب" value={bk.account_name} ltr={false} />}
@@ -406,17 +453,17 @@ function TransferPanel({ co, bank, gross, label }) {
           {gross != null && <CopyRow label="المبلغ (ريال)" value={String(gross / 100)} />}
         </div>
       ) : (
-        <p className="dc-note">بيانات التحويل ما وصلت. حدّث الصفحة، أو راسلنا على واتساب ونرسلها لك.</p>
+        <p className="co-note">بيانات التحويل ما وصلت. حدّث الصفحة، أو راسلنا على واتساب ونرسلها لك.</p>
       )}
-      {bk.note_ar ? <p className="dc-note">{bk.note_ar}</p> : null}
-      <label className={`jm-file dc-file${file ? ' is-set' : ''}`}>
+      {bk.note_ar ? <p className="co-note">{bk.note_ar}</p> : null}
+      <label className={`jm-file co-file${file ? ' is-set' : ''}`}>
         <input type="file" accept="image/*,application/pdf" className="ja-sr" onChange={(e) => pick(e.target.files && e.target.files[0])} disabled={busy} />
         <span>{file ? file.name : 'اختر صورة الإيصال أو PDF'}</span>
         <span className="jm-file-btn">{file ? 'تغيير' : 'اختيار'}</span>
       </label>
-      <p className="dc-note">صورة أو PDF، حتى 10 ميغا. لقطة شاشة من تطبيق البنك تكفي.</p>
-      {err && <p className="ja-err" role="alert">{err}</p>}
-      <button type="button" className="ja-btn ja-btn--primary ja-btn--big dc-submit" disabled={busy} onClick={send}>{busy ? 'نرسل الإيصال…' : 'أرسل الإيصال'}</button>
+      <p className="co-note">صورة أو PDF، حتى 10 ميغا. لقطة شاشة من تطبيق البنك تكفي.</p>
+      {err && <p className="co-err" role="alert">{err}</p>}
+      <button type="button" className="co-btn co-btn--primary" disabled={busy} onClick={send}>{busy ? 'نرسل الإيصال…' : 'أرسل الإيصال'}</button>
     </div>
   );
 }

@@ -1,0 +1,238 @@
+/* /checkout/* redesign (P5, 2026-12-13), built to docs/checkout/REFERENCES.md.
+ * Flat: no gradient, glow, blur or coloured shadow. One accent = the darkest navy, as a solid fill (pay button, ink).
+ * Spacing 4/8/12/16/24/32/48 · type 12/14/16/24/32 · hairline #d8dee4 · radius 6 (panel 8) · inputs 48px · transitions 150ms.
+ * The .ja tokens are re-pointed to light values inside .co, so the shared pieces (PayTerms, PriorityForm, ja-btn, ja-input, the welcome page) follow. */
+.ja.co {
+  --co-ink: #060914;
+  --co-muted: #5b6678;
+  --co-line: #d8dee4;
+  --co-line-strong: #b9c1cc;
+  --co-surface: #f6f7f9;
+  --co-err: #b42318;
+  --ja-bg: #fff; --ja-card: #fff; --ja-raise: var(--co-surface);
+  --ja-line: var(--co-line); --ja-line-strong: var(--co-line-strong);
+  --ja-text: var(--co-ink); --ja-muted: var(--co-muted);
+  --ja-sky: var(--co-ink); --ja-sky-soft: var(--co-ink);
+  --ja-cta: var(--co-ink); --ja-cta-ink: #fff; --ja-err: var(--co-err); --ja-radius: 8px;
+  background: #fff; color: var(--co-ink); font-size: 16px; line-height: 1.6;
+}
+.ja.co :focus-visible { outline: 2px solid var(--co-ink); outline-offset: 2px; border-radius: 6px; }
+
+/* header */
+.co-top { background: #fff; border-block-end: 1px solid var(--co-line); }
+.co-top-in { display: flex; align-items: center; justify-content: space-between; max-width: 1040px; height: 64px; margin-inline: auto; padding-inline: 16px; }
+.co-brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; color: var(--co-ink); font-family: "Kufam", "Tajawal", sans-serif; font-weight: 800; font-size: 24px; }
+.co-back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding-inline: 4px; color: var(--co-muted); font-size: 14px; text-decoration: none; transition: color .15s; }
+.co-back:hover { color: var(--co-ink); }
+.co-top-help { color: var(--co-muted); font-size: 14px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.co-top-help:hover { color: var(--co-ink); }
+@media (min-width: 1024px) { .co-top-in { padding-inline: 24px; } }
+
+/* layout */
+.co-main { flex: 1; width: 100%; max-width: 1040px; margin-inline: auto; padding-block-end: calc(48px + env(safe-area-inset-bottom)); }
+.co-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1024px) {
+  .co-main { padding: 48px 24px calc(48px + env(safe-area-inset-bottom)); }
+  .co-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 64px; align-items: start; }
+}
+
+/* summary (start side) */
+.co-sum { --s-ink: var(--co-ink); --s-muted: var(--co-muted); --s-line: var(--co-line); --s-field: #fff; --s-chip: rgba(6, 9, 20, .05);
+  background: var(--co-surface); padding: 24px 16px 0; border-block-end: 1px solid var(--co-line); color: var(--s-ink); }
+.co-sum--dark { --s-ink: #f6f1e8; --s-muted: #b8bdd3; --s-line: #2a3366; --s-field: #0b1024; --s-chip: rgba(246, 241, 232, .1);
+  background: var(--co-ink); border-color: var(--co-ink); }
+@media (min-width: 1024px) {
+  .co-sum { padding: 32px; border: 1px solid var(--co-line); border-radius: 8px; }
+  .co-sum--dark { border-color: var(--co-ink); }
+}
+.co-kicker { margin: 0 0 4px; font-size: 14px; color: var(--s-muted); }
+.co-h1 { margin: 0 0 16px; font-family: "Kufam", "Tajawal", sans-serif; font-weight: 800; font-size: 24px; line-height: 1.4; }
+.co-h1:focus { outline: none; }
+.co-price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; min-height: 40px; }
+.co-price-n { font-family: system-ui, -apple-system, sans-serif; font-size: 32px; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
+.co-price-u { font-size: 14px; color: var(--s-muted); }
+.co-skel { display: block; width: 160px; height: 32px; border-radius: 6px; background: var(--co-line); }
+.co-seat { margin: 0 0 16px; font-size: 14px; font-weight: 500; color: var(--s-ink); }
+@media (max-width: 1023.98px) { .co-price--ok { display: none; } .co-h1 { margin-block-end: 8px; } }
+
+/* mobile «تفاصيل الطلب» bar: closed by default, total always visible */
+.co-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: calc(100% + 32px); min-height: 48px; margin: 0 -16px; padding: 0 16px;
+  border: 0; border-block-start: 1px solid var(--s-line); background: transparent; color: var(--s-ink); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; text-align: start; }
+.co-bar-l { display: inline-flex; align-items: center; gap: 4px; }
+.co-bar-chev { transition: transform .15s; }
+.co-bar[aria-expanded="true"] .co-bar-chev { transform: rotate(180deg); }
+.co-bar-t { white-space: nowrap; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (min-width: 1024px) { .co-bar { display: none; } }
+.co-det { display: none; padding-block-end: 24px; }
+.co-det.is-open { display: block; }
+@media (min-width: 1024px) { .co-det { display: block; padding-block-end: 0; } }
+
+.co-lines { margin: 0; padding: 16px 0 0; list-style: none; display: grid; gap: 12px; }
+@media (min-width: 1024px) { .co-lines { margin-block-start: 8px; padding-block-start: 24px; border-block-start: 1px solid var(--s-line); } }
+.co-lines li { display: flex; align-items: flex-start; gap: 8px; font-size: 16px; line-height: 1.6; color: var(--s-ink); }
+.co-check { flex: none; margin-block-start: 4px; color: var(--s-ink); }
+
+.co-total { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-block-start: 24px; padding-block-start: 16px; border-block-start: 1px solid var(--s-line); }
+.co-total-l { font-size: 14px; font-weight: 600; }
+.co-total-n { white-space: nowrap; font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.co-trust { margin: 16px 0 0; font-size: 12px; line-height: 1.6; color: var(--s-muted); }
+
+/* invite code row (Stripe promotion-code pattern) */
+.co-code { margin-block-start: 24px; }
+.co-code-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--s-ink); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.co-code-label { display: block; margin-block-end: 8px; font-size: 14px; font-weight: 500; }
+.co-code-row { display: flex; gap: 8px; }
+.co-code-in { flex: 1; min-width: 0; height: 48px; padding: 12px 16px; border: 1px solid var(--s-line); border-radius: 6px; background: var(--s-field); color: var(--s-ink);
+  font: inherit; font-size: 16px; letter-spacing: .08em; text-transform: uppercase; text-align: start; transition: border-color .15s; }
+.co-code-in::placeholder { color: var(--s-muted); letter-spacing: 0; text-transform: none; }
+.co-code-in:focus { outline: 1px solid var(--s-ink); outline-offset: 0; border-color: var(--s-ink); }
+.co-code-in[aria-invalid="true"] { border-color: var(--co-err); outline-color: var(--co-err); }
+.co-code-btn { flex: none; min-width: 80px; height: 48px; padding: 0 16px; border: 1px solid var(--s-ink); border-radius: 6px; background: transparent; color: var(--s-ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color .15s, opacity .15s; }
+.co-code-btn:disabled { opacity: .45; cursor: default; }
+.co-code-err { margin: 8px 0 0; font-size: 14px; color: var(--co-err); }
+.co-sum--dark .co-code-err { color: #ffb4a9; }
+.co-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding-inline: 12px 4px; border-radius: 6px; background: var(--s-chip); font-size: 14px; }
+.co-chip-t { font-weight: 500; }
+.co-chip-c { font-family: system-ui, sans-serif; font-weight: 600; letter-spacing: .08em; }
+.co-chip-x { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--s-muted); cursor: pointer; transition: color .15s; }
+.co-chip-x:hover { color: var(--s-ink); }
+
+/* payment (end side) */
+.co-pay { padding: 24px 16px 0; }
+@media (min-width: 1024px) { .co-pay { padding: 0; } }
+.co-form { display: block; }
+.co-label { display: block; margin-block-end: 8px; font-size: 14px; font-weight: 500; }
+.co-phone-row { display: flex; align-items: center; gap: 12px; }
+.co-input { display: block; width: 100%; height: 48px; padding: 12px 16px; border: 1px solid var(--co-line); border-radius: 6px; background: #fff; color: var(--co-ink);
+  font: inherit; font-size: 16px; line-height: 1.5; transition: border-color .15s; }
+.co-input[dir="ltr"] { text-align: end; }
+.co-input::placeholder { color: #8a94a3; }
+.co-input:focus { outline: 1px solid var(--co-ink); outline-offset: 0; border-color: var(--co-ink); }
+.co-input[readonly] { color: var(--co-muted); background: var(--co-surface); }
+.co-input[aria-invalid="true"] { border-color: var(--co-err); outline-color: var(--co-err); }
+.co-link { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--co-ink); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.co-note { margin: 8px 0 0; font-size: 14px; color: var(--co-muted); }
+.co-err { margin: 8px 0 0; font-size: 14px; color: var(--co-err); }
+.co-center { text-align: center; }
+
+.co-alert { margin-block-start: 24px; padding: 16px; border: 1px solid #fecdca; border-radius: 6px; background: #fef3f2; }
+.co-alert-h { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--co-err); }
+.co-alert-p { margin: 0; font-size: 14px; color: var(--co-ink); }
+.co-alert .co-btn { margin-block-start: 12px; }
+
+.co-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border: 1px solid var(--co-ink); border-radius: 6px; background: #fff; color: var(--co-ink);
+  font: inherit; font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s, opacity .15s; }
+.co-btn:hover { background: var(--co-surface); }
+.co-btn--primary { background: var(--co-ink); color: #fff; width: 100%; margin-block-start: 16px; }
+.co-btn--primary:hover { background: #141a30; }
+.co-btn:disabled { opacity: .6; cursor: default; }
+.co-btn--small { min-height: 44px; padding: 8px 16px; font-size: 14px; }
+
+.co-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block-start: 24px; }
+.co-method { min-height: 48px; padding: 8px 12px; border: 1px solid var(--co-line); border-radius: 6px; background: #fff; color: var(--co-ink); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: border-color .15s; }
+.co-method[aria-checked="true"] { border-color: var(--co-ink); box-shadow: inset 0 0 0 1px var(--co-ink); font-weight: 600; }
+
+.co-payarea { margin-block-start: 24px; }
+.co-wait { margin: 0; padding: 24px 16px; border: 1px solid var(--co-line); border-radius: 6px; background: var(--co-surface); color: var(--co-muted); font-size: 14px; text-align: center; }
+.co .pay-terms { margin: 16px 0 0; font-size: 12px; line-height: 1.7; text-align: start; color: var(--co-muted); }
+
+/* Moyasar form (v2.3.1): we style what it renders, the logic is untouched. The pay label is drawn from --co-pay (set from the
+ * same amount the form was started with) so it reads «ادفع 780 ر.س»; Moyasar's own spinner stays, the label becomes «جاري الدفع…». */
+.co-moy { color: var(--co-ink); }
+.co-moy div#mysr > div { max-width: none !important; min-width: 0 !important; gap: 16px !important; margin: 0 !important; font-size: 16px !important; color: var(--co-ink) !important; }
+.co-moy div#mysr [role="main"] { gap: 16px !important; }
+.co-moy div#mysr apple-pay-button { --apple-pay-button-width: 100% !important; --apple-pay-button-height: 52px !important; --apple-pay-button-border-radius: 6px !important; --apple-pay-button-padding: 0 !important; --apple-pay-button-box-sizing: border-box !important; display: block !important; width: 100% !important; }
+.co-moy div#mysr [role="main"] hr { height: 1px !important; border: 0 !important; background: var(--co-line) !important; }
+.co-moy div#mysr [role="main"] span { color: var(--co-muted) !important; font-size: 14px !important; }
+.co-moy div#mysr form { display: grid !important; gap: 24px !important; margin: 0 !important; }
+.co-moy div#mysr form > * { margin: 0 !important; }
+.co-moy div#mysr [role="complementary"] { display: grid !important; gap: 8px !important; }
+.co-moy div#mysr label, .co-moy div#mysr legend { font-size: 14px !important; font-weight: 500 !important; color: var(--co-ink) !important; }
+.co-moy div#mysr input { height: 48px; padding: 12px 16px; border: 1px solid var(--co-line); border-radius: 6px; box-shadow: none; background: #fff; color: var(--co-ink);
+  font-size: 16px; line-height: 1.5; transition: border-color .15s; }
+.co-moy div#mysr input::placeholder { color: #8a94a3 !important; }
+.co-moy div#mysr input:focus { outline: 1px solid var(--co-ink) !important; outline-offset: 0 !important; border-color: var(--co-ink) !important; box-shadow: none !important; }
+.co-moy div#mysr input[aria-invalid="true"] { border-color: var(--co-err) !important; }
+.co-moy div#mysr #mysr-cc-number { border-radius: 6px 6px 0 0 !important; }
+.co-moy div#mysr #mysr-cc-exp { border-radius: 0 0 0 6px !important; margin-block-start: -1px !important; }
+.co-moy div#mysr #mysr-cc-csc { border-radius: 0 0 6px 0 !important; margin-block-start: -1px !important; margin-inline-start: -1px !important; }
+.co-moy div#mysr .grid { gap: 0 !important; }
+.co-moy div#mysr .grid img { filter: grayscale(1) !important; opacity: .75 !important; }
+.co-moy div#mysr p.text-error, .co-moy div#mysr p.text-error span { font-size: 14px !important; color: var(--co-err) !important; }
+.co-moy div#mysr > div > p:first-child { border-radius: 6px !important; font-size: 14px !important; }
+.co-moy div#mysr button[type="submit"] { height: 52px !important; border-radius: 6px !important; background: var(--co-ink) !important; color: #fff !important; font-size: 0 !important; gap: 8px !important; filter: none !important; transition: background-color .15s, opacity .15s !important; }
+.co-moy div#mysr button[type="submit"]:hover:not(:disabled) { background: #141a30 !important; }
+.co-moy div#mysr button[type="submit"] .currency-amount { display: none !important; }
+.co-moy div#mysr button[type="submit"] svg { width: 16px !important; height: 16px !important; flex: none !important; }
+.co-moy div#mysr button[type="submit"]::after { content: var(--co-pay, "ادفع"); font-size: 16px; font-weight: 700; line-height: 1; color: #fff; }
+.co-moy div#mysr button[type="submit"]:has(svg.animate-spin)::after { content: var(--co-paying, "جاري الدفع…"); }
+.co-moy div#mysr button[type="submit"].bg-success::after { content: var(--co-paying, "جاري الدفع…"); }
+.co-moy div#mysr button[type="submit"].bg-error { background: var(--co-err) !important; }
+.co-moy div#mysr button[type="submit"].bg-error::after { content: var(--co-payfail, "ما تمت العملية"); }
+.co-moy div#mysr form > p[role="complementary"] { display: flex !important; flex-direction: row !important; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: var(--co-muted); }
+.co-moy div#mysr form > p[role="complementary"] svg { color: var(--co-muted) !important; }
+.co-moy div#mysr a[href*="moyasar"] { opacity: .55 !important; filter: grayscale(1) !important; }
+.co-moy div#mysr a[href*="moyasar"] svg { height: 20px !important; }
+
+/* method marks + one line about who processes the payment */
+.co-assure { display: grid; gap: 12px; justify-items: center; margin-block-start: 24px; text-align: center; }
+.co-marks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.co-marks li { padding: 4px 8px; border: 1px solid var(--co-line); border-radius: 6px; color: var(--co-muted); font-family: system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 600; line-height: 1.2; letter-spacing: .02em; }
+.co-secure { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 12px; color: var(--co-muted); }
+.co-help { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--co-muted); text-decoration: underline; text-underline-offset: 4px; }
+.co-help:hover { color: var(--co-ink); }
+
+/* bank transfer (top tiers) */
+.co-xfer { display: grid; gap: 12px; }
+.co-xfer .co-label, .co-xfer .co-note { margin: 0; }
+.co-sent { padding: 16px; border: 1px solid var(--co-line); border-radius: 6px; background: var(--co-surface); }
+.co-sent-h { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 16px; font-weight: 600; }
+.co-sent-p { margin: 0 0 8px; font-size: 16px; line-height: 1.7; }
+.co .ja-bank { border-radius: 6px; background: #fff; }
+.co .ja-copy-label { font-size: 12px; }
+.co .jm-file { border-radius: 6px; min-height: 48px; background: #fff; }
+.co .jm-file.is-set { border-color: var(--co-ink); }
+.co .jm-file-btn { border-radius: 6px; font-size: 14px; }
+
+/* shared pieces re-skinned inside .co (welcome page, priority form, notices) */
+.co .ja-btn { min-height: 48px; border-radius: 6px; border: 1px solid var(--co-ink); background: #fff; color: var(--co-ink); font-size: 16px; padding: 12px 24px; }
+.co .ja-btn:hover { background: var(--co-surface); border-color: var(--co-ink); }
+.co .ja-btn--primary { background: var(--co-ink); color: #fff; }
+.co .ja-btn--primary:hover { background: #141a30; border-color: #141a30; }
+.co .ja-btn--small { min-height: 44px; padding: 8px 16px; font-size: 14px; }
+.co .ja-btn--big { min-height: 52px; }
+.co .ja-input { min-height: 48px; padding: 12px 16px; border-radius: 6px; font-size: 16px; background: #fff; transition: border-color .15s; }
+.co .ja-input::placeholder { color: #8a94a3; }
+.co .ja-input:focus { outline: 1px solid var(--co-ink); border-color: var(--co-ink); }
+.co .ja-link { color: var(--co-ink); font-size: 14px; }
+.co .ja-err { font-size: 14px; }
+.co .ja-p { color: var(--co-muted); }
+.co .dc-main { max-width: 520px; padding: 32px 16px calc(48px + env(safe-area-inset-bottom)); }
+@media (min-width: 640px) { .co .dc-main { padding-block: 48px; } }
+.co .dc-card { background: #fff; border: 1px solid var(--co-line); border-radius: 8px; padding: 24px 16px; }
+@media (min-width: 640px) { .co .dc-card { padding: 32px; } }
+.co .dc-h1 { margin: 0 0 16px; font-size: 24px; line-height: 1.4; }
+.co .dc-label { margin: 16px 0 8px; font-size: 14px; font-weight: 500; }
+.co .dc-ok { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--co-ink); font-size: 14px; font-weight: 600; }
+.co .dc-guard { border-radius: 6px; background: var(--co-surface); }
+.co .dc-next { font-size: 16px; }
+.co .dc-secure { font-size: 14px; color: var(--co-muted); }
+.co .dc-submit { margin-top: 24px; }
+.co .dc-opt { font-size: 14px; }
+.co .dc-select { appearance: none; -webkit-appearance: none; }
+.co .dcp { margin-top: 0; padding: 24px; border: 1px solid var(--co-line); border-radius: 8px; background: var(--co-surface); }
+.co .dcp-h { font-size: 24px; }
+.co .dcp-p { font-size: 16px; color: var(--co-muted); }
+.co .dcp--done .dcp-h { color: var(--co-ink); }
+.co-main--narrow { max-width: 520px; padding: 32px 16px calc(48px + env(safe-area-inset-bottom)); }
+@media (min-width: 640px) { .co-main--narrow { padding-block: 48px; } }
+.co-notice { border: 1px solid var(--co-line); border-radius: 8px; padding: 24px 16px; }
+@media (min-width: 640px) { .co-notice { padding: 32px; } }
+.co-notice-h { margin: 0 0 12px; font-family: "Kufam", "Tajawal", sans-serif; font-weight: 800; font-size: 24px; line-height: 1.4; }
+.co-notice-p { margin: 0 0 24px; color: var(--co-muted); }
+
+/* Moyasar multi-line rules above: make the flat look win over its !important utilities */
+.co-moy div#mysr input, .co-moy div#mysr .shadow-input, .co-moy div#mysr .shadow-input-error { box-shadow: none !important; background: #fff !important; border: 1px solid var(--co-line) !important; font-size: 16px !important; height: 48px !important; padding: 12px 16px !important; color: var(--co-ink) !important; }
+.co-moy div#mysr .shadow-input-error { border-color: var(--co-err) !important; }
+.co-moy div#mysr button[type="submit"] { background: var(--co-ink) !important; font-size: 0 !important; height: 52px !important; }
+.co-moy div#mysr button[type="submit"].bg-error { background: var(--co-err) !important; }

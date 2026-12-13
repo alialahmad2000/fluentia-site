@@ -1,7 +1,7 @@
 import { PRICES, fmt } from '../content/prices.js';
 const WA_NUMBER = "966558669974";
 const REF_COOKIE_NAME = "flu_ref";
-const COOKIE_DAYS = 30;
+const COOKIE_DAYS = 60; // same window as affiliateTracking.js
 
 export function getRefCode() {
   if (typeof document === "undefined") return null;
