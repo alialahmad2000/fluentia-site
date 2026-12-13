@@ -20,7 +20,27 @@ import SECTIONS_CSS from "./sections.css?inline";
  */
 const LIGHT_CSS = TOKENS_CSS + SECTIONS_CSS;
 
+/* Hero headline, spec §3 (review only, `?h=a` / `?h=b`; the default is the kept one):
+ *   a  whole headline navy, the second line in --gold-text
+ *   b  whole headline navy, only the key word «الإنجليزية» in --gold-text */
+const HERO_VARIANTS = {
+  a: { className: "theme-light hero-a", accentWord: "" },
+  b: { className: "theme-light hero-b", accentWord: "الإنجليزية" },
+};
+const HERO_DEFAULT = "b";
+function heroVariant() {
+  try {
+    const h = new URLSearchParams(window.location.search).get("h");
+    return HERO_VARIANTS[h] ? h : HERO_DEFAULT;
+  } catch {
+    return HERO_DEFAULT;
+  }
+}
+
 export default function PreviewLight() {
+  const v = HERO_VARIANTS[heroVariant()];
+  /* single-tone trust logos for a light ground (public/brand/entities/ink/, made from mono-lg) */
+  const heroProps = { logoDir: "ink", logoColor: false, accentWord: v.accentWord };
   return (
     <>
       <Seo noindex />
@@ -28,7 +48,7 @@ export default function PreviewLight() {
         <title>معاينة الصفحة الرئيسية الفاتحة | أكاديمية طلاقة</title>
       </Helmet>
       {/* seoPath has no PAGE_SEO entry on purpose: NextLanding's own <Seo> renders nothing. */}
-      <NextLanding seoPath="/preview-light" dawn themeClass="theme-light" themeCss={LIGHT_CSS} />
+      <NextLanding seoPath="/preview-light" dawn themeClass={v.className} themeCss={LIGHT_CSS} heroProps={heroProps} />
     </>
   );
 }

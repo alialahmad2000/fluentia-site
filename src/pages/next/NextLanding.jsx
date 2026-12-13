@@ -185,8 +185,11 @@ const CAMPAIGN_CTA = { label: CTA_LABEL, pricingFoot: CAMPAIGN_PRICING_FOOT };
  * `themeClass` / `themeCss` — /preview-light only (src/pages/preview-light/): an
  *   extra class on the root and one more stylesheet injected after all the others.
  *   Both empty by default, so every other route renders exactly as before.
+ * `heroProps` — /preview-light only: extra props for DawnHero (logo set, accent
+ *   word). Empty by default, so DawnHero renders exactly as before.
  */
-export default function NextLanding({ seoPath = "/next", campaign = false, dawn: dawnProp = false, themeClass = "", themeCss = "" }) {
+const NO_HERO_PROPS = {};
+export default function NextLanding({ seoPath = "/next", campaign = false, dawn: dawnProp = false, themeClass = "", themeCss = "", heroProps = NO_HERO_PROPS }) {
   const dawn = dawnProp && !campaign;
   // Pay-first: the packages right after the hero, «اشترك الحين» everywhere. Only the dawn homepage.
   const payFirst = dawn;
@@ -432,7 +435,7 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
         <MemoHeader solidAt={dawn ? 40 : 80} />
 
         <main className="fx-main">
-          {dawn ? <DawnHero /> : <Hero gl={introDone ? cfg : null} campaign={campaign} />}
+          {dawn ? <DawnHero {...heroProps} /> : <Hero gl={introDone ? cfg : null} campaign={campaign} />}
           {campaign ? (
             <section className="fx-block join-page fx-joinform" aria-label={CTA_LABEL}>
               <div className="v1-card j-card" id="join-form" ref={formRef}>

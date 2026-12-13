@@ -34,7 +34,7 @@ const LOGO_FIT = {
   kau: { h: 50, r: 0.817 },
 };
 
-function TrustLogos() {
+function TrustLogos({ dir = "mono-lg", color = true }) {
   return (
     <ul className="dh-logos" aria-label={`${TRUSTED_LOGOS.lead} ${TRUSTED_LOGOS.emphasis}`}>
       {TRUSTED_LOGOS.items.map((it) => {
@@ -45,8 +45,8 @@ function TrustLogos() {
           <li key={it.name} style={{ "--h": `${fit.h}px`, "--w": `${w}px` }}>
             <img
               className="dh-logo-mono"
-              src={`/brand/entities/mono-lg/${slug}.webp`}
-              srcSet={`/brand/entities/mono-lg/${slug}.webp 1x, /brand/entities/mono-lg/${slug}@2x.webp 2x`}
+              src={`/brand/entities/${dir}/${slug}.webp`}
+              srcSet={`/brand/entities/${dir}/${slug}.webp 1x, /brand/entities/${dir}/${slug}@2x.webp 2x`}
               alt={it.name}
               title={it.name}
               width={w}
@@ -54,7 +54,7 @@ function TrustLogos() {
               decoding="async"
               fetchpriority="low"
             />
-            <img
+            {color ? <img
               className="dh-logo-color"
               src={`/brand/entities/color/${slug}.webp`}
               srcSet={`/brand/entities/color/${slug}.webp 1x, /brand/entities/color/${slug}@2x.webp 2x`}
@@ -65,7 +65,7 @@ function TrustLogos() {
               loading="lazy"
               decoding="async"
               fetchpriority="low"
-            />
+            /> : null}
           </li>
         );
       })}
@@ -117,7 +117,25 @@ function Cards() {
   );
 }
 
-export default function DawnHero() {
+/**
+ * Props (all optional; /preview-light only — the defaults are the live hero):
+ *   logoDir     trust-logo set under /brand/entities/ (default "mono-lg")
+ *   logoColor   render the colour-on-hover twin of each logo (default true)
+ *   accentWord  a word of the second headline line to wrap in .dh-key (default none)
+ */
+function Line2({ text, accentWord }) {
+  const i = accentWord ? text.indexOf(accentWord) : -1;
+  if (i < 0) return text;
+  return (
+    <>
+      {text.slice(0, i)}
+      <span className="dh-key">{accentWord}</span>
+      {text.slice(i + accentWord.length)}
+    </>
+  );
+}
+
+export default function DawnHero({ logoDir = "mono-lg", logoColor = true, accentWord = "" }) {
   const ref = useRef(null);
   const sceneRef = useRef(null);
 
@@ -170,7 +188,7 @@ export default function DawnHero() {
       <div className="dh-copy">
         <h1 className="dh-title">
           <span className="dh-l"><span className="dh-l-in">{l1.text}</span></span>{" "}
-          <span className="dh-l"><span className="dh-l-in dh-grad">{l2.text}</span></span>
+          <span className="dh-l"><span className="dh-l-in dh-grad"><Line2 text={l2.text} accentWord={accentWord} /></span></span>
         </h1>
         <p className="dh-note dh-after" style={{ marginTop: 12 }}>{HERO_DESCRIPTOR}</p>
         <p className="dh-sub dh-after">{HERO.lead}</p>
@@ -196,7 +214,7 @@ export default function DawnHero() {
         </div>
         <div className="dh-trust dh-after">
           <p className="dh-note">{HERO_TRUST}</p>
-          <TrustLogos />
+          <TrustLogos dir={logoDir} color={logoColor} />
         </div>
       </div>
 

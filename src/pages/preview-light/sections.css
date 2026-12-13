@@ -1,8 +1,25 @@
 /* ============================================================
- * /preview-light — LP2 BASE layer: flat ground, no decoration that the
- * FLAT rule forbids, readable text. LP3 designs each section on top of this
- * (one block per section, in live order, under the headings below).
- * Every selector starts with .theme-light, so nothing here reaches `/`.
+ * /preview-light — section layer (LP2 base + LP3 design), in live order.
+ * Every selector starts with .theme-light (or body:has(.theme-light) for the
+ * portalled menu), so nothing here reaches `/`.
+ *
+ * COLOUR ASSIGNMENT (LP3, written before painting — FLAT: pure fills, 1px
+ * solid borders for depth; no gradient, glow, blur or translucent fill):
+ *   ground      page #FAF8F4 · sunken #F3F0EA · ONE navy band #0F1B2D
+ *     0 hero page · 1 pricing sunken · 2 platform page · 3 barrier sunken
+ *     4 stats + 5 moonrise + 6 stage page · 7 rail sunken · 8 lanes page
+ *     9 stories sunken · 10 fit page · 11 FAQ sunken
+ *     12 final + footer = the navy band (one continuous block)
+ *   cards       #FFF + 1px #E6E1D8 on either ground; no shadow
+ *   text        headings navy #0F1B2D · body #4A5568 · meta #718096
+ *   chapter titles  line 1 navy, line 2 #718096 (two-tone, one weight)
+ *   gold        #F2B544 FILL only: primary buttons (navy text), the «ننصح فيه»
+ *               badge · #A8660F TEXT only: the hero key word, small labels
+ *   sky #1F7AC4 links, focus rings, small numerals
+ *   motif #EFEAE1  the flat F behind the hero
+ *   recommended plan (3,100 intensive): the only navy CARD — set apart once
+ *   devices     dark phones/screens kept (real app), navy frame, no glow
+ *   on navy     text #FAF8F4 · body #C3CCD8 · meta #94A3B8 · rules #26364F
  * ============================================================ */
 
 /* ---- Global: page ground, no blur anywhere, no glow shadows ---- */
@@ -54,21 +71,271 @@ body:has(.theme-light) { background: var(--bg-page); }
 .theme-light .dh-ring circle:first-child { stroke: var(--border); }
 /* the phone stays a dark device with the real (dark) app screen on the light page */
 .theme-light .dh-phone { background: var(--bg-inverse); box-shadow: 0 0 0 1px var(--bg-inverse); }
-/* trust logos: the mono-lg files are cream on transparent → one flat dark tone
-   (LP3: swap to clean colour/SVG sources, equal optical height) */
-.theme-light .dh-logos img { filter: brightness(0); opacity: 0.6; }
+/* trust logos: single-tone assets made for the light ground
+   (public/brand/entities/ink/*.webp — mono-lg recoloured to #4A5568, same
+   size/srcset). No colour-on-hover twin (DawnHero logoColor=false). */
+.theme-light .dh-logos img { filter: none; }
+.theme-light .dh-logo-mono { opacity: 1; }
+.theme-light .dh-logos li:hover .dh-logo-mono { opacity: 1; }
+/* flat single-tone F behind the hero (spec §4.2 motif) */
+.theme-light .dsun-mark path { fill: var(--motif); stroke: var(--motif); }
+.theme-light .dsun-mark { filter: none; }
+.theme-light .dh-sky,
+.theme-light .dh { background: var(--bg-page); }
+/* headline variants (PreviewLight ?h=a|b): a = line 2 gold; b = only the key word */
+.theme-light.hero-b .dh-grad { color: var(--text-primary); }
+.theme-light.hero-b .dh-key { color: var(--gold-text); }
+.theme-light .dh-link { text-decoration-color: var(--border-strong); color: var(--text-primary); }
+.theme-light .dh-waitlist { text-decoration-color: var(--border-strong); }
+
+/* ---- shared: chapter titles (two-tone, calmer size), section grounds ---- */
+.theme-light.fx-home { --fx-h2: clamp(44px, 6.6vw, 96px); }
+.theme-light .fx-giant .fx-tone-cream { color: var(--text-primary); }
+.theme-light .fx-giant .fx-tone-gold,
+.theme-light .fx-giant .fx-tone-sky,
+.theme-light .fx-giant .fx-tone-ice { color: var(--text-muted); }
+.theme-light #fx-pricing,
+.theme-light .fx-barrier,
+.theme-light .fx-rail-sec,
+.theme-light #fx-stories,
+.theme-light #fx-faq { background: var(--bg-sunken); }
+.theme-light #fx-platform,
+.theme-light #fx-stats,
+.theme-light #fx-between,
+.theme-light .fx-stage,
+.theme-light #fx-lanes,
+.theme-light .fx-block--fit { background: var(--bg-page); }
+.theme-light .fx-card,
+.theme-light .fx-panel { background: var(--bg-surface); border-color: var(--border); box-shadow: none; }
+.theme-light .fx-quiet { color: var(--text-secondary); }
+/* devices: the real (dark) app inside a navy frame, a 1px edge, no bloom */
+.theme-light .fx-phone-body,
+.theme-light .fx-dev-body,
+.theme-light .fx-rail-dev { background: var(--bg-inverse); box-shadow: 0 0 0 1px var(--bg-inverse); }
+.theme-light .fx-phone-glow,
+.theme-light .fx-floor-pool,
+.theme-light .fx-floor-lines,
+.theme-light .fx-spot { display: none; }
+.theme-light .fx-floor { background: none; }
+.theme-light .fx-floor::before { background: var(--border); }
+.theme-light .fx-dev { -webkit-box-reflect: initial; }
+
+/* ---- Nav extras ---- */
+.theme-light .fx-nav-sep { background: var(--border-strong); }
 
 /* ---- 1 Pricing (#fx-pricing) ---- */
+/* plain plans: white card, hairline; the group «is-hero» tier is NOT a second
+   highlight (the 3,100 card is the only one set apart) — it keeps its label only */
+.theme-light.v1-scope .v1p--pay .v1p-tier,
+.theme-light.v1-scope .v1p--pay .v1p-tier.is-hero,
+.theme-light.v1-scope .v1p--pay .v1p-vip:not(.is-intensive),
+.theme-light.v1-scope .v1p--pay .v1p-self {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+.theme-light.v1-scope .v1p--pay .v1p-tier.is-hero { border-color: var(--border-strong); }
+.theme-light.v1-scope .v1p--pay .v1p-hero-line,
+.theme-light.v1-scope .v1p--pay .v1p-vip-line { display: none; }
+.theme-light.v1-scope .v1p--pay .v1p-tier.is-hero .v1p-amount { color: var(--text-primary); }
+.theme-light.v1-scope .v1p--pay .v1p-rec {
+  background: var(--bg-sunken);
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+.theme-light.v1-scope .v1p--pay .v1p-glance { background: var(--bg-page); }
+.theme-light.v1-scope .v1p--pay .v1p-vip-badge { color: var(--text-secondary); border-color: var(--border-strong); background: var(--bg-surface); }
+.theme-light.v1-scope .v1p--pay .v1p-inside-label { color: var(--gold-text); }
+.theme-light.v1-scope .v1p--pay .v1p-inside-icon { color: var(--text-primary); background: var(--bg-sunken); border-color: var(--border); }
+.theme-light.v1-scope .v1p--pay .v1p-vip-more { color: var(--sky); }
+/* the recommended plan (التدريب الفردي المكثّف, 3,100): the one navy card */
+.theme-light.v1-scope .v1p--pay .v1p-vip.is-intensive {
+  --v1-t-strong: #FAF8F4;
+  --v1-t: #E3E8EF;
+  --v1-t-mute: #C3CCD8;
+  --v1-t-faint: #94A3B8;
+  --v1-line: #26364F;
+  --v1-gold-soft: #F2B544;
+  --v1-line-gold: #3A4A63;
+  --fx-text: #C3CCD8;
+  background: var(--bg-inverse);
+  border: 1px solid var(--bg-inverse);
+  box-shadow: none;
+  color: #FAF8F4;
+}
+.theme-light.v1-scope .v1p--pay .v1p-vip.is-intensive .v1p-vip-badge { color: #C3CCD8; border-color: #3A4A63; background: var(--bg-inverse); }
+.theme-light.v1-scope .v1p--pay .v1p-vip.is-intensive .v1p-inside-label { color: var(--gold-cta); }
+.theme-light.v1-scope .v1p--pay .v1p-vip.is-intensive .v1p-inside-icon { color: var(--gold-cta); background: #16253B; border-color: #3A4A63; }
+.theme-light.v1-scope .v1p--pay .v1p-vip.is-intensive .v1p-vip-more { color: var(--gold-cta); }
+.theme-light.v1-scope .v1p--pay .v1p-vip.is-intensive .v1p-amount { color: #FAF8F4; }
+.theme-light.v1-scope .v1p--pay .v1p-vip.is-intensive .tt-rec { background: var(--gold-cta); color: var(--text-primary); }
+/* phone plan switch: a flat white track, the chosen plan a navy pill */
+.theme-light.v1-scope .v1p--pay .v1p-switch { background: var(--bg-surface); border-color: var(--border); box-shadow: none; }
+.theme-light.v1-scope .v1p--pay .v1p-pill,
+.theme-light.v1-scope .v1p--pay .v1p-switch-btn.is-hero .v1p-pill { background: var(--bg-inverse); box-shadow: none; }
+.theme-light.v1-scope .v1p--pay .v1p-switch-btn { color: var(--text-secondary); }
+.theme-light.v1-scope .v1p--pay .v1p-switch-btn[aria-selected="true"],
+.theme-light.v1-scope .v1p--pay .v1p-switch-btn.is-hero[aria-selected="true"] { color: var(--text-inverse); }
+
 /* ---- 2 Platform (#fx-platform) ---- */
+.theme-light .hs-pop-word { color: var(--text-primary); }
+.theme-light .hs-speak { background: var(--bg-surface); border-color: var(--border-strong); color: var(--text-primary); }
+.theme-light .hs-track { background: var(--border); }
+/* «بعض طلابنا يعملون في هذه الجهات»: white plates on a hairline, logos in grey,
+   full strength (no dimmed plate, no faded edges) */
+.theme-light .fx-logos-view { -webkit-mask-image: none; mask-image: none; }
+.theme-light .fx-logo { background: var(--bg-surface); box-shadow: inset 0 0 0 1px var(--border); opacity: 1; }
+.theme-light .fx-logos-label b { color: var(--text-primary); }
+
 /* ---- 3 Barrier (#fx-barrier) ---- */
-/* ---- 4 Stats (#fx-stats) ---- */
-/* ---- 5 Moonrise (#fx-between) ---- */
+.theme-light .fx-brow { border-color: var(--border-strong); }
+.theme-light .fx-brow-num { color: var(--gold-text); }
+.theme-light .fx-brow-pain { color: var(--text-muted); }
+
+/* ---- 4 Stats (#fx-stats): navy figures, the «+» in gold text ---- */
+.theme-light .fx-stat-num,
+.theme-light .fx-stat-n { color: var(--text-primary); }
+.theme-light .fx-stat-pre { color: var(--gold-text); }
+.theme-light .fx-impact-note { opacity: 1; color: var(--text-muted); }
+
+/* ---- 5 Moonrise (#fx-between): the moon is a flat disc in the motif tone ---- */
+.theme-light .fx-moonrise { -webkit-mask-image: none; mask-image: none; }
+.theme-light .fx-orb--moon .fx-orb-gl,
+.theme-light .fx-orb--moon .fx-orb-poster { display: none; }
+.theme-light .fx-orb--moon .fx-orb-static {
+  opacity: 1;
+  background: var(--motif);
+  box-shadow: none;
+  filter: none;
+}
+.theme-light .fx-moonrise-lede { color: var(--text-secondary); }
+/* the disc rises out of a 1px horizon instead of fading into the dark */
+.theme-light .fx-moonrise { box-shadow: inset 0 -1px 0 var(--border-strong); }
+
 /* ---- 6 Stage (.fx-stage) ---- */
+.theme-light .fx-item-title.fx-tone-ice,
+.theme-light .fx-item-title.fx-tone-sky,
+.theme-light .fx-item-title.fx-tone-gold,
+.theme-light .fx-item-title.fx-tone-cream { color: var(--text-primary); }
+.theme-light .fx-panel-lede { color: var(--text-primary); }
+.theme-light .fx-panel-note { color: var(--text-secondary); }
+
 /* ---- 7 Rail (.fx-rail-sec) ---- */
+.theme-light .fx-rail-line { color: var(--text-secondary); }
+
 /* ---- 8 Lanes (#fx-lanes, joinhome.css reads --jh-* from tokens.css) ---- */
-/* ---- 9 Stories (#fx-stories) ---- */
+/* the group lane loses its gold edge: one highlight per page (pricing) */
+.theme-light .jh-lane--group { border-color: var(--border-strong); }
+.theme-light .jh-lane--group .jh-lane-name { color: var(--text-primary); }
+.theme-light .jh-meet-fee { border-color: var(--border-strong); }
+.theme-light .jh-meet-link { color: var(--sky); border-color: var(--border-strong); }
+
+/* ---- 9 Stories (#fx-stories): video cards stay dark (they are video) ---- */
+.theme-light .fx-block--stories .fx-tone-cream { color: var(--text-primary); }
+.theme-light .fx-block--stories .fx-tone-sky,
+.theme-light .fx-block--stories .fx-tone-ice { color: var(--text-muted); }
+.theme-light .st-sub { color: var(--text-secondary); }
+.theme-light .st-aside-mark { color: var(--gold-text); }
+.theme-light .st-aside-cite { color: var(--text-muted); }
+.theme-light .st-watch { border-color: var(--border-strong); color: var(--text-primary); }
+.theme-light .st-watch-num { color: var(--text-muted); }
+.theme-light .st-live { box-shadow: none; }
+
 /* ---- 10 Fit (.fx-block--fit) ---- */
+.theme-light.v1-scope #whofor .v1-card { background: var(--bg-surface) !important; border-color: var(--border) !important; box-shadow: none; }
+.theme-light .fx-block--fit .v1-card { background: var(--bg-surface); border-color: var(--border); box-shadow: none; }
+
 /* ---- 11 FAQ (#fx-faq) ---- */
-/* ---- 12 Final (.fx-final--dawn) ---- */
-/* ---- Footer ---- */
-/* ---- PayBar (fixed bottom, payfirst.css) ---- */
+.theme-light.v1-scope #faq .v1-card,
+.theme-light #fx-faq .v1-card { background: var(--bg-surface); border-color: var(--border); box-shadow: none; }
+
+/* ---- 12 Final + Footer: the ONE navy band (continuous) ---- */
+.theme-light .fx-final--dawn,
+.theme-light .fx-footer {
+  --fx-cream: #FAF8F4;
+  --fx-text: #C3CCD8;
+  --fx-faint: #94A3B8;
+  --fx-rule: #26364F;
+  --v1-t-strong: #FAF8F4;
+  --v1-t: #E3E8EF;
+  --v1-t-mute: #C3CCD8;
+  --v1-t-faint: #94A3B8;
+  --v1-line: #26364F;
+  --v1-azure: #8CC8F2;
+  --v1-azure-soft: #8CC8F2;
+  background: var(--bg-inverse);
+  color: #FAF8F4;
+}
+.theme-light .fd-sky::after,
+.theme-light .fd-glow,
+.theme-light .fd-horizon { display: none; }
+.theme-light .fd-sky { background: var(--bg-inverse); }
+.theme-light .fd-sun .dsun-mark path { fill: #1A2A42; stroke: #1A2A42; }
+.theme-light .fx-final--dawn .fx-final-title .fx-tone-cream { color: #FAF8F4; }
+.theme-light .fx-final--dawn .fx-final-title .fx-tone-sky,
+.theme-light .fx-final--dawn .fx-final-title .fx-tone-ice,
+.theme-light .fx-final--dawn .fx-final-title .fx-tone-gold { color: #94A3B8; }
+.theme-light .fx-final-sub { color: #C3CCD8; }
+.theme-light .fx-final-test,
+.theme-light .fx-footer .fx-quiet { color: #C3CCD8; }
+.theme-light .fx-final--dawn :focus-visible,
+.theme-light .fx-footer :focus-visible { outline-color: #8CC8F2; }
+
+/* ---- Footer (inside the navy band) ---- */
+.theme-light .fx-footer footer { border-top-color: #26364F !important; }
+.theme-light .fx-footer .v1-flink { color: #C3CCD8 !important; }
+.theme-light .fx-footer .lf-line,
+.theme-light .fx-footer .lf-pay-label { color: #94A3B8; }
+
+/* ---- PayBar (fixed bottom on phones, payfirst.css) ---- */
+.theme-light .pf-bar {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border);
+  box-shadow: none;
+}
+.theme-light .pf-bar-text { color: var(--text-secondary); }
+.theme-light .pf-bar-price { color: var(--text-primary); }
+
+/* ---- Mobile menu (portalled to <body>, outside .theme-light) ---- */
+body:has(.theme-light) .fxm {
+  --m-void: #0F1B2D;
+  --m-panel: #FFFFFF;
+  --m-sky: #1F7AC4;
+  --m-ice: #1F7AC4;
+  --m-cream: #0F1B2D;
+  --m-text: #0F1B2D;
+  --m-faint: #718096;
+  --m-rule: #E6E1D8;
+}
+/* no dim, no blur: the sheet stands on a 1px edge (FLAT) */
+body:has(.theme-light) .fxm-backdrop { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body:has(.theme-light) .fxm-sheet { box-shadow: none; border-inline-end: 1px solid #D4CEC2; }
+body:has(.theme-light) .fxm-close { border-color: #D4CEC2; background: #FFFFFF; color: #0F1B2D; }
+body:has(.theme-light) .fxm-cta { background: #F2B544; color: #0F1B2D; box-shadow: none; }
+body:has(.theme-light) .fxm-minor-link svg { color: #15803D; }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-light .dh-l-in,
+  .theme-light .fd-sun { animation: none; }
+}
+
+/* ---- Cookie banner (src/components/CookieBanner.jsx, inline styles → !important):
+   a white card on a hairline, navy text, the gold primary like every other call ---- */
+body:has(.theme-light) [aria-describedby="fluentia-cookie-body"] {
+  background: #FFFFFF !important;
+  border-color: #D4CEC2 !important;
+  color: #0F1B2D !important;
+}
+body:has(.theme-light) #fluentia-cookie-title,
+body:has(.theme-light) .flu-cookie-toggle div[style*="font-weight: 700"] { color: #0F1B2D !important; }
+body:has(.theme-light) #fluentia-cookie-body { color: #4A5568 !important; }
+body:has(.theme-light) #fluentia-cookie-body a { color: #1F7AC4 !important; }
+body:has(.theme-light) .flu-cookie-toggle div[style*="0.8125rem"] { color: #718096 !important; }
+body:has(.theme-light) .flu-cookie-toggle span[style] { color: #1F7AC4 !important; }
+body:has(.theme-light) .flu-cookie-toggle { background: #FAF8F4; border-color: #E6E1D8; }
+body:has(.theme-light) .flu-cookie-btn-primary { background: #F2B544; color: #0F1B2D; }
+body:has(.theme-light) .flu-cookie-btn-primary:hover { background: #F2B544; }
+body:has(.theme-light) .flu-cookie-btn-secondary,
+body:has(.theme-light) .flu-cookie-btn-secondary:hover { background: #FFFFFF; color: #0F1B2D; border-color: #D4CEC2; }
+body:has(.theme-light) .flu-cookie-btn-ghost { color: #4A5568; }
+body:has(.theme-light) .flu-cookie-btn-ghost:hover { color: #1F7AC4; }
