@@ -86,7 +86,7 @@
 
     <!-- /preview-light (private light preview, src/pages/preview-light/): every tracking
          call below stays wired, but nothing leaves the browser. gtag's dataLayer, ttq and
-         oaiq become console loggers ("[preview] would fire: …") and __afterLoad never
+         oaiq become console loggers ("[preview] would fire: …") and __afterLoad / __atLoad never
          loads gtag.js or the TikTok / ChatGPT pixel scripts. Any other path: returns at once. -->
     <script>
       (function (w) {
@@ -108,6 +108,7 @@
           log(fn && fn === w.__loadTikTok ? 'load TikTok pixel script' : fn ? 'load gtag.js script' : 'load ChatGPT pixel script');
         };
         Object.defineProperty(w, '__afterLoad', { get: function () { return never; }, set: function () {} });
+        Object.defineProperty(w, '__atLoad', { get: function () { return never; }, set: function () {} });
         var ttq = [];
         ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group',
           'enableCookie', 'disableCookie', 'holdConsent', 'revokeConsent', 'grantConsent', 'load', 'instance'].forEach(function (m) {
