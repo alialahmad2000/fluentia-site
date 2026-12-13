@@ -11,6 +11,7 @@ import { bookingHref } from "../../lib/booking";
 import MENU_CSS from "./menu.css?inline";
 
 import { toPortal } from "../../lib/portal";
+import { PAY_LABEL, PRICING_HASH, PRICING_HOME_HREF, onPricingClick, scrollToPricing, usePayFirst } from "../../lib/payFirst";
 /**
  * Header — fixed. The wordmark on the right; on the left the primary action
  * («انضم لقائمة الانتظار» → the application at /join). On wide screens the
@@ -61,6 +62,9 @@ export default function Header({ page = "home", solidAt = 80 }) {
   // /join: on-page sections only («كيف تبدأ» is there, the journal is not).
   const campaign = Boolean(useCta());
   const home = page === "home";
+  // Pay-first: the nav call is «اشترك الحين» → the packages (this page's, or the homepage's from /stories, /journal).
+  // /home-v1 and /join keep the waiting-list call.
+  const payFirst = usePayFirst() || (!campaign && !home);
   const inline = campaign ? CAMPAIGN_MENU : MENU;
   const groups = campaign ? CAMPAIGN_GROUPS : GROUPS;
   const headRef = useRef(null);
@@ -266,9 +270,15 @@ export default function Header({ page = "home", solidAt = 80 }) {
           )}
         </nav>
         <div className="fx-head-actions">
-          <a href={bookingHref()} data-open-form className="fx-btn fx-btn--primary fx-btn--sm fx-btn--nav">
-            {CTA_LABEL}
-          </a>
+          {payFirst ? (
+            <a href={home ? PRICING_HASH : PRICING_HOME_HREF} onClick={home ? onPricingClick : undefined} data-cta="nav_subscribe" className="fx-btn fx-btn--primary fx-btn--sm fx-btn--nav">
+              {PAY_LABEL}
+            </a>
+          ) : (
+            <a href={bookingHref()} data-open-form className="fx-btn fx-btn--primary fx-btn--sm fx-btn--nav">
+              {CTA_LABEL}
+            </a>
+          )}
           <button
             ref={toggleRef}
             type="button"
@@ -343,10 +353,14 @@ export default function Header({ page = "home", solidAt = 80 }) {
                 className="fxm-cta"
                 onClick={() => closeMenu({
                   focusToggle: false,
-                  then: campaign ? triggerOpenForm : () => window.location.assign(toPortal("/join?src=site_menu")),
+                  then: campaign
+                    ? triggerOpenForm
+                    : payFirst
+                      ? () => (home && scrollToPricing() ? undefined : window.location.assign(PRICING_HOME_HREF))
+                      : () => window.location.assign(toPortal("/join?src=site_menu")),
                 })}
               >
-                {CTA_LABEL}
+                {payFirst ? PAY_LABEL : CTA_LABEL}
               </button>
               {campaign ? null : (
                 <div className="fxm-minor">

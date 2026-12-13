@@ -11,7 +11,7 @@ export const CTA_LABEL = "انضم لقائمة الانتظار";
 // `mbreak`: on a phone each line breaks after that many words. Fixed breaks, so
 // the layout never depends on which font has loaded (no re-wrap, no shift).
 /** The homepage's last call (join system): what the application is, in one line. */
-export const FINAL_SUB_HOME = "الطلب ياخذ تقريباً 5 دقائق وبدون أي دفع، وفي آخره تعرف بوضوح وين مكانك: مقعد في قروب، أو رقمك في القائمة.";
+export const FINAL_SUB_HOME = "اختر باقتك واشترك الحين، وبعد الدفع تكمّل بياناتك ويتواصل معك فريقنا لتسكينك على مستواك ووقتك.";
 
 export const HERO_LINES = [
   { text: "نُزيل ما يمنعك", tone: "cream", mbreak: 2 },

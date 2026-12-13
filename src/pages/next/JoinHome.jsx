@@ -20,15 +20,15 @@ import { MEETING_FEE_SAR, MEETING_HOST, MEETING_MINUTES } from "../../content/pa
 
 export const HOME_FAQ = [
   {
-    q: "ليش فيه قائمة انتظار؟",
-    a: "لأن القروب عندنا صغير: 7 طلاب كحد أقصى، ومدرّب يعرف كل واحد فيهم. ما نفتح مقاعد أكثر من اللي نقدر نتابعه، فإذا ما فيه مقعد على مستواك ووقتك الحين، نحفظ مكانك بالدور.",
+    q: "كيف أشترك؟",
+    a: "اختر باقتك من الأعلى واضغط «اشترك الحين»، وادفع بمدى أو Apple Pay أو فيزا وماستركارد. بعد الدفع تكمّل بياناتك ويتواصل معك فريقنا لتسكينك على مستواك ووقتك.",
   },
   {
-    q: "كم ياخذ الطلب؟ وهل أدفع شي فيه؟",
-    a: `تقريباً 5 دقائق: أسئلة قصيرة عن هدفك ووقتك، واختبار مستوى سريع. ما فيه أي دفع خلال الطلب، وفي آخره تعرف بوضوح وين مكانك. وللتدريب الفردي فقط: قبل اللقاء المبدئي رسوم تأكيد الجدية ${MEETING_FEE_SAR} ريال، تُخصم من أول شهر عند اشتراكك.`,
+    q: "متى أبدأ بعد الاشتراك؟",
+    a: "القروب عندنا صغير: 7 طلاب كحد أقصى، ومدرّب يعرف كل واحد فيهم، فالمجموعة تبدأ عادةً خلال أسبوع أو أسبوعين. والتدريب الفردي نرتّب معك موعد أول حصة حسب جدولك.",
   },
   {
-    q: "كيف يمشي الدور في القائمة؟",
+    q: "وإذا اخترت قائمة الانتظار، كيف يمشي الدور؟",
     a: "الترتيب حقيقي وبالدور حسب مستواك ووقتك المفضّل، وتشوف رقمك في القائمة بعد الطلب. أول ما ينفتح مقعد يناسبك يوصلك رابط على واتساب، وعندك 48 ساعة تأكد فيها مقعدك، وإلا ينتقل المقعد للي بعدك.",
   },
   {
@@ -70,7 +70,7 @@ const LANES = [
       "7 طلاب كحد أقصى في القروب",
       "8 حصص جماعية شهرياً، مباشرة على Google\u00a0Meet",
       "قروب على مستواك ووقتك المفضّل",
-      "الدخول بالدور: مقعد مفتوح الحين، أو مكانك في القائمة",
+      "تبدأ المجموعة عادةً خلال أسبوع أو أسبوعين من الاشتراك",
     ],
   },
   {
@@ -136,6 +136,11 @@ export function HowJoin() {
   );
 }
 
+/* Pay-first homepage (2026-12-13): «كيف تنضم» and «كيف تمشي القائمة» describe the waiting-list application, which is no longer
+   the main path (the packages sit under the hero, «اشترك الحين» → /checkout). Hidden, not deleted — set true to bring them back.
+   The waiting list itself stays reachable at join.fluentia.academy (a small link under the hero). */
+export const SHOW_WAITLIST_SECTIONS = false;
+
 /* Phase K (2026-12-10): the packages render ONCE on `/`, in #fx-pricing (V1Pricing: top tiers, ladder, badge, buttons, student line).
    The lane cards here were a second copy; hidden, not deleted — set true to bring them back (and pass tops={false} to Pricing in NextLanding). */
 const SHOW_LANE_PRICES = false;
@@ -146,7 +151,7 @@ export function GroupPrivate() {
     <section id="fx-lanes" className="fx-block jh" aria-labelledby="jh-lanes-h">
       <div className="fx-block-head">
         <Giant id="jh-lanes-h" lines={[{ text: "قروب", tone: "cream" }, { text: "أو فردي", tone: "gold" }]} className="fx-center-title" />
-        <p className="jh-lede">الطلب واحد، وفي آخره نقول لك أي مسار يناسب هدفك ووقتك.</p>
+        <p className="jh-lede">اختر المسار اللي يناسب هدفك ووقتك، ونسكّنك على مستواك بعد الاشتراك.</p>
       </div>
       {/* the price ladder, most expensive first: the two top tiers, then 1:1 (المكثّف, فردي), then groups (تميّز, أساس) */}
       {SHOW_LANE_PRICES ? (

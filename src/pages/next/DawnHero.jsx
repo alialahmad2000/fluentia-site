@@ -1,9 +1,10 @@
 import { useEffect, useRef } from "react";
-import { bookingHref } from "../../lib/booking";
+import { toPortal } from "../../lib/portal";
+import { PRICING_HASH, SEE_PACKAGES, onPricingClick } from "../../lib/payFirst";
 import { HERO, TRUSTED_LOGOS } from "../landing-v2/content";
 import { track } from "./scroll";
 import DawnSun from "./DawnSun";
-import { CTA_LABEL, HERO_DESCRIPTOR, HERO_LINES_HOME, HERO_TRUST, SEE_INSIDE } from "./copy";
+import { HERO_DESCRIPTOR, HERO_LINES_HOME, HERO_TRUST, SEE_INSIDE } from "./copy";
 
 /**
  * «الفجر» hero — the homepage's first screen since 2026-11-14
@@ -174,18 +175,25 @@ export default function DawnHero() {
         <p className="dh-note dh-after" style={{ marginTop: 12 }}>{HERO_DESCRIPTOR}</p>
         <p className="dh-sub dh-after">{HERO.lead}</p>
         <div className="dh-actions dh-after">
-          <a href={bookingHref()} data-open-form className="fx-btn fx-btn--primary dh-cta">
-            {CTA_LABEL}
+          {/* Pay-first (2026-12-13): the packages are the next thing on the page. */}
+          <a href={PRICING_HASH} onClick={onPricingClick} data-cta="hero_see_packages" className="fx-btn fx-btn--primary dh-cta">
+            {SEE_PACKAGES}
             <span aria-hidden="true">←</span>
           </a>
           <a href="#fx-platform" className="dh-link" onClick={seeInside}>
             {SEE_INSIDE}
           </a>
         </div>
-        <a href="/level-test?src=site_home" className="dh-level dh-after">
-          أو اختبر مستواك مجاناً
-          <span aria-hidden="true">←</span>
-        </a>
+        <div className="dh-minor dh-after">
+          <a href="/level-test?src=site_home" className="dh-level">
+            أو اختبر مستواك مجاناً
+            <span aria-hidden="true">←</span>
+          </a>
+          {/* The waiting-list application is still open, just not the main path any more. */}
+          <a href={toPortal("/join?src=site_home_hero")} className="dh-level dh-waitlist" data-cta="hero_waitlist">
+            أو قدّم على قائمة الانتظار
+          </a>
+        </div>
         <div className="dh-trust dh-after">
           <p className="dh-note">{HERO_TRUST}</p>
           <TrustLogos />

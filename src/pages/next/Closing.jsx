@@ -11,6 +11,7 @@ import StoriesFeature from "../../components/stories/StoriesFeature";
 import { STORIES } from "../../data/stories";
 import { useCta } from "../v1/ctaContext";
 import { bookingHref } from "../../lib/booking";
+import { PAY_LABEL, PRICING_HASH, onPricingClick, usePayFirst } from "../../lib/payFirst";
 import { PRICES, fmt } from "../../content/prices.js";
 
 /**
@@ -69,6 +70,7 @@ export function FitFaq({ faq } = {}) {
 /* `dawn` (the «الفجر» homepage): the page's full dawn moment — the F sun fully
    risen over a strong horizon glow, in place of the planet. Same title, same call. */
 export function Final({ gl, children, dawn = false }) {
+  const payFirst = usePayFirst();
   return (
     <section className={dawn ? "fx-final fx-final--dawn" : "fx-final"}>
       {dawn ? (
@@ -86,10 +88,17 @@ export function Final({ gl, children, dawn = false }) {
       <p className="fx-final-sub fx-rv fx-fade">{dawn ? FINAL_SUB_HOME : FINAL_CTA.sub}</p>
       {children || (
         <div className="fx-rv fx-fade fx-final-actions">
-          <a href={bookingHref()} data-open-form className="fx-btn fx-btn--primary fx-btn--lg">
-            {CTA_LABEL}
-            <span aria-hidden="true">←</span>
-          </a>
+          {payFirst ? (
+            <a href={PRICING_HASH} onClick={onPricingClick} data-cta="final_subscribe" className="fx-btn fx-btn--primary fx-btn--lg">
+              {PAY_LABEL}
+              <span aria-hidden="true">←</span>
+            </a>
+          ) : (
+            <a href={bookingHref()} data-open-form className="fx-btn fx-btn--primary fx-btn--lg">
+              {CTA_LABEL}
+              <span aria-hidden="true">←</span>
+            </a>
+          )}
           {/* The free placement test the meta description promises (/level-test). */}
           <a href="/level-test" className="fx-quiet fx-final-test">
             {LEVEL_TEST_LINK}

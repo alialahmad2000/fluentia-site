@@ -28,7 +28,10 @@ import { Barrier, Stats, Steps } from "./Acts";
 import BARRIER_CSS from "./barrier.css?inline";
 import IMPACT_CSS from "./impact.css?inline";
 import JOINHOME_CSS from "./joinhome.css?inline";
-import { HowJoin, GroupPrivate, WaitlistHow, HomeFaq } from "./JoinHome";
+import PAYFIRST_CSS from "./payfirst.css?inline";
+import PayBar from "./PayBar";
+import { PayFirstContext, scrollToPricing } from "../../lib/payFirst";
+import { HowJoin, GroupPrivate, WaitlistHow, HomeFaq, SHOW_WAITLIST_SECTIONS } from "./JoinHome";
 import Stage from "./Stage";
 // /join (paid TikTok traffic) keeps the stylesheet it launched with, frozen as of
 // 2026-09-27; the homepage gets the real-footage showcase. (StageClassic.jsx, its
@@ -46,8 +49,11 @@ import { bookingHref, isModifiedClick } from "../../lib/booking";
  * landing at `/join` (since 2026-09-27; the switch is HOME_VARIANT / JOIN_VARIANT
  * in src/App.jsx, and /next now 301s to /).
  *
- * On `/` every primary action goes to the waiting-list application at /join
- * (2026-12-04; the join sections live in JoinHome.jsx); on the frozen /join-v1
+ * On `/` (the «الفجر» homepage, pay-first since 2026-12-13) the packages sit right under
+ * the hero and every primary action scrolls to them; each card's «اشترك الحين» goes
+ * to /checkout/<package>, and the waiting-list application at join.fluentia.academy is
+ * a small text link. (Before that: every primary action went to the waiting-list application at /join
+ * (2026-12-04; the join sections live in JoinHome.jsx); /home-v1 still does.) On the frozen /join-v1
  * campaign it is that page's LeadForm. Pricing, fit and the footer are the
  * homepage components.
  *
@@ -179,6 +185,8 @@ const CAMPAIGN_CTA = { label: CTA_LABEL, pricingFoot: CAMPAIGN_PRICING_FOOT };
  */
 export default function NextLanding({ seoPath = "/next", campaign = false, dawn: dawnProp = false }) {
   const dawn = dawnProp && !campaign;
+  // Pay-first: the packages right after the hero, «اشترك الحين» everywhere. Only the dawn homepage.
+  const payFirst = dawn;
   const rootRef = useRef(null);
   const [tier, setTier] = useState(null);
   const [mode, setMode] = useState("auto");
@@ -290,9 +298,10 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
     window.scrollTo({ top, behavior: "smooth" });
   }, []);
 
-  // On `/`, every «انضم لقائمة الانتظار» (hero, header, menu, stories, pricing
+  // On `/home-v1`, every «انضم لقائمة الانتظار» (hero, header, menu, stories, pricing
   // cards, final call) goes to the waiting-list application at /join; a pricing
-  // card adds its package (`pkg=`). Capture phase, before any other listener.
+  // card adds its package (`pkg=`). On the pay-first homepage any button still marked
+  // [data-open-form] scrolls to the packages instead. Capture phase, before any other listener.
   useEffect(() => {
     if (campaign) return undefined;
     const onClick = (e) => {
@@ -302,11 +311,15 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
       if (trigger.hasAttribute("href") && isModifiedClick(e)) return;
       e.preventDefault();
       e.stopImmediatePropagation();
+      if (payFirst) {
+        scrollToPricing();
+        return;
+      }
       window.location.assign(bookingHref(trigger.getAttribute("data-tier") || undefined));
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, [campaign]);
+  }, [campaign, payFirst]);
 
   useEffect(() => {
     if (!campaign) return undefined;
@@ -387,12 +400,13 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
   return (
     <MotionConfig reducedMotion="user">
      <CtaContext.Provider value={campaign ? CAMPAIGN_CTA : null}>
-     <StoriesProvider stories={campaign ? [] : STORIES}>
+     <PayFirstContext.Provider value={payFirst}>
+     <StoriesProvider stories={campaign ? [] : STORIES} payFirst={payFirst}>
       <div ref={rootRef} className={`v1-scope v5-scope fx-next${campaign ? "" : " fx-home"}${dawn ? " fx-dawn" : ""}`} dir="rtl" data-campaign={campaign ? "" : undefined}>
         {/* The client and server bundles may stringify boot() differently; the
             script has already run by the time React hydrates it. */}
         <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: BOOT }} />
-        <style dangerouslySetInnerHTML={{ __html: (campaign ? NEXT_CLASSIC_CSS : dawn ? NEXT_CSS + DAWN_TOKENS + DAWN_CSS : NEXT_CSS) + BARRIER_CSS + IMPACT_CSS + (campaign ? "" : JOINHOME_CSS) }} />
+        <style dangerouslySetInnerHTML={{ __html: (campaign ? NEXT_CLASSIC_CSS : dawn ? NEXT_CSS + DAWN_TOKENS + DAWN_CSS : NEXT_CSS) + BARRIER_CSS + IMPACT_CSS + (campaign ? "" : JOINHOME_CSS) + (payFirst ? PAYFIRST_CSS : "") }} />
         {/* Kufam is the display face: fetched while the HTML parses, before the
             giant type needs it (Kufam chosen by Ali, 2026-09-27). */}
         <link rel="preload" as="font" type="font/woff2" href="/fonts/kufam-800-arabic.woff2" crossOrigin="" />
@@ -428,7 +442,9 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
               </div>
             </section>
           ) : null}
-          {campaign ? null : <HowJoin />}
+          {/* Pay-first: the packages come straight after the hero (spec Part 3 / REFERENCES.md rule 14). */}
+          {payFirst ? <MemoPricing /> : null}
+          {campaign || (payFirst && !SHOW_WAITLIST_SECTIONS) ? null : <HowJoin />}
           <PhoneSection tilt={Boolean(cfg && cfg.tilt)} />
           <MemoBarrier />
           <Stats still={tier === "low"} bars={campaign} />
@@ -437,8 +453,8 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
               already shows. «كيف تبدأ» — what happens after the form — takes its place. */}
           {campaign ? <Steps /> : <Stage gl={cfg} tier={tier} />}
           {campaign ? null : <GroupPrivate />}
-          <MemoPricing />
-          {campaign ? null : <WaitlistHow />}
+          {payFirst ? null : <MemoPricing />}
+          {campaign || (payFirst && !SHOW_WAITLIST_SECTIONS) ? null : <WaitlistHow />}
           {campaign ? null : <MemoStories />}
           {campaign ? <MemoFitFaq /> : <FitFaq faq={<HomeFaq />} />}
           {campaign ? (
@@ -476,9 +492,12 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
           </div>
         ) : null}
 
+        {payFirst ? <PayBar /> : null}
+
         <Footer mode={mode} onMode={onMode} />
       </div>
      </StoriesProvider>
+     </PayFirstContext.Provider>
      </CtaContext.Provider>
     </MotionConfig>
   );

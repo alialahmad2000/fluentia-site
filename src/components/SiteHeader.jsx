@@ -1,6 +1,6 @@
 import BrandMark from "./BrandMark";
 
-import { toPortal } from "../lib/portal";
+import { PAY_LABEL, PRICING_HOME_HREF } from "../lib/payFirst";
 /**
  * SiteHeader — the compact brand header for the secondary pages (/about,
  * /articles, 404, legal). Same pattern as the homepage header: the blue
@@ -30,9 +30,8 @@ export default function SiteHeader({ src = "site" }) {
           <BrandMark size={28} />
           <span>طلاقة</span>
         </a>
-        <a href={toPortal(`/join?src=header_${src}`)} className="sh-cta" aria-label="انضم لقائمة الانتظار">
-          <span className="sh-long" aria-hidden="true">انضم لقائمة الانتظار</span>
-          <span className="sh-short" aria-hidden="true">انضم للقائمة</span>
+        <a href={PRICING_HOME_HREF} className="sh-cta" aria-label={PAY_LABEL} data-cta={`header_subscribe_${src}`}>
+          {PAY_LABEL}
         </a>
       </div>
     </header>

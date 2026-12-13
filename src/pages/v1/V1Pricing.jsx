@@ -12,6 +12,8 @@ import BuyButton from "../checkout/BuyButton";
 import { linkCancel, AutoRenewNote } from "../../components/CancelLink";
 import TopTiers, { SHOW_TOP_TIERS, StudentLine } from "../../components/pricing/TopTiers";
 import RecommendBadge from "../../components/pricing/RecommendBadge";
+import { PAY_LABEL, usePayFirst } from "../../lib/payFirst";
+import { PRICES } from "../../content/prices.js";
 
 const INSIDE_ICONS = { teacher: UserRound, mentor: Compass, curriculum: PenLine, platform: LayoutGrid, followup: MessageSquareText, career: Presentation };
 
@@ -24,6 +26,12 @@ const WAITLIST_LINE = "نستقبل طلاب جدد باستمرار، والم�
 const BUY_SLUG = { asas: "asas", tamayuz: "tamayuz", vip: "private", fardi: "private", fardi_intensive: "intensive", intensive: "intensive" };
 
 const fmt = (n) => n.toLocaleString("en-US");
+
+// Pay-first homepage: the group packages start soon after payment. One small muted line, never a date
+// (and never «next month»). Prices in the intro come from the generated price table, like content.js.
+const GROUP_START_LINE = "المجموعة تبدأ عادةً خلال أسبوع أو أسبوعين";
+const GROUP_SLUGS = new Set(["asas", "tamayuz"]);
+const PAY_INTRO = `الحصص المباشرة من ${fmt(PRICES.asas)} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً. اختر باقتك واشترك مباشرة بمدى أو Apple Pay أو البطاقة.`;
 
 const GLANCE_ROWS = [
   { key: "group", label: "حصص جماعية شهرياً" },
@@ -54,6 +62,8 @@ const GLANCE_ROWS = [
    Ladder order (2026-12-10), most expensive first: top tiers → المكثّف → فردي → تميّز → أساس. */
 export default function V1Pricing({ embedded = false, tops = true } = {}) {
   const cta = useCta();
+  // The pay-first homepage only: no waitlist buttons, one «اشترك الحين» per card, flat surfaces.
+  const pay = usePayFirst() && !cta;
   const { vipTier: vip, intensiveTier: intensive } = PRICING;
   const tiers = [...PRICING.tiers].sort((a, b) => b.price - a.price);
   const heroId = (tiers.find((t) => t.isHero) || tiers[0]).id;
@@ -72,7 +82,7 @@ export default function V1Pricing({ embedded = false, tops = true } = {}) {
   };
 
   return (
-    <section className="v1-section v1p v5-has-film" id="pricing">
+    <section className={`v1-section v1p v5-has-film${pay ? " v1p--pay" : ""}`} id="pricing">
       <V5SectionFilm src="/home/film-pricing-1280.mp4" poster="/home/film-pricing-poster-1280.webp" side="center" strength={1.0} />
       {/* The two top tiers: their own full-width band (an invitation, not two more cards), above the regular packages
           and their header («باقات شهرية…» speaks for the regular four only). */}
@@ -80,17 +90,17 @@ export default function V1Pricing({ embedded = false, tops = true } = {}) {
       <div className="v1-container">
         <Reveal>
           <header className="v1p-head">
-            {!embedded && (
+            {!embedded && !pay && (
             <span className="v1-eyebrow" style={{ color: "var(--v1-gold)" }}>{PRICING.eyebrow}</span>
             )}
-            {!embedded && (
+            {!embedded && !pay && (
             <h2 className="v1-headline">
               {headline.map((s, i) => (
                 <span key={i} className="v1p-hl">{i ? " " : ""}{s}</span>
               ))}
             </h2>
             )}
-            <p className="v1-intro">{solo ? solo.intro : PRICING.intro}</p>
+            <p className="v1-intro">{solo ? solo.intro : pay ? PAY_INTRO : PRICING.intro}</p>
             <ul className="v1p-trust">
               {trust.map((t) => (
                 <li key={t}><Check />{linkCancel(t)}</li>
@@ -141,10 +151,12 @@ export default function V1Pricing({ embedded = false, tops = true } = {}) {
                   </ul>
                 </div>
                 <div className="v1p-vip-actions">
-                  {!cta && BUY_SLUG[t.id] && <BuyButton slug={BUY_SLUG[t.id]} src="pricing" className="v1p-buy" />}
+                  {!cta && BUY_SLUG[t.id] && <BuyButton slug={BUY_SLUG[t.id]} src="pricing" className="v1p-buy" label={pay ? PAY_LABEL : undefined} />}
+                  {pay ? null : (
                   <a href={bookingHref(t.id)} {...(cta ? { "data-open-form": true, "data-tier": t.id } : {})} className="v1-cta v1-cta-ghost v1p-cta v1p-vip-cta">
                     {cta ? "اطلب التفاصيل" : JOIN_LABEL}
                   </a>
+                  )}
                   {/* A campaign page (useCta) keeps the visitor on the page. */}
                   {!cta && (
                   <a href={privateHref(t.id, qs)} className="v1p-vip-more" data-cta={`pricing_private_${t.id}`}>
@@ -235,7 +247,9 @@ export default function V1Pricing({ embedded = false, tops = true } = {}) {
                     ))}
                   </ul>
 
-                  {!cta && BUY_SLUG[t.id] && <BuyButton slug={BUY_SLUG[t.id]} src="pricing" className="v1p-buy" />}
+                  {!cta && BUY_SLUG[t.id] && <BuyButton slug={BUY_SLUG[t.id]} src="pricing" className="v1p-buy" label={pay ? PAY_LABEL : undefined} />}
+                  {pay && GROUP_SLUGS.has(BUY_SLUG[t.id]) ? <p className="v1p-start">{GROUP_START_LINE}</p> : null}
+                  {pay ? null : (
                   <a
                     href={bookingHref(t.id)}
                     {...(cta ? { "data-open-form": true, "data-tier": t.id } : {})}
@@ -243,6 +257,7 @@ export default function V1Pricing({ embedded = false, tops = true } = {}) {
                   >
                     {cta ? t.ctaLabel : JOIN_LABEL}
                   </a>
+                  )}
                 </motion.article>
               );
             })}
@@ -253,7 +268,7 @@ export default function V1Pricing({ embedded = false, tops = true } = {}) {
         <Reveal delay={0.05}>
           <AutoRenewNote className="v1p-renew" />
           <p className="v1p-foot">
-            {cta ? null : (
+            {cta || pay ? null : (
               <>
                 {WAITLIST_LINE}
                 <br />
@@ -473,6 +488,25 @@ export default function V1Pricing({ embedded = false, tops = true } = {}) {
         @media (prefers-reduced-motion: reduce) {
           .v1-scope .v1p-tier[data-active="true"] { animation: none; }
         }
+
+        /* ── pay-first homepage (checkout redesign P6): flat and calm — solid fills, hairlines, no gradient/glow/shadow.
+           «اشترك الحين» is the only filled button on a card; the group start line is small and muted under it. ── */
+        .v1-scope .v1p--pay .v1p-tier,
+        .v1-scope .v1p--pay .v1p-vip { box-shadow: none; background: var(--v1-ink-2); }
+        .v1-scope .v1p--pay .v1p-tier.is-hero { background: var(--v1-ink-2); border: 1px solid var(--v1-gold); box-shadow: none; }
+        .v1-scope .v1p--pay .v1p-vip.is-intensive { background: var(--v1-ink-2); border-color: var(--v1-gold); }
+        .v1-scope .v1p--pay .v1p-hero-line,
+        .v1-scope .v1p--pay .v1p-vip-line { display: none; }
+        .v1-scope .v1p--pay .v1p-rec { background: var(--v1-gold); }
+        .v1-scope .v1p--pay .v1p-switch { box-shadow: none; }
+        .v1-scope .v1p--pay .v1p-switch-btn.is-hero .v1p-pill { background: var(--v1-gold); box-shadow: none; }
+        .v1-scope .v1p--pay .v1p-glance { background: transparent; }
+        .v1-scope .v1p--pay .v1p-buy { margin-top: 26px; }
+        .v1-scope .v1p--pay .v1p-buy .dcb-btn { min-height: 52px; font-size: 17px; border-radius: 10px; }
+        .v1-scope .v1p--pay .v1p-buy .dcb-seat { margin-top: 10px; font-size: 13px; color: var(--v1-t-mute); opacity: 1; }
+        .v1-scope .v1p--pay .v1p-start { margin: 8px 0 0; text-align: center; font-size: 13px; line-height: 1.7; color: var(--v1-t-faint); }
+        .v1-scope .v1p--pay .v1p-vip-actions { gap: 10px; }
+        .v1-scope .v1p--pay .v1p-vip-actions .v1p-buy { width: 100%; }
       `}</style>
     </section>
   );

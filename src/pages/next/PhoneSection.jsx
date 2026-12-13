@@ -5,6 +5,7 @@ import { SOLUTION, TRUSTED_LOGOS } from "../landing-v2/content";
 import { track } from "./scroll";
 import { CTA_LABEL, CAMPAIGN_PLATFORM_TAGLINE } from "./copy";
 import { useCta } from "../v1/ctaContext";
+import { PAY_LABEL, PRICING_HASH, onPricingClick, usePayFirst } from "../../lib/payFirst";
 
 /**
  * «من داخل المنصة» — a phone in 3D that straightens as the section rises.
@@ -77,6 +78,7 @@ function Marquee() {
 
 export default function PhoneSection({ tilt }) {
   const campaign = Boolean(useCta());
+  const payFirst = usePayFirst();
   const secRef = useRef(null);
   const phoneRef = useRef(null);
 
@@ -144,10 +146,17 @@ export default function PhoneSection({ tilt }) {
               <li key={pt}>{pt}</li>
             ))}
           </ul>
-          <a href={bookingHref()} data-open-form className="fx-btn fx-btn--primary">
-            {CTA_LABEL}
-            <span aria-hidden="true">←</span>
-          </a>
+          {payFirst ? (
+            <a href={PRICING_HASH} onClick={onPricingClick} data-cta="platform_subscribe" className="fx-btn fx-btn--primary">
+              {PAY_LABEL}
+              <span aria-hidden="true">←</span>
+            </a>
+          ) : (
+            <a href={bookingHref()} data-open-form className="fx-btn fx-btn--primary">
+              {CTA_LABEL}
+              <span aria-hidden="true">←</span>
+            </a>
+          )}
         </div>
       </div>
       <Marquee />

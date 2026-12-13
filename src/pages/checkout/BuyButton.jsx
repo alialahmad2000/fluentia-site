@@ -22,7 +22,7 @@ export function useCheckoutConfig() {
 export const BUY_LABEL = 'احجز مقعدك الحين';
 export const SOLD_LABEL = 'المقعد محجوز';
 
-export default function BuyButton({ slug, price = false, className = '', src }) {
+export default function BuyButton({ slug, price = false, className = '', src, label = BUY_LABEL }) {
   const cfg = useCheckoutConfig();
   const meta = CHECKOUT_PACKAGES[slug];
   if (!meta) return null;
@@ -37,7 +37,7 @@ export default function BuyButton({ slug, price = false, className = '', src }) 
       {sold ? (
         <a className="dcb-btn dcb-btn--sold" href={href} data-cta={`priority_${slug}`}>{SOLD_LABEL}<span className="dcb-sr"> — {(p && p.label_ar) || meta.label}، احجز أولويتك للفترة الجاية</span></a>
       ) : (
-        <a className="dcb-btn" href={href} data-cta={`buy_${slug}`}>{BUY_LABEL}<span className="dcb-sr"> — {(p && p.label_ar) || meta.label}</span></a>
+        <a className="dcb-btn" href={href} data-cta={`buy_${slug}`}>{label}<span className="dcb-sr"> — {(p && p.label_ar) || meta.label}</span></a>
       )}
       {sold ? <p className="dcb-seat">احجز أولويتك للفترة الجاية</p> : seat && seat.show && seat.text_ar ? <p className="dcb-seat">{seat.text_ar}</p> : null}
     </div>

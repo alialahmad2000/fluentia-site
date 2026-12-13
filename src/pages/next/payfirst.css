@@ -1,0 +1,26 @@
+/* ═══ Pay-first homepage (checkout redesign P6, 2026-12-13): flat, no gradient / glow / blur ═══ */
+
+/* The phone's bottom bar: «الباقات تبدأ من … ر.س شهرياً» + «اشترك». Phones only. */
+.fx-next .pf-bar {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 40;
+  display: none; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px var(--fx-gut, 20px) max(10px, env(safe-area-inset-bottom));
+  background: #060b16;
+  border-top: 1px solid rgba(246, 241, 232, 0.14);
+  transform: translateY(110%); visibility: hidden;
+  transition: transform 240ms var(--fx-ease-soft), visibility 0s linear 240ms;
+}
+.fx-next .pf-bar[data-lift] { padding-bottom: 10px; border-bottom: 1px solid rgba(246, 241, 232, 0.14); }
+.fx-next .pf-bar[data-on] { transform: none; visibility: visible; transition-delay: 0s; }
+.fx-next .pf-bar-text { margin: 0; min-width: 0; font-size: 14px; line-height: 1.5; color: rgba(246, 241, 232, 0.78); }
+.fx-next .pf-bar-price { color: var(--cream-50, #f6f1e8); font-weight: 800; font-variant-numeric: tabular-nums; }
+.fx-next .pf-bar-btn { flex: none; min-height: 44px; padding: 0 22px; }
+html.fx-menu-open .fx-next .pf-bar { transform: translateY(110%); visibility: hidden; }
+@media (max-width: 899px) { .fx-next .pf-bar { display: flex; } }
+@media (prefers-reduced-motion: reduce) { .fx-next .pf-bar { transition: none; } }
+
+/* The two quiet text lines under the hero buttons: the free level test and the waiting list. */
+.fx-dawn .dh-minor { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
+.fx-dawn .dh-minor .dh-level { min-height: 40px; }
+.fx-dawn .dh-waitlist { font-size: 13px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: rgba(246, 241, 232, 0.25); }
+@media (hover: hover) { .fx-dawn .dh-waitlist:hover { text-decoration-color: var(--sky-200); } }

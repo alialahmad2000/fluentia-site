@@ -5,6 +5,7 @@ import { lockScroll, unlockScroll, popOverlayEntry } from "../../lib/scrollLock"
 import { track } from "../../lib/track";
 
 import { toPortal } from "../../lib/portal";
+import { scrollToPricing } from "../../lib/payFirst";
 /**
  * StoriesProvider — owns the ONE full-screen viewer for a page and the one
  * <video> element it plays in.
@@ -25,7 +26,7 @@ const Ctx = createContext(null);
 export const useStories = () => useContext(Ctx);
 const KEY = "stv";
 
-export default function StoriesProvider({ stories, children }) {
+export default function StoriesProvider({ stories, children, payFirst = false }) {
   const videoRef = useRef(null);
   const rootRef = useRef(null);
   const barRef = useRef(null);
@@ -267,7 +268,13 @@ export default function StoriesProvider({ stories, children }) {
   const onCta = () => {
     track("story_cta_click", { story_id: openIdRef.current, page_path: window.location.pathname });
     // The one call to action is the waiting-list application: go to /join once
-    // the viewer and its history entry are gone.
+    // the viewer and its history entry are gone. On the pay-first homepage it is the packages instead.
+    if (payFirst) {
+      close(() => {
+        if (!scrollToPricing()) window.location.assign("/#fx-pricing");
+      });
+      return;
+    }
     close(() => window.location.assign(toPortal("/join?src=stories")));
   };
 
@@ -354,9 +361,9 @@ export default function StoriesProvider({ stories, children }) {
       </div>
       <div className="st-viewer-bottom">
         <button type="button" className="st-viewer-cta" onClick={onCta}>
-          انضم لقائمة الانتظار
+          {payFirst ? "اشترك الحين" : "انضم لقائمة الانتظار"}
         </button>
-        <span className="st-viewer-note">الطلب ياخذ 5 دقائق تقريباً</span>
+        <span className="st-viewer-note">{payFirst ? "اشتراك شهري بدون التزام طويل" : "الطلب ياخذ 5 دقائق تقريباً"}</span>
       </div>
     </div>
   );
