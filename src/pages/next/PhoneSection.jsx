@@ -23,8 +23,11 @@ import { PAY_LABEL, PRICING_HASH, onPricingClick, usePayFirst } from "../../lib/
 const PLATFORM = SOLUTION.pillars.find((p) => p.icon === "platform");
 const MAX_TILT = 12;
 
-function Marquee() {
-  const { lead, emphasis, items } = TRUSTED_LOGOS;
+/* `logos` — /preview-light only: a replacement logo list ({ name, src, srcSet, px }).
+   Null by default, so every other route renders TRUSTED_LOGOS exactly as before. */
+function Marquee({ logos = null }) {
+  const { lead, emphasis } = TRUSTED_LOGOS;
+  const items = logos || TRUSTED_LOGOS.items;
   const [on, setOn] = useState(-1);
   const timer = useRef(0);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -59,11 +62,12 @@ function Marquee() {
                   >
                     <img
                       src={it.src}
+                      srcSet={it.srcSet}
                       alt={repeat ? "" : it.name}
                       loading="lazy"
                       decoding="async"
                       draggable="false"
-                      style={{ "--h": `${Math.round(it.h * 0.62)}px` }}
+                      style={{ "--h": `${it.px ?? Math.round(it.h * 0.62)}px` }}
                     />
                   </button>
                 </li>
@@ -76,7 +80,7 @@ function Marquee() {
   );
 }
 
-export default function PhoneSection({ tilt }) {
+export default function PhoneSection({ tilt, logos = null }) {
   const campaign = Boolean(useCta());
   const payFirst = usePayFirst();
   const secRef = useRef(null);
@@ -159,7 +163,7 @@ export default function PhoneSection({ tilt }) {
           )}
         </div>
       </div>
-      <Marquee />
+      <Marquee logos={logos} />
     </section>
   );
 }

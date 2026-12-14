@@ -22,9 +22,12 @@
   --border: #E6E1D8;         /* 1px hairlines instead of shadows */
   --border-strong: #D4CEC2;
 
-  --gold-cta: #F2B544;       /* primary button fill, navy text on it */
-  --gold-text: #9A5B0B;      /* gold AS TEXT (AA). LP4: spec #A8660F was 4.04:1 on --bg-sunken; now 4.76 */
-  --sky: #1B6EB0;            /* links, small accents (the logo's blue). LP4: spec #1F7AC4 was 3.98:1 on --bg-sunken; now 4.73 */
+  /* PL1: exactly TWO golds. Every other gold / amber / yellow on the page maps to one of them. */
+  --gold-cta: #F2B544;       /* FILLS only: every primary button, the «ننصح فيه» badge. Navy text on it */
+  --gold-text: #9A5B0B;      /* gold AS TEXT / icons on the light grounds (AA). LP4: spec #A8660F was 4.04:1 on --bg-sunken; now 4.76 */
+  /* PL1: navy + gold accents only. Blue is retired: links are navy + underline, emphasis is
+     --gold-text, focus rings navy. --sky stays defined (CONTRAST.md history) but nothing reads it. */
+  --sky: #1B6EB0;
 
   /* motif + geometry (borrowed rules, DISCOVERY.md §6) */
   --motif: #EFEAE1;          /* flat single-tone logo motif behind content */
@@ -42,8 +45,8 @@
   --night-950: var(--text-primary);  /* used as ink on gold fills and as page base; base is overridden in sections.css */
   --night-900: var(--bg-sunken);
   --indigo-800: var(--bg-surface);
-  --sky-400: var(--sky);
-  --sky-200: var(--sky);
+  --sky-400: var(--text-primary);   /* PL1: no blue — the old sky accents become navy */
+  --sky-200: var(--text-primary);
   --dawn-400: var(--gold-cta);       /* fills; gold-as-text is switched to --gold-text per rule */
   --dawn-500: var(--gold-cta);
   --ember-500: #C2410C;
@@ -63,8 +66,8 @@
   --fx-text: var(--text-secondary);
   --fx-faint: var(--text-muted);
   --fx-rule: var(--border);
-  --fx-sky: var(--sky);
-  --fx-ice: var(--sky);
+  --fx-sky: var(--text-primary);    /* PL1: was --sky */
+  --fx-ice: var(--text-primary);
 
   /* v1-tokens.css --v1-* (pricing, fit, FAQ, footer) */
   --v1-ink: var(--bg-page);
@@ -72,9 +75,9 @@
   --v1-ink-3: var(--bg-surface);
   --v1-raised: var(--bg-surface);
   --v1-glass: var(--bg-surface);
-  --v1-azure: var(--sky);
-  --v1-azure-soft: var(--sky);
-  --v1-azure-deep: var(--sky);
+  --v1-azure: var(--text-primary);  /* PL1: was --sky */
+  --v1-azure-soft: var(--text-primary);
+  --v1-azure-deep: var(--text-primary);
   --v1-azure-glow: transparent;
   --v1-gold: var(--gold-text);
   --v1-gold-soft: var(--gold-text);
@@ -86,12 +89,12 @@
   --v1-line: var(--border);
   --v1-line-strong: var(--border-strong);
   --v1-line-azure: var(--border-strong);
-  --v1-line-gold: var(--gold-cta);
+  --v1-line-gold: var(--border-strong);  /* PL1: a gold LINE was a third use of gold */
   --v1-green: #15803D;
   --v1-red: #B91C1C;
   --v1-shadow-card: none;
   --v1-shadow-azure: 0 0 0 1px var(--border);
-  --v1-shadow-gold: 0 0 0 1px var(--gold-cta);
+  --v1-shadow-gold: 0 0 0 1px var(--border-strong);
 
   /* dawn.css FLAT block --flat-* (fallback vars, src/pages/next/dawn.css) */
   --flat-ground: var(--bg-page);
@@ -110,10 +113,10 @@
   --jh-line: var(--border);
   --jh-line-2: var(--border-strong);
   --jh-num-bg: var(--bg-sunken);
-  --jh-soft: var(--sky);
-  --jh-dot: var(--sky);
+  --jh-soft: var(--text-primary);   /* PL1: was --sky */
+  --jh-dot: var(--text-primary);
   --jh-gold-text: var(--gold-text);
-  --jh-gold-line: var(--gold-cta);
+  --jh-gold-line: var(--border-strong);
 
   color: var(--text-primary);
 }

@@ -187,9 +187,11 @@ const CAMPAIGN_CTA = { label: CTA_LABEL, pricingFoot: CAMPAIGN_PRICING_FOOT };
  *   Both empty by default, so every other route renders exactly as before.
  * `heroProps` — /preview-light only: extra props for DawnHero (logo set, accent
  *   word). Empty by default, so DawnHero renders exactly as before.
+ * `marqueeLogos` — /preview-light only: a replacement logo list for the platform
+ *   section's trust strip. Null by default, so the strip renders exactly as before.
  */
 const NO_HERO_PROPS = {};
-export default function NextLanding({ seoPath = "/next", campaign = false, dawn: dawnProp = false, themeClass = "", themeCss = "", heroProps = NO_HERO_PROPS }) {
+export default function NextLanding({ seoPath = "/next", campaign = false, dawn: dawnProp = false, themeClass = "", themeCss = "", heroProps = NO_HERO_PROPS, marqueeLogos = null }) {
   const dawn = dawnProp && !campaign;
   // Pay-first: the packages right after the hero, «اشترك الحين» everywhere. Only the dawn homepage.
   const payFirst = dawn;
@@ -452,7 +454,7 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
           {/* Pay-first: the packages come straight after the hero (spec Part 3 / REFERENCES.md rule 14). */}
           {payFirst ? <MemoPricing /> : null}
           {campaign || (payFirst && !SHOW_WAITLIST_SECTIONS) ? null : <HowJoin />}
-          <PhoneSection tilt={Boolean(cfg && cfg.tilt)} />
+          <PhoneSection tilt={Boolean(cfg && cfg.tilt)} logos={marqueeLogos} />
           <MemoBarrier />
           <Stats still={tier === "low"} bars={campaign} />
           {/* /join drops the between-classes stage: ~4,900 px of pinned scroll

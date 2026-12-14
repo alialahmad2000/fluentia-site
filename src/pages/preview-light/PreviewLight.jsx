@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import NextLanding from "../next/NextLanding";
+import { TRUSTED_LOGOS } from "../landing-v2/content";
 import TOKENS_CSS from "./tokens.css?inline";
 import SECTIONS_CSS from "./sections.css?inline";
 import { useLightA11y } from "./a11y";
@@ -37,6 +38,21 @@ function heroVariant() {
   }
 }
 
+/* PL1 (decision 6): the platform section's trust strip uses the same single-tone ink marks
+ * as the hero (transparent WebP, no plate, no greyscale filter), sized from the hero's
+ * optical fit (DawnHero LOGO_FIT h × 0.8) so the five read as one even row. KSU is the
+ * clean mark rebuilt from the official SVG (docs/light-preview/assets/ksu-ink.svg). */
+const MARQUEE_LOGOS = TRUSTED_LOGOS.items.map((it) => {
+  const slug = it.src.replace(/^.*\/(\w+)\.\w+$/, "$1");
+  const px = { moi: 40, mc: 30, ksu: 34, moj: 34, kau: 40 }[slug] ?? Math.round(it.h * 0.62);
+  return {
+    name: it.name,
+    src: `/brand/entities/ink/${slug}.webp`,
+    srcSet: `/brand/entities/ink/${slug}.webp 1x, /brand/entities/ink/${slug}@2x.webp 2x`,
+    px,
+  };
+});
+
 export default function PreviewLight() {
   /* The prerendered HTML is the default variant; `?h=` is applied after hydration,
    * so a review link never mismatches the server markup. */
@@ -49,7 +65,7 @@ export default function PreviewLight() {
   return (
     <>
       {/* seoPath's PAGE_SEO entry (noindex, own title) is emitted by NextLanding's <Seo>. */}
-      <NextLanding seoPath="/preview-light" dawn themeClass={v.className} themeCss={LIGHT_CSS} heroProps={heroProps} />
+      <NextLanding seoPath="/preview-light" dawn themeClass={v.className} themeCss={LIGHT_CSS} heroProps={heroProps} marqueeLogos={MARQUEE_LOGOS} />
     </>
   );
 }
