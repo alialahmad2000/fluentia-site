@@ -139,12 +139,14 @@ const SHOW_LANE_PRICES = false;
 
 /** «قروب أو فردي» + «وش تاخذ».
  *  `getItems` (optional, /preview-light only): replaces the «وش تاخذ» cards; default = the live GET list. */
-export function GroupPrivate({ getItems = GET } = {}) {
+export function GroupPrivate({ getItems = GET, copy = null } = {}) {
+  /* `copy` (/preview-light only): { lede?, privatePts?, meet? }. Null = the live copy, untouched. */
+  const lanes = copy && copy.privatePts ? LANES.map((l) => (l.id === "private" ? { ...l, pts: copy.privatePts } : l)) : LANES;
   return (
     <section id="fx-lanes" className="fx-block jh" aria-labelledby="jh-lanes-h">
       <div className="fx-block-head">
         <Giant id="jh-lanes-h" lines={[{ text: "قروب", tone: "cream" }, { text: "أو فردي", tone: "gold" }]} className="fx-center-title" />
-        <p className="jh-lede">المسار اللي يناسب هدفك ووقتك موجود، ونسكّنك على مستواك بعد الاشتراك.</p>
+        <p className="jh-lede">{(copy && copy.lede) || "المسار اللي يناسب هدفك ووقتك موجود، ونسكّنك على مستواك بعد الاشتراك."}</p>
       </div>
       {/* the price ladder, most expensive first: the two top tiers, then 1:1 (المكثّف, فردي), then groups (تميّز, أساس) */}
       {SHOW_LANE_PRICES ? (
@@ -153,7 +155,7 @@ export function GroupPrivate({ getItems = GET } = {}) {
         </div>
       ) : null}
       <div className="jh-wrap jh-lanes" style={SHOW_LANE_PRICES ? { marginTop: 0 } : undefined}>
-        {[...LANES].reverse().map((l) => (
+        {[...lanes].reverse().map((l) => (
           <article key={l.id} className={`jh-lane jh-lane--${l.id}`}>
             <h3 className="jh-lane-name">{l.name}</h3>
             <p className="jh-lane-sub">{l.sub}</p>
@@ -165,6 +167,22 @@ export function GroupPrivate({ getItems = GET } = {}) {
         ))}
       </div>
       <div className="jh-wrap">
+        {copy && copy.meet ? (
+          <aside className="jh-meet jh-meet--optional" aria-labelledby="jh-meet-h">
+            <div className="jh-meet-main">
+              <h3 id="jh-meet-h" className="jh-h3">{copy.meet.title}</h3>
+              {copy.meet.lines.map((t) => (
+                <p key={t} className="jh-p">{t}</p>
+              ))}
+            </div>
+            <p className="jh-meet-fee">
+              <span>{copy.meet.feeLabel}</span>
+              <strong><span className="jh-meet-n">{MEETING_FEE_SAR}</span> ريال</strong>
+              <span>{copy.meet.feeNote}</span>
+            </p>
+            <a href="/meeting" className="jh-meet-link">كيف يمشي اللقاء المبدئي</a>
+          </aside>
+        ) : (
         <aside className="jh-meet" aria-labelledby="jh-meet-h">
           <div className="jh-meet-main">
             <h3 id="jh-meet-h" className="jh-h3">اللقاء المبدئي للتدريب الفردي</h3>
@@ -177,6 +195,7 @@ export function GroupPrivate({ getItems = GET } = {}) {
           </p>
           <a href="/meeting" className="jh-meet-link">كيف يمشي اللقاء المبدئي</a>
         </aside>
+        )}
       </div>
       <h3 className="jh-wrap jh-sub-h">وش تاخذ في الحالتين</h3>
       <ul className="jh-wrap jh-get">
@@ -253,14 +272,14 @@ export function WaitlistHow() {
   );
 }
 
-/** The FAQ on `/`: same component as before, the waiting-list questions. */
-export function HomeFaq() {
+/** The FAQ on `/`: same component as before, the waiting-list questions. `items` (/preview-light only) = another list. */
+export function HomeFaq({ items = HOME_FAQ } = {}) {
   return (
     <section id="fx-faq" className="fx-block fx-block--faq">
       <div className="fx-block-head">
         <Giant lines={[{ text: "أسئلة", tone: "cream" }, { text: "صريحة", tone: "ice" }]} className="fx-center-title" />
       </div>
-      <V1FAQ data={{ items: HOME_FAQ }} embedded />
+      <V1FAQ data={{ items }} embedded />
     </section>
   );
 }

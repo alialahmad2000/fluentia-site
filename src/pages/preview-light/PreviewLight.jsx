@@ -5,6 +5,9 @@ import TOKENS_CSS from "./tokens.css?inline";
 import SECTIONS_CSS from "./sections.css?inline";
 import { useLightA11y } from "./a11y";
 import PreviewPackages from "./sections/PreviewPackages";
+import { previewBody } from "./sections/PreviewBody";
+import { HOME_FAQ } from "../next/JoinHome";
+import { MEETING_FEE_SAR } from "../../content/paidMeeting";
 
 /**
  * /preview-light — a private LIGHT skin of today's homepage, for Ali to review.
@@ -68,6 +71,20 @@ const GET_ITEMS = [
   { k: "متابعة مستمرة", t: "مدرّب يتابعك بين الحصص، مو بس وقت الحصة." },
 ];
 
+/* FAQ (round 2, §5): the initial meeting is optional. The other answers stay as they are (R3 renames the packages). */
+const FAQ_ITEMS = HOME_FAQ.map((it) => {
+  if (it.q === "وش اللقاء المبدئي للتدريب الفردي؟") {
+    return {
+      ...it,
+      a: `لقاء اختياري أونلاين من 15 إلى 20 دقيقة مع د. علي على Google Meet: يسمع إنجليزيك، ويفهم هدفك ووقتك، ويقترح عليك الخطة. تقدر تشترك في التدريب الفردي مباشرة بدون لقاء. وإذا حبيت تبدأ به، رسوم حجز اللقاء ${MEETING_FEE_SAR} ريال بالبطاقة (مدى أو Apple Pay أو فيزا وماستركارد) أو بتحويل بنكي، وتُخصم من أول شهر عند اشتراكك. ووقت اللقاء نحدده نحن حسب الأوقات اللي تكتبها، ويوصلك على الإيميل والواتساب.`,
+    };
+  }
+  if (it.q === "وش الفرق بين القروب والتدريب الفردي؟") {
+    return { ...it, a: it.a.replace("ويبدأ بلقاء مبدئي قصير مع د. علي يحدد الخطة.", "وتقدر تشترك مباشرة، أو تبدأ بلقاء مبدئي اختياري مع د. علي قبل الاشتراك.") };
+  }
+  return it;
+});
+
 export default function PreviewLight() {
   /* The prerendered HTML is the default variant; `?h=` is applied after hydration,
    * so a review link never mismatches the server markup. */
@@ -80,7 +97,8 @@ export default function PreviewLight() {
   return (
     <>
       {/* seoPath's PAGE_SEO entry (noindex, own title) is emitted by NextLanding's <Seo>. */}
-      <NextLanding seoPath="/preview-light" dawn themeClass={v.className} themeCss={LIGHT_CSS} heroProps={heroProps} marqueeLogos={MARQUEE_LOGOS} pricingSlot={<PreviewPackages />} getItems={GET_ITEMS} />
+      <NextLanding seoPath="/preview-light" dawn themeClass={v.className} themeCss={LIGHT_CSS} heroProps={heroProps} marqueeLogos={MARQUEE_LOGOS} pricingSlot={<PreviewPackages />} getItems={GET_ITEMS} faqItems={FAQ_ITEMS}
+        bodySlot={({ tier }) => previewBody({ tier, logos: MARQUEE_LOGOS, getItems: GET_ITEMS })} />
     </>
   );
 }

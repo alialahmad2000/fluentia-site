@@ -192,9 +192,12 @@ const CAMPAIGN_CTA = { label: CTA_LABEL, pricingFoot: CAMPAIGN_PRICING_FOOT };
  * `pricingSlot` — /preview-light only: a node rendered in place of the pricing section
  *   (pay-first position). Null by default, so the live packages render exactly as before.
  * `getItems` — /preview-light only: replacement cards for «وش تاخذ في الحالتين» (undefined = live list).
+ * `bodySlot` — /preview-light only: a function ({ tier, cfg }) => node that replaces everything between the packages
+ *   and the fit/FAQ block (platform, barrier, stats, stage, lanes, stories). Null by default = the live order.
+ * `faqItems` — /preview-light only: replacement FAQ list (undefined = the live HOME_FAQ).
  */
 const NO_HERO_PROPS = {};
-export default function NextLanding({ seoPath = "/next", campaign = false, dawn: dawnProp = false, themeClass = "", themeCss = "", heroProps = NO_HERO_PROPS, marqueeLogos = null, pricingSlot = null, getItems = undefined }) {
+export default function NextLanding({ seoPath = "/next", campaign = false, dawn: dawnProp = false, themeClass = "", themeCss = "", heroProps = NO_HERO_PROPS, marqueeLogos = null, pricingSlot = null, getItems = undefined, bodySlot = null, faqItems = undefined }) {
   const dawn = dawnProp && !campaign;
   // Pay-first: the packages right after the hero, «اشترك الحين» everywhere. Only the dawn homepage.
   const payFirst = dawn;
@@ -456,19 +459,23 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
           ) : null}
           {/* Pay-first: the packages come straight after the hero (spec Part 3 / REFERENCES.md rule 14). */}
           {payFirst ? (pricingSlot || <MemoPricing />) : null}
-          {campaign || (payFirst && !SHOW_WAITLIST_SECTIONS) ? null : <HowJoin />}
-          <PhoneSection tilt={Boolean(cfg && cfg.tilt)} logos={marqueeLogos} />
-          <MemoBarrier />
-          <Stats still={tier === "low"} bars={campaign} />
-          {/* /join drops the between-classes stage: ~4,900 px of pinned scroll
-              between a paid visitor and the price, for detail the phone above
-              already shows. «كيف تبدأ» — what happens after the form — takes its place. */}
-          {campaign ? <Steps /> : <Stage gl={cfg} tier={tier} />}
-          {campaign ? null : <GroupPrivate getItems={getItems} />}
-          {payFirst ? null : <MemoPricing />}
-          {campaign || (payFirst && !SHOW_WAITLIST_SECTIONS) ? null : <WaitlistHow />}
-          {campaign ? null : <MemoStories />}
-          {campaign ? <MemoFitFaq /> : <FitFaq faq={<HomeFaq />} />}
+          {bodySlot ? bodySlot({ tier, cfg }) : (
+            <>
+            {campaign || (payFirst && !SHOW_WAITLIST_SECTIONS) ? null : <HowJoin />}
+            <PhoneSection tilt={Boolean(cfg && cfg.tilt)} logos={marqueeLogos} />
+            <MemoBarrier />
+            <Stats still={tier === "low"} bars={campaign} />
+            {/* /join drops the between-classes stage: ~4,900 px of pinned scroll
+                between a paid visitor and the price, for detail the phone above
+                already shows. «كيف تبدأ» — what happens after the form — takes its place. */}
+            {campaign ? <Steps /> : <Stage gl={cfg} tier={tier} />}
+            {campaign ? null : <GroupPrivate getItems={getItems} />}
+            {payFirst ? null : <MemoPricing />}
+            {campaign || (payFirst && !SHOW_WAITLIST_SECTIONS) ? null : <WaitlistHow />}
+            {campaign ? null : <MemoStories />}
+            </>
+          )}
+          {campaign ? <MemoFitFaq /> : <FitFaq faq={<HomeFaq items={faqItems} />} />}
           {campaign ? (
             <Final gl={cfg}>
               {doneIn === "top" ? null : (

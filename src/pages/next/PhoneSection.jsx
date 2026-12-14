@@ -25,7 +25,7 @@ const MAX_TILT = 12;
 
 /* `logos` — /preview-light only: a replacement logo list ({ name, src, srcSet, px }).
    Null by default, so every other route renders TRUSTED_LOGOS exactly as before. */
-function Marquee({ logos = null }) {
+export function Marquee({ logos = null }) {
   const { lead, emphasis } = TRUSTED_LOGOS;
   const items = logos || TRUSTED_LOGOS.items;
   const [on, setOn] = useState(-1);
