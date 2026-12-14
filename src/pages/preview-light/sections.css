@@ -640,7 +640,7 @@ body:has(.theme-light) .st-sound:focus-visible { outline-color: #FAF8F4; }
   font-size: 15px; color: var(--text-secondary);
 }
 .theme-light .rp-solo b { font-size: 30px; line-height: 1; font-weight: 800; color: var(--text-primary); font-variant-numeric: tabular-nums; }
-.theme-light .rp-card--tamayuz .rp-solo { background: var(--gold-cta); border-color: var(--gold-cta); color: var(--text-primary); font-weight: 600; }
+.theme-light .rp-card--tamayuz .rp-solo { background: var(--bg-sunken); border: 2px solid var(--text-primary); color: var(--text-primary); font-weight: 700; }
 .theme-light .rp-solo.is-none b { color: var(--text-muted); font-weight: 400; }
 
 /* «لمين هذي الباقة؟»: a sunken panel */
@@ -788,3 +788,9 @@ body:has(.theme-light) .st-sound:focus-visible { outline-color: #FAF8F4; }
   .theme-light.fx-home, html:has(.theme-light) { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   .theme-light .fx-footer { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* R4: the «مشاهد» subtitle strip must not be a keyboard-less scroll region (axe scrollable-region-focusable) */
+.theme-light .fx-sc-line { overflow-y: hidden; }
+.theme-light .fx-final-test { text-wrap: balance; }
+/* R4: the four feature titles sit on one line (rows were stretched to the tallest card) */
+.theme-light .pp-feat { align-content: start; }
