@@ -614,6 +614,10 @@ html[data-fx-tier="low"] .fx-dawn .dh-depth { transform: none !important; }
   background: rgba(255, 181, 71, 0.14);
   box-shadow: inset 0 0 0 1px rgba(255, 181, 71, 0.55);
 }
+/* …but the pay layout (.v1p--pay, V1Pricing) fills that pill SOLID gold, and the
+   dawn-400 label above then vanished on it (gold on gold, Ali's iPhone 12-14).
+   On the solid pill the label is dark ink. :not(.theme-light) leaves /preview-light alone. */
+.v1-scope.fx-dawn:not(.theme-light) .v1p--pay .v1p-switch-btn.is-hero[aria-selected="true"] { color: #241703; }
 
 /* ─── «قصص طلابنا»: the one light section — sand, night text ─── */
 .fx-dawn .fx-block--stories {
