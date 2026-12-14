@@ -189,9 +189,12 @@ const CAMPAIGN_CTA = { label: CTA_LABEL, pricingFoot: CAMPAIGN_PRICING_FOOT };
  *   word). Empty by default, so DawnHero renders exactly as before.
  * `marqueeLogos` — /preview-light only: a replacement logo list for the platform
  *   section's trust strip. Null by default, so the strip renders exactly as before.
+ * `pricingSlot` — /preview-light only: a node rendered in place of the pricing section
+ *   (pay-first position). Null by default, so the live packages render exactly as before.
+ * `getItems` — /preview-light only: replacement cards for «وش تاخذ في الحالتين» (undefined = live list).
  */
 const NO_HERO_PROPS = {};
-export default function NextLanding({ seoPath = "/next", campaign = false, dawn: dawnProp = false, themeClass = "", themeCss = "", heroProps = NO_HERO_PROPS, marqueeLogos = null }) {
+export default function NextLanding({ seoPath = "/next", campaign = false, dawn: dawnProp = false, themeClass = "", themeCss = "", heroProps = NO_HERO_PROPS, marqueeLogos = null, pricingSlot = null, getItems = undefined }) {
   const dawn = dawnProp && !campaign;
   // Pay-first: the packages right after the hero, «اشترك الحين» everywhere. Only the dawn homepage.
   const payFirst = dawn;
@@ -452,7 +455,7 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
             </section>
           ) : null}
           {/* Pay-first: the packages come straight after the hero (spec Part 3 / REFERENCES.md rule 14). */}
-          {payFirst ? <MemoPricing /> : null}
+          {payFirst ? (pricingSlot || <MemoPricing />) : null}
           {campaign || (payFirst && !SHOW_WAITLIST_SECTIONS) ? null : <HowJoin />}
           <PhoneSection tilt={Boolean(cfg && cfg.tilt)} logos={marqueeLogos} />
           <MemoBarrier />
@@ -461,7 +464,7 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
               between a paid visitor and the price, for detail the phone above
               already shows. «كيف تبدأ» — what happens after the form — takes its place. */}
           {campaign ? <Steps /> : <Stage gl={cfg} tier={tier} />}
-          {campaign ? null : <GroupPrivate />}
+          {campaign ? null : <GroupPrivate getItems={getItems} />}
           {payFirst ? null : <MemoPricing />}
           {campaign || (payFirst && !SHOW_WAITLIST_SECTIONS) ? null : <WaitlistHow />}
           {campaign ? null : <MemoStories />}

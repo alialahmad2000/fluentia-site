@@ -122,6 +122,8 @@ function Cards() {
  *   logoDir     trust-logo set under /brand/entities/ (default "mono-lg")
  *   logoColor   render the colour-on-hover twin of each logo (default true)
  *   accentWord  a word of the second headline line to wrap in .dh-key (default none)
+ *   copy        R1 (2026-12-14): the round-2 hero copy {eyebrow,h1,key,line,sub,cta,link,trust,caption};
+ *               when set, the hero renders that copy instead of the live lines (default null = live hero)
  */
 function Line2({ text, accentWord }) {
   const i = accentWord ? text.indexOf(accentWord) : -1;
@@ -135,7 +137,75 @@ function Line2({ text, accentWord }) {
   );
 }
 
-export default function DawnHero({ logoDir = "mono-lg", logoColor = true, accentWord = "" }) {
+/* The dawn scene (sun F + phone + cards), shared by the live hero and the round-2 preview hero. */
+function Scene({ sceneRef }) {
+  return (
+    <div className="dh-scene" ref={sceneRef}>
+      <div className="dh-depth dh-depth--sun">
+        <DawnSun id="dsh" className="dh-sun" />
+      </div>
+      <div className="dh-depth dh-depth--phone">
+        <figure className="dh-phone">
+          <span className="dh-phone-island" aria-hidden="true" />
+          <picture style={{ backgroundImage: PHONE_LQIP }}>
+            <source type="image/avif" srcSet="/home/dawn/plan-400.avif 400w, /home/dawn/plan-600.avif 600w" sizes="(min-width: 1024px) 272px, 196px" />
+            <img
+              src="/home/dawn/plan-600.webp"
+              srcSet="/home/dawn/plan-400.webp 400w, /home/dawn/plan-600.webp 600w"
+              sizes="(min-width: 1024px) 272px, 196px"
+              width="600"
+              height="1298"
+              alt="خطة اليوم في منصّة طلاقة: وقت كل مهارة وما تبقّى منها"
+              fetchpriority="high"
+            />
+          </picture>
+        </figure>
+      </div>
+      <div className="dh-depth dh-depth--cards" aria-hidden="true">
+        <Cards />
+      </div>
+    </div>
+  );
+}
+
+/* /preview-light only (round 2, spec §1): eyebrow, one headline, subline, ONE button, a quiet
+ * level-test link, the trust line, then the captioned logo strip. No waiting-list link, no
+ * «شاهد المنصة من الداخل». */
+function PreviewHeroView({ copy, heroRef, sceneRef, logoDir, logoColor }) {
+  return (
+    <section id="fx-top" ref={heroRef} className="dh dh--r2">
+      <div className="dh-sky" aria-hidden="true">
+        <div className="dh-stars" />
+        <div className="dh-glow" />
+        <div className="dh-horizon" />
+        <div className="dh-grain" />
+      </div>
+      <div className="dh-copy">
+        <p className="dh-eyebrow">{copy.eyebrow}</p>
+        <h1 className="dh-title">
+          <span className="dh-l"><span className="dh-l-in"><Line2 text={copy.h1} accentWord={copy.key} /></span></span>
+        </h1>
+        {copy.line ? <p className="dh-line dh-after">{copy.line}</p> : null}
+        <p className="dh-sub dh-after">{copy.sub}</p>
+        <div className="dh-actions dh-after">
+          <a href={PRICING_HASH} onClick={onPricingClick} data-cta="hero_see_packages" className="fx-btn fx-btn--primary dh-cta">
+            {copy.cta}
+            <span aria-hidden="true">←</span>
+          </a>
+          <a href="/level-test?src=site_home" className="dh-link dh-link--quiet">{copy.link}</a>
+        </div>
+        <p className="dh-note dh-trustline dh-after">{copy.trust}</p>
+        <div className="dh-trust dh-after">
+          <p className="dh-note dh-caption">{copy.caption}</p>
+          <TrustLogos dir={logoDir} color={logoColor} />
+        </div>
+      </div>
+      <Scene sceneRef={sceneRef} />
+    </section>
+  );
+}
+
+export default function DawnHero({ logoDir = "mono-lg", logoColor = true, accentWord = "", copy = null }) {
   const ref = useRef(null);
   const sceneRef = useRef(null);
 
@@ -175,6 +245,8 @@ export default function DawnHero({ logoDir = "mono-lg", logoColor = true, accent
   };
 
   const [l1, l2] = HERO_LINES_HOME;
+
+  if (copy) return <PreviewHeroView copy={copy} heroRef={ref} sceneRef={sceneRef} logoDir={logoDir} logoColor={logoColor} />;
 
   return (
     <section id="fx-top" ref={ref} className="dh">

@@ -4,6 +4,7 @@ import { TRUSTED_LOGOS } from "../landing-v2/content";
 import TOKENS_CSS from "./tokens.css?inline";
 import SECTIONS_CSS from "./sections.css?inline";
 import { useLightA11y } from "./a11y";
+import PreviewPackages from "./sections/PreviewPackages";
 
 /**
  * /preview-light — a private LIGHT skin of today's homepage, for Ali to review.
@@ -21,18 +22,24 @@ import { useLightA11y } from "./a11y";
  */
 const LIGHT_CSS = TOKENS_CSS + SECTIONS_CSS;
 
-/* Hero headline, spec §3 (review only, `?h=a` / `?h=b`; the default is the kept one):
- *   a  whole headline navy, the second line in --gold-text
- *   b  whole headline navy, only the key word «الإنجليزية» in --gold-text */
-const HERO_VARIANTS = {
-  a: { className: "theme-light hero-a", accentWord: "" },
-  b: { className: "theme-light hero-b", accentWord: "الإنجليزية" },
+/* Hero (round 2, spec §1). The default is the main headline; `?h=b` is the comparison variant,
+ * identical except the headline and the line under it. The old `?h=a` is gone. */
+const HERO_BASE = {
+  eyebrow: "أكاديمية طلاقة · دورات إنجليزي أونلاين",
+  sub: "حصص مباشرة مع مدربين سعوديين، وممارسة للمحادثة مع مرشدين أكاديميين، ومنصة تتمرّن فيها من جوالك بين الحصص.",
+  cta: "شوف الباقات",
+  link: "اختبر مستواك مجاناً",
+  trust: "بدون التزام · يتجدد شهرياً",
+  caption: "طلابنا يعملون ويدرسون في:",
 };
-const HERO_DEFAULT = "b";
+const HERO_VARIANTS = {
+  main: { className: "theme-light hero-main", copy: { ...HERO_BASE, h1: "تكلم إنجليزي بثقة في اجتماعاتك وشغلك", key: "بثقة", line: "" } },
+  b: { className: "theme-light hero-b", copy: { ...HERO_BASE, h1: "انجلش يبيض وجهك", key: "يبيض وجهك", line: "في الاجتماع، والمقابلة، والسفر." } },
+};
+const HERO_DEFAULT = "main";
 function heroVariant() {
   try {
-    const h = new URLSearchParams(window.location.search).get("h");
-    return HERO_VARIANTS[h] ? h : HERO_DEFAULT;
+    return new URLSearchParams(window.location.search).get("h") === "b" ? "b" : HERO_DEFAULT;
   } catch {
     return HERO_DEFAULT;
   }
@@ -53,6 +60,14 @@ const MARQUEE_LOGOS = TRUSTED_LOGOS.items.map((it) => {
   };
 });
 
+/* «وش تاخذ في الحالتين» (spec §3): no app claim, the platform on the phone or the computer */
+const GET_ITEMS = [
+  { k: "حصص مباشرة", t: "مع مدرّبك على Google\u00a0Meet، مو فيديوهات مسجلة." },
+  { k: "منصة طلاقة", t: "دروس وتمارين بين الحصص، وتصحيح لنطقك وكتابتك." },
+  { k: "المنصة على جوالك", t: "تدخلها من جوالك أو كمبيوترك: الحصص، والواجبات، وتقدّمك." },
+  { k: "متابعة مستمرة", t: "مدرّب يتابعك بين الحصص، مو بس وقت الحصة." },
+];
+
 export default function PreviewLight() {
   /* The prerendered HTML is the default variant; `?h=` is applied after hydration,
    * so a review link never mismatches the server markup. */
@@ -61,11 +76,11 @@ export default function PreviewLight() {
   const v = HERO_VARIANTS[h];
   useLightA11y();
   /* single-tone trust logos for a light ground (public/brand/entities/ink/, made from mono-lg) */
-  const heroProps = { logoDir: "ink", logoColor: false, accentWord: v.accentWord };
+  const heroProps = { logoDir: "ink", logoColor: false, copy: v.copy };
   return (
     <>
       {/* seoPath's PAGE_SEO entry (noindex, own title) is emitted by NextLanding's <Seo>. */}
-      <NextLanding seoPath="/preview-light" dawn themeClass={v.className} themeCss={LIGHT_CSS} heroProps={heroProps} marqueeLogos={MARQUEE_LOGOS} />
+      <NextLanding seoPath="/preview-light" dawn themeClass={v.className} themeCss={LIGHT_CSS} heroProps={heroProps} marqueeLogos={MARQUEE_LOGOS} pricingSlot={<PreviewPackages />} getItems={GET_ITEMS} />
     </>
   );
 }

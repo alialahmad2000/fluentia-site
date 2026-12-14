@@ -137,8 +137,9 @@ export const SHOW_WAITLIST_SECTIONS = false;
    The lane cards here were a second copy; hidden, not deleted — set true to bring them back (and pass tops={false} to Pricing in NextLanding). */
 const SHOW_LANE_PRICES = false;
 
-/** «قروب أو فردي» + «وش تاخذ». */
-export function GroupPrivate() {
+/** «قروب أو فردي» + «وش تاخذ».
+ *  `getItems` (optional, /preview-light only): replaces the «وش تاخذ» cards; default = the live GET list. */
+export function GroupPrivate({ getItems = GET } = {}) {
   return (
     <section id="fx-lanes" className="fx-block jh" aria-labelledby="jh-lanes-h">
       <div className="fx-block-head">
@@ -179,7 +180,7 @@ export function GroupPrivate() {
       </div>
       <h3 className="jh-wrap jh-sub-h">وش تاخذ في الحالتين</h3>
       <ul className="jh-wrap jh-get">
-        {GET.map((g) => (
+        {getItems.map((g) => (
           <li key={g.k}>
             <strong>{g.k}</strong>
             <span>{g.t}</span>
