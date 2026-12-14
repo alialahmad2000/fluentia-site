@@ -26,7 +26,8 @@ function Act({ id, title, lede, children, className = "" }) {
 
 /* ── العائق ليس أنت — each old pain paired with our answer, all visible.
    Desktop: pain → connector → answer on one line; a phone stacks them. ── */
-export function Barrier() {
+/* `rows` — /preview-light only: replacement rows ({ pain, answer, key? }); a row without `key` has no «key —» prefix. */
+export function Barrier({ rows = BARRIER_ROWS } = {}) {
   return (
     <section id="fx-barrier" className="fx-act fx-barrier" aria-labelledby="fx-barrier-h">
       <div className="fx-barrier-wrap">
@@ -36,8 +37,8 @@ export function Barrier() {
           <span>{BARRIER_HEADS.answer}</span>
         </div>
         <ol className="fx-barrier-rows">
-          {BARRIER_ROWS.map((r, i) => (
-            <li key={r.key} className="fx-brow fx-rv fx-fade" style={{ "--d": `${i * 140}ms` }}>
+          {rows.map((r, i) => (
+            <li key={r.key || r.pain} className="fx-brow fx-rv fx-fade" style={{ "--d": `${i * 140}ms` }}>
               <span className="fx-num fx-brow-num" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -50,7 +51,7 @@ export function Barrier() {
               </span>
               <p className="fx-brow-answer">
                 <span className="fx-sr">{BARRIER_HEADS.answer}: </span>
-                <strong>{r.key}</strong> — {r.answer}
+                {r.key ? <><strong>{r.key}</strong> — </> : null}{r.answer}
               </p>
             </li>
           ))}

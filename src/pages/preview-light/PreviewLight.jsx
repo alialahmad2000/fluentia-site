@@ -7,6 +7,7 @@ import { useLightA11y } from "./a11y";
 import PreviewPackages from "./sections/PreviewPackages";
 import { previewBody } from "./sections/PreviewBody";
 import { HOME_FAQ } from "../next/JoinHome";
+import { WHO_FOR } from "../landing-v2/content";
 import { MEETING_FEE_SAR } from "../../content/paidMeeting";
 
 /**
@@ -72,18 +73,40 @@ const GET_ITEMS = [
 ];
 
 /* FAQ (round 2, §5): the initial meeting is optional. The other answers stay as they are (R3 renames the packages). */
-const FAQ_ITEMS = HOME_FAQ.map((it) => {
+const FAQ_ITEMS = HOME_FAQ.flatMap((it) => {
+  const one = (x) => [x];
+  if (it.q === "كيف أشترك؟") {
+    return [
+      { ...it, a: "تختار باقتك من الباقات فوق وتضغط زر الاشتراك، وتدفع بمدى أو Apple Pay أو فيزا وماستركارد. بعد الدفع تكمّل بياناتك ويتواصل معك فريقنا عشان نحدد مستواك ونرتب أول حصة." },
+      { q: "كم مدة الحصة؟", a: "الحصة من ساعة إلى ساعتين، حسب الباقة ومستواك." },
+    ];
+  }
+  if (it.q === "متى أبدأ بعد الاشتراك؟") {
+    return one({ ...it, a: "القروب عندنا صغير: 7 طلاب كحد أقصى، ومدرّب يعرف كل واحد فيهم، فالمجموعة تبدأ عادةً خلال أسبوع أو أسبوعين (أساس وتميّز). والفردي العادي والفردي المكثّف نرتّب معك موعد أول حصة حسب جدولك." });
+  }
   if (it.q === "وش اللقاء المبدئي للتدريب الفردي؟") {
-    return {
+    return one({
       ...it,
       a: `لقاء اختياري أونلاين من 15 إلى 20 دقيقة مع د. علي على Google Meet: يسمع إنجليزيك، ويفهم هدفك ووقتك، ويقترح عليك الخطة. تقدر تشترك في التدريب الفردي مباشرة بدون لقاء. وإذا حبيت تبدأ به، رسوم حجز اللقاء ${MEETING_FEE_SAR} ريال بالبطاقة (مدى أو Apple Pay أو فيزا وماستركارد) أو بتحويل بنكي، وتُخصم من أول شهر عند اشتراكك. ووقت اللقاء نحدده نحن حسب الأوقات اللي تكتبها، ويوصلك على الإيميل والواتساب.`,
-    };
+    });
   }
   if (it.q === "وش الفرق بين القروب والتدريب الفردي؟") {
-    return { ...it, a: it.a.replace("ويبدأ بلقاء مبدئي قصير مع د. علي يحدد الخطة.", "وتقدر تشترك مباشرة، أو تبدأ بلقاء مبدئي اختياري مع د. علي قبل الاشتراك.") };
+    return { ...it, a: it.a.replace("القروب:", "القروب (أساس وتميّز):").replace("الفردي: حصص", "الفردي (الفردي العادي والفردي المكثّف): حصص").replace("ويبدأ بلقاء مبدئي قصير مع د. علي يحدد الخطة.", "وتقدر تشترك مباشرة، أو تبدأ بلقاء مبدئي اختياري مع د. علي قبل الاشتراك.") };
   }
   return it;
 });
+
+/* «هل طلاقة مناسبة لك؟» (spec §10): shorter */
+const FIT_DATA = {
+  ...WHO_FOR,
+  eyebrow: "قبل الاشتراك",
+  intro: "عشان تعرف إذا طلاقة تناسبك الحين.",
+  notForYou: {
+    ...WHO_FOR.notForYou,
+    items: ["تبحث عن طريقة مختصرة بدون التزام يومي", "تتوقع تتعلّم الإنجليزي بدون ممارسة منتظمة", "تبحث عن تعلّم مجاني بالكامل"],
+  },
+};
+const FINAL_SUB = "تختار باقتك وتشترك الحين، وبعد الدفع تكمّل بياناتك ويتواصل معك فريقنا عشان نحدد مستواك ونرتب أول حصة.";
 
 export default function PreviewLight() {
   /* The prerendered HTML is the default variant; `?h=` is applied after hydration,
@@ -97,7 +120,7 @@ export default function PreviewLight() {
   return (
     <>
       {/* seoPath's PAGE_SEO entry (noindex, own title) is emitted by NextLanding's <Seo>. */}
-      <NextLanding seoPath="/preview-light" dawn themeClass={v.className} themeCss={LIGHT_CSS} heroProps={heroProps} marqueeLogos={MARQUEE_LOGOS} pricingSlot={<PreviewPackages />} getItems={GET_ITEMS} faqItems={FAQ_ITEMS}
+      <NextLanding seoPath="/preview-light" dawn themeClass={v.className} themeCss={LIGHT_CSS} heroProps={heroProps} marqueeLogos={MARQUEE_LOGOS} pricingSlot={<PreviewPackages />} getItems={GET_ITEMS} faqItems={FAQ_ITEMS} fitData={FIT_DATA} finalSub={FINAL_SUB}
         bodySlot={({ tier }) => previewBody({ tier, logos: MARQUEE_LOGOS, getItems: GET_ITEMS })} />
     </>
   );

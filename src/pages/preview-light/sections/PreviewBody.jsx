@@ -3,7 +3,8 @@ import Giant from "../../next/Giant";
 import { TITLES, STORIES_SUB } from "../../next/copy";
 import StoriesFeature from "../../../components/stories/StoriesFeature";
 import { STORIES } from "../../../data/stories";
-import { Barrier, Stats } from "../../next/Acts";
+import { Barrier, IMPACT_STATS, IMPACT_NOTE } from "../../next/Acts";
+import { TITLES as NEXT_TITLES } from "../../next/copy";
 import { GroupPrivate } from "../../next/JoinHome";
 import { Marquee } from "../../next/PhoneSection";
 import SceneLive from "../../next/SceneLive";
@@ -156,8 +157,78 @@ function PreviewPlatform({ tier, logos }) {
   );
 }
 
+/* ── §9 العائق ليس أنت: three quick rows, one short line each (no «الحاجز — / المسار — / المدرّب —» prefixes) ── */
+const BARRIER_SHORT = [
+  { pain: "حفظت قواعد… وما تكلّمت", answer: "نبدأ بالكلام من أول حصة، ونساعدك تتجاوز رهبة التحدث." },
+  { pain: "كلاس واحد لـ 20 طالب", answer: "قروب صغير بحد أقصى 7 طلاب، عشان المدرّب يتابع كل طالب." },
+  { pain: "بدون متابعة… تنسى وترجع تبدأ", answer: "مدرّب سعودي يتابعك بين الحصص، مو بس وقت الحصة." },
+];
+
+/* ── §12 الأرقام كما هي: the real numbers are in the markup (prerender, no-JS, crawlers) and are never
+ * zeroed. With JS + motion allowed, a number that scrolls into view counts up from a floor (20 % of its
+ * value, so it can never read «+0»); anything not yet seen, a slow scroll, reduced motion, a still tier
+ * all keep the real value on screen. ── */
+const fmt = (n) => n.toLocaleString("en-US");
+const COUNT_MS = 1400;
+function PreviewStats({ still = false }) {
+  const listRef = useRef(null);
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return undefined;
+    if (still || !("IntersectionObserver" in window) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return undefined;
+    const rows = [...list.querySelectorAll("[data-to]")];
+    const rafs = new Set();
+    const run = (row) => {
+      const to = Number(row.dataset.to);
+      const out = row.querySelector(".fx-stat-n");
+      const t0 = performance.now();
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / COUNT_MS);
+        const e = 1 - Math.pow(1 - k, 4);
+        out.textContent = fmt(Math.round(to * (0.2 + 0.8 * e)));
+        if (k < 1) rafs.add(requestAnimationFrame(step));
+        else out.textContent = fmt(to);
+      };
+      rafs.add(requestAnimationFrame(step));
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        run(e.target);
+      });
+    }, { threshold: 0.6 });
+    rows.forEach((r) => io.observe(r));
+    return () => {
+      io.disconnect();
+      rafs.forEach((id) => cancelAnimationFrame(id));
+      rows.forEach((r) => { r.querySelector(".fx-stat-n").textContent = fmt(Number(r.dataset.to)); });
+    };
+  }, [still]);
+  return (
+    <section id="fx-stats" className="fx-act fx-act--stats fx-impact" aria-labelledby="fx-stats-h">
+      <div className="fx-impact-wrap">
+        <Giant id="fx-stats-h" lines={NEXT_TITLES.stats} className="fx-impact-title" />
+        <ul ref={listRef} className="fx-stats fx-impact-grid">
+          {IMPACT_STATS.map((s, i) => (
+            <li key={s.label} className="fx-stat fx-impact-cell fx-rv" data-to={s.to} style={{ "--d": `${i * 120}ms` }}>
+              <span className="fx-stat-num" dir="ltr">
+                <span className="fx-stat-pre">+</span>
+                <span className="fx-stat-n">{fmt(s.to)}</span>
+              </span>
+              <span className="fx-stat-label">{s.label}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="fx-impact-note fx-rv fx-fade">{IMPACT_NOTE}</p>
+      </div>
+    </section>
+  );
+}
+
 /* ── §5 the initial meeting is optional (قروب أو فردي block + the FAQ answer) ── */
 export const LANES_COPY = {
+  lede: "المسار اللي يناسب هدفك ووقتك موجود، ونحدد مستواك ونوجّهك للمسار المناسب بعد الاشتراك.",
   privatePts: [
     "حصص لك وحدك مع مدرّبك",
     "مواعيد حسب جدولك",
@@ -183,8 +254,8 @@ export function previewBody({ tier, logos, getItems }) {
       <PreviewStories />
       <PreviewSteps />
       <PreviewPlatform tier={tier} logos={logos} />
-      <Barrier />
-      <Stats still={tier === "low"} bars={false} />
+      <Barrier rows={BARRIER_SHORT} />
+      <PreviewStats still={tier === "low"} />
       <GroupPrivate getItems={getItems} copy={LANES_COPY} />
     </>
   );

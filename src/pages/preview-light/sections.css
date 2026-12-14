@@ -781,3 +781,10 @@ body:has(.theme-light) .st-sound:focus-visible { outline-color: #FAF8F4; }
 /* initial meeting: optional wording (one flowing block, three lines) */
 .theme-light .jh-meet--optional .jh-meet-main { display: flex; flex-direction: column; gap: 8px; }
 .theme-light .jh-meet--optional .jh-p { margin: 0; }
+
+/* ---- R3 (§14 mobile): the sticky bottom bar (.pf-bar: 10 + 44 + 10 px, plus the iPhone inset) never sits on the last
+   content: the footer carries bottom padding equal to its height, and in-page jumps stop above it. ---- */
+@media (max-width: 899px) {
+  .theme-light.fx-home, html:has(.theme-light) { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .theme-light .fx-footer { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+}

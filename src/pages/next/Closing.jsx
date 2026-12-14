@@ -50,11 +50,11 @@ export function Stories() {
 }
 
 /* `faq` (the homepage): its own waiting-list FAQ in place of the shared one. */
-export function FitFaq({ faq } = {}) {
+export function FitFaq({ faq, fit } = {}) {
   return (
     <>
       <div className="fx-block fx-block--fit">
-        <V1WhoFor />
+        {fit ? <V1WhoFor data={fit} /> : <V1WhoFor />}
       </div>
       {faq || <section id="fx-faq" className="fx-block fx-block--faq">
         <div className="fx-block-head">
@@ -69,7 +69,7 @@ export function FitFaq({ faq } = {}) {
 /** `children` (/join) replaces the closing button — there it is the lead form itself. */
 /* `dawn` (the «الفجر» homepage): the page's full dawn moment — the F sun fully
    risen over a strong horizon glow, in place of the planet. Same title, same call. */
-export function Final({ gl, children, dawn = false }) {
+export function Final({ gl, children, dawn = false, sub = null }) {
   const payFirst = usePayFirst();
   return (
     <section className={dawn ? "fx-final fx-final--dawn" : "fx-final"}>
@@ -85,7 +85,7 @@ export function Final({ gl, children, dawn = false }) {
         </div>
       )}
       <Giant lines={TITLES.final} className="fx-center-title fx-final-title" />
-      <p className="fx-final-sub fx-rv fx-fade">{dawn ? FINAL_SUB_HOME : FINAL_CTA.sub}</p>
+      <p className="fx-final-sub fx-rv fx-fade">{sub || (dawn ? FINAL_SUB_HOME : FINAL_CTA.sub)}</p>
       {children || (
         <div className="fx-rv fx-fade fx-final-actions">
           {payFirst ? (

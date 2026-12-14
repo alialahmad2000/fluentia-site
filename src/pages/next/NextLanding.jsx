@@ -194,10 +194,11 @@ const CAMPAIGN_CTA = { label: CTA_LABEL, pricingFoot: CAMPAIGN_PRICING_FOOT };
  * `getItems` — /preview-light only: replacement cards for «وش تاخذ في الحالتين» (undefined = live list).
  * `bodySlot` — /preview-light only: a function ({ tier, cfg }) => node that replaces everything between the packages
  *   and the fit/FAQ block (platform, barrier, stats, stage, lanes, stories). Null by default = the live order.
+ * `fitData` / `finalSub` — /preview-light only: replacement «هل طلاقة مناسبة لك؟» data and final-call line (undefined/null = live).
  * `faqItems` — /preview-light only: replacement FAQ list (undefined = the live HOME_FAQ).
  */
 const NO_HERO_PROPS = {};
-export default function NextLanding({ seoPath = "/next", campaign = false, dawn: dawnProp = false, themeClass = "", themeCss = "", heroProps = NO_HERO_PROPS, marqueeLogos = null, pricingSlot = null, getItems = undefined, bodySlot = null, faqItems = undefined }) {
+export default function NextLanding({ seoPath = "/next", campaign = false, dawn: dawnProp = false, themeClass = "", themeCss = "", heroProps = NO_HERO_PROPS, marqueeLogos = null, pricingSlot = null, getItems = undefined, bodySlot = null, faqItems = undefined, fitData = undefined, finalSub = null }) {
   const dawn = dawnProp && !campaign;
   // Pay-first: the packages right after the hero, «اشترك الحين» everywhere. Only the dawn homepage.
   const payFirst = dawn;
@@ -475,7 +476,7 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
             {campaign ? null : <MemoStories />}
             </>
           )}
-          {campaign ? <MemoFitFaq /> : <FitFaq faq={<HomeFaq items={faqItems} />} />}
+          {campaign ? <MemoFitFaq /> : <FitFaq faq={<HomeFaq items={faqItems} />} fit={fitData} />}
           {campaign ? (
             <Final gl={cfg}>
               {doneIn === "top" ? null : (
@@ -494,7 +495,7 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
               )}
             </Final>
           ) : (
-            <Final gl={cfg} dawn={dawn} />
+            <Final gl={cfg} dawn={dawn} sub={finalSub} />
           )}
         </main>
         {campaign ? (
