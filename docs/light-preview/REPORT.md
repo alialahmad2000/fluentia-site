@@ -176,3 +176,144 @@ Hero side by side, desktop:
 6. Pricing rhythm and footer columns follow the live layout, unchanged.
 7. **Live copy**: «الاسترداد» in the pricing policy link (see §6).
 8. **Live `/` a11y** findings (see §5) are worth a separate fix on main.
+
+---
+
+## Polish 1 (Ali's review, 2026-12-14)
+
+Spec: Ali's 9 decisions after reviewing the production preview. Built in phase PL1 (commit `3739dcc`),
+shipped to `main` in PL2. Copy is unchanged; `/` and `/preview` are untouched (gate below).
+
+Crops are in `after/polish-1/crops/`. In each crop **left = before** (round 0, the LP5 build) and
+**right = after** (round 3, final); crops 07 and 09 are stacked, **top = before**. Full per-section shots
+for every round: `after/polish-1/round-{0,1,2,3}/` (390 + 1440, every section, nav, menu).
+
+### P1. Moon removed, gap closed
+
+The flat beige disc and its horizon line above «مكتبة طلاقة» are gone (`.fx-moon {display:none}`, mask,
+min-height and shadow cleared). The «بين الحصص» section shrank from 1,351 to 434 px tall at 1440. No other
+decorative shape is left; the faint F in the final band is the logo motif.
+
+<p><img src="after/polish-1/crops/01-moon-between-d1440.jpg" width="880" alt="moon, before | after"></p>
+
+### P2. One accent system: navy + gold
+
+Every sky/azure token now resolves to navy. Emphasis words are `--gold-text` `#9A5B0B`: the story quote
+«حتى الكلمات…» and its «» mark, the barrier strongs «الحاجز / المسار / المدرّب», the hero card price.
+Plain links are navy + underline («اكتشف التجربة كاملة», «تواصل عبر WhatsApp», «كلّمنا», cookie links,
+«كل القصص», the lane meet link). Focus rings, the eyebrow dash, the podcast now-word, the story avatar,
+the menu and the navy-band underlines are navy too. Inside the dark device screens, every showcase hue
+(gold/coral/violet/ice) is now the one CTA gold. A colour scan of the build finds no blue anywhere except
+the payment marks (mada/Visa/Mastercard).
+
+<p><img src="after/polish-1/crops/04-barrier-d1440.jpg" width="880" alt="barrier, before | after"></p>
+<p><img src="after/polish-1/crops/06-stories-quote-d1440.jpg" width="880" alt="stories quote, before | after"></p>
+
+### P3. Headings: all navy, one gold word
+
+Every `.fx-giant` heading is navy; the grey second half is gone. One word per heading is `--gold-text`,
+like the hero. The copy and the emphasis spans are unchanged (heading span structure identical to `/`).
+
+| heading | gold word | note |
+|---|---|---|
+| اختر مسارك | مسارك | |
+| العائق ليس أنت | أنت | |
+| الأرقام كما هي | **الأرقام** | the first word: «هي» alone is a weak emphasis |
+| بين الحصص | الحصص | |
+| كيف نُزيله / كيف تبدأ / كيف تنضم / القائمة | last word | stage, rail, lanes |
+| قروب أو فردي | فردي | |
+| قصص طلابنا | طلابنا | |
+| أسئلة صريحة | صريحة | |
+| لنبدأ الآن (navy band) | الآن | `--gold-cta` `#F2B544` (9.44:1); `#9A5B0B` would be 2.9:1 on navy |
+
+Single-line titles (the platform card, «هل طلاقة مناسبة لك؟») stay all navy.
+
+<p><img src="after/polish-1/crops/05-stats-d1440.jpg" width="880" alt="stats heading, before | after"></p>
+<p><img src="after/polish-1/crops/10-final-d1440.jpg" width="880" alt="final band, before | after"></p>
+
+### P4. Packages: 3,100 is the only navy card
+
+- 3,100 (المكثّف) stays the one navy card. Its gold label, link and icons became `#C3CCD8` / `#FAF8F4`;
+  only the «ننصح فيه» tag is gold.
+- 2,070 is calmer: transparent, a `--border-strong` line, no shadow, muted checks.
+- أساس + تميّز are one calm transparent secondary row. تميّز lost its lift (`margin-top`) and white fill.
+
+<p><img src="after/polish-1/crops/02-pricing-cards-ctas-d1440.jpg" width="880" alt="pricing 1440, before | after"></p>
+<p><img src="after/polish-1/crops/03-pricing-m390.jpg" width="600" alt="pricing 390, before | after"></p>
+
+### P5. Exactly two golds
+
+Only `#F2B544` (`--gold-cta`: fills, plus the 2 emphasis words on navy/dark) and `#9A5B0B` (`--gold-text`:
+text, icons, the hero 87% ring stroke) are rendered. `#ffb547`, `#fbbf24` and `#f2c14e` are gone, including
+inside the device screens. Every «اشترك الحين» (nav, hero, 4 card buttons, platform card, final, mobile
+menu, PayBar) measures `#F2B544` fill / `#0F1B2D` label, with the same hover.
+
+### P6. Logos strip
+
+- **KSU**: a new clean transparent mark, `public/brand/entities/ink/ksu.webp` 152×56 (+@2x), in the same
+  ink tone `#4A5568` as the others; the grey plate is gone. Source SVG `assets/ksu-ink.svg`, from
+  ar.wikipedia «ملف:شعار_جامعة_الملك_سعود.svg». Licence: non-free / fair-use logo, KSU trademark (there is
+  no Commons SVG).
+- **Marquee** (platform section): now the plateless ink set, per-logo optical heights (moi 40, mc 30,
+  ksu 34, moj 34, kau 40 px), through a preview-only prop (`NextLanding marqueeLogos` → `PhoneSection logos`
+  → `Marquee`; default `null` = live behaviour).
+- The horizontal scrollbar track is hidden (`scrollbar-width:none` + `::-webkit-scrollbar`); the strip
+  still animates.
+
+<p><img src="after/polish-1/crops/07-logos-ksu-d1440.jpg" width="880" alt="logos 1440, top before, bottom after"></p>
+<p><img src="after/polish-1/crops/08-logos-ksu-m390.jpg" width="600" alt="logos 390, before | after"></p>
+
+### P7. Even whitespace
+
+Pricing, fit, FAQ, stories and platform now end on the same `var(--fx-sec-end)`. Framer reveals that start
+at `opacity:0` are forced visible under `prefers-reduced-motion` (in the prerendered HTML too), so no
+section waits on an animation to appear.
+
+| gaps between sections | 1440 | 390 |
+|---|---|---|
+| round 0 | up to 1,290 px (pricing → platform), 991 px (stories → fit) | uneven |
+| round 3 | 220 / 202 / 188 / 170 / 210 / 169 / 195 / 205 / 169 / 199 px | 81–134 px |
+
+### P8. Wheel trap fixed
+
+`.theme-light .fx-panel {overscroll-behavior:auto}`: once the reading card reaches its end, the wheel
+scrolls the page. Playwright wheel-scroll at 1440 on the build: 144 steps, reached the bottom, 37 steps over
+the panel, 0 stuck (round 0 stuck at y = 6,960).
+
+<p><img src="after/polish-1/crops/12-stage-d1440.jpg" width="880" alt="library reading card (the wheel-trap panel), before | after"></p>
+
+### P9. Nav login AA
+
+«دخول الطلاب» is `--text-secondary` `#4A5568` at opacity 1: 7.09:1 on the page, 7.53:1 on white.
+
+<p><img src="after/polish-1/crops/09-nav-login-d1440.jpg" width="880" alt="nav login, top before, bottom after"></p>
+<p><img src="after/polish-1/crops/11-footer-d1440.jpg" width="880" alt="footer, before | after"></p>
+
+### Polish 1 numbers (round 3, production build served locally)
+
+| check | result |
+|---|---|
+| axe 390 + 1440 | 0 serious/critical (moderate `region` ×2 only, as in LP4) |
+| Lighthouse mobile ×3 | perf 87 / 87 / 77, median **87** (round 0: 77 / 79 / 89, median 79); a11y **100**; TBT 0; CLS 0; LCP 3.30–4.88 s |
+| Text diff vs `/` (1440 + 390) | text 334 / 309 lines, hrefs 59, alts 19, heading span structure 9, strong/b/em 24: all **identical** |
+| Wheel-scroll 1440 | never stuck |
+| Taps < 44 px at 390 | 2, both inside the phone demo (`hs-word`, `hs-speak`), same as `/` (which has 5) |
+| Contrast | 37 changed pairs, 0 real fails (`CONTRAST.md`) |
+| Console | only the localhost `site-checkout` CORS line (not present on production) |
+| Gate `/` | 390: 0 px; 1440: 0 px beyond the noise floor (44 px, origin/main vs itself) |
+| Gate `/preview` | 0 px / 0 px |
+
+### Open for Ali after Polish 1
+
+1. **KSU logo** is a non-free, fair-use mark (KSU trademark, from ar.wikipedia). Fine for a «our students
+   work/study at» strip, but it is their trademark.
+2. Gold words: «الأرقام» (not «هي») in «الأرقام كما هي», «فردي» in «قروب أو فردي». «الآن» uses the CTA gold
+   because it sits on navy.
+3. **Live `/` has the same reading-card wheel trap** (`.fx-panel {overscroll-behavior: contain}`). Polish 1
+   fixed it only on the preview; `/` needs a one-line fix on main if wanted.
+4. The hero 87% ring stroke is now gold-text (CTA gold was 1.8:1 on white). The stat «+» signs are muted
+   grey (one gold per block).
+5. Kept on purpose: the payment brand marks, the green/red «مناسبة / ليست مناسبة» status headings in the fit
+   section, and the dark app UI inside the phone mock-ups (its accents are now the one gold).
+6. The marquee logos are now plateless (no white boxes), like the hero logo row.
+7. Still open from §9: the live «الاسترداد» link, and the live `/` a11y fixes.
