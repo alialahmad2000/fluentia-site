@@ -321,6 +321,38 @@ function chunkHead(html, path) {
   return tags.length ? html.replace("</head>", `    ${tags.join("\n    ")}\n  </head>`) : html;
 }
 
+/** Routes whose entry script is started AFTER the page has loaded instead of from the head.
+ *  The entry (main) + vendor chunk are ~120 kB gzip of JavaScript that the first paint does not
+ *  need (the prerendered markup is the page), but fetching them from the head shares the
+ *  connection with the CSS and the LCP image and, in Lighthouse's simulation, pulls FCP/LCP
+ *  back by ~0.7 s. The loader below runs the same module graph on `load` (or on the first touch /
+ *  key / scroll, or after 8 s at the latest). Until it has run, a tap on a WhatsApp link is held,
+ *  the entry is loaded at once, and the tap is replayed so installWhatsAppClickTracking
+ *  (src/lib/track.js) still sees it and no conversion event is lost. */
+const DEFER_MAIN_ROUTES = new Set(["/preview-light"]);
+function deferMain(html, path) {
+  if (!DEFER_MAIN_ROUTES.has(path)) return html;
+  const mainRe = /<script type="module" crossorigin src="(\/assets\/main-[^"]+\.js)"><\/script>/;
+  const main = html.match(mainRe);
+  if (!main) throw new Error(`deferMain: no entry <script type="module"> in the page for ${path}`);
+  const pre = [...html.matchAll(/<link rel="modulepreload" crossorigin href="([^"]+)">/g)].map((m) => m[1]);
+  const loader =
+    `(function(){var M=${JSON.stringify(main[1])},P=${JSON.stringify(pre)},d=document,st=0,held=null,` +
+    `W=/^(https?:\\/\\/(wa\\.me|api\\.whatsapp\\.com|chat\\.whatsapp\\.com)\\/|whatsapp:\\/\\/)/i;` +
+    `function done(){window.__fxMain=1;d.removeEventListener("click",early,true);if(held){var a=held;held=null;setTimeout(function(){a.click()},0)}}` +
+    `function go(){if(st)return;st=1;for(var i=0;i<P.length;i++){var l=d.createElement("link");l.rel="modulepreload";l.crossOrigin="";l.href=P[i];d.head.appendChild(l)}` +
+    `var s=d.createElement("script");s.type="module";s.crossOrigin="";s.src=M;s.onload=s.onerror=done;d.head.appendChild(s)}` +
+    `function early(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a||window.__fxMain||!W.test(a.getAttribute("href")||""))return;` +
+    `e.preventDefault();e.stopImmediatePropagation();held=a;go()}` +
+    `d.addEventListener("click",early,true);` +
+    `["pointerdown","touchstart","keydown","scroll"].forEach(function(t){addEventListener(t,go,{once:true,passive:true})});` +
+    `setTimeout(go,8000);` +
+    `if(d.readyState==="complete")setTimeout(go,0);else addEventListener("load",function(){setTimeout(go,0)})})();`;
+  return html
+    .replace(mainRe, `<script data-defer-main>${loader}</script>`)
+    .replace(/<link rel="modulepreload" crossorigin href="[^"]+">\s*/g, "");
+}
+
 /** Render the route and put its markup + Helmet JSON-LD into the page. */
 async function withBody(html, path) {
   const { html: rawBody, helmet } = await render(path);
@@ -349,7 +381,7 @@ let written = 0;
 for (const seo of targets) {
   const file = outFile(seo.path);
   await mkdir(dirname(file), { recursive: true });
-  const page = chunkHead(await withBody(inject(template, seo), seo.path), seo.path);
+  const page = deferMain(chunkHead(await withBody(inject(template, seo), seo.path), seo.path), seo.path);
   await writeFile(file, page, "utf8");
   written += 1;
   console.log(`  ✓ ${seo.path.padEnd(28)} → ${file.replace(`${ROOT}/`, "")}  (${Math.round(page.length / 1024)} kB)`);
