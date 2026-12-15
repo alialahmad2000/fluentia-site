@@ -15,6 +15,7 @@ Background: `docs/light-preview/REPORT.md`, `~/Downloads/FLUENTIA-LIGHT-PREVIEW-
 | 0 | Discovery (no code edits): routes map, ad/link inventory, SEO-BEFORE.md, TRACKING-BEFORE.md, PERF-BEFORE.md | DONE |
 | 1 | Performance gate on /preview-light (≥85 perf, LCP<2.5s, CLS<0.1, a11y≥95; find 87→75 cause first) | DONE (fix shipped + A/B-proven; production PSI number NOT obtainable, see log) |
 | 2 | Open items: seats from config, waitlist removed site-wide (+301 → /#packages), no app claims, الجوهرة testimonial untouched | DONE |
+| 1b | LCP tightening: production LCP median 2.60 s (target < 2.5 s). FCP ≈ 2.07–2.27 s dominates; cut render-blocking (CSS/fonts in head) on /preview-light without visual change | TODO |
 | 3 | Swap: light page at `/`, dark → legacy + `/home-dark` (noindex, untracked), aliases/redirects, SEO + JSON-LD, tracking back on (same event names/params) | TODO |
 | 4 | Hero headline A/B test (a/b 50/50, sticky, ?h= force, pre-paint, hero_variant on GA4 + TikTok events) | TODO |
 | 5 | Verify local then production (all Phase-4 checks of the spec) | TODO |
@@ -61,3 +62,12 @@ Details and numbers: `docs/homepage-swap/PERF-PHASE1.md`. Commit `519c488` (push
 - **/mac/ decision**: page kept live, removed from sitemap and every marketing/guide link.
 - **Deliberately NOT changed (decision for Ali)**: `/privacy` §13-14, `/terms` §12 (describe the native apps + in-app account deletion; Apple review needs them while the iOS app exists), `/support` (App Store Support URL), `/mac/` page itself, `/complaints` («بلاغ تجاري» app, unrelated). Frozen noindex archives (/home-v1, /join-v1, /classic, /journey, /ascent) now also have no waitlist text (shared CTA_LABEL).
 - الجوهرة testimonial untouched. Production check: new bundle content served (`id="packages"`, seat lines, no App Store/MobileApplication in `/`, llms.txt, sitemap), `#root` renders, 1 h1, curl 301s OK. Not run: Lighthouse (per brief). Stale item for Phase 3: FAQPage/Course JSON-LD names still old (see Phase 0 notes). Blockers: none.
+
+### Orchestrator: production gate measurement (2026-12-15 11:20, after Phase 2 deploy)
+PSI API still 429 (daily quota) and pagespeed.web.dev timed out headless. The Mac load dropped to ~4, so local Lighthouse mobile (lighthouse via npx, system Chrome headless, simulated throttling) on production https://fluentia.academy/preview-light, 3 sequential runs at load 4.2–4.7:
+| run | perf | a11y | LCP | FCP | CLS | TBT |
+|---|---|---|---|---|---|---|
+| 1 | 94 | 100 | 2678 ms | 2265 ms | 0.017 | 20 ms |
+| 2 | 95 | 100 | 2604 ms | 2072 ms | 0.017 | 0 ms |
+| 3 | 96 | 100 | 2451 ms | 2067 ms | 0 | 0 ms |
+Median: perf 95 (≥85 ✅), a11y 100 ✅, CLS 0.017 ✅, LCP 2.60 s ❌ (target < 2.5 s). The stop condition (perf < 85) is NOT met, so the swap goes ahead; Phase 1b tries to bring LCP under 2.5 s first. LCP breakdown: TTFB ~320–395 ms, load delay ~60–100 ms, load ~320 ms, render delay ~5–30 ms → LCP is bounded by FCP (~2.1 s simulated): render-blocking head resources are the lever.
