@@ -70,11 +70,14 @@ function safeSet(store, key, value) {
   try { store.setItem(key, JSON.stringify(value)); } catch { /* private mode / blocked storage */ }
 }
 
-/** Read one touch from the current URL + referrer. null = nothing to record. */
-function readTouch() {
+/** Read one touch from the current URL + referrer (or, for a stashed landing, from `ctx`). null = nothing to record. */
+function readTouch(ctx) {
   if (typeof window === "undefined") return null;
+  const search = ctx ? ctx.search : window.location.search;
+  const referrer = ctx ? ctx.referrer : document.referrer;
+  const pathname = ctx ? ctx.pathname : window.location.pathname;
   let params;
-  try { params = new URLSearchParams(window.location.search); } catch { return null; }
+  try { params = new URLSearchParams(search); } catch { return null; }
 
   const touch = {};
   for (const k of UTM_KEYS) {
@@ -95,7 +98,7 @@ function readTouch() {
   let refHost = "";
   let refPath = "";
   try {
-    if (document.referrer) ({ hostname: refHost, pathname: refPath } = new URL(document.referrer));
+    if (referrer) ({ hostname: refHost, pathname: refPath } = new URL(referrer));
   } catch { /* opaque */ }
   const external = refHost && !OWN_HOSTS.test(refHost);
   if (external) touch.referrer = refHost;
@@ -115,7 +118,7 @@ function readTouch() {
   // the guide does with utm_source=guide). Whatever brought the reader here
   // (google, a referral, this session's earlier touch) is kept in utm_content,
   // so nothing is lost. Explicit ?utm_source=… (ads) is left untouched.
-  const journal = window.location.pathname.match(/^\/journal(?:\/([^/]+))?\/?$/);
+  const journal = pathname.match(/^\/journal(?:\/([^/]+))?\/?$/);
   if (journal && !params.get("utm_source")) {
     let prev = null;
     try { prev = safeGet(window.sessionStorage, LAST_KEY); } catch { /* storage blocked */ }
@@ -131,13 +134,36 @@ function readTouch() {
   }
 
   if (!touch.utm_source) return null;
-  touch.landing_path = window.location.pathname;
-  touch.at = Date.now();
+  touch.landing_path = pathname;
+  touch.at = ctx && ctx.at ? ctx.at : Date.now();
   return touch;
+}
+
+const RAW_KEY = "flu_attr_raw";
+
+/**
+ * Landing stash (homepage swap phase 3). `/` starts its entry bundle after the page has loaded
+ * (scripts/prerender-meta.mjs DEFER_MAIN_ROUTES), so a visitor who leaves within ~1 s would never reach
+ * captureAttribution(). The inline loader of those pages therefore writes the raw landing (search, referrer, path,
+ * time) to localStorage "flu_attr_raw" at once. This turns a stash left by an EARLIER page view (older than this
+ * page's own navigation start) into a first touch, then removes it. The stash of the current page is just dropped:
+ * the normal capture below handles it.
+ */
+function consumeLandingStash() {
+  const raw = safeGet(window.localStorage, RAW_KEY);
+  if (!raw) return;
+  try { window.localStorage.removeItem(RAW_KEY); } catch { /* ignore */ }
+  const startedAt = (performance.timeOrigin || Date.now()) - 2000;
+  if (!raw.at || raw.at >= startedAt) return; // this page's own stash
+  const touch = readTouch({ search: raw.s || "", referrer: raw.r || "", pathname: raw.p || "/", at: raw.at });
+  if (!touch) return;
+  const first = safeGet(window.localStorage, FIRST_KEY);
+  if (!first || Date.now() - (first.at || 0) > FIRST_TTL_MS) safeSet(window.localStorage, FIRST_KEY, touch);
 }
 
 /** Call once at boot, before anything can navigate away from the landing URL. */
 export function captureAttribution() {
+  try { consumeLandingStash(); } catch { /* never break boot */ }
   const touch = readTouch();
   if (!touch) return;
 

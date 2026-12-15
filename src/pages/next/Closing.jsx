@@ -102,7 +102,7 @@ export function Final({ gl, children, dawn = false, sub = null }) {
             </a>
           )}
           {/* The free placement test the meta description promises (/level-test). */}
-          <a href="/level-test" className="fx-quiet fx-final-test">
+          <a href="/level-test" data-cta="final_level_test" className="fx-quiet fx-final-test">
             {LEVEL_TEST_LINK}
           </a>
         </div>

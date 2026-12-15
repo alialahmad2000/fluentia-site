@@ -6,6 +6,8 @@
 // so the EMQ diagnostic ("email and phone are missing") does not
 // regress silently on future edits.
 
+import { experimentParams } from './experiment';
+
 /**
  * Normalize a Saudi phone to strict E.164: "+966XXXXXXXXX" (exactly 13 chars,
  * Saudi mobile → 9 digits starting with 5 after country code).
@@ -232,6 +234,7 @@ export function fireTikTokContact({
       content_id: contentId,
       content_name: contentName,
       content_type: 'product',
+      ...experimentParams(),
     });
   } catch (e) {
     if (typeof console !== 'undefined') console.error('TikTok Contact error:', e);
@@ -260,9 +263,28 @@ export function fireTikTokViewContent({
       content_id: contentId,
       currency,
       value,
+      ...experimentParams(),
     });
   } catch (e) {
     if (typeof console !== 'undefined') console.error('TikTok ViewContent error:', e);
+  }
+}
+
+/**
+ * A visitor tapped a homepage call to action (hero «شوف الباقات», «اشترك في …», «اختبر مستواك مجاناً», the meeting link, ...).
+ * TikTok's standard `ClickButton`; no PII. `contentId` = `fluentia_cta_<cta_id>` (the same cta_id GA4 gets on `cta_click`).
+ */
+export function fireTikTokClickButton({ contentId, contentName = 'CTA click' } = {}) {
+  if (typeof window === 'undefined' || !window.ttq) return;
+  try {
+    window.ttq.track('ClickButton', {
+      content_id: contentId,
+      content_name: contentName,
+      content_type: 'product',
+      ...experimentParams(),
+    });
+  } catch (e) {
+    if (typeof console !== 'undefined') console.error('TikTok ClickButton error:', e);
   }
 }
 

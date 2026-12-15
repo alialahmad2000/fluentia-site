@@ -9,7 +9,8 @@
  *
  * Never throws: an ad blocker or a missing tag must not break a click.
  */
-import { fireTikTokContact } from "./tiktokPixel";
+import { fireTikTokContact, fireTikTokClickButton } from "./tiktokPixel";
+import { experimentParams } from "./experiment";
 import { trackOpenAILead } from "./openaiPixel";
 import { getAttribution } from "./attribution";
 import { sourceLabel } from "../utils/tracking";
@@ -17,7 +18,7 @@ import { sourceLabel } from "../utils/tracking";
 export function track(event, params = {}) {
   if (typeof window === "undefined") return;
   try {
-    window.gtag?.("event", event, params);
+    window.gtag?.("event", event, { ...params, ...experimentParams() });
   } catch { /* analytics only */ }
 }
 
@@ -57,11 +58,44 @@ function withSourceText(href) {
   }
 }
 
+/* ── Call-to-action clicks (homepage swap phase 3) ────────────────────────
+   The old `/` fired no event for its CTAs (only whatsapp_click). `cta_click` is NEW: GA4 `cta_click` + TikTok `ClickButton`,
+   same `cta_id` vocabulary as whatsapp_click (the nearest [data-cta], else the section id). A link counts as a CTA when it sits
+   inside a [data-cta] element or points at the package list, the level test, the meeting page, checkout or /private.
+   WhatsApp links are NOT repeated here: whatsapp_click (+ TikTok Contact + OpenAI lead) already covers them.
+   Homepage (`/`) only. Documented in docs/homepage-swap/TRACKING-AFTER.md. Phase 4 adds hero_variant to all of it through src/lib/experiment.js. */
+const CTA_HREF = /^(\/(level-test|meeting|checkout|private)(\/|\?|#|$)|#(fx-pricing|packages)$)/;
+
+function onCtaClick(a, href) {
+  if (window.location.pathname !== "/") return; // the homepage only: other pages keep their old (event-free) CTAs
+  if (!a.closest("[data-cta]") && !CTA_HREF.test(href)) return;
+  const cta = ctaOf(a);
+  const { utm_source, utm_medium, utm_campaign } = getAttribution();
+  let destination = href;
+  try {
+    const u = new URL(href, window.location.origin);
+    destination = u.pathname + u.hash; // no query string: it can carry click ids
+  } catch { /* keep the raw href */ }
+  track("cta_click", {
+    cta_id: cta,
+    cta_text: (a.textContent || "").trim().slice(0, 60),
+    destination,
+    page_path: window.location.pathname,
+    source: utm_source || "direct",
+    medium: utm_medium || undefined,
+    campaign: utm_campaign || undefined,
+  });
+  fireTikTokClickButton({ contentId: `fluentia_cta_${cta}`.slice(0, 64) });
+}
+
 function onDocumentClick(e) {
   const a = e.target?.closest?.("a[href]");
   if (!a) return;
   const href = a.getAttribute("href") || "";
-  if (!WA_HREF.test(href)) return;
+  if (!WA_HREF.test(href)) {
+    try { onCtaClick(a, href); } catch { /* analytics only */ }
+    return;
+  }
 
   const next = withSourceText(a.href);
   if (next !== a.href) a.href = next; // runs before the default navigation

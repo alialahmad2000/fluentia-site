@@ -180,7 +180,7 @@ export function GroupPrivate({ getItems = GET, copy = null } = {}) {
               <strong><span className="jh-meet-n">{MEETING_FEE_SAR}</span> ريال</strong>
               <span>{copy.meet.feeNote}</span>
             </p>
-            <a href="/meeting" className="jh-meet-link">كيف يمشي اللقاء المبدئي</a>
+            <a href="/meeting" data-cta="meeting_info" className="jh-meet-link">كيف يمشي اللقاء المبدئي</a>
           </aside>
         ) : (
         <aside className="jh-meet" aria-labelledby="jh-meet-h">
@@ -193,7 +193,7 @@ export function GroupPrivate({ getItems = GET, copy = null } = {}) {
             <strong><span className="jh-meet-n">{MEETING_FEE_SAR}</span> ريال</strong>
             <span>تُخصم من أول شهر عند اشتراكك</span>
           </p>
-          <a href="/meeting" className="jh-meet-link">كيف يمشي اللقاء المبدئي</a>
+          <a href="/meeting" data-cta="meeting_info" className="jh-meet-link">كيف يمشي اللقاء المبدئي</a>
         </aside>
         )}
       </div>

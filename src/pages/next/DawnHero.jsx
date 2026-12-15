@@ -191,7 +191,7 @@ function PreviewHeroView({ copy, heroRef, sceneRef, logoDir, logoColor }) {
             {copy.cta}
             <span aria-hidden="true">←</span>
           </a>
-          <a href="/level-test?src=site_home" className="dh-link dh-link--quiet">{copy.link}</a>
+          <a href="/level-test?src=site_home" data-cta="hero_level_test" className="dh-link dh-link--quiet">{copy.link}</a>
         </div>
         <p className="dh-note dh-trustline dh-after">{copy.trust}</p>
         <div className="dh-trust dh-after">
@@ -274,7 +274,7 @@ export default function DawnHero({ logoDir = "mono-lg", logoColor = true, accent
           </a>
         </div>
         <div className="dh-minor dh-after">
-          <a href="/level-test?src=site_home" className="dh-level">
+          <a href="/level-test?src=site_home" data-cta="hero_level_test" className="dh-level">
             أو اختبر مستواك مجاناً
             <span aria-hidden="true">←</span>
           </a>
