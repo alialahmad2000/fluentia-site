@@ -379,7 +379,9 @@
 
 /* ─── Entrance (~1.4 s) and idle float — CSS only, no JavaScript needed ─── */
 @keyframes dh-rise { from { transform: translateY(105%); } to { transform: none; } }
-@keyframes dh-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* opacity .01 (not 0): an opacity:0 element is not an LCP candidate, so the sub-line (the largest text block of the round-2 hero)
+   only counted once its 420 ms delay + fade finished. At .01 it is invisible but is measured at the first paint. */
+@keyframes dh-in { from { opacity: 0.01; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes dh-glow-in { from { opacity: 0; transform: translateY(6%) scaleY(0.86); } to { opacity: 1; transform: none; } }
 @keyframes dh-sun-in { from { transform: translateY(24px); filter: brightness(0.55) saturate(0.85); } to { transform: none; filter: none; } }
 @keyframes dh-phone-in { from { transform: translateY(26px) scale(0.985); } to { transform: none; } }

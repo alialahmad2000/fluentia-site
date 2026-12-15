@@ -122,7 +122,17 @@ function ScreenVideo({ src, poster, still }) {
     io.observe(v);
     return () => io.disconnect();
   }, [src, still]);
-  return <video ref={ref} className="fx-dev-video" poster={poster} muted loop playsInline preload="none" aria-hidden="true" disablePictureInPicture />;
+  /* Phase 1 (2026-12-15): the poster is a lazy <img> under a transparent <video>, not the video's `poster`
+   * attribute. A poster is fetched at once, wherever the video is on the page, so the three posters (~170 KB)
+   * competed with the hero image for the first-screen bandwidth. Same pixels: the img fills the screen exactly
+   * like the poster did (cover), and the video paints over it from its first frame. */
+  return (
+    <>
+      <img src={poster} alt="" aria-hidden="true" loading="lazy" decoding="async" width="780" height="1688"
+        style={{ position: "absolute", inset: 0, display: "block", width: "100%", height: "100%", objectFit: "cover" }} />
+      <video ref={ref} className="fx-dev-video" style={{ position: "relative", background: "transparent" }} muted loop playsInline preload="none" aria-hidden="true" disablePictureInPicture />
+    </>
+  );
 }
 
 function PreviewPlatform({ tier, logos }) {
