@@ -119,6 +119,10 @@ export default function PreviewLight() {
   const heroProps = { logoDir: "ink", logoColor: false, copy: v.copy };
   return (
     <>
+      {/* The hero phone is the LCP element and sits ~125 KB into the HTML (after the inline CSS), so
+          the parser only reaches it late. Preloading it from the very top of #root starts the fetch
+          with the first bytes. Same avif candidates + sizes as the <picture> in DawnHero. */}
+      <link rel="preload" as="image" type="image/avif" imageSrcSet="/home/dawn/plan-400.avif 400w, /home/dawn/plan-600.avif 600w" imageSizes="(min-width: 1024px) 272px, 196px" fetchPriority="high" />
       {/* seoPath's PAGE_SEO entry (noindex, own title) is emitted by NextLanding's <Seo>. */}
       <NextLanding seoPath="/preview-light" dawn themeClass={v.className} themeCss={LIGHT_CSS} heroProps={heroProps} marqueeLogos={MARQUEE_LOGOS} pricingSlot={<PreviewPackages />} getItems={GET_ITEMS} faqItems={FAQ_ITEMS} fitData={FIT_DATA} finalSub={FINAL_SUB}
         bodySlot={({ tier }) => previewBody({ tier, logos: MARQUEE_LOGOS, getItems: GET_ITEMS })} />
