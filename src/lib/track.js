@@ -66,7 +66,7 @@ function withSourceText(href) {
    Homepage (`/`) only. Documented in docs/homepage-swap/TRACKING-AFTER.md. Phase 4 adds hero_variant to all of it through src/lib/experiment.js. */
 const CTA_HREF = /^(\/(level-test|meeting|checkout|private)(\/|\?|#|$)|#(fx-pricing|packages)$)/;
 
-function onCtaClick(a, href) {
+function onCtaClick(a, href, e) {
   if (window.location.pathname !== "/") return; // the homepage only: other pages keep their old (event-free) CTAs
   if (!a.closest("[data-cta]") && !CTA_HREF.test(href)) return;
   const cta = ctaOf(a);
@@ -86,6 +86,30 @@ function onCtaClick(a, href) {
     campaign: utm_campaign || undefined,
   });
   fireTikTokClickButton({ contentId: `fluentia_cta_${cta}`.slice(0, 64) });
+  holdNavigationForPixel(a, href, e);
+}
+
+/* A tap on a navigating CTA before TikTok's SDK has arrived (it loads at the page's `load` event) would leave the page
+   with the ClickButton still in the ttq queue, and the queue dies with the page. In that one situation (marketing
+   consent given, SDK not yet up) the navigation waits for the SDK to flush the queue: at most ~2.2 s, then it goes anyway.
+   Nothing changes when the SDK is already loaded, without marketing consent, or for hash / new-tab / modified clicks. */
+function holdNavigationForPixel(a, href, e) {
+  try {
+    if (!e || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!href || href.startsWith("#") || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+    const tt = window.ttq;
+    if (!tt || tt._env || !window.__consent?.marketing || window.__previewNoTrack) return;
+    e.preventDefault();
+    const dest = a.href;
+    const t0 = Date.now();
+    let seen = 0;
+    const tick = () => {
+      if (!seen && tt._env) seen = Date.now();
+      if ((seen && Date.now() - seen > 450) || Date.now() - t0 > 2200) { window.location.assign(dest); return; }
+      setTimeout(tick, 50);
+    };
+    tick();
+  } catch { /* analytics only: never block a tap */ }
 }
 
 function onDocumentClick(e) {
@@ -93,7 +117,7 @@ function onDocumentClick(e) {
   if (!a) return;
   const href = a.getAttribute("href") || "";
   if (!WA_HREF.test(href)) {
-    try { onCtaClick(a, href); } catch { /* analytics only */ }
+    try { onCtaClick(a, href, e); } catch { /* analytics only */ }
     return;
   }
 
