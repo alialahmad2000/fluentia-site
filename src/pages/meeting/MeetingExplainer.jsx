@@ -62,7 +62,7 @@ export default function MeetingExplainer() {
         </section>
 
         <section className="jx-fee" aria-labelledby="jx-fee-h">
-          <h2 className="jx-h2" id="jx-fee-h">رسوم تأكيد الجدية</h2>
+          <h2 className="jx-h2" id="jx-fee-h">رسوم اللقاء المبدئي</h2>
           <p className="jx-fee-n"><strong>{MEETING_FEE_SAR}</strong> ريال</p>
           <p className="jx-fee-note">تُخصم من أول شهر عند اشتراكك. تدفع بالبطاقة (مدى أو Apple Pay أو فيزا وماستركارد) عبر صفحة آمنة من مُيسّر، أو بتحويل بنكي ترفع إيصاله من رابط اللقاء اللي يوصلك بعد طلب اللقاء.</p>
         </section>

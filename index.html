@@ -212,6 +212,7 @@
         }
         if (document.readyState === 'complete') onLoad();
         else addEventListener('load', onLoad, { once: true });
+        window.__loadGtagNow = go; // a navigating CTA tap pulls the library in at once (src/lib/track.js)
         return function (fn) { if (ready) setTimeout(fn, 0); else queue.push(fn); };
       })();
       // Non-GA tags (TikTok, ChatGPT Ads pixels) run at the page's load event, with no

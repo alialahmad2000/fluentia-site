@@ -76,7 +76,7 @@ The academic mentor in the intensive programme is a different person from the te
 - Package changes (up or down) take effect from the next renewal date; no mid-month price change.
 - Payment is by mada, Apple Pay or card (Visa, Mastercard). Monthly subscriptions are paid the same way, on a secure Moyasar page; bank transfer is a second option at the same price.
 - Private packages can start with a paid initial meeting (SAR 53, deducted from the first month) or with a direct subscription. Group packages are paid directly when you subscribe.
-- The apps contain no payments.
+- Payments are made only on the secure checkout pages of the website, never inside lessons.
 - No guarantee of a specific level or IELTS band: results depend on the learner's commitment and practice.
 - The terms are governed by Saudi law; disputes go to the competent courts of the Kingdom of Saudi Arabia.
 - Operator: attalaqah walmaarifah Institute, CR / Unified National No. 7052299927, Al Mabuth Dist., Madinah 42362, Saudi Arabia.

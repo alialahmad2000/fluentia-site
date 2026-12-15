@@ -389,12 +389,12 @@ export default function PrivatePage() {
                         <tr>
                           <td className="p-cmp-corner" />
                           <th scope="col" className="is-int">
-                            <span className="p-cmp-badge">VIP · مكثّف</span>
+                            <span className="p-cmp-badge">مكثّف</span>
                             {intensive.name}
                             <RecommendBadge style={{ display: "table", margin: "8px auto 0" }} />
                           </th>
                           <th scope="col" className="is-vip">
-                            <span className="p-cmp-badge">VIP · مرن</span>
+                            <span className="p-cmp-badge">مرن</span>
                             {vip.name}
                           </th>
                         </tr>

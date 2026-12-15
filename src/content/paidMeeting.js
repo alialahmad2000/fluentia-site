@@ -4,7 +4,7 @@
  * homepage strip under «قروب أو فردي». The fee an applicant actually pays comes from
  * their application (join_applications.price_sar); this is the public figure.
  *
- * Rules (Ali): no self-booking — we set the time; the fee is «رسوم تأكيد الجدية» and is
+ * Rules (Ali): no self-booking — we set the time; the fee is «رسوم اللقاء المبدئي» and is
  * always said together with «تُخصم من أول شهر عند اشتراكك»; paid by card (mada / Apple Pay / Visa / Mastercard) through Moyasar OR by bank transfer with a receipt upload on the
  * meeting link (/join/meeting/<token>), side by side (Ali 2026-12-10); no
  * refund talk, no guarantees, no scarcity.
@@ -18,7 +18,7 @@ export const MEETING_MINUTES = "15 إلى 20 دقيقة";
 
 export const MEETING_STEPS = [
   { k: "الطلب", t: "اطلب اللقاء المبدئي في دقائق، ويوصلك رابطه. وتقدر بدله تشترك في التدريب الفردي مباشرة." },
-  { k: "رسوم تأكيد الجدية", t: `تكتب بياناتك والأوقات اللي تناسبك، وتدفع ${MEETING_FEE_SAR} ريال بالبطاقة (مدى أو Apple Pay أو فيزا وماستركارد) أو بتحويل بنكي ترفع إيصاله من نفس الرابط.` },
+  { k: "رسوم اللقاء المبدئي", t: `تكتب بياناتك والأوقات اللي تناسبك، وتدفع ${MEETING_FEE_SAR} ريال بالبطاقة (مدى أو Apple Pay أو فيزا وماستركارد) أو بتحويل بنكي ترفع إيصاله من نفس الرابط.` },
   { k: "نراجع طلبك", t: "نتأكد من الدفع، ونراجع الأوقات اللي كتبتها." },
   { k: "يوصلك الموعد من د. علي", t: "يوصلك موعد اللقاء على الإيميل والواتساب مع ملف يضيفه لتقويمك." },
   { k: "تأكيد أو وقت ثاني", t: "تؤكد حضورك بضغطة، وإذا الوقت ما يناسبك تطلب وقت ثاني من نفس الرابط." },
@@ -32,7 +32,7 @@ export const MEETING_FAQ = [
   },
   {
     q: "ليش فيه رسوم قبل اللقاء؟",
-    a: `هي رسوم تأكيد الجدية، ${MEETING_FEE_SAR} ريال، تُخصم من أول شهر عند اشتراكك. وقت اللقاء محجوز لك أنت، والرسوم تخلي الموعد جدي للطرفين.`,
+    a: `هي رسوم اللقاء المبدئي، ${MEETING_FEE_SAR} ريال، تُخصم من أول شهر عند اشتراكك. وقت اللقاء محجوز لك أنت، والرسوم تخلي الموعد جدي للطرفين.`,
   },
   {
     q: "كيف أدفع؟",

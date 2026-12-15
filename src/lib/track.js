@@ -76,6 +76,9 @@ function onCtaClick(a, href, e) {
     const u = new URL(href, window.location.origin);
     destination = u.pathname + u.hash; // no query string: it can carry click ids
   } catch { /* keep the raw href */ }
+  // One shared hold for both pixels: a navigating tap that comes before gtag.js (loads after `load` + first touch) or the
+  // TikTok SDK (loads at `load`) would leave the page with its event still in the queue, and the queue dies with the page.
+  const hold = prepareHold(a, href, e);
   track("cta_click", {
     cta_id: cta,
     cta_text: (a.textContent || "").trim().slice(0, 60),
@@ -84,32 +87,44 @@ function onCtaClick(a, href, e) {
     source: utm_source || "direct",
     medium: utm_medium || undefined,
     campaign: utm_campaign || undefined,
+    ...(hold ? { event_callback: hold.gaDone, event_timeout: 2000 } : {}),
   });
   fireTikTokClickButton({ contentId: `fluentia_cta_${cta}`.slice(0, 64) });
-  holdNavigationForPixel(a, href, e);
+  if (hold) hold.start();
 }
 
-/* A tap on a navigating CTA before TikTok's SDK has arrived (it loads at the page's `load` event) would leave the page
-   with the ClickButton still in the ttq queue, and the queue dies with the page. In that one situation (marketing
-   consent given, SDK not yet up) the navigation waits for the SDK to flush the queue: at most ~2.2 s, then it goes anyway.
-   Nothing changes when the SDK is already loaded, without marketing consent, or for hash / new-tab / modified clicks. */
-function holdNavigationForPixel(a, href, e) {
+/* A tap on a navigating CTA before the pixels have arrived. In that one situation the navigation waits until GA4 has sent
+   the event (gtag `event_callback`, after gtag.js is pulled in at once) and, with marketing consent, until the TikTok SDK
+   has flushed its queue (+450 ms): at most ~2.2 s, then it goes anyway. Nothing changes when both are already up, for hash /
+   new-tab / modified clicks, or on pages that suppress tracking. */
+function prepareHold(a, href, e) {
   try {
-    if (!e || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (!href || href.startsWith("#") || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+    if (!e || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
+    if (!href || href.startsWith("#") || (a.target && a.target !== "_self") || a.hasAttribute("download")) return null;
+    if (window.__previewNoTrack) return null;
     const tt = window.ttq;
-    if (!tt || tt._env || !window.__consent?.marketing || window.__previewNoTrack) return;
-    e.preventDefault();
+    const gaPending = !window.google_tag_manager?.["G-19G2SJ1WYL"];
+    const ttPending = !!tt && !tt._env && !!window.__consent?.marketing;
+    if (!gaPending && !ttPending) return null;
+    let gaFinished = !gaPending;
     const dest = a.href;
-    const t0 = Date.now();
-    let seen = 0;
-    const tick = () => {
-      if (!seen && tt._env) seen = Date.now();
-      if ((seen && Date.now() - seen > 450) || Date.now() - t0 > 2200) { window.location.assign(dest); return; }
-      setTimeout(tick, 50);
+    return {
+      gaDone: () => { gaFinished = true; },
+      start: () => {
+        e.preventDefault();
+        if (gaPending) window.__loadGtagNow?.();
+        const t0 = Date.now();
+        let seen = 0;
+        const tick = () => {
+          if (ttPending && !seen && tt._env) seen = Date.now();
+          const ttOk = !ttPending || (seen && Date.now() - seen > 450);
+          if ((gaFinished && ttOk) || Date.now() - t0 > 2200) { window.location.assign(dest); return; }
+          setTimeout(tick, 50);
+        };
+        tick();
+      },
     };
-    tick();
-  } catch { /* analytics only: never block a tap */ }
+  } catch { return null; /* analytics only: never block a tap */ }
 }
 
 function onDocumentClick(e) {
