@@ -181,6 +181,14 @@
           security_storage: 'granted',
           wait_for_update: 500
         });
+        // The default above IS the final state until the banner updates it (no CMP loads later), so close the
+        // wait_for_update window at once: hits (and a navigating CTA tap's event_callback) no longer wait ~500 ms.
+        gtag('consent', 'update', {
+          analytics_storage: a,
+          ad_storage: m,
+          ad_user_data: m,
+          ad_personalization: m
+        });
         gtag('set', 'ads_data_redaction', m !== 'granted');
         gtag('set', 'url_passthrough', true);
       })();
