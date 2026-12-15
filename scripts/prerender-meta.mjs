@@ -327,7 +327,7 @@ function chunkHead(html, path) {
  *  connection with the CSS and the LCP image and, in Lighthouse's simulation, pulls FCP/LCP
  *  back by ~0.7 s. The loader below runs the same module graph on `load` (or on the first touch /
  *  key / scroll, or after 8 s at the latest). Until it has run, a tap on a WhatsApp link is held,
- *  the entry is loaded at once, and the tap is replayed so installWhatsAppClickTracking
+ *  the entry is loaded at once, and the tap is replayed (once a placeholder href="#" has been filled in by hydration) so installWhatsAppClickTracking
  *  (src/lib/track.js) still sees it and no conversion event is lost. */
 const DEFER_MAIN_ROUTES = new Set(["/"]); // Phase 3: the light page became `/`. Guarantees below (Orchestrator decision).
 function deferMain(html, path) {
@@ -341,7 +341,7 @@ function deferMain(html, path) {
     `W=/^(https?:\\/\\/(wa\\.me|api\\.whatsapp\\.com|chat\\.whatsapp\\.com)\\/|whatsapp:\\/\\/)/i,` +
     `T=/^\\/(level-test|meeting|checkout|private)(\\/|\\?|$)/;` +
     `try{var r=d.referrer,ex=r&&r.indexOf(location.host)<0;if(location.search||ex)localStorage.setItem("flu_attr_raw",JSON.stringify({s:location.search,r:r,p:location.pathname,at:Date.now()}))}catch(e){}` +
-    `function done(){window.__fxMain=1;d.removeEventListener("click",early,true);if(held){var a=held;held=null;setTimeout(function(){a.click()},0)}}` +
+    `function done(){window.__fxMain=1;d.removeEventListener("click",early,true);if(held){var a=held,n=0;held=null;(function rep(){if(a.getAttribute("href")==="#"&&n++<40)return setTimeout(rep,50);a.click()})()}}` +
     `function go(){if(st)return;st=1;for(var i=0;i<P.length;i++){var l=d.createElement("link");l.rel="modulepreload";l.crossOrigin="";l.href=P[i];d.head.appendChild(l)}` +
     `var s=d.createElement("script");s.type="module";s.crossOrigin="";s.src=M;s.onload=s.onerror=done;d.head.appendChild(s)}` +
     `function early(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a||window.__fxMain)return;var h=a.getAttribute("href")||"";if(!(W.test(h)||T.test(h)||a.closest("[data-cta]")))return;` +
