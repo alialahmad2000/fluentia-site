@@ -15,7 +15,7 @@ Background: `docs/light-preview/REPORT.md`, `~/Downloads/FLUENTIA-LIGHT-PREVIEW-
 | 0 | Discovery (no code edits): routes map, ad/link inventory, SEO-BEFORE.md, TRACKING-BEFORE.md, PERF-BEFORE.md | DONE |
 | 1 | Performance gate on /preview-light (≥85 perf, LCP<2.5s, CLS<0.1, a11y≥95; find 87→75 cause first) | DONE (fix shipped + A/B-proven; production PSI number NOT obtainable, see log) |
 | 2 | Open items: seats from config, waitlist removed site-wide (+301 → /#packages), no app claims, الجوهرة testimonial untouched | DONE |
-| 1b | LCP tightening: production LCP median 2.60 s (target < 2.5 s). FCP ≈ 2.07–2.27 s dominates; cut render-blocking (CSS/fonts in head) on /preview-light without visual change | TODO |
+| 1b | LCP tightening: production LCP median 2.60 s (target < 2.5 s). FCP ≈ 2.07–2.27 s dominates; cut render-blocking (CSS/fonts in head) on /preview-light without visual change | DONE (marginal: prod 5-run median LCP 2.42 s; see log) |
 | 3 | Swap: light page at `/`, dark → legacy + `/home-dark` (noindex, untracked), aliases/redirects, SEO + JSON-LD, tracking back on (same event names/params) | TODO |
 | 4 | Hero headline A/B test (a/b 50/50, sticky, ?h= force, pre-paint, hero_variant on GA4 + TikTok events) | TODO |
 | 5 | Verify local then production (all Phase-4 checks of the spec) | TODO |
@@ -71,3 +71,13 @@ PSI API still 429 (daily quota) and pagespeed.web.dev timed out headless. The Ma
 | 2 | 95 | 100 | 2604 ms | 2072 ms | 0.017 | 0 ms |
 | 3 | 96 | 100 | 2451 ms | 2067 ms | 0 | 0 ms |
 Median: perf 95 (≥85 ✅), a11y 100 ✅, CLS 0.017 ✅, LCP 2.60 s ❌ (target < 2.5 s). The stop condition (perf < 85) is NOT met, so the swap goes ahead; Phase 1b tries to bring LCP under 2.5 s first. LCP breakdown: TTFB ~320–395 ms, load delay ~60–100 ms, load ~320 ms, render delay ~5–30 ms → LCP is bounded by FCP (~2.1 s simulated): render-blocking head resources are the lever.
+
+
+### Phase 1b — LCP tightening: DONE, marginal (2026-12-15), commits `fa5ca77` + `c6dc6d9` (on main + feat/homepage-swap)
+Full numbers in `PERF-PHASE1.md` ("Phase 1b"). Production LCP 5-run median **2.42 s** (was 2.60), perf median 95, a11y 100, CLS 0.017; LCP minus FCP gap cut from ~0.45 s to ~0.2 s. FCP itself (1.4-2.4 s) varies with the network on every production run, so a single run can still land above 2.5 s (2.58, 2.54 seen).
+- What the head was NOT: only 2 render-blocking CSS files (main 18 KB gz + track 1 KB gz); inlining them, dropping modulepreload or the font preloads gave no FCP gain. The ~70 KB-gzip HTML is 43 KB of inline `<style>` (101 KB dawn/next CSS + 51 KB light sections + 15 KB stories); removing 100 KB of it saved only ~150 ms FCP locally, and it is shared with the live dark `/`, so it was left alone.
+- Fix 1 (`PreviewLight.jsx`): `<link rel=preload as=image type=image/avif imageSrcSet imageSizes fetchPriority=high>` at the top of #root for the LCP phone (the img sits ~125 KB into the HTML). Gain locally with plain h1 1.8 -> 1.5 s; on the h2+latency harness ~0.
+- Fix 2 (`scripts/prerender-meta.mjs`, `DEFER_MAIN_ROUTES = {"/preview-light"}`): the entry `<script type=module>` + its modulepreload are replaced by an inline loader that starts the same bundle on `load` (or first touch/key/scroll, or 8 s). ~120 KB gz of JS no longer competes with the LCP image/CSS in the first second. **Tracking safeguard**: a capture-phase click listener holds a tap on a WhatsApp link that comes before the bundle has run, loads the bundle, then replays the click, so `installWhatsAppClickTracking` still fires (verified with Playwright: TikTok Contact + OpenAI lead fired on the replayed tap). Hydration, attribution capture and TikTok ViewContent now start ~0.3-1 s later than before on this route.
+- **For Phase 3 (swap)**: the same defer is one line away for `/`: add `"/"` to `DEFER_MAIN_ROUTES` in `prerender-meta.mjs` (the light page becoming `/`). Decide then whether ad traffic should have it (attribution capture waits for the bundle; a bounce under ~1.5 s will not record ViewContent). Dark `/` is untouched today (its HTML has no loader).
+- Visual check: Playwright 390x844 + 1440x900 of `/` and `/preview-light`, 4 s after load, reduced motion: byte-identical PNGs vs the pre-change build. Production: `#root` renders on both routes, one h1 each, no page errors; live HTML carries `data-defer-main` and the preload link.
+- Blockers: none. One mid-deploy window where the `/preview-light` chunk 404'd for a few seconds (CDN propagation); a re-check was fine.
