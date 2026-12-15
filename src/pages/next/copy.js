@@ -3,10 +3,10 @@
  * homepage's own content (landing-v2/content.js) or rendered by its components.
  *
  * CTA_LABEL is the one label for the primary action on the public site
- * (join system, 2026-12-04): every one leads to the waiting-list application
- * at /join. The frozen /join-v1 campaign shares it.
+ * (2026-12-15: «شوف الباقات», it was «انضم لقائمة الانتظار» before the waiting list
+ * was removed): every one leads to the packages. The frozen /join-v1 campaign shares it.
  */
-export const CTA_LABEL = "انضم لقائمة الانتظار";
+export const CTA_LABEL = "شوف الباقات";
 
 // `mbreak`: on a phone each line breaks after that many words. Fixed breaks, so
 // the layout never depends on which font has loaded (no re-wrap, no shift).

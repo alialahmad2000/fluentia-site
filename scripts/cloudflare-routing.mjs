@@ -117,7 +117,13 @@ export const REDIRECTS = [
   { from: "/enroll-b/*", to: "https://app.fluentia.academy/enroll-b/:splat", status: 301 },
   // 2026-12-06 (paid-meeting polish): /packages and /pricing are typed and shared but 404'd. Exact paths only:
   // the brochures at /packages/*.pdf are static files and keep serving.
-  { from: "/packages", to: "/#fx-lanes", status: 301 },
+  { from: "/packages", to: "/#packages", status: 301 },
+  // 2026-12-15 (homepage swap phase 2): the waiting-list application is removed. /join, /apply and /start (all three
+  // rendered the same application) land on the homepage's packages; Pages carries the query string (UTMs) across.
+  // Exact paths only: /join/group*, /join/meeting/*, /start/form, /start-v1 are other things and keep their own rules/routes.
+  { from: "/join", to: "/#packages", status: 301 },
+  { from: "/apply", to: "/#packages", status: 301 },
+  { from: "/start", to: "/#packages", status: 301 },
   // 2026-12-09 (SEO/GEO phase 3 B): /prices is the one price page (content/guide/pricing.md, `path: /prices`).
   // /pricing and the old guide URL (and its markdown twin) answer one 301 hop to it.
   // `/guide/pricing/` too: _redirects matches the slash form separately, and it used to 308 to the old page.

@@ -6,6 +6,8 @@ import { StudentLine } from "../../../components/pricing/TopTiers";
 import { buildWhatsAppUrl } from "../../../lib/whatsapp";
 import { checkoutPath } from "../../../lib/siteCheckout";
 import { PRICES } from "../../../content/prices.js";
+import PackagesAnchor from "../../../components/PackagesAnchor";
+import { seatLine } from "../../../content/seats.js";
 
 /**
  * /preview-light packages (round 2, spec §4). A preview-only twin of the homepage's V1Pricing:
@@ -16,7 +18,7 @@ import { PRICES } from "../../../content/prices.js";
  * DOM order = the phone order (الفردي العادي before الفردي المكثّف, then تميّز, أساس); on desktop
  * the المكثّف card is placed first through CSS `order`, as on the live page. No card is «recommended»;
  * the 3,100 card is the only navy one (it stays visually apart). The seat lines are the spec's
- * fixed copy (the live V1Pricing reads them from the server config).
+ * copy, rendered from src/content/seats.js (edit the numbers there; 0 hides the line).
  */
 const fmt = (n) => n.toLocaleString("en-US");
 const DUR = "مدة الحصة: من ساعة إلى ساعتين";
@@ -41,7 +43,7 @@ const CARDS = [
       "تحضير الآيلتس داخل الباقة بنفس السعر",
       "المنصة كاملة طول اشتراكك",
     ],
-    seats: "باقي مقعدين هالشهر", more: true,
+    more: true,
   },
   {
     id: "intensive", slug: "intensive", pkg: "fardi_intensive", name: "الفردي المكثّف", price: PRICES.fardi_intensive, navy: true,
@@ -61,7 +63,7 @@ const CARDS = [
       "تحضير الآيلتس داخل الباقة بنفس السعر",
       "المنصة كاملة طول اشتراكك",
     ],
-    seats: "باقي مقعد واحد هالشهر", more: true,
+    more: true,
   },
   {
     id: "tamayuz", slug: "tamayuz", name: "تميّز", price: PRICES.tamayuz, group: true,
@@ -79,7 +81,6 @@ const CARDS = [
       "بنك أسئلة حصري + مكتبة دروس كاملة",
       "محتوى مسجّل ترجع له أي وقت",
     ],
-    seats: "القروب الجاي باقي فيه 3 مقاعد",
   },
   {
     id: "asas", slug: "asas", name: "أساس", price: PRICES.asas, group: true,
@@ -97,7 +98,6 @@ const CARDS = [
       "تقييم شهري + متابعة من المدرّب",
       "مجتمع طلاب داعم داخل المنصة",
     ],
-    seats: "القروب الجاي باقي فيه 4 مقاعد",
   },
 ];
 
@@ -123,6 +123,7 @@ function Card({ c, qs }) {
   const collapsible = c.inside.length > COLLAPSE_AFTER + 1;
   const nameId = `rp-${c.id}-name`;
   const moreId = `rp-${c.id}-more`;
+  const seats = seatLine(c.pkg || c.id, { group: !!c.group });
   return (
     <article
       id={`rp-${c.id}`}
@@ -173,7 +174,7 @@ function Card({ c, qs }) {
       <a href={`${checkoutPath(c.slug)}?src=pricing`} className="rp-buy" data-cta={`buy_${c.slug}`}>
         اشترك في {c.name}
       </a>
-      <p className="rp-seats">{c.seats}</p>
+      {seats ? <p className="rp-seats">{seats}</p> : null}
       {c.group ? <p className="rp-start">{GROUP_START_LINE}</p> : null}
       {c.more ? (
         <a href={privateHref(c.pkg, qs)} className="rp-more" data-cta={`pricing_private_${c.id}`}>
@@ -191,6 +192,7 @@ export default function PreviewPackages() {
   useEffect(() => { setWaHref(buildWhatsAppUrl("السلام عليكم، عندي استفسار عن الباقة المناسبة لي")); }, []);
   return (
     <section id="fx-pricing" className="fx-block fx-block--pricing rp">
+      <PackagesAnchor />
       <div className="fx-block-head">
         <Giant lines={TITLES.pricing} className="fx-center-title" />
       </div>

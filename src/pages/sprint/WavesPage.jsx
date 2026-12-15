@@ -32,11 +32,11 @@ function WaveCard({ wave, seats, loaded }) {
                 {!loaded ? <span className="jw-muted">جارٍ تحميل المقاعد…</span>
                   : s ? (s.remaining > 0
                     ? <span>المقاعد المتبقية <strong><bdi>{s.remaining}</bdi></strong> من <bdi>{s.seats}</bdi></span>
-                    : <span>اكتملت المقاعد. التقديم يضعك في قائمة الانتظار.</span>)
+                    : <span>اكتملت المقاعد لهذه الدفعة.</span>)
                     : <span className="jw-muted">تعذّر عرض المقاعد الآن</span>}
               </div>
-              <a className="ja-btn ja-btn--primary jw-btn" href={toPortal(`/join?src=december_waves&wave=${wkey}&pkg=${pk.id}`)}>
-                التقديم على {pk.name}
+              <a className="ja-btn ja-btn--primary jw-btn" href="/#packages">
+                شوف الباقات
               </a>
             </div>
           );
@@ -104,9 +104,9 @@ export default function WavesPage() {
       </section>
 
       <section className="jx-cta" aria-labelledby="jw-cta-h">
-        <h2 className="jx-h2" id="jw-cta-h">تقديم الطلب</h2>
-        <p>الطلب يأخذ 5 دقائق تقريباً، وبعده نحجز لك مقعداً في القروب المناسب لمستواك ووقتك إن توفر، أو تأخذ رقمك في قائمة الانتظار.</p>
-        <a className="ja-btn ja-btn--primary ja-btn--big" href={toPortal("/join?src=december_waves")}>انضم لقائمة الانتظار</a>
+        <h2 className="jx-h2" id="jw-cta-h">ابدأ من الباقات</h2>
+        <p>اختر الباقة اللي تناسبك واشترك مباشرة، ونحجز لك مقعداً في القروب المناسب لمستواك ووقتك.</p>
+        <a className="ja-btn ja-btn--primary ja-btn--big" href="/#packages">شوف الباقات</a>
       </section>
     </SprintShell>
   );

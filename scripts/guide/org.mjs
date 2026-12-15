@@ -20,8 +20,6 @@ export const PROFILES = [
   { label: "TikTok", handle: "@fluentia_", url: "https://www.tiktok.com/@fluentia_" },
   { label: "Instagram", handle: "@fluentia__", url: "https://www.instagram.com/fluentia__" },
 ];
-/** The iOS app (found in src/pages/cinema-preview/copy.js + src/pages/invite/InvitePage.jsx). */
-export const APP_STORE_URL = "https://apps.apple.com/sa/app/fluentia-academy/id6830312311";
 /** The founder's own profile (NOT a brand account): Person sameAs only, never Organization. */
 export const FOUNDER_X_URL = "https://x.com/qxsali";
 export const ALI_ID = `${SITE}/#ali`;
@@ -81,7 +79,7 @@ export const ORG_LD = {
     "CEFR levels Pre-A1 to C1",
     "Live online English classes",
   ],
-  sameAs: [...PROFILES.map((p) => p.url), APP_STORE_URL],
+  sameAs: PROFILES.map((p) => p.url), // 2026-12-15: no App Store link (no app claim on the site)
   contactPoint: {
     "@type": "ContactPoint",
     telephone: `+${WA_NUMBER}`,

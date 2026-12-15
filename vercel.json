@@ -119,14 +119,6 @@
       "destination": "/level-test-v1.html"
     },
     {
-      "source": "/start",
-      "destination": "/start.html"
-    },
-    {
-      "source": "/apply",
-      "destination": "/apply.html"
-    },
-    {
       "source": "/start-v1",
       "destination": "/start-v1.html"
     },
@@ -153,10 +145,6 @@
     {
       "source": "/privacy",
       "destination": "/privacy.html"
-    },
-    {
-      "source": "/join",
-      "destination": "/join.html"
     },
     {
       "source": "/meeting",

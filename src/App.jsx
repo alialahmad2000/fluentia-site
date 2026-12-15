@@ -14,7 +14,7 @@ const PartnersTerms = lazy(() => import('./pages/partners/PartnersTerms'));
 const StartPage = lazy(() => import('./pages/StartPage'));
 const AdvisorChat = lazy(() => import('./pages/start/AdvisorChat'));
 const JoinPage = lazy(() => import('./pages/join/JoinPage'));
-const JoinApply = lazy(() => import('./pages/apply/JoinApply'));
+const JoinApply = lazy(() => import('./pages/apply/JoinApply.legacy'));
 const CheckoutPage = lazy(() => import('./pages/checkout/CheckoutPage'));
 const WelcomePage = lazy(() => import('./pages/checkout/WelcomePage'));
 const MeetingPayRoute = lazy(() => import('./pages/apply/MeetingPayRoute'));
@@ -97,6 +97,19 @@ const LEVEL_TEST_VERSION = "v2";
  * /apply always renders the application.
  */
 const JOIN_VERSION = "apply";
+/*
+ * WAITLIST_LIVE (2026-12-15, homepage swap phase 2): the waiting-list application is REMOVED from the site.
+ * /join, /apply and /start (all three rendered JoinApply) 301 to /#packages with the query string kept
+ * (REDIRECTS in scripts/cloudflare-routing.mjs is what answers on Cloudflare; the <Navigate> below does the same
+ * for dev/preview). The component is kept as pages/apply/JoinApply.legacy.jsx. To bring the application back:
+ * WAITLIST_LIVE = true here, delete the three `/join` `/apply` `/start` rules from REDIRECTS, re-add their PAGE_SEO
+ * entries (seo.js WAITLIST_LEGACY_SEO) and the /join line in public/sitemap.xml.
+ */
+const WAITLIST_LIVE = false;
+function WaitlistToPackages() {
+  const { search } = useLocation();
+  return <Navigate to={{ pathname: '/', search, hash: '#packages' }} replace />;
+}
 const START_VERSION = "apply";
 const APPLY_FALLBACK = <div style={{minHeight:'100vh',background:'#060914'}} />;
 
@@ -198,7 +211,7 @@ const reviews = [
 const pkgs = [
   // ═══ القسم 1: للبداية والمرونة ═══
   { id:2, slug:"asas", section:"starter", nm:"أساس", sub:"للبداية مع الكلاسات الجماعية", pr:PRICES.asas, pop:false, prem:false, seats:5, f:[
-    {t:"8 كلاسات جماعية شهرياً",sub:"ساعة - ساعتين لكل كلاس",ok:1,hl:1},{t:"وصول كامل للمنصة التعليمية",ok:1},{t:"7 طلاب كحد أقصى",ok:1},{t:"التمارين والأنشطة التفاعلية",ok:1},{t:"مجتمع طلاب داعم داخل المنصة والتطبيق",ok:1},{t:"تقييم شهري",ok:1},{t:"متابعة يومية مع المدرب",ok:0},{t:"حصص فردية",ok:0}
+    {t:"8 كلاسات جماعية شهرياً",sub:"ساعة - ساعتين لكل كلاس",ok:1,hl:1},{t:"وصول كامل للمنصة التعليمية",ok:1},{t:"7 طلاب كحد أقصى",ok:1},{t:"التمارين والأنشطة التفاعلية",ok:1},{t:"مجتمع طلاب داعم داخل المنصة",ok:1},{t:"تقييم شهري",ok:1},{t:"متابعة يومية مع المدرب",ok:0},{t:"حصص فردية",ok:0}
   ], cta:"ابدأ الآن", note:"بدون التزام · دفع شهري"},
   // ═══ القسم 2: للجدية والتمكّن ═══
   { id:3, section:"serious", nm:"طلاقة", sub:"نتائج حقيقية بتكلفة معقولة", pr:1100, pop:false, prem:false, seats:3, f:[
@@ -1292,14 +1305,14 @@ function AppRoutes(){
       <Route path="/classic" element={<Suspense fallback={VFallback}><V5Landing /></Suspense>} />
       {/* «مستشار طلاقة» — the AI admissions chat (admissions-bot edge function). The old
           form it replaced stays reachable at /start/form, linked at the bottom of the chat. */}
-      <Route path="/start" element={START_VERSION === "apply"
+      <Route path="/start" element={!WAITLIST_LIVE ? <WaitlistToPackages /> : START_VERSION === "apply"
         ? <Suspense fallback={APPLY_FALLBACK}><JoinApply seoPath="/start" /></Suspense>
         : <Suspense fallback={<div style={{minHeight:'100vh',background:'#050b16'}} />}><AdvisorChat /></Suspense>} />
       <Route path="/start-v1" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#050b16'}} />}><AdvisorChat seoPath="/start-v1" /></Suspense>} />
-      <Route path="/apply" element={<Suspense fallback={APPLY_FALLBACK}><JoinApply seoPath="/apply" /></Suspense>} />
+      <Route path="/apply" element={!WAITLIST_LIVE ? <WaitlistToPackages /> : <Suspense fallback={APPLY_FALLBACK}><JoinApply seoPath="/apply" /></Suspense>} />
       <Route path="/start/form" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#0A0A0A'}} />}><StartPage /></Suspense>} />
       {/* /join = the waiting-list application (canonical); /start (Google Ads, TikTok bio) and /apply render the same page. */}
-      <Route path="/join" element={JOIN_VERSION === "apply"
+      <Route path="/join" element={!WAITLIST_LIVE ? <WaitlistToPackages /> : JOIN_VERSION === "apply"
         ? <Suspense fallback={APPLY_FALLBACK}><JoinApply seoPath="/join" /></Suspense>
         : JOIN_VARIANT === "next"
         ? <Suspense fallback={NEXT_FALLBACK}><NextLanding campaign seoPath="/join" /></Suspense>

@@ -17,10 +17,10 @@ import { PRICES } from "../../content/prices.js";
 
 const INSIDE_ICONS = { teacher: UserRound, mentor: Compass, curriculum: PenLine, platform: LayoutGrid, followup: MessageSquareText, career: Presentation };
 
-const JOIN_LABEL = "انضم لقائمة الانتظار";
+const JOIN_LABEL = "شوف الباقات"; // was «انضم لقائمة الانتظار» (waiting list removed 2026-12-15)
 // Said wherever the packages say «انضم لقائمة الانتظار» (SEO/GEO phase 3 B): a waiting list
 // is how seats are allotted, not a sign that enrolment is closed.
-const WAITLIST_LINE = "نستقبل طلاب جدد باستمرار، والمقاعد محدودة فنرتّب الانضمام بالدور.";
+const WAITLIST_LINE = ""; // the waiting-list line was removed 2026-12-15 (empty = not rendered)
 
 // Direct-checkout slug per tier id (طلاقة has none). Campaign pages (useCta) keep their own form flow.
 const BUY_SLUG = { asas: "asas", tamayuz: "tamayuz", vip: "private", fardi: "private", fardi_intensive: "intensive", intensive: "intensive" };
@@ -268,7 +268,7 @@ export default function V1Pricing({ embedded = false, tops = true } = {}) {
         <Reveal delay={0.05}>
           <AutoRenewNote className="v1p-renew" />
           <p className="v1p-foot">
-            {cta || pay ? null : (
+            {cta || pay || !WAITLIST_LINE ? null : (
               <>
                 {WAITLIST_LINE}
                 <br />

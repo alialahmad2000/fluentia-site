@@ -92,7 +92,7 @@ Download the logo as SVG (scales without losing quality) or PNG, in two versions
 
 ## Real screenshots from the platform
 
-Screenshots of the Fluentia app and platform as a learner sees it, with no edits to the interface.
+Screenshots of the Fluentia platform as a learner sees it, with no edits to the interface.
 
 {{shots}}
 

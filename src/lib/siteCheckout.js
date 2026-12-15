@@ -12,7 +12,7 @@ export const SITE_CHECKOUT_ENDPOINT = 'https://nmjexpuycmqcxuxljier.supabase.co/
 export const CHECKOUT_PACKAGES = {
   asas: {
     kind: 'group', label: 'أساس',
-    lines: ['8 حصص جماعية مباشرة شهرياً، 7 طلاب كحد أقصى', 'مدرب سعودي يشرح بالعربي والإنجليزي', 'المنصة والتطبيق وتقرير بعد كل حصة'],
+    lines: ['8 حصص جماعية مباشرة شهرياً، 7 طلاب كحد أقصى', 'مدرب سعودي يشرح بالعربي والإنجليزي', 'المنصة (من الجوال أو الكمبيوتر) وتقرير بعد كل حصة'],
   },
   tamayuz: {
     kind: 'group', label: 'تميّز',

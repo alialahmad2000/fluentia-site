@@ -398,7 +398,7 @@ function TierCard({ tier, availability, regStatus }) {
           ? regStatus === "closed_before"
             ? "احجز للفترة القادمة"
             : regStatus === "open"
-            ? "ممتلئة — انضم لقائمة الانتظار"
+            ? "ممتلئة حالياً"
             : "احجز اهتمامك"
           : tier.ctaLabel;
         const baseProps = {
@@ -500,7 +500,7 @@ function VipCard({ tier, availability, regStatus }) {
     ? regStatus === "closed_before"
       ? "احجز للفترة القادمة"
       : regStatus === "open"
-      ? "ممتلئة — انضم لقائمة الانتظار"
+      ? "ممتلئة حالياً"
       : "احجز اهتمامك"
     : tier.ctaLabel;
 

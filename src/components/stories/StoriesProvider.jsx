@@ -361,7 +361,7 @@ export default function StoriesProvider({ stories, children, payFirst = false })
       </div>
       <div className="st-viewer-bottom">
         <button type="button" className="st-viewer-cta" onClick={onCta}>
-          {payFirst ? "اشترك الحين" : "انضم لقائمة الانتظار"}
+          {payFirst ? "اشترك الحين" : "شوف الباقات"}
         </button>
         <span className="st-viewer-note">{payFirst ? "اشتراك شهري بدون التزام طويل" : "الطلب ياخذ 5 دقائق تقريباً"}</span>
       </div>

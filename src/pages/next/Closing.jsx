@@ -4,6 +4,7 @@ import { V1WhoFor } from "../v1/V1Worth";
 import { V1FAQ, V1Footer } from "../v1/V1Closing";
 import { FINAL_CTA } from "../landing-v2/content";
 import Giant from "./Giant";
+import PackagesAnchor from "../../components/PackagesAnchor";
 import Orb from "./Orb";
 import DawnSun from "./DawnSun";
 import { CTA_LABEL, FINAL_SUB_HOME, LEVEL_TEST_LINK, PERF_LABEL, PERF_OPTIONS, STORIES_SUB, TITLES } from "./copy";
@@ -24,6 +25,7 @@ import { PRICES, fmt } from "../../content/prices.js";
 export function Pricing({ tops = true } = {}) {
   return (
     <section id="fx-pricing" className="fx-block fx-block--pricing">
+      <PackagesAnchor />
       <div className="fx-block-head">
         <Giant lines={TITLES.pricing} className="fx-center-title" />
       </div>

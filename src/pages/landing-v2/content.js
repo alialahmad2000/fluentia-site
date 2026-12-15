@@ -271,7 +271,7 @@ export const PRICING = {
         { text: "حد أقصى 7 طلاب في الكلاس", bold: false },
         { text: "المنصة التعليمية كاملة", bold: false },
         { text: "تقييم شهري + متابعة من المدرّب", bold: false },
-        { text: "مجتمع طلاب داعم داخل المنصة والتطبيق", bold: false },
+        { text: "مجتمع طلاب داعم داخل المنصة", bold: false },
       ],
     },
     {

@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import { toPortal } from "../../lib/portal";
 import { PRICING_HASH, SEE_PACKAGES, onPricingClick } from "../../lib/payFirst";
 import { HERO, TRUSTED_LOGOS } from "../landing-v2/content";
 import { track } from "./scroll";
@@ -278,10 +277,6 @@ export default function DawnHero({ logoDir = "mono-lg", logoColor = true, accent
           <a href="/level-test?src=site_home" className="dh-level">
             أو اختبر مستواك مجاناً
             <span aria-hidden="true">←</span>
-          </a>
-          {/* The waiting-list application is still open, just not the main path any more. */}
-          <a href={toPortal("/join?src=site_home_hero")} className="dh-level dh-waitlist" data-cta="hero_waitlist">
-            أو التقديم على قائمة الانتظار
           </a>
         </div>
         <div className="dh-trust dh-after">

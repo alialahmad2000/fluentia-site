@@ -98,23 +98,6 @@ export const PAGE_SEO = {
     noindex: true,
   },
 
-  // «انضم لقائمة الانتظار» — the application (pages/apply/JoinApply). /join is the
-  // canonical page and the only one in the sitemap; /start (Google Ads, TikTok bio)
-  // and /apply render the same page and point their canonical at /join.
-  "/start": {
-    title: "انضم لقائمة الانتظار",
-    description:
-      "قدّم على قائمة انتظار أكاديمية طلاقة في 5 دقائق: أسئلة قصيرة واختبار مستوى سريع، وبعدها نحجز لك مقعد في قروب يناسب مستواك ووقتك، أو تاخذ رقمك الحقيقي في القائمة. حصص إنجليزي مباشرة أونلاين مع مدربين ومدربات سعوديين.",
-    ogDescription: "أسئلة قصيرة واختبار مستوى سريع، وبعدها مقعد في قروب يناسبك أو رقمك الحقيقي في القائمة.",
-    canonical: "/join",
-  },
-  "/apply": {
-    title: "انضم لقائمة الانتظار",
-    description:
-      "قدّم على قائمة انتظار أكاديمية طلاقة في 5 دقائق: أسئلة قصيرة واختبار مستوى سريع، وبعدها نحجز لك مقعد في قروب يناسب مستواك ووقتك، أو تاخذ رقمك الحقيقي في القائمة. حصص إنجليزي مباشرة أونلاين مع مدربين ومدربات سعوديين.",
-    ogDescription: "أسئلة قصيرة واختبار مستوى سريع، وبعدها مقعد في قروب يناسبك أو رقمك الحقيقي في القائمة.",
-    canonical: "/join",
-  },
   // «مستشار طلاقة» — the AI admissions chat that was /start until 2026-12-04, frozen. noindex.
   "/start-v1": {
     title: "مستشار طلاقة (النسخة السابقة) | أكاديمية طلاقة",
@@ -179,12 +162,6 @@ export const PAGE_SEO = {
     ogTitle: "سياسة الخصوصية | أكاديمية طلاقة",
   },
 
-  "/join": {
-    title: "انضم لقائمة الانتظار",
-    description:
-      "قدّم على قائمة انتظار أكاديمية طلاقة في 5 دقائق: أسئلة قصيرة واختبار مستوى سريع، وبعدها نحجز لك مقعد في قروب يناسب مستواك ووقتك، أو تاخذ رقمك الحقيقي في القائمة. حصص إنجليزي مباشرة أونلاين مع مدربين ومدربات سعوديين.",
-    ogDescription: "أسئلة قصيرة واختبار مستوى سريع، وبعدها مقعد في قروب يناسبك أو رقمك الحقيقي في القائمة.",
-  },
   // 2026-12-06: the private lane's initial meeting explained (MeetingExplainer). No booking on the page.
   "/meeting": {
     title: "اللقاء المبدئي للتدريب الفردي",
@@ -384,6 +361,39 @@ export const PAGE_SEO = {
     description:
       "قدّم شكوى أو اقتراح لأكاديمية طلاقة عبر واتساب أو البريد. تأكيد الاستلام خلال يوم عمل، والمعالجة خلال 5 أيام عمل، مع حق التصعيد لوزارة التجارة عبر «بلاغ تجاري» أو 1900.",
     ogTitle: "سياسة الشكاوى والمقترحات | أكاديمية طلاقة",
+  },
+};
+
+/**
+ * 2026-12-15 (homepage swap, phase 2): the waiting-list application was removed from the site. /join, /apply and
+ * /start now 301 to /#packages, so their SEO entries are parked here (not in PAGE_SEO, so nothing prerenders them
+ * and they are not in the sitemap). To bring the application back, spread this object back into PAGE_SEO
+ * (see WAITLIST_LIVE in src/App.jsx).
+ */
+export const WAITLIST_LEGACY_SEO = {
+  // «انضم لقائمة الانتظار» — the application (pages/apply/JoinApply). /join is the
+  // canonical page and the only one in the sitemap; /start (Google Ads, TikTok bio)
+  // and /apply render the same page and point their canonical at /join.
+  "/start": {
+    title: "انضم لقائمة الانتظار",
+    description:
+      "قدّم على قائمة انتظار أكاديمية طلاقة في 5 دقائق: أسئلة قصيرة واختبار مستوى سريع، وبعدها نحجز لك مقعد في قروب يناسب مستواك ووقتك، أو تاخذ رقمك الحقيقي في القائمة. حصص إنجليزي مباشرة أونلاين مع مدربين ومدربات سعوديين.",
+    ogDescription: "أسئلة قصيرة واختبار مستوى سريع، وبعدها مقعد في قروب يناسبك أو رقمك الحقيقي في القائمة.",
+    canonical: "/join",
+  },
+  "/apply": {
+    title: "انضم لقائمة الانتظار",
+    description:
+      "قدّم على قائمة انتظار أكاديمية طلاقة في 5 دقائق: أسئلة قصيرة واختبار مستوى سريع، وبعدها نحجز لك مقعد في قروب يناسب مستواك ووقتك، أو تاخذ رقمك الحقيقي في القائمة. حصص إنجليزي مباشرة أونلاين مع مدربين ومدربات سعوديين.",
+    ogDescription: "أسئلة قصيرة واختبار مستوى سريع، وبعدها مقعد في قروب يناسبك أو رقمك الحقيقي في القائمة.",
+    canonical: "/join",
+  },
+
+  "/join": {
+    title: "انضم لقائمة الانتظار",
+    description:
+      "قدّم على قائمة انتظار أكاديمية طلاقة في 5 دقائق: أسئلة قصيرة واختبار مستوى سريع، وبعدها نحجز لك مقعد في قروب يناسب مستواك ووقتك، أو تاخذ رقمك الحقيقي في القائمة. حصص إنجليزي مباشرة أونلاين مع مدربين ومدربات سعوديين.",
+    ogDescription: "أسئلة قصيرة واختبار مستوى سريع، وبعدها مقعد في قروب يناسبك أو رقمك الحقيقي في القائمة.",
   },
 };
 

@@ -60,7 +60,7 @@ All prices are monthly, in Saudi riyals (SAR). There are four packages, all with
 
 | Package | Monthly price | What is included |
 |---|---|---|
-| Asas (أساس) | SAR {{price:asas}} | 8 group classes a month (max 7 students), full platform, monthly assessment and trainer follow-up, a supportive student community inside the Fluentia platform and app |
+| Asas (أساس) | SAR {{price:asas}} | 8 group classes a month (max 7 students), full platform, monthly assessment and trainer follow-up, a supportive student community inside the Fluentia platform |
 | Tamayuz (تميّز), the package the academy recommends | SAR {{price:tamayuz}} | everything in Asas, plus 4 private classes a month (one a week), intensive daily follow-up, weekly assessment and a personal development plan, exclusive question bank, full lesson library, recorded content |
 | Private training (التدريب الفردي) | SAR {{price:fardi}} (fixed) | 2 private classes a week plus 1 practice session a week with the academic mentor (lighter mentor involvement than the intensive); custom curriculum; direct daily follow-up with unlimited writing and pronunciation correction; job-interview, presentation and public-speaking training; priority replies |
 | Intensive private training (التدريب الفردي المكثّف) | SAR {{price:fardi_intensive}} | 12 private classes a month (3 a week) with a dedicated teacher, plus 8 practice sessions a month (2 a week) with an academic mentor, i.e. 5 meetings a week; extended diagnostic session; curriculum designed for the learner's field; full platform; everything in Private training |
@@ -89,7 +89,7 @@ Full text (Arabic with an English version): [Subscription, Cancellation & Refund
 2. **Group packages (Asas and Tamayuz):** you pay when you subscribe, with no meeting. After payment you complete your details and our team places you in a group that fits your level and schedule.
 3. **Private packages (Private training and Intensive):** you can subscribe directly, or start with an initial meeting with Dr. Ali Alahmad, founder of Fluentia Academy. The fee is SAR 53 and is deducted from the first month: after requesting the meeting you receive its link, pay by card (mada, Visa, Mastercard), Apple Pay or bank transfer, then receive the meeting time. The meeting lasts 15 to 20 minutes on Google Meet ([how the meeting works](/meeting), Arabic).
 4. **Monthly payment, first classes and platform access.** The subscription is monthly and paid in advance; the subscription month starts on the payment date or on the agreed start date. The platform is open from day one, and the academy's trainers are Saudi, men and women. The free [placement test](/level-test) is optional.
-5. **Follow-up and progress.** Follow-up, communication and the student community all happen inside the Fluentia platform and app; assessments are monthly in Asas and weekly in Tamayuz.
+5. **Follow-up and progress.** Follow-up, communication and the student community all happen inside the Fluentia platform; assessments are monthly in Asas and weekly in Tamayuz.
 
 The academy expects 3 to 5 hours a week of learner time (in and outside class), and at least 3 months to see a real difference.
 
@@ -102,7 +102,7 @@ The academy expects 3 to 5 hours a week of learner time (in and outside class), 
 | Reading texts | 144 |
 | Words | 12,000+ |
 
-Tools include instant AI assessment of pronunciation and writing; spaced repetition for vocabulary; Fluentia Library (original graded novels, with a translation for any sentence and chapter audio); Fluentia Podcast (episodes with word-by-word synced text and a translation under each sentence, plus VOA Learning English, 6 Minute English and others); Scenes (short clips from real films and series with line-by-line synced Arabic subtitles); a daily plan, shadowing with a match score, and the recording of each live class inside its unit. Apps: iPhone ([App Store](https://apps.apple.com/sa/app/fluentia-academy/id6830312311)), Mac ([fluentia.academy/mac](/mac/)) and the web (app.fluentia.academy).
+Tools include instant AI assessment of pronunciation and writing; spaced repetition for vocabulary; Fluentia Library (original graded novels, with a translation for any sentence and chapter audio); Fluentia Podcast (episodes with word-by-word synced text and a translation under each sentence, plus VOA Learning English, 6 Minute English and others); Scenes (short clips from real films and series with line-by-line synced Arabic subtitles); a daily plan, shadowing with a match score, and the recording of each live class inside its unit. The platform works from phone and computer on the web (app.fluentia.academy).
 
 ## What can you try for free?
 

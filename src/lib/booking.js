@@ -1,6 +1,5 @@
 /**
- * Where every «انضم لقائمة الانتظار» call to action goes: the waiting-list
- * application at `/join`. One destination for the whole public site — there is
+ * Where every primary call to action goes (it used to be the waiting-list application at `/join`). One destination for the whole public site — there is
  * no `/start` chat and no lead modal behind a plain CTA any more, so these are
  * ordinary links that work with or without JavaScript (middle-click, new tab,
  * a crawler).
@@ -14,14 +13,17 @@
  * `[data-open-form]`; that listener keeps working for it, and `isModifiedClick`
  * below lets a new-tab click through.
  */
-import { toPortal } from "./portal";
+/*
+ * 2026-12-15 (homepage swap phase 2): the waiting list is gone from the site. The helpers below keep their names
+ * (many frozen/preview pages import them) but every call to action now points at the packages: `/#packages`
+ * (the anchor in components/PackagesAnchor.jsx). The old destination was the application at `/join`
+ * (toPortal("/join?src=...")); /join itself now 301s to /#packages.
+ */
+export const BOOKING_PATH = "/";
+export const HOME_BOOKING = "/#packages";
 
-export const BOOKING_PATH = "/join";
-/** A general «انضم لقائمة الانتظار» on the site. */
-export const HOME_BOOKING = toPortal(`${BOOKING_PATH}?src=site_home`);
-
-export function bookingHref(tier) {
-  return tier ? toPortal(`${BOOKING_PATH}?src=site_pricing&pkg=${encodeURIComponent(tier)}`) : HOME_BOOKING;
+export function bookingHref() {
+  return HOME_BOOKING;
 }
 
 /**

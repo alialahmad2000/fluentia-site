@@ -297,12 +297,12 @@ export const PACKAGES = {
 /** 10 · the app. */
 export const APP = {
   kicker: "10",
-  label: "التطبيق",
+  label: "المنصّة",
   title: "المنصّة في جيبك.",
-  body: "تطبيق طلاقة على الآيفون: خطة يومك، والحصص، والتمارين، والتنبيهات، في مكان واحد. وعلى الويب من أي جهاز.",
-  badge: "حمّله من App Store",
-  url: "https://apps.apple.com/sa/app/fluentia-academy/id6830312311",
-  shotAlt: "شاشة «خطة اليوم» في تطبيق طلاقة",
+  body: "منصّة طلاقة: خطة يومك، والحصص، والتمارين، والتنبيهات، في مكان واحد. تشتغل من الجوال والكمبيوتر.",
+  badge: "ادخل المنصّة",
+  url: "https://app.fluentia.academy",
+  shotAlt: "شاشة «خطة اليوم» في منصّة طلاقة",
 };
 
 /**
@@ -325,7 +325,7 @@ export const FAQ = {
     },
     {
       q: "أقدر أتعلّم من الجوال؟",
-      a: "إيه. المنصّة تشتغل على الويب من أي جهاز، وفيه تطبيق طلاقة على الآيفون.",
+      a: "إيه. المنصّة تشتغل من الجوال والكمبيوتر، على الويب من أي جهاز.",
     },
   ],
 };
@@ -357,7 +357,6 @@ export const FOOTER_V2 = {
       links: [
         { href: "/start?src=site_home", label: "ابدأ الآن" },
         { href: "/level-test", label: "اختبار المستوى المجاني" },
-        { href: "https://apps.apple.com/sa/app/fluentia-academy/id6830312311", label: "تطبيق الآيفون", ext: true },
       ],
     },
     {

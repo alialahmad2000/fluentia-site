@@ -29,7 +29,7 @@ lang: ar
 | المؤسس | د. علي الأحمد، مؤسس أكاديمية طلاقة |
 | المقر | حي المبعوث، المدينة المنورة، المملكة العربية السعودية |
 | الموقع | fluentia.academy، ومنصّة الطلاب app.fluentia.academy |
-| التطبيقات | تطبيق الآيفون على App Store، وتطبيق للماك، والمنصّة تعمل على الويب من أي جهاز |
+| الأجهزة | المنصّة تشتغل من الجوال والكمبيوتر، على الويب من أي جهاز |
 | التواصل | واتساب +966 55 866 9974، والبريد hi@fluentia.academy |
 
 ## ماذا تقدّم أكاديمية طلاقة؟
@@ -83,7 +83,7 @@ lang: ar
 - **«Fluentia English Academy» على منصّة Skool:** مجتمع آخر، وليس تابعاً لنا.
 - **تطبيقات تحمل اسم «Talaqa»:** جهات أخرى، وليست تابعة لنا.
 
-موقعنا الوحيد fluentia.academy، ومنصّة طلابنا app.fluentia.academy، وحساباتنا الرسمية: [TikTok](https://www.tiktok.com/@fluentia_) و[Instagram](https://www.instagram.com/fluentia__) و[تطبيق الآيفون](https://apps.apple.com/sa/app/fluentia-academy/id6830312311).
+موقعنا الوحيد fluentia.academy، ومنصّة طلابنا app.fluentia.academy، وحساباتنا الرسمية: [TikTok](https://www.tiktok.com/@fluentia_) و[Instagram](https://www.instagram.com/fluentia__).
 
 ## مصادر للتحقق
 

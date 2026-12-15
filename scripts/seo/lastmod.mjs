@@ -28,7 +28,7 @@ const gitDate = (paths) => {
 
 const map = {
   "/": ["index.html", "src/pages/landing-preview", "src/pages/next"],
-  "/join": ["src/pages/apply/JoinApply.jsx", "src/content/paidMeeting.js"],
+  "/join": ["src/pages/apply/JoinApply.legacy.jsx", "src/content/paidMeeting.js"],
   "/private": ["src/pages/private"],
   "/meeting": ["src/pages/meeting", "src/content/paidMeeting.js"],
   "/stories": ["src/pages/stories"],
