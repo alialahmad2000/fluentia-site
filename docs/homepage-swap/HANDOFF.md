@@ -19,7 +19,7 @@ Background: `docs/light-preview/REPORT.md`, `~/Downloads/FLUENTIA-LIGHT-PREVIEW-
 | 3 | Swap: light page at `/`, dark → legacy + `/home-dark` (noindex, untracked), aliases/redirects, SEO + JSON-LD, tracking back on (same event names/params) | DONE (2026-12-15) |
 | 4 | Hero headline A/B test (a/b 50/50, sticky, ?h= force, pre-paint, hero_variant on GA4 + TikTok events) + Ali's Phase-3 decisions | DONE (2026-12-15) |
 | 5 | Verify local then production (all Phase-4 checks of the spec) | DONE (2026-12-15) |
-| 6 | REPORT.md (incl. rollback, GA4 how-to, seat numbers how-to), final prod re-check | TODO |
+| 6 | REPORT.md (incl. rollback, GA4 how-to, seat numbers how-to), final prod re-check | DONE (2026-12-15) |
 
 ## Notes / decisions
 - 2026-12-15 09:25: origin/main head 9c66a57 (00:27) — no other run in flight. Mac load avg ~23 at start: Lighthouse numbers are noisy under load; check `uptime` before measuring, wait if load > ~8, record the load next to each run.
@@ -118,3 +118,7 @@ Full table: `docs/homepage-swap/VERIFY-FINAL.md`, raw outputs and scripts in `do
 - **Final numbers (production)**: early tap 10/10 GA4 and 10/10 TikTok, hero_variant 10/10, on 13 navigating/hash CTA ids; WhatsApp 10/10. Lighthouse mobile `/` median perf 97 / a11y 100 / LCP 2.20 s / CLS 0; `/?h=b` 97 / 100 / 2.14 s / 0 (load < 8). axe 0 serious/critical. 96-page sweep: zero forbidden phrases (privacy/terms app text = known exception). JSON-LD 10 blocks valid, FAQ 7=7. `/home-dark` noindex, zero tracking requests. Zero console errors. Redirects keep queries.
 - **Open items**: PSI API still 429 (no Google-side number). `platform_subscribe` / `student_budget` CTAs are not in the prerendered markup so were not exercised individually. Lighthouse is treated as a bot by the A/B script.
 - **For Phase 6**: write REPORT.md (rollback = `HOMEPAGE_VERSION = "dawn"` in App.jsx; GA4 how-to in AB-TEST.md; seats in `src/content/seats.js`), final prod re-check.
+
+
+### Phase 6 - Report: DONE (2026-12-15)
+`docs/homepage-swap/REPORT.md` written (routes, SEO, tracking, perf, A/B + GA4 how-to, seats, removed mentions, decisions, exceptions, open items, rollback + commit list, final prod re-check: `/` 200 no noindex, `/home-dark` noindex, `/preview-light?h=b&utm_source=tiktok` 301 keeps query, A/B inline script and data-hv in live HTML). Docs only. Blockers: none.
