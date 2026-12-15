@@ -39,6 +39,7 @@ const HomePreviewB = lazy(() => import('./pages/landing-preview/b/PreviewB'));
 const HomePreviewC = lazy(() => import('./pages/landing-preview/c/PreviewC'));
 const NextLanding = lazy(() => import('./pages/next/NextLanding'));
 const PreviewLight = lazy(() => import('./pages/preview-light/PreviewLight'));
+const HomeDark = lazy(() => import('./pages/next/HomeDark.legacy'));
 const AscentLanding = lazy(() => import('./pages/ascent/AscentLanding'));
 const JourneyLanding = lazy(() => import('./pages/journey/JourneyLanding'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
@@ -77,10 +78,14 @@ const HOME_VARIANT = "next";
  * HOMEPAGE_VERSION (2026-11-14): "dawn" = the «الفجر» colour system + first screen.
  * Rollback is this one line: set "v1" and push. The page as it was before stays
  * at /home-v1 (noindex, not in the sitemap) either way.
+ * HOMEPAGE_VERSION (2026-12-15, homepage swap phase 3): "light" = the approved LIGHT homepage (pages/preview-light/PreviewLight,
+ * the former /preview-light) now lives at `/`. ROLLBACK = ONE LINE: set HOMEPAGE_VERSION = "dawn" and push; `/` renders the dark
+ * «الفجر» page again. That page is also always reachable at /home-dark (noindex, nofollow, untracked, unlinked). The light page
+ * is a wrapper over the same NextLanding, so nothing else has to move.
  * "cinema" (prepared 2026-11-24, NOT live): `/` renders the Higgsfield page that is
  * reviewed at /preview — docs/higgsfield-rebuild/SWAP.md. /join never changes.
  */
-const HOMEPAGE_VERSION = "dawn";
+const HOMEPAGE_VERSION = "light";
 const JOIN_VARIANT = "next";
 /*
  * LEVEL_TEST_VERSION (2026-11-14): "v2" = the multistage level test with the
@@ -1270,8 +1275,10 @@ function AppRoutes(){
     // Fire TikTok ViewContent on initial page load (upper-funnel signal).
     // No PII at this stage — goes through the helper so all ttq.track
     // calls in src/ live in src/lib/tiktokPixel.js.
-    // Not on the homepage previews (/preview*): PageView only there.
-    if (/^\/preview(\/|$)/.test(window.location.pathname)) return;
+    // Not on the homepage previews (/preview*) nor the private dark homepage (/home-dark): PageView only there
+    // (index.html's own guard silences /home-dark too). `/` and everything else fires. Phase 3: the old pattern
+    // did not match /preview-light, so the light preview relied on the guard alone.
+    if (/^\/(preview|home-dark)(\/|$)/.test(window.location.pathname)) return;
     fireTikTokViewContent();
   }, []); // empty dependency array = fire once on mount
 
@@ -1294,14 +1301,19 @@ function AppRoutes(){
           homepage it replaced stays at /classic (noindex) for rollback. */}
       <Route path="/" element={HOMEPAGE_VERSION === "cinema"
         ? <Suspense fallback={<div style={{minHeight:'100vh',background:'#060e1c'}} />}><CinemaPreview seoPath="/" /></Suspense>
+        : HOMEPAGE_VERSION === "light"
+        ? <Suspense fallback={<div style={{ minHeight: '100vh', background: '#FAF8F4' }} />}><PreviewLight /></Suspense>
         : HOME_VARIANT === "next"
         ? <Suspense fallback={NEXT_FALLBACK}><NextLanding seoPath="/" dawn={HOMEPAGE_VERSION === "dawn"} /></Suspense>
         : <Suspense fallback={VFallback}><V5Landing /></Suspense>} />
       {/* The homepage as it was before «الفجر» (2026-11-14), frozen for comparison and rollback. */}
       <Route path="/home-v1" element={<Suspense fallback={NEXT_FALLBACK}><NextLanding seoPath="/home-v1" /></Suspense>} />
-      {/* Private LIGHT preview of today's homepage: same component and copy, light skin (noindex, unlinked,
-          client-only, not in the sitemap; tracking suppressed by the /preview-light guard in index.html). */}
-      <Route path="/preview-light" element={<Suspense fallback={<div style={{ minHeight: '100vh', background: '#FAF8F4' }} />}><PreviewLight /></Suspense>} />
+      {/* The dark «الفجر» homepage as it was until 2026-12-15 (homepage swap phase 3): rollback target, noindex + nofollow
+          (meta via PAGE_SEO, X-Robots-Tag in public/_headers), unlinked, not in the sitemap, tracking suppressed
+          (the /home-dark guard in index.html). */}
+      <Route path="/home-dark" element={<Suspense fallback={NEXT_FALLBACK}><HomeDark /></Suspense>} />
+      {/* /preview-light became / (301 at the edge with the query string kept, scripts/cloudflare-routing.mjs; this covers dev). */}
+      <Route path="/preview-light" element={<NextToHome />} />
       <Route path="/classic" element={<Suspense fallback={VFallback}><V5Landing /></Suspense>} />
       {/* «مستشار طلاقة» — the AI admissions chat (admissions-bot edge function). The old
           form it replaced stays reachable at /start/form, linked at the bottom of the chat. */}

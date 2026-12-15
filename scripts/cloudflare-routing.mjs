@@ -80,8 +80,8 @@ export const CLIENT_ONLY_ROUTES = [
   // Homepage visual-direction previews (/preview, /preview/a|b|c): client-rendered,
   // noindex (meta + the X-Robots-Tag in public/_headers), never in the sitemap.
   ...HOME_PREVIEW_ROUTES,
-  // /preview-light (the private LIGHT skin of the homepage) is NOT here: since LP4 it is
-  // prerendered via PAGE_SEO (noindex) so its LCP matches `/`.
+  // /home-dark (the previous dark homepage, rollback target) is NOT here: it is prerendered via PAGE_SEO (noindex,
+  // nofollow) so it paints like the original. /preview-light is a 301 to `/` (REDIRECTS).
 ];
 
 /**
@@ -98,6 +98,9 @@ export const REDIRECTS = [
   // The cinematic landing previewed at /next IS the homepage since 2026-09-27.
   // One canonical URL; Pages carries the query string across the redirect.
   { from: "/next", to: "/", status: 301 },
+  // 2026-12-15 (homepage swap phase 3): the approved light preview IS the homepage now. Pages carries the query string
+  // (UTMs, ?h=b, ttclid) across the 301.
+  { from: "/preview-light", to: "/", status: 301 },
   // Short, searchable URLs for the two exam guides (Google Trends SA: «ستيب» and
   // «ايلتس» are typed far more than the guide slugs). Both used to 404.
   { from: "/step", to: "/guide/step", status: 301 },

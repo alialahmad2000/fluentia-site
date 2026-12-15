@@ -167,8 +167,8 @@
       "destination": "/preview.html"
     },
     {
-      "source": "/preview-light",
-      "destination": "/preview-light.html"
+      "source": "/home-dark",
+      "destination": "/home-dark.html"
     },
     {
       "source": "/careers",

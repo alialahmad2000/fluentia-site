@@ -198,13 +198,12 @@ export const PAGE_SEO = {
     noindex: true,
   },
 
-  // Private LIGHT skin of today's homepage (src/pages/preview-light/), for Ali's review.
-  // Prerendered like `/` so its hero paints from the HTML (LCP parity with `/`); noindex,
-  // never in the sitemap, robots.txt or llms.txt. Same description as `/`: it is the same page.
-  "/preview-light": {
-    title: "معاينة الصفحة الرئيسية الفاتحة | أكاديمية طلاقة",
-    description:
-      `دورات إنجليزي أونلاين للكبار في السعودية مع مدربين ومدربات سعوديين: مجموعات صغيرة (7 طلاب) أو حصص فردية ومتابعة يومية. الحصص المباشرة من ${PRICES.asas} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً.`,
+  // The dark «الفجر» homepage (src/pages/next/HomeDark.legacy.jsx), the rollback target since the light page became `/`
+  // (2026-12-15). Prerendered so it paints like the original; noindex, nofollow, unlinked, never in the sitemap.
+  // (/preview-light now 301s to `/`; its entry was removed with the swap.)
+  "/home-dark": {
+    title: "الصفحة الرئيسية الداكنة | أكاديمية طلاقة",
+    description: "النسخة الداكنة السابقة من الصفحة الرئيسية لأكاديمية طلاقة، محفوظة للرجوع إليها.",
     noindex: true,
   },
 

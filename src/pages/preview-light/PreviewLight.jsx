@@ -6,12 +6,13 @@ import SECTIONS_CSS from "./sections.css?inline";
 import { useLightA11y } from "./a11y";
 import PreviewPackages from "./sections/PreviewPackages";
 import { previewBody } from "./sections/PreviewBody";
-import { HOME_FAQ } from "../next/JoinHome";
+import { LIGHT_FAQ } from "../../content/homeFaq.js";
 import { WHO_FOR } from "../landing-v2/content";
-import { MEETING_FEE_SAR } from "../../content/paidMeeting";
 
 /**
- * /preview-light — a private LIGHT skin of today's homepage, for Ali to review.
+ * THE HOMEPAGE (since 2026-12-15, homepage swap phase 3; was the private /preview-light, which now 301s to `/`).
+ * Kept at this path so the git history of the approved page stays attached. The previous dark page: ./../next/HomeDark.legacy.jsx.
+ * (The note below describes the preview era: the noindex/tracking-guard lines no longer apply to `/`.)
  *
  * Same component, same copy, same order as `/` (NextLanding dawn): only the
  * colours change. The root gets `.theme-light` and two stylesheets injected
@@ -72,29 +73,8 @@ const GET_ITEMS = [
   { k: "متابعة مستمرة", t: "مدرّب يتابعك بين الحصص، مو بس وقت الحصة." },
 ];
 
-/* FAQ (round 2, §5): the initial meeting is optional. The other answers stay as they are (R3 renames the packages). */
-const FAQ_ITEMS = HOME_FAQ.flatMap((it) => {
-  const one = (x) => [x];
-  if (it.q === "كيف أشترك؟") {
-    return [
-      { ...it, a: "تختار باقتك من الباقات فوق وتضغط زر الاشتراك، وتدفع بمدى أو Apple Pay أو فيزا وماستركارد. بعد الدفع تكمّل بياناتك ويتواصل معك فريقنا عشان نحدد مستواك ونرتب أول حصة." },
-      { q: "كم مدة الحصة؟", a: "الحصة من ساعة إلى ساعتين، حسب الباقة ومستواك." },
-    ];
-  }
-  if (it.q === "متى أبدأ بعد الاشتراك؟") {
-    return one({ ...it, a: "القروب عندنا صغير: 7 طلاب كحد أقصى، ومدرّب يعرف كل واحد فيهم، فالمجموعة تبدأ عادةً خلال أسبوع أو أسبوعين (أساس وتميّز). والفردي العادي والفردي المكثّف نرتّب معك موعد أول حصة حسب جدولك." });
-  }
-  if (it.q === "وش اللقاء المبدئي للتدريب الفردي؟") {
-    return one({
-      ...it,
-      a: `لقاء اختياري أونلاين من 15 إلى 20 دقيقة مع د. علي على Google Meet: يسمع إنجليزيك، ويفهم هدفك ووقتك، ويقترح عليك الخطة. تقدر تشترك في التدريب الفردي مباشرة بدون لقاء. وإذا حبيت تبدأ به، رسوم حجز اللقاء ${MEETING_FEE_SAR} ريال بالبطاقة (مدى أو Apple Pay أو فيزا وماستركارد) أو بتحويل بنكي، وتُخصم من أول شهر عند اشتراكك. ووقت اللقاء نحدده نحن حسب الأوقات اللي تكتبها، ويوصلك على الإيميل والواتساب.`,
-    });
-  }
-  if (it.q === "وش الفرق بين القروب والتدريب الفردي؟") {
-    return { ...it, a: it.a.replace("القروب:", "القروب (أساس وتميّز):").replace("الفردي: حصص", "الفردي (الفردي العادي والفردي المكثّف): حصص").replace("ويبدأ بلقاء مبدئي قصير مع د. علي يحدد الخطة.", "وتقدر تشترك مباشرة، أو تبدأ بلقاء مبدئي اختياري مع د. علي قبل الاشتراك.") };
-  }
-  return it;
-});
+/* FAQ (round 2, §5): the seven approved questions live in src/content/homeFaq.js (also the source of the FAQPage JSON-LD). */
+const FAQ_ITEMS = LIGHT_FAQ;
 
 /* «هل طلاقة مناسبة لك؟» (spec §10): shorter */
 const FIT_DATA = {
@@ -123,8 +103,8 @@ export default function PreviewLight() {
           the parser only reaches it late. Preloading it from the very top of #root starts the fetch
           with the first bytes. Same avif candidates + sizes as the <picture> in DawnHero. */}
       <link rel="preload" as="image" type="image/avif" imageSrcSet="/home/dawn/plan-400.avif 400w, /home/dawn/plan-600.avif 600w" imageSizes="(min-width: 1024px) 272px, 196px" fetchPriority="high" />
-      {/* seoPath's PAGE_SEO entry (noindex, own title) is emitted by NextLanding's <Seo>. */}
-      <NextLanding seoPath="/preview-light" dawn themeClass={v.className} themeCss={LIGHT_CSS} heroProps={heroProps} marqueeLogos={MARQUEE_LOGOS} pricingSlot={<PreviewPackages />} getItems={GET_ITEMS} faqItems={FAQ_ITEMS} fitData={FIT_DATA} finalSub={FINAL_SUB}
+      {/* seoPath "/" -> PAGE_SEO["/"] (indexable, canonical https://fluentia.academy/) is emitted by NextLanding's <Seo>. */}
+      <NextLanding seoPath="/" dawn themeClass={v.className} themeCss={LIGHT_CSS} heroProps={heroProps} marqueeLogos={MARQUEE_LOGOS} pricingSlot={<PreviewPackages />} getItems={GET_ITEMS} faqItems={FAQ_ITEMS} fitData={FIT_DATA} finalSub={FINAL_SUB}
         bodySlot={({ tier }) => previewBody({ tier, logos: MARQUEE_LOGOS, getItems: GET_ITEMS })} />
     </>
   );
