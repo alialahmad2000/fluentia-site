@@ -186,8 +186,10 @@
       })();
       gtag('js', new Date());
       // hero A/B test: event-scoped default parameter (every event incl. the page_view below) + user property
-      if (window.__heroVariant) { gtag('set', { hero_variant: window.__heroVariant }); gtag('set', 'user_properties', { hero_variant: window.__heroVariant }); }
-      gtag('config', 'G-19G2SJ1WYL');
+      // (a config field is the default event parameter of every later event to this property, page_view included)
+      var __hv = window.__heroVariant;
+      if (__hv) gtag('set', 'user_properties', { hero_variant: __hv });
+      if (__hv) gtag('config', 'G-19G2SJ1WYL', { hero_variant: __hv }); else gtag('config', 'G-19G2SJ1WYL');
       gtag('config', 'AW-9314838750');
       // Only the Google tag (gtag ~350 KB) waits until after the page's load event AND the
       // visitor first touches, scrolls or types, or 5 s after load at the latest (7 s on the

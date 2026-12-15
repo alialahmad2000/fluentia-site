@@ -8,6 +8,7 @@ import CookieBanner from './components/CookieBanner';
 import BuyButton from './pages/checkout/BuyButton';
 
 import { getSource } from './utils/tracking';
+import { experimentParams } from './lib/experiment';
 const PartnersLanding = lazy(() => import('./pages/partners/PartnersLanding'));
 const PartnersSubmitted = lazy(() => import('./pages/partners/PartnersSubmitted'));
 const PartnersTerms = lazy(() => import('./pages/partners/PartnersTerms'));
@@ -1267,6 +1268,7 @@ function AppRoutes(){
     if (window.gtag) {
       window.gtag('config', 'G-19G2SJ1WYL', {
         page_path: location.pathname,
+        ...experimentParams(),
       });
     }
   }, [location]);
