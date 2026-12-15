@@ -84,6 +84,33 @@
       }
     </style>
 
+    <!-- Hero headline A/B test (docs/homepage-swap/AB-TEST.md). Decides the variant before first paint and sets
+         <html data-hero="a|b">; the hero ships BOTH headlines and CSS shows one, so nothing flickers or shifts and
+         no-JS visitors, crawlers and the prerendered HTML show A. The value below is HERO_TEST from
+         src/content/heroTest.js (vite plugin). New visitors are only assigned on `/`; other pages just read the stored one. -->
+    <style>
+      html:not([data-hero="b"]) [data-hv="b"], html[data-hero="b"] [data-hv="a"] { display: none !important; }
+    </style>
+    <script>
+      (function (w, d) {
+        var T = "__HERO_TEST__", K = "flu_hero_variant", v = null, ok = /^[ab]$/;
+        try {
+          var bot = /bot|crawl|spider|slurp|lighthouse|pagespeed|facebookexternalhit|whatsapp|telegram|twitterbot|linkedin|pinterest|applebot|bingpreview|google-inspectiontool|googleother|duckduck|yandex|baidu|ahrefs|semrush|mj12|petalbot/i.test(navigator.userAgent || "");
+          var home = location.pathname === "/" || location.pathname === "/index.html";
+          var q = /[?&]h=([ab])(?:&|$)/i.exec(location.search), f = q ? q[1].toLowerCase() : null, s = null;
+          try { s = w.localStorage.getItem(K); } catch (e) {}
+          if (!ok.test(s)) s = null;
+          if (ok.test(T)) v = T;
+          else if (f && home) v = f;
+          else if (s) v = s;
+          else if (home) v = bot ? "a" : (Math.random() < 0.5 ? "a" : "b");
+          if (v && home && !bot && !ok.test(T) && v !== s) { try { w.localStorage.setItem(K, v); } catch (e) {} }
+        } catch (e) {}
+        w.__heroVariant = v;
+        if (v) d.documentElement.setAttribute("data-hero", v);
+      })(window, document);
+    </script>
+
     <!-- /home-dark (the previous dark homepage, rollback target; since 2026-12-15 `/` is the light page and
          /preview-light is a 301): every tracking call below stays wired, but nothing leaves the browser. gtag's dataLayer, ttq and
          oaiq become console loggers ("[preview] would fire: …") and __afterLoad / __atLoad never
@@ -158,6 +185,8 @@
         gtag('set', 'url_passthrough', true);
       })();
       gtag('js', new Date());
+      // hero A/B test: event-scoped default parameter (every event incl. the page_view below) + user property
+      if (window.__heroVariant) { gtag('set', { hero_variant: window.__heroVariant }); gtag('set', 'user_properties', { hero_variant: window.__heroVariant }); }
       gtag('config', 'G-19G2SJ1WYL');
       gtag('config', 'AW-9314838750');
       // Only the Google tag (gtag ~350 KB) waits until after the page's load event AND the

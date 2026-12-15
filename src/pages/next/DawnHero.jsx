@@ -181,10 +181,21 @@ function PreviewHeroView({ copy, heroRef, sceneRef, logoDir, logoColor }) {
       </div>
       <div className="dh-copy">
         <p className="dh-eyebrow">{copy.eyebrow}</p>
-        <h1 className="dh-title">
+        {/* Headline A/B test: both headlines are in the markup, CSS (index.html, html[data-hero]) shows one, so the
+            variant is right from the prerendered HTML and hydration has nothing to reconcile. Variant A is the
+            <h1> (what crawlers and no-JS visitors get); B is a level-1 heading role while it is the visible one. */}
+        <h1 className="dh-title" data-hv="a">
           <span className="dh-l"><span className="dh-l-in"><Line2 text={copy.h1} accentWord={copy.key} /></span></span>
         </h1>
-        {copy.line ? <p className="dh-line dh-after">{copy.line}</p> : null}
+        {copy.line ? <p className="dh-line dh-after" data-hv="a">{copy.line}</p> : null}
+        {copy.alt ? (
+          <>
+            <p className="dh-title" role="heading" aria-level={1} data-hv="b">
+              <span className="dh-l"><span className="dh-l-in"><Line2 text={copy.alt.h1} accentWord={copy.alt.key} /></span></span>
+            </p>
+            {copy.alt.line ? <p className="dh-line dh-after" data-hv="b">{copy.alt.line}</p> : null}
+          </>
+        ) : null}
         <p className="dh-sub dh-after">{copy.sub}</p>
         <div className="dh-actions dh-after">
           <a href={PRICING_HASH} onClick={onPricingClick} data-cta="hero_see_packages" className="fx-btn fx-btn--primary dh-cta">

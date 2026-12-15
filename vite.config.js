@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath } from 'node:url'
+import { HERO_TEST } from './src/content/heroTest.js'
 
 const root = (p) => fileURLToPath(new URL(p, import.meta.url))
 
@@ -23,8 +24,16 @@ function tourEntryInDev() {
   }
 }
 
+// index.html carries the hero A/B decision script; the HERO_TEST switch (src/content/heroTest.js) is written into it here.
+function heroTestInHtml() {
+  return {
+    name: 'hero-test-in-html',
+    transformIndexHtml: (html) => html.replace('__HERO_TEST__', HERO_TEST),
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), tourEntryInDev()],
+  plugins: [react(), tailwindcss(), tourEntryInDev(), heroTestInHtml()],
   build: {
     // dist/.vite/manifest.json: scripts/prerender-meta.mjs reads it to put a
     // prerendered route's lazy chunk (its CSS + JS) in that page's <head>, then

@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import NextLanding from "../next/NextLanding";
 import { TRUSTED_LOGOS } from "../landing-v2/content";
 import TOKENS_CSS from "./tokens.css?inline";
@@ -27,28 +26,21 @@ import { WHO_FOR } from "../landing-v2/content";
  */
 const LIGHT_CSS = TOKENS_CSS + SECTIONS_CSS;
 
-/* Hero (round 2, spec §1). The default is the main headline; `?h=b` is the comparison variant,
- * identical except the headline and the line under it. The old `?h=a` is gone. */
-const HERO_BASE = {
+/* Hero headline A/B test (docs/homepage-swap/AB-TEST.md, switch: src/content/heroTest.js). Both headlines are rendered;
+ * html[data-hero] (set before first paint by the inline script in index.html) picks the visible one by CSS. A = main
+ * headline (also what the prerendered HTML, crawlers and no-JS get), B = «انجلش يبيض وجهك». Copy is the approved copy, unchanged. */
+const HERO_COPY = {
   eyebrow: "أكاديمية طلاقة · دورات إنجليزي أونلاين",
   sub: "حصص مباشرة مع مدربين سعوديين، وممارسة للمحادثة مع مرشدين أكاديميين، ومنصة تتمرّن فيها من جوالك بين الحصص.",
   cta: "شوف الباقات",
   link: "اختبر مستواك مجاناً",
   trust: "بدون التزام · يتجدد شهرياً",
   caption: "طلابنا يعملون ويدرسون في:",
+  h1: "تكلم إنجليزي بثقة في اجتماعاتك وشغلك",
+  key: "بثقة",
+  line: "",
+  alt: { h1: "انجلش يبيض وجهك", key: "يبيض وجهك", line: "في الاجتماع، والمقابلة، والسفر." },
 };
-const HERO_VARIANTS = {
-  main: { className: "theme-light hero-main", copy: { ...HERO_BASE, h1: "تكلم إنجليزي بثقة في اجتماعاتك وشغلك", key: "بثقة", line: "" } },
-  b: { className: "theme-light hero-b", copy: { ...HERO_BASE, h1: "انجلش يبيض وجهك", key: "يبيض وجهك", line: "في الاجتماع، والمقابلة، والسفر." } },
-};
-const HERO_DEFAULT = "main";
-function heroVariant() {
-  try {
-    return new URLSearchParams(window.location.search).get("h") === "b" ? "b" : HERO_DEFAULT;
-  } catch {
-    return HERO_DEFAULT;
-  }
-}
 
 /* PL1 (decision 6): the platform section's trust strip uses the same single-tone ink marks
  * as the hero (transparent WebP, no plate, no greyscale filter), sized from the hero's
@@ -89,14 +81,9 @@ const FIT_DATA = {
 const FINAL_SUB = "تختار باقتك وتشترك الحين، وبعد الدفع تكمّل بياناتك ويتواصل معك فريقنا عشان نحدد مستواك ونرتب أول حصة.";
 
 export default function PreviewLight() {
-  /* The prerendered HTML is the default variant; `?h=` is applied after hydration,
-   * so a review link never mismatches the server markup. */
-  const [h, setH] = useState(HERO_DEFAULT);
-  useEffect(() => setH(heroVariant()), []);
-  const v = HERO_VARIANTS[h];
   useLightA11y();
   /* single-tone trust logos for a light ground (public/brand/entities/ink/, made from mono-lg) */
-  const heroProps = { logoDir: "ink", logoColor: false, copy: v.copy };
+  const heroProps = { logoDir: "ink", logoColor: false, copy: HERO_COPY };
   return (
     <>
       {/* The hero phone is the LCP element and sits ~125 KB into the HTML (after the inline CSS), so
@@ -104,7 +91,7 @@ export default function PreviewLight() {
           with the first bytes. Same avif candidates + sizes as the <picture> in DawnHero. */}
       <link rel="preload" as="image" type="image/avif" imageSrcSet="/home/dawn/plan-400.avif 400w, /home/dawn/plan-600.avif 600w" imageSizes="(min-width: 1024px) 272px, 196px" fetchPriority="high" />
       {/* seoPath "/" -> PAGE_SEO["/"] (indexable, canonical https://fluentia.academy/) is emitted by NextLanding's <Seo>. */}
-      <NextLanding seoPath="/" dawn themeClass={v.className} themeCss={LIGHT_CSS} heroProps={heroProps} marqueeLogos={MARQUEE_LOGOS} pricingSlot={<PreviewPackages />} getItems={GET_ITEMS} faqItems={FAQ_ITEMS} fitData={FIT_DATA} finalSub={FINAL_SUB}
+      <NextLanding seoPath="/" dawn themeClass="theme-light" themeCss={LIGHT_CSS} heroProps={heroProps} marqueeLogos={MARQUEE_LOGOS} pricingSlot={<PreviewPackages />} getItems={GET_ITEMS} faqItems={FAQ_ITEMS} fitData={FIT_DATA} finalSub={FINAL_SUB}
         bodySlot={({ tier }) => previewBody({ tier, logos: MARQUEE_LOGOS, getItems: GET_ITEMS })} />
     </>
   );
