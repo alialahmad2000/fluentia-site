@@ -1,0 +1,5 @@
+{"jsonld_blocks":10,"all_parse":true,"types":["EducationalOrganization","Person","WebSite","Course","Course","Course","Course","Service","FAQPage","BreadcrumbList"],"faq_in_jsonld":7,"faq_q_in_dom":7,"faq_a_in_dom":7,"visible_faq_controls":7,"visible_faq":["كيف أشترك؟+","كم مدة الحصة؟+","متى أبدأ بعد الاشتراك؟+","وش الفرق بين القروب والتدريب الفردي؟+","وش اللقاء المبدئي للتدريب الفردي؟+","هل تضمنون نتيجة؟+","وإذا ما ناسبني بعد الاشتراك؟+"]}
+{"page":"/","viewport":390,"axe_violations":[["region","moderate",2]],"serious_or_critical":0,"console_errors":[]}
+{"page":"/","viewport":1440,"axe_violations":[["region","moderate",2]],"serious_or_critical":0,"console_errors":[]}
+{"page":"/?h=b","viewport":390,"axe_violations":[["region","moderate",2]],"serious_or_critical":0,"console_errors":[]}
+{"page":"/?h=b","viewport":1440,"axe_violations":[["region","moderate",2]],"serious_or_critical":0,"console_errors":[]}
