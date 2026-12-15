@@ -329,6 +329,8 @@ function chunkHead(html, path) {
  *  key / scroll, or after 8 s at the latest). Until it has run, a tap on a WhatsApp link is held,
  *  the entry is loaded at once, and the tap is replayed (once a placeholder href="#" has been filled in by hydration) so installWhatsAppClickTracking
  *  (src/lib/track.js) still sees it and no conversion event is lost. */
+const LIGHT_THEME_ROUTES = new Set(["/"]);
+const LIGHT_THEME_COLOR = "#FAF8F4";
 const DEFER_MAIN_ROUTES = new Set(["/"]); // Phase 3: the light page became `/`. Guarantees below (Orchestrator decision).
 function deferMain(html, path) {
   if (!DEFER_MAIN_ROUTES.has(path)) return html;
@@ -383,7 +385,9 @@ let written = 0;
 for (const seo of targets) {
   const file = outFile(seo.path);
   await mkdir(dirname(file), { recursive: true });
-  const page = deferMain(chunkHead(await withBody(inject(template, seo), seo.path), seo.path), seo.path);
+  let page = deferMain(chunkHead(await withBody(inject(template, seo), seo.path), seo.path), seo.path);
+  // Routes on the light design get the light page's background as the browser chrome colour (= --bg-page in src/pages/preview-light/tokens.css).
+  if (LIGHT_THEME_ROUTES.has(seo.path)) page = page.replace(/<meta name="theme-color" content="[^"]*"\s*\/?>/, `<meta name="theme-color" content="${LIGHT_THEME_COLOR}" />`);
   await writeFile(file, page, "utf8");
   written += 1;
   console.log(`  ✓ ${seo.path.padEnd(28)} → ${file.replace(`${ROOT}/`, "")}  (${Math.round(page.length / 1024)} kB)`);
