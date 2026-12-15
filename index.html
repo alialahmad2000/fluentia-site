@@ -84,13 +84,13 @@
       }
     </style>
 
-    <!-- /preview-light (private light preview, src/pages/preview-light/): every tracking
-         call below stays wired, but nothing leaves the browser. gtag's dataLayer, ttq and
+    <!-- /home-dark (the previous dark homepage, rollback target; since 2026-12-15 `/` is the light page and
+         /preview-light is a 301): every tracking call below stays wired, but nothing leaves the browser. gtag's dataLayer, ttq and
          oaiq become console loggers ("[preview] would fire: …") and __afterLoad / __atLoad never
          loads gtag.js or the TikTok / ChatGPT pixel scripts. Any other path: returns at once. -->
     <script>
       (function (w) {
-        if (!/^\/preview-light(\/|$)/.test(location.pathname)) return;
+        if (!/^\/home-dark(\/|$)/.test(location.pathname)) return;
         w.__previewNoTrack = true;
         function log(what, data) {
           try { console.log('[preview] would fire: ' + what, data === undefined ? '' : data); } catch (e) {}
@@ -460,7 +460,7 @@
       "@type": "Course",
       "name": "أساس — أكاديمية طلاقة",
       "alternateName": "Asas — small-group classes — Fluentia Academy",
-      "description": "ابدأ مع مجموعة صغيرة وكلاسات مباشرة. يشمل: 8 حصص جماعية شهرياً، حد أقصى 7 طلاب في الكلاس، المنصة التعليمية كاملة، تقييم شهري + متابعة من المدرّب، مجتمع طلاب داعم داخل المنصة.",
+      "description": "ابدأ مع قروب صغير وحصص مباشرة. يشمل: 8 حصص جماعية شهرياً، حد أقصى 7 طلاب في الكلاس، المنصة التعليمية كاملة، تقييم شهري + متابعة من المدرّب، مجتمع طلاب داعم داخل المنصة.",
       "provider": {
         "@id": "https://fluentia.academy/#organization"
       },
@@ -487,7 +487,7 @@
       "@type": "Course",
       "name": "تميّز — أكاديمية طلاقة",
       "alternateName": "Tamayuz — small group + private classes — Fluentia Academy",
-      "description": "أسرع تقدّم — متابعة مكثفة و4 حصص فردية شهرياً. يشمل: كل مزايا أساس، 4 حصص فردية شهرياً (حصة كل أسبوع)، متابعة يومية مكثفة، تقييم أسبوعي + خطة تطوير شخصية، بنك أسئلة حصري + مكتبة دروس كاملة، محتوى مسجّل ترجع له أي وقت.",
+      "description": "قروب صغير، ومعه حصة خاصة كل أسبوع. يشمل: كل مزايا أساس، 4 حصص فردية شهرياً (حصة كل أسبوع)، تقييم أسبوعي + خطة تطوير شخصية، بنك أسئلة حصري + مكتبة دروس كاملة، محتوى مسجّل ترجع له أي وقت.",
       "provider": {
         "@id": "https://fluentia.academy/#organization"
       },
@@ -512,9 +512,9 @@
     {
       "@context": "https://schema.org",
       "@type": "Course",
-      "name": "التدريب الفردي — أكاديمية طلاقة",
+      "name": "الفردي العادي — أكاديمية طلاقة",
       "alternateName": "1-on-1 training — Fluentia Academy",
-      "description": "حصص فردية كاملة — أنت ومدربك فقط. منهج مخصّص، وتركيز كامل على هدفك. 2,070 ر.س شهرياً ثابتة: حصتان فرديتان + جلسة ممارسة واحدة مع المرشد الأكاديمي أسبوعياً. يشمل: حصتان فرديتان أسبوعياً (أنت ومدربك)، جلسة ممارسة أسبوعية مع المرشد الأكاديمي (متابعة أخف من المكثّف)، منهج مخصّص يتكيّف معك ومع هدفك، متابعة يومية مباشرة + تصحيح كتابي ونطق غير محدود، تدريب على مقابلات العمل والعروض التقديمية والإلقاء، أولوية في الرد + تواصل مباشر مع مدربك.",
+      "description": "تدريب خاص بوتيرة ثابتة، أنت ومدربك فقط. يشمل: حصتين فرديتين بالأسبوع مع مدربك السعودي، جلسة ممارسة بالأسبوع مع مرشد أكاديمي، تتكلم فيها إنجليزي بس، منهج مخصّص على هدفك، تصحيح لكتابتك وتسجيلات نطقك، تدريب على المقابلات والعروض والاجتماعات، تحضير الآيلتس داخل الباقة بنفس السعر، المنصة كاملة طول اشتراكك.",
       "provider": {
         "@id": "https://fluentia.academy/#organization"
       },
@@ -539,9 +539,9 @@
     {
       "@context": "https://schema.org",
       "@type": "Course",
-      "name": "التدريب الفردي المكثّف — أكاديمية طلاقة",
+      "name": "الفردي المكثّف — أكاديمية طلاقة",
       "alternateName": "Intensive 1-on-1 (12 classes + 8 practice sessions / month) — Fluentia Academy",
-      "description": "5 لقاءات كل أسبوع — تتكلّم الإنجليزي تقريباً كل يوم. 12 حصة فردية + 8 جلسات ممارسة كل شهر. يشمل: كل مزايا التدريب الفردي، جلسات الممارسة مع مرشد أكاديمي يتابع تقدّمك، كل جلسة ممارسة مخصّصة لتقوية نقاط ضعفك.",
+      "description": "أكثر ممارسة بالأسبوع وأسرع تقدّم، بجدول يمشي على وقتك. يشمل: 12 حصة فردية بالشهر مع مدربك السعودي، 8 جلسات ممارسة مع مرشد أكاديمي على نقاط ضعفك، منهج مصمم لمجالك، يبدأ بجلسة تشخيص مطوّلة، متابعة يومية وتصحيح لكتابتك ونطقك، تحضير الآيلتس داخل الباقة بنفس السعر، المنصة كاملة طول اشتراكك.",
       "provider": {
         "@id": "https://fluentia.academy/#organization"
       },
@@ -597,13 +597,13 @@
           },
           {
             "@type": "Offer",
-            "name": "التدريب الفردي (1-on-1 training)",
+            "name": "الفردي العادي (1-on-1 training)",
             "price": 2070,
             "priceCurrency": "SAR"
           },
           {
             "@type": "Offer",
-            "name": "التدريب الفردي المكثّف (Intensive 1-on-1 (12 classes + 8 practice sessions / month))",
+            "name": "الفردي المكثّف (Intensive 1-on-1 (12 classes + 8 practice sessions / month))",
             "price": 3100,
             "priceCurrency": "SAR"
           }
@@ -612,7 +612,7 @@
     }
     </script>
 
-    <!-- JSON-LD: FAQPage — mirrors HOME_FAQ in src/pages/next/JoinHome.jsx (the visible FAQ on /). Change both. -->
+    <!-- JSON-LD: FAQPage — generated from src/content/homeFaq.js (the visible FAQ on /). Edit that file, then `node scripts/check-home-jsonld.mjs --write`; the build check fails when they differ. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -623,7 +623,15 @@
           "name": "كيف أشترك؟",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "تختار باقتك من الباقات فوق وتضغط «اشترك الحين»، وتدفع بمدى أو Apple Pay أو فيزا وماستركارد. بعد الدفع تكمّل بياناتك ويتواصل معك فريقنا لتسكينك على مستواك ووقتك."
+            "text": "تختار باقتك من الباقات فوق وتضغط زر الاشتراك، وتدفع بمدى أو Apple Pay أو فيزا وماستركارد. بعد الدفع تكمّل بياناتك ويتواصل معك فريقنا عشان نحدد مستواك ونرتب أول حصة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كم مدة الحصة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "الحصة من ساعة إلى ساعتين، حسب الباقة ومستواك."
           }
         },
         {
@@ -631,7 +639,7 @@
           "name": "متى أبدأ بعد الاشتراك؟",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "القروب عندنا صغير: 7 طلاب كحد أقصى، ومدرّب يعرف كل واحد فيهم، فالمجموعة تبدأ عادةً خلال أسبوع أو أسبوعين. والتدريب الفردي نرتّب معك موعد أول حصة حسب جدولك."
+            "text": "القروب عندنا صغير: 7 طلاب كحد أقصى، ومدرّب يعرف كل واحد فيهم، فالمجموعة تبدأ عادةً خلال أسبوع أو أسبوعين (أساس وتميّز). والفردي العادي والفردي المكثّف نرتّب معك موعد أول حصة حسب جدولك."
           }
         },
         {
@@ -639,7 +647,7 @@
           "name": "وش الفرق بين القروب والتدريب الفردي؟",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "القروب: 8 حصص جماعية شهرياً مباشرة على Google Meet، مع 7 طلاب كحد أقصى على نفس مستواك. الفردي: حصص لك وحدك مع مدرّبك ومواعيد حسب جدولك، ويبدأ بلقاء مبدئي قصير مع د. علي يحدد الخطة."
+            "text": "القروب (أساس وتميّز): 8 حصص جماعية شهرياً مباشرة على Google Meet، مع 7 طلاب كحد أقصى على نفس مستواك. الفردي (الفردي العادي والفردي المكثّف): حصص لك وحدك مع مدرّبك ومواعيد حسب جدولك، وتقدر تشترك مباشرة، أو تبدأ بلقاء مبدئي اختياري مع د. علي قبل الاشتراك."
           }
         },
         {
@@ -647,7 +655,7 @@
           "name": "وش اللقاء المبدئي للتدريب الفردي؟",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "لقاء أونلاين 15 إلى 20 دقيقة مع د. علي على Google Meet: يسمع إنجليزيك، ويفهم هدفك ووقتك، ويقترح عليك الخطة. قبله رسوم تأكيد الجدية 53 ريال بالبطاقة (مدى أو Apple Pay أو فيزا وماستركارد) أو بتحويل بنكي، وتُخصم من أول شهر عند اشتراكك. ووقت اللقاء نحدده نحن حسب الأوقات اللي تكتبها، ويوصلك على الإيميل والواتساب."
+            "text": "لقاء اختياري أونلاين من 15 إلى 20 دقيقة مع د. علي على Google Meet: يسمع إنجليزيك، ويفهم هدفك ووقتك، ويقترح عليك الخطة. تقدر تشترك في التدريب الفردي مباشرة بدون لقاء. وإذا حبيت تبدأ به، رسوم حجز اللقاء 53 ريال بالبطاقة (مدى أو Apple Pay أو فيزا وماستركارد) أو بتحويل بنكي، وتُخصم من أول شهر عند اشتراكك. ووقت اللقاء نحدده نحن حسب الأوقات اللي تكتبها، ويوصلك على الإيميل والواتساب."
           }
         },
         {

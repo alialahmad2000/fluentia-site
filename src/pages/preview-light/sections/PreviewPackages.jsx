@@ -8,6 +8,7 @@ import { checkoutPath } from "../../../lib/siteCheckout";
 import { PRICES } from "../../../content/prices.js";
 import PackagesAnchor from "../../../components/PackagesAnchor";
 import { seatLine } from "../../../content/seats.js";
+import { HOME_PACKAGES as HP } from "../../../content/homePackages.js";
 
 /**
  * /preview-light packages (round 2, spec §4). A preview-only twin of the homepage's V1Pricing:
@@ -26,28 +27,20 @@ const GROUP_START_LINE = "المجموعة تبدأ عادةً خلال أسبو
 
 const CARDS = [
   {
-    id: "fardi", slug: "private", pkg: "fardi", name: "الفردي العادي", price: PRICES.fardi,
-    desc: "تدريب خاص بوتيرة ثابتة، أنت ومدربك فقط.",
+    id: "fardi", slug: "private", pkg: "fardi", name: HP.fardi.name, price: PRICES.fardi,
+    desc: HP.fardi.desc,
     nums: [["2", "حصة فردية بالأسبوع"], ["1", "جلسة ممارسة بالأسبوع"]],
     who: [
       "للموظف اللي يبي يقوّي إنجليزيه للشغل والمحادثة بجدول ثابت.",
       "للي يحضّر للآيلتس ويبي مدرب خاص.",
       "للي جدوله ما يسمح بأكثر من حصتين بالأسبوع.",
     ],
-    inside: [
-      "حصتين فرديتين بالأسبوع مع مدربك السعودي",
-      "جلسة ممارسة بالأسبوع مع مرشد أكاديمي، تتكلم فيها إنجليزي بس",
-      "منهج مخصّص على هدفك",
-      "تصحيح لكتابتك وتسجيلات نطقك",
-      "تدريب على المقابلات والعروض والاجتماعات",
-      "تحضير الآيلتس داخل الباقة بنفس السعر",
-      "المنصة كاملة طول اشتراكك",
-    ],
+    inside: HP.fardi.inside,
     more: true,
   },
   {
-    id: "intensive", slug: "intensive", pkg: "fardi_intensive", name: "الفردي المكثّف", price: PRICES.fardi_intensive, navy: true,
-    desc: "أكثر ممارسة بالأسبوع وأسرع تقدّم، بجدول يمشي على وقتك.",
+    id: "intensive", slug: "intensive", pkg: "fardi_intensive", name: HP.intensive.name, price: PRICES.fardi_intensive, navy: true,
+    desc: HP.intensive.desc,
     nums: [["3", "حصص فردية بالأسبوع"], ["2", "جلسة ممارسة بالأسبوع"]],
     numsNote: "12 حصة فردية و8 جلسات ممارسة بالشهر",
     who: [
@@ -55,49 +48,30 @@ const CARDS = [
       "للي يبي يتكلم إنجليزي تقريباً كل يوم، مو مرتين بالأسبوع.",
       "للي يبي منهج مبني على مجاله بالضبط، وجدول مرن حسب وقته.",
     ],
-    inside: [
-      "12 حصة فردية بالشهر مع مدربك السعودي",
-      "8 جلسات ممارسة مع مرشد أكاديمي على نقاط ضعفك",
-      "منهج مصمم لمجالك، يبدأ بجلسة تشخيص مطوّلة",
-      "متابعة يومية وتصحيح لكتابتك ونطقك",
-      "تحضير الآيلتس داخل الباقة بنفس السعر",
-      "المنصة كاملة طول اشتراكك",
-    ],
+    inside: HP.intensive.inside,
     more: true,
   },
   {
-    id: "tamayuz", slug: "tamayuz", name: "تميّز", price: PRICES.tamayuz, group: true,
-    desc: "قروب صغير، ومعه حصة خاصة كل أسبوع.",
+    id: "tamayuz", slug: "tamayuz", name: HP.tamayuz.name, price: PRICES.tamayuz, group: true,
+    desc: HP.tamayuz.desc,
     nums: [["2", "حصة جماعية بالأسبوع"], ["1", "حصة فردية بالأسبوع"]],
     solo: "4",
     who: [
       "للي يحب جو القروب، ويبي حصة خاصة يقوّي فيها نقاط ضعفه.",
       "للي يبي متابعة أقرب من القروب العادي.",
     ],
-    inside: [
-      "كل مزايا أساس",
-      "4 حصص فردية شهرياً (حصة كل أسبوع)",
-      "تقييم أسبوعي + خطة تطوير شخصية",
-      "بنك أسئلة حصري + مكتبة دروس كاملة",
-      "محتوى مسجّل ترجع له أي وقت",
-    ],
+    inside: HP.tamayuz.inside,
   },
   {
-    id: "asas", slug: "asas", name: "أساس", price: PRICES.asas, group: true,
-    desc: "ابدأ مع قروب صغير وحصص مباشرة.",
+    id: "asas", slug: "asas", name: HP.asas.name, price: PRICES.asas, group: true,
+    desc: HP.asas.desc,
     nums: [["2", "حصة جماعية بالأسبوع"], ["7", "طلاب كحد أقصى"]],
     solo: "—",
     who: [
       "للطلاب واللي يبي يبدأ بقروب صغير وميزانية أخف.",
       "للي يبي يبني أساسه خطوة خطوة مع مجموعة على مستواه.",
     ],
-    inside: [
-      "8 حصص جماعية شهرياً",
-      "حد أقصى 7 طلاب في الكلاس",
-      "المنصة التعليمية كاملة",
-      "تقييم شهري + متابعة من المدرّب",
-      "مجتمع طلاب داعم داخل المنصة",
-    ],
+    inside: HP.asas.inside,
   },
 ];
 
@@ -209,7 +183,7 @@ export default function PreviewPackages() {
         <AutoRenewNote className="rp-policy" />
         <p className="rp-foot">
           محتار أي باقة تناسبك؟ تكلّم مع د. علي مباشرة.{" "}
-          <a href={waHref} target="_blank" rel="noopener noreferrer">تواصل عبر WhatsApp ↖</a>
+          <a href={waHref} target="_blank" rel="noopener noreferrer" data-cta="packages_whatsapp">تواصل عبر WhatsApp ↖</a>
         </p>
         <StudentLine style={{ color: "var(--text-secondary)" }} />
       </div>

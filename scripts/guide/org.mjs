@@ -10,6 +10,7 @@
  */
 import { PRICES, fmt } from "../../src/content/prices.js";
 import { PRICING } from "../../src/pages/landing-v2/content.js";
+import { HOME_PACKAGES } from "../../src/content/homePackages.js";
 
 export const SITE = "https://fluentia.academy";
 export const ORG_ID = `${SITE}/#organization`;
@@ -112,20 +113,18 @@ export const PERSON_LD = {
  *  the guide can never quote a price the homepage does not show. Exactly four
  *  public packages (Ali 2026-12-10); there is no platform-only tier. */
 export function packages() {
-  const v = PRICING.vipTier;
-  const i = PRICING.intensiveTier;
-  const list = (xs) => xs.map((x) => (typeof x === "string" ? x : x.text)).join("، ");
+  // 2026-12-15 (homepage swap phase 3): names, one-liners and feature rows are the ones the homepage cards show
+  // (src/content/homePackages.js), so structured data, llms.txt and the pricing page match the visible page.
+  const card = (key, id, en, price) => {
+    const c = HOME_PACKAGES[key];
+    return { id, name: c.name, en, price, from: false, desc: `${c.desc} يشمل: ${c.inside.join("، ")}.` };
+  };
+  const [asas, tamayuz] = PRICING.tiers;
   return [
-    ...PRICING.tiers.map((t) => ({
-      id: t.id,
-      name: t.name,
-      en: t.id === "asas" ? "Asas — small-group classes" : "Tamayuz — small group + private classes",
-      price: t.price,
-      from: false,
-      desc: `${t.tagline} يشمل: ${list(t.features)}.`,
-    })),
-    { id: v.id, name: v.name, en: "1-on-1 training", price: v.price, from: false, desc: `${v.tagline} ${v.priceNote} يشمل: ${list(v.features)}.` },
-    { id: i.id, name: i.name, en: "Intensive 1-on-1 (12 classes + 8 practice sessions / month)", price: i.price, from: false, desc: `${i.tagline} ${i.priceNote} يشمل: ${list(i.features)}.` },
+    card("asas", asas.id, "Asas — small-group classes", asas.price),
+    card("tamayuz", tamayuz.id, "Tamayuz — small group + private classes", tamayuz.price),
+    card("fardi", PRICING.vipTier.id, "1-on-1 training", PRICING.vipTier.price),
+    card("intensive", PRICING.intensiveTier.id, "Intensive 1-on-1 (12 classes + 8 practice sessions / month)", PRICING.intensiveTier.price),
   ];
 }
 
