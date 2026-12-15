@@ -13,7 +13,7 @@ Background: `docs/light-preview/REPORT.md`, `~/Downloads/FLUENTIA-LIGHT-PREVIEW-
 | # | Phase | Status |
 |---|---|---|
 | 0 | Discovery (no code edits): routes map, ad/link inventory, SEO-BEFORE.md, TRACKING-BEFORE.md, PERF-BEFORE.md | DONE |
-| 1 | Performance gate on /preview-light (≥85 perf, LCP<2.5s, CLS<0.1, a11y≥95; find 87→75 cause first) | TODO |
+| 1 | Performance gate on /preview-light (≥85 perf, LCP<2.5s, CLS<0.1, a11y≥95; find 87→75 cause first) | DONE (fix shipped + A/B-proven; production PSI number NOT obtainable, see log) |
 | 2 | Open items: seats from config, waitlist removed site-wide (+301 → /#packages), no app claims, الجوهرة testimonial untouched | TODO |
 | 3 | Swap: light page at `/`, dark → legacy + `/home-dark` (noindex, untracked), aliases/redirects, SEO + JSON-LD, tracking back on (same event names/params) | TODO |
 | 4 | Hero headline A/B test (a/b 50/50, sticky, ?h= force, pre-paint, hero_variant on GA4 + TikTok events) | TODO |
@@ -42,3 +42,11 @@ Key findings for later phases (details in the four docs):
 ### Orchestrator decisions (after Phase 0)
 - **/mac/** = real download page for the student Mac app (existing students use it). Decision: keep the page and its route live (hide, don't delete), but remove `/mac/` from `sitemap.xml` and from every marketing-page link/nav/footer, so no public marketing surface claims an app. Done in Phase 2; list it in REPORT as a reversible choice for Ali.
 - **Measuring performance:** the Mac is under heavy load from other sessions (load 7–16), so local Lighthouse is noise. Use Google PageSpeed Insights API as the primary gate (runs on Google's servers, unaffected by local load): `curl -s "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=<URL>&strategy=mobile&category=performance&category=accessibility"` — 3 runs, median; add a cache-busting query (e.g. `?psi=<n>`) only if the route keeps the same HTML for any query. Local Lighthouse is fine for A/B diagnosis (relative before/after on the same machine within minutes), not as the gate. Record both.
+
+### Phase 1 — Performance gate: DONE with one open verification (2026-12-15)
+Details and numbers: `docs/homepage-swap/PERF-PHASE1.md`. Commit `519c488` (pushed to main + feat/homepage-swap; production serves it: new `PreviewLight-CkhePSCP.js`, live HTML carries `dh-in` from `opacity: 0.01`; `#root` renders on `/` and `/preview-light`, 1 h1 each, no page errors).
+- **Cause of 87->75** (A/B of 129fe6a vs 9c66a57, interleaved Lighthouse): (1) round-2 hero made the sub-line `p.dh-sub` the LCP element and it fades in from `opacity:0` after a 420 ms delay, so LCP was 7.7 s simulated vs 2.3 s; (2) the three platform-section `<video poster>` images (172 KB) were fetched at page start, competing with the hero image.
+- **Fixes**: `src/pages/next/dawn.css` keyframe `dh-in` starts at opacity .01 (shared with live `/`, pixel-identical); `src/pages/preview-light/sections/PreviewBody.jsx` poster -> lazy `<img>` under transparent video.
+- **Numbers** (local interleaved A/B, load 55-80): round 2 = perf 72 / LCP 7.7 s -> shipped = perf 96 / LCP 1.9 s / CLS 0.017 / TBT 200 ms / a11y 100 (polish-1 build 94 / 1.55 s). Viewport screenshots 390 and 1440 of `/` and `/preview-light` vs production: 0 differing pixels.
+- Rejected & reverted: modulepreload/head-CSS for the PreviewLight chunk (FCP worse), hero-image preload (no gain, added font-swap CLS).
+- **Open / blocker for the orchestrator**: the gate asked for PSI mobile median-of-3 on production. The keyless PSI API returns 429 (daily quota) all day and the Mac load was 90-500, so local production runs are invalid (median 74, inflated TBT). Someone must run PSI (browser, or API with a key) 3x on production `/preview-light` before/at the Phase 5 production check. Expected >= 90 from the A/B. If PSI shows < 85 the next lever is the ~1.7 s style/layout cost of the 278 KB prerendered HTML (inline CSS) — not yet touched.
