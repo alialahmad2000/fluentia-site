@@ -334,7 +334,7 @@ export default function PrivatePage() {
                     <p className="v1-intro">{WEEK.intro}</p>
                   </Reveal>
                   <Reveal delay={0.05}>
-                    <ol className="p-week" aria-label="أسبوع توضيحي في الفردي المكثّف">
+                    <ol className="p-week" aria-label="أسبوع توضيحي في التدريب الفردي المكثّف">
                       {WEEK.days.map((d) => {
                         const c = WEEK.chips[d.kind];
                         return (

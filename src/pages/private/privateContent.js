@@ -9,7 +9,7 @@
  *     speaker» and «one month ≈ 3 months of a traditional course» claims were
  *     removed until Ali confirms them (docs/seo/NEEDS-ALI.md #57).
  * Items the repo does NOT state for the 2,000 plan (mentor, platform access)
- * are tagged «في الفردي المكثّف» rather than claimed for both.
+ * are tagged «في التدريب الفردي المكثّف» rather than claimed for both.
  *
  * Prices are monthly only — no per-day figure anywhere (owner's call, 2026-09-27).
  */
@@ -22,13 +22,13 @@ export const fmt = (n) => n.toLocaleString("en-US");
 
 /** The two packages the form and the comparison offer. Intensive first: it is the default. */
 export const PACKAGES = [
-  { id: intensive.id, name: intensive.name, short: "الفردي المكثّف", price: intensive.price, priceFrom: false },
-  { id: vip.id, name: vip.name, short: "الفردي", price: vip.price, priceFrom: false },
+  { id: intensive.id, name: intensive.name, short: "التدريب الفردي المكثّف", price: intensive.price, priceFrom: false },
+  { id: vip.id, name: vip.name, short: "التدريب الفردي", price: vip.price, priceFrom: false },
 ];
 export const DEFAULT_PKG = intensive.id;
 
 export const CTA = "اطلب التفاصيل";
-export const INTENSIVE_TAG = "في الفردي المكثّف";
+export const INTENSIVE_TAG = "في التدريب الفردي المكثّف";
 
 /**
  * The answer-first paragraph under the hero (SEO/GEO phase 3 B, war plan §3.5): brand +
@@ -44,7 +44,7 @@ export const ANSWER = {
 export const HERO = {
   badge: "التدريب الفردي",
   h1: "برنامج إنجليزي مبني عليك أنت.",
-  sub: "معلم خاص، مرشد أكاديمي يتابعك، ومنهج نصممه لمجالك من الصفر. لمن يبي أسرع تقدّم ممكن.",
+  sub: "معلم خاص، مرشد أكاديمي يتابعك، ومنهج نصممه لمجالك من الصفر. لمن يبي تدريباً مكثفاً على مجاله.",
   secondary: "قارن الباقتين",
 };
 
@@ -105,7 +105,7 @@ export const CURRICULUM = {
 export const WEEK = {
   label: "أسبوعك",
   h2: "شكل أسبوعك",
-  intro: "في الفردي المكثّف.",
+  intro: "في التدريب الفردي المكثّف.",
   days: [
     { day: "الأحد", kind: "class" },
     { day: "الإثنين", kind: "practice" },
@@ -190,7 +190,7 @@ export const FAQ_PRIVATE = {
   items: [
     {
       q: "وش الفرق بين المعلم والمرشد الأكاديمي؟",
-      a: "معلمك الخاص يعطيك الحصص الفردية على منهجك. مرشدك الأكاديمي شخص ثاني: يوجّهك ويتابع تقدمك، ويعطيك جلسات ممارسة خاصة تستهدف نقاط ضعفك بالذات. في الفردي عندك جلسة ممارسة أسبوعية مع المرشد، وفي الفردي المكثّف يشتغل عليك الاثنين بإيقاع أوسع: 3 حصص وجلستين ممارسة كل أسبوع.",
+      a: "معلمك الخاص يعطيك الحصص الفردية على منهجك. مرشدك الأكاديمي شخص ثاني: يوجّهك ويتابع تقدمك، ويعطيك جلسات ممارسة خاصة تستهدف نقاط ضعفك بالذات. في التدريب الفردي عندك جلسة ممارسة أسبوعية مع المرشد، وفي التدريب الفردي المكثّف يشتغل عليك الاثنين بإيقاع أوسع: 3 حصص وجلستين ممارسة كل أسبوع.",
     },
     {
       q: "وش يصير في جلسة التشخيص؟",
@@ -198,7 +198,7 @@ export const FAQ_PRIVATE = {
     },
     {
       q: "هل المنصّة مشمولة؟",
-      a: "نعم. في الفردي المكثّف المنصّة التعليمية كاملة مفتوحة لك طوال اشتراكك.",
+      a: "نعم. في التدريب الفردي المكثّف المنصّة التعليمية كاملة مفتوحة لك طوال اشتراكك.",
     },
     // Phase 3 B: the price, start, cancel and scope answers (facts: docs/seo/FACTS.md).
     // The FAQPage JSON-LD in PrivatePage.jsx is built from these same strings.

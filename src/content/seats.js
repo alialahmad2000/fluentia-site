@@ -3,8 +3,8 @@
  * (the seat line under each «اشترك في …» button). Hand-edited, unlike prices.js, which is generated
  * from the DB price table (scripts/sync-prices.mjs); seats are not in that table, so they live next to it.
  *
- *   fardi            الفردي العادي   (individual: "باقي … هالشهر")
- *   fardi_intensive  الفردي المكثّف  (individual: "باقي … هالشهر")
+ *   fardi            التدريب الفردي   (individual: "باقي … هالشهر")
+ *   fardi_intensive  التدريب الفردي المكثّف  (individual: "باقي … هالشهر")
  *   tamayuz          تميّز           (group: "القروب الجاي باقي فيه …")
  *   asas             أساس            (group: "القروب الجاي باقي فيه …")
  *

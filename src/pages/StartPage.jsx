@@ -62,13 +62,13 @@ const PACKAGES = [
   // The price ladder (2026-12-10), most expensive first; the two top tiers render above (TopTiers).
   {
     id: 'fardi_intensive',
-    name: 'فردي مكثّف',
-    sub: 'أسرع تقدّم ممكن',
+    name: 'التدريب الفردي المكثّف',
+    sub: '12 حصة فردية + 8 جلسات ممارسة بالشهر',
     price: PRICES.fardi_intensive,
     priceNote: '12 حصة فردية + 8 جلسات ممارسة شهرياً',
     tier: 'fardi',
     accent: T.fardi,
-    badge: 'ننصح فيه',
+    badge: null,
     recommend: true,
     premium: true,
     features: [
@@ -82,8 +82,8 @@ const PACKAGES = [
   },
   {
     id: 'fardi',
-    name: 'فردي',
-    sub: 'أنت ومدربك فقط',
+    name: 'التدريب الفردي',
+    sub: '8 حصص فردية + 4 جلسات ممارسة بالشهر',
     price: PRICES.fardi,
     priceFrom: false,
     priceNote: 'حصتان فرديتان + جلسة ممارسة أسبوعياً',
@@ -103,13 +103,13 @@ const PACKAGES = [
   },
   {
     id: 'tamayuz',
-    name: 'تميّز',
-    sub: 'نتائج مكثفة وسريعة',
+    name: 'تميّز · قروب وحصص خاصة',
+    sub: '8 حصص جماعية + 4 حصص فردية بالشهر',
     price: PRICES.tamayuz,
     oldPrice: 2200,
     tier: 'tamayuz',
     accent: T.tamayuz,
-    badge: 'أسرع تقدّم',
+    badge: null,
     features: [
       'كل مزايا أساس',
       '4 حصص فردية شهرياً',
@@ -121,8 +121,8 @@ const PACKAGES = [
   },
   {
     id: 'asas',
-    name: 'أساس',
-    sub: 'للتطوير بوتيرة مريحة',
+    name: 'أساس · القروب الصغير',
+    sub: '8 حصص جماعية بالشهر · 7 طلاب كحد أقصى',
     price: PRICES.asas,
     oldPrice: 1050,
     tier: 'asas',

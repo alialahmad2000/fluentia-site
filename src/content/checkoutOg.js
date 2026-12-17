@@ -7,12 +7,12 @@
 export const CHECKOUT_OG_VERSION = 1;
 export const CHECKOUT_OG = {
   asas: {
-    name: "أساس",
+    name: "أساس · القروب الصغير",
     value: "8 حصص جماعية مباشرة شهرياً مع مدرب سعودي",
     bg: "#38bdf8", ink: "#060914", // sky
   },
   tamayuz: {
-    name: "تميّز",
+    name: "تميّز · قروب وحصص خاصة",
     value: "حصص جماعية مع 4 حصص فردية ومتابعة يومية",
     bg: "#ffb547", ink: "#060914", // dawn
   },
@@ -23,7 +23,7 @@ export const CHECKOUT_OG = {
   },
   intensive: {
     name: "التدريب الفردي المكثّف",
-    value: "12 حصة فردية شهرياً لأسرع تقدّم",
+    value: "12 حصة فردية و8 جلسات ممارسة شهرياً",
     bg: "#3ee08f", ink: "#060914", // mint
   },
 };

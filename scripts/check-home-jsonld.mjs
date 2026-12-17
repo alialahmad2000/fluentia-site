@@ -105,10 +105,10 @@ for (const b of blocks.filter((x) => x["@type"] === "Course")) {
   if (!priceText.includes(shown)) fail(`Course «${b.name}» price ${shown} is not on the visible package cards`);
 }
 const ldText = JSON.stringify(blocks);
-for (const bad of ["رسوم تأكيد الجدية", "قائمة الانتظار", "تطبيق", "apps.apple.com", "MobileApplication", "التدريب الفردي المكثّف —", "التدريب الفردي —"]) {
+for (const bad of ["رسوم تأكيد الجدية", "قائمة الانتظار", "تطبيق", "apps.apple.com", "MobileApplication", "الفردي العادي", "فردي عادي"]) {
   if (ldText.includes(bad)) fail(`stale phrase in JSON-LD: «${bad}»`);
 }
-for (const must of ["الفردي العادي", "الفردي المكثّف"]) if (!ldText.includes(must)) fail(`JSON-LD lacks «${must}»`);
+for (const must of ["أساس · القروب الصغير", "تميّز · قروب وحصص خاصة", "التدريب الفردي المكثّف"]) if (!ldText.includes(must)) fail(`JSON-LD lacks «${must}»`);
 
 if (errors.length) {
   console.error(`check-home-jsonld: ${errors.length} problem(s)`);

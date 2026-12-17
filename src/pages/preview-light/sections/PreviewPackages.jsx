@@ -16,7 +16,7 @@ import { HOME_PACKAGES as HP } from "../../../content/homePackages.js";
  *
  *   name + one line → price → numbers strip → «لمين هذي الباقة؟» → «داخل الباقة» → duration → CTA → seats → more
  *
- * DOM order = the phone order (الفردي العادي before الفردي المكثّف, then تميّز, أساس); on desktop
+ * DOM order = the phone order (التدريب الفردي before التدريب الفردي المكثّف, then تميّز, أساس); on desktop
  * the المكثّف card is placed first through CSS `order`, as on the live page. No card is «recommended»;
  * the 3,100 card is the only navy one (it stays visually apart). The seat lines are the spec's
  * copy, rendered from src/content/seats.js (edit the numbers there; 0 hides the line).
@@ -27,7 +27,7 @@ const GROUP_START_LINE = "المجموعة تبدأ عادةً خلال أسبو
 
 const CARDS = [
   {
-    id: "fardi", slug: "private", pkg: "fardi", name: HP.fardi.name, price: PRICES.fardi,
+    id: "fardi", slug: "private", pkg: "fardi", name: HP.fardi.name, short: HP.fardi.short, price: PRICES.fardi,
     desc: HP.fardi.desc,
     nums: [["2", "حصة فردية بالأسبوع"], ["1", "جلسة ممارسة بالأسبوع"]],
     who: [
@@ -39,7 +39,7 @@ const CARDS = [
     more: true,
   },
   {
-    id: "intensive", slug: "intensive", pkg: "fardi_intensive", name: HP.intensive.name, price: PRICES.fardi_intensive, navy: true,
+    id: "intensive", slug: "intensive", pkg: "fardi_intensive", name: HP.intensive.name, short: HP.intensive.short, price: PRICES.fardi_intensive, navy: true,
     desc: HP.intensive.desc,
     nums: [["3", "حصص فردية بالأسبوع"], ["2", "جلسة ممارسة بالأسبوع"]],
     numsNote: "12 حصة فردية و8 جلسات ممارسة بالشهر",
@@ -52,7 +52,7 @@ const CARDS = [
     more: true,
   },
   {
-    id: "tamayuz", slug: "tamayuz", name: HP.tamayuz.name, price: PRICES.tamayuz, group: true,
+    id: "tamayuz", slug: "tamayuz", name: HP.tamayuz.name, short: HP.tamayuz.short, price: PRICES.tamayuz, group: true,
     desc: HP.tamayuz.desc,
     nums: [["2", "حصة جماعية بالأسبوع"], ["1", "حصة فردية بالأسبوع"]],
     solo: "4",
@@ -63,7 +63,7 @@ const CARDS = [
     inside: HP.tamayuz.inside,
   },
   {
-    id: "asas", slug: "asas", name: HP.asas.name, price: PRICES.asas, group: true,
+    id: "asas", slug: "asas", name: HP.asas.name, short: HP.asas.short, price: PRICES.asas, group: true,
     desc: HP.asas.desc,
     nums: [["2", "حصة جماعية بالأسبوع"], ["7", "طلاب كحد أقصى"]],
     solo: "—",
@@ -146,7 +146,7 @@ function Card({ c, qs }) {
       <p className="rp-dur">{DUR}</p>
 
       <a href={`${checkoutPath(c.slug)}?src=pricing`} className="rp-buy" data-cta={`buy_${c.slug}`}>
-        اشترك في {c.name}
+        اشترك في {c.short}
       </a>
       {seats ? <p className="rp-seats">{seats}</p> : null}
       {c.group ? <p className="rp-start">{GROUP_START_LINE}</p> : null}

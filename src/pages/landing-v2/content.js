@@ -257,9 +257,9 @@ export const PRICING = {
   tiers: [
     {
       id: "asas",
-      name: "أساس",
+      name: "أساس · القروب الصغير",
       variant: "standard",
-      tagline: "ابدأ مع مجموعة صغيرة وكلاسات مباشرة.",
+      tagline: "8 حصص جماعية بالشهر · 7 طلاب كحد أقصى",
       price: PRICES.asas,
       originalPrice: 1050,
       savings: 300,
@@ -276,10 +276,10 @@ export const PRICING = {
     },
     {
       id: "tamayuz",
-      name: "تميّز",
+      name: "تميّز · قروب وحصص خاصة",
       variant: "hero",
       isHero: true,
-      tagline: "أسرع تقدّم — متابعة مكثفة و4 حصص فردية شهرياً.",
+      tagline: "8 حصص جماعية + 4 حصص فردية بالشهر",
       price: PRICES.tamayuz,
       originalPrice: 2200,
       savings: 700,
@@ -364,8 +364,8 @@ export const PRICING = {
     id: "fardi_intensive",
     badge: "VIP · مكثّف",
     name: "التدريب الفردي المكثّف",
-    audienceLabel: "لمن يريد أسرع تقدّم ممكن",
-    tagline: "5 لقاءات كل أسبوع — تتكلّم الإنجليزي تقريباً كل يوم.",
+    audienceLabel: "لمن يحتاج تدريباً مكثفاً على مجاله",
+    tagline: "12 حصة فردية + 8 جلسات ممارسة بالشهر",
     price: PRICES.fardi_intensive,
     priceSuffix: "ر.س / شهرياً",
     glance: [
@@ -380,7 +380,7 @@ export const PRICING = {
     priceNote: "12 حصة فردية + 8 جلسات ممارسة كل شهر.",
     ctaLabel: "اطلب التفاصيل",
     // Homepage 1:1 card (2026-09-27) — facts from Ali's package spec.
-    promise: "أسرع تقدّم ممكن — تتكلم إنجليزي تقريباً كل يوم.",
+    promise: "12 حصة فردية + 8 جلسات ممارسة بالشهر",
     inside: [
       { icon: "teacher", label: "معلم خاص", detail: "12 حصة فردية في الشهر" },
       { icon: "mentor", label: "مرشد أكاديمي", detail: "8 جلسات ممارسة على نقاط ضعفك" },

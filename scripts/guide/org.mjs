@@ -117,7 +117,7 @@ export function packages() {
   // (src/content/homePackages.js), so structured data, llms.txt and the pricing page match the visible page.
   const card = (key, id, en, price) => {
     const c = HOME_PACKAGES[key];
-    return { id, name: c.name, en, price, from: false, desc: `${c.desc} يشمل: ${c.inside.join("، ")}.` };
+    return { id, name: c.name, en, price, from: false, desc: `${c.desc}. يشمل: ${c.inside.join("، ")}.` };
   };
   const [asas, tamayuz] = PRICING.tiers;
   return [

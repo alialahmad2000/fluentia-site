@@ -12,8 +12,8 @@ export const SPRINT_ENDPOINT =
 
 export const CLASS_TIME_AR = 'بعد الساعة 8 مساءً';
 export const WAVE_PACKAGES = [
-  { id: 'asas', name: 'أساس', price: PRICES.asas, note: 'شهرياً' },
-  { id: 'tamayuz', name: 'تميّز', price: PRICES.tamayuz, note: 'شهرياً' },
+  { id: 'asas', name: 'أساس · القروب الصغير', price: PRICES.asas, note: 'شهرياً' },
+  { id: 'tamayuz', name: 'تميّز · قروب وحصص خاصة', price: PRICES.tamayuz, note: 'شهرياً' },
 ];
 export const START_LINE_AR = 'القروب يبدأ أول ما يكتمل';
 export const FALLBACK_WAVES = [

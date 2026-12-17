@@ -487,7 +487,7 @@ export default function JoinApply({ seoPath = '/join' }) {
                   <div className="ja-price-group">
                     <p className="ja-price-kind">التدريب الفردي</p>
                     <dl className="ja-price-list">
-                      <div><dt>الفردي المكثّف</dt><dd><b>{fmt(PRICES.fardi_intensive)}</b> ريال شهرياً</dd></div>
+                      <div><dt>التدريب الفردي المكثّف</dt><dd><b>{fmt(PRICES.fardi_intensive)}</b> ريال شهرياً</dd></div>
                       <div><dt>الفردي</dt><dd><b>{fmt(PRICES.fardi)}</b> ريال شهرياً</dd></div>
                     </dl>
                     <p className="ja-price-how">

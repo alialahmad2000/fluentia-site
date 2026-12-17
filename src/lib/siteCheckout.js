@@ -11,11 +11,11 @@ export const SITE_CHECKOUT_ENDPOINT = 'https://nmjexpuycmqcxuxljier.supabase.co/
 /** checkout slug → what the page needs before the server answers (labels only, never a price). */
 export const CHECKOUT_PACKAGES = {
   asas: {
-    kind: 'group', label: 'أساس',
+    kind: 'group', label: 'أساس · القروب الصغير',
     lines: ['8 حصص جماعية مباشرة شهرياً، 7 طلاب كحد أقصى', 'مدرب سعودي يشرح بالعربي والإنجليزي', 'المنصة (من الجوال أو الكمبيوتر) وتقرير بعد كل حصة'],
   },
   tamayuz: {
-    kind: 'group', label: 'تميّز',
+    kind: 'group', label: 'تميّز · قروب وحصص خاصة',
     lines: ['كل ما في أساس، مع 4 حصص فردية شهرياً', 'متابعة يومية وتقييم أسبوعي', 'خطة تطوير شخصية لهدفك'],
   },
   private: {
@@ -24,7 +24,7 @@ export const CHECKOUT_PACKAGES = {
   },
   intensive: {
     kind: 'private', label: 'التدريب الفردي المكثّف',
-    lines: ['12 حصة فردية شهرياً مع مدربك', '8 جلسات ممارسة مع مرشد أكاديمي', 'منهج لمجالك وأسرع تقدّم ممكن'],
+    lines: ['12 حصة فردية شهرياً مع مدربك', '8 جلسات ممارسة مع مرشد أكاديمي', 'منهج مصمم لمجالك ويبدأ بجلسة تشخيص'],
   },
   // 2026-12-10 top tiers: shown, never advertised (private price rows, not in billing_public_prices). One seat each; the
   // server owns price, seats, one_time/months and the bank-transfer option (config prices[slug].top/one_time/transfer).
