@@ -597,8 +597,6 @@ body:has(.theme-light) .st-sound:focus-visible { outline-color: #FAF8F4; }
 }
 @media (min-width: 760px) {
   .theme-light .rp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 56px; }
-  /* desktop order as on the live page: المكثّف first (the right-hand column in RTL), then العادي */
-  .theme-light .rp-card--intensive { order: -1; }
 }
 .theme-light .rp-card {
   display: flex; flex-direction: column; min-width: 0;
@@ -646,7 +644,7 @@ body:has(.theme-light) .st-sound:focus-visible { outline-color: #FAF8F4; }
 /* «لمين هذي الباقة؟»: a sunken panel */
 .theme-light .rp-who { margin-top: 18px; padding: 14px 16px; background: var(--bg-sunken); border-radius: 10px; }
 .theme-light .rp-card.is-navy .rp-who { background: #16253B; }
-.theme-light .rp-who h4 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: inherit; }
+.theme-light .rp-who h5 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: inherit; }
 .theme-light .rp-who ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .theme-light .rp-who li { position: relative; padding-inline-start: 16px; font-size: 14.5px; line-height: 1.75; color: var(--text-secondary); text-wrap: pretty; }
 .theme-light .rp-who li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.78em; width: 6px; height: 6px; border-radius: 50%; background: var(--text-primary); }
@@ -698,6 +696,81 @@ body:has(.theme-light) .st-sound:focus-visible { outline-color: #FAF8F4; }
 .theme-light .rp-policy a { display: inline-flex; align-items: center; min-height: 44px; }
 .theme-light .rp-foot { margin: 8px 0 0; text-align: center; font-size: 16px; line-height: 1.8; color: var(--text-primary); }
 .theme-light .rp-foot a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--border-strong); }
+
+/* ---- Packages: big update, Phase 2 (two tracks, chooser, tables, picker). Flat: navy + the two golds. ---- */
+.theme-light .rp-choose-h { margin: 0; font-size: clamp(24px, 4.4vw, 32px); line-height: 1.35; font-weight: 800; color: var(--text-primary); text-wrap: balance; }
+.theme-light .rp-policy-link { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.theme-light .rp-choose { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 760px; margin: 28px auto 0; }
+@media (min-width: 640px) { .theme-light .rp-choose { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+.theme-light .rp-choose-card {
+  display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; min-height: 44px;
+  background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-card);
+  color: var(--text-primary); text-decoration: none;
+}
+.theme-light .rp-choose-card b { font-size: 20px; font-weight: 800; }
+.theme-light .rp-choose-price { font-size: 15px; font-weight: 700; color: var(--gold-text); }
+.theme-light .rp-choose-blurb { font-size: 14.5px; line-height: 1.7; color: var(--text-secondary); }
+@media (hover: hover) { .theme-light .rp-choose-card:hover { border-color: var(--text-primary); } }
+.theme-light .rp-choose-card:focus-visible,
+.theme-light .rp-fit a:focus-visible,
+.theme-light .rp-malak-link:focus-visible,
+.theme-light .rp-path a:focus-visible,
+.theme-light .rp-policy-link:focus-visible,
+.theme-light .rp-result-link:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }
+.theme-light .rp-track { margin-top: 48px; scroll-margin-top: 88px; }
+.theme-light .rp-track-h { margin: 0; text-align: center; font-size: 26px; line-height: 1.3; font-weight: 800; color: var(--text-primary); }
+.theme-light .rp-sub-h { margin: 0 0 14px; font-size: 21px; line-height: 1.4; font-weight: 800; color: var(--text-primary); }
+.theme-light .rp-card { scroll-margin-top: 88px; }
+.theme-light .rp-price-note { margin: 12px 0 0; padding: 10px 14px; background: var(--bg-sunken); border-radius: 10px; font-size: 14.5px; line-height: 1.75; font-weight: 600; color: var(--text-primary); text-wrap: pretty; }
+.theme-light .rp-grid { margin-top: 20px; }
+@media (min-width: 760px) { .theme-light .rp-grid { margin-top: 24px; } }
+/* the المكثّف card: calmer than the navy one, premium through a flat gold rule and its numbers */
+.theme-light .rp-card--intensive { border-top: 4px solid var(--gold-cta); }
+.theme-light .rp-dur { margin: 16px 0 0; }
+.theme-light .rp-dur p { margin: 0; }
+.theme-light .rp-dur p + p { margin-top: 2px; }
+.theme-light .rp-buy-price { margin: 8px 0 0; text-align: center; font-size: 14px; font-weight: 600; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.theme-light .rp-card.is-navy .rp-buy-price { color: #E3E8EF; }
+.theme-light .rp-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-card); }
+.theme-light .rp-table-wrap:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }
+.theme-light .rp-table-wrap table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.7; }
+.theme-light .rp-table-wrap th,
+.theme-light .rp-table-wrap td { padding: 12px 14px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--border); color: var(--text-primary); }
+.theme-light .rp-table-wrap thead th { background: var(--bg-sunken); font-weight: 800; }
+.theme-light .rp-table-wrap tbody th { font-weight: 700; }
+.theme-light .rp-table-wrap tr:last-child th,
+.theme-light .rp-table-wrap tr:last-child td { border-bottom: 0; }
+.theme-light .rp-compare { max-width: 1000px; margin: 28px auto 0; }
+.theme-light .rp-compare td:nth-child(2), .theme-light .rp-compare thead th:nth-child(2) { background: var(--bg-sunken); }
+.theme-light .rp-malak { max-width: 1000px; margin: 20px auto 0; padding: 18px 20px; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-card); border-inline-start: 4px solid var(--text-primary); }
+.theme-light .rp-malak blockquote { margin: 0; }
+.theme-light .rp-malak-q { margin: 0; font-size: 19px; line-height: 1.6; font-weight: 800; color: var(--text-primary); }
+.theme-light .rp-malak-line { margin: 6px 0 0; font-size: 15px; line-height: 1.8; color: var(--text-secondary); }
+.theme-light .rp-malak-who { margin: 10px 0 0; font-size: 14px; color: var(--text-muted); }
+.theme-light .rp-malak-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--text-primary); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.theme-light .rp-fit { max-width: 1000px; margin: 56px auto 0; scroll-margin-top: 88px; }
+.theme-light .rp-fit th { width: 58%; }
+.theme-light .rp-fit a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; color: var(--text-primary); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.theme-light .rp-picker { max-width: 760px; margin: 48px auto 0; padding: 20px; background: var(--bg-sunken); border: 1px solid var(--border); border-radius: var(--radius-card); scroll-margin-top: 88px; }
+.theme-light .rp-q { margin: 0 0 16px; padding: 0; border: 0; min-width: 0; }
+.theme-light .rp-q legend { display: flex; align-items: center; gap: 10px; padding: 0; margin-bottom: 10px; font-size: 16px; font-weight: 800; color: var(--text-primary); }
+.theme-light .rp-qn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--bg-inverse); color: var(--text-inverse); font-size: 14px; font-variant-numeric: tabular-nums; }
+.theme-light .rp-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.theme-light .rp-opts label { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 18px; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-pill); font-size: 15.5px; font-weight: 600; color: var(--text-primary); cursor: pointer; }
+.theme-light .rp-opts label.is-on { background: var(--bg-inverse); border-color: var(--bg-inverse); color: var(--text-inverse); }
+.theme-light .rp-opts input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.theme-light .rp-opts label:focus-within { outline: 2px solid var(--text-primary); outline-offset: 3px; }
+.theme-light .rp-result { min-height: 0; }
+.theme-light .rp-result-line { margin: 4px 0 0; font-size: 19px; line-height: 1.6; font-weight: 800; color: var(--text-primary); }
+.theme-light .rp-result-note { margin: 6px 0 0; font-size: 14.5px; line-height: 1.75; color: var(--text-secondary); }
+.theme-light .rp-result .rp-buy { margin-top: 12px; }
+.theme-light .rp-result-link { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--text-primary); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.theme-light .rp-paths { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 1000px; margin: 40px auto 0; }
+@media (min-width: 760px) { .theme-light .rp-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+.theme-light .rp-path { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 20px; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-card); }
+.theme-light .rp-path p { margin: 0; font-size: 17px; line-height: 1.75; font-weight: 700; color: var(--text-primary); text-wrap: pretty; }
+.theme-light .rp-path-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.theme-light .rp-path-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 800; color: var(--text-primary); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 /* ============================================================
  * ROUND 2 · R2 — stories + testimonials, «كيف تبدأ؟», the merged platform section,

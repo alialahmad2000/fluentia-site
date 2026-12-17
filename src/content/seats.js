@@ -31,3 +31,10 @@ export function seatLine(key, { group = false } = {}) {
   if (!Number.isFinite(n) || n <= 0) return null;
   return group ? `القروب الجاي باقي فيه ${seatsPhrase(n)}` : `باقي ${seatsPhrase(n)} هالشهر`;
 }
+
+/** Phase 2 (big update): «باقي {n} مقاعد من أصل 7 في القروب الجاي» for the two group packages; null hides the line. */
+export function groupSeatsLine(key) {
+  const n = Math.floor(Number(SEATS[key]));
+  if (!Number.isFinite(n) || n <= 0) return null;
+  return `باقي ${seatsPhrase(n)} من أصل 7 في القروب الجاي`;
+}

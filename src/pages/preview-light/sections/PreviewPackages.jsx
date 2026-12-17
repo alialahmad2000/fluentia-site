@@ -1,79 +1,23 @@
 import { useEffect, useState } from "react";
 import Giant from "../../next/Giant";
 import { TITLES } from "../../next/copy";
-import { AutoRenewNote } from "../../../components/CancelLink";
 import { StudentLine } from "../../../components/pricing/TopTiers";
-import { buildWhatsAppUrl } from "../../../lib/whatsapp";
 import { checkoutPath } from "../../../lib/siteCheckout";
-import { PRICES } from "../../../content/prices.js";
+import { track } from "../../../lib/track";
 import PackagesAnchor from "../../../components/PackagesAnchor";
-import { seatLine } from "../../../content/seats.js";
-import { HOME_PACKAGES as HP } from "../../../content/homePackages.js";
+import { COPY, TRACKS, CARDS, COMPARE, FIT, MALAK, PICKER, fmtPrice, recommend } from "../../../content/packagesSection.js";
 
 /**
- * /preview-light packages (round 2, spec §4). A preview-only twin of the homepage's V1Pricing:
- * one card structure for all four packages, exact copy from the spec.
+ * Packages section (big update, Phase 2): the two-track layout of the spec. All copy, card data, tables and the picker
+ * rules live in src/content/packagesSection.js (also rendered, as static HTML, on /prices by scripts/guide/packages-html.mjs).
  *
- *   name + one line → price → numbers strip → «لمين هذي الباقة؟» → «داخل الباقة» → duration → CTA → seats → more
+ *   chooser → track 1 «القروب الصغير» (أساس, تميّز) → track 2 «التدريب الفردي» (التدريب الفردي, المكثّف) → private comparison
+ *   → Malak → «وش الباقة اللي تناسبك؟» → «ساعدني أختار» → two paths.
  *
- * DOM order = the phone order (التدريب الفردي before التدريب الفردي المكثّف, then تميّز, أساس); on desktop
- * the المكثّف card is placed first through CSS `order`, as on the live page. No card is «recommended»;
- * the 3,100 card is the only navy one (it stays visually apart). The seat lines are the spec's
- * copy, rendered from src/content/seats.js (edit the numbers there; 0 hides the line).
+ * Card: name → short line → price → numbers strip → «لمين هذي الباقة؟» → «داخل الباقة» → duration → CTA → availability.
+ * The التدريب الفردي card is the one navy card; no card is «recommended». Seat numbers: src/content/seats.js (0 hides the line).
  */
-const fmt = (n) => n.toLocaleString("en-US");
-const DUR = "مدة الحصة: من ساعة إلى ساعتين";
-const GROUP_START_LINE = "المجموعة تبدأ عادةً خلال أسبوع أو أسبوعين";
-
-const CARDS = [
-  {
-    id: "fardi", slug: "private", pkg: "fardi", name: HP.fardi.name, short: HP.fardi.short, price: PRICES.fardi,
-    desc: HP.fardi.desc,
-    nums: [["2", "حصة فردية بالأسبوع"], ["1", "جلسة ممارسة بالأسبوع"]],
-    who: [
-      "للموظف اللي يبي يقوّي إنجليزيه للشغل والمحادثة بجدول ثابت.",
-      "للي يحضّر للآيلتس ويبي مدرب خاص.",
-      "للي جدوله ما يسمح بأكثر من حصتين بالأسبوع.",
-    ],
-    inside: HP.fardi.inside,
-    more: true,
-  },
-  {
-    id: "intensive", slug: "intensive", pkg: "fardi_intensive", name: HP.intensive.name, short: HP.intensive.short, price: PRICES.fardi_intensive, navy: true,
-    desc: HP.intensive.desc,
-    nums: [["3", "حصص فردية بالأسبوع"], ["2", "جلسة ممارسة بالأسبوع"]],
-    numsNote: "12 حصة فردية و8 جلسات ممارسة بالشهر",
-    who: [
-      "لأصحاب المناصب وأصحاب الأعمال اللي الإنجليزي جزء من شغلهم اليومي.",
-      "للي يبي يتكلم إنجليزي تقريباً كل يوم، مو مرتين بالأسبوع.",
-      "للي يبي منهج مبني على مجاله بالضبط، وجدول مرن حسب وقته.",
-    ],
-    inside: HP.intensive.inside,
-    more: true,
-  },
-  {
-    id: "tamayuz", slug: "tamayuz", name: HP.tamayuz.name, short: HP.tamayuz.short, price: PRICES.tamayuz, group: true,
-    desc: HP.tamayuz.desc,
-    nums: [["2", "حصة جماعية بالأسبوع"], ["1", "حصة فردية بالأسبوع"]],
-    solo: "4",
-    who: [
-      "للي يحب جو القروب، ويبي حصة خاصة يقوّي فيها نقاط ضعفه.",
-      "للي يبي متابعة أقرب من القروب العادي.",
-    ],
-    inside: HP.tamayuz.inside,
-  },
-  {
-    id: "asas", slug: "asas", name: HP.asas.name, short: HP.asas.short, price: PRICES.asas, group: true,
-    desc: HP.asas.desc,
-    nums: [["2", "حصة جماعية بالأسبوع"], ["7", "طلاب كحد أقصى"]],
-    solo: "—",
-    who: [
-      "للطلاب واللي يبي يبدأ بقروب صغير وميزانية أخف.",
-      "للي يبي يبني أساسه خطوة خطوة مع مجموعة على مستواه.",
-    ],
-    inside: HP.asas.inside,
-  },
-];
+const PRICE_LINES = Object.fromEntries(Object.values(CARDS).map((c) => [c.id, `${c.short}`]));
 
 /* /private for one package, keeping the visitor's query string (UTM survives the hop) */
 function privateHref(pkg, search) {
@@ -97,21 +41,21 @@ function Card({ c, qs }) {
   const collapsible = c.inside.length > COLLAPSE_AFTER + 1;
   const nameId = `rp-${c.id}-name`;
   const moreId = `rp-${c.id}-more`;
-  const seats = seatLine(c.pkg || c.id, { group: !!c.group });
   return (
     <article
       id={`rp-${c.id}`}
-      className={`rp-card rp-card--${c.id}${c.navy ? " is-navy" : ""}${c.group ? " is-group" : ""}${open ? " is-open" : ""}`}
+      className={`rp-card rp-card--${c.id}${c.highlight ? " is-navy" : ""}${c.group ? " is-group" : ""}${open ? " is-open" : ""}`}
       aria-labelledby={nameId}
     >
-      <h3 id={nameId} className="rp-name">{c.name}</h3>
+      <h4 id={nameId} className="rp-name">{c.name}</h4>
       <p className="rp-desc">{c.desc}</p>
 
       <div className="rp-price">
-        <span className="rp-amount">{fmt(c.price)}</span>
+        <span className="rp-amount">{fmtPrice(c.price)}</span>
         <span className="rp-cur">ر.س</span>
         <span className="rp-per">/ شهرياً</span>
       </div>
+      {c.priceNote ? <p className="rp-price-note">{c.priceNote}</p> : null}
 
       <ul className="rp-nums">
         {c.nums.map(([n, label]) => (
@@ -119,19 +63,13 @@ function Card({ c, qs }) {
         ))}
       </ul>
       {c.numsNote ? <p className="rp-nums-note">{c.numsNote}</p> : null}
-      {c.solo ? (
-        <p className={`rp-solo${c.solo === "—" ? " is-none" : ""}`}>
-          <span>حصص فردية بالشهر</span>
-          <b>{c.solo}</b>
-        </p>
-      ) : null}
 
       <div className="rp-who">
-        <h4>لمين هذي الباقة؟</h4>
+        <h5>{COPY.who}</h5>
         <ul>{c.who.map((w) => <li key={w}>{w}</li>)}</ul>
       </div>
 
-      <h4 className="rp-inside-h">داخل الباقة</h4>
+      <h5 className="rp-inside-h">{COPY.inside}</h5>
       <ul className="rp-inside" id={moreId}>
         {c.inside.map((t, i) => (
           <li key={t} className={collapsible && i >= COLLAPSE_AFTER ? "rp-extra" : undefined}><Tick /><span>{t}</span></li>
@@ -143,14 +81,13 @@ function Card({ c, qs }) {
         </button>
       ) : null}
 
-      <p className="rp-dur">{DUR}</p>
+      <div className="rp-dur">{c.durLines.map((l) => <p key={l}>{l}</p>)}</div>
 
-      <a href={`${checkoutPath(c.slug)}?src=pricing`} className="rp-buy" data-cta={`buy_${c.slug}`}>
-        اشترك في {c.short}
-      </a>
-      {seats ? <p className="rp-seats">{seats}</p> : null}
-      {c.group ? <p className="rp-start">{GROUP_START_LINE}</p> : null}
-      {c.more ? (
+      <a href={`${checkoutPath(c.slug)}?src=pricing`} className="rp-buy" data-cta={`buy_${c.slug}`}>{c.cta}</a>
+      <p className="rp-buy-price">{c.priceUnder}</p>
+      {c.seatLine ? <p className="rp-seats">{c.seatLine}</p> : null}
+      <p className="rp-start">{c.availLine}</p>
+      {!c.group ? (
         <a href={privateHref(c.pkg, qs)} className="rp-more" data-cta={`pricing_private_${c.id}`}>
           اكتشف التجربة كاملة <span aria-hidden="true">←</span>
         </a>
@@ -159,11 +96,53 @@ function Card({ c, qs }) {
   );
 }
 
+function Picker() {
+  const [ans, setAns] = useState({});
+  const done = PICKER.questions.every((q) => ans[q.id]);
+  const rec = done ? recommend(ans) : null;
+  const card = rec ? CARDS[rec.id] : null;
+  const pick = (qid, val) => {
+    const next = { ...ans, [qid]: val };
+    setAns(next);
+    if (PICKER.questions.every((q) => next[q.id])) {
+      const r = recommend(next);
+      // client-side only, nothing stored; hero_variant is added by track()
+      track("package_picker_result", { package: CARDS[r.id].short, goal: next.goal, mode: next.mode, budget: next.budget, page_path: window.location.pathname });
+    }
+  };
+  return (
+    <div className="rp-picker" id="rp-picker">
+      <h3 className="rp-sub-h">{COPY.pickerHeading}</h3>
+      {PICKER.questions.map((q, qi) => (
+        <fieldset key={q.id} className="rp-q">
+          <legend><span className="rp-qn" aria-hidden="true">{qi + 1}</span>{q.label}</legend>
+          <div className="rp-opts">
+            {q.options.map(([val, label]) => (
+              <label key={val} className={ans[q.id] === val ? "is-on" : undefined}>
+                <input type="radio" name={`rp-q-${q.id}`} value={val} checked={ans[q.id] === val} onChange={() => pick(q.id, val)} />
+                <span dir={/[\u0600-\u06FF]/.test(label) ? undefined : "ltr"}>{label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+      <div className="rp-result" aria-live="polite">
+        {card ? (
+          <>
+            <p className="rp-result-line">{PICKER.result(card.short)}</p>
+            {rec.note ? <p className="rp-result-note">{PICKER.notes[rec.note]}</p> : null}
+            <a href={`${checkoutPath(card.slug)}?src=pricing_picker`} className="rp-buy" data-cta={`picker_${card.slug}`}>{card.cta}</a>
+            <a href={`#rp-${card.id}`} className="rp-result-link">شوف تفاصيل الباقة</a>
+          </>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
 export default function PreviewPackages() {
   const [qs, setQs] = useState("");
   useEffect(() => { setQs(window.location.search); }, []);
-  const [waHref, setWaHref] = useState("#");
-  useEffect(() => { setWaHref(buildWhatsAppUrl("السلام عليكم، عندي استفسار عن الباقة المناسبة لي")); }, []);
   return (
     <section id="fx-pricing" className="fx-block fx-block--pricing rp">
       <PackagesAnchor />
@@ -172,19 +151,93 @@ export default function PreviewPackages() {
       </div>
       <div className="v1-container">
         <header className="rp-head">
-          <p className="rp-intro">
-            {`باقاتنا الشهرية تبدأ من ${fmt(PRICES.asas)} ريال للقروب، و${fmt(PRICES.fardi)} ريال للتدريب الفردي. تختار باقتك وتشترك مباشرة بمدى أو Apple Pay أو البطاقة.`}
+          <h3 className="rp-choose-h">{COPY.heading}</h3>
+          <p className="rp-renew">
+            {COPY.renew}{" "}
+            <a href={COPY.policyHref} className="rp-policy-link">{COPY.policyLabel}</a>
           </p>
-          <p className="rp-renew">يتجدد شهرياً، وتقدر توقف التجديد أي وقت.</p>
         </header>
-        <div className="rp-grid">
-          {CARDS.map((c) => <Card key={c.id} c={c} qs={qs} />)}
+
+        <nav className="rp-choose" aria-label={COPY.heading}>
+          {TRACKS.map((t) => (
+            <a key={t.id} href={`#${t.anchor}`} className="rp-choose-card" data-cta={`track_${t.id}`}>
+              <b>{t.name}</b>
+              <span className="rp-choose-price">{t.priceLine}</span>
+              <span className="rp-choose-blurb">{t.blurb}</span>
+            </a>
+          ))}
+        </nav>
+
+        {TRACKS.map((t) => (
+          <div key={t.id} className="rp-track" id={t.anchor}>
+            <h3 className="rp-track-h">{t.name}</h3>
+            <div className="rp-grid">
+              {t.cards.map((id) => <Card key={id} c={CARDS[id]} qs={qs} />)}
+            </div>
+            {t.id === "private" ? (
+              <>
+                <div className="rp-compare">
+                  <h4 className="rp-sub-h">{COPY.compareHeading}</h4>
+                  <div className="rp-table-wrap" tabIndex={0} role="region" aria-label={COPY.compareHeading}>
+                    <table>
+                      <thead>
+                        <tr>{COMPARE.head.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr>
+                      </thead>
+                      <tbody>
+                        {COMPARE.rows.map((r) => (
+                          <tr key={r[0]}>
+                            <th scope="row">{r[0]}</th>
+                            {r.slice(1).map((v) => <td key={v}>{v}</td>)}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <aside className="rp-malak" aria-label="قصة طالبة في التدريب الفردي">
+                  <blockquote>
+                    <p className="rp-malak-q">«{MALAK.quote}»</p>
+                    <p className="rp-malak-line">{MALAK.line}</p>
+                  </blockquote>
+                  <p className="rp-malak-who">{MALAK.who}</p>
+                  <a href={MALAK.href} className="rp-malak-link" data-cta="packages_malak">{MALAK.linkLabel} <span aria-hidden="true">←</span></a>
+                </aside>
+              </>
+            ) : null}
+          </div>
+        ))}
+
+        <div className="rp-fit" id="rp-fit">
+          <h3 className="rp-sub-h">{COPY.fitHeading}</h3>
+          <div className="rp-table-wrap">
+            <table>
+              <tbody>
+                {FIT.map((f) => (
+                  <tr key={f.card}>
+                    <th scope="row">{f.need}</th>
+                    <td><a href={`#rp-${f.card}`}>{f.answer}</a></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
-        <AutoRenewNote className="rp-policy" />
-        <p className="rp-foot">
-          محتار أي باقة تناسبك؟ تكلّم مع د. علي مباشرة.{" "}
-          <a href={waHref} target="_blank" rel="noopener noreferrer" data-cta="packages_whatsapp">تواصل عبر WhatsApp ↖</a>
-        </p>
+
+        <Picker />
+
+        <div className="rp-paths">
+          <div className="rp-path">
+            <p>{COPY.pathsStart}</p>
+            <a href="#rp-track-group" className="rp-buy" data-cta="packages_path_start">شوف الباقات</a>
+          </div>
+          <div className="rp-path">
+            <p>{COPY.pathsUnsure}</p>
+            <div className="rp-path-links">
+              <a href="/level-test?src=pricing" data-cta="packages_path_level">اختبر مستواك مجاناً</a>
+              <a href="/meeting?src=pricing" data-cta="packages_path_meeting">احجز لقاء مبدئي</a>
+            </div>
+          </div>
+        </div>
         <StudentLine style={{ color: "var(--text-secondary)" }} />
       </div>
     </section>

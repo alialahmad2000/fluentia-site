@@ -1,0 +1,131 @@
+/**
+ * The packages section as `/` (React: src/pages/preview-light/sections/PreviewPackages.jsx) and `/prices`
+ * (static HTML: scripts/guide/packages-html.mjs) show it. ONE source for the copy, the card data, the two tables and the
+ * picker rules, so the two pages cannot drift. Big update, Phase 2. Plain data and pure functions, no JSX (Node reads it at build time).
+ * Names + one-liners come from homePackages.js, prices from prices.js, seats from seats.js. Never a start date.
+ */
+import { HOME_PACKAGES as HP } from "./homePackages.js";
+import { PRICES } from "./prices.js";
+import { groupSeatsLine } from "./seats.js";
+
+export const fmtPrice = (n) => Number(n).toLocaleString("en-US");
+
+export const COPY = {
+  heading: "وش طريقة التعلّم اللي تناسبك؟",
+  renew: "اشتراك شهري يتجدد تلقائياً، وتقدر تلغي التجديد أي وقت.",
+  policyLabel: "سياسة الاشتراك والإلغاء والاسترداد",
+  policyHref: "/subscription-policy",
+  groupStart: "المجموعة تبدأ عادةً خلال أسبوع أو أسبوعين",
+  privateAvail: "ننسّق مواعيدك حسب وقتك بعد الاشتراك",
+  liveDur: "الحصص المباشرة: 60 دقيقة على الأقل",
+  practiceDur: "جلسات الممارسة: 30 دقيقة على الأقل",
+  tamayuzNote: "بدل القروب بس، تاخذ 4 حصص فردية زيادة كل شهر، مع تقييم أسبوعي وخطة تطوير خاصة فيك.",
+  who: "لمين هذي الباقة؟",
+  inside: "داخل الباقة",
+  perMonth: "ريال شهرياً",
+  compareHeading: "الفرق بين باقتي التدريب الفردي",
+  fitHeading: "وش الباقة اللي تناسبك؟",
+  pickerHeading: "ساعدني أختار",
+  pathsStart: "مستعد تبدأ؟ اختر باقتك واشترك.",
+  pathsUnsure: "محتار؟ اختبر مستواك مجاناً، أو احجز لقاء مبدئي مع د. علي (للتدريب الفردي).",
+};
+
+export const TRACKS = [
+  { id: "group", anchor: "rp-track-group", name: "القروب الصغير", priceLine: `من ${fmtPrice(PRICES.asas)} ريال شهرياً`, blurb: "تتعلم مباشرة مع مجموعة بحد أقصى 7 طلاب.", cards: ["asas", "tamayuz"] },
+  { id: "private", anchor: "rp-track-private", name: "التدريب الفردي", priceLine: `من ${fmtPrice(PRICES.fardi)} ريال شهرياً`, blurb: "مدرب خاص ومنهج على هدفك وجدولك.", cards: ["fardi", "intensive"] },
+];
+
+/** id → card. `pkg` = the key in prices.js / seats.js, `slug` = the checkout slug, `cta` = the button label. */
+export const CARDS = {
+  asas: {
+    id: "asas", slug: "asas", pkg: "asas", name: HP.asas.name, short: HP.asas.short, desc: HP.asas.desc, price: PRICES.asas, group: true,
+    cta: "اشترك في أساس",
+    nums: [["2", "حصة جماعية بالأسبوع"], ["7", "طلاب كحد أقصى"]],
+    who: ["للطلاب واللي يبي يبدأ بقروب صغير وميزانية أخف.", "للي يبي يبني أساسه خطوة خطوة مع مجموعة على مستواه."],
+    inside: HP.asas.inside,
+  },
+  tamayuz: {
+    id: "tamayuz", slug: "tamayuz", pkg: "tamayuz", name: HP.tamayuz.name, short: HP.tamayuz.short, desc: HP.tamayuz.desc, price: PRICES.tamayuz, group: true,
+    cta: "اشترك في تميّز",
+    priceNote: COPY.tamayuzNote,
+    nums: [["2", "حصة جماعية بالأسبوع"], ["1", "حصة فردية بالأسبوع"]],
+    who: ["للي يحب جو القروب، ويبي حصة خاصة يقوّي فيها نقاط ضعفه.", "للي يبي متابعة أقرب من القروب العادي."],
+    inside: HP.tamayuz.inside,
+  },
+  fardi: {
+    id: "fardi", slug: "private", pkg: "fardi", name: HP.fardi.name, short: HP.fardi.short, desc: HP.fardi.desc, price: PRICES.fardi, highlight: true,
+    cta: "ابدأ التدريب الفردي",
+    nums: [["2", "حصة فردية بالأسبوع"], ["1", "جلسة ممارسة بالأسبوع"]],
+    who: ["للموظف اللي يبي يقوّي إنجليزيه للشغل والمحادثة بجدول ثابت.", "للي يحضّر للآيلتس ويبي مدرب خاص.", "للي جدوله ما يسمح بأكثر من حصتين بالأسبوع."],
+    inside: HP.fardi.inside,
+  },
+  intensive: {
+    id: "intensive", slug: "intensive", pkg: "fardi_intensive", name: HP.intensive.name, short: HP.intensive.short, desc: HP.intensive.desc, price: PRICES.fardi_intensive,
+    cta: "ابدأ التدريب الفردي المكثّف",
+    nums: [["3", "حصص فردية بالأسبوع"], ["2", "جلسة ممارسة بالأسبوع"]],
+    numsNote: "12 حصة فردية و8 جلسات ممارسة بالشهر",
+    who: ["لأصحاب المناصب وأصحاب الأعمال اللي الإنجليزي جزء من شغلهم اليومي.", "للي يبي يتكلم إنجليزي تقريباً كل يوم، مو مرتين بالأسبوع.", "للي يبي منهج مبني على مجاله بالضبط، وجدول مرن حسب وقته."],
+    inside: HP.intensive.inside,
+  },
+};
+for (const c of Object.values(CARDS)) {
+  c.priceUnder = `${fmtPrice(c.price)} ${COPY.perMonth}`;
+  c.durLines = c.group ? [COPY.liveDur] : [COPY.liveDur, COPY.practiceDur];
+  // availability: group = seats (from src/content/seats.js; null when 0) + the start line; private = no counter
+  c.seatLine = c.group ? groupSeatsLine(c.pkg) : null;
+  c.availLine = c.group ? COPY.groupStart : COPY.privateAvail;
+}
+
+export const COMPARE = {
+  head: ["", "التدريب الفردي", "التدريب الفردي المكثّف"],
+  rows: [
+    ["الحصص الفردية بالشهر", "8", "12"],
+    ["جلسات الممارسة بالشهر", "4", "8"],
+    ["المنهج", "مخصص على هدفك", "مصمم لمجالك ويبدأ بجلسة تشخيص"],
+    ["المتابعة", "شخصية", "يومية"],
+  ],
+};
+
+export const FIT = [
+  { need: "أبي أبدأ بميزانية أخف", card: "asas", answer: "أساس" },
+  { need: "أبي قروب ومعه حصص خاصة", card: "tamayuz", answer: "تميّز" },
+  { need: "أبي أقوّي إنجليزي الشغل أو أستعد للآيلتس", card: "fardi", answer: "التدريب الفردي" },
+  { need: "أحتاج تدريب مكثف على مجالي", card: "intensive", answer: "التدريب الفردي المكثّف" },
+];
+
+export const MALAK = {
+  // the student's own words (src/data/stories.js), not paraphrased
+  quote: "سووا لي منهج خاص بمجالي",
+  line: "حتى الكلمات اللي أتعلمها هي نفسها اللي أحتاجها بشغلي.",
+  who: "ملاك، قائدة فريق تسويق بإحدى الشركات — تدريب فردي",
+  linkLabel: "شوف قصتها كاملة",
+  href: "/stories?s=malak",
+};
+
+export const PICKER = {
+  questions: [
+    { id: "goal", label: "هدفك", options: [["work", "الشغل"], ["talk", "المحادثة"], ["study", "الدراسة أو الآيلتس"]] },
+    { id: "mode", label: "تفضّل قروب ولا فردي؟", options: [["group", "قروب"], ["private", "فردي"]] },
+    { id: "budget", label: "ميزانيتك الشهرية", options: [["low", "أقل من 1,000"], ["mid", "1,000–2,000"], ["high", "أكثر من 2,000"]] },
+  ],
+  result: (name) => `حسب إجاباتك، نرشّح لك باقة ${name}`,
+  notes: {
+    over: `التدريب الفردي يبدأ من ${fmtPrice(PRICES.fardi)} ريال شهرياً، فالأقرب لميزانيتك أساس.`,
+    ielts: "تحضير الآيلتس داخل باقتي التدريب الفردي فقط.",
+  },
+};
+
+/**
+ * answers {goal, mode, budget} → { id, note? }. Pure and self-contained: scripts/guide/packages-html.mjs inlines this
+ * function (Function.prototype.toString) into /prices, so it must not reference anything outside itself.
+ * Rules: mode picks the track; budget picks the card inside it (a private pick with under 1,000 falls back to أساس, with a note);
+ * goal «الشغل» + private + over 2,000 → المكثّف; goal «الدراسة أو الآيلتس» + group → note that IELTS prep is in the private packages.
+ */
+export function recommend(a) {
+  if (a.mode === "group") {
+    return { id: a.budget === "low" ? "asas" : "tamayuz", note: a.goal === "study" ? "ielts" : "" };
+  }
+  if (a.budget === "low") return { id: "asas", note: "over" };
+  if (a.budget === "high" && a.goal === "work") return { id: "intensive", note: "" };
+  return { id: "fardi", note: "" };
+}

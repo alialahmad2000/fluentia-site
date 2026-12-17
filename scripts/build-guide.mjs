@@ -33,6 +33,7 @@ import { LEGAL, LEGAL_LINE_AR, LEGAL_LINE_EN, LEGAL_LINKS } from "../src/content
 import { brandTitle } from "../src/content/seo.js";
 import { PRICES, fmt } from "../src/content/prices.js";
 import { PAYMENT_MARKS } from "../src/content/paymentMarks.js";
+import { packagesHtml, packagesMd, packagesCss } from "./guide/packages-html.mjs";
 
 import { toPortal } from "../src/lib/portal.js";
 import {
@@ -309,12 +310,14 @@ function pressSlot(name, lang) {
   if (name === "shots") {
     return `<div class="press-shots">${PRESS_SHOTS.map((s) => `<figure class="press-shot"><img src="/next/${s.file}.webp" width="1170" height="2532" alt="${esc(en ? `Fluentia platform: ${s.en}` : `منصّة طلاقة: ${s.ar}`)}" loading="lazy" decoding="async"><figcaption><span>${esc(en ? s.en : s.ar)}</span><span class="dl"><a href="/next/${s.file}.webp" download>WEBP</a></span></figcaption></figure>`).join("")}</div>`;
   }
+  if (name === "packages") return packagesHtml();
   fail(`unknown slot {{${name}}}`);
 }
 function pressSlotMd(name, lang) {
   const en = lang === "en";
   if (name === "logos") return PRESS_LOGOS.map((l) => `- ${en ? l.en : l.ar}: ${l.formats.map((f) => `${SITE}/brand/press/${l.base}.${f}`).join(" , ")}`).join("\n");
   if (name === "shots") return PRESS_SHOTS.map((s) => `- ${en ? s.en : s.ar}: ${SITE}/next/${s.file}.webp`).join("\n");
+  if (name === "packages") return packagesMd();
   fail(`unknown slot {{${name}}}`);
 }
 
@@ -610,7 +613,7 @@ ${alternates.join("\n")}
 <meta name="twitter:title" content="${esc(page.h1)}">
 <meta name="twitter:description" content="${esc(page.description)}">
 <meta name="twitter:image" content="${OG_GUIDE}">
-<style>${CSS}</style>
+<style>${CSS}${/^\{\{packages\}\}\s*$/m.test(page.body) ? packagesCss : ""}</style>
 ${ld.join("\n")}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-19G2SJ1WYL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-19G2SJ1WYL');</script>
