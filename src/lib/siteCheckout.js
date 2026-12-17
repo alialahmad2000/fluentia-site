@@ -4,6 +4,9 @@
  * this module only fetches and caches them. Never throws: a failure is { ok:false, error }.
  */
 import { getAttribution } from './attribution';
+import { timedFetch } from './timedFetch';
+import { PRICES, fmt } from '../content/prices.js';
+import { buildWhatsAppUrl } from './whatsapp';
 export { loadMoyasar } from './guestCheckout';
 
 export const SITE_CHECKOUT_ENDPOINT = 'https://nmjexpuycmqcxuxljier.supabase.co/functions/v1/site-checkout';
@@ -67,13 +70,29 @@ export const soldOut = (slug, cfg) => {
 export const CHECKOUT_SLUGS = Object.keys(CHECKOUT_PACKAGES);
 export const checkoutPath = (slug) => `/checkout/${slug}`;
 
-export async function checkoutCall(body) {
+/* ── backend down (2026-12-17): the price + WhatsApp fallback. Prices are the SAME constants /prices is built from
+ * (src/content/prices.js, synced from the DB price table) — never a second list. ── */
+const STATIC_PRICE_KEY = { asas: 'asas', tamayuz: 'tamayuz', private: 'fardi', intensive: 'fardi_intensive', elite: 'elite', 'full-fluency': 'full_fluency' };
+/** Official gross SAR for a checkout slug from the /prices constants, or null. */
+export const staticPriceSar = (slug) => {
+  const n = Number(PRICES[STATIC_PRICE_KEY[slug]]);
+  return Number.isFinite(n) && n > 0 ? n : null;
+};
+export const fmtSar = (n) => fmt(n);
+/** «أساس · القروب الصغير» → «أساس» (the package name a person would say). */
+export const packageName = (label) => String(label || '').split(' · ')[0].trim();
+/** wa.me link for «كمّل اشتراكك على واتساب» (keeps a stored referral code, like every site WhatsApp button). */
+export const checkoutWhatsAppUrl = (label) => buildWhatsAppUrl(`السلام عليكم، أبي أشترك في ${packageName(label)}. أرسلوا لي رابط الدفع.`);
+/** How long the first config call may take before the page switches to the fallback. */
+export const CONFIG_TIMEOUT_MS = 6000;
+
+export async function checkoutCall(body, { timeout = 20000 } = {}) {
   try {
-    const res = await fetch(SITE_CHECKOUT_ENDPOINT, {
+    const res = await timedFetch(SITE_CHECKOUT_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
-    });
+    }, timeout);
     return await res.json();
   } catch {
     return { ok: false, error: 'network' };
@@ -101,11 +120,12 @@ export function cachedCheckoutConfig() {
   return s ? s.data : null;
 }
 
-export function fetchCheckoutConfig() {
+/** → the config, or null when the server failed / did not answer within `timeout` ms (failures are never cached). */
+export function fetchCheckoutConfig({ timeout = CONFIG_TIMEOUT_MS } = {}) {
   const s = readStored();
   if (s) return Promise.resolve(s.data);
   if (inflight) return inflight;
-  inflight = checkoutCall({ action: 'config' }).then((r) => {
+  inflight = checkoutCall({ action: 'config' }, { timeout }).then((r) => {
     inflight = null;
     if (r && r.ok) {
       mem = { t: Date.now(), data: r };

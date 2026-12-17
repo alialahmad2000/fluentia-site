@@ -151,6 +151,9 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake }) {
         ) : (
           <>
             <h2 className="lt2-h3" id="lt2-next">الخطوة الجاية</h2>
+            {run.contactPending && (
+              <p className="lt2-border" role="status" data-testid="lt2-unsaved">{female ? 'ما قدرنا نحفظ نتيجتك عندنا الحين. أرسليها لنا على واتساب ونتواصل معك.' : 'ما قدرنا نحفظ نتيجتك عندنا الحين. أرسلها لنا على واتساب ونتواصل معك.'}</p>
+            )}
             <p style={{ margin: '0 0 14px', color: 'var(--text-2)' }}>{female ? 'اشتركي الحين، ونحدد لك القروب أو البرنامج المناسب لمستواك. أو أرسلي نتيجتك على واتساب ونتواصل معك.' : 'اشترك الحين، ونحدد لك القروب أو البرنامج المناسب لمستواك. أو أرسل نتيجتك على واتساب ونتواصل معك.'}</p>
             {/* Join system (2026-12-04): F1 (2026-12-13): pay-first, the primary action is the packages page. */}
             <a className="lt2-cta is-block" href="/prices?src=level_test" onClick={() => trackBookClick({ attempt: attId, via: 'join' })}>

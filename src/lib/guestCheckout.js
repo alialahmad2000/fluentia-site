@@ -3,15 +3,17 @@
  * Talks to the guest-checkout edge function (verify_jwt off, CORS allows this origin). Amounts come from the server;
  * the page only shows them. Never throws: a failure is { ok:false, error }.
  */
+import { timedFetch } from './timedFetch';
+
 export const GUEST_ENDPOINT = 'https://nmjexpuycmqcxuxljier.supabase.co/functions/v1/guest-checkout';
 
-export async function guestCall(body) {
+export async function guestCall(body, { timeout = 15000 } = {}) {
   try {
-    const res = await fetch(GUEST_ENDPOINT, {
+    const res = await timedFetch(GUEST_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
-    });
+    }, timeout);
     return await res.json();
   } catch {
     return { ok: false, error: 'network' };

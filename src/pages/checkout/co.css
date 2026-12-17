@@ -239,3 +239,9 @@
 
 .co-moy div#mysr form p:not(.text-error) { color: var(--co-muted) !important; }
 .co-moy div#mysr form p:not(.text-error) svg { color: var(--co-muted) !important; }
+
+/* backend down (2026-12-17): static price + one WhatsApp button, flat */
+.co-down { padding: 20px 16px; border: 1px solid var(--co-line); border-radius: 6px; background: var(--co-surface); }
+.co-down-p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--co-ink); }
+.co-alert .co-help { display: flex; margin-block-start: 4px; }
+.co a.co-btn--primary { color: #fff; text-decoration: none; } /* beats `.ja a { color: inherit }` for link buttons */

@@ -5,8 +5,8 @@ import { Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { fireTikTokInitiateCheckout } from '../../lib/tiktokPixel';
 import { track } from '../../lib/track';
 import {
-  CHECKOUT_PACKAGES, cachedCheckoutConfig, checkoutCall, checkoutSrc, fetchCheckoutConfig, isOneTime, loadMoyasar,
-  priceUnit, saudiPhone, sarFromHalalas, soldOut,
+  CHECKOUT_PACKAGES, cachedCheckoutConfig, checkoutCall, checkoutSrc, checkoutWhatsAppUrl, fetchCheckoutConfig, fmtSar, isOneTime,
+  loadMoyasar, priceUnit, saudiPhone, sarFromHalalas, soldOut, staticPriceSar,
 } from '../../lib/siteCheckout';
 import { putSigned } from '../apply/api';
 import CoHeader from './CoHeader';
@@ -28,6 +28,10 @@ import './co.css';
  * 2026-12-10 top tiers (elite, full-fluency): a one-time tier (server flag prices[slug].one_time) has no renewal consent and never
  * saves the card; a tier with prices[slug].transfer also offers «تحويل بنكي» (bank details from the config → receipt upload →
  * pending until an admin confirms). Seats 0 (or `start` → sold_out) → «المقعد محجوز» + the priority form.
+ * Backend down (2026-12-17, Supabase paused): the config call gives up after 6 s → the official price from the /prices
+ * constants (src/content/prices.js) + one primary «كمّل اشتراكك على واتساب» button. No phone field, no card form, no payment
+ * marks in that state. One quiet retry in the background; if it answers, the normal checkout appears by itself. Every page
+ * load tries the server first, so the normal flow comes back on its own when the backend is restored (no deploy).
  */
 const ERR = {
   bad_phone: 'رقم الجوال لازم يكون سعودي، مثل 0501234567.',
@@ -121,9 +125,12 @@ function OfferNotice({ v }) {
         <section className="co-notice" aria-labelledby="co-h1">
           <h1 className="co-notice-h" id="co-h1">{title}</h1>
           <p className="co-notice-p">{body}</p>
-          {v.failed
-            ? <button type="button" className="co-btn" onClick={() => window.location.reload()}>تحديث الصفحة</button>
-            : <a className="co-btn" href={wa} target="_blank" rel="noopener noreferrer">تواصل معنا على واتساب</a>}
+          {v.failed ? (
+            <>
+              <a className="co-btn co-btn--primary" href={`https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم، فتحت رابط الدفع وما اشتغل. أرسلوا لي رابط الدفع.')}`} target="_blank" rel="noopener noreferrer">كمّل اشتراكك على واتساب</a>
+              <button type="button" className="co-link" onClick={() => window.location.reload()}>تحديث الصفحة</button>
+            </>
+          ) : <a className="co-btn" href={wa} target="_blank" rel="noopener noreferrer">تواصل معنا على واتساب</a>}
         </section>
       </main>
     </div>
@@ -160,10 +167,19 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
   const initFired = useRef(false);
   const inv = useInviteCode();
 
+  // Config: 6 s, then the fallback (cfg false) and ONE quiet retry; a late answer brings the normal checkout back by itself.
   useEffect(() => {
     let off = false;
-    fetchCheckoutConfig().then((c) => { if (!off) setCfg(c || false); });
-    return () => { off = true; };
+    let t = 0;
+    fetchCheckoutConfig().then((c) => {
+      if (off) return;
+      if (c) { setCfg(c); return; }
+      setCfg(false);
+      t = setTimeout(() => {
+        fetchCheckoutConfig({ timeout: 15000 }).then((c2) => { if (!off && c2) setCfg(c2); });
+      }, 3000);
+    });
+    return () => { off = true; clearTimeout(t); };
   }, []);
 
   const price = testKey ? testPrice : offer ? { gross_halalas: offer.gross_halalas, label_ar: offer.custom ? meta.label : offer.label_ar } : (cfg && cfg.prices && cfg.prices[slug]);
@@ -175,6 +191,10 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
   const bank = (cfg && cfg.bank) || null;
   const top = !testKey && !offer && !!((price && price.top) || meta.top);
   const sold = !testKey && !offer && (gone || soldOut(slug, cfg));
+  // backend unreachable: official static price + WhatsApp, never a dead end (the test page has no fallback)
+  const down = cfg === false && !testKey;
+  const staticSar = down && gross == null ? staticPriceSar(slug) : null;
+  const waBuy = useMemo(() => checkoutWhatsAppUrl(label), [label]);
   const hello = offer ? offerName(offer.name) : '';
   // «تدفع مرة وحدة وتوفر …»: both prices from the server, never a number in the code
   const saving = useMemo(() => {
@@ -266,7 +286,8 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
   const wa = useMemo(() => `https://wa.me/${WA}?text=${encodeURIComponent(`مرحباً، واجهت مشكلة في الدفع لباقة ${label}`)}`, [label]);
   const locked = !!co || busy || !!offer;
   const waitText = !phoneOk ? 'بعد رقم جوالك يظهر الدفع.' : err ? 'لازم تصحيح الخطأ أولاً.' : 'لحظات…';
-  const total = gross != null ? `${sarFromHalalas(gross)} ر.س` : '';
+  const shown = gross != null ? sarFromHalalas(gross) : staticSar != null ? fmtSar(staticSar) : ''; // price on screen
+  const total = shown ? `${shown} ر.س` : '';
   const phoneBad = touched && phone.trim() !== '' && !phoneOk && !offer;
   const unit = testKey ? 'ر.س / شهرياً' : priceUnit(slug, price);
 
@@ -290,15 +311,13 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
             <p className="co-kicker">{sold ? 'المقعد محجوز' : offer ? (hello ? `أهلاً ${hello}، هذا رابط الدفع الخاص فيك` : 'رابط الدفع الخاص فيك') : 'احجز مقعدك'}</p>
             <h1 className="co-h1" id="co-h1">{label}</h1>
 
-            <div className={`co-price${gross != null ? ' co-price--ok' : ''}`} aria-live="polite">
-              {gross != null ? (
+            <div className={`co-price${shown ? ' co-price--ok' : ''}`} aria-live="polite">
+              {shown ? (
                 <>
-                  <span className="co-price-n" dir="ltr" data-testid="dc-price">{sarFromHalalas(gross)}</span>
+                  <span className="co-price-n" dir="ltr" data-testid="dc-price">{shown}</span>
                   <span className="co-price-u">{unit}</span>
                 </>
-              ) : cfg === false ? (
-                <span className="co-price-u">تعذّر تحميل السعر. تقدر تحدّث الصفحة.</span>
-              ) : (
+              ) : down ? null : (
                 <span className="co-skel" aria-busy="true" aria-label="جاري تحميل السعر" />
               )}
             </div>
@@ -309,7 +328,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                 <span>تفاصيل الطلب</span>
                 <svg className="co-bar-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
               </span>
-              <span className="co-bar-t">{gross != null ? <><span dir="ltr">{sarFromHalalas(gross)}</span> {unit}</> : null}</span>
+              <span className="co-bar-t">{shown ? <><span dir="ltr">{shown}</span> {unit}</> : null}</span>
             </button>
 
             <div className={`co-det${sumOpen ? ' is-open' : ''}`} id="co-det">
@@ -332,6 +351,14 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
           <section className="co-pay" aria-label="الدفع">
             {sold ? (
               <PriorityForm slug={slug} label={label} src={`checkout_${slug}_soldout`} />
+            ) : down ? (
+              <div className="co-down" data-testid="dc-down">
+                <p className="co-down-p">الدفع من الصفحة متوقف مؤقتاً. راسلنا ونرسل لك رابط الدفع مباشرة.</p>
+                <a className="co-btn co-btn--primary" href={waBuy} target="_blank" rel="noopener noreferrer"
+                  onClick={() => { try { track('checkout_whatsapp_fallback', { package: slug }); } catch { /* analytics only */ } }}>
+                  كمّل اشتراكك على واتساب
+                </a>
+              </div>
             ) : (
               <>
                 {failed && (
@@ -364,6 +391,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                     <div className="co-alert" role="alert">
                       <p className="co-alert-p">{err}</p>
                       {phoneOk && <button type="button" className="co-btn co-btn--small" onClick={retry}>إعادة المحاولة</button>}
+                      {!offer && <a className="co-help" href={waBuy} target="_blank" rel="noopener noreferrer">أو كمّل اشتراكك على واتساب</a>}
                     </div>
                   )}
                   {cfg && cfg.ready === false && !err && <p className="co-err" role="alert">{ERR.card_unavailable}</p>}

@@ -8,6 +8,7 @@
  */
 import { getAttribution, getOppref } from '../../lib/attribution';
 import { getVisitorId } from '../../utils/affiliateTracking';
+import { timedFetch } from '../../lib/timedFetch';
 
 export const ENDPOINT =
   (import.meta.env && import.meta.env.VITE_JOIN_ENDPOINT) ||
@@ -73,11 +74,11 @@ export function startContext(pathname) {
 
 export async function call(action, body = {}) {
   try {
-    const res = await fetch(ENDPOINT, {
+    const res = await timedFetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action, ...body }),
-    });
+    }, 15000); // no answer in 15 s = 'network' (the page then offers WhatsApp)
     const j = await res.json().catch(() => null);
     if (!j || typeof j !== 'object') return { ok: false, error: res.ok ? 'bad_response' : `http_${res.status}` };
     return j;

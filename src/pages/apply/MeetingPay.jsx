@@ -351,9 +351,12 @@ export default function MeetingPay({ token }) {
           )}
           {(state === 'missing' || state === 'network') && (
             <section className="ja-card">
-              <h1 className="ja-h1">{state === 'network' ? 'الاتصال انقطع' : 'الرابط ما اشتغل'}</h1>
-              <p className="ja-lead">{state === 'network' ? 'تأكد من النت وحدّث الصفحة.' : 'تأكد إنك فتحت الرابط كامل كما وصلك، أو كلمنا على واتساب ونرسله لك من جديد.'}</p>
-              <a className="ja-btn ja-btn--primary" href={`https://wa.me/${WA}`} target="_blank" rel="noopener noreferrer">واتساب طلاقة</a>
+              <h1 className="ja-h1">{state === 'network' ? 'ما قدرنا نفتح الصفحة الحين' : 'الرابط ما اشتغل'}</h1>
+              <p className="ja-lead">{state === 'network' ? 'الصفحة متوقفة مؤقتاً. راسلنا على واتساب ونرسل لك رابط الدفع مباشرة، أو حدّث الصفحة بعد شوي.' : 'تأكد إنك فتحت الرابط كامل كما وصلك، أو كلمنا على واتساب ونرسله لك من جديد.'}</p>
+              <a className="ja-btn ja-btn--primary" target="_blank" rel="noopener noreferrer"
+                href={`https://wa.me/${WA}${state === 'network' ? `?text=${encodeURIComponent('السلام عليكم، أبي أكمل حجز اللقاء المبدئي ورابط الصفحة ما اشتغل. أرسلوا لي رابط الدفع.')}` : ''}`}>
+                {state === 'network' ? 'كمّل حجزك على واتساب' : 'واتساب طلاقة'}
+              </a>
             </section>
           )}
           {state === 'ready' && view && (

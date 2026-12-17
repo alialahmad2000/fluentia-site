@@ -7,17 +7,19 @@
 import { SUPABASE_URL } from '../../utils/tracking';
 import { getStoredRef, getVisitorId } from '../../utils/affiliateTracking';
 import { getAttribution } from '../../lib/attribution';
+import { timedFetch } from '../../lib/timedFetch';
 
 const FN = `${SUPABASE_URL}/functions/v1/level-test-submit`;
 
 async function call(action, payload, { keepalive = false } = {}) {
   try {
-    const res = await fetch(FN, {
+    // 15 s cap: a backend that never answers must not hold the result screen (keepalive = page-hide beacon, no cap)
+    const res = await timedFetch(FN, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action, ...payload }),
       keepalive,
-    });
+    }, keepalive ? 0 : 15000);
     const data = await res.json().catch(() => ({}));
     return res.ok ? data : { ...data, error: data?.error || `http_${res.status}`, status: res.status };
   } catch {
