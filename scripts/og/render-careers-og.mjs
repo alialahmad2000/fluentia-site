@@ -25,6 +25,8 @@ const TARGETS = {
   home: ["home-og.html", "home-v2.png"],
   "home-v3": ["home-v3-og.html", "home-v3.png"],
   guide: ["guide-og.html", "guide-v2.png"],
+  private: ["private-og.html", "private-v1.png"],
+  "home-en": ["home-en-og.html", "home-en-v1.png"],
 };
 const target = process.argv[2] || "careers";
 if (!TARGETS[target]) throw new Error(`unknown target "${target}" — one of: ${Object.keys(TARGETS).join(", ")}`);
