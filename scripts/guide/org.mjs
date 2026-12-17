@@ -21,8 +21,6 @@ export const PROFILES = [
   { label: "TikTok", handle: "@fluentia_", url: "https://www.tiktok.com/@fluentia_" },
   { label: "Instagram", handle: "@fluentia__", url: "https://www.instagram.com/fluentia__" },
 ];
-/** The founder's own profile (NOT a brand account): Person sameAs only, never Organization. */
-export const FOUNDER_X_URL = "https://x.com/qxsali";
 export const ALI_ID = `${SITE}/#ali`;
 
 export const DISAMBIGUATION_AR =
@@ -106,7 +104,7 @@ export const PERSON_LD = {
   url: `${SITE}/about#ali`,
   worksFor: { "@id": ORG_ID },
   knowsLanguage: ["ar", "en"],
-  sameAs: [FOUNDER_X_URL],
+  // Ali 2026-12-17: no personal accounts anywhere (no sameAs on the founder); academy accounts only, on the Organization.
 };
 
 /** The packages on sale, read from the homepage's own pricing source so

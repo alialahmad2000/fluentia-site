@@ -3,7 +3,7 @@
  * ~/Downloads/FLUENTIA-TOP-TIERS-AND-PRICING-LADDER.md, nothing added: no results, testimonials or numbers beyond it.
  * NO PRICE in this file: prices come from the price table (PRICES via scripts/sync-prices.mjs for the prerendered
  * HTML, then the live site-checkout config). The saving line is computed from those two prices.
- * The 4th-month line is the ONLY guarantee allowed, and only under full_fluency.
+ * No outcome promise anywhere on this page (the 4th-month-free line was removed 2026-12-17).
  * Shown, never advertised: not in ads, WhatsApp templates, the wave writer or bot price lists.
  */
 
@@ -45,12 +45,12 @@ export const ELITE_TIERS = [
     oneTime: true,
     unit: "دفعة وحدة لـ 3 شهور، بدون تجديد تلقائي",
     capacity: "مقعد واحد كل ربع سنة",
-    // one paragraph in the top-tier band (the 4th-month line is the ONLY guarantee allowed, and only here)
-    brief: ["التجربة كاملة لـ 3 شهور، بهدف واضح من أول يوم.", "إذا ما وصلت لهدفك خلال 3 شهور، نكمل معك الشهر الرابع مجاناً."],
+    // one paragraph in the top-tier band (no outcome promise: Ali 2026-12-17 removed the 4th-month-free line)
+    brief: ["التجربة كاملة لـ 3 شهور، بهدف واضح من أول يوم.", "نتابع تقدمك أول بأول، وتتحدّث الخطة حسب مستواك وهدفك."],
     points: [
       { text: "كل ما في «برنامج النخبة» لمدة 3 شهور.", link: "#elite" },
       { text: "نحدد معك هدف واضح من أول يوم: اجتماعاتك بالإنجليزي، أو مقابلتك، أو ابتعاثك." },
-      { text: "إذا ما وصلت لهدفك خلال 3 شهور، نكمل معك الشهر الرابع مجاناً." },
+      { text: "نتابع تقدمك أول بأول، وتتحدّث الخطة حسب مستواك وهدفك." },
       { saving: true }, // «تدفع مرة وحدة وتوفر <elite×3 − full_fluency> ريال مقارنة بالنخبة 3 شهور.»
     ],
     transferNote: "تقدر تدفع بمدى أو Apple Pay أو البطاقة، أو بتحويل بنكي.",

@@ -421,7 +421,7 @@ export function Packages() {
         <div className="cv-pk-grid">
           {group.map((t) => (
             <article key={t.id} className={`cv-pk-card ${t.isHero ? "is-hero" : ""}`}>
-              {t.isHero && <p className="cv-pk-badge">{PACKAGES.recommended}</p>}
+              {t.isHero && PACKAGES.recommended && <p className="cv-pk-badge">{PACKAGES.recommended}</p>}
               <h3 className="cv-pk-name">{t.name}</h3>
               <p className="cv-pk-tag">{t.tagline}</p>
               <Price n={t.price} />

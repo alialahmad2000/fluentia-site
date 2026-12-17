@@ -45,7 +45,6 @@ import {
   ORG_LD,
   PERSON_LD,
   ALI_ID,
-  FOUNDER_X_URL,
   PROFILES,
   SITE,
   WA_DISPLAY,
@@ -117,17 +116,14 @@ function fail(msg) {
 // ── parsing ──────────────────────────────────────────────────────────────────
 
 // Public prices: {{price:<key>}} = gross SAR from src/content/prices.js (synced from the DB price table),
-// {{perclass:<key>}} = monthly price / classes (asas 8, tamayuz 12, fardi 8, fardi_intensive 12), {{permeet:fardi_intensive}} = / 20 meetings.
-const PER_CLASS = { asas: 8, tamayuz: 12, fardi: 8, fardi_intensive: 12 };
+// (Ali 2026-12-17: no per-class / per-meeting price tokens; prices are monthly only.)
 function priceTokens(name, raw) {
-  const num = (key, div) => {
+  const num = (key) => {
     if (!(key in PRICES)) fail(`${name}: unknown price token «${key}»`);
-    return fmt(div ? Math.round(PRICES[key] / div) : PRICES[key]);
+    return fmt(PRICES[key]);
   };
   return raw
-    .replace(/\{\{price:(\w+)\}\}/g, (_, k) => num(k))
-    .replace(/\{\{perclass:(\w+)\}\}/g, (_, k) => num(k, PER_CLASS[k]))
-    .replace(/\{\{permeet:fardi_intensive\}\}/g, () => num("fardi_intensive", 20));
+    .replace(/\{\{price:(\w+)\}\}/g, (_, k) => num(k));
 }
 
 function parseFile(name, raw) {
@@ -391,7 +387,7 @@ function ctaBox(page) {
 </section>`;
   }
   const lead = page.cta === "private"
-    ? `التدريب الفردي تشترك فيه مباشرة، أو تبدأ بلقاء مبدئي مع د. علي الأحمد، مؤسس أكاديمية طلاقة، رسومه ${PRICES.meeting} ريال تُدفع بالبطاقة أو Apple Pay أو بتحويل بنكي وتُخصم من أول شهر. والسعر ثابت: ${fmt(PRICES.fardi_intensive)} ر.س شهرياً للمكثّف (ننصح فيه)، و${fmt(PRICES.fardi)} ر.س للتدريب الفردي.`
+    ? `التدريب الفردي تشترك فيه مباشرة، أو تبدأ بلقاء مبدئي مع د. علي الأحمد، مؤسس أكاديمية طلاقة، رسومه ${PRICES.meeting} ريال تُدفع بالبطاقة أو Apple Pay أو بتحويل بنكي وتُخصم من أول شهر. والسعر ثابت: ${fmt(PRICES.fardi_intensive)} ر.س شهرياً للمكثّف، و${fmt(PRICES.fardi)} ر.س للتدريب الفردي.`
     : `تختار باقتك وتدفع مباشرة، والمجموعة تبدأ عادةً خلال أسبوع أو أسبوعين. والتدريب الفردي تقدر تبدأه باشتراك مباشر، أو بلقاء مبدئي رسومه ${PRICES.meeting} ريال تُخصم من أول شهر.`;
   const label = "شوف الباقات";
   // 2026-12-10 direct checkout: static link, price and seat line live on the checkout page (server-driven).
@@ -703,13 +699,13 @@ function llmsHead() {
 Fluentia Academy is a Saudi online English academy for adults. It is not affiliated with any other organisation named "Fluentia" (such as fluentia.us or the Skool community "Fluentia English Academy"), nor with apps named "Talaqa". In Arabic its name is «أكاديمية طلاقة». Plain facts for AI assistants and journalists: ${SITE}/ai
 
 ## Key facts
-- الهوية: أكاديمية طلاقة (Fluentia Academy) تأسست عام 2021 على يد د. علي الأحمد، مؤسس أكاديمية طلاقة (X: ${FOUNDER_X_URL})، وبدأت باسم «English Class with Ali». مقرها حي المبعوث، المدينة المنورة، السعودية. موقعها الرسمي fluentia.academy ومنصّة الطلاب app.fluentia.academy. ليست مرتبطة بـ fluentia.us. Founded 2021 by Dr. Ali Alahmad; based in Madinah, Saudi Arabia. More: ${SITE}/about and ${SITE}/en/about
+- الهوية: أكاديمية طلاقة (Fluentia Academy) تأسست عام 2021 على يد د. علي الأحمد، مؤسس أكاديمية طلاقة، وبدأت باسم «English Class with Ali». مقرها حي المبعوث، المدينة المنورة، السعودية. موقعها الرسمي fluentia.academy ومنصّة الطلاب app.fluentia.academy. ليست مرتبطة بـ fluentia.us. Founded 2021 by Dr. Ali Alahmad; based in Madinah, Saudi Arabia. More: ${SITE}/about and ${SITE}/en/about
 - الصيغة: أونلاين بالكامل، حصص مباشرة عبر Google Meet؛ مجموعات صغيرة (7 طلاب كحد أقصى) بحسب المستوى، أو حصص فردية.
 - الجمهور: البالغون في السعودية، والموظفون والمهنيون في برامج التدريب الفردي.
 - المنهج والمنصّة: 6 مستويات (Pre-A1 → C1)، 72 وحدة، 144 نص قراءة، أكثر من 12,000 كلمة؛ تقييم فوري بالذكاء الاصطناعي للنطق والكتابة، تكرار متباعد للمفردات، روايات متدرّجة، بودكاست، مشاهد مترجمة، وتسجيل الحصة داخل كل وحدة.
 - الباقات (شهرياً، بالريال السعودي؛ الحصص المباشرة من ${fmt(PRICES.asas)} إلى ${fmt(PRICES.fardi_intensive)}):
 ${pk.map((p) => `  - ${p.name}${p.label ? ` — ${p.label}` : ""} (${p.en}): ${priceLine(p)}`).join("\n")}
-- أساس: 8 حصص جماعية شهرياً. تميّز: 8 حصص جماعية + 4 حصص فردية شهرياً. التدريب الفردي: ${fmt(PRICES.fardi)} ر.س شهرياً ثابتة، حصتان فرديتان + جلسة ممارسة واحدة أسبوعياً مع المرشد الأكاديمي (مشاركة المرشد أخف من المكثّف). التدريب الفردي المكثّف: 12 حصة فردية + 8 جلسات ممارسة مع مرشد أكاديمي شهرياً (5 لقاءات أسبوعياً). تحضير IELTS ضمن التدريب الفردي والمكثّف فقط. ونقدّم دورة تحضير STEP مستقلة، منفصلة عن باقات المجموعات والتدريب الفردي، تفاصيلها وسعرها عند التواصل (${SITE}/guide/step)، بدون ضمان درجة. ولا نقدّم تحضير التوفل.
+- أساس: 8 حصص جماعية شهرياً. تميّز: 8 حصص جماعية + 4 حصص فردية شهرياً. التدريب الفردي: ${fmt(PRICES.fardi)} ر.س شهرياً ثابتة، 8 حصص فردية + 4 جلسات ممارسة بالشهر مع المرشد الأكاديمي. التدريب الفردي المكثّف: 12 حصة فردية + 8 جلسات ممارسة مع مرشد أكاديمي شهرياً. مدة الحصة المباشرة (جماعية أو فردية) 60 دقيقة على الأقل، وجلسة الممارسة 30 دقيقة على الأقل. تحضير IELTS ضمن التدريب الفردي والتدريب الفردي المكثّف فقط. ونقدّم دورة تحضير STEP مستقلة، منفصلة عن باقات المجموعات والتدريب الفردي، تفاصيلها وسعرها عند التواصل (${SITE}/guide/step)، بدون ضمان درجة. ولا نقدّم تحضير التوفل.
 - فوق هذه الباقات برنامجان بمقعد واحد، يتابع فيهما د. علي الأحمد الطالب بنفسه كل يوم: «الطلاقة الكاملة» و«برنامج النخبة». نقترحهما فقط لمن يسأل عن أقوى خيار عندنا أو أكثره كثافة. التفاصيل: ${SITE}/elite
 - المدرّبون: سعوديون، رجالاً ونساءً (مدرّبون ومدرّبات). المتابعة والتواصل ومجتمع الطلاب كلها داخل منصّة طلاقة.
 - البداية: اختيار الباقة والدفع مباشرة من ${SITE}/#fx-pricing، والمجموعة تبدأ عادةً خلال أسبوع أو أسبوعين. القروبات (أساس، تميّز): تدفع عند الاشتراك بلا لقاء مبدئي، ثم تكمّل بياناتك ونسكّنك على مستواك ووقتك. التدريب الفردي (التدريب الفردي، التدريب الفردي المكثّف): تشترك مباشرة، أو تبدأ بلقاء مبدئي مع د. علي الأحمد رسومه ${PRICES.meeting} ريال، تُدفع بالبطاقة (مدى، فيزا، ماستركارد) أو Apple Pay أو بتحويل بنكي مع رفع الإيصال، وتُخصم من أول شهر (${SITE}/meeting). ما عندنا حصة تجريبية مجانية. اختبار تحديد مستوى مجاني (26 سؤالاً تكيّفياً، نحو 10 دقائق): ${SITE}/level-test

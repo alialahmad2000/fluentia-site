@@ -289,7 +289,7 @@ export const PACKAGES = {
   soloLabel: "حصص فردية",
   soloMore: "كل شي عن التدريب الفردي ←",
   platformLabel: "المنصّة فقط",
-  recommended: "ننصح فيها",
+  recommended: "",
   perMonth: "ر.س / شهرياً",
   help: "ما عرفت أي باقة تناسبك؟ فريقنا يرشّح لك الأنسب بعد ما يتواصل معك.",
 };

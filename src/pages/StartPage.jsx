@@ -193,7 +193,7 @@ export default function StartPage() {
   const [name, setName]     = useState('');
   const [phone, setPhone]   = useState(''); // 9-digit suffix after +966
   const [path, setPath]     = useState('');
-  const [pkgId, setPkgId]   = useState('fardi_intensive'); // default: the recommended one («ننصح فيه»)
+  const [pkgId, setPkgId]   = useState('fardi_intensive'); // default: the recommended one (the retired recommend badge)
   const [goal, setGoal]     = useState('');
   const [consent, setConsent] = useState(false); // WhatsApp-contact consent — optional
   const [hp, setHp]         = useState('');      // honeypot — humans never see it

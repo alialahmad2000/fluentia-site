@@ -44,7 +44,7 @@ export default function BuyButton({ slug, price = false, className = '', src, la
   );
 }
 
-/** A row of packages (name + price + button + seat line) for a lane. `recommend` = the slug that gets «ننصح فيه». */
+/** A row of packages (name + price + button + seat line) for a lane. `recommend` = the slug that gets the retired recommend badge. */
 export function BuyRow({ slugs, src, recommend }) {
   const cfg = useCheckoutConfig();
   return (

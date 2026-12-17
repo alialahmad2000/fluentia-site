@@ -1,11 +1,4 @@
-/** «ننصح فيه»: the one recommendation on the ladder, on فردي مكثّف only. Flat chip, inline styles (any host). */
-export default function RecommendBadge({ style }) {
-  return (
-    <span
-      className="tt-rec"
-      style={{ display: "inline-block", padding: "2px 10px", borderRadius: 999, background: "#ffb547", color: "#060914", fontSize: 13, fontWeight: 700, lineHeight: 1.6, whiteSpace: "nowrap", verticalAlign: "middle", width: "fit-content", alignSelf: "flex-start", ...style }}
-    >
-      ننصح فيه
-    </span>
-  );
+/** Retired badge (Phase 4, 2026-12): the site no longer ranks one package as «recommended». Kept as a no-op so call sites stay valid. */
+export default function RecommendBadge() {
+  return null;
 }

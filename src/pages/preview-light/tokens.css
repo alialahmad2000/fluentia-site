@@ -23,7 +23,7 @@
   --border-strong: #D4CEC2;
 
   /* PL1: exactly TWO golds. Every other gold / amber / yellow on the page maps to one of them. */
-  --gold-cta: #F2B544;       /* FILLS only: every primary button, the «ننصح فيه» badge. Navy text on it */
+  --gold-cta: #F2B544;       /* FILLS only: every primary button, the «recommended badge» badge. Navy text on it */
   --gold-text: #9A5B0B;      /* gold AS TEXT / icons on the light grounds (AA). LP4: spec #A8660F was 4.04:1 on --bg-sunken; now 4.76 */
   /* PL1: navy + gold accents only. Blue is retired: links are navy + underline, emphasis is
      --gold-text, focus rings navy. --sky stays defined (CONTRAST.md history) but nothing reads it. */

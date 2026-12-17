@@ -33,9 +33,9 @@ const LOGO_FIT = {
   kau: { h: 50, r: 0.817 },
 };
 
-function TrustLogos({ dir = "mono-lg", color = true }) {
+function TrustLogos({ dir = "mono-lg", color = true, describedBy }) {
   return (
-    <ul className="dh-logos" aria-label={`${TRUSTED_LOGOS.lead} ${TRUSTED_LOGOS.emphasis}`}>
+    <ul className="dh-logos" aria-label={`${TRUSTED_LOGOS.lead} ${TRUSTED_LOGOS.emphasis}`} aria-describedby={describedBy}>
       {TRUSTED_LOGOS.items.map((it) => {
         const slug = it.src.split("/").pop().replace(/\.\w+$/, "");
         const fit = LOGO_FIT[slug] || { h: 40, r: 1 };
@@ -158,6 +158,7 @@ function Scene({ sceneRef }) {
               fetchpriority="high"
             />
           </picture>
+          <figcaption className="dh-demo">مثال من المنصة</figcaption>
         </figure>
       </div>
       <div className="dh-depth dh-depth--cards" aria-hidden="true">
@@ -207,7 +208,8 @@ function PreviewHeroView({ copy, heroRef, sceneRef, logoDir, logoColor }) {
         <p className="dh-note dh-trustline dh-after">{copy.trust}</p>
         <div className="dh-trust dh-after">
           <p className="dh-note dh-caption">{copy.caption}</p>
-          <TrustLogos dir={logoDir} color={logoColor} />
+          <TrustLogos dir={logoDir} color={logoColor} describedBy={copy.logoNote ? "dh-logo-note" : undefined} />
+          {copy.logoNote ? <p className="dh-note dh-logo-note" id="dh-logo-note" title={copy.logoNote}>{copy.logoNote}</p> : null}
         </div>
       </div>
       <Scene sceneRef={sceneRef} />

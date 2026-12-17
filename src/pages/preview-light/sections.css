@@ -14,7 +14,7 @@
  *   text        headings navy #0F1B2D · body #4A5568 · meta #5F6B7E
  *   chapter titles  (PL1) all navy, ONE emphasis word in #9A5B0B — the hero's pattern
  *   gold        exactly two (PL1): --gold-cta #F2B544 FILLS only (every primary
- *               button, the «ننصح فيه» badge) · --gold-text #9A5B0B TEXT/icons on light
+ *               button, the «recommended badge» badge) · --gold-text #9A5B0B TEXT/icons on light
  *               (the emphasis words, small labels). On the navy band the one emphasis
  *               word uses the --gold-cta value (#9A5B0B is 2.9:1 there)
  *   blue        none (PL1): links navy + underline, focus rings navy (cream on navy)
@@ -64,6 +64,7 @@ body:has(.theme-light) { background: var(--bg-page); }
 .theme-light .dh-sub { color: var(--text-secondary); }
 .theme-light .dh-level { color: var(--text-muted); }
 .theme-light .dh-note { color: var(--text-secondary); }
+.theme-light .dh-demo { color: var(--text-secondary); }
 /* floating cards around the phone: white + hairline, navy text (spec §4.2) */
 .theme-light .dh-card { background: var(--bg-surface); border-color: var(--border); color: var(--text-primary); }
 .theme-light .dh-card-k { color: var(--text-secondary); }

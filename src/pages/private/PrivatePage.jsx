@@ -80,7 +80,9 @@ const SERVICE_LD = {
   })),
 };
 
-const JOIN_LABEL = "اشترك الحين";
+const JOIN_LABEL = "ابدأ التدريب الفردي";
+const JOIN_LABEL_INT = "ابدأ التدريب الفردي المكثّف";
+const MEETING_LINE = "تبي تتكلم معنا قبل؟ احجز لقاء مبدئي بـ 53 ريال تنخصم من أول شهر.";
 const joinHref = (pkg) => `/checkout/${pkg === "fardi_intensive" ? "intensive" : "private"}?src=private`;
 const COOKIE_DIALOG = '[aria-labelledby="fluentia-cookie-title"]';
 const TEAM_ICONS = { teacher: UserRound, mentor: Compass, platform: LayoutGrid };
@@ -236,8 +238,15 @@ export default function PrivatePage() {
                         <a href={joinHref()} className="v1-cta v1-cta-primary">
                           {JOIN_LABEL} <span aria-hidden>←</span>
                         </a>
-                        <a href="#compare" className="v1-cta v1-cta-ghost p-ghost-gold">{HERO.secondary}</a>
+                        <a href={joinHref("fardi_intensive")} className="v1-cta v1-cta-ghost p-ghost-gold">
+                          {JOIN_LABEL_INT} <span aria-hidden>←</span>
+                        </a>
                       </div>
+                      <p className="p-hero-links">
+                        <a href="/meeting?src=private" className="p-textlink">{MEETING_LINE}</a>
+                        {" "}
+                        <a href="#compare" className="p-textlink">{HERO.secondary}</a>
+                      </p>
                     </div>
                   </div>
                   <TeamOrbit />
@@ -410,8 +419,8 @@ export default function PrivatePage() {
                           <td className="p-cmp-corner" />
                           <td className="is-int">
                             <BuyButton slug="intensive" src="private_compare" />
-                            <a href={joinHref(intensive.id)} className="v1-cta v1-cta-gold p-cmp-cta">
-                              {JOIN_LABEL}
+                            <a href={joinHref("fardi_intensive")} className="v1-cta v1-cta-gold p-cmp-cta">
+                              {JOIN_LABEL_INT}
                             </a>
                           </td>
                           <td className="is-vip">
@@ -448,9 +457,17 @@ export default function PrivatePage() {
                     <p className="p-sub" style={{ margin: "0 auto 20px" }}>
                       التدريب الفردي تشترك فيه مباشرة، وبعدها تكمّل بياناتك وهدفك ونرتّب معك أول حصة. وإذا تفضّل تبدأ بلقاء مبدئي مع د. علي، رسومه 53 ريال وتُخصم من أول شهر.
                     </p>
-                    <a href={joinHref()} className="v1-cta v1-cta-primary">
-                      {JOIN_LABEL} <span aria-hidden>←</span>
-                    </a>
+                    <div className="p-hero-ctas" style={{ justifyContent: "center", marginTop: 0 }}>
+                      <a href={joinHref()} className="v1-cta v1-cta-primary">
+                        {JOIN_LABEL} <span aria-hidden>←</span>
+                      </a>
+                      <a href={joinHref("fardi_intensive")} className="v1-cta v1-cta-ghost p-ghost-gold">
+                        {JOIN_LABEL_INT} <span aria-hidden>←</span>
+                      </a>
+                    </div>
+                    <p className="p-hero-links" style={{ textAlign: "center" }}>
+                      <a href="/meeting?src=private" className="p-textlink">{MEETING_LINE}</a>
+                    </p>
                   </div>
                 </div>
               </section>

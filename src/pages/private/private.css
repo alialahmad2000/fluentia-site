@@ -189,6 +189,8 @@
   color: var(--v1-azure-soft); font-weight: 600; text-decoration: none;
 }
 .private-page .p-textlink span { border-bottom: 1px solid var(--v1-line-azure); }
+.private-page .p-hero-links { margin: 14px 0 0; display: flex; flex-wrap: wrap; column-gap: 20px; font-size: 0.92rem; }
+.private-page .p-hero-links .p-textlink { min-height: 40px; }
 
 /* ─── Form ─── */
 .private-page .p-form-sec { padding-top: 0; }

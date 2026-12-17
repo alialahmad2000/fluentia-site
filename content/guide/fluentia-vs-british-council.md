@@ -30,7 +30,7 @@ British Council (المجلس الثقافي البريطاني) يقدّم في
 | السعر أونلاين | Silver 311 ر.س شهرياً (5 رصيد للحصص الجماعية فقط)، Gold 583 ر.س (525 لأول 4 أشهر)، Platinum 795 ر.س (716 لأول 4 أشهر) | أساس {{price:asas}}، تميّز {{price:tamayuz}}، التدريب الفردي {{price:fardi}}، المكثّف {{price:fardi_intensive}} ر.س شهرياً |
 | السعر حضورياً | من 2,898 ر.س لدورة 4 أسابيع (24 ساعة)، مع تقسيط شهري عبر Tabby | لا يوجد حضوري |
 | البداية | أول 7 أيام مجاناً في Gold وPlatinum حسب صفحتهم | اشتراك شهري بالدفع مباشرة، وما عندنا حصة تجريبية مجانية |
-| اختبار IELTS | يعقده في 17 موقعاً في السعودية حسب صفحته | لا نعقد الاختبار، والتحضير له ضمن التدريب الفردي والمكثّف |
+| اختبار IELTS | يعقده في 17 موقعاً في السعودية حسب صفحته | لا نعقد الاختبار، والتحضير له ضمن التدريب الفردي والتدريب الفردي المكثّف |
 
 المصادر لما يخص British Council: صفحات [مدارس الإنجليزي](https://saudiarabia.britishcouncil.org/en/english/schools) و[الدورات الحضورية](https://saudiarabia.britishcouncil.org/en/english/courses-adults/classes) و[البرامج والأسعار](https://saudiarabia.britishcouncil.org/en/english/courses-adults/classes/programmes-pricing) و[اختبار IELTS](https://saudiarabia.britishcouncil.org/en/exam/ielts) وموقع [English Online](https://englishonline.britishcouncil.org/)، راجعناها بتاريخ 9 ديسمبر 2026.
 

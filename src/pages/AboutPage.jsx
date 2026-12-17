@@ -229,12 +229,8 @@ export default function AboutPage() {
       <H2 id="ali">المؤسس: د. علي الأحمد</H2>
       <P>
         د. علي الأحمد مؤسس أكاديمية طلاقة، أسسها عام 2021 ويدرّس فيها بنفسه. يكتب عن تعلّم
-        الإنجليزي للموظفين والكبار في <a href="/journal" style={{ color: '#38bdf8' }}>مجلة طلاقة</a>، وحسابه
-        الشخصي على X:{' '}
-        <a href="https://x.com/qxsali" rel="me noopener" style={{ color: '#38bdf8' }}>
-          <bdi dir="ltr">@qxsali</bdi>
-        </a>
-        . ويلتقي بالراغبين في التدريب الفردي في{' '}
+        الإنجليزي للموظفين والكبار في <a href="/journal" style={{ color: '#38bdf8' }}>مجلة طلاقة</a>.
+        ويلتقي بالراغبين في التدريب الفردي في{' '}
         <a href="/meeting" style={{ color: '#38bdf8' }}>لقاء مبدئي</a> قبل أي اشتراك.
       </P>
 
