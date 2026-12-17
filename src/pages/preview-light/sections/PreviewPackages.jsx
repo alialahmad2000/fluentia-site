@@ -160,6 +160,8 @@ export default function PreviewPackages() {
             {COPY.renew}{" "}
             <a href={COPY.policyHref} className="rp-policy-link">{COPY.policyLabel}</a>
           </p>
+          <p className="rp-facts">{COPY.arabicLine}</p>
+          <p className="rp-facts">{COPY.riyadhLine}</p>
         </header>
 
         <nav className="rp-choose" aria-label={COPY.heading}>

@@ -592,6 +592,7 @@ body:has(.theme-light) .st-sound:focus-visible { outline-color: #FAF8F4; }
 .theme-light .rp-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
 .theme-light .rp-intro { margin: 0; max-width: 60ch; font-size: 17px; line-height: 1.85; color: var(--text-secondary); text-wrap: pretty; }
 .theme-light .rp-renew { margin: 0; font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.theme-light .rp-facts { margin: 0; max-width: 560px; font-size: 15px; line-height: 1.7; color: var(--text-secondary, var(--text-primary)); }
 .theme-light .rp-grid {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px;
   max-width: 1000px; margin: 40px auto 0;

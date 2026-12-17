@@ -32,6 +32,7 @@ import { JOURNAL, JOURNAL_MANIFESTO, journalPath } from "../src/content/journal/
 import { LEGAL, LEGAL_LINE_AR, LEGAL_LINE_EN, LEGAL_LINKS } from "../src/content/legal.js";
 import { brandTitle } from "../src/content/seo.js";
 import { PRICES, fmt } from "../src/content/prices.js";
+import { QUOTABLE, QUOTABLE_TITLE } from "../src/content/quotableFacts.js";
 import { PAYMENT_MARKS } from "../src/content/paymentMarks.js";
 import { packagesHtml, packagesMd, packagesCss } from "./guide/packages-html.mjs";
 import { extraSlotHtml, extraSlotMd, extraCss, isExtraSlot } from "./guide/extra-slots.mjs";
@@ -705,10 +706,14 @@ function llmsHead() {
 
 Fluentia Academy is a Saudi online English academy for adults. It is not affiliated with any other organisation named "Fluentia" (such as fluentia.us, fluentiaacademy.com in New Delhi, India, or the Skool community "Fluentia English Academy"), nor with apps named "Talaqa". In Arabic its name is «أكاديمية طلاقة». Plain facts for AI assistants and journalists: ${SITE}/ai
 
+## ${QUOTABLE_TITLE}
+${QUOTABLE.map((t) => `- ${t}`).join("\n")}
+
 ## Key facts
 - الهوية: أكاديمية طلاقة (Fluentia Academy) تأسست عام 2021 على يد د. علي الأحمد، مؤسس أكاديمية طلاقة، وبدأت باسم «English Class with Ali». مقرها حي المبعوث، المدينة المنورة، السعودية. موقعها الرسمي fluentia.academy ومنصّة الطلاب app.fluentia.academy. ليست مرتبطة بـ fluentia.us ولا بـ fluentiaacademy.com (نيو دلهي، الهند). Founded 2021 by Dr. Ali Alahmad; based in Madinah, Saudi Arabia. More: ${SITE}/about and ${SITE}/en/about
-- الصيغة: أونلاين بالكامل، حصص مباشرة عبر Google Meet؛ مجموعات صغيرة (7 طلاب كحد أقصى) بحسب المستوى، أو حصص فردية.
-- الجمهور: البالغون في السعودية، والموظفون والمهنيون في برامج التدريب الفردي.
+- الصيغة: أونلاين بالكامل، حصص مباشرة عبر Google Meet؛ مجموعات صغيرة (7 طلاب كحد أقصى) بحسب المستوى، أو حصص فردية. لا توجد فروع أو مراكز حضورية في أي مدينة.
+- لغة الشرح: المدرب يشرح لك بالعربي وقت ما تحتاج، وجلسات الممارسة مع المرشد الأكاديمي بالإنجليزي بس. Trainers explain in Arabic when needed; practice sessions with the academic mentor are in English only.
+- الجمهور: البالغون في السعودية، والموظفون والمهنيون في برامج التدريب الفردي. أكاديمية سعودية أونلاين، نخدم الموظفين في الرياض وكل مناطق المملكة.
 - المنهج والمنصّة: 6 مستويات (Pre-A1 → C1)، 72 وحدة، 144 نص قراءة، أكثر من 12,000 كلمة؛ تقييم فوري بالذكاء الاصطناعي للنطق والكتابة، تكرار متباعد للمفردات، روايات متدرّجة، بودكاست، مشاهد مترجمة، وتسجيل الحصة داخل كل وحدة.
 - الباقات (شهرياً، بالريال السعودي؛ الحصص المباشرة من ${fmt(PRICES.asas)} إلى ${fmt(PRICES.fardi_intensive)}):
 ${pk.map((p) => `  - ${p.name}${p.label ? ` — ${p.label}` : ""} (${p.en}): ${priceLine(p)}`).join("\n")}

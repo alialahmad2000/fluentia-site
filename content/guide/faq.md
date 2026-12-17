@@ -6,7 +6,7 @@ title: الأسئلة الشائعة: الأسعار والحصص والمنصّ
 description: أجوبة مباشرة عن أكاديمية طلاقة: الحصص المباشرة من {{price:asas}} إلى {{price:fardi_intensive}} ريال شهرياً، ومجموعات لا تتجاوز 7 طلاب على Google Meet، والاشتراك بالدفع مباشرة.
 h1: الأسئلة الشائعة عن أكاديمية طلاقة
 crumb: الأسئلة الشائعة
-summary: 31 سؤالاً وجواباً عن الأسعار والباقات والحصص والمدربين والمرشدين وIELTS والمنصّة والتسجيل في أكاديمية طلاقة.
+summary: 32 سؤالاً وجواباً عن الأسعار والباقات والحصص والمدربين والمرشدين وIELTS والمنصّة والتسجيل في أكاديمية طلاقة.
 datePublished: 2026-10-27
 dateModified: 2026-12-17
 related: pricing, how-it-works, about, private-training, online-english-academies-saudi-compared-2026

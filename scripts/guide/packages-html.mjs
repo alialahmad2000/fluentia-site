@@ -75,6 +75,8 @@ export function packagesHtml() {
   return `<section class="pk" id="fx-pricing" aria-labelledby="pk-h">
 <h2 id="pk-h" class="pk-h">${COPY.heading}</h2>
 <p class="pk-renew">${COPY.renew} <a href="${COPY.policyHref}">${COPY.policyLabel}</a></p>
+<p class="pk-renew pk-facts">${COPY.arabicLine}</p>
+<p class="pk-renew pk-facts">${COPY.riyadhLine}</p>
 <nav class="pk-choose" aria-label="${COPY.heading}">${TRACKS.map((t) => `<a href="#${t.anchor}" data-cta="track_${t.id}"><b>${esc(t.name)}</b><span class="pk-cp">${esc(t.priceLine)}</span><span>${esc(t.blurb)}</span></a>`).join("")}</nav>
 ${tracks}
 <div class="pk-fit" id="rp-fit"><h3>${COPY.fitHeading}</h3>${table(null, FIT.map((f) => [f.need, `<a href="#rp-${f.card}">${esc(f.answer)}</a>`]))}</div>
@@ -85,7 +87,7 @@ ${script()}`;
 }
 
 export function packagesMd() {
-  const out = [`## ${COPY.heading}`, "", `${COPY.renew} (${COPY.policyLabel}: ${COPY.policyHref})`, ""];
+  const out = [`## ${COPY.heading}`, "", `${COPY.renew} (${COPY.policyLabel}: ${COPY.policyHref})`, "", COPY.arabicLine, "", COPY.riyadhLine, ""];
   for (const t of TRACKS) {
     out.push(`### ${t.name} (${t.priceLine})`, "", t.blurb, "");
     for (const id of t.cards) {

@@ -75,7 +75,9 @@ export const ORG_LD = {
     postalCode: "42362",
     addressCountry: "SA",
   },
+  // Ali 2026-12-17: Riyadh first (main market; classes are online, no Riyadh branch — the legal address stays Madinah).
   areaServed: [
+    { "@type": "City", name: "Riyadh", containedInPlace: { "@type": "Country", name: "Saudi Arabia" } },
     { "@type": "Country", name: "Saudi Arabia" },
     { "@type": "Country", name: "United Arab Emirates" },
     { "@type": "Country", name: "Kuwait" },

@@ -66,7 +66,7 @@ const SERVICE_LD = {
   description: ANSWER.text.replace(/^باختصار: /, ""),
   url: `${SITE}/private`,
   provider: ORG,
-  areaServed: { "@type": "Country", name: "Saudi Arabia" },
+  areaServed: [{ "@type": "City", name: "Riyadh", containedInPlace: { "@type": "Country", name: "Saudi Arabia" } }, { "@type": "Country", name: "Saudi Arabia" }],
   availableLanguage: ["ar", "en"],
   offers: PACKAGES.map((p) => ({
     "@type": "Offer",

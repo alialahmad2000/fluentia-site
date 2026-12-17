@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import Seo from "../components/Seo";
 import LegalLayout from './_shared/LegalLayout';
 import { PRICES, fmt } from "../content/prices.js";
+import { QUOTABLE, QUOTABLE_TITLE } from "../content/quotableFacts.js";
 
 const H1 = (props) => (
   <h1
@@ -124,7 +125,7 @@ const TeamCard = ({ name, role, text }) => (
 
 export default function AboutPage() {
   return (
-    <LegalLayout src="about" updated={{ iso: '2026-12-09', display: '9 ديسمبر 2026' }}>
+    <LegalLayout src="about" updated={{ iso: '2026-12-17', display: '17 ديسمبر 2026' }}>
       <Seo path="/about" />
       <Helmet>
         <script type="application/ld+json">{`
@@ -134,7 +135,7 @@ export default function AboutPage() {
             "name": "من نحن — أكاديمية طلاقة (Fluentia Academy)",
             "url": "https://fluentia.academy/about",
             "inLanguage": "ar-SA",
-            "dateModified": "2026-12-09",
+            "dateModified": "2026-12-17",
             "datePublished": "2026-03-23",
             "author": { "@id": "https://fluentia.academy/#ali" },
             "publisher": { "@id": "https://fluentia.academy/#organization" },
@@ -161,7 +162,7 @@ export default function AboutPage() {
         </span>
         <span>·</span>
         <span>
-          آخر تحديث: <time dateTime="2026-12-09">9 ديسمبر 2026</time>
+          آخر تحديث: <time dateTime="2026-12-17">17 ديسمبر 2026</time>
         </span>
       </div>
 
@@ -178,11 +179,15 @@ export default function AboutPage() {
           أكاديمية طلاقة (Fluentia Academy) أكاديمية سعودية أونلاين لتعليم الإنجليزي للموظفين والكبار،
           تأسست عام 2021 على يد د. علي الأحمد، وكل مدربيها ومدرباتها سعوديون. الحصص مباشرة على Google Meet،
           في مجموعات صغيرة لا تتجاوز 7 طلاب بمستوى واحد أو بحصص فردية، ومعها منصّة تعلّم من ستة مستويات.
-          مقرها المدينة المنورة، وموقعها الرسمي fluentia.academy.
+          مقرها المدينة المنورة، وموقعها الرسمي fluentia.academy. أكاديمية سعودية أونلاين، نخدم الموظفين في الرياض
+          وكل مناطق المملكة. المدرب يشرح لك بالعربي وقت ما تحتاج، وجلسات الممارسة مع المرشد الأكاديمي بالإنجليزي بس.
         </P>
       </div>
 
-      <H2>أكاديمية طلاقة باختصار</H2>
+      <H2>{QUOTABLE_TITLE}</H2>
+      <ul style={{ margin: '0 0 1.5rem', paddingInlineStart: '1.25rem', display: 'grid', gap: '0.625rem', color: '#cbd5e1', fontSize: '1.0625rem', lineHeight: 1.85 }}>
+        {QUOTABLE.map((t) => <li key={t}>{t}</li>)}
+      </ul>
       <div style={{ overflowX: 'auto' }}>
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '1rem', color: '#cbd5e1' }}>
           <tbody>
@@ -192,9 +197,10 @@ export default function AboutPage() {
               ['التأسيس', '2021 على يد د. علي الأحمد'],
               ['الجهة القانونية', 'معهد الطلاقة والمعرفة (Attalaqah Walmaarifah Institute)، السجل التجاري 7052299927'],
               ['المقر', 'حي المبعوث، المدينة المنورة 42362، المملكة العربية السعودية'],
-              ['الدراسة', 'أونلاين بالكامل، حصص مباشرة على Google Meet'],
+              ['الدراسة', 'أونلاين بالكامل، حصص مباشرة على Google Meet، بدون فروع أو مراكز حضورية'],
+              ['لغة الشرح', 'المدرب يشرح بالعربي وقت الحاجة، وجلسات الممارسة مع المرشد الأكاديمي بالإنجليزي فقط'],
               ['المدربون', 'سعوديون، رجال ونساء'],
-              ['لمن؟', 'الكبار في السعودية والخليج: الموظفون والمهنيون، وطلاب الجامعات'],
+              ['لمن؟', 'الكبار في السعودية والخليج: الموظفون والمهنيون في الرياض وكل مناطق المملكة، وطلاب الجامعات'],
             ].map(([k, v]) => (
               <tr key={k} style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
                 <th scope="row" style={{ textAlign: 'start', padding: '0.625rem 0.5rem', color: '#f8fafc', fontWeight: 700, width: '28%', verticalAlign: 'top' }}>{k}</th>
@@ -338,6 +344,10 @@ export default function AboutPage() {
           <p>
             Classes run in small groups of at most 7 learners at the same level, or one-to-one, with a
             learning platform of 6 levels from Pre-A1 to C1.
+          </p>
+          <p>
+            Trainers explain in Arabic whenever the learner needs it; practice sessions with the academic mentor are in English only.
+            The academy serves employees in Riyadh and across Saudi Arabia, fully online, with no physical branches.
           </p>
           <p>
             Founded in 2021. Based in Madinah, Saudi Arabia. Not related to fluentia.us or fluentiaacademy.com (New Delhi, India). All sessions are online via Google Meet.

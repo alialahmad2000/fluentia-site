@@ -389,6 +389,14 @@
       },
       "areaServed": [
         {
+          "@type": "City",
+          "name": "Riyadh",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Saudi Arabia"
+          }
+        },
+        {
           "@type": "Country",
           "name": "Saudi Arabia"
         },
@@ -610,10 +618,10 @@
       "provider": {
         "@id": "https://fluentia.academy/#organization"
       },
-      "areaServed": {
-        "@type": "Country",
-        "name": "Saudi Arabia"
-      },
+      "areaServed": [
+        { "@type": "City", "name": "Riyadh", "containedInPlace": { "@type": "Country", "name": "Saudi Arabia" } },
+        { "@type": "Country", "name": "Saudi Arabia" }
+      ],
       "audience": {
         "@type": "EducationalAudience",
         "audienceType": "Adults in Saudi Arabia"
@@ -703,6 +711,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "أونلاين بالكامل، والحصص مباشرة على Google Meet. ما عندنا مركز حضوري."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل المدرب يشرح بالعربي؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "إيه، المدرب يشرح لك بالعربي وقت ما تحتاج، وجلسات الممارسة مع المرشد الأكاديمي بالإنجليزي بس."
           }
         },
         {

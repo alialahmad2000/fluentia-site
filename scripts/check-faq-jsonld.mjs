@@ -96,11 +96,11 @@ for (const pg of PAGES) {
   }
   checked += 1;
 }
-if (FAQ.length !== 31 || MEETING_ONLY.length !== 3) fail(`faq.js has ${FAQ.length} + ${MEETING_ONLY.length} Q&As, expected 31 + 3`);
+if (FAQ.length !== 32 || MEETING_ONLY.length !== 3) fail(`faq.js has ${FAQ.length} + ${MEETING_ONLY.length} Q&As, expected 32 + 3`);
 
 if (errors.length) {
   console.error(`check-faq-jsonld: ${errors.length} problem(s)`);
   for (const e of errors) console.error("  - " + e);
   process.exit(1);
 }
-console.log(`check-faq-jsonld: OK — ${checked} pages: source == visible accordion == FAQPage JSON-LD (31 + 3 Q&As, all closed, anchored)`);
+console.log(`check-faq-jsonld: OK — ${checked} pages: source == visible accordion == FAQPage JSON-LD (32 + 3 Q&As, all closed, anchored)`);

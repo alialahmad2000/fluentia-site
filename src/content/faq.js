@@ -1,6 +1,6 @@
 /**
  * THE FAQ: one data source for every page that shows questions (big update, Phase 3).
- * The 31 Q&As are the approved copy, word for word. Do not edit a string here without Ali's approval.
+ * The 32 Q&As are the approved copy, word for word (Q32 «هل المدرب يشرح بالعربي؟» approved by Ali 2026-12-17). Do not edit a string here without Ali's approval.
  *
  * Consumers:
  *   /guide/faq  -> scripts/guide/faq-html.mjs ({{faq_g1}}..{{faq_g7}} slots in content/guide/faq.md)
@@ -33,10 +33,11 @@ export const MEETING_ONLY = [
 
 /** Which questions each page shows, in the page's order (numbers = the 31; "m1".. = MEETING_ONLY). */
 export const PAGE_ORDER = {
-  guide: Array.from({ length: 31 }, (_, i) => i + 1),
-  home: [1, 2, 7, 10, 15, 28, 25, 6],
-  prices: [1, 2, 3, 4, 5, 6, 7, 10, 11, 12],
-  private: [19, 20, 21, 14, 9, 22, 15, 16],
+  // Q32 belongs to g4 (المدربين والمرشدين), so on /guide/faq it is shown right after Q21.
+  guide: [...Array.from({ length: 21 }, (_, i) => i + 1), 32, ...Array.from({ length: 10 }, (_, i) => i + 22)],
+  home: [1, 2, 7, 10, 15, 28, 32, 25, 6],
+  prices: [1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 32],
+  private: [19, 32, 20, 21, 14, 9, 22, 15, 16],
   meeting: [15, "m1", "m2", "m3"],
 };
 
@@ -73,6 +74,7 @@ export const FAQ = [
   { id: 29, group: "g6", home: false, q: "وش فيه في منصة طلاقة؟", a: "دروسك وتمارينك وتسجيلات حصصك وتقدّمك في مكان واحد، وفيها أدوات للمفردات والقراءة والاستماع وتقييم نطقك وكتابتك بين الحصص." },
   { id: 30, group: "g6", home: false, q: "المنصة مجانية؟", a: "المنصة داخلة في باقتك بدون أي رسوم زيادة، وتدخلها من الجوال أو الكمبيوتر طول اشتراكك." },
   { id: 31, group: "g7", home: false, q: "من أي عمر تقبلون؟", a: "من 15 سنة تسجل بنفسك مباشرة، واللي أصغر من 15 يسجل عن طريق ولي الأمر." },
+  { id: 32, group: "g4", home: true, q: "هل المدرب يشرح بالعربي؟", a: "إيه، المدرب يشرح لك بالعربي وقت ما تحتاج، وجلسات الممارسة مع المرشد الأكاديمي بالإنجليزي بس." },
 ].map((x) => ({ ...x, pages: Object.keys(PAGE_ORDER).filter((p) => PAGE_ORDER[p].includes(x.id)) }));
 
 const BY_ID = new Map([...FAQ, ...MEETING_ONLY].map((x) => [x.id, x]));
