@@ -22,7 +22,7 @@
 | 1 | Package names everywhere (displayed text only) | DONE (1d574dd) |
 | 2 | Packages section on `/` and `/prices` | DONE (30a6609) |
 | 3 | FAQ single source of truth (3 layers + JSON-LD check) | DONE (4573dad) |
-| 4 | Fix outdated / contradictory facts site-wide | TODO |
+| 4 | Fix outdated / contradictory facts site-wide | DONE |
 | 5 | SEO & AI visibility (titles, 2 new pages, data page, JSON-LD, robots, sitemap, links) | TODO |
 | 6 | Link preview — new OG image home-v3.png | TODO |
 | 7 | Measurement events (GA4 + TikTok) | TODO |
@@ -75,3 +75,10 @@ Blockers: none.
 **For Phase 5:** Q22 («عندكم تحضير آيلتس IELTS؟») is NOT linked to `/guide/ielts-preparation-online-saudi` yet (page doesn't exist; would 404, and the JSON-LD text must stay equal to the visible text). When the page exists, add the link (the answer text can stay identical; render a link in `faq-html.mjs` / V1FAQ for id 22 only, or append a separate «التفاصيل» line outside the Q&A text). Also Phase 4: `/guide/pricing` still has per-session price lines elsewhere; other guide pages keep their own page-specific FAQs (not part of the 31).
 Phase 7: `faq_open` not wired yet; hook point = `toggle` on `details.faq-item` / `onClick` in V1FAQ; question id = `faqAnchor(id)`.
 Connective Arabic lines NOT in the spec: «رابط السؤال» (permalink under each static answer); «كل الأسئلة ←» is from the spec; «قروب على مستواك، بعد الساعة 8 بالليل» (replacement of the removed lane bullet); «وتقدر توقف التجديد أي وقت» (replacement tail where «أول شهر هو تجربتك الحقيقية» was removed, taken from Q3/Q6 wording); the faq.md lead paragraph kept from before minus «للكبار».
+
+### Phase 4 — DONE (commit a2333cf, live on fluentia.academy, verified by curl)
+Done: /guide title + «كيف تشترك؟» steps; /guide/about steps; per-class/per-meeting price tokens removed from build-guide (price-only now) and 5 pages rewritten to monthly price + minimums 60/30 min; «متابعة يومية مكثّفة» for tamayuz and «(5 لقاءات أسبوعياً)» removed; fardi = 8 حصص + 4 جلسات ممارسة شهرياً everywhere; shorthand «(الفردي والمكثّف)» replaced by full names; «نستقبل طلاب جدد» lines removed; Ali's X link removed (org.mjs, index.html Person JSON-LD, AboutPage, llms head); /private primary «ابدأ التدريب الفردي» (checkout 2,070) + second «ابدأ التدريب الفردي المكثّف» + secondary text link to /meeting with the 53 SAR line; /elite 4th-month promise replaced; RecommendBadge («ننصح فيه») retired to a no-op, plus guide text; hero label «مثال من المنصة» (above the phone, DawnHero) and logo note under the strip (aria-describedby + title) on `/`.
+Files: content/guide/*.md (27), scripts/build-guide.mjs, scripts/guide/org.mjs, index.html, src/pages/{AboutPage,StartPage}.jsx, src/pages/private/*, src/pages/next/{DawnHero.jsx,dawn.css}, src/pages/preview-light/*, src/content/eliteContent.js, src/lib/siteCheckout.js, src/components/pricing/RecommendBadge.jsx, cinema-preview copy.
+FLAG FOR ALI: spec item 7 text said «وهذا ما يعني شراكة أو اعتماد»; I shipped «وهذا لا يعني شراكة أو اعتماداً منها» (obvious typo of the spec).
+Connective Arabic not in spec: «كيف تشترك؟», «تكمّل بياناتك بعد الدفع», «القروب يبدأ عادةً خلال أسبوع أو أسبوعين…» (about; no specific date), optional-meeting line (15-20 min, Google Meet, deducted from first month), «الاشتراك شهري يتجدد تلقائياً وتقدر توقف التجديد أي وقت», «كم مدة الحصة في أكاديمية طلاقة؟» FAQ, «نتابع تقدمك أول بأول، وتتحدّث الخطة حسب مستواك وهدفك» (elite), «تدريباً مكثفاً» replacing «نتيجة سريعة/أسرع».
+Blockers / for Phase 8: dist greps clean (only «750» in font unicode-range/gtag, «تابي» inside «كتابي», «معتمد» in FAQ negations and IELTS-not-accredited text). The guide english-course-prices-saudi title is the Phase-5 title (build passed). Competitor per-hour prices from other academies deliberately kept (sourced). /private sticky header button on mobile unchanged. llms-full still has «متابعة يومية» in one elite/intensive FAQ line (not a forbidden string).
