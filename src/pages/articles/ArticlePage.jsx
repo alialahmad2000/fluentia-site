@@ -236,7 +236,7 @@ export default function ArticlePage() {
     dateModified: article.dateModified || article.datePublished,
     author: { "@id": `${SITE}/#ali` },
     publisher: { "@id": `${SITE}/#organization` },
-    image: `${SITE}/og/home-v2.png`,
+    image: `${SITE}/og/home-v3.png`,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     keywords: (article.keywords || []).join(", "),
   };

@@ -55,7 +55,7 @@ export const ORG_LD = {
   alternateName: ["Fluentia Academy", "Fluentia", "طلاقة", "أكاديمية طلاقة للغة الإنجليزية", "Fluentia Academy Saudi"],
   url: `${SITE}/`,
   logo: { "@type": "ImageObject", url: `${SITE}/logo.png`, width: 512, height: 512 },
-  image: `${SITE}/og/home-v2.png`,
+  image: `${SITE}/og/home-v3.png`,
   description:
     `أكاديمية طلاقة (Fluentia Academy): أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين — حصص مباشرة في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، متابعة يومية، ومنصّة تعلّم من Pre-A1 إلى C1. باقات الحصص المباشرة من ${PRICES.asas} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً، والاشتراك بالدفع مباشرة.`,
   disambiguatingDescription: DISAMBIGUATION_AR,

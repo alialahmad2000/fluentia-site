@@ -26,7 +26,7 @@ export const ELITE_OG_VERSION = 1;
 export const SITE = "https://fluentia.academy";
 
 /** Absolute, always-present fallbacks (also hard-coded in index.html). */
-export const OG_IMAGE = `${SITE}/og/home-v2.png`; // flat (scripts/og/home-og.html); new name = WhatsApp re-fetches
+export const OG_IMAGE = `${SITE}/og/home-v3.png`; // flat (scripts/og/home-v3-og.html); site-wide default since 2026-12-17. home-v2.png stays on the server for old shares
 
 /** hreflang pair for the two careers pages (each page lists both + x-default). */
 /** hreflang pair /about <-> /en/about (the English page is built by scripts/build-guide.mjs and lists the same pair). */
@@ -245,6 +245,8 @@ export const PAGE_SEO = {
     description:
       `التدريب الفردي في أكاديمية طلاقة بـ${fmt(PRICES.fardi)} ريال شهرياً، والمكثّف بـ${fmt(PRICES.fardi_intensive)}: معلم خاص، مرشد أكاديمي، ومنهج مصمم لمجالك، أونلاين مع مدربين ومدربات سعوديين.`,
     ogTitle: "التدريب الفردي | برنامج إنجليزي مبني عليك",
+    ogImage: `${SITE}/og/private-v1.png`, // flat (scripts/og/private-og.html, npm run og:private)
+    ogImageAlt: "مدرب إنجليزي خاص للموظفين — تدريب فردي أونلاين من أكاديمية طلاقة، يدرّبك على مواقف شغلك",
   },
 
   // Student stories — short vertical videos, in the students' own words.
