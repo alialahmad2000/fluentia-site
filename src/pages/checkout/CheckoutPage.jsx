@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import Seo from '../../components/Seo';
 import { Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { fireTikTokInitiateCheckout } from '../../lib/tiktokPixel';
+import { track } from '../../lib/track';
 import {
   CHECKOUT_PACKAGES, cachedCheckoutConfig, checkoutCall, checkoutSrc, fetchCheckoutConfig, isOneTime, loadMoyasar,
   priceUnit, saudiPhone, sarFromHalalas, soldOut,
@@ -191,6 +192,12 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
     if (initFired.current || gross == null) return;
     initFired.current = true;
     fireTikTokInitiateCheckout({ contentId: `fluentia_${slug}`, contentName: label, value: gross / 100, eventId: `dc_init_${slug}_${Date.now().toString(36)}` });
+    // GA4 begin_checkout: same moment as TikTok InitiateCheckout (pay screen opened, server price known). `entry` = the ?src= the
+    // button carried (pricing / prices / pricing_picker ...), so GA4 can tell `/` from `/prices`; hero_variant comes from track().
+    try {
+      const entry = (new URLSearchParams(window.location.search).get('src') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 40);
+      track('begin_checkout', { currency: 'SAR', value: gross / 100, package: slug, package_name: label, items: [{ item_id: slug, item_name: label, price: gross / 100, quantity: 1 }], ...(entry ? { entry } : {}) });
+    } catch { /* analytics only */ }
   }, [gross, slug, label]);
 
   const phoneOk = saudiPhone(phone);

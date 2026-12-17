@@ -35,6 +35,7 @@ import { PRICES, fmt } from "../src/content/prices.js";
 import { PAYMENT_MARKS } from "../src/content/paymentMarks.js";
 import { packagesHtml, packagesMd, packagesCss } from "./guide/packages-html.mjs";
 import { extraSlotHtml, extraSlotMd, extraCss, isExtraSlot } from "./guide/extra-slots.mjs";
+import { trackScript } from "./guide/track-inline.mjs";
 import { faqHtml, faqMd, faqCss, faqScript, faqItemsOfBody, isFaqSlot } from "./guide/faq-html.mjs";
 
 import { toPortal } from "../src/lib/portal.js";
@@ -666,7 +667,7 @@ ${bodyHtml}
   </div>
   ${legalRow(en)}
 </footer>
-${/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqScript + "\n" : ""}</body>
+${/^\{\{(faq_\w+|packages)\}\}\s*$/m.test(page.body) ? trackScript + "\n" : ""}${/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqScript + "\n" : ""}</body>
 </html>
 `;
   return { html, faq, howto };

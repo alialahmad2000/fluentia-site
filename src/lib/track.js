@@ -9,7 +9,7 @@
  *
  * Never throws: an ad blocker or a missing tag must not break a click.
  */
-import { fireTikTokContact, fireTikTokClickButton } from "./tiktokPixel";
+import { fireTikTokContact, fireTikTokClickButton, fireTikTokStandard } from "./tiktokPixel";
 import { experimentParams } from "./experiment";
 import { trackOpenAILead } from "./openaiPixel";
 import { getAttribution } from "./attribution";
@@ -20,6 +20,38 @@ export function track(event, params = {}) {
   try {
     window.gtag?.("event", event, { ...params, ...experimentParams() });
   } catch { /* analytics only */ }
+}
+
+/* ── Measurement events (big update, Phase 7) ────────────────────────────
+   Each goes to GA4 (through track(): hero_variant attached) and to TikTok as a STANDARD event with the GA4 name in
+   `fluentia_event`. The static /prices page has the same events from an inline helper (scripts/guide/track-inline.mjs).
+   view_packages -> ViewContent · package_cta_click -> ClickButton · faq_open -> ClickButton · package_picker_result ->
+   ClickButton · begin_checkout -> InitiateCheckout (CheckoutPage) · purchase -> CompletePayment (WelcomePage). */
+export function trackView(name, params, tt) {
+  track(name, params);
+  fireTikTokStandard("ViewContent", { content_id: tt.id, content_name: tt.name, fluentia_event: name });
+}
+export function trackClick(name, params, tt) {
+  track(name, params);
+  fireTikTokStandard("ClickButton", { content_id: tt.id, content_name: tt.name, fluentia_event: name, ...(tt.extra || {}) });
+}
+
+/** Fires `fn` once when `el` is >= 50% visible, or when it fills >= 50% of the viewport (a tall section can never reach
+ *  50% of its own height on a phone). Returns the cleanup. */
+export function onceHalfVisible(el, fn) {
+  if (!el || typeof IntersectionObserver === "undefined") return () => {};
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const vh = (e.rootBounds && e.rootBounds.height) || window.innerHeight;
+      if (e.isIntersecting && (e.intersectionRatio >= 0.5 || e.intersectionRect.height >= vh * 0.5)) {
+        io.disconnect();
+        fn();
+        return;
+      }
+    }
+  }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
+  io.observe(el);
+  return () => io.disconnect();
 }
 
 /* ── WhatsApp clicks ───────────────────────────────────────────────────────
@@ -79,6 +111,14 @@ function onCtaClick(a, href, e) {
   // One shared hold for both pixels: a navigating tap that comes before gtag.js (loads after `load` + first touch) or the
   // TikTok SDK (loads at `load`) would leave the page with its event still in the queue, and the queue dies with the page.
   const hold = prepareHold(a, href, e);
+  // A package buy button (data-pkg="<slug>", data-pkg-name="<short name>"): package_cta_click goes first so it is already in
+  // the queue when cta_click's callback releases the held navigation.
+  const pk = a.closest("[data-pkg]");
+  const pkgSlug = pk ? pk.getAttribute("data-pkg") : null;
+  if (pkgSlug) {
+    const pkgName = pk.getAttribute("data-pkg-name") || pkgSlug;
+    track("package_cta_click", { package: pkgSlug, package_name: pkgName, cta_id: cta, destination, page_path: window.location.pathname });
+  }
   track("cta_click", {
     cta_id: cta,
     cta_text: (a.textContent || "").trim().slice(0, 60),
@@ -89,7 +129,12 @@ function onCtaClick(a, href, e) {
     campaign: utm_campaign || undefined,
     ...(hold ? { event_callback: hold.gaDone, event_timeout: 2000 } : {}),
   });
-  fireTikTokClickButton({ contentId: `fluentia_cta_${cta}`.slice(0, 64) });
+  if (pkgSlug) {
+    // ONE TikTok ClickButton for a package click (not two): it carries the package.
+    fireTikTokClickButton({ contentId: `fluentia_pkg_${pkgSlug}`.slice(0, 64), contentName: pk.getAttribute("data-pkg-name") || pkgSlug, extra: { fluentia_event: "package_cta_click", package: pkgSlug } });
+  } else {
+    fireTikTokClickButton({ contentId: `fluentia_cta_${cta}`.slice(0, 64) });
+  }
   if (hold) hold.start();
 }
 

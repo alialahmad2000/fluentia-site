@@ -18,7 +18,7 @@ function card(c) {
   <h5>${COPY.inside}</h5>
   ${more ? `<details class="pk-inside"><summary>شوف كل التفاصيل</summary><ul>${c.inside.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>` : `<ul class="pk-in">${c.inside.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`}
   <div class="pk-dur">${c.durLines.map((l) => `<p>${esc(l)}</p>`).join("")}</div>
-  <a class="pk-buy" href="/checkout/${c.slug}?src=prices" data-cta="buy_${c.slug}">${esc(c.cta)}</a>
+  <a class="pk-buy" href="/checkout/${c.slug}?src=prices" data-cta="buy_${c.slug}" data-pkg="${c.slug}" data-pkg-name="${esc(c.short)}">${esc(c.cta)}</a>
   <p class="pk-bp">${esc(c.priceUnder)}</p>
   ${c.seatLine ? `<p class="pk-seats">${esc(c.seatLine)}</p>` : ""}
   <p class="pk-start">${esc(c.availLine)}</p>
@@ -56,9 +56,9 @@ root.addEventListener("change",function(){var a={},i;for(i=0;i<D.qs.length;i++){
 var rec=recommend(a),c=D.cards[rec.id];box.textContent="";
 box.appendChild(el("p","pk-rl",D.resultPrefix+c.short));
 if(rec.note)box.appendChild(el("p","pk-rn",D.notes[rec.note]));
-var b=el("a","pk-buy",c.cta);b.href="/checkout/"+c.slug+"?src=prices_picker";b.setAttribute("data-cta","picker_"+c.slug);box.appendChild(b);
+var b=el("a","pk-buy",c.cta);b.href="/checkout/"+c.slug+"?src=prices_picker";b.setAttribute("data-cta","picker_"+c.slug);b.setAttribute("data-pkg",c.slug);b.setAttribute("data-pkg-name",c.short);box.appendChild(b);
 var l=el("a","pk-rk","شوف تفاصيل الباقة");l.href="#rp-"+rec.id;box.appendChild(l);
-try{var v=window.__heroVariant||localStorage.getItem("flu_hero_variant"),p={package:c.short,goal:a.goal,mode:a.mode,budget:a.budget,page_path:location.pathname};if(v==="a"||v==="b")p.hero_variant=v;if(window.gtag)window.gtag("event","package_picker_result",p)}catch(e){}
+try{window.flTrack("package_picker_result",{package:c.short,goal:a.goal,mode:a.mode,budget:a.budget,page_path:location.pathname},"ClickButton",{content_id:"fluentia_picker_"+c.slug,content_name:"Package picker result",package:c.slug})}catch(e){}
 })})();</script>`;
 }
 

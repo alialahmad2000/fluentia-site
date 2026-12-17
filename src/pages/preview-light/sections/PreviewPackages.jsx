@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Giant from "../../next/Giant";
 import { TITLES } from "../../next/copy";
 import { StudentLine } from "../../../components/pricing/TopTiers";
 import { checkoutPath } from "../../../lib/siteCheckout";
-import { track } from "../../../lib/track";
+import { trackView, trackClick, onceHalfVisible } from "../../../lib/track";
 import PackagesAnchor from "../../../components/PackagesAnchor";
 import { COPY, TRACKS, CARDS, COMPARE, FIT, MALAK, PICKER, fmtPrice, recommend } from "../../../content/packagesSection.js";
 
@@ -83,7 +83,7 @@ function Card({ c, qs }) {
 
       <div className="rp-dur">{c.durLines.map((l) => <p key={l}>{l}</p>)}</div>
 
-      <a href={`${checkoutPath(c.slug)}?src=pricing`} className="rp-buy" data-cta={`buy_${c.slug}`}>{c.cta}</a>
+      <a href={`${checkoutPath(c.slug)}?src=pricing`} className="rp-buy" data-cta={`buy_${c.slug}`} data-pkg={c.slug} data-pkg-name={c.short}>{c.cta}</a>
       <p className="rp-buy-price">{c.priceUnder}</p>
       {c.seatLine ? <p className="rp-seats">{c.seatLine}</p> : null}
       <p className="rp-start">{c.availLine}</p>
@@ -107,7 +107,8 @@ function Picker() {
     if (PICKER.questions.every((q) => next[q.id])) {
       const r = recommend(next);
       // client-side only, nothing stored; hero_variant is added by track()
-      track("package_picker_result", { package: CARDS[r.id].short, goal: next.goal, mode: next.mode, budget: next.budget, page_path: window.location.pathname });
+      trackClick("package_picker_result", { package: CARDS[r.id].short, goal: next.goal, mode: next.mode, budget: next.budget, page_path: window.location.pathname },
+        { id: `fluentia_picker_${CARDS[r.id].slug}`, name: "Package picker result", extra: { package: CARDS[r.id].slug } });
     }
   };
   return (
@@ -131,7 +132,7 @@ function Picker() {
           <>
             <p className="rp-result-line">{PICKER.result(card.short)}</p>
             {rec.note ? <p className="rp-result-note">{PICKER.notes[rec.note]}</p> : null}
-            <a href={`${checkoutPath(card.slug)}?src=pricing_picker`} className="rp-buy" data-cta={`picker_${card.slug}`}>{card.cta}</a>
+            <a href={`${checkoutPath(card.slug)}?src=pricing_picker`} className="rp-buy" data-cta={`picker_${card.slug}`} data-pkg={card.slug} data-pkg-name={card.short}>{card.cta}</a>
             <a href={`#rp-${card.id}`} className="rp-result-link">شوف تفاصيل الباقة</a>
           </>
         ) : null}
@@ -143,8 +144,11 @@ function Picker() {
 export default function PreviewPackages() {
   const [qs, setQs] = useState("");
   useEffect(() => { setQs(window.location.search); }, []);
+  // view_packages: once per page view, when the section is >= 50% visible (or fills half the screen)
+  const secRef = useRef(null);
+  useEffect(() => onceHalfVisible(secRef.current, () => trackView("view_packages", { page_path: window.location.pathname }, { id: "fluentia_packages", name: "Packages section" })), []);
   return (
-    <section id="fx-pricing" className="fx-block fx-block--pricing rp">
+    <section id="fx-pricing" ref={secRef} className="fx-block fx-block--pricing rp">
       <PackagesAnchor />
       <div className="fx-block-head">
         <Giant lines={TITLES.pricing} className="fx-center-title" />

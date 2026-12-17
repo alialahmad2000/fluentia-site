@@ -9,6 +9,7 @@ import { LegalStyles, LegalLine, PaymentBadges } from "../../components/LegalFoo
 import { LEGAL_LINKS } from "../../content/legal";
 import HomePicture from "../v5/HomePicture";
 import { useCta } from "./ctaContext";
+import { trackClick } from "../../lib/track";
 
 /* ────────────────────────────────────────────────────────────
  * Stories — 3 real testimonials
@@ -117,6 +118,10 @@ export function V1FAQ({ data = FAQ, embedded = false, closed = false, footerLink
                     type="button"
                     onClick={() => {
                       setOpen(isOpen ? -1 : i);
+                      if (!isOpen && item.anchor) {
+                        const qid = item.anchor.replace(/^faq-/, "");
+                        trackClick("faq_open", { question_id: qid, page_path: window.location.pathname }, { id: `fluentia_faq_${qid}`, name: "FAQ open" });
+                      }
                       if (item.anchor && !isOpen) window.history.replaceState(null, "", `#${item.anchor}`);
                     }}
                     aria-expanded={isOpen}

@@ -36,7 +36,7 @@ export function faqMd(name) {
   return faqSlotItems(name).map((x) => `### ${x.q}\n${x.a}`).join("\n\n");
 }
 
-export const faqScript = `<script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var e=document.getElementById(h);if(e&&e.tagName==="DETAILS"){e.open=true;e.scrollIntoView();}}o();addEventListener("hashchange",o);})();</script>`;
+export const faqScript = `<script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var e=document.getElementById(h);if(e&&e.tagName==="DETAILS"){if(!e.open)window.__flAuto=e;e.open=true;e.scrollIntoView();}}o();addEventListener("hashchange",o);})();</script>`;
 
 export const faqCss = `
 .faq-list{margin-top:14px;display:flex;flex-direction:column;gap:10px}

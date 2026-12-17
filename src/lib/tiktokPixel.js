@@ -274,13 +274,14 @@ export function fireTikTokViewContent({
  * A visitor tapped a homepage call to action (hero «شوف الباقات», «اشترك في …», «اختبر مستواك مجاناً», the meeting link, ...).
  * TikTok's standard `ClickButton`; no PII. `contentId` = `fluentia_cta_<cta_id>` (the same cta_id GA4 gets on `cta_click`).
  */
-export function fireTikTokClickButton({ contentId, contentName = 'CTA click' } = {}) {
+export function fireTikTokClickButton({ contentId, contentName = 'CTA click', extra } = {}) {
   if (typeof window === 'undefined' || !window.ttq) return;
   try {
     window.ttq.track('ClickButton', {
       content_id: contentId,
       content_name: contentName,
       content_type: 'product',
+      ...(extra || {}),
       ...experimentParams(),
     });
   } catch (e) {
@@ -311,6 +312,7 @@ export function fireTikTokInitiateCheckout({
       value,
       currency,
       event_id: id,
+      ...experimentParams(),
     }, { event_id: id, context: {} });
     return id;
   } catch (e) {
@@ -346,10 +348,24 @@ export async function fireTikTokCompletePayment({
       value,
       currency,
       event_id: id,
+      ...experimentParams(),
     }, { event_id: id, context: { user: userData } });
     return id;
   } catch (e) {
     if (typeof console !== 'undefined') console.error('[TikTok] CompletePayment failed:', e);
     return null;
+  }
+}
+
+/**
+ * Measurement events of the big update (view_packages, faq_open, package_picker_result): TikTok STANDARD event `name`
+ * with the custom GA4 name carried in `fluentia_event`. No PII. hero_variant joins like every other TikTok event.
+ */
+export function fireTikTokStandard(name, props = {}) {
+  if (typeof window === 'undefined' || !window.ttq) return;
+  try {
+    window.ttq.track(name, { content_type: 'product', ...props, ...experimentParams() });
+  } catch (e) {
+    if (typeof console !== 'undefined') console.error('TikTok ' + name + ' error:', e);
   }
 }
