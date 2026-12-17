@@ -27,7 +27,7 @@
 | 5b | SEO part B: spec 5.2–5.8 (IELTS page, work-English page, data page + PDF, structured data, robots, sitemap/IndexNow, internal links, FAQ Q22 link) | DONE (1eaf190, d99a053) |
 | 6 | Link preview — new OG image home-v3.png | DONE (4ed88fc) |
 | 7 | Measurement events (GA4 + TikTok) | DONE (46853ed) |
-| 8 | Verify (≤3 rounds) + REPORT.md + production checks | TODO |
+| 8 | Verify (≤3 rounds) + REPORT.md + production checks | DONE (c5b7365, 78cebbc, 95c9fbf + docs commit) |
 
 ## Notes / decisions log
 (each phase appends: what was done, files changed, commit hash(es), blockers, any connective Arabic lines written that weren't in the spec — those must be listed for the final report)
@@ -151,3 +151,7 @@ Observed payloads (Playwright/Chrome, local build served from dist, gtag/ttq ext
 Where Ali sees them in GA4: Reports -> Engagement -> Events (all events by name; click an event for its parameters), or Explore/Realtime to watch live. Custom parameters (hero_variant, package, question_id, entry) only appear as report dimensions after they are registered: Admin -> Data display -> Custom definitions -> Create custom dimension (scope Event; parameter name exactly as above); hero_variant is also a user property. To count an event as a conversion: Admin -> Events (or Key events) -> mark `begin_checkout` and `purchase` (and optionally `package_cta_click`) as key events. begin_checkout and purchase use GA4's standard ecommerce names/params, so Monetization reports (Ecommerce purchases) fill from them. TikTok: Events Manager -> the pixel (D79DFR3C77UA3HU6E70G) -> Event details/Test events; ViewContent / ClickButton / InitiateCheckout / CompletePayment.
 AI Overviews / AI Mode: Google counts clicks and impressions from AI Overviews and AI Mode in the normal Search Console Performance (Search results) report; there is no separate AI report or filter I can name with certainty. Ali should check Search Console -> Performance monthly (watch queries/pages and compare periods) and look at Google's current Search Console help for how AI features are reported; in GA4 the traffic arrives as ordinary google / organic. (State this carefully in the report; do not claim a dedicated AI Overviews report exists.)
 Blockers: none. Connective Arabic: none written this phase.
+
+
+### Phase 8 — DONE (fixes c5b7365, 78cebbc, 95c9fbf; docs commit = the one that adds REPORT.md)
+2 verify rounds on production. Fixes: /prices compare table fits at 390 (packages-html.mjs), `dir=auto` on guide table cells + focusable `role=region` scroll wrappers (build-guide.mjs), nums-note contrast (preview-light/sections.css), story card name from visible text (StoryCard.jsx), /private week list focusable + legal-line contrast (PrivatePage.jsx, V1Closing.jsx). Results: forbidden-string grep 108 pages = 0 real hits; JSON-LD 98 pages all parse, FAQ == visible; axe 390px = 0 serious/critical (one /private animation-timing false reading); Lighthouse mobile `/` perf 98/99/99 (median 99), a11y 100; hero A/B both render, hero_variant reaches GA4; og:image = /og/home-v3.png 200 image/png. Screenshots: docs/big-update/after/round-1, round-2. Full report: docs/big-update/REPORT.md.
