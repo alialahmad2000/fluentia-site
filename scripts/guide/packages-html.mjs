@@ -151,6 +151,7 @@ export const packagesCss = `
 .pk-tw thead th{background:var(--panel-2);color:var(--cream);font-weight:700}
 .pk-tw tbody th{color:var(--cream);font-weight:600}
 .pk-tw tr:last-child th,.pk-tw tr:last-child td{border-bottom:0}
+@media(max-width:560px){.pk-cmp table{table-layout:fixed}.pk-cmp th,.pk-cmp td,.pk-cmp thead th{padding:10px 8px;font-size:14px;overflow-wrap:anywhere;white-space:normal}}
 .pk-fit td a{font-weight:700;color:var(--cream)}
 .pk-malak{margin-top:20px;padding:18px 20px;border:1px solid var(--line-2);border-inline-start:4px solid #F2B544;border-radius:14px;background:var(--panel)}
 .pk-malak blockquote{margin:0}
