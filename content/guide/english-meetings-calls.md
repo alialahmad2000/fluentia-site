@@ -9,7 +9,7 @@ crumb: الاجتماعات والمكالمات بالإنجليزي
 summary: عبارات إنجليزية لإدارة الاجتماع والمشاركة فيه، ولمكالمات العمل والاجتماعات عن بُعد، مع أخطاء الكلام الأكثر تكراراً.
 datePublished: 2026-12-09
 dateModified: 2026-12-09
-related: workplace-english-phrases, english-work-emails, english-presentations, english-for-employees, speaking-fluency
+related: workplace-english-phrases, english-work-emails, english-presentations, english-for-employees, speaking-fluency, english-for-work-saudi
 cta: home
 howto: false
 lang: ar

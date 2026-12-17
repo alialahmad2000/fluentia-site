@@ -9,7 +9,7 @@ crumb: IELTS Academic أم General
 summary: الفرق بين IELTS Academic وGeneral Training في القراءة والكتابة، وأي نوع تطلبه جهات الابتعاث والجامعات وهيئات التمريض والهجرة.
 datePublished: 2026-12-09
 dateModified: 2026-12-09
-related: ielts, ielts-test-fee-saudi, scholarship-english-requirements, ielts-requirements-saudi-universities, ielts-for-nurses-health-saudi, ielts-private-training
+related: ielts, ielts-test-fee-saudi, scholarship-english-requirements, ielts-requirements-saudi-universities, ielts-for-nurses-health-saudi, ielts-private-training, ielts-preparation-online-saudi
 cta: private
 howto: false
 lang: ar

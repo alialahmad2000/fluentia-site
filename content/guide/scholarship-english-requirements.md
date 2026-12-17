@@ -9,7 +9,7 @@ crumb: شروط اللغة للابتعاث
 summary: درجات IELTS والتوفل في شروط الابتعاث حسب المسار من صفحات وزارة التعليم ووزارة الصحة، ومتى يكون شرط اللغة هو شرط الجامعة نفسها.
 datePublished: 2026-12-09
 dateModified: 2026-12-09
-related: ielts, ielts-academic-vs-general, ielts-test-fee-saudi, ielts-for-nurses-health-saudi, ielts-private-training, cefr-levels
+related: ielts, ielts-academic-vs-general, ielts-test-fee-saudi, ielts-for-nurses-health-saudi, ielts-private-training, cefr-levels, ielts-preparation-online-saudi
 cta: private
 howto: false
 lang: ar

@@ -1,5 +1,6 @@
 # robots.txt for fluentia.academy
-# Updated: 2026-11-14
+# Updated: 2026-12-17 (big update 5b: re-checked that OAI-SearchBot, PerplexityBot, Google-Extended, Bingbot and
+# Googlebot are in the group below and may crawl every public page; GPTBot left exactly as it was: same group, Allow: /)
 #
 # ONE group for every crawler. A crawler obeys only the most specific group
 # that names it, so the old separate "User-agent: GPTBot / Allow: /" groups

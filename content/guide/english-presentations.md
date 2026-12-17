@@ -9,7 +9,7 @@ crumb: العرض التقديمي بالإنجليزي
 summary: عبارات العرض التقديمي بالإنجليزي مرتبة حسب مراحل العرض، مع لغة الأرقام والرسوم البيانية والرد على الأسئلة وطريقة التدرّب.
 datePublished: 2026-12-09
 dateModified: 2026-12-10
-related: workplace-english-phrases, english-meetings-calls, english-work-emails, speaking-fluency, english-for-employees
+related: workplace-english-phrases, english-meetings-calls, english-work-emails, speaking-fluency, english-for-employees, english-for-work-saudi
 cta: private
 howto: false
 lang: ar

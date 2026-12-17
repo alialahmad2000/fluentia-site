@@ -9,7 +9,7 @@ crumb: كيف تبدأ الدراسة
 summary: ست خطوات من الاشتراك إلى الحصص: تختار الباقة وتدفع مباشرة، ثم تكمّل بياناتك ونسكّنك على مستواك ووقتك، وبعدها المتابعة وقياس التقدّم على المنصّة.
 datePublished: 2026-10-27
 dateModified: 2026-12-09
-related: pricing, about, faq, private-training, online-english-academies-saudi-compared-2026
+related: pricing, about, faq, private-training, online-english-academies-saudi-compared-2026, english-for-work-saudi
 cta: home
 howto: true
 lang: ar

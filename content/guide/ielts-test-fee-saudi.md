@@ -9,7 +9,7 @@ crumb: رسوم اختبار IELTS
 summary: رسوم اختبار IELTS في السعودية عند IDP وBritish Council، ورسوم إعادة مهارة واحدة وIELTS for UKVI، وتكلفة التحضير منفصلة عن الرسوم.
 datePublished: 2026-12-09
 dateModified: 2026-12-09
-related: ielts, ielts-academic-vs-general, ielts-for-nurses-health-saudi, ielts-private-training, english-course-prices-saudi, pricing
+related: ielts, ielts-academic-vs-general, ielts-for-nurses-health-saudi, ielts-private-training, english-course-prices-saudi, pricing, ielts-preparation-online-saudi
 cta: private
 howto: false
 lang: ar

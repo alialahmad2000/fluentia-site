@@ -121,6 +121,8 @@ const GUIDE_LINKS = [
   { href: "/guide/how-it-works", label: "كيف تبدأ" },
   { href: "/guide/private-training", label: "التدريب الفردي" },
   { href: "/guide/about", label: "عن الأكاديمية" },
+  { href: "/guide/ielts-preparation-online-saudi", label: "تحضير الآيلتس" },
+  { href: "/guide/english-for-work-saudi", label: "إنجليزي الشغل" },
   { href: "/press", label: "للإعلام" },
   { href: "/en/about", label: "English", lang: "en" },
 ];

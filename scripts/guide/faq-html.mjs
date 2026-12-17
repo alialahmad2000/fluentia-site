@@ -27,7 +27,7 @@ export function faqHtml(name) {
   return `<div class="faq-list">${items
     .map((x) => {
       const id = faqAnchor(x.id);
-      return `<details class="faq-item" id="${id}"><summary>${esc(x.q)}</summary><div class="faq-a"><p>${esc(x.a)}</p><a class="faq-perma" href="#${id}" aria-label="رابط مباشر لهذا السؤال">رابط السؤال</a></div></details>`;
+      return `<details class="faq-item" id="${id}"><summary>${esc(x.q)}</summary><div class="faq-a"><p>${esc(x.a)}</p>${x.id === 22 ? `<p class="faq-more"><a href="/guide/ielts-preparation-online-saudi">تفاصيل التحضير للآيلتس</a></p>` : ""}<a class="faq-perma" href="#${id}" aria-label="رابط مباشر لهذا السؤال">رابط السؤال</a></div></details>`;
     })
     .join("")}</div>`;
 }
@@ -49,6 +49,7 @@ export const faqCss = `
 .faq-item summary:focus-visible{outline:2px solid #F2B544;outline-offset:2px;border-radius:12px}
 .faq-a{padding:2px 18px 16px}
 .faq-a p{margin:0;font-size:16px;line-height:1.95;color:var(--text-2)}
+.faq-more{margin-top:8px!important}.faq-more a{text-decoration:underline;text-underline-offset:3px}
 .faq-perma{display:inline-block;margin-top:8px;font-size:13px;color:var(--text-3);text-decoration:underline;text-underline-offset:3px}
 .faq-item{scroll-margin-top:16px}
 `;

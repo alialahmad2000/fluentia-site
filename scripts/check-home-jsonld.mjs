@@ -28,7 +28,7 @@ const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?
   try { return JSON.parse(m[1]); } catch (e) { fail(`JSON-LD block #${i} does not parse: ${e.message}`); return null; }
 }).filter(Boolean);
 const REQUIRED = {
-  EducationalOrganization: ["name", "url", "address"],
+  "EducationalOrganization,Organization": ["name", "url", "address"],
   Person: ["name"],
   WebSite: ["url", "name"],
   Course: ["name", "description", "provider", "offers"],

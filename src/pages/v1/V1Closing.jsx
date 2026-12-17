@@ -160,6 +160,11 @@ export function V1FAQ({ data = FAQ, embedded = false, closed = false, footerLink
                         <p style={{ margin: 0, padding: "0 clamp(20px, 3vw, 30px) 26px", fontSize: "0.97rem", lineHeight: 2, color: "var(--v1-t-mute)", fontWeight: 300 }}>
                           {item.a}
                         </p>
+                        {item.more ? (
+                          <p style={{ margin: 0, padding: "0 clamp(20px, 3vw, 30px) 26px", fontSize: "0.95rem", lineHeight: 2 }}>
+                            <a href={item.more.href} style={{ color: "var(--v1-t-strong)", textDecoration: "underline", textUnderlineOffset: 4 }}>{item.more.label}</a>
+                          </p>
+                        ) : null}
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -167,6 +172,7 @@ export function V1FAQ({ data = FAQ, embedded = false, closed = false, footerLink
                       accordion) so the prerendered HTML carries every answer that the
                       FAQPage JSON-LD in index.html states — crawlers don't click. */}
                   {!isOpen && <p hidden id={`${uid}-a${i}`}>{item.a}</p>}
+                  {!isOpen && item.more ? <a hidden href={item.more.href}>{item.more.label}</a> : null}
                 </div>
               </Reveal>
             );

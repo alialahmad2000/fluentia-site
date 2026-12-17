@@ -11,7 +11,7 @@
  * The FAQPage JSON-LD of each page is built from faqFor(page), and scripts/check-faq-jsonld.mjs fails the build
  * when the JSON-LD in a built page differs from the Q&As visible on it.
  * Plain data (no JSX, no imports) so Node build scripts and the React bundle can both read it.
- * Q22 should link to /guide/ielts-preparation-online-saudi once Phase 5 creates that page (not linked yet: it would 404).
+ * Q22 carries a «تفاصيل التحضير للآيلتس» link to /guide/ielts-preparation-online-saudi, rendered OUTSIDE the answer text (faq-html.mjs, privateContent.js).
  */
 
 export const FAQ_GROUPS = [

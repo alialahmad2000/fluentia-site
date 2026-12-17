@@ -9,12 +9,12 @@ crumb: إنجليزي للموظفين
 summary: إنجليزي العمل للموظفين في أكاديمية طلاقة: المواقف التي تتكرّر في الدوام، ومجموعات بعد الساعة 8 مساءً، وتدريب فردي لمجال العمل، وتوزيع 3–5 ساعات أسبوعياً، ومصطلحات 11 مجالاً مهنياً مجاناً.
 datePublished: 2026-12-08
 dateModified: 2026-12-10
-related: english-for-job-interviews, workplace-english-phrases, english-work-emails, english-meetings-calls, private-training, online-english-academies-saudi-compared-2026, online-english-riyadh-jeddah-dammam
+related: english-for-job-interviews, workplace-english-phrases, english-work-emails, english-meetings-calls, private-training, online-english-academies-saudi-compared-2026, online-english-riyadh-jeddah-dammam, english-for-work-saudi
 cta: home
 howto: false
 lang: ar
 ---
-أكاديمية طلاقة (Fluentia Academy) أكاديمية سعودية تعلّم الإنجليزي أونلاين للموظفين والمهنيين: حصص مباشرة في مجموعات حتى 7 متعلّمين بعد الساعة 8 مساءً من {{price:asas}} ر.س شهرياً، أو تدريب فردي بمنهج لمجال العمل من {{price:fardi}} ر.س شهرياً. ومعها مصطلحات 11 مجالاً مهنياً مجاناً على الموقع.
+أكاديمية طلاقة (Fluentia Academy) أكاديمية سعودية تعلّم الإنجليزي أونلاين للموظفين والمهنيين: حصص مباشرة في مجموعات حتى 7 متعلّمين بعد الساعة 8 مساءً من {{price:asas}} ر.س شهرياً، أو تدريب فردي بمنهج لمجال العمل من {{price:fardi}} ر.س شهرياً. ومعها مصطلحات 11 مجالاً مهنياً مجاناً على الموقع. وجمل جاهزة للاجتماع والإيميل والمقابلة في [إنجليزي الشغل](/guide/english-for-work-saudi).
 
 ## كيف تختار مسار الإنجليزي للموظفين؟
 

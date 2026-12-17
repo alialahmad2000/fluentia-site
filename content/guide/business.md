@@ -12,12 +12,15 @@ crumb: للشركات
 summary: الشركة تسجّل موظفيها في نفس الباقات (من {{price:asas}} إلى {{price:fardi_intensive}} ريال شهرياً للموظف)، والعرض حسب عدد الموظفين، وتقارير حضور وتقدّم من المنصّة.
 datePublished: 2026-12-09
 dateModified: 2026-12-10
-related: english-for-employees, pricing, group-vs-private, private-training, how-it-works
+related: english-for-employees, pricing, group-vs-private, private-training, how-it-works, english-for-work-saudi
 cta: home
 howto: false
 lang: ar
 ---
 أكاديمية طلاقة (Fluentia Academy) تدرّب موظفي الشركات والجهات على الإنجليزي أونلاين، بحصص مباشرة عبر Google Meet مع مدربين ومدربات سعوديين، في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي. الموظفون يدخلون نفس باقات الأكاديمية بأسعارها الشهرية (من {{price:asas}} إلى {{price:fardi_intensive}} ريال للموظف)، وللشركات: عرض حسب عدد الموظفين. تبدأ الجهة برسالة على [واتساب](https://wa.me/966558669974) أو على البريد hi@fluentia.academy فيها عدد الموظفين وهدف التدريب.
+
+
+ولموظف يبي يتدرب بشكل فردي: [إنجليزي الشغل](/guide/english-for-work-saudi).
 
 ## كيف تسجّل الشركة موظفيها؟
 

@@ -34,6 +34,7 @@ import { brandTitle } from "../src/content/seo.js";
 import { PRICES, fmt } from "../src/content/prices.js";
 import { PAYMENT_MARKS } from "../src/content/paymentMarks.js";
 import { packagesHtml, packagesMd, packagesCss } from "./guide/packages-html.mjs";
+import { extraSlotHtml, extraSlotMd, extraCss, isExtraSlot } from "./guide/extra-slots.mjs";
 import { faqHtml, faqMd, faqCss, faqScript, faqItemsOfBody, isFaqSlot } from "./guide/faq-html.mjs";
 
 import { toPortal } from "../src/lib/portal.js";
@@ -43,6 +44,7 @@ import {
   EMAIL,
   ORG_ID,
   ORG_LD,
+  WEBSITE_LD,
   PERSON_LD,
   ALI_ID,
   PROFILES,
@@ -313,6 +315,7 @@ function pressSlot(name, lang) {
   }
   if (name === "packages") return packagesHtml();
   if (isFaqSlot(name)) return faqHtml(name);
+  if (isExtraSlot(name)) return extraSlotHtml(name);
   fail(`unknown slot {{${name}}}`);
 }
 function pressSlotMd(name, lang) {
@@ -321,6 +324,7 @@ function pressSlotMd(name, lang) {
   if (name === "shots") return PRESS_SHOTS.map((s) => `- ${en ? s.en : s.ar}: ${SITE}/next/${s.file}.webp`).join("\n");
   if (name === "packages") return packagesMd();
   if (isFaqSlot(name)) return faqMd(name);
+  if (isExtraSlot(name)) return extraSlotMd(name);
   fail(`unknown slot {{${name}}}`);
 }
 
@@ -433,6 +437,7 @@ function jsonLd(page, faq, howto, pages) {
   ];
   const out = [
     ORG_LD,
+    WEBSITE_LD,
     PERSON_LD,
     page.kind === "press" || page.kind === "page"
       ? {
@@ -616,7 +621,7 @@ ${alternates.join("\n")}
 <meta name="twitter:title" content="${esc(page.h1)}">
 <meta name="twitter:description" content="${esc(page.description)}">
 <meta name="twitter:image" content="${OG_GUIDE}">
-<style>${CSS}${/^\{\{packages\}\}\s*$/m.test(page.body) ? packagesCss : ""}${/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqCss : ""}</style>
+<style>${CSS}${/^\{\{(cta_ielts|cta_work|mistakes_\w+)\}\}\s*$/m.test(page.body) ? extraCss : ""}${/^\{\{packages\}\}\s*$/m.test(page.body) ? packagesCss : ""}${/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqCss : ""}</style>
 ${ld.join("\n")}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-19G2SJ1WYL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-19G2SJ1WYL');</script>

@@ -9,12 +9,12 @@ crumb: دليل IELTS
 summary: دليل اختبار IELTS: مهاراته الأربع، والفرق بين Academic وGeneral Training، ومقياس 0–9، والرسوم في السعودية، والدرجات المطلوبة للابتعاث والجامعات والتمريض، وكيف تخطّط للتحضير.
 datePublished: 2026-10-27
 dateModified: 2026-12-10
-related: ielts-test-fee-saudi, ielts-academic-vs-general, scholarship-english-requirements, ielts-requirements-saudi-universities, ielts-for-nurses-health-saudi, step, cefr-levels, ielts-private-training
+related: ielts-test-fee-saudi, ielts-academic-vs-general, scholarship-english-requirements, ielts-requirements-saudi-universities, ielts-for-nurses-health-saudi, step, cefr-levels, ielts-private-training, ielts-preparation-online-saudi
 cta: home
 howto: false
 lang: ar
 ---
-IELTS اختبار دولي يقيس أربع مهارات (الاستماع والقراءة والكتابة والمحادثة) بدرجة من 0 إلى 9، وله نوعان: Academic غالباً للدراسة الجامعية، وGeneral Training للعمل وبعض متطلبات الهجرة. ورسومه في السعودية 1,705 ر.س على الكمبيوتر. وفي دليل أكاديمية طلاقة (Fluentia Academy) صفحة لكل سؤال: الرسوم، والنوع، والدرجة المطلوبة.
+IELTS اختبار دولي يقيس أربع مهارات (الاستماع والقراءة والكتابة والمحادثة) بدرجة من 0 إلى 9، وله نوعان: Academic غالباً للدراسة الجامعية، وGeneral Training للعمل وبعض متطلبات الهجرة. ورسومه في السعودية 1,705 ر.س على الكمبيوتر. وفي دليل أكاديمية طلاقة (Fluentia Academy) صفحة لكل سؤال: الرسوم، والنوع، والدرجة المطلوبة. وإذا تبي تحضيراً فردياً مع مدرب، شوف [تحضير آيلتس أونلاين بشكل فردي](/guide/ielts-preparation-online-saudi).
 
 ## صفحات IELTS المفصّلة في دليل طلاقة
 

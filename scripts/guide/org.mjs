@@ -21,6 +21,18 @@ export const PROFILES = [
   { label: "TikTok", handle: "@fluentia_", url: "https://www.tiktok.com/@fluentia_" },
   { label: "Instagram", handle: "@fluentia__", url: "https://www.instagram.com/fluentia__" },
 ];
+/** Same WebSite node as index.html's; guide pages embed it too so every page defines the #website they point at. */
+export const WEBSITE_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE}/#website`,
+  url: SITE,
+  name: "أكاديمية طلاقة",
+  alternateName: ["Fluentia Academy", "Fluentia"],
+  description: "أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين.",
+  publisher: { "@id": ORG_ID },
+  inLanguage: "ar-SA",
+};
 export const ALI_ID = `${SITE}/#ali`;
 
 export const DISAMBIGUATION_AR =
@@ -30,7 +42,7 @@ export const DISAMBIGUATION_EN =
 
 export const ORG_LD = {
   "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
+  "@type": ["EducationalOrganization", "Organization"], // Big update 5b: both types stated (EducationalOrganization is a subtype of Organization)
   "@id": ORG_ID,
   name: "أكاديمية طلاقة",
   legalName: "معهد الطلاقة والمعرفة",

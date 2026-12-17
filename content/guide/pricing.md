@@ -12,7 +12,7 @@ crumb: الأسعار والباقات
 summary: الحصص المباشرة من {{price:asas}} إلى {{price:fardi_intensive}} ريال شهرياً، مع عدد الحصص ومدتها لكل باقة، والاشتراك شهري بلا التزام طويل.
 datePublished: 2026-10-27
 dateModified: 2026-12-10
-related: private-training, group-vs-private, business, english-course-prices-saudi, faq, how-it-works
+related: private-training, group-vs-private, business, english-course-prices-saudi, faq, how-it-works, ielts-preparation-online-saudi, english-for-work-saudi
 cta: home
 howto: false
 lang: ar

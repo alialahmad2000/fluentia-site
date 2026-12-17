@@ -9,7 +9,7 @@ crumb: إيميلات العمل بالإنجليزي
 summary: 6 نماذج إيميلات عمل بالإنجليزي مع معناها، وطريقة كتابة سطر الموضوع، وأخطاء الإيميل الأكثر تكراراً في كتابة المتعلّمين.
 datePublished: 2026-12-09
 dateModified: 2026-12-10
-related: workplace-english-phrases, english-meetings-calls, english-presentations, english-for-employees, common-mistakes-arabic-speakers
+related: workplace-english-phrases, english-meetings-calls, english-presentations, english-for-employees, common-mistakes-arabic-speakers, english-for-work-saudi
 cta: home
 howto: false
 lang: ar

@@ -190,7 +190,7 @@ export const FAQ_PRIVATE = {
   eyebrow: "أسئلة",
   headline: "قبل ما تسأل",
   intro: "",
-  items: faqFor("private").map((x) => ({ q: x.q, a: x.a, anchor: faqAnchor(x.id) })),
+  items: faqFor("private").map((x) => ({ q: x.q, a: x.a, anchor: faqAnchor(x.id), ...(x.id === 22 ? { more: { href: "/guide/ielts-preparation-online-saudi", label: "تفاصيل التحضير للآيلتس" } } : {}) })),
 };
 
 export const FINAL = {

@@ -9,7 +9,7 @@ crumb: جمل إنجليزية للعمل
 summary: جمل إنجليزية للعمل بمعناها ومتى تُستخدم: الإيميلات، والاجتماعات، والمكالمات، والتعارف، وطلب المساعدة، والاعتذار والرفض بلباقة.
 datePublished: 2026-10-27
 dateModified: 2026-12-10
-related: english-work-emails, english-presentations, english-meetings-calls, english-for-job-interviews, common-mistakes-arabic-speakers, english-for-employees
+related: english-work-emails, english-presentations, english-meetings-calls, english-for-job-interviews, common-mistakes-arabic-speakers, english-for-employees, english-for-work-saudi
 cta: home
 howto: false
 lang: ar
