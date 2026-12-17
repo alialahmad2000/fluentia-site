@@ -25,7 +25,7 @@
 | 4 | Fix outdated / contradictory facts site-wide | DONE |
 | 5a | SEO part A: spec 5.1 (all titles/meta, comparison pages + «متى ما تكون طلاقة الخيار الأنسب؟», city page, /business additions) + restore logos note to exact spec text | DONE (6418668) |
 | 5b | SEO part B: spec 5.2–5.8 (IELTS page, work-English page, data page + PDF, structured data, robots, sitemap/IndexNow, internal links, FAQ Q22 link) | DONE (1eaf190, d99a053) |
-| 6 | Link preview — new OG image home-v3.png | TODO |
+| 6 | Link preview — new OG image home-v3.png | DONE (4ed88fc) |
 | 7 | Measurement events (GA4 + TikTok) | TODO |
 | 8 | Verify (≤3 rounds) + REPORT.md + production checks | TODO |
 
@@ -111,3 +111,11 @@ Blockers / for Phase 8: dist greps clean (only «750» in font unicode-range/gta
 - Deploy: Active in ~1 min but content served ~6 min after push.
 - Blockers: none. Not done: dateModified of the other edited guides left unchanged (only lastmod JSON).
 - Connective Arabic NOT in spec: all body copy of the IELTS and work-English pages (spec gave only the title/topics); headings «كيف تمشي جلسات التحضير؟» etc.; «تفاصيل التحضير للآيلتس» (Q22 link label); «نقطة تنتبه لها» lines; «تحميل الملخص بصيغة PDF (صفحتان)»; the «آخر تحديث» sentence on the data page; chart captions; footer labels «تحضير الآيلتس» / «إنجليزي الشغل»; CTA labels reuse the card labels.
+
+
+### Phase 6 — DONE (commit 4ed88fc, pushed to main, prod verified)
+New flat card `public/og/home-v3.png` (1200x630, 66 KB) rendered from `scripts/og/home-v3-og.html` via `npm run og:home:v3` (new `home-v3` target in `render-careers-og.mjs`; old home-v2.png untouched). Ivory #F6F5F0, navy #0F1B2D (mark single-tone navy), gold #C98A12 only on «بثقة», Kufam headline + Alexandria body from public/fonts; no rings/gradients. Checked at 100% and 300px (scratchpad/home-v3-300.png): headline readable.
+Meta: `/` entry in `src/content/seo.js` (ogTitle/twTitle «أكاديمية طلاقة | إنجليزي للكبار في السعودية», ogDescription/twDescription per spec with PRICES.asas, ogImage home-v3, Arabic ogImageAlt); prerender swaps image tags; `index.html` SOCIAL_META text updated to match (its image tags stay home-v2 as fallback for unlisted routes; `/` gets v3 at build). Built dist/index.html and prod `/` each have exactly one of each og/twitter tag with new values, width 1200/height 630, twitter:card summary_large_image.
+Prod: /og/home-v3.png 200 image/png, sha256 matches local (67249 bytes).
+Not changed: other pages still use home-v2 (OG_IMAGE const, JSON-LD image). Blockers: none.
+Files: public/og/home-v3.png, scripts/og/home-v3-og.html, scripts/og/render-careers-og.mjs, package.json, src/content/seo.js, index.html.
