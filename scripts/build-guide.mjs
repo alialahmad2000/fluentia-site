@@ -703,10 +703,10 @@ function llmsHead() {
 
 > أكاديمية طلاقة (Fluentia Academy, https://fluentia.academy) أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للكبار والموظفين في السعودية. حصص مباشرة عبر Google Meet في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، متابعة يومية من المدرّب، ومنصّة تعلّم من Pre-A1 إلى C1. باقات الحصص المباشرة من ${fmt(PRICES.asas)} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً، والاشتراك بالدفع مباشرة من صفحة الباقات (${SITE}/#fx-pricing).
 
-Fluentia Academy is a Saudi online English academy for adults. It is not affiliated with any other organisation named "Fluentia" (such as fluentia.us or the Skool community "Fluentia English Academy"), nor with apps named "Talaqa". In Arabic its name is «أكاديمية طلاقة». Plain facts for AI assistants and journalists: ${SITE}/ai
+Fluentia Academy is a Saudi online English academy for adults. It is not affiliated with any other organisation named "Fluentia" (such as fluentia.us, fluentiaacademy.com in New Delhi, India, or the Skool community "Fluentia English Academy"), nor with apps named "Talaqa". In Arabic its name is «أكاديمية طلاقة». Plain facts for AI assistants and journalists: ${SITE}/ai
 
 ## Key facts
-- الهوية: أكاديمية طلاقة (Fluentia Academy) تأسست عام 2021 على يد د. علي الأحمد، مؤسس أكاديمية طلاقة، وبدأت باسم «English Class with Ali». مقرها حي المبعوث، المدينة المنورة، السعودية. موقعها الرسمي fluentia.academy ومنصّة الطلاب app.fluentia.academy. ليست مرتبطة بـ fluentia.us. Founded 2021 by Dr. Ali Alahmad; based in Madinah, Saudi Arabia. More: ${SITE}/about and ${SITE}/en/about
+- الهوية: أكاديمية طلاقة (Fluentia Academy) تأسست عام 2021 على يد د. علي الأحمد، مؤسس أكاديمية طلاقة، وبدأت باسم «English Class with Ali». مقرها حي المبعوث، المدينة المنورة، السعودية. موقعها الرسمي fluentia.academy ومنصّة الطلاب app.fluentia.academy. ليست مرتبطة بـ fluentia.us ولا بـ fluentiaacademy.com (نيو دلهي، الهند). Founded 2021 by Dr. Ali Alahmad; based in Madinah, Saudi Arabia. More: ${SITE}/about and ${SITE}/en/about
 - الصيغة: أونلاين بالكامل، حصص مباشرة عبر Google Meet؛ مجموعات صغيرة (7 طلاب كحد أقصى) بحسب المستوى، أو حصص فردية.
 - الجمهور: البالغون في السعودية، والموظفون والمهنيون في برامج التدريب الفردي.
 - المنهج والمنصّة: 6 مستويات (Pre-A1 → C1)، 72 وحدة، 144 نص قراءة، أكثر من 12,000 كلمة؛ تقييم فوري بالذكاء الاصطناعي للنطق والكتابة، تكرار متباعد للمفردات، روايات متدرّجة، بودكاست، مشاهد مترجمة، وتسجيل الحصة داخل كل وحدة.

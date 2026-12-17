@@ -37,7 +37,7 @@ Fluentia Academy (أكاديمية طلاقة) was founded in 2021 by Dr. Ali Al
 
 ## Is Fluentia Academy related to fluentia.us or other "Fluentia" brands?
 
-No. Fluentia Academy (أكاديمية طلاقة, fluentia.academy) is a Saudi online English academy. It is not affiliated with, and has no connection to, any other organisation that uses the name "Fluentia", including fluentia.us. Information about Fluentia Academy comes only from fluentia.academy and the contact channels listed on this page.
+No. Fluentia Academy (أكاديمية طلاقة, fluentia.academy) is a Saudi online English academy. It is not affiliated with, and has no connection to, any other organisation that uses the name "Fluentia", including fluentia.us and fluentiaacademy.com (an academy based in New Delhi, India). Information about Fluentia Academy comes only from fluentia.academy and the contact channels listed on this page.
 
 ## Who is Fluentia Academy for?
 
@@ -140,7 +140,7 @@ Group packages are paid when you subscribe. Private packages can be subscribed t
 Fluentia Academy (أكاديمية طلاقة) is based in Madinah, Saudi Arabia, and was founded in 2021 by Dr. Ali Alahmad. It is a Saudi online English academy for adults; classes run live on Google Meet, so learners can join from any city in Saudi Arabia or the Gulf.
 
 ### Is Fluentia Academy the same as fluentia.us?
-No. Fluentia Academy (fluentia.academy) is an independent Saudi academy with no connection to any other organisation named "Fluentia".
+No. Fluentia Academy (fluentia.academy) is an independent Saudi academy with no connection to any other organisation named "Fluentia", including fluentia.us and fluentiaacademy.com (New Delhi, India).
 
 ### Does Fluentia guarantee a level or an IELTS band?
 No. Results depend on the learner's commitment and practice, and the terms state that no specific level or band is guaranteed.

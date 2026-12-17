@@ -276,7 +276,7 @@ export default function AboutPage() {
       <H2>هل لأكاديمية طلاقة علاقة بـ fluentia.us؟</H2>
       <P>
         لا. أكاديمية طلاقة موقعها الرسمي fluentia.academy، وليست تابعة لأي جهة أخرى تحمل اسماً مشابهاً،
-        ومنها fluentia.us. وأي معلومة عن الأكاديمية مصدرها هذا الموقع وقنوات التواصل المذكورة هنا.
+        ومنها fluentia.us وfluentiaacademy.com (أكاديمية في نيو دلهي بالهند). وأي معلومة عن الأكاديمية مصدرها هذا الموقع وقنوات التواصل المذكورة هنا.
         وللتحقق قبل الاشتراك اقرأ{' '}
         <a href="/guide/is-fluentia-legit" style={{ color: '#38bdf8' }}>هل أكاديمية طلاقة موثوقة؟</a>
       </P>
@@ -340,7 +340,7 @@ export default function AboutPage() {
             learning platform of 6 levels from Pre-A1 to C1.
           </p>
           <p>
-            Founded in 2021. Based in Madinah, Saudi Arabia. Not related to fluentia.us. All sessions are online via Google Meet.
+            Founded in 2021. Based in Madinah, Saudi Arabia. Not related to fluentia.us or fluentiaacademy.com (New Delhi, India). All sessions are online via Google Meet.
             Contact:{' '}
             <a href="mailto:hi@fluentia.academy" style={{ color: '#38bdf8', display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}>
               hi@fluentia.academy

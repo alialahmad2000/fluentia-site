@@ -2,7 +2,7 @@
 /**
  * check-jsonld-all — every JSON-LD block in dist/ must parse, carry the right @type and required fields,
  * and keep the site's structured-data rules (Big update, Phase 5b):
- *   - Organization/EducationalOrganization has name, url, logo, sameAs (academy accounts only: no x.com / twitter / linkedin)
+ *   - Organization/EducationalOrganization has name, url, logo, sameAs (academy accounts only: TikTok, Instagram, the LinkedIn company page and the Trustpilot page only; no x.com / twitter / personal accounts)
  *   - guide pages (/guide/*, not the hub's WebPage kinds) and journal/article posts carry Article + required fields
  *     (headline, datePublished, dateModified, author, publisher); /guide/* also carry BreadcrumbList
  *   - at most one FAQPage per page (its text vs the visible FAQ is scripts/check-faq-jsonld.mjs + check-home-jsonld.mjs)
@@ -27,7 +27,7 @@ const REQ = {
   Person: ["name"],
 };
 const ORG = ["name", "url", "logo", "sameAs"];
-const SAMEAS_OK = /^https:\/\/(www\.)?(tiktok\.com\/@fluentia_|instagram\.com\/fluentia__)\/?$/;
+const SAMEAS_OK = /^https:\/\/(www\.)?(tiktok\.com\/@fluentia_|instagram\.com\/fluentia__|linkedin\.com\/company\/fluentiaacademy|trustpilot\.com\/review\/fluentia\.academy)\/?$/;
 const FORBID = /"@type":"(AggregateRating|Review|Rating)"|"(aggregateRating|ratingValue|reviewRating|reviewBody)"/;
 
 let blocksN = 0, pagesN = 0;

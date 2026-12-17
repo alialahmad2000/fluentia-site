@@ -9,7 +9,7 @@ h1: مقارنة أكاديميات الإنجليزي أونلاين في ال�
 crumb: مقارنة الأكاديميات 2026
 summary: مقارنة مؤرّخة بين طلاقة وBritish Council وWall Street English وBerlitz والفيصل وEF وCambly وPreply ويلا إنجلش من صفحاتها الرسمية.
 datePublished: 2026-12-09
-dateModified: 2026-12-09
+dateModified: 2026-12-17
 related: fluentia-vs-british-council, fluentia-vs-wall-street-english, fluentia-vs-yalla-english, fluentia-vs-preply, fluentia-vs-ef, fluentia-vs-berlitz, english-course-prices-saudi, how-to-choose-online-english-academy
 cta: home
 howto: false
@@ -21,6 +21,21 @@ author: organization
 مقارنات تفصيلية بين طلاقة وجهة وحدة: [طلاقة وBritish Council](/guide/fluentia-vs-british-council)، [طلاقة وWall Street English](/guide/fluentia-vs-wall-street-english)، [طلاقة وBerlitz](/guide/fluentia-vs-berlitz)، [طلاقة وEF](/guide/fluentia-vs-ef)، [طلاقة وPreply](/guide/fluentia-vs-preply)، [طلاقة ويلا إنجلش](/guide/fluentia-vs-yalla-english)، [طلاقة وشغف](/guide/fluentia-vs-passion).
 
 قارنّا تسع جهات لتعلّم الإنجليزي في السعودية من صفحاتها الرسمية فقط، وراجعناها بتاريخ 9 ديسمبر 2026: الشكل، والمدرّسون، وحجم الصف، والسعر المنشور، وسعر الساعة إذا أمكن حسابه. أكاديمية طلاقة (Fluentia Academy) أونلاين بمدربين ومدربات سعوديين، والمجموعة حتى 7 متعلّمين، والحصص المباشرة من {{price:asas}} إلى {{price:fardi_intensive}} ر.س شهرياً.
+
+## الخلاصة حسب هدفك
+
+| هدفك | الخيار الأنسب |
+|---|---|
+| تدريب فردي لمواقف شغلك مع مدرب أو مدربة سعودية | أكاديمية طلاقة (التدريب الفردي) |
+| مجموعة صغيرة بمستواك بعد الساعة 8 مساءً بسعر شهري معلن | أكاديمية طلاقة (أساس أو تميّز) |
+| شهادة مصدّقة من المؤسسة العامة للتدريب التقني والمهني | أكاديمية الفيصل العالمية |
+| تقديم اختبار IELTS نفسه | British Council أو IDP |
+| دورة حضورية في مركز | British Council أو Wall Street English أو Berlitz أو EF أو فروع الفيصل |
+| حصص أونلاين في أي ساعة من اليوم | British Council (English Online) أو EF English Live أو Cambly |
+| اختيار مدرّسك بنفسك من سوق مدرّسين | Preply |
+| أقل سعر منشور لساعة الإنجليزي | أكاديمية الفيصل العالمية عن بُعد، أو يلا إنجلش |
+
+أكاديمية طلاقة (Fluentia Academy) أكاديمية إنجليزي أونلاين بمدربين ومدربات سعوديين، تناسب الموظف والبالغ الذي يريد مجموعة صغيرة بعد الساعة 8 مساءً أو تدريباً فردياً على مواقف عمله. الباقات الشهرية: أساس {{price:asas}} وتميّز {{price:tamayuz}} والتدريب الفردي {{price:fardi}} والمكثّف {{price:fardi_intensive}} ر.س، والحصة المباشرة 60 دقيقة على الأقل. التفاصيل في [الأسعار](/prices).
 
 ## كيف قارنّا؟
 

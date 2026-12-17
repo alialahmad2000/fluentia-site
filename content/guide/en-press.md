@@ -23,7 +23,7 @@ Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy
 
 > **Long:** Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy, founded by Dr. Ali Alahmad in 2021 and started under the name "English Class with Ali". It serves adults in Saudi Arabia and the Gulf, mainly employees, professionals and university students. Classes are live on Google Meet, in small groups at the same level (up to 7 students) or one-to-one, taught by Saudi trainers, men and women. The learning platform has 6 levels from Pre-A1 to C1, 72 units and instant AI assessment of pronunciation and writing. Live-class packages run from SAR {{price:asas}} to SAR {{price:fardi_intensive}} a month; subscriptions are monthly, and learners join by choosing a package and paying directly at fluentia.academy. Official website: fluentia.academy.
 
-Names, exactly: «أكاديمية طلاقة» in Arabic and "Fluentia Academy" in English. The academy is not affiliated with any other organisation named Fluentia (such as fluentia.us).
+Names, exactly: «أكاديمية طلاقة» in Arabic and "Fluentia Academy" in English. The academy is not affiliated with any other organisation named Fluentia, such as fluentia.us or fluentiaacademy.com (New Delhi, India).
 
 ## Quick facts
 
@@ -120,7 +120,7 @@ There is no free trial class: the subscription is monthly, so the first month is
 Yes. The information and images on this page are available to writers covering English learning in Saudi Arabia. To get in touch: hi@fluentia.academy.
 
 ### Is Fluentia Academy related to fluentia.us?
-No. Fluentia Academy is a Saudi academy at fluentia.academy and is not affiliated with any other organisation named Fluentia.
+No. Fluentia Academy is a Saudi academy at fluentia.academy and is not affiliated with any other organisation named Fluentia, such as fluentia.us or fluentiaacademy.com (New Delhi, India).
 
 ### What is the legal entity behind the academy?
 Attalaqah Walmaarifah Institute (معهد الطلاقة والمعرفة), Commercial Registration (Unified National Number) 7052299927, in Madinah.

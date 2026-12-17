@@ -21,6 +21,12 @@ export const PROFILES = [
   { label: "TikTok", handle: "@fluentia_", url: "https://www.tiktok.com/@fluentia_" },
   { label: "Instagram", handle: "@fluentia__", url: "https://www.instagram.com/fluentia__" },
 ];
+/** Organization sameAs: the academy's own profiles only (brief 2026-12-17: + LinkedIn company page and Trustpilot page; no personal accounts, no App Store). */
+export const SAME_AS = [
+  ...PROFILES.map((p) => p.url),
+  "https://www.linkedin.com/company/fluentiaacademy",
+  "https://www.trustpilot.com/review/fluentia.academy",
+];
 /** Same WebSite node as index.html's; guide pages embed it too so every page defines the #website they point at. */
 export const WEBSITE_LD = {
   "@context": "https://schema.org",
@@ -36,9 +42,9 @@ export const WEBSITE_LD = {
 export const ALI_ID = `${SITE}/#ali`;
 
 export const DISAMBIGUATION_AR =
-  "أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين، موقعها fluentia.academy — ليست مرتبطة بأي جهة أخرى تحمل اسم Fluentia (مثل fluentia.us).";
+  "أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين، موقعها fluentia.academy — ليست مرتبطة بأي جهة أخرى تحمل اسم Fluentia، مثل fluentia.us أو fluentiaacademy.com (نيو دلهي، الهند).";
 export const DISAMBIGUATION_EN =
-  "A Saudi online English academy for adults at fluentia.academy. Not affiliated with any other organisation named Fluentia (such as fluentia.us).";
+  "A Saudi online English academy for adults at fluentia.academy. Not affiliated with any other organisation named Fluentia, such as fluentia.us or fluentiaacademy.com (New Delhi, India).";
 
 export const ORG_LD = {
   "@context": "https://schema.org",
@@ -90,7 +96,7 @@ export const ORG_LD = {
     "CEFR levels Pre-A1 to C1",
     "Live online English classes",
   ],
-  sameAs: PROFILES.map((p) => p.url), // 2026-12-15: no App Store link (no app claim on the site)
+  sameAs: SAME_AS, // 2026-12-15: no App Store link (no app claim on the site)
   contactPoint: {
     "@type": "ContactPoint",
     telephone: `+${WA_NUMBER}`,
