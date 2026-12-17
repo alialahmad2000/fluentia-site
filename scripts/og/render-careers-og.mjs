@@ -23,6 +23,7 @@ const TARGETS = {
   en: ["careers-og-en.html", "careers-en.png"],
   "level-test": ["level-test-og.html", "level-test-v2.png"],
   home: ["home-og.html", "home-v2.png"],
+  "home-v3": ["home-v3-og.html", "home-v3.png"],
   guide: ["guide-og.html", "guide-v2.png"],
 };
 const target = process.argv[2] || "careers";
