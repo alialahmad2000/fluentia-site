@@ -631,7 +631,8 @@ body:has(.theme-light) .st-sound:focus-visible { outline-color: #FAF8F4; }
 .theme-light .rp-card.is-navy .rp-nums li { background: #16253B; }
 .theme-light .rp-card.is-navy .rp-nums b { color: var(--gold-cta); }
 .theme-light .rp-card.is-navy .rp-nums span { color: #C3CCD8; }
-.theme-light .rp-nums-note { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: #C3CCD8; }
+.theme-light .rp-nums-note { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
+.theme-light .rp-card.is-navy .rp-nums-note { color: #C3CCD8; }
 /* group cards: the private-classes row, so تميّز vs أساس reads at a glance */
 .theme-light .rp-solo {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;

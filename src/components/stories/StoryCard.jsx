@@ -47,7 +47,7 @@ export default function StoryCard({ story, eager = false }) {
       type="button"
       className="st-card"
       onClick={() => open(story.id)}
-      aria-label={`شاهد قصة ${story.name}، ${story.role}: «${story.headline}» — ${durationLabel(story.duration)}`}
+      aria-label={`قصة حقيقية، شاهد قصة ${story.name}، ${story.role}: «${story.headline}» — ${durationLabel(story.duration)}`}
       aria-haspopup="dialog"
     >
       <span className="st-card-media" aria-hidden="true">

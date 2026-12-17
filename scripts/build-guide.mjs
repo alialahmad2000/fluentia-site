@@ -347,7 +347,7 @@ function renderBlocks(bl, toc, lang) {
         case "ul": return `<ul>${b.items.map((x) => `<li>${inline(x)}</li>`).join("")}</ul>`;
         case "ol": return `<ol>${b.items.map((x) => `<li>${inline(x)}</li>`).join("")}</ol>`;
         case "table":
-          return `<div class="table"><table><thead><tr>${b.head.map((c) => `<th scope="col" dir="auto">${inline(c)}</th>`).join("")}</tr></thead><tbody>${b.rows
+          return `<div class="table" tabindex="0" role="region" aria-label="جدول"><table><thead><tr>${b.head.map((c) => `<th scope="col" dir="auto">${inline(c)}</th>`).join("")}</tr></thead><tbody>${b.rows
             .map((r) => `<tr>${r.map((c, ci) => (ci === 0 ? `<th scope="row" dir="auto">${inline(c)}</th>` : `<td dir="auto">${inline(c)}</td>`)).join("")}</tr>`)
             .join("")}</tbody></table></div>`;
         default: return "";
