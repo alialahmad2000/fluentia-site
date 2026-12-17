@@ -20,7 +20,7 @@
 | # | Phase | Status |
 |---|---|---|
 | 1 | Package names everywhere (displayed text only) | DONE (1d574dd) |
-| 2 | Packages section on `/` and `/prices` | TODO |
+| 2 | Packages section on `/` and `/prices` | DONE (30a6609) |
 | 3 | FAQ single source of truth (3 layers + JSON-LD check) | TODO |
 | 4 | Fix outdated / contradictory facts site-wide | TODO |
 | 5 | SEO & AI visibility (titles, 2 new pages, data page, JSON-LD, robots, sitemap, links) | TODO |
@@ -52,3 +52,12 @@ Replacements (file: old -> new):
 - src/pages/apply/JoinApply.legacy.jsx, src/pages/cinema-preview/copy.js, src/content/seats.js (comment): old fardi labels -> new.
 - scripts/build-guide.mjs (llms.txt text): «الفردي العادي» -> «التدريب الفردي» (x2), «الفردي المكثّف» -> «التدريب الفردي المكثّف»; scripts/guide/org.mjs + scripts/check-home-jsonld.mjs as above.
 - content/guide/how-it-works.md: «في الفردي والمكثّف» -> «في التدريب الفردي والمكثّف».
+
+
+### Phase 2 — DONE (commit 30a6609, pushed to main, prod verified: /prices has 9 pk-card, `/` has chooser + new hero trust line, /prices.md has the section)
+All 12 items. Shared source `src/content/packagesSection.js` (copy, card data, compare/fit tables, picker questions + pure `recommend()`), rendered by React on `/` (`PreviewPackages.jsx`, rewritten) and as static HTML on `/prices` (`scripts/guide/packages-html.mjs`, new `{{packages}}` slot in `content/guide/pricing.md`, placed after the lead; CSS only inlined on pages using the slot; md mirror too). Picker inlines `recommend.toString()` on /prices. `package_picker_result` fired via `track()` on `/` (hero_variant attached automatically) and via window.gtag with hero_variant on /prices; verified in browser, params: package (short name), goal, mode, budget, page_path. No data stored.
+Seats: `groupSeatsLine()` added to `src/content/seats.js` (asas 4, tamayuz 3 from the existing SEATS; private cards show no counter). Hero: only `trust` -> «اشتراك شهري · تلغي التجديد أي وقت». Order: asas, tamayuz | fardi (the only navy card), intensive (white, flat gold top rule). Removed «(ننصح فيه)» from the pricing.md table row. Screens checked at 390 and 1440 (scratchpad); mobile order fine, no overflow.
+Files: src/content/packagesSection.js (new), src/content/seats.js, src/pages/preview-light/PreviewLight.jsx, src/pages/preview-light/sections.css, src/pages/preview-light/sections/PreviewPackages.jsx, scripts/guide/packages-html.mjs (new), scripts/build-guide.mjs, content/guide/pricing.md.
+Dropped from the section (not in spec): the old intro paragraph («باقاتنا الشهرية تبدأ من…»), the bottom AutoRenewNote (policy link now sits in the renewal line above the cards), and the «محتار أي باقة… WhatsApp» foot line (replaced by the two paths). StudentLine kept.
+Blockers: none. Left for later: /prices still has the per-session price table + «سعر الحصة» text (Phase 4.2), «ساعة إلى ساعتين»-type wording elsewhere; the old DUR string is gone from the cards. Phase 7: `view_packages`, `package_cta_click`, `faq_open` not wired yet; cards' CTAs carry data-cta (`buy_<slug>`) so existing cta_click fires on `/`; /prices has no CTA tracking yet.
+Connective Arabic lines NOT in the spec (list in final report): chooser/section nothing extra; «الفرق بين باقتي التدريب الفردي» (compare table heading); «شوف الباقات» (button of path 1); «اختبر مستواك مجاناً» / «احجز لقاء مبدئي» (path-2 link labels, split from the spec sentence); «شوف تفاصيل الباقة» (picker result link); «ميزانيتك الشهرية» (Q3 label); picker notes «التدريب الفردي يبدأ من 2,070 ريال شهرياً، فالأقرب لميزانيتك أساس.» and «تحضير الآيلتس داخل باقتي التدريب الفردي فقط.»; «شوف قصتها كاملة» (Malak link, to /stories?s=malak); Malak attribution line from stories.js («ملاك، قائدة فريق تسويق بإحدى الشركات — تدريب فردي»); «اكتشف التجربة كاملة» and «شوف كل التفاصيل» kept from before. Picker rules (mine): mode picks track; group+<1000 -> أساس else تميّز; private+<1000 -> أساس (with note); private+>2000+goal work -> المكثّف; else التدريب الفردي.
