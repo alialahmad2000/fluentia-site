@@ -4,7 +4,8 @@ path: /prices
 kind: page
 order: 3
 section: core
-title: أسعار دورات الإنجليزي أونلاين 2026
+title: كم سعر كورس إنجليزي أونلاين في السعودية؟ | أسعار طلاقة
+titleExact: true
 description: أسعار أكاديمية طلاقة 2026 شهرياً: المكثّف {{price:fardi_intensive}} ر.س، التدريب الفردي {{price:fardi}}، تميّز {{price:tamayuz}}، وأساس {{price:asas}}، مع عدد الحصص ومدتها وشروط الدفع والإلغاء.
 h1: أسعار دورات الإنجليزي أونلاين في أكاديمية طلاقة 2026
 crumb: الأسعار والباقات

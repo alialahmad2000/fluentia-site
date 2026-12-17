@@ -60,6 +60,7 @@ const BRAND_TAIL = /^(?:.*(?:طلاقة|Fluentia).*)$/i;
 export const BRAND_TITLE_SHORT = "طلاقة";
 
 export function brandTitle(title, lang = "ar", brand = "full") {
+  if (brand === "exact") return title.trim(); // the title was written in full (Phase 5a): no suffix logic
   const short = brand === "short" && lang !== "en";
   const suffix = short ? BRAND_TITLE_SHORT : lang === "en" ? BRAND_TITLE_SUFFIX_EN : BRAND_TITLE_SUFFIX;
   if (!short && (title.includes(BRAND_TITLE_SUFFIX) || title.includes(BRAND_TITLE_SUFFIX_EN))) return title;
@@ -74,9 +75,10 @@ export function brandTitle(title, lang = "ar", brand = "full") {
 
 export const PAGE_SEO = {
   "/": {
-    title: "أكاديمية طلاقة Fluentia Academy | إنجليزي أونلاين للكبار في السعودية",
+    brand: "exact",
+    title: "تعليم إنجليزي أونلاين للكبار في السعودية | أكاديمية طلاقة",
     description:
-      `دورات إنجليزي أونلاين للكبار في السعودية مع مدربين ومدربات سعوديين: مجموعات صغيرة (7 طلاب) أو حصص فردية ومتابعة يومية. الحصص المباشرة من ${PRICES.asas} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً.`,
+      `تعلم الإنجليزي أونلاين للكبار مع مدربين ومدربات سعوديين. قروبات حتى 7 طلاب أو تدريب فردي، ومنصة تتمرّن فيها بين الحصص. باقات شهرية تبدأ من ${PRICES.asas} ريال.`,
     ogTitle: "أكاديمية طلاقة | تعلّم إنجليزي تتكلّمه — لا تحفظه",
     ogDescription:
       `أكاديمية أونلاين للكبار في السعودية — منهج علمي، مدرّبون أكاديميون، متابعة يومية، تقييم AI. الحصص المباشرة من ${PRICES.asas} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً.`,

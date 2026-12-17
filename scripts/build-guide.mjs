@@ -148,6 +148,7 @@ function parseFile(name, raw) {
     order: Number(fm.order),
     section: fm.section,
     title: fm.title,
+    titleExact: fm.titleExact === "true", // the front-matter title is the final <title> (no brand suffix logic)
     description: fm.description,
     h1: fm.h1,
     crumb: fm.crumb,
@@ -352,7 +353,7 @@ function renderBlocks(bl, toc, lang) {
 
 // war plan §3.7: guide pages end «| طلاقة»; the press kit and the site pages (/prices, /business, /ai) keep
 // the full «| أكاديمية طلاقة Fluentia Academy».
-const titleBrand = (page) => (page.kind === "guide" ? "short" : "full");
+const titleBrand = (page) => (page.titleExact ? "exact" : page.kind === "guide" ? "short" : "full");
 
 const dateText = (iso, lang) => {
   const [y, m, d] = iso.split("-").map(Number);

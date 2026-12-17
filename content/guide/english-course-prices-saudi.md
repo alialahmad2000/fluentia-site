@@ -3,6 +3,7 @@ slug: english-course-prices-saudi
 order: 30
 section: decision
 title: أسعار دورات الإنجليزي في السعودية: مقارنة الأسعار والمدة والباقات
+titleExact: true
 description: أسعار دورات الإنجليزي في السعودية 2026 من صفحات الجهات نفسها: British Council وEF والفيصل وشغف وPreply، وفي أكاديمية طلاقة باقات شهرية من {{price:asas}} إلى {{price:fardi_intensive}} ر.س.
 h1: أسعار دورات الإنجليزي في السعودية 2026: ما المنشور وما غير المنشور
 crumb: أسعار دورات الإنجليزي في السعودية

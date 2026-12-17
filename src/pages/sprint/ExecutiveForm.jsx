@@ -12,10 +12,12 @@ const ERR = {
   rate_limited: 'تم إرسال عدة طلبات خلال وقت قصير. يرجى الانتظار قليلاً ثم إعادة المحاولة.',
   server: 'حصلت مشكلة عندنا. يرجى المحاولة بعد دقائق، أو مراسلتنا على واتساب.',
 };
-const FIELD_AR = { name: 'الاسم', phone: 'رقم الجوال', email: 'الإيميل', company: 'اسم الشركة', headcount: 'عدد الموظفين' };
+const GOALS = ['اجتماعات العمل', 'الإيميلات والمراسلات', 'العروض التقديمية', 'مقابلات العمل', 'إنجليزي عام للعمل', 'غير ذلك'];
+const DURATIONS = ['شهر واحد', '3 أشهر', '6 أشهر', '12 شهراً', 'لم نحدد بعد'];
+const FIELD_AR = { name: 'الاسم', phone: 'رقم الجوال', email: 'الإيميل', company: 'اسم الشركة', headcount: 'عدد الموظفين', message: 'الرسالة' };
 
 export default function ExecutiveForm({ kind, setKind }) {
-  const [v, setV] = useState({ name: '', company: '', role: '', phone: '', email: '', headcount: '', message: '', hp: '' });
+  const [v, setV] = useState({ name: '', company: '', role: '', phone: '', email: '', headcount: '', goal: '', duration: '', message: '', hp: '' });
   const [status, setStatus] = useState('idle'); // idle | sending | done
   const [err, setErr] = useState('');
   const busy = useRef(false);
@@ -32,6 +34,8 @@ export default function ExecutiveForm({ kind, setKind }) {
     if (teams && !v.company.trim()) return setErr('اسم الشركة مطلوب.');
     // Ali 2026-12-10: no published minimum («من 3 موظفين» removed); the company offer depends on headcount.
     if (teams && !(Number(head) >= 1)) return setErr('اكتب عدد الموظفين.');
+    if (teams && !v.goal) return setErr('اختر الهدف من التدريب.');
+    if (teams && !v.duration) return setErr('اختر مدة التدريب المطلوبة.');
     setErr('');
     busy.current = true;
     setStatus('sending');
@@ -41,7 +45,7 @@ export default function ExecutiveForm({ kind, setKind }) {
     const r = await sprintPost({
       action: 'executive_lead', kind, hp: v.hp,
       name: v.name.trim(), company: v.company.trim(), role: v.role.trim(), phone: toLocalPhone(phone),
-      email: v.email.trim(), headcount: teams ? head : '', message: v.message.trim(), page: '/executive', utm,
+      email: v.email.trim(), headcount: teams ? head : '', message: (teams ? `الهدف من التدريب: ${v.goal}\nمدة التدريب المطلوبة: ${v.duration}\n${v.message.trim()}` : v.message.trim()).trim().slice(0, 800), page: '/executive', utm,
     });
     busy.current = false;
     if (r && r.ok) { setStatus('done'); return; }
@@ -82,6 +86,22 @@ export default function ExecutiveForm({ kind, setKind }) {
         <label className="je-f">عدد الموظفين
           <input className="ja-input ja-input--num" dir="ltr" inputMode="numeric" value={v.headcount} onChange={set('headcount')} maxLength={4} />
         </label>
+      )}
+      {teams && (
+        <>
+          <label className="je-f">الهدف من التدريب
+            <select className="ja-input" value={v.goal} onChange={set('goal')} required>
+              <option value="">اختر</option>
+              {GOALS.map((g) => <option key={g} value={g}>{g}</option>)}
+            </select>
+          </label>
+          <label className="je-f">مدة التدريب المطلوبة
+            <select className="ja-input" value={v.duration} onChange={set('duration')} required>
+              <option value="">اختر</option>
+              {DURATIONS.map((d) => <option key={d} value={d}>{d}</option>)}
+            </select>
+          </label>
+        </>
       )}
       <label className="je-f">الإيميل (اختياري)
         <input className="ja-input" dir="ltr" type="email" autoComplete="email" value={v.email} onChange={set('email')} maxLength={200} />

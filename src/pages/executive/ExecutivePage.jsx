@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Seo from '../../components/Seo';
 import SprintShell from '../sprint/SprintShell';
@@ -9,7 +9,14 @@ import {
 
 /** /executive — «الإنجليزية لبيئة العمل للتنفيذيين»: 30 days, fee on request (no public price, Ali 2026-12-10), plan by week, Teams, contact form. */
 export default function ExecutivePage() {
-  const [kind, setKind] = useState('executive');
+  // /business sends companies here with ?kind=teams#contact (headcount, goal, duration quote request).
+  const [kind, setKind] = useState(() => (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('kind') === 'teams' ? 'teams' : 'executive'));
+  useEffect(() => {
+    if (window.location.hash === '#contact' && new URLSearchParams(window.location.search).get('kind') === 'teams') {
+      const t = setTimeout(() => document.getElementById('contact')?.scrollIntoView({ block: 'start' }), 300);
+      return () => clearTimeout(t);
+    }
+  }, []);
   const goForm = (k) => (e) => {
     e.preventDefault();
     setKind(k);
