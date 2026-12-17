@@ -10,6 +10,7 @@
  * refund talk, no guarantees, no scarcity.
  */
 import { PRICES } from "./prices.js";
+import { faqFor, faqAnchor, faqLd } from "./faq.js";
 
 /** Gross SAR from the price table (src/content/prices.js, synced by scripts/sync-prices.mjs). */
 export const MEETING_FEE_SAR = PRICES.meeting;
@@ -25,42 +26,10 @@ export const MEETING_STEPS = [
   { k: "اللقاء", t: `${MEETING_MINUTES} مع ${MEETING_HOST} على Google Meet، وتطلع بخطة واضحة لمستواك وهدفك.` },
 ];
 
-export const MEETING_FAQ = [
-  {
-    q: "وش يصير في اللقاء المبدئي؟",
-    a: `لقاء أونلاين ${MEETING_MINUTES} مع ${MEETING_HOST} على Google Meet: يسمع إنجليزيك، ويفهم هدفك ووقتك، ويقترح عليك خطة التدريب الفردي اللي تناسبك، وعدد الحصص والمدة.`,
-  },
-  {
-    q: "ليش فيه رسوم قبل اللقاء؟",
-    a: `هي رسوم اللقاء المبدئي، ${MEETING_FEE_SAR} ريال، تُخصم من أول شهر عند اشتراكك. وقت اللقاء محجوز لك أنت، والرسوم تخلي الموعد جدي للطرفين.`,
-  },
-  {
-    q: "كيف أدفع؟",
-    a: "بالبطاقة أو بالتحويل البنكي، بنفس المبلغ. البطاقة (مدى أو Apple Pay أو فيزا وماستركارد) عبر صفحة آمنة من مُيسّر، ويوصلك الإيصال على إيميلك. والتحويل البنكي على حساب الأكاديمية، وترفع صورة الإيصال من رابط اللقاء اللي يوصلك بعد طلب اللقاء، أو كلمنا على واتساب ونرسل لك البيانات.",
-  },
-  {
-    q: "هل أختار موعد اللقاء بنفسي؟",
-    a: "لا. تكتب لنا الأوقات اللي تناسبك، ونحن نحدد الموعد ونرسله لك على الإيميل والواتساب. إذا ما ناسبك، تطلب وقت ثاني من نفس الرابط.",
-  },
-  {
-    q: "هل لازم أشترك بعد اللقاء؟",
-    a: `لا، القرار لك بعد ما تشوف الخطة. وإذا اشتركت، تُخصم الـ ${MEETING_FEE_SAR} ريال من أول شهر.`,
-  },
-  {
-    q: "هل اللقاء المبدئي للقروبات بعد؟",
-    a: "لا، القروبات ما تحتاج لقاء مبدئي ولا رسوم. اللقاء المبدئي للتدريب الفردي فقط، لأن الخطة تنبني عليك من البداية.",
-  },
-];
+/** /meeting FAQ (Phase 3): the shared single-source list (src/content/faq.js, faqFor("meeting")): Q15 + the three meeting ones. */
+export const MEETING_FAQ = faqFor("meeting").map((x) => ({ id: x.id, anchor: faqAnchor(x.id), q: x.q, a: x.a }));
 
 /** FAQPage JSON-LD for /meeting (the visible FAQ on the page is the same list). */
 export function meetingFaqLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: MEETING_FAQ.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
+  return faqLd("meeting");
 }

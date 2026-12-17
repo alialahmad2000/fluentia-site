@@ -476,7 +476,7 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
             {campaign ? null : <MemoStories />}
             </>
           )}
-          {campaign ? <MemoFitFaq /> : <FitFaq faq={<HomeFaq items={faqItems} />} fit={fitData} />}
+          {campaign ? <MemoFitFaq /> : <FitFaq faq={<HomeFaq items={faqItems} closed={!!faqItems} footerLink={faqItems ? { href: "/guide/faq", label: "كل الأسئلة ←" } : null} />} fit={fitData} />}
           {campaign ? (
             <Final gl={cfg}>
               {doneIn === "top" ? null : (

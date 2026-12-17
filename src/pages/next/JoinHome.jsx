@@ -61,7 +61,7 @@ const LANES = [
     pts: [
       "7 طلاب كحد أقصى في القروب",
       "8 حصص جماعية شهرياً، مباشرة على Google\u00a0Meet",
-      "قروب على مستواك ووقتك المفضّل",
+      "قروب على مستواك، بعد الساعة 8 بالليل",
       "تبدأ المجموعة عادةً خلال أسبوع أو أسبوعين من الاشتراك",
     ],
   },
@@ -273,13 +273,13 @@ export function WaitlistHow() {
 }
 
 /** The FAQ on `/`: same component as before, the waiting-list questions. `items` (/preview-light only) = another list. */
-export function HomeFaq({ items = HOME_FAQ } = {}) {
+export function HomeFaq({ items = HOME_FAQ, closed = false, footerLink = null } = {}) {
   return (
     <section id="fx-faq" className="fx-block fx-block--faq">
       <div className="fx-block-head">
         <Giant lines={[{ text: "أسئلة", tone: "cream" }, { text: "صريحة", tone: "ice" }]} className="fx-center-title" />
       </div>
-      <V1FAQ data={{ items }} embedded />
+      <V1FAQ data={{ items }} embedded closed={closed} footerLink={footerLink} />
     </section>
   );
 }

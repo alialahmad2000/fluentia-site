@@ -5,7 +5,7 @@ import SECTIONS_CSS from "./sections.css?inline";
 import { useLightA11y } from "./a11y";
 import PreviewPackages from "./sections/PreviewPackages";
 import { previewBody } from "./sections/PreviewBody";
-import { LIGHT_FAQ } from "../../content/homeFaq.js";
+import { faqFor, faqAnchor } from "../../content/faq.js";
 import { WHO_FOR } from "../landing-v2/content";
 
 /**
@@ -65,8 +65,8 @@ const GET_ITEMS = [
   { k: "متابعة مستمرة", t: "مدرّب يتابعك بين الحصص، مو بس وقت الحصة." },
 ];
 
-/* FAQ (round 2, §5): the seven approved questions live in src/content/homeFaq.js (also the source of the FAQPage JSON-LD). */
-const FAQ_ITEMS = LIGHT_FAQ;
+/* FAQ (round 2, §5): the 8 approved questions come from src/content/faq.js (faqFor("home")) (also the source of the FAQPage JSON-LD). */
+const FAQ_ITEMS = faqFor("home").map((x) => ({ q: x.q, a: x.a, anchor: faqAnchor(x.id) }));
 
 /* «هل طلاقة مناسبة لك؟» (spec §10): shorter */
 const FIT_DATA = {

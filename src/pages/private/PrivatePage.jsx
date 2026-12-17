@@ -49,17 +49,14 @@ import {
   PACKAGES, HERO, ORBIT, TEAM, CURRICULUM, WEEK, COMPARE,
   FIT, FAQ_PRIVATE, FINAL, STICKY, ANSWER,
 } from "./privateContent";
+import { faqLd } from "../../content/faq.js";
 
 // JSON-LD (SEO/GEO phase 3 B). The FAQPage is built from the very strings V1FAQ shows,
 // so schema and visible text can never drift. The Service lists the two real monthly
 // prices from PRICING (no «from» price, no rating). Provider = the one Organization node.
 const SITE = "https://fluentia.academy";
 const ORG = { "@id": `${SITE}/#organization` };
-const FAQ_LD = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ_PRIVATE.items.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
-};
+const FAQ_LD = faqLd("private"); // the same Q&As V1FAQ shows (src/content/faq.js)
 const SERVICE_LD = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -458,7 +455,7 @@ export default function PrivatePage() {
                 </div>
               </section>
 
-              <V1FAQ data={FAQ_PRIVATE} />
+              <V1FAQ data={FAQ_PRIVATE} closed />
               <V1FinalCTA data={FINAL} />
             </main>
             <V1Footer />

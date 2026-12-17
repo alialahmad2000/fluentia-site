@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import V5SectionFilm from "../v5/V5SectionFilm";
 import { motion, AnimatePresence } from "framer-motion";
 import { STORIES, FAQ, FOUNDER, FINAL_CTA, FOOTER, NAV } from "../landing-v2/content";
@@ -81,9 +81,21 @@ export function V1Stories() {
  * FAQ — honest accordion
  * ──────────────────────────────────────────────────────────── */
 /* `embedded` (optional): the page titles the section itself; default = homepage. */
-export function V1FAQ({ data = FAQ, embedded = false } = {}) {
-  const [open, setOpen] = useState(0);
+/* Big update, Phase 3: `closed` = every answer collapsed on load (the single-source FAQ); items may carry `anchor`
+ * (an element id, e.g. "faq-q15"): the card gets it, a matching #hash opens that question, and opening one writes
+ * its #hash (replaceState: no jump). `footerLink` {href,label} is rendered under the list. */
+export function V1FAQ({ data = FAQ, embedded = false, closed = false, footerLink = null } = {}) {
+  const [open, setOpen] = useState(closed ? -1 : 0);
   const uid = useId();
+  useEffect(() => {
+    const k = decodeURIComponent(window.location.hash.slice(1));
+    const at = k ? data.items.findIndex((it) => it.anchor === k) : -1;
+    if (at >= 0) {
+      setOpen(at);
+      requestAnimationFrame(() => document.getElementById(k)?.scrollIntoView({ block: "start" }));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <section className="v1-section" id="faq" style={{ paddingTop: 0 }}>
       <div className="v1-container" style={{ maxWidth: 860 }}>
@@ -100,10 +112,13 @@ export function V1FAQ({ data = FAQ, embedded = false } = {}) {
             const isOpen = open === i;
             return (
               <Reveal key={item.q} delay={i * 0.04}>
-                <div className="v1-card" style={{ borderColor: isOpen ? "var(--v1-line-azure)" : "var(--v1-line)", overflow: "hidden" }}>
+                <div className="v1-card" id={item.anchor || undefined} style={{ borderColor: isOpen ? "var(--v1-line-azure)" : "var(--v1-line)", overflow: "hidden", scrollMarginTop: 88 }}>
                   <button
                     type="button"
-                    onClick={() => setOpen(isOpen ? -1 : i)}
+                    onClick={() => {
+                      setOpen(isOpen ? -1 : i);
+                      if (item.anchor && !isOpen) window.history.replaceState(null, "", `#${item.anchor}`);
+                    }}
                     aria-expanded={isOpen}
                     aria-controls={`${uid}-a${i}`}
                     id={`${uid}-q${i}`}
@@ -157,6 +172,11 @@ export function V1FAQ({ data = FAQ, embedded = false } = {}) {
             );
           })}
         </div>
+        {footerLink ? (
+          <p style={{ marginTop: 28, textAlign: "start" }}>
+            <a href={footerLink.href} className="v1-faq-all" style={{ fontFamily: "var(--v1-display)", fontWeight: 600, fontSize: "1.02rem", color: "var(--v1-t-strong)", textDecoration: "underline", textUnderlineOffset: 5, textDecorationThickness: 1 }}>{footerLink.label}</a>
+          </p>
+        ) : null}
       </div>
     </section>
   );

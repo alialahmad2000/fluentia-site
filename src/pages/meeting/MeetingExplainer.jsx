@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Seo from '../../components/Seo';
 import { LegalLine, LegalLinks, LegalStyles } from '../../components/LegalFooter';
@@ -28,6 +29,16 @@ function Mark({ size = 24 }) {
 }
 
 export default function MeetingExplainer() {
+  // #faq-… in the URL opens that question (the FAQ is closed by default).
+  useEffect(() => {
+    const open = () => {
+      const el = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+    };
+    open();
+    window.addEventListener('hashchange', open);
+    return () => window.removeEventListener('hashchange', open);
+  }, []);
   const waHelp = `https://wa.me/${WA}?text=${encodeURIComponent('مرحباً، عندي سؤال عن اللقاء المبدئي للتدريب الفردي')}`;
   return (
     <div className="ja jx" dir="rtl" lang="ar" data-route-chunk="MeetingExplainer">
@@ -85,7 +96,7 @@ export default function MeetingExplainer() {
           <h2 className="jx-h2" id="jx-faq-h">أسئلة عن اللقاء</h2>
           <div className="jx-faq">
             {MEETING_FAQ.map((f) => (
-              <details key={f.q} className="jx-qa">
+              <details key={f.id} id={f.anchor} className="jx-qa">
                 <summary>{f.q}</summary>
                 <p>{f.a}</p>
               </details>

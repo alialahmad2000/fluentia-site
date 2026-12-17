@@ -34,6 +34,7 @@ import { brandTitle } from "../src/content/seo.js";
 import { PRICES, fmt } from "../src/content/prices.js";
 import { PAYMENT_MARKS } from "../src/content/paymentMarks.js";
 import { packagesHtml, packagesMd, packagesCss } from "./guide/packages-html.mjs";
+import { faqHtml, faqMd, faqCss, faqScript, faqItemsOfBody, isFaqSlot } from "./guide/faq-html.mjs";
 
 import { toPortal } from "../src/lib/portal.js";
 import {
@@ -246,6 +247,9 @@ const FAQ_HEADINGS = /^(أسئلة شائعة|الأسئلة الشائعة|Freq
 
 /** FAQ = the ### items of the last «أسئلة شائعة» h2 (or of every h2, for faqAll). */
 function extractFaq(page, bl) {
+  // Phase 3: pages whose FAQ comes from the single source (src/content/faq.js) through {{faq_*}} slots.
+  const fromSource = faqItemsOfBody(page.body);
+  if (fromSource.length) return fromSource.map((x) => ({ q: x.q, a: x.a }));
   const faq = [];
   let start = -1;
   if (page.faqAll) start = bl.findIndex((b) => b.type === "h2");
@@ -311,6 +315,7 @@ function pressSlot(name, lang) {
     return `<div class="press-shots">${PRESS_SHOTS.map((s) => `<figure class="press-shot"><img src="/next/${s.file}.webp" width="1170" height="2532" alt="${esc(en ? `Fluentia platform: ${s.en}` : `منصّة طلاقة: ${s.ar}`)}" loading="lazy" decoding="async"><figcaption><span>${esc(en ? s.en : s.ar)}</span><span class="dl"><a href="/next/${s.file}.webp" download>WEBP</a></span></figcaption></figure>`).join("")}</div>`;
   }
   if (name === "packages") return packagesHtml();
+  if (isFaqSlot(name)) return faqHtml(name);
   fail(`unknown slot {{${name}}}`);
 }
 function pressSlotMd(name, lang) {
@@ -318,6 +323,7 @@ function pressSlotMd(name, lang) {
   if (name === "logos") return PRESS_LOGOS.map((l) => `- ${en ? l.en : l.ar}: ${l.formats.map((f) => `${SITE}/brand/press/${l.base}.${f}`).join(" , ")}`).join("\n");
   if (name === "shots") return PRESS_SHOTS.map((s) => `- ${en ? s.en : s.ar}: ${SITE}/next/${s.file}.webp`).join("\n");
   if (name === "packages") return packagesMd();
+  if (isFaqSlot(name)) return faqMd(name);
   fail(`unknown slot {{${name}}}`);
 }
 
@@ -613,7 +619,7 @@ ${alternates.join("\n")}
 <meta name="twitter:title" content="${esc(page.h1)}">
 <meta name="twitter:description" content="${esc(page.description)}">
 <meta name="twitter:image" content="${OG_GUIDE}">
-<style>${CSS}${/^\{\{packages\}\}\s*$/m.test(page.body) ? packagesCss : ""}</style>
+<style>${CSS}${/^\{\{packages\}\}\s*$/m.test(page.body) ? packagesCss : ""}${/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqCss : ""}</style>
 ${ld.join("\n")}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-19G2SJ1WYL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-19G2SJ1WYL');</script>
@@ -658,7 +664,7 @@ ${bodyHtml}
   </div>
   ${legalRow(en)}
 </footer>
-</body>
+${/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqScript + "\n" : ""}</body>
 </html>
 `;
   return { html, faq, howto };

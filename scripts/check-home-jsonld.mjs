@@ -55,8 +55,8 @@ for (const r of refs) if (!ids.has(r)) fail(`@id reference ${r} is not declared 
 
 // 3. FAQ mirror: JSON-LD == src/content/homeFaq.js (the page's own source) == the visible accordion
 //    (every question, in order, and the one open answer; the closed answers are not in the HTML: tests/ Playwright expands them).
-const { LIGHT_FAQ } = await import(pathToFileURL(join(ROOT, "src", "content", "homeFaq.js")).href);
-const visible = LIGHT_FAQ.map((x) => ({ q: x.q, a: x.a }));
+const { faqFor } = await import(pathToFileURL(join(ROOT, "src", "content", "faq.js")).href);
+const visible = faqFor("home").map((x) => ({ q: x.q, a: x.a }));
 const faqLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -69,17 +69,16 @@ if (WRITE) {
   const b = src.indexOf("</script>", a) + "</script>".length;
   const body = JSON.stringify(faqLd, null, 2).split("\n").map((l) => `    ${l}`).join("\n");
   src = src.slice(0, a) + `<script type="application/ld+json">\n${body}\n    </script>` + src.slice(b);
-  src = src.replace(/<!-- JSON-LD: FAQPage[^>]*-->/, "<!-- JSON-LD: FAQPage — generated from src/content/homeFaq.js (the visible FAQ on /). Edit that file, then `node scripts/check-home-jsonld.mjs --write`; the build check fails when they differ. -->");
+  src = src.replace(/<!-- JSON-LD: FAQPage[^>]*-->/, "<!-- JSON-LD: FAQPage — generated from src/content/faq.js (faqFor home: the visible FAQ on /). Edit that file, then `node scripts/check-home-jsonld.mjs --write`; the build check fails when they differ. -->");
   await writeFile(file, src);
-  console.log(`check-home-jsonld: FAQPage rewritten from src/content/homeFaq.js (${visible.length} questions). Rebuild.`);
+  console.log(`check-home-jsonld: FAQPage rewritten from src/content/faq.js (${visible.length} questions). Rebuild.`);
   process.exit(0);
 }
 const sec = html.slice(html.indexOf('<section id="fx-faq"'));
 const faqHtml = sec.slice(0, sec.indexOf("</section></section>") + 20);
 const domQs = [...faqHtml.matchAll(/<button[^>]*id="[^"]*-q\d+"[^>]*>([\s\S]*?)<span aria-hidden/g)].map((m) => decode(m[1]));
-if (domQs.length !== visible.length || domQs.some((q, i) => q !== visible[i].q)) fail(`visible FAQ questions differ from src/content/homeFaq.js: [${domQs.join(" | ")}]`);
-const open = faqHtml.match(/<div id="[^"]*-a0"[^>]*>\s*<p[^>]*>([\s\S]*?)<\/p>/);
-if (open && decode(open[1]) !== visible[0].a) fail("the open FAQ answer differs from src/content/homeFaq.js");
+if (domQs.length !== visible.length || domQs.some((q, i) => q !== visible[i].q)) fail(`visible FAQ questions differ from src/content/faq.js: [${domQs.join(" | ")}]`);
+// closed/open answers of every FAQ page (/, /prices, /private, /meeting, /guide/faq) are verified by scripts/check-faq-jsonld.mjs
 const faq = blocks.find((b) => b["@type"] === "FAQPage");
 if (faq) {
   const have = faq.mainEntity.map((e) => ({ q: e.name, a: e.acceptedAnswer?.text }));
