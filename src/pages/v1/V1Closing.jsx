@@ -404,7 +404,7 @@ export function V1Footer() {
             </span>
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", gap: "10px 20px", flexWrap: "wrap", alignItems: "center" }}>
-            <LegalLine className="v1-num" style={{ fontSize: "0.78rem", opacity: 1, maxWidth: "none" }} />
+            <LegalLine className="v1-num" style={{ fontSize: "0.78rem", opacity: 1, maxWidth: "none", color: "var(--v1-t-mute)" }} />
             <PaymentBadges style={{ justifyContent: "flex-start" }} />
           </div>
         </div>

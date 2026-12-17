@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { useStories } from "./StoriesProvider";
-import { durationLabel, formatDuration } from "../../data/stories";
+import { formatDuration } from "../../data/stories";
 
 /**
  * StoryCard — 9:16, poster first. Once the card is near the screen the muted
@@ -47,7 +47,6 @@ export default function StoryCard({ story, eager = false }) {
       type="button"
       className="st-card"
       onClick={() => open(story.id)}
-      aria-label={`قصة حقيقية، شاهد قصة ${story.name}، ${story.role}: «${story.headline}» — ${durationLabel(story.duration)}`}
       aria-haspopup="dialog"
     >
       <span className="st-card-media" aria-hidden="true">
@@ -70,7 +69,7 @@ export default function StoryCard({ story, eager = false }) {
           onPlaying={() => setLive(true)}
         />
       </span>
-      <span className="st-card-top" aria-hidden="true">
+      <span className="st-card-top">
         <span className="st-chip">
           <span className="st-live" />
           قصة حقيقية
@@ -82,7 +81,7 @@ export default function StoryCard({ story, eager = false }) {
       <span className="st-play" aria-hidden="true">
         <Play size={26} fill="currentColor" />
       </span>
-      <span className="st-card-copy" aria-hidden="true">
+      <span className="st-card-copy">
         <span className="st-card-quote">
           «{words.slice(0, -1).join(" ")} <span className="st-q">{words[words.length - 1]}</span>»
         </span>
