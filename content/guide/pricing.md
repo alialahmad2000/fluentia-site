@@ -11,7 +11,7 @@ h1: أسعار دورات الإنجليزي أونلاين في أكاديمي�
 crumb: الأسعار والباقات
 summary: الحصص المباشرة من {{price:asas}} إلى {{price:fardi_intensive}} ريال شهرياً، مع عدد الحصص ومدتها لكل باقة، والاشتراك شهري بلا التزام طويل.
 datePublished: 2026-10-27
-dateModified: 2026-12-10
+dateModified: 2026-12-17
 related: private-training, group-vs-private, business, english-course-prices-saudi, faq, how-it-works, ielts-preparation-online-saudi, english-for-work-saudi
 cta: home
 howto: false
@@ -116,6 +116,7 @@ lang: ar
 
 - أرقام الأكاديمية في هذه الصفحة مأخوذة من الصفحات المنشورة: [الصفحة الرئيسية والباقات](/)، [صفحة الباقات](/prices)، [اللقاء المبدئي](/meeting)، [الشروط](/terms)، [سياسة الاشتراك](/subscription-policy).
 - مقارنة الأسعار بخيارات السوق في [أسعار دورات الإنجليزي في السعودية](/guide/english-course-prices-saudi).
+- تجارب طلاب حقيقية بكلامهم: [قصص طلابنا](/stories).
 - الحقائق كلها في صفحة واحدة: [معلومات للذكاء الاصطناعي والصحافة](/ai).
 
 ## أسئلة شائعة

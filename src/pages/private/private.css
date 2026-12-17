@@ -25,9 +25,22 @@
 }
 .private-page .p-h1 {
   font-family: var(--v1-display); font-weight: 800;
-  font-size: clamp(2.3rem, 4.9vw, 4.1rem); line-height: 1.3;
+  font-size: clamp(1.9rem, 3.8vw, 3.2rem); line-height: 1.35;
   color: var(--v1-t-strong); margin: 26px 0 0; text-wrap: balance;
 }
+.private-page .p-h1-line {
+  font-family: var(--v1-display); font-weight: 600; font-size: clamp(1.15rem, 2.2vw, 1.5rem); line-height: 1.5;
+  color: var(--v1-gold-soft); margin: 14px 0 0;
+}
+.private-page .p-quick {
+  margin: clamp(24px, 3vw, 36px) 0 0; max-width: 62ch; padding: 20px 22px;
+  border: 1px solid var(--v1-line-gold); border-radius: 16px; background: rgba(242, 193, 78, 0.05);
+}
+.private-page .p-quick-h { margin: 0 0 12px; font: 700 1rem/1.4 var(--v1-display); color: var(--v1-t-strong); }
+.private-page .p-quick-list { margin: 0; display: grid; gap: 12px; }
+.private-page .p-quick-row { display: grid; gap: 2px; }
+.private-page .p-quick-row dt { font-weight: 700; font-size: 0.92rem; color: var(--v1-gold-soft); }
+.private-page .p-quick-row dd { margin: 0; font-size: 0.95rem; line-height: 1.85; color: var(--v1-t-mute); }
 .private-page .p-sub {
   font-size: var(--v1-lead); line-height: 1.95; color: var(--v1-t-mute);
   max-width: 33em; margin: 22px 0 0; font-weight: 300;
@@ -214,6 +227,7 @@
   .private-page .p-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .private-page .p-hero-copy { text-align: center; }
   .private-page .p-sub { margin-inline: auto; }
+  .private-page .p-quick { margin-inline: auto; }
   .private-page .p-hero-answer { margin-inline: auto; text-align: center; }
   .private-page .p-hero-ctas { justify-content: center; }
   .private-page .p-orbit { max-width: 400px; }

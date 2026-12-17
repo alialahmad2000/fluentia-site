@@ -28,6 +28,7 @@ export const STORIES = [
     preview: "/stories/malak/malak_preview.mp4",
     poster: "/stories/malak/malak_poster.webp",
     duration: 58,
+    uploaded: "2026-11-03", // ISO date the video went live on the site (git fd739c3); VideoObject.uploadDate
   },
 ];
 

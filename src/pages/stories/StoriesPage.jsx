@@ -3,6 +3,7 @@ import "../../styles/v5-tokens.css";
 // Inlined, as on the homepage: the prerendered page paints styled at once.
 import NEXT_CSS from "../next/next.css?inline";
 import STORIES_CSS from "../../components/stories/stories.css?inline";
+import { Helmet } from "react-helmet-async";
 import Seo from "../../components/Seo";
 import { V1Footer } from "../v1/V1Closing";
 import Header from "../next/Header";
@@ -11,6 +12,24 @@ import { TITLES, STORIES_SUB } from "../next/copy";
 import StoriesProvider from "../../components/stories/StoriesProvider";
 import StoryCard from "../../components/stories/StoryCard";
 import { STORIES } from "../../data/stories";
+import { TESTIMONIALS } from "../preview-light/sections/testimonials";
+
+const SITE = "https://fluentia.academy";
+const ORG = { "@id": `${SITE}/#organization` };
+
+/** One VideoObject per story video, real values only (repo: stories.js + public/stories/<id>/). No Review / rating markup. */
+const VIDEO_LD = STORIES.filter((s) => s.video && s.uploaded).map((s) => ({
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": `${SITE}/stories#video-${s.id}`,
+  name: `قصة ${s.name}: ${s.headline}`,
+  description: `${s.excerpt} ${s.name}، ${s.role.replace(/\u00A0/g, " ")}.`,
+  thumbnailUrl: [`${SITE}${s.poster}`],
+  contentUrl: `${SITE}${s.video}`,
+  uploadDate: s.uploaded,
+  duration: `PT${Math.floor(s.duration / 60) ? `${Math.floor(s.duration / 60)}M` : ""}${s.duration % 60}S`,
+  publisher: ORG,
+}));
 
 /**
  * /stories — every student story, a grid of 9:16 cards. A card opens the
@@ -24,6 +43,11 @@ export default function StoriesPage() {
       <div className="v1-scope v5-scope fx-next st-scope" dir="rtl">
         <style dangerouslySetInnerHTML={{ __html: NEXT_CSS + STORIES_CSS }} />
         <Seo path="/stories" />
+        <Helmet>
+          {VIDEO_LD.map((ld) => (
+            <script key={ld["@id"]} type="application/ld+json">{JSON.stringify(ld)}</script>
+          ))}
+        </Helmet>
         <Header page="/stories" />
         <main>
           <section id="fx-top" className="st-page-hero" aria-labelledby="st-page-h">
@@ -39,6 +63,22 @@ export default function StoriesPage() {
               ))}
             </ul>
           </section>
+          {TESTIMONIALS.length ? (
+            <section className="st-testi" aria-labelledby="st-testi-h">
+              <h2 id="st-testi-h" className="st-testi-h">كلام طلابنا</h2>
+              <ul className="st-testi-grid">
+                {TESTIMONIALS.map((t) => (
+                  <li key={t.name} className="st-testi-card">
+                    <blockquote className="st-testi-quote">{t.quote}</blockquote>
+                    <p className="st-testi-who">
+                      <b>{t.name}</b>
+                      <span>{t.context}</span>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
           <section className="st-page-cta" aria-label="ابدأ">
             <a href="/#fx-pricing" className="fx-btn fx-btn--primary fx-btn--lg">
               اشترك الحين

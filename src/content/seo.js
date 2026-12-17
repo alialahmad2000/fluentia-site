@@ -240,7 +240,8 @@ export const PAGE_SEO = {
   // The 1:1 programmes (التدريب الفردي + المكثّف). Indexable, in the sitemap;
   // paid ads point here too.
   "/private": {
-    title: "التدريب الفردي: برنامج إنجليزي مبني عليك",
+    brand: "exact",
+    title: "مدرب إنجليزي خاص للموظفين أونلاين | أكاديمية طلاقة",
     description:
       `التدريب الفردي في أكاديمية طلاقة بـ${fmt(PRICES.fardi)} ريال شهرياً، والمكثّف بـ${fmt(PRICES.fardi_intensive)}: معلم خاص، مرشد أكاديمي، ومنهج مصمم لمجالك، أونلاين مع مدربين ومدربات سعوديين.`,
     ogTitle: "التدريب الفردي | برنامج إنجليزي مبني عليك",
@@ -257,10 +258,9 @@ export const PAGE_SEO = {
     ogImageAlt: "مجلة طلاقة",
   },
 
-  // War plan §4: /stories stays noindex (and out of the sitemap) until it holds 3+ real
-  // stories. It flips back to indexable on its own when the third entry lands in stories.js.
+  // 2026-12-17: /stories is indexable (it was noindex while it held a single story). It now also shows the
+  // three written student testimonials from the homepage, so it is the one page with every student voice.
   "/stories": {
-    noindex: STORIES.length < 3,
     title: "قصص طلابنا: تجارب حقيقية مع الإنجليزي",
     description:
       "شاهد تجارب طلاب أكاديمية طلاقة بكلامهم: كيف بنينا لكل طالب منهج إنجليزي يخص مجاله وشغله، ووش تغيّر معه بعد التدريب.",

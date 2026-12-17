@@ -47,7 +47,7 @@ import { storiesFor } from "../../data/stories";
 const PRIVATE_STORIES = storiesFor("private");
 import {
   PACKAGES, HERO, ORBIT, TEAM, CURRICULUM, WEEK, COMPARE,
-  FIT, FAQ_PRIVATE, FINAL, STICKY, ANSWER,
+  FIT, FAQ_PRIVATE, FINAL, STICKY, ANSWER, QUICK,
 } from "./privateContent";
 import { faqLd } from "../../content/faq.js";
 
@@ -233,6 +233,7 @@ export default function PrivatePage() {
                     <div className="p-hero-rise">
                       <span className="p-badge">{HERO.badge}</span>
                       <h1 className="p-h1">{HERO.h1}</h1>
+                      <p className="p-h1-line">{HERO.line}</p>
                       <p className="p-sub">{HERO.sub}</p>
                       <div className="p-hero-ctas">
                         <a href={joinHref()} className="v1-cta v1-cta-primary">
@@ -258,6 +259,17 @@ export default function PrivatePage() {
                     <AnswerText text={ANSWER.text} /> {ANSWER.waitlist}{" "}
                     <span style={{ whiteSpace: "nowrap" }}>آخر تحديث: <time dateTime={ANSWER.updated.iso}>{ANSWER.updated.ar}</time>.</span>
                   </p>
+                  <section className="p-quick" aria-labelledby="p-quick-h">
+                    <h2 id="p-quick-h" className="p-quick-h">{QUICK.h2}</h2>
+                    <dl className="p-quick-list">
+                      {QUICK.items.map((it) => (
+                        <div key={it.q} className="p-quick-row">
+                          <dt>{it.q}</dt>
+                          <dd>{it.a}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </section>
                 </div>
               </section>
 
@@ -327,6 +339,7 @@ export default function PrivatePage() {
                     <h2 id="p-stories-h" className="p-stories-title">منهج على مقاس مجالك، بكلام من جرّبه</h2>
                   </div>
                   <StoriesFeature stories={PRIVATE_STORIES} allHref={null} />
+                  <p className="st-all"><a href="/stories">شوف كل قصص طلابنا <span aria-hidden="true">←</span></a></p>
                 </section>
               ) : null}
               <V1TrialBand />

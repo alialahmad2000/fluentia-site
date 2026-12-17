@@ -15,6 +15,7 @@
  */
 import { faqFor, faqAnchor } from "../../content/faq.js";
 import { PRICING } from "../landing-v2/content";
+import { PRICES } from "../../content/prices.js";
 
 const vip = PRICING.vipTier;
 const intensive = PRICING.intensiveTier;
@@ -42,9 +43,27 @@ export const ANSWER = {
   updated: { iso: "2026-12-09", ar: "9 ديسمبر 2026" },
 };
 
+/**
+ * The four plain questions under the hero (2026-12-17, ChatGPT feedback §3). Facts only from /prices
+ * (content/guide/pricing.md): classes ≥ 60 min, practice sessions ≥ 30 min, the two monthly prices, the 53 SAR meeting.
+ */
+export const QUICK = {
+  h2: "باختصار",
+  items: [
+    { q: "لمين؟", a: "للموظف والمهني اللي يبي يتدرب على مواقف شغله بمعلم خاص ومنهج مبني على مجاله." },
+    {
+      q: "كم حصة ومدتها؟",
+      a: "التدريب الفردي: 8 حصص فردية و4 جلسات ممارسة شهرياً. المكثّف: 12 حصة فردية و8 جلسات ممارسة. الحصة 60 دقيقة على الأقل، وجلسة الممارسة 30 دقيقة على الأقل.",
+    },
+    { q: "كم السعر؟", a: `التدريب الفردي ${fmt(vip.price)} ريال شهرياً، والتدريب الفردي المكثّف ${fmt(intensive.price)} ريال شهرياً.` },
+    { q: "كيف تبدأ؟", a: `تشترك مباشرة من هذي الصفحة، أو تبدأ بلقاء مبدئي مع د. علي رسومه ${PRICES.meeting} ريال وتنخصم من أول شهر.` },
+  ],
+};
+
 export const HERO = {
   badge: "التدريب الفردي",
-  h1: "برنامج إنجليزي مبني عليك أنت.",
+  h1: "مدرب إنجليزي خاص للموظفين، يدرّبك على مواقف شغلك",
+  line: "برنامج إنجليزي مبني عليك أنت.",
   sub: "معلم خاص، مرشد أكاديمي يتابعك، ومنهج نصممه لمجالك من الصفر. لمن يبي تدريباً مكثفاً على مجاله.",
   secondary: "قارن الباقتين",
 };

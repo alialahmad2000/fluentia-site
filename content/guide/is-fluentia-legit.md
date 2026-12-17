@@ -8,7 +8,7 @@ h1: هل أكاديمية طلاقة موثوقة؟
 crumb: هل طلاقة موثوقة؟
 summary: حقائق قابلة للتحقق: أسعار وشروط منشورة، واشتراك شهري بلا التزام طويل، وأدوات مجانية يجرّبها أي شخص.
 datePublished: 2026-10-27
-dateModified: 2026-12-09
+dateModified: 2026-12-17
 related: about, pricing, faq, how-it-works, online-english-academies-saudi-compared-2026
 cta: home
 howto: false
@@ -28,6 +28,7 @@ lang: ar
 | الاشتراك | شهري، ويمكن إيقافه في نهاية أي شهر |
 | أدوات مجانية بلا تسجيل | [/level-test](/level-test) و[/verbs](/verbs) و[/work-english](/work-english) |
 | قنوات تواصل حقيقية | واتساب، والبريد، وتيك توك، وإنستغرام |
+| كلام طلاب حقيقي | [قصص طلابنا](/stories): فيديو ملاك وآراء كتبها طلاب |
 
 ## هل الأسعار منشورة وواضحة؟
 
