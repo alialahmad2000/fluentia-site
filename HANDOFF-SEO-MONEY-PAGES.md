@@ -1,0 +1,98 @@
+# HANDOFF — SEO/GEO money-pages strike (fluentia-site)
+
+**Brief (source of truth, read it in full):** `/Users/dr.ali/Downloads/FLUENTIA-SEO-MONEY-PAGES-STRIKE.md`
+**Worktree (private to this run):** `/private/tmp/claude-501/s/801215288399/scratchpad/wt`
+**Branch:** `feat/seo-money-pages` (cut from origin/main 71dd6f6, 2026-12-18). Push the branch after each phase:
+`git push -u origin feat/seo-money-pages`. Only phase 7 ships to `main`.
+**Do NOT work in `~/projects/fluentia-site`** (shared tree, 385 behind, other WIP). Don't touch fluentia-lms or Supabase.
+
+## Rules every phase must follow
+- Stage precise paths (`git add <paths>`), never `git add -A` / `.` / `-u` (hook blocks it). No `--force` push.
+- Read repo `CLAUDE.md` + README "Routing" before adding any route: new routes must be classified in
+  `scripts/cloudflare-routing.mjs` or the build fails. Look at how existing pages (e.g. /private, /prices, /guide/*,
+  `scripts/build-guide.mjs`, `scripts/prerender-meta.mjs`, `content/`) are built and reuse that pattern.
+- Facts (brief §5) apply to every word you write: Saudi trainers (men & women) who explain in Arabic when needed;
+  practice with «مرشدون أكاديميون» (English only, never «مدربين», no native-speaker claim); prices monthly:
+  أساس 780 · تميّز 1,555 · التدريب الفردي 2,070 (IELTS included) · المكثّف 3,100; initial meeting with «د. علي» 53 SAR
+  only for الفردي/المكثّف, never free. Founder is always «د. علي». Never: guarantees, «تجربة مجانية», free meeting,
+  refunds, Telegram, «شامل الرسوم», 500 / 1,200 packages, 208/260/312, accreditation claims, fake numbers,
+  invented testimonials, a start date, payment fees. Location: «أونلاين، نخدم الرياض وكل المملكة»; legal address
+  stays Madinah. Flat solid colours only (no gradients/glow/blur). Natural Saudi Arabic.
+- Don't change URL / H1 / title of pages that already rank (brief §3 list, /guide/english-for-employees title words,
+  /guide/english-course-prices-saudi title, /guide/private-english-teacher-online URL + H1 keyword).
+- Builds are expensive: run at most ONE `npm run build` per phase, only if the phase added routes/pages; otherwise
+  run the specific check scripts (`node scripts/check-jsonld-all.mjs` etc.) if they work without a build.
+- Record in this file: decisions, files changed, commit hash, blockers, and any "old title → new title" pairs
+  (phase 7 needs them for the final report).
+
+## Phases
+
+### P1 — Discovery + remove founder Person schema (brief §1) — DONE (commit 3a992e9)
+- Map how pages/routes/guides/sitemaps/llms/IndexNow work; write the map in "Notes" below for later phases
+  (where content lives, how to add a root page with prerendered meta + JSON-LD, which sitemap, where checkout
+  fallback/WhatsApp fallback for /checkout/asas lives, where /level-test is).
+- For each §2 query, grep for an existing page that already targets it; record "create vs strengthen" decision.
+- Do all of §1 (Person/founder removal everywhere incl. llms*.txt, about, en/about, press, ai; alternateName;
+  disambiguation vs fluentlyacadmic.com and fluentia-academy.com).
+
+### P2 — New money pages A: /english-course-online + /academy (brief §2 rows 1 and 4) — TODO
+### P3 — New money pages B: /riyadh + /adults + homepage hero link to /adults + homepage «دورة طلاقة» in title/H2 (brief §2 rows 2, 3, 7) — TODO
+### P4 — Strengthen /guide/private-english-teacher-online, /private («تدريب انجليزي فردي»), /guide/ielts-private-training + its inbound links (brief §2 rows 5–6) — TODO
+### P5 — Convert existing traffic: CTA boxes + in-text links on the 10 pages (brief §3) + CTR title/meta rewrites (brief §4) + 3–6 inbound links into each new page — TODO
+### P6 — Fact consistency sweep (brief §5) + sitemaps lastmod, llms.txt / llms-full.txt, robots.txt check (brief §6, except IndexNow) — TODO
+### P7 — Self-check (brief §7), rebase on origin/main, ship to main, verify deploy serves new content, curl every new URL (200, one H1, title, meta, self-canonical, JSON-LD parses), IndexNow ping (print code), write FINAL REPORT section below — TODO
+
+## Notes (decisions, discovery map)
+
+### How pages work (P2/P3 must follow this; NO router/cloudflare-routing change needed for new root pages)
+- **New root money pages = ONE markdown file** in `content/guide/<slug>.md` with front-matter `path: /english-course-online`, `kind: page`
+  (pattern: `content/guide/business.md`, `pricing.md` -> /prices, `ai.md` -> /ai, `press.md`). `scripts/build-guide.mjs` (in `npm run build`)
+  emits `dist/<path>.html` (static HTML, Pages serves it extension-less natively), `.md` mirror, llms.txt/llms-full.txt entries, Article/WebPage + BreadcrumbList
+  + FAQPage JSON-LD (the last `## أسئلة شائعة` section = FAQ schema verbatim, `### question` + answer), and appends the URL to `dist/sitemap.xml`.
+  Front-matter keys: slug, path, kind: page, order, section (core|intent|decision|learn|trust), title (`titleExact: true` = final <title>, else brand suffix «| طلاقة» added), description (140-160), h1,
+  crumb, summary (<=140, goes to llms.txt), datePublished, dateModified, related (>=3 guide slugs), cta (home|private), howto, lang. `{{price:asas|tamayuz|fardi|fardi_intensive|meeting}}` placeholders inject official prices (src/content/prices.js: 780/1555/2070/3100/53).
+  Markdown subset: ##/### , lists, tables, **bold**, [t](/p), > callout; no raw HTML. Template adds booking box + related links itself.
+- **Course/Service + Offer JSON-LD is NOT produced by md pages** (only Article/WebPage + Breadcrumb + FAQ). For P2/P3 add an extra-JSON-LD hook: see `scripts/guide/extra-slots.mjs` and `coursesLd()` in `scripts/guide/org.mjs` (Course+Offer per package, already used for /prices) - read both before building; extend build-guide for per-page `schema`/extra LD if no hook exists (front-matter `schema:` only changes the WebPage @type).
+- **Content gates in build-guide.mjs** that will FAIL the build: `FORBIDDEN` (تيليجرام/telegram, حصة تجريبية, درس مجاني ...) and `RETIRED` (30 ثانية, «لقاء مبدئي مجاني», 500 package, native speaker, معتمدون, bare علي الأحمد, raw 750/1,500/2,000/3,000 SAR amounts, VAT/ضريبة, self-study tier...). Per README voice rules «دورة/معهد» appear only in h2/h3/FAQ questions or the title quoting searches (existing titles do use «دورة» e.g. riyadh page), never in body prose; first mention «أكاديمية طلاقة (Fluentia Academy)».
+- **React/SPA routes** (e.g. `/private`, `/level-test`, `/about`, `/`): meta in `src/content/seo.js` `PAGE_SEO` (title/description/og; `PRERENDER_ROUTES = keys`); body in `src/pages/*`. Adding a `<Route>` requires classification in `scripts/cloudflare-routing.mjs` (avoid; use md pages instead). Homepage title today: «تعليم إنجليزي أونلاين للكبار في السعودية | أكاديمية طلاقة» (seo.js "/" AND index.html line 13 AND og/twitter blocks in index.html SOCIAL_META - keep in sync; prerender-meta.mjs checks them). Homepage H2/hero is in `src/pages/landing-v2/*` / homepage components (find via `grep -rn` when P3 starts).
+- **Sitemaps:** `public/sitemap.xml` (static list: /private, /level-test ...) + md pages auto-appended by build-guide; `scripts/build-sitemaps.mjs` splits into sitemap-pages.xml / sitemap-guide.xml (/guide/* and /en/about) / sitemap-journal.xml, lastmod = `scripts/seo-lastmod.json` (git-derived; `npm run seo:lastmod`) else the md dateModified. New root md pages land in sitemap-pages automatically; changed React pages need a manual lastmod entry (seo-lastmod.json key = path).
+- **llms.txt / llms-full.txt are GENERATED** by build-guide (`llmsHead()` key facts + per-page lists by `section`; "Other pages" list is hard-coded around line 810: add new root pages' line there or via md `section`). No static llms in `public/`.
+- **robots.txt** (`public/robots.txt`, updated 2026-12-17): one group, all of OAI-SearchBot, ChatGPT-User, PerplexityBot, Google-Extended, Bingbot, Googlebot `Allow: /`; nothing new blocked. P6 only needs to re-confirm.
+- **IndexNow:** `scripts/seo/indexnow.mjs --urls /a,/b --send` (key file `public/9a67e4ee55cd5b87ddd68469c337fb71.txt`; also `.github/workflows/indexnow.yml` runs after pushes to main).
+- **Checks:** `node scripts/check-jsonld-all.mjs`, `check-home-jsonld.mjs`, `check-faq-jsonld.mjs` all need `dist/` (a build). `scripts/seo/entity-check.mjs` and `weekly-check.mjs` run against dist/live. node_modules not installed in this worktree (`npm ci` needed before the single build in P2/P3).
+- **Level test:** `/level-test` (SPA, `src/pages/level-test-v2`, seo.js entry). **Checkout:** `/checkout/<asas|tamayuz|...>` = `src/pages/checkout/CheckoutPage.jsx`; the payments-paused/backend-down fallback is the `down` branch (~line 350): text «الدفع من الصفحة متوقف مؤقتاً. راسلنا ونرسل لك رابط الدفع مباشرة.» + button «كمّل اشتراكك على واتساب» -> `checkoutWhatsAppUrl(label)` in `src/lib/siteCheckout.js` (wa.me/966558669974, message «السلام عليكم، أبي أشترك في <pkg>. أرسلوا لي رابط الدفع.»). New-page CTA = /level-test button + `/checkout/asas`-style link per package (or the same wa.me message) - in md pages write plain links `/level-test`, `/checkout/asas`, `/checkout/tamayuz`, `/prices`, `/private`.
+
+### P1 §1 result (founder schema)
+- Removed: homepage `Person` JSON-LD block + Organization `founder` (index.html, `scripts/guide/org.mjs` PERSON_LD/ALI_ID deleted), `<meta name=author>` -> «Fluentia Academy». All Article/WebPage `author` now `{@id: #organization}` (build-guide + AboutPage, ArticlePage, JournalArticle, LevelTestV2, WorkEnglishPage). build-guide now FAILS if index.html has any Person node / `"founder"` / `#ali`. seo/entity-check + weekly-check updated (no #ali expectations; a Person node is now a problem).
+- Org `alternateName` now starts with ["أكاديمية طلاقة","طلاقة","Fluentia","Fluentia Academy", + existing extras]. Disambiguation (AR + EN, in ORG_LD `disambiguatingDescription` and guide FAQ sources) now also names fluentlyacadmic.com and fluentia-academy.com (index.html Org block regenerated from ORG_LD; verified byte-equal).
+- Wording stripped from machine-readable/guide sources: "مؤسس / founder / founded by / على يد / أسسها" + «الأحمد» surname removed from content/guide/* (about, en-about, press, en-press, ai, pricing, how-it-works, private-*, ielts-private-training, ...), llms key-facts in build-guide.mjs, seo.js /about title («...وكيف تعمل») + elite meta. Table rows «المؤسس | ...» deleted. Kept: visible «د. علي» in meeting copy; journal byline now «د. علي الأحمد · مدرّب معتمد في القيادة والتطوير».
+- NOT changed (visible SPA founder copy, decide in P6 or leave for Ali): homepage founder letter `src/pages/landing-v2/content.js` FOUNDER («أنا د. علي الأحمد... ومؤسس طلاقة منذ 2021»), `src/App.jsx:1010` «مؤسس الأكاديمية», V1/V5/journey founder sections (non-live variants), `src/pages/articles/ArticlePage.jsx` + JournalArticle visible byline «د. علي الأحمد» (name only, no founder word). docs/seo/* historical notes still mention founder (not served).
+
+### §2 create-vs-strengthen decisions (existing content found by grep)
+| Query | Existing | Decision |
+|---|---|---|
+| كورس انجليزي اونلاين | none targets it (pricing.md /prices title has «كورس إنجليزي أونلاين»; `english-conversation-course` = محادثة, different intent) | CREATE `/english-course-online` (md `kind: page`). Link in from /prices, english-conversation-course, online-english-saudi-arabia, pricing. Don't touch /prices title words beyond P5 CTR rewrite. |
+| معهد/اكاديمية انجليزي اونلاين الرياض | `/guide/online-english-riyadh-jeddah-dammam` (title «دورة إنجليزي أونلاين في الرياض وجدة والدمام والخبر», 1060 words, multi-city) | CREATE `/riyadh` (Riyadh-first, «أونلاين، نخدم الرياض وكل المملكة», no branch claim). KEEP the multi-city guide (different intent) and link it -> /riyadh in its intro + «الرياض» mentions; link /riyadh -> that guide for Jeddah/Dammam. No redirect. |
+| تعلم الانجليزي للكبار اونلاين | none (about.md/english-from-zero only mention «للكبار») ; homepage title has «للكبار» | CREATE `/adults`; homepage hero link -> /adults (P3). |
+| اكاديمية انجليزي اونلاين | `how-to-choose-online-english-academy` («كيف تختار...»), `online-english-academies-saudi-compared-2026` (comparison), /about (identity) | CREATE `/academy` as the commercial "about the academy for searchers" page; differentiate from those (they are decision guides, /about is entity/legal). Link academy <-> /about, the 2 guides. |
+| مدرس/معلم/دروس خصوصية انجليزي اونلاين | `/guide/private-english-teacher-online` (755 words, title «مدرس إنجليزي خصوصي أونلاين للكبار», h1 keeps «مدرس إنجليزي خصوصي أونلاين»; ranks #7 for ايلتس خصوصي - DO NOT change URL/H1 keyword), plus `private-english-lessons-online` (6 criteria), `female-english-tutor-online` | STRENGTHEN private-english-teacher-online (add «معلم إنجليزي أونلاين» + «دروس خصوصية» naturally, packages 2,070/3,100, grow to 900+ words, FAQ). Link in from private-english-lessons-online/female-english-tutor-online/group-vs-private. |
+| تدريب انجليزي فردي | `/private` (seo.js title «مدرب إنجليزي خاص للموظفين أونلاين», page = src/pages/private) and `private-training.md` guide | STRENGTHEN /private: add «تدريب إنجليزي فردي» to its title/desc/H1-or-H2 (keep URL). Check private-training.md for cannibalisation; cross-link only. |
+| مدرب ايلتس خصوصي / دورة ايلتس اونلاين | `/guide/ielts-private-training` (746 words, title «دورة IELTS خصوصي أونلاين: السعر والتفاصيل»), `/guide/ielts-preparation-online-saudi` (894 words, «تحضير آيلتس أونلاين بشكل فردي في السعودية» - overlapping), `/guide/ielts`, `ielts-test-fee-saudi`, `ielts-requirements-saudi-universities`, `scholarship-english-requirements` | STRENGTHEN ielts-private-training as THE page (target 1,200+ words: band targets, 4-8 week plan, 4 skills, IELTS inside التدريب الفردي 2,070, mocks, scholarship/university/visa). Make ielts-preparation-online-saudi link to it as the main page (do not duplicate; consider trimming/pointing). Add inbound links from the 4 pages named in the brief. |
+| دورة طلاقة / منصة طلاقة | homepage only | P3: add «دورة طلاقة» to title/H2 of `/` (seo.js "/" + index.html <title> + SOCIAL_META + og, keep in sync; hero keeps `انجلش يبيض وجهك`). /en/about untouched. |
+
+### Old title -> new title pairs (for phase 7 report)
+- (P1) /about meta title: «من نحن: ما هي أكاديمية طلاقة ومن مؤسسها» -> «من نحن: ما هي أكاديمية طلاقة وكيف تعمل» (founder wording removal; /about is not in the brief's ranking list).
+
+### Gotchas for later phases
+- Worktree has no node_modules and no dist: run `npm ci` once, then ONE `npm run build` (runs build-guide checks incl. the new index.html no-Person assertion + check-jsonld-all). Not run in P1 (no routes added; ORG_LD vs index.html equality verified by script).
+- Guide md edits in P1 touched 23 files' text only (founder wording); dateModified NOT bumped. P5/P6 should bump dateModified on pages they really change.
+
+## Phase log
+
+### P1 — DONE
+- Did: discovery map + create/strengthen table (Notes above); removed founder Person JSON-LD and Organization.founder everywhere (index.html, org.mjs, build-guide, 5 React pages' Article author -> #organization); stripped founder wording from guide md sources, llms key facts (generated), seo.js /about title, elite/checkout copy; added fluentlyacadmic.com + fluentia-academy.com disambiguation; reordered alternateName; build-guide now asserts no Person/founder in index.html; entity-check/weekly-check updated.
+- Files: index.html, scripts/guide/org.mjs, scripts/build-guide.mjs, scripts/seo/{entity-check,weekly-check}.mjs, src/content/{seo,eliteContent}.js, src/lib/siteCheckout.js, src/pages/{AboutPage,articles/ArticlePage,journal/JournalArticle,level-test-v2/LevelTestV2,work/WorkEnglishPage}.jsx, 23x content/guide/*.md (incl. README).
+- Commit: 3a992e9 (code) + handoff commit (see git log). Pushed to origin/feat/seo-money-pages.
+- Blockers: none. Not verified by full build (no node_modules/dist; deliberately skipped, see gotchas); syntax-checked with node --check and ORG_LD==index.html verified.
+
+## FINAL REPORT
