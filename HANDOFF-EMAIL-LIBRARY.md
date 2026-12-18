@@ -25,7 +25,7 @@ Only the LAST phase merges to `main` (Cloudflare Pages auto-deploys main → liv
 | P2 | Templates: sick-leave, apology-late, apology-absence, apology-late-reply, decline-job-offer | DONE |
 | P3 | Templates: thank-you-manager, thank-you-employee, reply-thank-you, resignation, job-application | DONE |
 | P4 | Templates: reply-interview-invitation, accept-job-offer, follow-up, meeting-request, formal-company-email | DONE |
-| P5 | `/guide/self-introduction-interview` (8 intros + «جهّز تعريفك» client-side helper) + cross-link with `/guide/english-for-job-interviews` | TODO |
+| P5 | `/guide/self-introduction-interview` (8 intros + «جهّز تعريفك» client-side helper) + cross-link with `/guide/english-for-job-interviews` | DONE |
 | P6 | Internal links (spec D), hub final (all 16 cards + filter), sitemap + llms.txt/llms-full.txt section, full self-check (banned strings, no Person, word-count table, cross-page duplicate check), local preview at mobile width (3 templates + hub + self-intro) | TODO |
 | P7 | Merge to main, push, verify Cloudflare deploy serves new content (content check, not HTTP status), IndexNow for the URL list in spec, final report data (live URLs, word counts, commits, IndexNow code) | TODO |
 
@@ -119,3 +119,10 @@ _(each phase appends: what was done, files changed, commit hash, blockers)_
 - `npm run build` OK; `emails-report.mjs --built`: all 16 pages (+hub) PASS, 0 duplicates, 0 table warnings, templates 4/4 in HTML, no Person; banned-string grep clean; every `/emails/<slug>` link in all built pages resolves to a real dist page (all 16 template pages now have «نماذج قريبة» with 3 template links + guide; earlier pages' skipped slugs appear automatically).
 - follow-up «after interview» is post-interview thanks/next-step; reply-interview-invitation is pre-interview (accept / reschedule / online details / format question). Editor pass done (fixed an overlapping opening vs decline-job-offer, awkward reasons, a banned-substring hit «مؤسسياً»).
 - Blockers: none. Still for P6: mobile visual check, copy-button click test.
+
+### P5 — DONE (commit hash in `git log`, pushed to feat/email-library)
+- New `content/guide/self-introduction-interview.md` (guide section `learn`, order 59, `cta: intro`): H1 from the spec, 60–90 s structure table, timing tips, 8 intros (fresh graduate, civil engineer, accountant, nurse, sales/customer service, HR, IT support, admin assistant; 153–167 English words each, about 70–77 s at 130 wpm; Arabic translation in a collapsible under each card), «جهّز تعريفك» helper, phrases table, 6-row mistakes table, links to /emails/reply-interview-invitation, /emails/job-application, /emails/follow-up and the interviews guide, 5 FAQ. 3,777 visible words without JS.
+- Code: `scripts/guide/emails.mjs` got an `:::intro` block variant (no subject line, «نسخ التعريف»), `{{intro_helper}}` slot (form hidden until JS, `<noscript>` note, 2.4 kB inline JS, no fetch/storage, brackets for what the user must add), `introCtaHtml`, `introCss`. `scripts/build-guide.mjs`: `:::intro` parsing, `hasCards()` so guide pages with cards get the card CSS + copy script + tracker, `cta: intro`. The copy script now derives slug for /guide/ paths too and copies body only when there is no subject.
+- Cross-link: one sentence + link added in «السؤال 1» of `content/guide/english-for-job-interviews.md` (title/H1 untouched); the new page links back in two places.
+- Built: 8 cards + 8 translations in static HTML, JSON-LD = Article + BreadcrumbList + FAQPage (Organization publisher), no Person, canonical ok; page in sitemap-guide.xml, llms.txt, llms-full.txt and has a `.md` mirror; banned-string grep clean; `emails-report.mjs --built` still OK for all 16 + hub; helper logic tested in node with a DOM stub (grad and experienced variants, duplicate-strength error).
+- Blockers: none. P6 still needs a real-browser check (mobile width, copy button, helper form `.btn` button styling).

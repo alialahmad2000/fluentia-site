@@ -39,7 +39,7 @@ import { packagesHtml, packagesMd, packagesCss } from "./guide/packages-html.mjs
 import { ctaBoxCss, ctaBoxHtml, ctaBoxMd, hasCtaBox, isCtaBoxSlot } from "./guide/cta-boxes.mjs";
 import { extraSlotHtml, extraSlotMd, extraCss, isExtraSlot } from "./guide/extra-slots.mjs";
 import { trackScript } from "./guide/track-inline.mjs";
-import { EMAIL_GROUPS, EMAIL_PLAN, EMAIL_HUB_CRUMB, EMAIL_HUB_PATH, emailCardHtml, emailCardMd, emailCss, emailCtaHtml, emailHubHtml, emailHubMd, emailScript, parseEmailBlock } from "./guide/emails.mjs";
+import { EMAIL_GROUPS, EMAIL_PLAN, EMAIL_HUB_CRUMB, EMAIL_HUB_PATH, emailCardHtml, emailCardMd, emailCss, emailCtaHtml, emailHubHtml, emailHubMd, emailScript, parseEmailBlock, isIntroSlot, introHelperHtml, introHelperMd, introCtaHtml, introCss } from "./guide/emails.mjs";
 import { faqHtml, faqMd, faqCss, faqScript, faqItemsOfBody, isFaqSlot } from "./guide/faq-html.mjs";
 
 import { toPortal } from "../src/lib/portal.js";
@@ -63,6 +63,8 @@ const SRC = join(ROOT, "content", "guide");
 const SRC_EMAILS = join(ROOT, "content", "emails"); // «مكتبة نماذج الإيميلات»: /emails + /emails/<slug> (scripts/guide/emails.mjs)
 let EMAIL_PAGES = []; // set in main before rendering: the email template pages that exist (feeds the hub slot)
 const isEmail = (p) => p.kind === "email" || p.kind === "emailhub";
+// pages that use the copy cards (:::email / :::intro) get the card CSS + copy script even when they are guide pages
+const hasCards = (p) => isEmail(p) || /^:::(email|intro)\s*$/m.test(p.body);
 const DIST = join(ROOT, "dist");
 
 // OpenAI Ads (ChatGPT Ads) pixel: the ID lives once, in .env (VITE_OPENAI_PIXEL_ID), like the SPA.
@@ -165,7 +167,7 @@ function parseFile(name, raw, opts = {}) {
     datePublished: fm.datePublished,
     dateModified: fm.dateModified,
     related: fm.related.split(",").map((s) => s.trim()).filter(Boolean),
-    cta: fm.cta === "private" ? "private" : "home",
+    cta: fm.cta === "private" ? "private" : fm.cta === "intro" ? "intro" : "home",
     howto: fm.howto === "true",
     faqAll: fm.faqAll === "true",
     lang: fm.lang === "en" ? "en" : "ar",
@@ -203,13 +205,13 @@ function blocks(md) {
     const line = lines[i];
     if (!line.trim()) { i += 1; continue; }
     let m;
-    if (/^:::email\s*$/.test(line)) {
+    if ((m = line.match(/^:::(email|intro)\s*$/))) {
       const buf = [];
       i += 1;
       while (i < lines.length && !/^:::\s*$/.test(lines[i])) buf.push(lines[i++]);
-      if (i >= lines.length) fail("an :::email block is not closed with :::");
+      if (i >= lines.length) fail(`an :::${m[1]} block is not closed with :::`);
       i += 1;
-      out.push({ type: "email", ...parseEmailBlock(buf, "email block") });
+      out.push({ type: "email", ...parseEmailBlock(buf, `${m[1]} block`, m[1]) });
     } else if ((m = line.match(/^\{\{(\w+)\}\}\s*$/))) {
       out.push({ type: "slot", name: m[1] });
       i += 1;
@@ -339,6 +341,7 @@ function pressSlot(name, lang, slug) {
   }
   if (name === "packages") return packagesHtml();
   if (name === "email_hub") return emailHubHtml(EMAIL_PAGES);
+  if (isIntroSlot(name)) return introHelperHtml();
   if (isFaqSlot(name)) return faqHtml(name);
   if (isExtraSlot(name)) return extraSlotHtml(name);
   fail(`unknown slot {{${name}}}`);
@@ -350,6 +353,7 @@ function pressSlotMd(name, lang, slug) {
   if (name === "shots") return PRESS_SHOTS.map((s) => `- ${en ? s.en : s.ar}: ${SITE}/next/${s.file}.webp`).join("\n");
   if (name === "packages") return packagesMd();
   if (name === "email_hub") return emailHubMd(EMAIL_PAGES);
+  if (isIntroSlot(name)) return introHelperMd();
   if (isFaqSlot(name)) return faqMd(name);
   if (isExtraSlot(name)) return extraSlotMd(name);
   fail(`unknown slot {{${name}}}`);
@@ -706,7 +710,7 @@ ${alternates.join("\n")}
 <meta name="twitter:title" content="${esc(page.h1)}">
 <meta name="twitter:description" content="${esc(page.description)}">
 <meta name="twitter:image" content="${OG_GUIDE}">
-<style>${CSS}${/^\{\{(cta_ielts|cta_work|mistakes_\w+)\}\}\s*$/m.test(page.body) ? extraCss : ""}${/^\{\{cta_(top|end)\}\}\s*$/m.test(page.body) || isEmail(page) ? ctaBoxCss : ""}${isEmail(page) ? emailCss : ""}${/^\{\{packages\}\}\s*$/m.test(page.body) ? packagesCss : ""}${/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqCss : ""}</style>
+<style>${CSS}${/^\{\{(cta_ielts|cta_work|mistakes_\w+)\}\}\s*$/m.test(page.body) ? extraCss : ""}${/^\{\{cta_(top|end)\}\}\s*$/m.test(page.body) || hasCards(page) ? ctaBoxCss : ""}${hasCards(page) ? emailCss : ""}${/^\{\{intro_helper\}\}\s*$/m.test(page.body) ? introCss : ""}${/^\{\{packages\}\}\s*$/m.test(page.body) ? packagesCss : ""}${/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqCss : ""}</style>
 ${ld.join("\n")}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-19G2SJ1WYL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-19G2SJ1WYL');</script>
@@ -732,7 +736,7 @@ ${bodyHtml}
     </div>
     ${hub}
   </article>
-  ${page.slug === "index" ? "" : isEmail(page) ? emailCtaHtml(page) : ctaBox(page)}
+  ${page.slug === "index" ? "" : isEmail(page) ? emailCtaHtml(page) : page.cta === "intro" ? introCtaHtml(page) : ctaBox(page)}
   ${page.slug === "index" ? ctaBox(page) : relatedList(page, bySlug)}
 </main>
 <footer class="foot wrap">
@@ -755,7 +759,7 @@ ${bodyHtml}
   </div>
   ${legalRow(en)}
 </footer>
-${/^\{\{(faq_\w+|packages)\}\}\s*$/m.test(page.body) || isEmail(page) ? trackScript + "\n" : ""}${isEmail(page) ? emailScript + "\n" : ""}${/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqScript + "\n" : ""}</body>
+${/^\{\{(faq_\w+|packages)\}\}\s*$/m.test(page.body) || hasCards(page) ? trackScript + "\n" : ""}${hasCards(page) ? emailScript + "\n" : ""}${/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqScript + "\n" : ""}</body>
 </html>
 `;
   return { html, faq, howto };
@@ -779,7 +783,7 @@ function legalRow(en) {
 function mirror(page) {
   const mirrorN = { n: 0 };
   const updated = page.lang === "en" ? `Last updated: ${page.dateModified}` : `آخر تحديث: ${page.dateModified}`;
-  return `# ${page.h1}\n\n> ${page.description}\n\n${updated} · ${page.url}\n\n${page.body.trim().replace(/^:::email\n([\s\S]*?)\n:::\s*$/gm, (_, inner) => emailCardMd(parseEmailBlock(inner.split("\n"), "mirror"), ++mirrorN.n)).replace(/^\{\{(\w+)\}\}\s*$/gm, (_, n) => pressSlotMd(n, page.lang, page.slug))}\n`;
+  return `# ${page.h1}\n\n> ${page.description}\n\n${updated} · ${page.url}\n\n${page.body.trim().replace(/^:::(email|intro)\n([\s\S]*?)\n:::\s*$/gm, (_, k, inner) => emailCardMd(parseEmailBlock(inner.split("\n"), "mirror", k), ++mirrorN.n)).replace(/^\{\{(\w+)\}\}\s*$/gm, (_, n) => pressSlotMd(n, page.lang, page.slug))}\n`;
 }
 
 function priceLine(p) {
