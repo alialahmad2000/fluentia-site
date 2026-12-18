@@ -23,7 +23,7 @@ Only the LAST phase merges to `main` (Cloudflare Pages auto-deploys main → liv
 |---|---|---|
 | P1 | Discovery + infrastructure + hub skeleton + first template `leave-request` end-to-end | DONE |
 | P2 | Templates: sick-leave, apology-late, apology-absence, apology-late-reply, decline-job-offer | DONE |
-| P3 | Templates: thank-you-manager, thank-you-employee, reply-thank-you, resignation, job-application | TODO |
+| P3 | Templates: thank-you-manager, thank-you-employee, reply-thank-you, resignation, job-application | DONE |
 | P4 | Templates: reply-interview-invitation, accept-job-offer, follow-up, meeting-request, formal-company-email | TODO |
 | P5 | `/guide/self-introduction-interview` (8 intros + «جهّز تعريفك» client-side helper) + cross-link with `/guide/english-for-job-interviews` | TODO |
 | P6 | Internal links (spec D), hub final (all 16 cards + filter), sitemap + llms.txt/llms-full.txt section, full self-check (banned strings, no Person, word-count table, cross-page duplicate check), local preview at mobile width (3 templates + hub + self-intro) | TODO |
@@ -108,3 +108,8 @@ _(each phase appends: what was done, files changed, commit hash, blockers)_
 ### P2 — DONE (pushed to feat/email-library; commit hash in `git log`)
 - Wrote 5 content files only (no code changes), 4 templates each, 10-11 phrase rows, 6 mistakes rows, 3 FAQ, Saudi notes without law numbers: `content/emails/sick-leave.md` (1,700 words total), `apology-late.md` (1,559), `apology-absence.md` (1,652), `apology-late-reply.md` (1,577), `decline-job-offer.md` (1,508). All PASS in `emails-report.mjs --built` (visible words without JS 1.8-2.1k), 0 duplicates, banned-string grep clean, templates 4/4 in HTML, no Person.
 - Editor pass done: fixed two mistake-table reasons and a typo. Blockers: none. Note for P3/P4: avoid reusing table rows and closing phrases already used (e.g. «شكراً لصبرك», «Thank you for your patience»).
+
+### P3 — DONE (pushed to feat/email-library; commit hash in `git log`)
+- Wrote 5 content files only (no code changes), 4 templates each, 10-11 phrase rows, 6 mistakes rows, 3 FAQ: `thank-you-manager.md` (1,569 words total), `thank-you-employee.md` (1,604), `reply-thank-you.md` (1,165), `resignation.md` (1,739; notice period = «حسب عقدك وسياسة جهتك ونظام العمل», placeholder only, no numbers), `job-application.md` (1,757).
+- `npm run build` OK; `emails-report.mjs --built`: all 12 pages PASS, 0 duplicates, templates 4/4 in HTML, no Person; banned-string grep clean. Editor pass done (fixed gendered/odd phrasing, an invented-sounding example name, a dead reference to an unwritten page).
+- Blockers: none. P4 note: `related:` for P3 pages points to follow-up/reply-interview-invitation etc. (skipped until written). Avoid reusing closings «Kind regards/Best wishes/With thanks» row texts and phrases like «Thank you for your time and consideration» (used in job-application).
