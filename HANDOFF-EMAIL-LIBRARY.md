@@ -95,3 +95,12 @@ Rules: header lines are only `title:`, `use:`, `subject:` (single line each) and
 
 ## Phase log
 _(each phase appends: what was done, files changed, commit hash, blockers)_
+
+### P1 — DONE (commit d678aba, pushed to feat/email-library)
+- Built the email pipeline INSIDE `scripts/build-guide.mjs` (no new build step; `npm run build` passes): loads `content/emails/*.md`, kinds `email`/`emailhub`, `:::email` block parser, `{{email_hub}}` slot, Article/BreadcrumbList/FAQPage (templates) and CollectionPage+ItemList (hub) JSON-LD, `.md` mirrors, sitemap (+ `sitemap-pages.xml`), llms.txt section «Free English work-email templates (Arabic)» and the same heading inside llms-full.txt, email CTA box (`.cbx`), «نماذج قريبة» heading, no Person node.
+- New `scripts/guide/emails.mjs` (card HTML/MD, hub, CSS, inline script: copy button iOS-safe via execCommand then clipboard API, «تم النسخ», no-JS-safe filter, `email_template_copy` + `cta_click` through `window.flTrack`, which the page includes from track-inline.mjs).
+- New `scripts/emails-report.mjs` (word counts, structure counts, duplicate lines/openings across pages, banned strings, `--built` checks).
+- Content: `content/emails/index.md` (hub, 3 FAQ) and `content/emails/leave-request.md` (5 templates, 1,926 words total, 11 phrases, 6 mistakes, 3 FAQ).
+- Verified on the build: `/emails` and `/emails/leave-request` HTML contain all templates/translations without JS (5/5 cards, first `<details>` open), types = Article+BreadcrumbList+FAQPage / CollectionPage+ItemList+BreadcrumbList+FAQPage, no Person, canonical self-referencing, title ends « | أكاديمية طلاقة». Not yet done (P6): visual check at mobile width and a real click test of the copy button in a browser; internal-link blocks (spec D).
+- No routing change was needed (`/emails*` is not in the React router; Cloudflare serves dist/emails.html and dist/emails/<slug>.html extensionless).
+- Blockers: none. Notes for later phases: `related:` may name template slugs not written yet (skipped until they exist); P7 IndexNow list is in the spec.
