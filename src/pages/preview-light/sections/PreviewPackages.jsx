@@ -1,11 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import Giant from "../../next/Giant";
-import { TITLES } from "../../next/copy";
 import { StudentLine } from "../../../components/pricing/TopTiers";
 import { checkoutPath } from "../../../lib/siteCheckout";
 import { trackView, trackClick, onceHalfVisible } from "../../../lib/track";
 import PackagesAnchor from "../../../components/PackagesAnchor";
 import { COPY, TRACKS, CARDS, COMPARE, FIT, MALAK, PICKER, fmtPrice, recommend } from "../../../content/packagesSection.js";
+
+/* the packages H2 carries the brand-course name (SEO: «دورة طلاقة»); same two-line Giant markup as TITLES.pricing */
+const PRICING_TITLE = [
+  { text: "اختر مسارك في", tone: "cream" },
+  { text: "دورة طلاقة", tone: "gold" },
+];
 
 /**
  * Packages section (big update, Phase 2): the two-track layout of the spec. All copy, card data, tables and the picker
@@ -151,7 +156,7 @@ export default function PreviewPackages() {
     <section id="fx-pricing" ref={secRef} className="fx-block fx-block--pricing rp">
       <PackagesAnchor />
       <div className="fx-block-head">
-        <Giant lines={TITLES.pricing} className="fx-center-title" />
+        <Giant lines={PRICING_TITLE} className="fx-center-title" />
       </div>
       <div className="v1-container">
         <header className="rp-head">

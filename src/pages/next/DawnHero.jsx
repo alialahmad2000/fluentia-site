@@ -204,6 +204,7 @@ function PreviewHeroView({ copy, heroRef, sceneRef, logoDir, logoColor }) {
             <span aria-hidden="true">←</span>
           </a>
           <a href="/level-test?src=site_home" data-cta="hero_level_test" className="dh-link dh-link--quiet">{copy.link}</a>
+          {copy.adultsLink ? <a href="/adults" data-cta="hero_adults" className="dh-link dh-link--quiet">{copy.adultsLink}</a> : null}
         </div>
         <p className="dh-note dh-trustline dh-after">{copy.trust}</p>
         <div className="dh-trust dh-after">

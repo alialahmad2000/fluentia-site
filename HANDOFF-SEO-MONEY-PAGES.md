@@ -36,7 +36,7 @@
   disambiguation vs fluentlyacadmic.com and fluentia-academy.com).
 
 ### P2 — New money pages A: /english-course-online + /academy (brief §2 rows 1 and 4) — DONE
-### P3 — New money pages B: /riyadh + /adults + homepage hero link to /adults + homepage «دورة طلاقة» in title/H2 (brief §2 rows 2, 3, 7) — TODO
+### P3 — New money pages B: /riyadh + /adults + homepage hero link to /adults + homepage «دورة طلاقة» in title/H2 (brief §2 rows 2, 3, 7) — DONE
 ### P4 — Strengthen /guide/private-english-teacher-online, /private («تدريب انجليزي فردي»), /guide/ielts-private-training + its inbound links (brief §2 rows 5–6) — TODO
 ### P5 — Convert existing traffic: CTA boxes + in-text links on the 10 pages (brief §3) + CTR title/meta rewrites (brief §4) + 3–6 inbound links into each new page — TODO
 ### P6 — Fact consistency sweep (brief §5) + sitemaps lastmod, llms.txt / llms-full.txt, robots.txt check (brief §6, except IndexNow) — TODO
@@ -81,6 +81,7 @@
 | دورة طلاقة / منصة طلاقة | homepage only | P3: add «دورة طلاقة» to title/H2 of `/` (seo.js "/" + index.html <title> + SOCIAL_META + og, keep in sync; hero keeps `انجلش يبيض وجهك`). /en/about untouched. |
 
 ### Old title -> new title pairs (for phase 7 report)
+- (P3) homepage `/` title: «تعليم إنجليزي أونلاين للكبار في السعودية | أكاديمية طلاقة» -> «دورة طلاقة: إنجليزي أونلاين للكبار | أكاديمية طلاقة» (51 chars; index.html + seo.js; og:title unchanged)
 - (P1) /about meta title: «من نحن: ما هي أكاديمية طلاقة ومن مؤسسها» -> «من نحن: ما هي أكاديمية طلاقة وكيف تعمل» (founder wording removal; /about is not in the brief's ranking list).
 
 ### Gotchas for later phases
@@ -102,5 +103,12 @@
 - Files: content/guide/english-course-online.md, content/guide/academy.md, scripts/build-guide.mjs, this handoff.
 - Not done (by design, P5): inbound links from related guides into the 2 new pages; llms "Other pages" needs nothing (md pages auto-listed by section). Note: running `node scripts/build-guide.mjs` alone on an existing dist fails ("no </urlset>"); use full `npm run build`.
 - Blockers: none. node_modules now installed in the worktree (gitignored); dist/ exists from this build.
+
+### P3 — DONE
+- Did: 2 md money pages with `ld:` hook from P2: `/riyadh` («معهد إنجليزي أونلاين في الرياض | أكاديمية طلاقة», 47 chars, meta 117, `ld: service`, ~1,140 words, FAQ 8Q, «أونلاين، نخدم الرياض وكل المملكة», says plainly no branch; links to the multi-city guide) and `/adults` («تعلم الإنجليزي للكبار أونلاين | أكاديمية طلاقة», 46 chars, meta 123, `ld: course`, ~1,050 words, FAQ 8Q). Homepage: title now contains «دورة طلاقة»; packages H2 (live PreviewPackages) now «اختر مسارك في / دورة طلاقة»; hero got a quiet link «تعلّم الإنجليزي للكبار أونلاين» -> /adults (DawnHero `copy.adultsLink`, set in PreviewLight HERO_COPY).
+- Founder wording removed from the live homepage content: landing-v2/content.js FOUNDER (eyebrow «كلمة د. علي», «وأعمل على طلاقة منذ 2021», signature «طبيب ممارس · مدرّب معتمد في القيادة والتطوير») and src/App.jsx:1010 (label + «أسس» sentence). V1/V5/journey left alone (V1Closing reads FOUNDER from content.js so it changed too, harmless). Note: the live `/` (PreviewLight/NextLanding) does not render the FOUNDER block; only /home-v1 and /legacy do. dist/classic.html (non-live, noindex) still has founder text.
+- Verified after one `npm run build` (exit 0, check-home/faq/jsonld-all OK): /riyadh and /adults in dist: 1 H1, title <=60, meta <=155, self-canonical, all JSON-LD parses (6 and 9 blocks), none of the banned strings, in sitemap-pages.xml and llms.txt. Homepage: 1 h1, canonical ok, 9 JSON-LD valid, hero href="/adults" present, no «مؤسس»/founder in index.html.
+- Files: content/guide/riyadh.md, content/guide/adults.md, index.html, src/content/seo.js, src/pages/next/DawnHero.jsx, src/pages/preview-light/{PreviewLight.jsx,sections/PreviewPackages.jsx}, src/pages/landing-v2/content.js, src/App.jsx, this handoff.
+- Blockers: none. Homepage meta description is 176 chars (pre-existing, outside brief's page list; P5 CTR/P6 may trim it in index.html + seo.js together). Inbound links into /riyadh and /adults still P5.
 
 ## FINAL REPORT

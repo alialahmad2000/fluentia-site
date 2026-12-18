@@ -1007,9 +1007,9 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
   <div style={{display:"flex",gap:"20px",alignItems:"center",padding:"32px 24px",background:"var(--card)",border:"1px solid var(--card-b)",borderRadius:"20px",flexWrap:"wrap"}}>
     <div style={{width:"70px",height:"70px",borderRadius:"50%",background:`linear-gradient(135deg,${SKY},${NAVY})`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"1.75rem",flexShrink:0}}>👨‍🏫</div>
     <div style={{flex:1,minWidth:"220px"}}>
-      <div style={{fontSize:"0.75rem",color:SKY,fontWeight:700,marginBottom:"3px"}}>مؤسس الأكاديمية</div>
+      <div style={{fontSize:"0.75rem",color:SKY,fontWeight:700,marginBottom:"3px"}}>مدرّب معتمد في القيادة والتطوير</div>
       <h3 style={{fontSize:"1.125rem",fontWeight:800,color:"var(--t1)",marginBottom:"6px"}}>د. علي الأحمد</h3>
-      <p style={{fontSize:"0.875rem",color:"var(--t3)",lineHeight:1.9}}>متخصص في المجال النفسي والعصبي واللغوي. أسس Fluentia لتكون الوجهة الذهبية لتعلّم الإنجليزية — بدقة علمية وجودة لا تقبل التنازل.</p>
+      <p style={{fontSize:"0.875rem",color:"var(--t3)",lineHeight:1.9}}>متخصص في المجال النفسي والعصبي واللغوي. وراء منهج Fluentia: وجهة لتعلّم الإنجليزية بدقة علمية وجودة لا تقبل التنازل.</p>
     </div>
   </div>
 </Reveal></div></section>
