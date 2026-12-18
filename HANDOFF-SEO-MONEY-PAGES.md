@@ -37,7 +37,7 @@
 
 ### P2 — New money pages A: /english-course-online + /academy (brief §2 rows 1 and 4) — DONE
 ### P3 — New money pages B: /riyadh + /adults + homepage hero link to /adults + homepage «دورة طلاقة» in title/H2 (brief §2 rows 2, 3, 7) — DONE
-### P4 — Strengthen /guide/private-english-teacher-online, /private («تدريب انجليزي فردي»), /guide/ielts-private-training + its inbound links (brief §2 rows 5–6) — TODO
+### P4 — Strengthen /guide/private-english-teacher-online, /private («تدريب انجليزي فردي»), /guide/ielts-private-training + its inbound links (brief §2 rows 5–6) — DONE
 ### P5 — Convert existing traffic: CTA boxes + in-text links on the 10 pages (brief §3) + CTR title/meta rewrites (brief §4) + 3–6 inbound links into each new page — TODO
 ### P6 — Fact consistency sweep (brief §5) + sitemaps lastmod, llms.txt / llms-full.txt, robots.txt check (brief §6, except IndexNow) — TODO
 ### P7 — Self-check (brief §7), rebase on origin/main, ship to main, verify deploy serves new content, curl every new URL (200, one H1, title, meta, self-canonical, JSON-LD parses), IndexNow ping (print code), write FINAL REPORT section below — TODO
@@ -82,6 +82,9 @@
 
 ### Old title -> new title pairs (for phase 7 report)
 - (P3) homepage `/` title: «تعليم إنجليزي أونلاين للكبار في السعودية | أكاديمية طلاقة» -> «دورة طلاقة: إنجليزي أونلاين للكبار | أكاديمية طلاقة» (51 chars; index.html + seo.js; og:title unchanged)
+- (P4) /guide/private-english-teacher-online <title>: «مدرس إنجليزي خصوصي أونلاين للكبار | طلاقة» -> «مدرس إنجليزي خصوصي أونلاين: دروس فردية بالعربي | طلاقة» (54; URL and H1 unchanged)
+- (P4) /guide/ielts-private-training <title>: «دورة IELTS خصوصي أونلاين: السعر والتفاصيل | طلاقة» -> «مدرب IELTS خصوصي أونلاين: خطة 4 إلى 8 أسابيع | طلاقة» (52); H1 -> «دورة IELTS خصوصي أونلاين مع مدرب سعودي: السعر وخطة التحضير»
+- (P4) /private <title>: «مدرب إنجليزي خاص للموظفين أونلاين | أكاديمية طلاقة» -> «تدريب إنجليزي فردي أونلاين مع مدرب سعودي | طلاقة» (48); H1 «مدرب إنجليزي خاص للموظفين، يدرّبك على مواقف شغلك» -> «تدريب إنجليزي فردي مع مدرب سعودي، على مواقف شغلك»; meta desc 132
 - (P1) /about meta title: «من نحن: ما هي أكاديمية طلاقة ومن مؤسسها» -> «من نحن: ما هي أكاديمية طلاقة وكيف تعمل» (founder wording removal; /about is not in the brief's ranking list).
 
 ### Gotchas for later phases
@@ -110,5 +113,12 @@
 - Verified after one `npm run build` (exit 0, check-home/faq/jsonld-all OK): /riyadh and /adults in dist: 1 H1, title <=60, meta <=155, self-canonical, all JSON-LD parses (6 and 9 blocks), none of the banned strings, in sitemap-pages.xml and llms.txt. Homepage: 1 h1, canonical ok, 9 JSON-LD valid, hero href="/adults" present, no «مؤسس»/founder in index.html.
 - Files: content/guide/riyadh.md, content/guide/adults.md, index.html, src/content/seo.js, src/pages/next/DawnHero.jsx, src/pages/preview-light/{PreviewLight.jsx,sections/PreviewPackages.jsx}, src/pages/landing-v2/content.js, src/App.jsx, this handoff.
 - Blockers: none. Homepage meta description is 176 chars (pre-existing, outside brief's page list; P5 CTR/P6 may trim it in index.html + seo.js together). Inbound links into /riyadh and /adults still P5.
+
+### P4 — DONE
+- Did: /guide/private-english-teacher-online strengthened (URL + H1 kept; title/meta reworded, «معلم إنجليزي أونلاين» + «دروس خصوصية» added naturally, sections: how a session runs, comparison table 2,070/3,100, female tutor, 3 more FAQ; 755 -> ~1,100 words; `ld: course` fardi+intensive Offers). /guide/ielts-private-training grown 746 -> ~1,280 words (band/purpose table, how 4 skills are trained, 4-8 week plan, mock tests, 3 more FAQ; `ld: course` with Offers 2,070/3,100; no guarantee). /private: title, meta, H1 now carry «تدريب إنجليزي فردي»; added BreadcrumbList next to its existing Service(2,070/3,100)+FAQPage JSON-LD. Inbound links added: private-training, group-vs-private, female-english-tutor-online -> teacher page; ielts-preparation-online-saudi -> ielts page; teacher page -> /private («تدريب إنجليزي فردي»). The 4 brief-named IELTS inbound pages (ielts, ielts-test-fee-saudi, ielts-requirements-saudi-universities, scholarship-english-requirements) already linked it, unchanged.
+- Verified in dist after `npm run build` (exit 0; check-jsonld-all/faq/home OK): 1 H1, self-canonical, JSON-LD parses, Offer prices 2070/3100, no banned strings. (IELTS title was shortened 64->52 after the first build; 2nd build run for the /private breadcrumb, so dist reflects final text.)
+- Files: content/guide/{private-english-teacher-online,ielts-private-training,private-training,group-vs-private,female-english-tutor-online,ielts-preparation-online-saudi}.md, src/content/seo.js, src/pages/private/{PrivatePage.jsx,privateContent.js}, this handoff.
+- Note for P5/P6: private-english-teacher-online and others still mention old per-week phrasing consistent with 8/12 monthly classes; female-english-tutor table says «حصتان فرديتان وجلسة ممارسة كل أسبوع» (consistent with 8+4/month). dateModified bumped to 2026-12-18 on the 2 strengthened guides only.
+- Blockers: none.
 
 ## FINAL REPORT

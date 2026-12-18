@@ -241,9 +241,9 @@ export const PAGE_SEO = {
   // paid ads point here too.
   "/private": {
     brand: "exact",
-    title: "مدرب إنجليزي خاص للموظفين أونلاين | أكاديمية طلاقة",
+    title: "تدريب إنجليزي فردي أونلاين مع مدرب سعودي | طلاقة",
     description:
-      `التدريب الفردي في أكاديمية طلاقة بـ${fmt(PRICES.fardi)} ريال شهرياً، والمكثّف بـ${fmt(PRICES.fardi_intensive)}: معلم خاص، مرشد أكاديمي، ومنهج مصمم لمجالك، أونلاين مع مدربين ومدربات سعوديين.`,
+      `تدريب إنجليزي فردي أونلاين بـ${fmt(PRICES.fardi)} ريال شهرياً، والمكثّف بـ${fmt(PRICES.fardi_intensive)}: مدربون ومدربات سعوديون يشرحون بالعربي، ومرشد أكاديمي ومنهج لمجالك.`,
     ogTitle: "التدريب الفردي | برنامج إنجليزي مبني عليك",
     ogImage: `${SITE}/og/private-v1.png`, // flat (scripts/og/private-og.html, npm run og:private)
     ogImageAlt: "مدرب إنجليزي خاص للموظفين — تدريب فردي أونلاين من أكاديمية طلاقة، يدرّبك على مواقف شغلك",

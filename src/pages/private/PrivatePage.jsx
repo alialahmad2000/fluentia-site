@@ -80,6 +80,15 @@ const SERVICE_LD = {
   })),
 };
 
+const CRUMB_LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "أكاديمية طلاقة", item: `${SITE}/` },
+    { "@type": "ListItem", position: 2, name: "تدريب إنجليزي فردي", item: `${SITE}/private` },
+  ],
+};
+
 const JOIN_LABEL = "ابدأ التدريب الفردي";
 const JOIN_LABEL_INT = "ابدأ التدريب الفردي المكثّف";
 const MEETING_LINE = "تبي تتكلم معنا قبل؟ احجز لقاء مبدئي بـ 53 ريال تنخصم من أول شهر.";
@@ -218,6 +227,7 @@ export default function PrivatePage() {
           <Helmet>
             <script type="application/ld+json">{JSON.stringify(SERVICE_LD)}</script>
             <script type="application/ld+json">{JSON.stringify(FAQ_LD)}</script>
+            <script type="application/ld+json">{JSON.stringify(CRUMB_LD)}</script>
           </Helmet>
           <style dangerouslySetInnerHTML={{ __html: joinCss }} />
           <style dangerouslySetInnerHTML={{ __html: privateCss }} />
