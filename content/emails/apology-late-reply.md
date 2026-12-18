@@ -9,7 +9,7 @@ crumb: ايميل اعتذار عن تأخر الرد
 summary: 4 نماذج للنسخ: اعتذار عن تأخر الرد لمدير، لعميل، لزميل، ولرسالة قديمة تأخرت عليها أسابيع.
 datePublished: 2026-12-19
 dateModified: 2026-12-19
-related: apology-late, follow-up, reply-thank-you, english-work-emails
+related: apology-late, follow-up, formal-company-email, english-work-emails
 cta: home
 lang: ar
 ---

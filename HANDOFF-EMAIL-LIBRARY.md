@@ -24,7 +24,7 @@ Only the LAST phase merges to `main` (Cloudflare Pages auto-deploys main → liv
 | P1 | Discovery + infrastructure + hub skeleton + first template `leave-request` end-to-end | DONE |
 | P2 | Templates: sick-leave, apology-late, apology-absence, apology-late-reply, decline-job-offer | DONE |
 | P3 | Templates: thank-you-manager, thank-you-employee, reply-thank-you, resignation, job-application | DONE |
-| P4 | Templates: reply-interview-invitation, accept-job-offer, follow-up, meeting-request, formal-company-email | TODO |
+| P4 | Templates: reply-interview-invitation, accept-job-offer, follow-up, meeting-request, formal-company-email | DONE |
 | P5 | `/guide/self-introduction-interview` (8 intros + «جهّز تعريفك» client-side helper) + cross-link with `/guide/english-for-job-interviews` | TODO |
 | P6 | Internal links (spec D), hub final (all 16 cards + filter), sitemap + llms.txt/llms-full.txt section, full self-check (banned strings, no Person, word-count table, cross-page duplicate check), local preview at mobile width (3 templates + hub + self-intro) | TODO |
 | P7 | Merge to main, push, verify Cloudflare deploy serves new content (content check, not HTTP status), IndexNow for the URL list in spec, final report data (live URLs, word counts, commits, IndexNow code) | TODO |
@@ -113,3 +113,9 @@ _(each phase appends: what was done, files changed, commit hash, blockers)_
 - Wrote 5 content files only (no code changes), 4 templates each, 10-11 phrase rows, 6 mistakes rows, 3 FAQ: `thank-you-manager.md` (1,569 words total), `thank-you-employee.md` (1,604), `reply-thank-you.md` (1,165), `resignation.md` (1,739; notice period = «حسب عقدك وسياسة جهتك ونظام العمل», placeholder only, no numbers), `job-application.md` (1,757).
 - `npm run build` OK; `emails-report.mjs --built`: all 12 pages PASS, 0 duplicates, templates 4/4 in HTML, no Person; banned-string grep clean. Editor pass done (fixed gendered/odd phrasing, an invented-sounding example name, a dead reference to an unwritten page).
 - Blockers: none. P4 note: `related:` for P3 pages points to follow-up/reply-interview-invitation etc. (skipped until written). Avoid reusing closings «Kind regards/Best wishes/With thanks» row texts and phrases like «Thank you for your time and consideration» (used in job-application).
+
+### P4 — DONE (commit hash in `git log`, pushed to feat/email-library)
+- Wrote 5 content files (no code changes), 4 templates each, 11 phrase rows, 6 mistakes rows, 3 FAQ: `reply-interview-invitation.md` (1,456 words total), `accept-job-offer.md` (1,463), `follow-up.md` (1,467), `meeting-request.md` (1,460), `formal-company-email.md` (1,612). Changed `related:` in `apology-late-reply.md` (reply-thank-you replaced by formal-company-email so every page has an inbound link).
+- `npm run build` OK; `emails-report.mjs --built`: all 16 pages (+hub) PASS, 0 duplicates, 0 table warnings, templates 4/4 in HTML, no Person; banned-string grep clean; every `/emails/<slug>` link in all built pages resolves to a real dist page (all 16 template pages now have «نماذج قريبة» with 3 template links + guide; earlier pages' skipped slugs appear automatically).
+- follow-up «after interview» is post-interview thanks/next-step; reply-interview-invitation is pre-interview (accept / reschedule / online details / format question). Editor pass done (fixed an overlapping opening vs decline-job-offer, awkward reasons, a banned-substring hit «مؤسسياً»).
+- Blockers: none. Still for P6: mobile visual check, copy-button click test.
