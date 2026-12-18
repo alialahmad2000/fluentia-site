@@ -4,14 +4,14 @@ path: /prices
 kind: page
 order: 3
 section: core
-title: كم سعر كورس إنجليزي أونلاين في السعودية؟ | أسعار طلاقة
+title: سعر كورس إنجليزي أونلاين في السعودية من {{price:asas}} ر.س | طلاقة
 titleExact: true
-description: أسعار أكاديمية طلاقة 2026 شهرياً: المكثّف {{price:fardi_intensive}} ر.س، التدريب الفردي {{price:fardi}}، تميّز {{price:tamayuz}}، وأساس {{price:asas}}، مع عدد الحصص ومدتها وشروط الدفع والإلغاء.
+description: أسعار طلاقة 2026 شهرياً: أساس {{price:asas}} ر.س، تميّز {{price:tamayuz}}، التدريب الفردي {{price:fardi}} مع IELTS، المكثّف {{price:fardi_intensive}}. مدربون سعوديون يشرحون بالعربي.
 h1: أسعار دورات الإنجليزي أونلاين في أكاديمية طلاقة 2026
 crumb: الأسعار والباقات
 summary: الحصص المباشرة من {{price:asas}} إلى {{price:fardi_intensive}} ريال شهرياً، مع عدد الحصص ومدتها لكل باقة، والاشتراك شهري بلا التزام طويل.
 datePublished: 2026-10-27
-dateModified: 2026-12-17
+dateModified: 2026-12-18
 related: private-training, group-vs-private, business, english-course-prices-saudi, faq, how-it-works, ielts-preparation-online-saudi, english-for-work-saudi
 cta: home
 howto: false
@@ -113,6 +113,8 @@ lang: ar
 - لو تحتاج إيقاعاً يومياً تقريباً بمعلّم ومرشد: التدريب الفردي المكثّف.
 
 المقارنة الكاملة بين المجموعة والفردي في [الحصص الجماعية أم الفردية](/guide/group-vs-private).
+
+وإذا أردت الاطّلاع على شكل المسار قبل اختيار الباقة، فصفحة [كورس إنجليزي أونلاين](/english-course-online) تشرح كيف تسير الحصص وأي باقة تناسب مستواك.
 
 ## مصادر وأرقام للتحقق
 

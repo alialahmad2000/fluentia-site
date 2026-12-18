@@ -8,7 +8,7 @@ h1: إيميلات العمل بالإنجليزي: 6 نماذج كاملة لم
 crumb: إيميلات العمل بالإنجليزي
 summary: 6 نماذج إيميلات عمل بالإنجليزي مع معناها، وطريقة كتابة سطر الموضوع، وأخطاء الإيميل الأكثر تكراراً في كتابة المتعلّمين.
 datePublished: 2026-12-09
-dateModified: 2026-12-10
+dateModified: 2026-12-18
 related: workplace-english-phrases, english-meetings-calls, english-presentations, english-for-employees, common-mistakes-arabic-speakers, english-for-work-saudi
 cta: home
 howto: false
@@ -56,6 +56,8 @@ author: organization
 | I've attached the quotation and the proposed schedule. | أرفقت عرض السعر والجدول المقترح. |
 | Could you let me know by [day] so I can confirm the booking? | هل يمكن إبلاغي بالقرار قبل [اليوم] حتى أؤكد الحجز؟ |
 | Thanks, [name] | شكراً، [الاسم] |
+
+{{cta_top}}
 
 ## نموذج 2: تحديث حالة مشروع
 
@@ -149,6 +151,8 @@ author: organization
 
 وموقع هذه المهارة من مستوى السعودية في مؤشر EF، وحدود المؤشر نفسه، في صفحة [مستوى الإنجليزي في السعودية](/guide/saudi-english-proficiency-ef-epi).
 
+ولتكتب إيميلات عملك الحقيقية وتأخذ عليها تصحيحاً، تعرّف على [إنجليزي للموظفين أونلاين](/guide/english-for-employees) أو على [تدريب إنجليزي فردي](/private) مع مدرب سعودي، وللشركات التي تريد تدريب فريقها صفحة [إنجليزي للموظفين والشركات](/business).
+
 ## أسئلة شائعة
 
 ### كيف يُكتب سطر الموضوع في إيميل العمل؟
@@ -176,3 +180,5 @@ CC نسخة ظاهرة: يرى كل المستلمين من أُضيف فيها.
 - Arab News: [Saudi firms seek English skills amid AI boom, but Arabic still leads](https://www.arabnews.com/business/saudi-firms-seek-english-skills-amid-ai-boom-but-arabic-still-leads-2645039)، منشور بتاريخ 26 مايو 2026، راجعناه بتاريخ 9 ديسمبر 2026.
 - OpenAI: [Does ChatGPT tell the truth?](https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth)، راجعناها بتاريخ 9 ديسمبر 2026.
 - بيانات أخطاء المتعلّمين في أكاديمية طلاقة (1,531 حالة بين أبريل وديسمبر 2026) من صفحة البيانات المذكورة أعلاه، راجعناها بتاريخ 9 ديسمبر 2026.
+
+{{cta_end}}

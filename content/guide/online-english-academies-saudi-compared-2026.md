@@ -9,7 +9,7 @@ h1: مقارنة أكاديميات الإنجليزي أونلاين في ال�
 crumb: مقارنة الأكاديميات 2026
 summary: مقارنة مؤرّخة بين طلاقة وBritish Council وWall Street English وBerlitz والفيصل وEF وCambly وPreply ويلا إنجلش من صفحاتها الرسمية.
 datePublished: 2026-12-09
-dateModified: 2026-12-17
+dateModified: 2026-12-18
 related: fluentia-vs-british-council, fluentia-vs-wall-street-english, fluentia-vs-yalla-english, fluentia-vs-preply, fluentia-vs-ef, fluentia-vs-berlitz, english-course-prices-saudi, how-to-choose-online-english-academy
 cta: home
 howto: false
@@ -130,6 +130,8 @@ author: organization
 - **ميزانيتك أقل من {{price:asas}} ر.س شهرياً:** أقل باقة عندنا {{price:asas}} ر.س شهرياً، فإذا ميزانيتك أقل منها فالأنسب لك خيار أرخص.
 
 وإذا هدفك غير ذلك، شوف [الباقات والأسعار](/prices).
+
+وللتعرّف على أكاديمية طلاقة بتفصيل أكبر قبل المقارنة، صفحة [أكاديمية إنجليزي أونلاين](/academy) تشرح كيف نُدرّس ومن يدرّب وكيف تبدأ.
 
 ## أسئلة شائعة
 

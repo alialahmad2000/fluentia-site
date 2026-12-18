@@ -8,7 +8,7 @@ h1: كورس محادثة إنجليزي أونلاين: كيف يعمل وأي 
 crumb: كورس محادثة إنجليزي
 summary: كورس محادثة إنجليزي أونلاين للكبار: حصص مباشرة في مجموعات صغيرة، وتصحيح نطق، وخيار فردي، وما يناسب المبتدئ.
 datePublished: 2026-12-08
-dateModified: 2026-12-09
+dateModified: 2026-12-18
 related: speaking-fluency, group-vs-private, english-from-zero, common-mistakes-arabic-speakers, english-course-prices-saudi, saudi-english-mistakes-data
 cta: home
 howto: false
@@ -55,6 +55,8 @@ lang: ar
 - تريد تعلّماً مجانياً بالكامل: Duolingo وYouTube وChatGPT بدائل جيدة لمن لديه انضباط ذاتي.
 - تفضّل فصولاً كبيرة (20 فأكثر): مجموعاتنا صغيرة بقصد.
 - تريد نتيجة سريعة بلا ممارسة منتظمة: لا توجد ضمانات لمستوى.
+
+وإذا كنت تبحث عن مسار تعلّم كامل لا يقتصر على المحادثة، فصفحة [كورس إنجليزي أونلاين](/english-course-online) تشرح الباقات الأربع وما تشمله كل باقة.
 
 ## أسئلة شائعة
 

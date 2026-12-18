@@ -8,7 +8,7 @@ h1: تعلم الإنجليزي أونلاين في السعودية: الدلي
 crumb: تعلم الإنجليزي أونلاين
 summary: الدليل الشامل: طرق تعلم الإنجليزي أونلاين، والاختيار حسب الهدف، والوقت والتكلفة، وروابط كل صفحات دليل طلاقة.
 datePublished: 2026-10-27
-dateModified: 2026-12-10
+dateModified: 2026-12-18
 related: how-to-choose-online-english-academy, pricing, online-english-riyadh-jeddah-dammam, online-english-academies-saudi-compared-2026, english-for-employees
 cta: home
 howto: false
@@ -121,6 +121,8 @@ lang: ar
 **قبل القرار:** [كيف تختار أكاديمية إنجليزي أونلاين؟](/guide/how-to-choose-online-english-academy) · [كيف تختار دروس إنجليزي خصوصية أونلاين؟](/guide/private-english-lessons-online) · [التطبيقات أم المدرّس أم الأكاديمية](/guide/apps-vs-tutor-vs-academy) · [مجموعة أم خاص](/guide/group-vs-private)
 
 **للتعلّم:** [مستويات CEFR](/guide/cefr-levels) · [كم يستغرق تعلم الإنجليزي](/guide/how-long-to-learn-english) · [الإنجليزي لمقابلات العمل](/guide/english-for-job-interviews) · [عبارات بيئة العمل](/guide/workplace-english-phrases) · [الأفعال الشاذة](/guide/irregular-verbs) · [الأخطاء الشائعة عند المتحدثين بالعربية](/guide/common-mistakes-arabic-speakers)
+
+ولمن يبحث عن شكل التعلّم في الرياض تحديداً، صفحة [معهد إنجليزي أونلاين في الرياض](/riyadh) تشرح كيف تسير الحصص أونلاين من الرياض ومن أي مدينة، وصفحة [كورس إنجليزي أونلاين](/english-course-online) تلخّص الباقات الأربع.
 
 ## مصادر وأرقام للتحقق
 

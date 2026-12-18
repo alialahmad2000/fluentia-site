@@ -6,7 +6,7 @@ import Starfield from "../next/Starfield";
 import { GROUPS, IRREGULAR_VERBS, TIERS, VERB_COUNT } from "../../content/irregularVerbs";
 import { SITE } from "../../content/seo";
 import { track } from "../../lib/track";
-import { CTA, FAQ, FORM_LABELS, HERO, verbsWord } from "./copy";
+import { CTA, CTA_BOX, FAQ, FORM_LABELS, HERO, verbsWord } from "./copy";
 import { KEYS, normalize, onPlaying, playVerb, readJson, writeJson } from "./lib";
 import { IconSprite, ListHead, Mixed, VerbRow } from "./VerbList";
 import Practice from "./Practice";
@@ -157,6 +157,39 @@ function StickyCta() {
   );
 }
 
+
+/** [label](href) → <a>, nothing else. */
+function LinkText({ text }) {
+  const out = [];
+  let last = 0;
+  for (const m of text.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    out.push(<a key={m.index} href={m[2]} className="vb-link-in">{m[1]}</a>);
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return <>{out}</>;
+}
+
+/** Page-matched box: flat panel, two links (level test + the money page). */
+function CtaBox({ pos }) {
+  const b = CTA_BOX[pos];
+  return (
+    <aside className="vb-cbx" aria-label={b.h} data-cta-box={pos}>
+      <p className="vb-cbx-h">{b.h}</p>
+      <p className="vb-cbx-p"><LinkText text={b.p} /></p>
+      <div className="vb-cbx-row">
+        <a href={`/level-test?src=verbs_${pos}`} className="vb-btn vb-btn--primary" onClick={() => track("verbs_cta", { where: `box_${pos}_level` })}>
+          اختبر مستواك مجاناً
+        </a>
+        <a href={b.money.href} className="vb-btn vb-btn--quiet" onClick={() => track("verbs_cta", { where: `box_${pos}_money` })}>
+          {b.money.label}
+        </a>
+      </div>
+    </aside>
+  );
+}
+
 export default function VerbsPage() {
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState(null);
@@ -279,6 +312,8 @@ export default function VerbsPage() {
             ))}
           </ul>
         </section>
+
+        <CtaBox pos="top" />
 
         <section id="vb-table" className="vb-section" aria-labelledby="vb-table-h">
           <div className="vb-sec-head">
@@ -411,6 +446,8 @@ export default function VerbsPage() {
             ))}
           </div>
         </section>
+
+        <CtaBox pos="end" />
       </main>
 
       <footer className="vb-foot">

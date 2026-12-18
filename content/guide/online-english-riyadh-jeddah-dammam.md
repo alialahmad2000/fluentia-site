@@ -9,7 +9,7 @@ h1: دورة إنجليزي أونلاين في الرياض وجدة والدم
 crumb: إنجليزي أونلاين في مدن السعودية
 summary: إنجليزي أونلاين للموظفين في الرياض أولاً، ثم جدة والدمام والخبر: كيف تعمل حصص طلاقة المباشرة بلا تنقّل ولا فرع حضوري.
 datePublished: 2026-12-08
-dateModified: 2026-12-17
+dateModified: 2026-12-18
 related: online-english-saudi-arabia, online-english-academies-saudi-compared-2026, english-course-prices-saudi, private-english-teacher-online, english-for-employees, group-vs-private
 cta: home
 howto: false
@@ -80,6 +80,8 @@ lang: ar
 4. في التدريب الفردي والتدريب الفردي المكثّف تقدر تشترك مباشرة، أو تبدأ بلقاء مبدئي مع د. علي، رسومه {{price:meeting}} ريال وتُخصم من أول شهر: بعد طلب اللقاء يوصلك رابطه، وتدفع الرسوم بالبطاقة (مدى، فيزا، ماستركارد) أو Apple Pay أو بتحويل بنكي، ونرسل لك موعد اللقاء ([كيف يمشي اللقاء](/meeting)).
 
 للمقارنة مع خيارات أخرى: [مقارنة أكاديميات الإنجليزي أونلاين في السعودية 2026](/guide/online-english-academies-saudi-compared-2026) و[تعلّم الإنجليزي أونلاين في السعودية](/guide/online-english-saudi-arabia).
+
+وإذا كنت في الرياض تحديداً، فصفحة [معهد إنجليزي أونلاين في الرياض](/riyadh) مكتوبة لك: أونلاين، نخدم الرياض وكل المملكة، بدون فرع ولا حضور.
 
 ## أسئلة شائعة
 

@@ -2,13 +2,13 @@
 slug: english-meetings-calls
 order: 56
 section: learn
-title: الاجتماعات والمكالمات بالإنجليزي: عبارات لكل مرحلة
-description: عبارات إنجليزية لإدارة الاجتماع والمشاركة فيه، وطلب التوضيح، ومكالمات العملاء والموردين، والاجتماعات عن بُعد في Teams وZoom، مع المعنى وأخطاء شائعة.
+title: الاجتماعات والمكالمات بالإنجليزي: عبارات جاهزة
+description: عبارات إنجليزية جاهزة مع المعنى لإدارة الاجتماع وطلب التوضيح ومكالمات العملاء واجتماعات Teams وZoom، وأخطاء شائعة، وتدريب عليها مع مدرب سعودي.
 h1: الاجتماعات والمكالمات بالإنجليزي: من الافتتاح إلى توزيع المهام
 crumb: الاجتماعات والمكالمات بالإنجليزي
 summary: عبارات إنجليزية لإدارة الاجتماع والمشاركة فيه، ولمكالمات العمل والاجتماعات عن بُعد، مع أخطاء الكلام الأكثر تكراراً.
 datePublished: 2026-12-09
-dateModified: 2026-12-09
+dateModified: 2026-12-18
 related: workplace-english-phrases, english-work-emails, english-presentations, english-for-employees, speaking-fluency, english-for-work-saudi
 cta: home
 howto: false
@@ -30,6 +30,8 @@ author: organization
 | Let's park that for now and come back to it if we have time. | لنؤجل هذه النقطة الآن ونعود إليها إن بقي وقت. | نقاش جانبي طال |
 | So, are we agreed on [decision]? | إذن، هل اتفقنا على [القرار]؟ | قبل تثبيت القرار |
 | Before we finish, let's go over the action items. | قبل أن ننهي، لنراجع المهام. | الختام |
+
+{{cta_top}}
 
 ## كيف تُطلب الكلمة ويُقال الرأي في الاجتماع؟
 
@@ -106,6 +108,8 @@ author: organization
 | Open the camera. | Could you turn on your camera? | ترجمة حرفية لـ«افتح الكاميرا» |
 | Give me the report today. | Could you send me the report today? | النبرة: الأمر المباشر يبدو حاداً |
 
+ولتتدرّب على اجتماعاتك ومكالماتك الفعلية مع مدرب سعودي، صفحة [إنجليزي للموظفين أونلاين](/guide/english-for-employees) تبني الحصص على مواقف عملك، وللشركات [إنجليزي للموظفين والشركات](/business)، وللحصص الفردية [تدريب إنجليزي فردي](/private).
+
 ## أسئلة شائعة
 
 ### كيف يُقاطَع المدير في الاجتماع بلباقة؟
@@ -131,3 +135,5 @@ Sorry, could you slow down a little? I want to make sure I get the numbers right
 - EF: [عن مؤشر EF EPI: المنهجية ونطاقات الكفاءة](https://www.ef.com/wwen/epi/about-epi/)، وفيها أمثلة كل نطاق، راجعناها بتاريخ 9 ديسمبر 2026.
 - EF: [صفحة السعودية في مؤشر EF EPI](https://www.ef.com/wwen/epi/regions/middle-east/saudi-arabia/)، راجعناها بتاريخ 9 ديسمبر 2026.
 - بيانات أخطاء المتعلّمين في أكاديمية طلاقة (1,531 حالة بين أبريل وديسمبر 2026) من صفحة البيانات المذكورة أعلاه، راجعناها بتاريخ 9 ديسمبر 2026.
+
+{{cta_end}}

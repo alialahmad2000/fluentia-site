@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Container, EyebrowLabel, Reveal, PrimaryCTA } from "../../components/landing";
@@ -88,6 +89,65 @@ function PairOrText({ text }) {
       </span>
       <span style={{ display: "block", color: "var(--lp-text-muted)", marginTop: 4 }}>{ar}</span>
     </span>
+  );
+}
+
+
+/** Inline [label](href) links inside a paragraph (used by the in-text money-page links). */
+const LINK_RE = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+function RichText({ text }) {
+  const out = [];
+  let last = 0;
+  for (const m of text.matchAll(LINK_RE)) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    out.push(
+      <a key={m.index} href={m[2]} style={{ color: "var(--lp-amber-bright)", textUnderlineOffset: 3 }}>
+        {m[1]}
+      </a>,
+    );
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return <>{out}</>;
+}
+
+/** Page-matched CTA box: flat solid surface, one amber edge, two plain links (no gradient, glow or shadow). */
+function CtaBox({ box, money, slug, pos }) {
+  const btn = {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 48,
+    padding: "10px 22px",
+    borderRadius: 999,
+    fontWeight: 700,
+    fontSize: "var(--lp-body)",
+    textDecoration: "none",
+  };
+  return (
+    <aside
+      aria-label={box.h}
+      data-cta-box={pos}
+      style={{
+        margin: "var(--lp-space-2xl) 0",
+        padding: "clamp(18px, 3vw, 28px)",
+        background: "var(--lp-bg-elevated)",
+        border: "1px solid var(--lp-border-subtle)",
+        borderInlineStart: "4px solid var(--lp-amber)",
+        borderRadius: "var(--lp-radius-card)",
+      }}
+    >
+      <p style={{ margin: 0, fontFamily: "var(--lp-font-display)", fontSize: "var(--lp-h3)", fontWeight: 800, color: "var(--lp-text-strong)", lineHeight: 1.5 }}>{box.h}</p>
+      <p style={{ margin: "var(--lp-space-sm) 0 0", fontSize: "var(--lp-body-l)", color: "var(--lp-text)", lineHeight: 1.85 }}>{box.p}</p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--lp-space-sm)", marginTop: "var(--lp-space-md)" }}>
+        <a href={`/level-test?src=article_${encodeURIComponent(slug)}_${pos}`} data-cta={`article_level_${pos}`} style={{ ...btn, background: "var(--lp-amber)", color: "#1a1204" }}>
+          اختبر مستواك مجاناً
+        </a>
+        <a href={money.href} data-cta={`article_money_${pos}`} style={{ ...btn, background: "transparent", color: "var(--lp-text-strong)", border: "1px solid var(--lp-border-amber)" }}>
+          {money.label}
+        </a>
+      </div>
+    </aside>
   );
 }
 
@@ -192,7 +252,7 @@ function Block({ block }) {
         marginBottom: "var(--lp-space-lg)",
       }}
     >
-      {block.text}
+      <RichText text={block.text} />
     </p>
   );
 }
@@ -258,6 +318,14 @@ export default function ArticlePage() {
       }
     : null;
   const updatedIso = article.dateModified || article.datePublished;
+  // First third: before the first h2 that starts at or after a third of the body.
+  const ctaTopAt = article.cta
+    ? (() => {
+        const from = Math.floor(article.body.length / 3);
+        const k = article.body.findIndex((b, i) => i >= from && b.type === "h2");
+        return k === -1 ? from : k;
+      })()
+    : -1;
 
   return (
     <div className="lp-scope" style={{ minHeight: "100vh" }}>
@@ -339,7 +407,10 @@ export default function ArticlePage() {
           <Reveal delay={0.08}>
             <div>
               {article.body.map((block, i) => (
-                <Block key={i} block={block} />
+                <Fragment key={i}>
+                  {article.cta && i === ctaTopAt ? <CtaBox box={article.cta.top} money={article.cta.money} slug={article.slug} pos="top" /> : null}
+                  <Block block={block} />
+                </Fragment>
               ))}
             </div>
           </Reveal>
@@ -386,6 +457,8 @@ export default function ArticlePage() {
               </ul>
             </nav>
           ) : null}
+
+          {article.cta ? <CtaBox box={article.cta.end} money={article.cta.money} slug={article.slug} pos="end" /> : null}
 
           {/* End CTA */}
           <Reveal delay={0.1}>

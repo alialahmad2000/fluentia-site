@@ -443,6 +443,14 @@
 .vb-ghost { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--vb-ice); cursor: pointer; font-size: 14px; }
 .vb-link { color: var(--vb-ice); font-family: var(--vb-display); font-weight: 800; text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
 
+/* ─── Page-matched CTA boxes (P5): flat, no shadow ─── */
+.vb-cbx { max-width: 760px; margin: clamp(8px, 2vw, 24px) auto clamp(8px, 2vw, 24px); padding: clamp(18px, 3vw, 28px); background: var(--vb-panel-2); border: 1px solid var(--vb-line-2); border-inline-start: 4px solid var(--vb-sky); border-radius: 20px; }
+.vb-cbx-h { margin: 0; font-family: var(--vb-display); font-weight: 800; font-size: clamp(1.15rem, 3.4vw, 1.5rem); line-height: 1.55; color: var(--vb-cream); }
+.vb-cbx-p { margin: 8px 0 0; color: var(--vb-text); font-size: 15.5px; line-height: 1.85; }
+.vb-link-in { color: var(--vb-ice); text-underline-offset: 3px; }
+.vb-cbx-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.vb-cbx-row .vb-btn { white-space: normal; text-align: center; line-height: 1.4; padding-block: 12px; }
+
 /* ─── Practice ─── */
 .vb-practice { max-width: 640px; margin: 0 auto; }
 .vb-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--vb-panel); border: 1px solid var(--vb-line); border-radius: 999px; }

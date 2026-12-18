@@ -38,7 +38,7 @@
 ### P2 — New money pages A: /english-course-online + /academy (brief §2 rows 1 and 4) — DONE
 ### P3 — New money pages B: /riyadh + /adults + homepage hero link to /adults + homepage «دورة طلاقة» in title/H2 (brief §2 rows 2, 3, 7) — DONE
 ### P4 — Strengthen /guide/private-english-teacher-online, /private («تدريب انجليزي فردي»), /guide/ielts-private-training + its inbound links (brief §2 rows 5–6) — DONE
-### P5 — Convert existing traffic: CTA boxes + in-text links on the 10 pages (brief §3) + CTR title/meta rewrites (brief §4) + 3–6 inbound links into each new page — TODO
+### P5 — Convert existing traffic: CTA boxes + in-text links on the 10 pages (brief §3) + CTR title/meta rewrites (brief §4) + 3–6 inbound links into each new page — DONE
 ### P6 — Fact consistency sweep (brief §5) + sitemaps lastmod, llms.txt / llms-full.txt, robots.txt check (brief §6, except IndexNow) — TODO
 ### P7 — Self-check (brief §7), rebase on origin/main, ship to main, verify deploy serves new content, curl every new URL (200, one H1, title, meta, self-canonical, JSON-LD parses), IndexNow ping (print code), write FINAL REPORT section below — TODO
 
@@ -81,6 +81,15 @@
 | دورة طلاقة / منصة طلاقة | homepage only | P3: add «دورة طلاقة» to title/H2 of `/` (seo.js "/" + index.html <title> + SOCIAL_META + og, keep in sync; hero keeps `انجلش يبيض وجهك`). /en/about untouched. |
 
 ### Old title -> new title pairs (for phase 7 report)
+**P5 title/meta (old -> new)**
+- ielts-test-fee-saudi title: «رسوم اختبار IELTS في السعودية 2026: كم سعر الاختبار؟ | طلاقة» -> «رسوم اختبار IELTS في السعودية 2026: من 1,705 ر.س | طلاقة»; meta now leads with 1,705 ر.س computer / 1,075 ر.س one-skill retake.
+- /prices title: «كم سعر كورس إنجليزي أونلاين في السعودية؟ | أسعار طلاقة» -> «سعر كورس إنجليزي أونلاين في السعودية من 780 ر.س | طلاقة»; meta: monthly prices + Saudi trainers who explain in Arabic.
+- /business title: «تدريب إنجليزي للموظفين والشركات في السعودية | أكاديمية طلاقة» -> «تدريب إنجليزي للموظفين والشركات: مدربون سعوديون | طلاقة»; meta adds «يشرحون بالعربي».
+- english-meetings-calls title -> «الاجتماعات والمكالمات بالإنجليزي: عبارات جاهزة | طلاقة»; meta adds Teams/Zoom + Saudi trainer practice.
+- group-vs-private title -> «الحصص الجماعية أم الفردية؟ من 780 إلى 3,100 ر.س | طلاقة»; meta with prices 780 / 2,070.
+- english-for-employees: meta only (Saudi trainers who explain in Arabic, groups after 8 pm from 780, individual from 2,070). english-course-prices-saudi: meta only.
+- Homepage meta: «...ومنصة تتمرّن فيها بين الحصص. باقات شهرية تبدأ من 780 ريال.» (176) -> «...ومنصة للتمرّن بين الحصص. من 780 ريال شهرياً.» (134).
+
 - (P3) homepage `/` title: «تعليم إنجليزي أونلاين للكبار في السعودية | أكاديمية طلاقة» -> «دورة طلاقة: إنجليزي أونلاين للكبار | أكاديمية طلاقة» (51 chars; index.html + seo.js; og:title unchanged)
 - (P4) /guide/private-english-teacher-online <title>: «مدرس إنجليزي خصوصي أونلاين للكبار | طلاقة» -> «مدرس إنجليزي خصوصي أونلاين: دروس فردية بالعربي | طلاقة» (54; URL and H1 unchanged)
 - (P4) /guide/ielts-private-training <title>: «دورة IELTS خصوصي أونلاين: السعر والتفاصيل | طلاقة» -> «مدرب IELTS خصوصي أونلاين: خطة 4 إلى 8 أسابيع | طلاقة» (52); H1 -> «دورة IELTS خصوصي أونلاين مع مدرب سعودي: السعر وخطة التحضير»
@@ -120,5 +129,13 @@
 - Files: content/guide/{private-english-teacher-online,ielts-private-training,private-training,group-vs-private,female-english-tutor-online,ielts-preparation-online-saudi}.md, src/content/seo.js, src/pages/private/{PrivatePage.jsx,privateContent.js}, this handoff.
 - Note for P5/P6: private-english-teacher-online and others still mention old per-week phrasing consistent with 8/12 monthly classes; female-english-tutor table says «حصتان فرديتان وجلسة ممارسة كل أسبوع» (consistent with 8+4/month). dateModified bumped to 2026-12-18 on the 2 strengthened guides only.
 - Blockers: none.
+
+### P5 — DONE
+- Did: page-matched flat CTA boxes (top ~first third, end; /level-test + the most relevant money page) on all 10 pages: 8 md guides via new `{{cta_top}}`/`{{cta_end}}` slots (scripts/guide/cta-boxes.mjs, wired in build-guide.mjs; money targets: cefr+step -> /english-course-online, interviews -> /private, emails -> /guide/english-for-employees, ielts+fee+scholarship -> /guide/ielts-private-training, meetings -> /business), /verbs (VerbsPage + copy.js CTA_BOX + verbs.css), CV article (ArticlePage CtaBox + RichText [label](href) support + articleUpgrades.js cta). 2-3 keyword-anchor in-text links per page (cefr, step -> /english-course-online + /adults; others -> /private, /guide/ielts-private-training, /business, /guide/english-for-employees ...). Titles/H1s of the §3 pages untouched (only ielts-test-fee-saudi title changed, as §4 requires).
+- Inbound links into new pages (one natural-anchor paragraph each, dateModified bumped to 2026-12-18): /english-course-online <- english-conversation-course, online-english-saudi-arabia, pricing, english-course-prices-saudi, free-english-courses-saudi (+cefr, step, verbs); /academy <- how-to-choose-online-english-academy, online-english-academies-saudi-compared-2026, about, is-fluentia-legit, apps-vs-tutor-vs-academy (+verbs); /riyadh <- online-english-riyadh-jeddah-dammam, online-english-saudi-arabia, english-for-work-saudi, business; /adults <- english-from-zero, how-long-to-learn-english, speaking-fluency, group-vs-private (+cefr, step, verbs).
+- Homepage meta trimmed 176 -> 134 chars in index.html + seo.js PAGE_SEO["/"] (kept in sync).
+- Verified: `npm run build` exit 0 (check-home/faq/jsonld-all OK); CTA boxes present top+end on all 10 pages in dist; new titles <=60 (fee 56, prices 55, business 55, meetings 54, group-vs-private 55), metas <=155; no banned strings in the touched pages. english-for-employees title (61) and english-course-prices-saudi title (65) deliberately left unchanged (meta only, per brief).
+- Files: scripts/guide/cta-boxes.mjs (new), scripts/build-guide.mjs, content/guide/*.md (8 CTA pages + 5 meta/title pages + 17 inbound), src/pages/verbs/{VerbsPage.jsx,copy.js,verbs.css}, src/pages/articles/ArticlePage.jsx, src/content/{articles.js,articleUpgrades.js,seo.js}, index.html.
+- Blockers: none. Note: brief says "light" CTA design, but these pages are dark themes; boxes use each page's own flat solid tokens (no gradient/glow/shadow).
 
 ## FINAL REPORT

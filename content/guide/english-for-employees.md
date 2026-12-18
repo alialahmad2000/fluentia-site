@@ -3,12 +3,12 @@ slug: english-for-employees
 order: 31
 section: intent
 title: دورة إنجليزي للموظفين أونلاين: إنجليزي العمل والوظيفة
-description: دورة إنجليزي للموظفين أونلاين في السعودية: مواقف العمل التي تحتاجها، ومجموعات بعد الساعة 8 مساءً من {{price:asas}} ر.س شهرياً، وتدريب فردي لمجالك من {{price:fardi}} ر.س.
+description: دورة إنجليزي للموظفين أونلاين مع مدربين سعوديين يشرحون بالعربي: مجموعات بعد الساعة 8 مساءً من {{price:asas}} ر.س شهرياً، وتدريب فردي لمجالك من {{price:fardi}} ر.س.
 h1: دورة إنجليزي للموظفين أونلاين: ماذا يحتاج عملك وأي مسار يناسبك؟
 crumb: إنجليزي للموظفين
 summary: إنجليزي العمل للموظفين في أكاديمية طلاقة: المواقف التي تتكرّر في الدوام، ومجموعات بعد الساعة 8 مساءً، وتدريب فردي لمجال العمل، وتوزيع 3–5 ساعات أسبوعياً، ومصطلحات 11 مجالاً مهنياً مجاناً.
 datePublished: 2026-12-08
-dateModified: 2026-12-17
+dateModified: 2026-12-18
 related: english-for-job-interviews, workplace-english-phrases, english-work-emails, english-meetings-calls, private-training, online-english-academies-saudi-compared-2026, online-english-riyadh-jeddah-dammam, english-for-work-saudi
 cta: home
 howto: false

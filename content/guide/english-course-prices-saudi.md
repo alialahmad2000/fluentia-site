@@ -4,12 +4,12 @@ order: 30
 section: decision
 title: أسعار دورات الإنجليزي في السعودية: مقارنة الأسعار والمدة والباقات
 titleExact: true
-description: أسعار دورات الإنجليزي في السعودية 2026 من صفحات الجهات نفسها: British Council وEF والفيصل وشغف وPreply، وفي أكاديمية طلاقة باقات شهرية من {{price:asas}} إلى {{price:fardi_intensive}} ر.س.
+description: أسعار دورات الإنجليزي في السعودية 2026 من صفحات الجهات نفسها: British Council وEF وPreply وغيرها، وباقات طلاقة الشهرية من {{price:asas}} إلى {{price:fardi_intensive}} ر.س.
 h1: أسعار دورات الإنجليزي في السعودية 2026: ما المنشور وما غير المنشور
 crumb: أسعار دورات الإنجليزي في السعودية
 summary: أسعار دورات الإنجليزي في السعودية 2026 كما تنشرها الجهات نفسها (British Council وEF والفيصل وشغف وPreply)، مع المصادر وتاريخ المراجعة، وأسعار أكاديمية طلاقة الشهرية وما تشمله كل باقة.
 datePublished: 2026-12-08
-dateModified: 2026-12-10
+dateModified: 2026-12-18
 related: pricing, online-english-academies-saudi-compared-2026, apps-vs-tutor-vs-academy, group-vs-private, how-to-choose-online-english-academy, ielts-private-training, online-english-riyadh-jeddah-dammam
 cta: home
 howto: false
@@ -59,6 +59,8 @@ lang: ar
 ## هل الإنجليزي المجاني كافٍ؟
 
 لمن يملك انضباطاً ذاتياً، نعم إلى حد بعيد: Duolingo وYouTube وChatGPT بدائل مجانية جيدة للمفردات والاستماع والممارسة الكتابية. لكنها لا تتابع التزامك ولا تصحّح كلامك أمام شخص. ما يضيفه الدفع هو المنهج والمحاسبة والتصحيح المباشر. المقارنة بين الفئات في [تطبيقات أم مدرس خاص أم أكاديمية؟](/guide/apps-vs-tutor-vs-academy).
+
+وإذا أردت التفاصيل خلف أرقام باقات طلاقة، فصفحة [كورس إنجليزي أونلاين](/english-course-online) تشرح ما تشمله كل باقة ولمن تناسب.
 
 ## أسئلة شائعة
 

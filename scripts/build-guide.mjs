@@ -35,6 +35,7 @@ import { PRICES, fmt } from "../src/content/prices.js";
 import { QUOTABLE, QUOTABLE_TITLE } from "../src/content/quotableFacts.js";
 import { PAYMENT_MARKS } from "../src/content/paymentMarks.js";
 import { packagesHtml, packagesMd, packagesCss } from "./guide/packages-html.mjs";
+import { ctaBoxCss, ctaBoxHtml, ctaBoxMd, hasCtaBox, isCtaBoxSlot } from "./guide/cta-boxes.mjs";
 import { extraSlotHtml, extraSlotMd, extraCss, isExtraSlot } from "./guide/extra-slots.mjs";
 import { trackScript } from "./guide/track-inline.mjs";
 import { faqHtml, faqMd, faqCss, faqScript, faqItemsOfBody, isFaqSlot } from "./guide/faq-html.mjs";
@@ -303,7 +304,8 @@ const PRESS_SHOTS = [
   { file: "shot-vocab", ar: "المفردات: بطاقة كلمة بمعناها بالعربي ومثال ونطق", en: "Vocabulary: a word card with its Arabic meaning, an example and audio" },
   { file: "shot-shadow", ar: "الترديد بصوتك: جملة إنجليزية مع نسبة تطابق النطق", en: "Shadowing: an English sentence with a pronunciation match score" },
 ];
-function pressSlot(name, lang) {
+function pressSlot(name, lang, slug) {
+  if (isCtaBoxSlot(name)) return ctaBoxHtml(slug, name.slice(4));
   const en = lang === "en";
   if (name === "logos") {
     return `<div class="press-logos">${PRESS_LOGOS.map((l) => {
@@ -320,7 +322,8 @@ function pressSlot(name, lang) {
   if (isExtraSlot(name)) return extraSlotHtml(name);
   fail(`unknown slot {{${name}}}`);
 }
-function pressSlotMd(name, lang) {
+function pressSlotMd(name, lang, slug) {
+  if (isCtaBoxSlot(name)) return ctaBoxMd(slug, name.slice(4));
   const en = lang === "en";
   if (name === "logos") return PRESS_LOGOS.map((l) => `- ${en ? l.en : l.ar}: ${l.formats.map((f) => `${SITE}/brand/press/${l.base}.${f}`).join(" , ")}`).join("\n");
   if (name === "shots") return PRESS_SHOTS.map((s) => `- ${en ? s.en : s.ar}: ${SITE}/next/${s.file}.webp`).join("\n");
@@ -330,7 +333,7 @@ function pressSlotMd(name, lang) {
   fail(`unknown slot {{${name}}}`);
 }
 
-function renderBlocks(bl, toc, lang) {
+function renderBlocks(bl, toc, lang, slug) {
   let h2n = 0;
   return bl
     .map((b) => {
@@ -342,7 +345,7 @@ function renderBlocks(bl, toc, lang) {
           return `<h2 id="${id}">${inline(b.text)}</h2>`;
         }
         case "h3": return `<h3>${inline(b.text)}</h3>`;
-        case "slot": return pressSlot(b.name, lang);
+        case "slot": return pressSlot(b.name, lang, slug);
         case "p": return `<p>${inline(b.text)}</p>`;
         case "callout": return `<aside class="note"><p>${inline(b.text)}</p></aside>`;
         case "ul": return `<ul>${b.items.map((x) => `<li>${inline(x)}</li>`).join("")}</ul>`;
@@ -592,7 +595,7 @@ function renderPage(page, pages, bySlug) {
   if (page.howto && (!howto || !howto.steps.length)) fail(`${page.file}: howto: true but no «## خطوات…» section with ### steps`);
   const toc = [];
   const [lead, ...rest] = bl;
-  const bodyHtml = renderBlocks(rest, toc, page.lang);
+  const bodyHtml = renderBlocks(rest, toc, page.lang, page.slug);
   const en = page.lang === "en";
   const dir = en ? "ltr" : "rtl";
   const enAlt = bySlug.get("en/about");
@@ -667,7 +670,7 @@ ${alternates.join("\n")}
 <meta name="twitter:title" content="${esc(page.h1)}">
 <meta name="twitter:description" content="${esc(page.description)}">
 <meta name="twitter:image" content="${OG_GUIDE}">
-<style>${CSS}${/^\{\{(cta_ielts|cta_work|mistakes_\w+)\}\}\s*$/m.test(page.body) ? extraCss : ""}${/^\{\{packages\}\}\s*$/m.test(page.body) ? packagesCss : ""}${/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqCss : ""}</style>
+<style>${CSS}${/^\{\{(cta_ielts|cta_work|mistakes_\w+)\}\}\s*$/m.test(page.body) ? extraCss : ""}${/^\{\{cta_(top|end)\}\}\s*$/m.test(page.body) ? ctaBoxCss : ""}${/^\{\{packages\}\}\s*$/m.test(page.body) ? packagesCss : ""}${/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqCss : ""}</style>
 ${ld.join("\n")}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-19G2SJ1WYL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-19G2SJ1WYL');</script>
@@ -735,7 +738,7 @@ function legalRow(en) {
 
 function mirror(page) {
   const updated = page.lang === "en" ? `Last updated: ${page.dateModified}` : `آخر تحديث: ${page.dateModified}`;
-  return `# ${page.h1}\n\n> ${page.description}\n\n${updated} · ${page.url}\n\n${page.body.trim().replace(/^\{\{(\w+)\}\}\s*$/gm, (_, n) => pressSlotMd(n, page.lang))}\n`;
+  return `# ${page.h1}\n\n> ${page.description}\n\n${updated} · ${page.url}\n\n${page.body.trim().replace(/^\{\{(\w+)\}\}\s*$/gm, (_, n) => pressSlotMd(n, page.lang, page.slug))}\n`;
 }
 
 function priceLine(p) {

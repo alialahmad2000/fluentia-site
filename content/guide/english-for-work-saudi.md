@@ -9,7 +9,7 @@ h1: إنجليزي الشغل: الاجتماعات والإيميلات وال�
 crumb: إنجليزي الشغل
 summary: جمل إنجليزية قصيرة جاهزة للاجتماع والإيميل والمقابلة والعرض والعميل، مع شرح كل جملة بالعربي ونقطة تنتبه لها.
 datePublished: 2026-12-17
-dateModified: 2026-12-17
+dateModified: 2026-12-18
 related: english-for-employees, english-meetings-calls, english-work-emails, english-for-job-interviews, english-presentations, workplace-english-phrases, business
 cta: private
 howto: false
@@ -101,6 +101,8 @@ author: organization
 {{cta_work}}
 
 وإذا كنت تدير شركة أو فريقاً وتبي تدريب إنجليزي لموظفيك، شوف [صفحة الشركات](/business).
+
+ولمن يعمل في الرياض ويريد حصصاً بعد الدوام، صفحة [إنجليزي أونلاين في الرياض](/riyadh) تشرح كيف تسير الحصص من الرياض، وللتعرّف على مسار الشركات [تدريب الموظفين](/business).
 
 ## أسئلة شائعة
 

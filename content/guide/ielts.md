@@ -8,7 +8,7 @@ h1: دليل اختبار IELTS: الرسوم وAcademic أم General والدر
 crumb: دليل IELTS
 summary: دليل اختبار IELTS: مهاراته الأربع، والفرق بين Academic وGeneral Training، ومقياس 0–9، والرسوم في السعودية، والدرجات المطلوبة للابتعاث والجامعات والتمريض، وكيف تخطّط للتحضير.
 datePublished: 2026-10-27
-dateModified: 2026-12-10
+dateModified: 2026-12-18
 related: ielts-test-fee-saudi, ielts-academic-vs-general, scholarship-english-requirements, ielts-requirements-saudi-universities, ielts-for-nurses-health-saudi, step, cefr-levels, ielts-private-training, ielts-preparation-online-saudi
 cta: home
 howto: false
@@ -38,6 +38,8 @@ IELTS اختبار دولي لقياس الكفاءة في الإنجليزية�
 | Speaking (المحادثة) | مقابلة وجهاً لوجه مع مختبِر، من 3 أجزاء | 11–14 دقيقة |
 
 الاستماع والقراءة يعتمدان على الفهم وإدارة الوقت، أما الكتابة والمحادثة فيُقيَّمان بمعايير مثل ترابط الأفكار وثراء المفردات ودقّة القواعد والنطق، ولذلك تحتاجان عادة إلى ملاحظات من شخص يقيّمهما.
+
+{{cta_top}}
 
 ## ما الفرق بين Academic وGeneral Training؟
 
@@ -82,6 +84,8 @@ IELTS اختبار دولي لقياس الكفاءة في الإنجليزية�
 
 نعم، داخل التدريب الفردي ({{price:fardi}} ر.س شهرياً) والمكثّف ({{price:fardi_intensive}} ر.س شهرياً) فقط، لا في باقات المجموعات، ولا ضمان لدرجة محددة. السعر وما يشمله وكيف يسير التحضير ولمن يناسب في [دورة IELTS خصوصي أونلاين](/guide/ielts-private-training).
 
+وللتحضير الفردي مع مدرب سعودي يشرح بالعربي، صفحة [مدرب IELTS خصوصي أونلاين](/guide/ielts-private-training) فيها الخطة والسعر، و[تدريب إنجليزي فردي](/private) تشرح الباقة نفسها. وإن كان الأهم بناء اللغة نفسها قبل التحضير، فابدأ بـ[كورس إنجليزي أونلاين](/english-course-online) يناسب مستواك.
+
 ## مصادر وأرقام للتحقق
 
 - تنظيم اختبار IELTS Academic من [الموقع الرسمي](https://ielts.org/take-a-test/test-types/ielts-academic-test): أربعة أقسام (استماع نحو 30 دقيقة، قراءة 60 دقيقة، كتابة 60 دقيقة، محادثة 11 إلى 14 دقيقة)، والمدة الكلية ساعتان و45 دقيقة.
@@ -109,3 +113,5 @@ IELTS اختبار دولي، وستيب (STEP) اختبار وطني في ال�
 
 ### هل تحضّر أكاديمية طلاقة لاختبار IELTS؟
 نعم، داخل التدريب الفردي والتدريب الفردي المكثّف فقط، ولا ضمان لدرجة محددة. السعر والتفاصيل في [دورة IELTS خصوصي أونلاين](/guide/ielts-private-training).
+
+{{cta_end}}
