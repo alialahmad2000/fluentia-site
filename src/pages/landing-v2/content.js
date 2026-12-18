@@ -247,7 +247,7 @@ export const PRICING = {
   eyebrow: "الباقات",
   headline: "باقات شهرية. ابدأ من حيث يناسبك.", // «طلاقة» sits in hiddenTiers
   // The /join flow, verbatim facts (src/pages/apply/JoinApply.jsx) — 2026-12-09.
-  intro: `الحصص المباشرة من ${fmt(PRICES.asas)} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً. تختار باقتك وتدفع مباشرة، والمجموعة تبدأ عادةً خلال أسبوع أو أسبوعين. والفردي تشترك فيه مباشرة أو تبدأ بلقاء مبدئي رسومه ${PRICES.meeting} ريال تُخصم من أول شهر.`,
+  intro: `الحصص المباشرة من ${fmt(PRICES.asas)} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً. تختار باقتك وتدفع مباشرة، والمجموعة تبدأ عند اكتمالها، بلا تاريخ بدء ثابت. والفردي تشترك فيه مباشرة أو تبدأ بلقاء مبدئي رسومه ${PRICES.meeting} ريال تُخصم من أول شهر.`,
   trust: "اشتراك شهري · بدون التزام طويل · إلغاء بأي وقت",
 
   // 3-tier grid — every tier here includes live group classes.

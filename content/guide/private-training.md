@@ -8,7 +8,7 @@ h1: التدريب الفردي في أكاديمية طلاقة: ماذا يش�
 crumb: التدريب الفردي
 summary: برنامجان فرديان: التدريب الفردي {{price:fardi}} ر.س، والمكثّف {{price:fardi_intensive}} ر.س بـ 12 حصة و8 جلسات ممارسة شهرياً مع معلّم ومرشد.
 datePublished: 2026-10-27
-dateModified: 2026-12-10
+dateModified: 2026-12-18
 related: pricing, group-vs-private, english-for-employees, how-it-works, private-english-teacher-online, private-english-lessons-online, ielts-private-training, ielts-preparation-online-saudi, english-for-work-saudi
 cta: private
 howto: false
@@ -121,7 +121,7 @@ lang: ar
 
 ## كيف يبدأ التدريب الفردي؟
 
-1. تشترك من [صفحة الباقات](/prices): تختار باقتك وتدفع مباشرة، والمجموعة تبدأ عادةً خلال أسبوع أو أسبوعين.
+1. تشترك من [صفحة الباقات](/prices): تختار باقتك وتدفع مباشرة، والمجموعة تبدأ عند اكتمالها، بلا تاريخ بدء ثابت.
 2. أول خطوة في التدريب الفردي لقاء مبدئي مع د. علي، رسومه {{price:meeting}} ريال وتُخصم من أول شهر.
 3. بعد طلب اللقاء يوصلك رابطه، وتدفع الرسوم بالبطاقة (مدى، فيزا، ماستركارد) أو Apple Pay أو بتحويل بنكي، ونرسل لك موعد اللقاء ([كيف يمشي اللقاء](/meeting))، والقرار لك بعد ما تشوف الخطة.
 4. في المكثّف تبدأ الرحلة بجلسة التشخيص المطوّلة، ثم المنهج المصمَّم والحصص والجلسات.

@@ -494,7 +494,7 @@ export default function ArticlePage() {
                   marginBottom: "var(--lp-space-lg)",
                 }}
               >
-                تختار باقتك وتدفع مباشرة، والمجموعة تبدأ عادةً خلال أسبوع أو أسبوعين. والتدريب الفردي تقدر تشترك فيه مباشرة، أو تبدأ بلقاء مبدئي رسومه 53 ريال تُخصم من أول شهر.
+                تختار باقتك وتدفع مباشرة، والمجموعة تبدأ عند اكتمالها، بلا تاريخ بدء ثابت. والتدريب الفردي تقدر تشترك فيه مباشرة، أو تبدأ بلقاء مبدئي رسومه 53 ريال تُخصم من أول شهر.
               </p>
               {/* Plain <a>: the prerendered page must work before hydration. */}
               <PrimaryCTA href={`/prices?src=article_${encodeURIComponent(article.slug)}`} data-cta="article_book">

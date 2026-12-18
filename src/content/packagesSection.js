@@ -17,8 +17,8 @@ export const COPY = {
   policyHref: "/subscription-policy",
   /* Ali 2026-12-17 (FLUENTIA-RIYADH-AND-ARABIC-FACTS): two plain facts shown under the renew line on / and /prices. */
   arabicLine: "المدرب يشرح لك بالعربي وقت ما تحتاج، وجلسات الممارسة مع المرشد الأكاديمي بالإنجليزي بس.",
-  riyadhLine: "أكاديمية سعودية أونلاين، نخدم الموظفين في الرياض وكل مناطق المملكة.",
-  groupStart: "المجموعة تبدأ عادةً خلال أسبوع أو أسبوعين",
+  riyadhLine: "أكاديمية سعودية أونلاين، نخدم الرياض وكل المملكة.",
+  groupStart: "المجموعة تبدأ عند اكتمالها، بلا تاريخ بدء ثابت",
   privateAvail: "ننسّق مواعيدك حسب وقتك بعد الاشتراك",
   liveDur: "الحصص المباشرة: 60 دقيقة على الأقل",
   practiceDur: "جلسات الممارسة: 30 دقيقة على الأقل",
