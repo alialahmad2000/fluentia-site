@@ -33,7 +33,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { ARTICLES } from "../src/content/articles.js";
-import { PRERENDER_ROUTES, articleSeo, journalSeo, resolveSeo, workPageSeo } from "../src/content/seo.js";
+import { PRERENDER_ROUTES, SITE, articleSeo, journalSeo, resolveSeo, workPageSeo } from "../src/content/seo.js";
 import { JOURNAL } from "../src/content/journal/index.js";
 import { WORK_PAGES } from "../src/content/workEnglish.js";
 import { assertRouterClassified, cloudflareRedirectsFile } from "./cloudflare-routing.mjs";
@@ -375,6 +375,24 @@ async function withBody(html, path) {
     .replace(ROOT_EMPTY, `<div id="root" data-prerendered="${attrPath}">${body}</div>`);
 }
 
+/** Brand sitelinks run (2026-12-19): every indexable inner page carries a BreadcrumbList
+ *  (الرئيسية › page) unless the page already renders its own. Name = the title without the brand suffix. */
+function withBreadcrumb(html, seo) {
+  if (seo.path === "/" || seo.noindex || /BreadcrumbList/.test(html)) return html;
+  const en = seo.lang === "en";
+  const name = seo.title.replace(/\s+\|\s+(?:أكاديمية طلاقة|Fluentia Academy \(أكاديمية طلاقة\))\s*$/, "").trim();
+  const crumbs = [{ name: en ? "Home" : "الرئيسية", item: `${SITE}/` }];
+  if (seo.path.startsWith("/journal/")) crumbs.push({ name: "مجلة طلاقة", item: `${SITE}/journal` });
+  crumbs.push({ name, item: seo.url });
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((c, n) => ({ "@type": "ListItem", position: n + 1, name: c.name, item: c.item })),
+  };
+  const json = JSON.stringify(ld).replace(/</g, "\\u003c");
+  return html.replace("</head>", `    <script type="application/ld+json">${json}</script>\n  </head>`);
+}
+
 const targets = [
   ...PRERENDER_ROUTES.map((path) => resolveSeo(path)),
   ...ARTICLES.map((article) => articleSeo(article)),
@@ -387,6 +405,7 @@ for (const seo of targets) {
   const file = outFile(seo.path);
   await mkdir(dirname(file), { recursive: true });
   let page = deferMain(chunkHead(await withBody(inject(template, seo), seo.path), seo.path), seo.path);
+  page = withBreadcrumb(page, seo);
   // Routes on the light design get the light page's background as the browser chrome colour (= --bg-page in src/pages/preview-light/tokens.css).
   if (LIGHT_THEME_ROUTES.has(seo.path)) page = page.replace(/<meta name="theme-color" content="[^"]*"\s*\/?>/, `<meta name="theme-color" content="${LIGHT_THEME_COLOR}" />`);
   await writeFile(file, page, "utf8");

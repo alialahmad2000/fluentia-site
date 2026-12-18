@@ -2,7 +2,7 @@
 slug: ielts
 order: 10
 section: intent
-title: دليل اختبار IELTS في السعودية: الرسوم والأنواع والدرجات
+title: دليل IELTS في السعودية: الرسوم والأنواع والدرجات
 description: دليل اختبار IELTS في السعودية: المهارات الأربع، والفرق بين Academic وGeneral Training، وكيف تُحسب الدرجة، والرسوم، والدرجات المطلوبة للابتعاث والجامعات والتمريض.
 h1: دليل اختبار IELTS: الرسوم وAcademic أم General والدرجات المطلوبة في السعودية
 crumb: دليل IELTS

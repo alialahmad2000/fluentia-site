@@ -27,7 +27,7 @@ const REQ = {
   Person: ["name"],
 };
 const ORG = ["name", "url", "logo", "sameAs"];
-const SAMEAS_OK = /^https:\/\/(www\.)?(tiktok\.com\/@fluentia_|instagram\.com\/fluentia__|linkedin\.com\/company\/fluentiaacademy|trustpilot\.com\/review\/fluentia\.academy)\/?$/;
+const SAMEAS_OK = /^https:\/\/(www\.)?(tiktok\.com\/@fluentia_|instagram\.com\/fluentia__|linkedin\.com\/company\/fluentiaacademy|trustpilot\.com\/review\/fluentia\.academy|youtube\.com\/@fluentia_sa)\/?$/;
 const FORBID = /"@type":"(AggregateRating|Review|Rating)"|"(aggregateRating|ratingValue|reviewRating|reviewBody)"/;
 
 let blocksN = 0, pagesN = 0;
@@ -65,7 +65,11 @@ for (const abs of walk(DIST)) {
   const faqs = nodes.filter((n) => types(n).includes("FAQPage")).length;
   if (faqs > 1) bad(file, `${faqs} FAQPage blocks (expected at most 1)`);
   if (!has("EducationalOrganization") && !has("Organization")) bad(file, "no Organization/EducationalOrganization block");
-  if (!has("WebSite")) bad(file, "no WebSite block");
+  // Brand sitelinks 2026-12-19: exactly one WebSite block, on the homepage only; never a Person node.
+  const sites = nodes.filter((n) => types(n).includes("WebSite")).length;
+  if (file === "index.html" ? sites !== 1 : sites > 0) bad(file, `${sites} WebSite block(s) (expected ${file === "index.html" ? "exactly 1" : "0 — homepage only"})`);
+  if (has("Person")) bad(file, "Person node (no personal identity in structured data)");
+  if (/"founder"\s*:/.test(raw.join(""))) bad(file, "founder property in JSON-LD");
   const isGuide = /^(guide\/.+|en\/about)\.html$/.test(file);
   if (isGuide && file !== "guide/index.html") {
     if (!has("Article")) bad(file, "guide page without Article");

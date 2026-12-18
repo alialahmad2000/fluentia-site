@@ -54,7 +54,7 @@ export default function LegalLayout({ children, updated, src = 'legal' }) {
           )}
           <span>© 2026 أكاديمية طلاقة</span>
         </div>
-        <LegalFooter style={{ marginTop: '1.5rem', color: '#94a3b8' }} />
+        <LegalFooter siteLinks style={{ marginTop: '1.5rem', color: '#94a3b8' }} />
       </main>
     </div>
   );

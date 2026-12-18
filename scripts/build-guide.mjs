@@ -31,6 +31,7 @@ import { fileURLToPath } from "node:url";
 import { JOURNAL, JOURNAL_MANIFESTO, journalPath } from "../src/content/journal/index.js";
 import { LEGAL, LEGAL_LINE_AR, LEGAL_LINE_EN, LEGAL_LINKS } from "../src/content/legal.js";
 import { brandTitle } from "../src/content/seo.js";
+import { SITE_FOOTER_LINKS, STUDENT_LOGIN } from "../src/content/siteNav.js";
 import { PRICES, fmt } from "../src/content/prices.js";
 import { QUOTABLE, QUOTABLE_TITLE } from "../src/content/quotableFacts.js";
 import { PAYMENT_MARKS } from "../src/content/paymentMarks.js";
@@ -362,7 +363,8 @@ function renderBlocks(bl, toc, lang, slug) {
 
 // war plan §3.7: guide pages end «| طلاقة»; the press kit and the site pages (/prices, /business, /ai) keep
 // the full «| أكاديمية طلاقة Fluentia Academy».
-const titleBrand = (page) => (page.titleExact ? "exact" : page.kind === "guide" ? "short" : "full");
+// 2026-12-19 brand sitelinks: every Arabic page ends « | أكاديمية طلاقة»; titleExact pages are normalised too.
+const titleBrand = (page) => (page.kind === "guide" ? "short" : "full");
 
 const dateText = (iso, lang) => {
   const [y, m, d] = iso.split("-").map(Number);
@@ -441,8 +443,7 @@ function jsonLd(page, faq, howto, pages) {
     { name: page.crumb, item: page.url },
   ];
   const out = [
-    ORG_LD,
-    WEBSITE_LD,
+    ORG_LD, // WebSite lives on the homepage only (2026-12-19); pages point at it by @id
     page.kind === "press" || page.kind === "page"
       ? {
           "@context": "https://schema.org",
@@ -455,7 +456,7 @@ function jsonLd(page, faq, howto, pages) {
           inLanguage: page.lang === "en" ? "en" : "ar",
           datePublished: page.datePublished,
           dateModified: page.dateModified,
-          isPartOf: { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "أكاديمية طلاقة" },
+          isPartOf: { "@id": `${SITE}/#website` },
           about: { "@id": ORG_ID },
           publisher: { "@id": ORG_ID },
           primaryImageOfPage: { "@type": "ImageObject", url: `${SITE}/brand/press/fluentia-app-icon-512.png`, width: 512, height: 512 },
@@ -475,7 +476,7 @@ function jsonLd(page, faq, howto, pages) {
       publisher: { "@id": ORG_ID },
       mainEntityOfPage: page.url,
       image: OG_GUIDE,
-      isPartOf: { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "أكاديمية طلاقة" },
+      isPartOf: { "@id": `${SITE}/#website` },
       about: { "@id": ORG_ID },
     },
     {
@@ -655,7 +656,7 @@ ${alternates.join("\n")}
 <link rel="icon" type="image/png" sizes="192x192" href="/brand/app-tile-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/brand/app-tile-180.png">
 <meta property="og:type" content="${page.kind === "page" ? "website" : "article"}">
-<meta property="og:site_name" content="أكاديمية طلاقة — Fluentia Academy">
+<meta property="og:site_name" content="أكاديمية طلاقة">
 <meta property="og:locale" content="${en ? "en_US" : "ar_SA"}">
 <meta property="og:url" content="${page.url}">
 <meta property="og:title" content="${esc(page.h1)}">
@@ -700,6 +701,10 @@ ${bodyHtml}
   ${page.slug === "index" ? ctaBox(page) : relatedList(page, bySlug)}
 </main>
 <footer class="foot wrap">
+  ${en ? "" : `<nav class="foot-col" aria-label="صفحات أكاديمية طلاقة">
+    <p class="foot-h"><a href="/">أكاديمية طلاقة</a></p>
+    <ul>${SITE_FOOTER_LINKS.map((l) => `<li><a href="${l.href}">${esc(l.label)}</a></li>`).join("")}<li><a href="${STUDENT_LOGIN.href}">${esc(STUDENT_LOGIN.label)}</a></li></ul>
+  </nav>`}
   <div class="foot-col">
     <p class="foot-brand">أكاديمية طلاقة · Fluentia Academy</p>
     <p class="foot-note">${en ? esc(DISAMBIGUATION_EN) : esc(DISAMBIGUATION_AR)}</p>
@@ -789,6 +794,15 @@ if (!existsSync(DIST)) fail("dist/ does not exist — run vite build first");
   if (JSON.stringify(JSON.parse(m[1])) !== JSON.stringify(ORG_LD)) {
     fail("index.html's Organization JSON-LD differs from scripts/guide/org.mjs — paste `node -e \"import('./scripts/guide/org.mjs').then(m=>console.log(JSON.stringify(m.ORG_LD,null,2)))\"` into index.html");
   }
+}
+
+// …and its homepage-only WebSite block must equal WEBSITE_LD (brand sitelinks 2026-12-19).
+{
+  const indexHtml = await readFile(join(ROOT, "index.html"), "utf8");
+  const m = indexHtml.match(/<!-- JSON-LD: WebSite[^>]*-->\s*<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  if (!m) fail("index.html lost its «JSON-LD: WebSite» block");
+  if (JSON.stringify(JSON.parse(m[1])) !== JSON.stringify(WEBSITE_LD)) fail("index.html's WebSite JSON-LD differs from scripts/guide/org.mjs WEBSITE_LD");
+  if (indexHtml.indexOf(m[0]) < indexHtml.indexOf("<!-- HOME_JSONLD:START")) fail("index.html's WebSite block must sit inside HOME_JSONLD (homepage only)");
 }
 
 // …and index.html must carry NO Person node and no founder property (Ali 2026-12-18: his identity is never linked to the academy in structured data).

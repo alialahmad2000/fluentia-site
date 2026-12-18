@@ -1,5 +1,6 @@
 import { LEGAL, LEGAL_LINE_AR, LEGAL_LINE_EN, LEGAL_LINKS } from "../content/legal";
 import { PAYMENT_MARKS } from "../content/paymentMarks";
+import { SITE_FOOTER_LINKS } from "../content/siteNav";
 
 /**
  * The legal block every public page ends with (Moyasar activation + Ministry of
@@ -70,10 +71,25 @@ export function PaymentBadges({ en = false, showLabel = true, className = "", st
 }
 
 /** The whole block, centred. `en` switches the copy for English pages. */
-export default function LegalFooter({ en = false, className = "", style }) {
+/** The site's main pages as plain links (brand sitelinks 2026-12-19). Same look as LegalLinks. */
+export function SiteLinks({ className = "", style }) {
+  return (
+    <nav aria-label="صفحات أكاديمية طلاقة" className={className} style={style}>
+      <ul className="lf-links">
+        {SITE_FOOTER_LINKS.map((l) => (
+          <li key={l.href}><a href={l.href}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+/** `siteLinks` — also list the main pages (about/legal pages, level test). Off by default: checkout keeps its footer. */
+export default function LegalFooter({ en = false, className = "", style, siteLinks = false }) {
   return (
     <div className={`lf-block ${className}`} style={style} dir={en ? "ltr" : "rtl"}>
       <LegalStyles />
+      {siteLinks && !en ? <SiteLinks /> : null}
       <LegalLinks en={en} />
       <PaymentBadges en={en} />
       <LegalLine en={en} />

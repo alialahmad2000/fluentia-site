@@ -2,7 +2,7 @@
 slug: fluentia-vs-wall-street-english
 order: 43
 section: decision
-title: طلاقة أم Wall Street English؟ مقارنة لتعلم الإنجليزي
+title: طلاقة أم Wall Street English؟ مقارنة شاملة
 description: مقارنة بين أكاديمية طلاقة وWall Street English في السعودية: المراكز والحصص أونلاين وحجم الصف ومدة الدورات والأسعار المنشورة، مع المصادر وتاريخ المراجعة.
 h1: أكاديمية طلاقة أم Wall Street English؟ مقارنة لتعلّم الإنجليزي في السعودية
 crumb: طلاقة مقابل Wall Street English

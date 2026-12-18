@@ -193,7 +193,7 @@ export default function LevelTestV2() {
         <a href="/">الصفحة الرئيسية</a>
         <span> · </span>
         <a href="/privacy">الخصوصية</a>
-        <LegalFooter style={{ width: '100%', flexBasis: '100%', marginTop: 18 }} />
+        <LegalFooter siteLinks style={{ width: '100%', flexBasis: '100%', marginTop: 18 }} />
       </footer>
     </div>
   );

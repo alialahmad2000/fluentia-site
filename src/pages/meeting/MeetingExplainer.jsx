@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Seo from '../../components/Seo';
-import { LegalLine, LegalLinks, LegalStyles } from '../../components/LegalFooter';
+import { LegalLine, LegalLinks, LegalStyles, SiteLinks } from '../../components/LegalFooter';
 import { MARK_BOX, MARK_PATHS } from '../../lib/brandMark';
 import {
   MEETING_FEE_SAR, MEETING_HOST, MEETING_MINUTES, MEETING_STEPS, MEETING_FAQ, meetingFaqLd,
@@ -116,6 +116,7 @@ export default function MeetingExplainer() {
 
       <footer className="ja-foot">
         <div className="ja-wrap">
+          <SiteLinks />
           <LegalLinks />
           <LegalLine />
         </div>

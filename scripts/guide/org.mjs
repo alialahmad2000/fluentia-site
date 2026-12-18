@@ -26,21 +26,25 @@ export const SAME_AS = [
   ...PROFILES.map((p) => p.url),
   "https://www.linkedin.com/company/fluentiaacademy",
   "https://www.trustpilot.com/review/fluentia.academy",
+  "https://www.youtube.com/@fluentia_sa", // verified 2026-12-19: channel «Fluentia Academy || أكاديمية طلاقة»
 ];
-/** Same WebSite node as index.html's; guide pages embed it too so every page defines the #website they point at. */
+/** The ONE WebSite node (Google's site-name source). Brand sitelinks run 2026-12-19: it lives on the
+ *  homepage only (index.html, inside HOME_JSONLD); every other page points at it by @id. */
 export const WEBSITE_LD = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${SITE}/#website`,
-  url: SITE,
   name: "أكاديمية طلاقة",
-  alternateName: ["Fluentia Academy", "Fluentia"],
-  description: "أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين.",
+  alternateName: ["Fluentia Academy", "Fluentia", "طلاقة"],
+  url: `${SITE}/`,
   publisher: { "@id": ORG_ID },
   inLanguage: "ar-SA",
 };
 export const DISAMBIGUATION_AR =
   "أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين، موقعها fluentia.academy — ليست مرتبطة بأي جهة أخرى تحمل اسم Fluentia، مثل fluentia.us أو fluentiaacademy.com (نيو دلهي، الهند) أو fluentlyacadmic.com أو fluentia-academy.com.";
+/** Schema-only disambiguation (brand sitelinks run 2026-12-19). DISAMBIGUATION_AR above stays the visible footer note. */
+export const ORG_DISAMBIGUATION_AR =
+  "أكاديمية سعودية أونلاين لتعليم الإنجليزي للكبار والموظفين، موقعها الرسمي fluentia.academy، وليست مرتبطة بأي معهد آخر يحمل اسماً مشابهاً.";
 export const DISAMBIGUATION_EN =
   "A Saudi online English academy for adults at fluentia.academy. Not affiliated with any other organisation named Fluentia, such as fluentia.us, fluentiaacademy.com (New Delhi, India), fluentlyacadmic.com or fluentia-academy.com.";
 
@@ -50,13 +54,13 @@ export const ORG_LD = {
   "@id": ORG_ID,
   name: "أكاديمية طلاقة",
   legalName: "معهد الطلاقة والمعرفة",
-  alternateName: ["أكاديمية طلاقة", "طلاقة", "Fluentia", "Fluentia Academy", "أكاديمية طلاقة للغة الإنجليزية", "Fluentia Academy Saudi"],
+  alternateName: ["Fluentia Academy", "Fluentia"],
   url: `${SITE}/`,
   logo: { "@type": "ImageObject", url: `${SITE}/logo.png`, width: 512, height: 512 },
   image: `${SITE}/og/home-v3.png`,
   description:
     `أكاديمية طلاقة (Fluentia Academy): أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين — حصص مباشرة في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، متابعة يومية، ومنصّة تعلّم من Pre-A1 إلى C1. باقات الحصص المباشرة من ${PRICES.asas} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً، والاشتراك بالدفع مباشرة.`,
-  disambiguatingDescription: DISAMBIGUATION_AR,
+  disambiguatingDescription: ORG_DISAMBIGUATION_AR,
   email: EMAIL,
   telephone: `+${WA_NUMBER}`,
   foundingDate: "2021",
@@ -65,22 +69,12 @@ export const ORG_LD = {
     propertyID: "السجل التجاري (الرقم الوطني الموحد)",
     value: "7052299927",
   },
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "مبنى 3649، شارع عيسى ابن مهنا، حي المبعوث",
-    addressLocality: "المدينة المنورة",
-    postalCode: "42362",
-    addressCountry: "SA",
-  },
+  // Brand sitelinks run 2026-12-19: no street address in structured data (country only).
+  address: { "@type": "PostalAddress", addressCountry: "SA" },
   // Ali 2026-12-17: Riyadh first (main market; classes are online, no Riyadh branch — the legal address stays Madinah).
   areaServed: [
     { "@type": "City", name: "Riyadh", containedInPlace: { "@type": "Country", name: "Saudi Arabia" } },
     { "@type": "Country", name: "Saudi Arabia" },
-    { "@type": "Country", name: "United Arab Emirates" },
-    { "@type": "Country", name: "Kuwait" },
-    { "@type": "Country", name: "Qatar" },
-    { "@type": "Country", name: "Bahrain" },
-    { "@type": "Country", name: "Oman" },
   ],
   knowsLanguage: ["ar", "en"],
   // Phase 3 B (war plan §3.9): the homepage hero line, and the topics the academy teaches (FACTS §00).

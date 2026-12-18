@@ -9,6 +9,7 @@ import { CTA_LABEL } from "./copy";
 import { useCta } from "../v1/ctaContext";
 import { bookingHref } from "../../lib/booking";
 import MENU_CSS from "./menu.css?inline";
+import { SITE_NAV } from "../../content/siteNav";
 
 import { toPortal } from "../../lib/portal";
 import { PAY_LABEL, PRICING_HASH, PRICING_HOME_HREF, onPricingClick, scrollToPricing, usePayFirst } from "../../lib/payFirst";
@@ -37,15 +38,12 @@ import { PAY_LABEL, PRICING_HASH, PRICING_HOME_HREF, onPricingClick, scrollToPri
  * secondary link after a hairline. `route` = a real page (never scroll-hijacked);
  * `page` = where an anchor goes when we are not on the homepage.
  */
-export const MENU = [
-  { href: "#fx-platform", label: "المنصّة" },
-  { href: "#fx-pricing", label: "الباقات" },
-  { href: "#fx-stories", label: "قصص طلابنا", page: "/stories" },
-  { href: "/journal", label: "المجلة", route: true, page: "/journal" },
-];
+// Brand sitelinks run (2026-12-19): the main pages as real links (src/content/siteNav.js), not #anchors —
+// Google builds sitelinks from what the site links as most important. «اشترك الحين» still goes to the packages.
+export const MENU = SITE_NAV.map((l) => ({ ...l, route: true, page: l.href }));
 
 /** Phone menu — the same four. */
-const GROUPS = [{ label: "تصفّح طلاقة", items: MENU }];
+const GROUPS = [{ label: "تصفّح أكاديمية طلاقة", items: MENU }];
 
 /** /join (paid traffic): on-page sections only — no link that leaves the form. */
 const CAMPAIGN_MENU = [

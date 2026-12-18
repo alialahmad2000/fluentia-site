@@ -10,7 +10,7 @@
          Every tag carries data-rh so react-helmet-async ADOPTS it on hydration
          (see <Seo>) instead of appending a duplicate. Social crawlers (WhatsApp,
          X, Telegram) never run JS, so these static tags are what they read. -->
-    <title>دورة طلاقة: إنجليزي أونلاين للكبار | أكاديمية طلاقة</title>
+    <title>أكاديمية طلاقة | تعلم الإنجليزي أونلاين للكبار والموظفين</title>
     <meta data-rh="true" name="description" content="تعلم الإنجليزي أونلاين للكبار مع مدربين ومدربات سعوديين. قروبات حتى 7 طلاب أو تدريب فردي، ومنصة للتمرّن بين الحصص. من 780 ريال شهرياً." />
     <link data-rh="true" rel="canonical" href="https://fluentia.academy/" />
     <meta data-rh="true" property="og:type" content="website" />
@@ -31,7 +31,7 @@
     <meta name="geo.placename" content="Saudi Arabia" />
 
     <!-- Open Graph — invariant tags only (og:type/url/title/description live in SOCIAL_META above) -->
-    <meta property="og:site_name" content="أكاديمية طلاقة — Fluentia Academy" />
+    <meta property="og:site_name" content="أكاديمية طلاقة" />
     <meta property="og:locale" content="ar_SA" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:image" content="https://fluentia.academy/og/home-v3.png" />
@@ -356,12 +356,8 @@
       "name": "أكاديمية طلاقة",
       "legalName": "معهد الطلاقة والمعرفة",
       "alternateName": [
-        "أكاديمية طلاقة",
-        "طلاقة",
-        "Fluentia",
         "Fluentia Academy",
-        "أكاديمية طلاقة للغة الإنجليزية",
-        "Fluentia Academy Saudi"
+        "Fluentia"
       ],
       "url": "https://fluentia.academy/",
       "logo": {
@@ -372,7 +368,7 @@
       },
       "image": "https://fluentia.academy/og/home-v3.png",
       "description": "أكاديمية طلاقة (Fluentia Academy): أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين — حصص مباشرة في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، متابعة يومية، ومنصّة تعلّم من Pre-A1 إلى C1. باقات الحصص المباشرة من 780 إلى 3,100 ريال شهرياً، والاشتراك بالدفع مباشرة.",
-      "disambiguatingDescription": "أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين، موقعها fluentia.academy — ليست مرتبطة بأي جهة أخرى تحمل اسم Fluentia، مثل fluentia.us أو fluentiaacademy.com (نيو دلهي، الهند) أو fluentlyacadmic.com أو fluentia-academy.com.",
+      "disambiguatingDescription": "أكاديمية سعودية أونلاين لتعليم الإنجليزي للكبار والموظفين، موقعها الرسمي fluentia.academy، وليست مرتبطة بأي معهد آخر يحمل اسماً مشابهاً.",
       "email": "hi@fluentia.academy",
       "telephone": "+966558669974",
       "foundingDate": "2021",
@@ -383,9 +379,6 @@
       },
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "مبنى 3649، شارع عيسى ابن مهنا، حي المبعوث",
-        "addressLocality": "المدينة المنورة",
-        "postalCode": "42362",
         "addressCountry": "SA"
       },
       "areaServed": [
@@ -400,26 +393,6 @@
         {
           "@type": "Country",
           "name": "Saudi Arabia"
-        },
-        {
-          "@type": "Country",
-          "name": "United Arab Emirates"
-        },
-        {
-          "@type": "Country",
-          "name": "Kuwait"
-        },
-        {
-          "@type": "Country",
-          "name": "Qatar"
-        },
-        {
-          "@type": "Country",
-          "name": "Bahrain"
-        },
-        {
-          "@type": "Country",
-          "name": "Oman"
         }
       ],
       "knowsLanguage": [
@@ -441,7 +414,8 @@
         "https://www.tiktok.com/@fluentia_",
         "https://www.instagram.com/fluentia__",
         "https://www.linkedin.com/company/fluentiaacademy",
-        "https://www.trustpilot.com/review/fluentia.academy"
+        "https://www.trustpilot.com/review/fluentia.academy",
+        "https://www.youtube.com/@fluentia_sa"
       ],
       "contactPoint": {
         "@type": "ContactPoint",
@@ -458,25 +432,30 @@
     }
     </script>
 
-    <!-- JSON-LD: WebSite -->
+
+    <!-- HOME_JSONLD:START — homepage-only structured data (Courses, Service, FAQPage,
+         BreadcrumbList). scripts/prerender-meta.mjs removes this whole block from
+         every other route's HTML: an FAQPage on /privacy describes questions that
+         page does not show. Organization above stays site-wide; WebSite is homepage-only (brand sitelinks 2026-12-19). -->
+    <!-- JSON-LD: WebSite — Google's site name. Homepage ONLY (scripts/guide/org.mjs WEBSITE_LD; build-guide.mjs checks they match). -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
       "@id": "https://fluentia.academy/#website",
-      "url": "https://fluentia.academy",
       "name": "أكاديمية طلاقة",
-      "alternateName": ["Fluentia Academy", "Fluentia"],
-      "description": "أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين.",
-      "publisher": { "@id": "https://fluentia.academy/#organization" },
+      "alternateName": [
+        "Fluentia Academy",
+        "Fluentia",
+        "طلاقة"
+      ],
+      "url": "https://fluentia.academy/",
+      "publisher": {
+        "@id": "https://fluentia.academy/#organization"
+      },
       "inLanguage": "ar-SA"
     }
     </script>
-
-    <!-- HOME_JSONLD:START — homepage-only structured data (Courses, Service, FAQPage,
-         BreadcrumbList). scripts/prerender-meta.mjs removes this whole block from
-         every other route's HTML: an FAQPage on /privacy describes questions that
-         page does not show. Organization + WebSite above stay site-wide. -->
     <!-- JSON-LD: Course — one per package on sale, generated from scripts/guide/org.mjs coursesLd()
          (prices read from src/pages/landing-v2/content.js). build-guide.mjs fails the build if they drift. -->
     <script type="application/ld+json">

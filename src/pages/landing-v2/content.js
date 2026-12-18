@@ -3,6 +3,7 @@
  * Ali edits this file when iterating on copy without touching component logic.
  */
 import { LEGAL } from "../../content/legal.js";
+import { SITE_FOOTER_LINKS } from "../../content/siteNav.js";
 import { PRICES, fmt } from "../../content/prices.js";
 
 
@@ -505,18 +506,14 @@ export const FOOTER = {
     { label: "TikTok", href: "https://www.tiktok.com/@fluentia_" },
     { label: "Instagram", href: "https://www.instagram.com/fluentia__" },
   ],
+  // Brand sitelinks run (2026-12-19): the main pages first, as real links (src/content/siteNav.js), then the rest.
   links: [
-    { label: "المنهج", href: "/#fx-platform" },
-    { label: "الباقات", href: "/#fx-pricing" },
+    ...SITE_FOOTER_LINKS,
+    { label: "دخول الطلاب", href: "https://app.fluentia.academy" },
     { label: "مقالات", href: "/articles" },
-    { label: "مجلة طلاقة", href: "/journal" },
-    { label: "أسئلة صريحة", href: "/#fx-faq" },
     { label: "دليل طلاقة", href: "/guide/" },
     { label: "الإنجليزي للعمل", href: "/work-english" },
-    { label: "دخول الطلاب", href: "https://app.fluentia.academy" },
     { label: "برنامج الشركاء", href: "/partners" },
-    { label: "الأسعار", href: "/prices" },
-    { label: "للشركات", href: "/business" },
     { label: "للإعلام", href: "/press" },
     { label: "معلومات للذكاء الاصطناعي والصحافة", href: "/ai" },
   ],

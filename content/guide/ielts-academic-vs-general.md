@@ -2,7 +2,7 @@
 slug: ielts-academic-vs-general
 order: 49
 section: learn
-title: IELTS Academic أم General Training؟ الفرق حسب الهدف
+title: IELTS Academic أم General؟ الفرق حسب هدفك
 description: الفرق بين IELTS Academic وGeneral Training: الاستماع والمحادثة واحدة والقراءة والكتابة تختلف، وأي نوع يُطلب للابتعاث والماجستير والتمريض بالخارج والهجرة.
 h1: IELTS Academic أم General Training: أي نوع يُطلب للابتعاث والعمل والهجرة؟
 crumb: IELTS Academic أم General

@@ -48,7 +48,7 @@ const CAREERS_ALTERNATES = [
  * Titles are written as the TOPIC only; brandTitle() strips any older brand tail
  * («| أكاديمية طلاقة», «| دليل طلاقة», «— Fluentia Academy», …) and appends the suffix once.
  */
-export const BRAND_TITLE_SUFFIX = "أكاديمية طلاقة Fluentia Academy";
+export const BRAND_TITLE_SUFFIX = "أكاديمية طلاقة"; // brand sitelinks run 2026-12-19: ONE Arabic brand, « | أكاديمية طلاقة» on every Arabic page
 export const BRAND_TITLE_SUFFIX_EN = "Fluentia Academy (أكاديمية طلاقة)";
 const BRAND_TAIL = /^(?:.*(?:طلاقة|Fluentia).*)$/i;
 
@@ -57,13 +57,12 @@ const BRAND_TAIL = /^(?:.*(?:طلاقة|Fluentia).*)$/i;
  * «| طلاقة» (brand = "short"); the full bilingual suffix stays on /, /about, /prices, /ai, /press and
  * every other site page. Short mode also strips a full suffix, so it is idempotent.
  */
-export const BRAND_TITLE_SHORT = "طلاقة";
+export const BRAND_TITLE_SHORT = "أكاديمية طلاقة"; // 2026-12-19: «| طلاقة» retired — short mode now ends with the same brand
 
 export function brandTitle(title, lang = "ar", brand = "full") {
-  if (brand === "exact") return title.trim(); // the title was written in full (Phase 5a): no suffix logic
-  const short = brand === "short" && lang !== "en";
-  const suffix = short ? BRAND_TITLE_SHORT : lang === "en" ? BRAND_TITLE_SUFFIX_EN : BRAND_TITLE_SUFFIX;
-  if (!short && (title.includes(BRAND_TITLE_SUFFIX) || title.includes(BRAND_TITLE_SUFFIX_EN))) return title;
+  if (brand === "exact") return title.trim(); // only "/" (brand first): no suffix logic
+  const suffix = lang === "en" ? BRAND_TITLE_SUFFIX_EN : BRAND_TITLE_SUFFIX;
+  if (lang === "en" && title.includes(BRAND_TITLE_SUFFIX_EN)) return title;
   let core = title.trim();
   for (;;) {
     const m = core.match(/^(.*\S)\s+(?:\||—|-|–)\s+([^|—–]+)$/);
@@ -76,7 +75,7 @@ export function brandTitle(title, lang = "ar", brand = "full") {
 export const PAGE_SEO = {
   "/": {
     brand: "exact",
-    title: "دورة طلاقة: إنجليزي أونلاين للكبار | أكاديمية طلاقة",
+    title: "أكاديمية طلاقة | تعلم الإنجليزي أونلاين للكبار والموظفين",
     description:
       `تعلم الإنجليزي أونلاين للكبار مع مدربين ومدربات سعوديين. قروبات حتى 7 طلاب أو تدريب فردي، ومنصة للتمرّن بين الحصص. من ${PRICES.asas} ريال شهرياً.`,
     ogTitle: "أكاديمية طلاقة | إنجليزي للكبار في السعودية",
@@ -180,7 +179,7 @@ export const PAGE_SEO = {
     ogDescription: `القروب يبدأ أول ما يكتمل، حصص بعد الساعة 8 مساءً، وأساس ${PRICES.asas} وتميّز ${fmt(PRICES.tamayuz)} ريال شهرياً.`,
   },
   "/executive": {
-    title: "الإنجليزية لبيئة العمل للتنفيذيين: برنامج 30 يوماً",
+    title: "الإنجليزية لبيئة العمل للتنفيذيين: 30 يوماً",
     description:
       "برنامج فردي مدته 30 يوماً بجلسة خاصة كل يوم ومرشد أكاديمي ومنهج مخصص من تشخيص مستواك: اجتماعات وإيميلات وعروض وتفاوض بالإنجليزية. الرسوم عند الطلب، وللشركات عرض حسب عدد الموظفين بفاتورة باسم الشركة.",
     ogDescription: "30 يوماً، جلسة خاصة كل يوم، ومنهج لمجال عملك. وللشركات عرض حسب عدد الموظفين.",
@@ -240,8 +239,7 @@ export const PAGE_SEO = {
   // The 1:1 programmes (التدريب الفردي + المكثّف). Indexable, in the sitemap;
   // paid ads point here too.
   "/private": {
-    brand: "exact",
-    title: "تدريب إنجليزي فردي أونلاين مع مدرب سعودي | طلاقة",
+    title: "تدريب إنجليزي فردي أونلاين مع مدرب سعودي | أكاديمية طلاقة",
     description:
       `تدريب إنجليزي فردي أونلاين بـ${fmt(PRICES.fardi)} ريال شهرياً، والمكثّف بـ${fmt(PRICES.fardi_intensive)}: مدربون ومدربات سعوديون يشرحون بالعربي، ومرشد أكاديمي ومنهج لمجالك.`,
     ogTitle: "التدريب الفردي | برنامج إنجليزي مبني عليك",
