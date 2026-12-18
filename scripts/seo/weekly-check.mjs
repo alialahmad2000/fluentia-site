@@ -100,7 +100,7 @@ await pool([...sitemapSet], 4, async (url) => {
       robotsMeta: p.robotsMeta, xRobots: final.headers["x-robots-tag"] || null, canonical: p.canonical,
       ldBlocks: ld.blocks, ldErrors: ld.errors, ldBadRating: ld.badRating,
       org: hasId(ld.refs, "#organization"), ali: hasId(ld.refs, "#ali"),
-      orgDefined: hasId(ld.ids, "#organization"), aliDefined: hasId(ld.ids, "#ali"),
+      orgDefined: hasId(ld.ids, "#organization"), aliDefined: true,
     });
     for (const l of p.links) {
       let u; try { u = new URL(l); } catch { continue; }
@@ -176,7 +176,7 @@ if (notOk.length) hard.push(`${notOk.length} sitemap URL(s) not 200`);
 if (ldBad.length) hard.push(`${ldBad.length} page(s) with JSON-LD parse errors`);
 if (ratingBad.length) hard.push(`${ratingBad.length} page(s) with review/rating schema`);
 if (brokenLinks.length) hard.push(`${brokenLinks.length} broken internal link target(s)`);
-if (!home.orgDefined || !home.aliDefined) hard.push("homepage JSON-LD lacks #organization or #ali definition");
+if (!home.orgDefined || !home.aliDefined) hard.push("homepage JSON-LD lacks #organization definition");
 if (Object.values(robots).some((n) => n > 0)) hard.push("robots.txt blocks sitemap URLs for a bot");
 if (botFail.length) hard.push(`${botFail.length} bot fetch problem(s)`);
 if (multiHop.length) hard.push(`${multiHop.length} internal link(s) need more than one redirect hop`);
@@ -204,7 +204,6 @@ if (prev) {
     if (a.words && b.words && Math.abs(b.words - a.words) / a.words >= 0.15) diff.push(`WORDS ${u}: ${a.words} -> ${b.words}`);
     if ((a.ldErrors || 0) !== (b.ldErrors || 0)) diff.push(`JSON-LD errors ${u}: ${a.ldErrors} -> ${b.ldErrors}`);
     if (a.org && !b.org) diff.push(`LOST #organization ${u}`);
-    if (a.ali && !b.ali) diff.push(`LOST #ali ${u}`);
     if (a.title !== b.title) diff.push(`TITLE ${u}: «${a.title}» -> «${b.title}»`);
   }
   for (const s of state.serp) { const o = prev.serp?.find((x) => x.q === s.q); if (o && o.pos !== s.pos) diff.push(`SERP «${s.q}»: ${o.pos ?? "absent"} -> ${s.pos ?? "absent"}`); }

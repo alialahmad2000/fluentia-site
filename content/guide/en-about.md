@@ -24,16 +24,15 @@ Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy
 | Website | fluentia.academy |
 | Student platform | app.fluentia.academy |
 | Country | Saudi Arabia |
-| Founder | Dr. Ali Alahmad |
 | Delivery | 100% online, live classes on Google Meet |
 | Group size | maximum 7 students, all at the same level |
 | One-to-one | available in three packages |
 | Prices | live-class packages from SAR {{price:asas}} to SAR {{price:fardi_intensive}} a month |
 | First step | choose a package and pay directly at fluentia.academy |
 
-## Who founded Fluentia Academy, and where is it based?
+## When was Fluentia Academy founded, and where is it based?
 
-Fluentia Academy (أكاديمية طلاقة) was founded in 2021 by Dr. Ali Alahmad, and began as "English Class with Ali". He still teaches in the academy and writes about learning English in [the Fluentia journal](/journal) (Arabic). The academy is based in Al Mabuth district, Madinah, Saudi Arabia, and trades under the registered entity attalaqah walmaarifah Institute (Arabic: معهد الطلاقة والمعرفة), CR / Unified National No. 7052299927. Classes themselves are fully online. See also [About Fluentia in Arabic](/about).
+Fluentia Academy (أكاديمية طلاقة) was founded in 2021, and began as "English Class with Ali". Dr. Ali teaches in the academy and writes about learning English in [the Fluentia journal](/journal) (Arabic). The academy is based in Al Mabuth district, Madinah, Saudi Arabia, and trades under the registered entity attalaqah walmaarifah Institute (Arabic: معهد الطلاقة والمعرفة), CR / Unified National No. 7052299927. Classes themselves are fully online. See also [About Fluentia in Arabic](/about).
 
 ## Is Fluentia Academy related to fluentia.us or other "Fluentia" brands?
 
@@ -87,7 +86,7 @@ Full text (Arabic with an English version): [Subscription, Cancellation & Refund
 
 1. **Subscribe** from the [packages page](/prices): choose your package and pay directly. A group usually starts within a week or two.
 2. **Group packages (Asas and Tamayuz):** you pay when you subscribe, with no meeting. After payment you complete your details and our team places you in a group that fits your level and schedule.
-3. **Private packages (Private training and Intensive):** you can subscribe directly, or start with an initial meeting with Dr. Ali Alahmad, founder of Fluentia Academy. The fee is SAR 53 and is deducted from the first month: after requesting the meeting you receive its link, pay by card (mada, Visa, Mastercard), Apple Pay or bank transfer, then receive the meeting time. The meeting lasts 15 to 20 minutes on Google Meet ([how the meeting works](/meeting), Arabic).
+3. **Private packages (Private training and Intensive):** you can subscribe directly, or start with an initial meeting with Dr. Ali. The fee is SAR 53 and is deducted from the first month: after requesting the meeting you receive its link, pay by card (mada, Visa, Mastercard), Apple Pay or bank transfer, then receive the meeting time. The meeting lasts 15 to 20 minutes on Google Meet ([how the meeting works](/meeting), Arabic).
 4. **Monthly payment, first classes and platform access.** The subscription is monthly and paid in advance; the subscription month starts on the payment date or on the agreed start date. The platform is open from day one, and the academy's trainers are Saudi, men and women. The free [placement test](/level-test) is optional.
 5. **Follow-up and progress.** Follow-up, communication and the student community all happen inside the Fluentia platform; assessments are monthly in Asas and weekly in Tamayuz.
 
@@ -136,8 +135,8 @@ A maximum of 7, all at the same level.
 ### When do I pay?
 Group packages are paid when you subscribe. Private packages can be subscribed to directly, or you can start with an initial meeting whose SAR {{price:meeting}} fee is deducted from the first month.
 
-### Where is Fluentia Academy based, and who founded it?
-Fluentia Academy (أكاديمية طلاقة) is based in Madinah, Saudi Arabia, and was founded in 2021 by Dr. Ali Alahmad. It is a Saudi online English academy for adults; classes run live on Google Meet, so learners can join from any city in Saudi Arabia or the Gulf.
+### Where is Fluentia Academy based, and when was it founded?
+Fluentia Academy (أكاديمية طلاقة) is based in Madinah, Saudi Arabia, and was founded in 2021. It is a Saudi online English academy for adults; classes run live on Google Meet, so learners can join from any city in Saudi Arabia or the Gulf.
 
 ### Is Fluentia Academy the same as fluentia.us?
 No. Fluentia Academy (fluentia.academy) is an independent Saudi academy with no connection to any other organisation named "Fluentia", including fluentia.us and fluentiaacademy.com (New Delhi, India).

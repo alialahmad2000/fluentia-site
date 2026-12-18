@@ -32,7 +32,7 @@ export const TOP_EXPERIENCE = [
 ];
 
 /** The founder's signature under the experience (Aref Ruqaa, the site's signature face). */
-export const FOUNDER_SIGN = { name: "د. علي الأحمد", role: "مؤسس طلاقة" };
+export const FOUNDER_SIGN = { name: "د. علي الأحمد", role: "مدرّب معتمد في القيادة والتطوير" };
 
 /** Order = the price ladder (most expensive first). `slug` = the checkout slug, `priceKey` = PRICES key. */
 export const ELITE_TIERS = [
@@ -68,7 +68,7 @@ export const ELITE_TIERS = [
     points: [
       { text: "حصة فردية كل يوم، 5 أيام في الأسبوع، وعلى وقتك حتى في الويكند." },
       { text: "منهج مفصّل على شغلك أنت: اجتماعاتك، عروضك، إيميلاتك، مقابلاتك." },
-      { text: "د. علي الأحمد، مؤسس طلاقة، يصمم خطتك ويتابعك بنفسه كل يوم." },
+      { text: "د. علي يصمم خطتك ويتابعك بنفسه كل يوم." },
       { text: "رد على الواتساب في نفس اليوم." },
       { text: "محاكاة اجتماعات ومقابلات حقيقية مع المرشد الأكاديمي." },
       { text: "تقرير تقدّم كل أسبوع يوضح وين كنت ووين وصلت." },

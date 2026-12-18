@@ -105,7 +105,7 @@ function ArticleView({ article }) {
     timeRequired: `PT${Math.max(1, Math.round(words / 180))}M`,
     articleSection: article.category,
     isPartOf: { "@type": "Periodical", name: JOURNAL_NAME, url: `${SITE}${JOURNAL_PATH}` },
-    author: { "@id": `${SITE}/#ali` },
+    author: { "@id": `${SITE}/#organization` },
     publisher: { "@id": `${SITE}/#organization` },
     image: { "@type": "ImageObject", url: seo.ogImage, width: 1200, height: 630 },
     mainEntityOfPage: { "@type": "WebPage", "@id": seo.url },
@@ -200,7 +200,7 @@ function ArticleView({ article }) {
               <div className="g-12">
                 <div className="g-end-a">
                   <div className="g-author">
-                    <b>د. علي الأحمد</b> · مؤسس أكاديمية طلاقة
+                    <b>د. علي الأحمد</b> · مدرّب معتمد في القيادة والتطوير
                     <br />
                     يكتب في {JOURNAL_NAME} عن الإنجليزي في بيئة العمل.
                   </div>

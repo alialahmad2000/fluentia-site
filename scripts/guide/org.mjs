@@ -39,12 +39,10 @@ export const WEBSITE_LD = {
   publisher: { "@id": ORG_ID },
   inLanguage: "ar-SA",
 };
-export const ALI_ID = `${SITE}/#ali`;
-
 export const DISAMBIGUATION_AR =
-  "أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين، موقعها fluentia.academy — ليست مرتبطة بأي جهة أخرى تحمل اسم Fluentia، مثل fluentia.us أو fluentiaacademy.com (نيو دلهي، الهند).";
+  "أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين، موقعها fluentia.academy — ليست مرتبطة بأي جهة أخرى تحمل اسم Fluentia، مثل fluentia.us أو fluentiaacademy.com (نيو دلهي، الهند) أو fluentlyacadmic.com أو fluentia-academy.com.";
 export const DISAMBIGUATION_EN =
-  "A Saudi online English academy for adults at fluentia.academy. Not affiliated with any other organisation named Fluentia, such as fluentia.us or fluentiaacademy.com (New Delhi, India).";
+  "A Saudi online English academy for adults at fluentia.academy. Not affiliated with any other organisation named Fluentia, such as fluentia.us, fluentiaacademy.com (New Delhi, India), fluentlyacadmic.com or fluentia-academy.com.";
 
 export const ORG_LD = {
   "@context": "https://schema.org",
@@ -52,7 +50,7 @@ export const ORG_LD = {
   "@id": ORG_ID,
   name: "أكاديمية طلاقة",
   legalName: "معهد الطلاقة والمعرفة",
-  alternateName: ["Fluentia Academy", "Fluentia", "طلاقة", "أكاديمية طلاقة للغة الإنجليزية", "Fluentia Academy Saudi"],
+  alternateName: ["أكاديمية طلاقة", "طلاقة", "Fluentia", "Fluentia Academy", "أكاديمية طلاقة للغة الإنجليزية", "Fluentia Academy Saudi"],
   url: `${SITE}/`,
   logo: { "@type": "ImageObject", url: `${SITE}/logo.png`, width: 512, height: 512 },
   image: `${SITE}/og/home-v3.png`,
@@ -62,7 +60,6 @@ export const ORG_LD = {
   email: EMAIL,
   telephone: `+${WA_NUMBER}`,
   foundingDate: "2021",
-  founder: { "@id": ALI_ID },
   identifier: {
     "@type": "PropertyValue",
     propertyID: "السجل التجاري (الرقم الوطني الموحد)",
@@ -108,23 +105,6 @@ export const ORG_LD = {
     availableLanguage: ["Arabic", "English"],
     areaServed: "SA",
   },
-};
-
-/** The founder. ONE node, `@id` #ali, referenced by the Organization (founder) and by every
- *  article's author. index.html carries the same block statically (build-guide.mjs checks it). */
-export const PERSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": ALI_ID,
-  // اسم المؤسس يُكتب دائماً د. علي (Ali 2026-12-10). index.html carries the same block (build-guide.mjs checks it).
-  name: "Dr. Ali Alahmad",
-  alternateName: ["د. علي الأحمد"],
-  jobTitle: "Founder",
-  description: "مؤسس أكاديمية طلاقة (Fluentia Academy)، أكاديمية سعودية لتعليم الإنجليزي أونلاين تأسست عام 2021، ويدرّس فيها بنفسه.",
-  url: `${SITE}/about#ali`,
-  worksFor: { "@id": ORG_ID },
-  knowsLanguage: ["ar", "en"],
-  // Ali 2026-12-17: no personal accounts anywhere (no sameAs on the founder); academy accounts only, on the Organization.
 };
 
 /** The packages on sale, read from the homepage's own pricing source so

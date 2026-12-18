@@ -30,7 +30,7 @@ related: about, faq, private-training   # ≥ 3 guide slugs
 cta: home                          # home | private  (where the start button goes)
 howto: false                       # true → the «## خطوات …» section becomes HowTo schema
 lang: ar                           # ar | en
-author: organization               # optional: Article author = #organization (phase 3 §4 pages); omit → founder #ali
+author: organization               # optional: Article author = #organization (phase 3 §4 pages); omit → still #organization (no founder Person node since 2026-12-18)
 ---
 First paragraph = the answer (40–60 words), names «أكاديمية طلاقة», one concrete fact.
 

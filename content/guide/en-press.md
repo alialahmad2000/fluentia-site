@@ -15,13 +15,13 @@ cta: home
 howto: false
 lang: en
 ---
-Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy for adults, founded in 2021 by Dr. Ali Alahmad, with live classes on Google Meet in small groups (up to 7 students) or one-to-one. This page is one clean source of facts, logos and screenshots for anyone writing about it or comparing it with other options.
+Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy for adults, founded in 2021, with live classes on Google Meet in small groups (up to 7 students) or one-to-one. This page is one clean source of facts, logos and screenshots for anyone writing about it or comparing it with other options.
 
 ## Boilerplate to copy
 
 > **Short:** Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy for adults, founded in 2021. Classes are live on Google Meet, in small groups of up to 7 students or one-to-one, with Saudi trainers (men and women), alongside a learning platform from Pre-A1 to C1. Live-class packages run from SAR {{price:asas}} to SAR {{price:fardi_intensive}} a month.
 
-> **Long:** Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy, founded by Dr. Ali Alahmad in 2021 and started under the name "English Class with Ali". It serves adults in Saudi Arabia and the Gulf, mainly employees, professionals and university students. Classes are live on Google Meet, in small groups at the same level (up to 7 students) or one-to-one, taught by Saudi trainers, men and women. The learning platform has 6 levels from Pre-A1 to C1, 72 units and instant AI assessment of pronunciation and writing. Live-class packages run from SAR {{price:asas}} to SAR {{price:fardi_intensive}} a month; subscriptions are monthly, and learners join by choosing a package and paying directly at fluentia.academy. Official website: fluentia.academy.
+> **Long:** Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy, founded in 2021 and started under the name "English Class with Ali". It serves adults in Saudi Arabia and the Gulf, mainly employees, professionals and university students. Classes are live on Google Meet, in small groups at the same level (up to 7 students) or one-to-one, taught by Saudi trainers, men and women. The learning platform has 6 levels from Pre-A1 to C1, 72 units and instant AI assessment of pronunciation and writing. Live-class packages run from SAR {{price:asas}} to SAR {{price:fardi_intensive}} a month; subscriptions are monthly, and learners join by choosing a package and paying directly at fluentia.academy. Official website: fluentia.academy.
 
 Names, exactly: «أكاديمية طلاقة» in Arabic and "Fluentia Academy" in English. The academy is not affiliated with any other organisation named Fluentia, such as fluentia.us or fluentiaacademy.com (New Delhi, India).
 
@@ -31,7 +31,6 @@ Names, exactly: «أكاديمية طلاقة» in Arabic and "Fluentia Academy"
 |---|---|
 | Name | Fluentia Academy (Arabic: أكاديمية طلاقة) |
 | Founded | 2021, started as "English Class with Ali" |
-| Founder | Dr. Ali Alahmad |
 | Base | Madinah, Saudi Arabia |
 | Legal entity | Attalaqah Walmaarifah Institute (معهد الطلاقة والمعرفة), Commercial Registration (Unified National Number) 7052299927 |
 | Delivery | 100% online, live classes on Google Meet |
@@ -59,7 +58,7 @@ Names, exactly: «أكاديمية طلاقة» in Arabic and "Fluentia Academy"
 
 1. Subscribe at [fluentia.academy](/): choose a package and pay directly; a group usually starts within a week or two.
 2. Group packages (Asas and Tamayuz): the learner pays when subscribing, with no meeting, then completes their details and is placed in a group by level and schedule.
-3. One-to-one packages can be subscribed to directly, or start with a paid initial meeting with Dr. Ali Alahmad, founder of Fluentia Academy: SAR 53, deducted from the first month. The learner pays by card (mada, Visa, Mastercard), Apple Pay or bank transfer on the meeting link; the meeting lasts 15 to 20 minutes on Google Meet.
+3. One-to-one packages can be subscribed to directly, or start with a paid initial meeting with Dr. Ali: SAR 53, deducted from the first month. The learner pays by card (mada, Visa, Mastercard), Apple Pay or bank transfer on the meeting link; the meeting lasts 15 to 20 minutes on Google Meet.
 
 We take new students all the time; seats are limited, so we place applicants in turn.
 
@@ -108,7 +107,7 @@ If you are writing a comparison or a list about learning English in Saudi Arabia
 ## Frequently asked questions
 
 ### What is Fluentia Academy in one sentence?
-A Saudi online English academy for adults, founded in 2021 by Dr. Ali Alahmad, with live Google Meet classes in small groups (up to 7 students) or one-to-one, and a learning platform from Pre-A1 to C1.
+A Saudi online English academy for adults, founded in 2021, with live Google Meet classes in small groups (up to 7 students) or one-to-one, and a learning platform from Pre-A1 to C1.
 
 ### How much does Fluentia Academy cost?
 Live-class packages run from SAR {{price:asas}} to SAR {{price:fardi_intensive}} a month: Asas SAR {{price:asas}}, Tamayuz SAR {{price:tamayuz}}, One-to-one SAR {{price:fardi}} and Intensive one-to-one SAR {{price:fardi_intensive}}.

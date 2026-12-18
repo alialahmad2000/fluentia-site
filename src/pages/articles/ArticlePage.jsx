@@ -234,7 +234,7 @@ export default function ArticlePage() {
     inLanguage: "ar-SA",
     datePublished: article.datePublished,
     dateModified: article.dateModified || article.datePublished,
-    author: { "@id": `${SITE}/#ali` },
+    author: { "@id": `${SITE}/#organization` },
     publisher: { "@id": `${SITE}/#organization` },
     image: `${SITE}/og/home-v3.png`,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },

@@ -37,7 +37,7 @@ for (const f of walk(DIST)) {
   const nodes = lds.flatMap((x) => (Array.isArray(x) ? x : [x]));
   const orgs = nodes.filter((x) => ["Organization", "EducationalOrganization"].includes(x["@type"]));
   if (orgs.some((o) => o["@id"] !== "https://fluentia.academy/#organization")) probs.push("foreign org node");
-  if (nodes.some((x) => x["@type"] === "Person" && x["@id"] !== "https://fluentia.academy/#ali")) probs.push("foreign person");
+  if (nodes.some((x) => x["@type"] === "Person")) probs.push("person node (founder identity must not be in structured data)");
   const bare = JSON.stringify(nodes).match(/"(author|publisher|provider)":\{"@type"/g);
   if (bare) probs.push("inline " + bare.join(","));
   if (/#founder/.test(h)) probs.push("#founder");

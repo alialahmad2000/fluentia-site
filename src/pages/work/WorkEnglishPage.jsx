@@ -114,7 +114,7 @@ export default function WorkEnglishPage() {
     inLanguage: "ar-SA",
     datePublished: page.datePublished || page.dateModified, // no separate publish date in workEnglish.js: first-known date = last-modified
     dateModified: page.dateModified,
-    author: { "@id": `${SITE}/#ali` },
+    author: { "@id": `${SITE}/#organization` },
     publisher: { "@id": `${SITE}/#organization` },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
   };

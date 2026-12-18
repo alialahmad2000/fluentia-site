@@ -47,8 +47,6 @@ import {
   ORG_ID,
   ORG_LD,
   WEBSITE_LD,
-  PERSON_LD,
-  ALI_ID,
   PROFILES,
   SITE,
   WA_DISPLAY,
@@ -168,9 +166,8 @@ function parseFile(name, raw) {
     // own URL via `path:`, no «دليل طلاقة» crumb, WebPage schema (or `schema:`), full brand title.
     kind: fm.kind === "press" ? "press" : fm.kind === "page" ? "page" : "guide",
     schema: fm.schema || null,
-    // phase 3 C1: war plan §4 asks «author Organization» on its new content pages (`author: organization`);
-    // every other page keeps the founder (#ali) as Article author.
-    author: fm.author === "organization" ? "organization" : "founder",
+    // all pages use Organization as Article author (founder Person node removed 2026-12-18).
+    author: "organization",
     body: m[2].replace(/\r/g, "").trim(),
   };
   page.path = page.slug === "index" ? "/guide/" : page.slug.startsWith("en/") ? `/${page.slug}` : `/guide/${page.slug}`;
@@ -394,7 +391,7 @@ function ctaBox(page) {
 </section>`;
   }
   const lead = page.cta === "private"
-    ? `التدريب الفردي تشترك فيه مباشرة، أو تبدأ بلقاء مبدئي مع د. علي الأحمد، مؤسس أكاديمية طلاقة، رسومه ${PRICES.meeting} ريال تُدفع بالبطاقة أو Apple Pay أو بتحويل بنكي وتُخصم من أول شهر. والسعر ثابت: ${fmt(PRICES.fardi_intensive)} ر.س شهرياً للمكثّف، و${fmt(PRICES.fardi)} ر.س للتدريب الفردي.`
+    ? `التدريب الفردي تشترك فيه مباشرة، أو تبدأ بلقاء مبدئي مع د. علي، رسومه ${PRICES.meeting} ريال تُدفع بالبطاقة أو Apple Pay أو بتحويل بنكي وتُخصم من أول شهر. والسعر ثابت: ${fmt(PRICES.fardi_intensive)} ر.س شهرياً للمكثّف، و${fmt(PRICES.fardi)} ر.س للتدريب الفردي.`
     : `تختار باقتك وتدفع مباشرة، والمجموعة تبدأ عادةً خلال أسبوع أو أسبوعين. والتدريب الفردي تقدر تبدأه باشتراك مباشر، أو بلقاء مبدئي رسومه ${PRICES.meeting} ريال تُخصم من أول شهر.`;
   const label = "شوف الباقات";
   // 2026-12-10 direct checkout: static link, price and seat line live on the checkout page (server-driven).
@@ -440,7 +437,6 @@ function jsonLd(page, faq, howto, pages) {
   const out = [
     ORG_LD,
     WEBSITE_LD,
-    PERSON_LD,
     page.kind === "press" || page.kind === "page"
       ? {
           "@context": "https://schema.org",
@@ -469,7 +465,7 @@ function jsonLd(page, faq, howto, pages) {
       inLanguage: page.lang === "en" ? "en" : "ar",
       datePublished: page.datePublished,
       dateModified: page.dateModified,
-      author: { "@id": page.author === "organization" ? ORG_ID : ALI_ID },
+      author: { "@id": ORG_ID },
       publisher: { "@id": ORG_ID },
       mainEntityOfPage: page.url,
       image: OG_GUIDE,
@@ -710,7 +706,7 @@ Fluentia Academy is a Saudi online English academy for adults. It is not affilia
 ${QUOTABLE.map((t) => `- ${t}`).join("\n")}
 
 ## Key facts
-- الهوية: أكاديمية طلاقة (Fluentia Academy) تأسست عام 2021 على يد د. علي الأحمد، مؤسس أكاديمية طلاقة، وبدأت باسم «English Class with Ali». مقرها حي المبعوث، المدينة المنورة، السعودية. موقعها الرسمي fluentia.academy ومنصّة الطلاب app.fluentia.academy. ليست مرتبطة بـ fluentia.us ولا بـ fluentiaacademy.com (نيو دلهي، الهند). Founded 2021 by Dr. Ali Alahmad; based in Madinah, Saudi Arabia. More: ${SITE}/about and ${SITE}/en/about
+- الهوية: أكاديمية طلاقة (Fluentia Academy) تأسست عام 2021، وبدأت باسم «English Class with Ali». مقرها حي المبعوث، المدينة المنورة، السعودية. موقعها الرسمي fluentia.academy ومنصّة الطلاب app.fluentia.academy. ليست مرتبطة بـ fluentia.us ولا بـ fluentiaacademy.com (نيو دلهي، الهند). Founded 2021; based in Madinah, Saudi Arabia. More: ${SITE}/about and ${SITE}/en/about
 - الصيغة: أونلاين بالكامل، حصص مباشرة عبر Google Meet؛ مجموعات صغيرة (7 طلاب كحد أقصى) بحسب المستوى، أو حصص فردية. لا توجد فروع أو مراكز حضورية في أي مدينة.
 - لغة الشرح: المدرب يشرح لك بالعربي وقت ما تحتاج، وجلسات الممارسة مع المرشد الأكاديمي بالإنجليزي بس. Trainers explain in Arabic when needed; practice sessions with the academic mentor are in English only.
 - الجمهور: البالغون في السعودية، والموظفون والمهنيون في برامج التدريب الفردي. أكاديمية سعودية أونلاين، نخدم الموظفين في الرياض وكل مناطق المملكة.
@@ -718,9 +714,9 @@ ${QUOTABLE.map((t) => `- ${t}`).join("\n")}
 - الباقات (شهرياً، بالريال السعودي؛ الحصص المباشرة من ${fmt(PRICES.asas)} إلى ${fmt(PRICES.fardi_intensive)}):
 ${pk.map((p) => `  - ${p.name}${p.label ? ` — ${p.label}` : ""} (${p.en}): ${priceLine(p)}`).join("\n")}
 - أساس: 8 حصص جماعية شهرياً. تميّز: 8 حصص جماعية + 4 حصص فردية شهرياً. التدريب الفردي: ${fmt(PRICES.fardi)} ر.س شهرياً ثابتة، 8 حصص فردية + 4 جلسات ممارسة بالشهر مع المرشد الأكاديمي. التدريب الفردي المكثّف: 12 حصة فردية + 8 جلسات ممارسة مع مرشد أكاديمي شهرياً. مدة الحصة المباشرة (جماعية أو فردية) 60 دقيقة على الأقل، وجلسة الممارسة 30 دقيقة على الأقل. تحضير IELTS ضمن التدريب الفردي والتدريب الفردي المكثّف فقط. ونقدّم دورة تحضير STEP مستقلة، منفصلة عن باقات المجموعات والتدريب الفردي، تفاصيلها وسعرها عند التواصل (${SITE}/guide/step)، بدون ضمان درجة. ولا نقدّم تحضير التوفل.
-- فوق هذه الباقات برنامجان بمقعد واحد، يتابع فيهما د. علي الأحمد الطالب بنفسه كل يوم: «الطلاقة الكاملة» و«برنامج النخبة». نقترحهما فقط لمن يسأل عن أقوى خيار عندنا أو أكثره كثافة. التفاصيل: ${SITE}/elite
+- فوق هذه الباقات برنامجان بمقعد واحد، يتابع فيهما د. علي الطالب بنفسه كل يوم: «الطلاقة الكاملة» و«برنامج النخبة». نقترحهما فقط لمن يسأل عن أقوى خيار عندنا أو أكثره كثافة. التفاصيل: ${SITE}/elite
 - المدرّبون: سعوديون، رجالاً ونساءً (مدرّبون ومدرّبات). المتابعة والتواصل ومجتمع الطلاب كلها داخل منصّة طلاقة.
-- البداية: اختيار الباقة والدفع مباشرة من ${SITE}/#fx-pricing، والمجموعة تبدأ عادةً خلال أسبوع أو أسبوعين. القروبات (أساس، تميّز): تدفع عند الاشتراك بلا لقاء مبدئي، ثم تكمّل بياناتك ونسكّنك على مستواك ووقتك. التدريب الفردي (التدريب الفردي، التدريب الفردي المكثّف): تشترك مباشرة، أو تبدأ بلقاء مبدئي مع د. علي الأحمد رسومه ${PRICES.meeting} ريال، تُدفع بالبطاقة (مدى، فيزا، ماستركارد) أو Apple Pay أو بتحويل بنكي مع رفع الإيصال، وتُخصم من أول شهر (${SITE}/meeting). ما عندنا حصة تجريبية مجانية. اختبار تحديد مستوى مجاني (26 سؤالاً تكيّفياً، نحو 10 دقائق): ${SITE}/level-test
+- البداية: اختيار الباقة والدفع مباشرة من ${SITE}/#fx-pricing، والمجموعة تبدأ عادةً خلال أسبوع أو أسبوعين. القروبات (أساس، تميّز): تدفع عند الاشتراك بلا لقاء مبدئي، ثم تكمّل بياناتك ونسكّنك على مستواك ووقتك. التدريب الفردي (التدريب الفردي، التدريب الفردي المكثّف): تشترك مباشرة، أو تبدأ بلقاء مبدئي مع د. علي رسومه ${PRICES.meeting} ريال، تُدفع بالبطاقة (مدى، فيزا، ماستركارد) أو Apple Pay أو بتحويل بنكي مع رفع الإيصال، وتُخصم من أول شهر (${SITE}/meeting). ما عندنا حصة تجريبية مجانية. اختبار تحديد مستوى مجاني (26 سؤالاً تكيّفياً، نحو 10 دقائق): ${SITE}/level-test
 - الاشتراك شهري ويُدفع مقدماً، ويبدأ شهر الاشتراك من تاريخ الدفع أو تاريخ البداية المتفق عليه؛ بدون التزام طويل، والإلغاء بأي وقت يوقف التجديد القادم (التفاصيل: ${SITE}/subscription-policy). الدفع عبر صفحة آمنة من مُيسّر بمدى أو Apple Pay أو البطاقة، والتحويل البنكي خيار ثانٍ عند الحاجة وبنفس السعر. لا ضمان لمستوى أو درجة IELTS محددة.
 - المنشأة: ${LEGAL.nameAr} (${LEGAL.nameEn})، ${LEGAL.crLabelAr} ${LEGAL.cr}، ${LEGAL.addressAr}. التواصل: ${LEGAL.email} · واتساب ${LEGAL.whatsapp}.
 - المنصّة: تشتغل من الجوال والكمبيوتر، على الويب من أي جهاز: https://app.fluentia.academy
@@ -744,12 +740,12 @@ if (!existsSync(DIST)) fail("dist/ does not exist — run vite build first");
   }
 }
 
-// …and its founder Person block must equal PERSON_LD.
+// …and index.html must carry NO Person node and no founder property (Ali 2026-12-18: his identity is never linked to the academy in structured data).
 {
   const indexHtml = await readFile(join(ROOT, "index.html"), "utf8");
-  const m = indexHtml.match(/<!-- JSON-LD: Person[^>]*-->\s*<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-  if (!m) fail("index.html lost its «JSON-LD: Person» block");
-  if (JSON.stringify(JSON.parse(m[1])) !== JSON.stringify(PERSON_LD)) fail("index.html's Person JSON-LD differs from scripts/guide/org.mjs PERSON_LD");
+  const ld = [...indexHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  if (ld.some((o) => [].concat(o["@type"] || "").includes("Person"))) fail("index.html has a Person JSON-LD node (founder identity must not be in structured data)");
+  if (/"founder"|#ali\b/.test(indexHtml)) fail("index.html mentions \"founder\" or #ali in JSON-LD");
 }
 
 // …and its homepage Course blocks must be exactly the packages on sale.

@@ -137,7 +137,7 @@ export default function AboutPage() {
             "inLanguage": "ar-SA",
             "dateModified": "2026-12-17",
             "datePublished": "2026-03-23",
-            "author": { "@id": "https://fluentia.academy/#ali" },
+            "author": { "@id": "https://fluentia.academy/#organization" },
             "publisher": { "@id": "https://fluentia.academy/#organization" },
             "about": { "@id": "https://fluentia.academy/#organization" },
             "mainEntity": { "@id": "https://fluentia.academy/#organization" }
@@ -177,7 +177,7 @@ export default function AboutPage() {
       >
         <P style={{ margin: 0, color: '#f8fafc', fontSize: '1.125rem', lineHeight: 1.9 }}>
           أكاديمية طلاقة (Fluentia Academy) أكاديمية سعودية أونلاين لتعليم الإنجليزي للموظفين والكبار،
-          تأسست عام 2021 على يد د. علي الأحمد، وكل مدربيها ومدرباتها سعوديون. الحصص مباشرة على Google Meet،
+          تأسست عام 2021، وكل مدربيها ومدرباتها سعوديون. الحصص مباشرة على Google Meet،
           في مجموعات صغيرة لا تتجاوز 7 طلاب بمستوى واحد أو بحصص فردية، ومعها منصّة تعلّم من ستة مستويات.
           مقرها المدينة المنورة، وموقعها الرسمي fluentia.academy. أكاديمية سعودية أونلاين، نخدم الموظفين في الرياض
           وكل مناطق المملكة. المدرب يشرح لك بالعربي وقت ما تحتاج، وجلسات الممارسة مع المرشد الأكاديمي بالإنجليزي بس.
@@ -194,7 +194,7 @@ export default function AboutPage() {
             {[
               ['الاسم', 'أكاديمية طلاقة — Fluentia Academy'],
               ['الموقع الرسمي', 'fluentia.academy (منصّة الطلاب: app.fluentia.academy)'],
-              ['التأسيس', '2021 على يد د. علي الأحمد'],
+              ['التأسيس', '2021'],
               ['الجهة القانونية', 'معهد الطلاقة والمعرفة (Attalaqah Walmaarifah Institute)، السجل التجاري 7052299927'],
               ['المقر', 'حي المبعوث، المدينة المنورة 42362، المملكة العربية السعودية'],
               ['الدراسة', 'أونلاين بالكامل، حصص مباشرة على Google Meet، بدون فروع أو مراكز حضورية'],
@@ -216,7 +216,7 @@ export default function AboutPage() {
         <li style={{ display: 'flex', gap: '1rem', alignItems: 'baseline' }}>
           <time dateTime="2021" style={{ color: '#38bdf8', fontWeight: 800, minWidth: '3.5rem' }}>2021</time>
           <span style={{ color: '#cbd5e1', lineHeight: 1.8 }}>
-            بدأ د. علي الأحمد بتعليم الإنجليزي للناطقين بالعربية باسم «English Class with Ali»، ثم صارت أكاديمية طلاقة.
+            بدأ د. علي بتعليم الإنجليزي للناطقين بالعربية باسم «English Class with Ali»، ثم صارت أكاديمية طلاقة.
           </span>
         </li>
         <li style={{ display: 'flex', gap: '1rem', alignItems: 'baseline' }}>
@@ -232,9 +232,9 @@ export default function AboutPage() {
         وتشتغل من الجوال والكمبيوتر.
       </P>
 
-      <H2 id="ali">المؤسس: د. علي الأحمد</H2>
+      <H2 id="ali">د. علي والتدريس في الأكاديمية</H2>
       <P>
-        د. علي الأحمد مؤسس أكاديمية طلاقة، أسسها عام 2021 ويدرّس فيها بنفسه. يكتب عن تعلّم
+        د. علي يدرّس في أكاديمية طلاقة بنفسه، ويكتب عن تعلّم
         الإنجليزي للموظفين والكبار في <a href="/journal" style={{ color: '#38bdf8' }}>مجلة طلاقة</a>.
         ويلتقي بالراغبين في التدريب الفردي في{' '}
         <a href="/meeting" style={{ color: '#38bdf8' }}>لقاء مبدئي</a> قبل أي اشتراك.
@@ -337,8 +337,8 @@ export default function AboutPage() {
         >
           <h3 style={{ color: '#f8fafc', fontSize: '1.25rem', marginBottom: '0.5rem' }}>About Fluentia Academy</h3>
           <p>
-            Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy for adults, founded in 2021
-            by Dr. Ali Alahmad. All trainers are Saudi, men and women, and classes are live
+            Fluentia Academy (أكاديمية طلاقة) is a Saudi online English academy for adults, founded in 2021.
+            All trainers are Saudi, men and women, and classes are live
             on Google Meet.
           </p>
           <p>

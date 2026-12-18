@@ -47,7 +47,7 @@ const quizLd = {
   educationalLevel: 'Pre-A1 to C1 (CEFR)',
   about: { '@type': 'Thing', name: 'English language proficiency' },
   isAccessibleForFree: true,
-  author: { '@id': `${LT_SITE}/#ali` },
+  author: { '@id': `${LT_SITE}/#organization` },
   publisher: { '@id': `${LT_SITE}/#organization` },
 };
 
