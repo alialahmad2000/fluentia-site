@@ -146,3 +146,19 @@
 - Blockers: none. IndexNow not sent (P7).
 
 ## FINAL REPORT
+
+**P7 DONE.** Shipped to main 2026-12-18: fast-forward 71dd6f6 -> 368dc42 (origin/main had not moved, no rebase needed). Production deployment d89042f8 (368dc42) live.
+
+**New URLs (all 200 on production, content = new, not SPA fallback; 1 H1, unique title, meta, self-canonical, all JSON-LD parses):**
+/english-course-online, /academy, /riyadh, /adults.
+
+**Strengthened:** /guide/private-english-teacher-online, /guide/ielts-private-training, /private, homepage (/), /prices, /business, /guide/ielts-test-fee-saudi, /guide/english-meetings-calls, /guide/group-vs-private, /guide/english-for-employees (meta), /guide/english-course-prices-saudi (meta), CTA boxes on /verbs, cefr-levels, english-for-job-interviews, سيرة-ذاتية-بالانجليزي, english-work-emails, ielts, ielts-test-fee-saudi, step, english-meetings-calls, scholarship-english-requirements; inbound links to the 4 new pages from ~17 guides.
+
+**Title changes:** see "Old title -> new title pairs" in Notes (home, /prices, /business, fee, meetings, group-vs-private, private-english-teacher-online, ielts-private-training, /private, /about). No URL changed or deleted. Ranking H1s kept; /private H1 and ielts-private-training H1 changed on purpose per brief section 2.
+
+**Grep of dist (section 7):** `Dr. Ali Alahmad` 0; `"founder"` only in non-live bundles (V1Closing/LandingV2 JS section id "founder") and noindex dist/classic.html; شامل الرسوم / تجربة مجانية / 750,1,500,2,000,3,000 ريال 0; 208/260/312 next to a currency 0. «Telegram» in 57 html files only inside the inline bot-detection UA regex (facebookexternalhit|whatsapp|telegram|twitterbot...), acceptable. 0 in llms/md.
+
+**IndexNow:** 69 URLs (all changed + 4 new), HTTP 200.
+
+**يحتاج علي:** request indexing in GSC for the 4 new URLs; legacy founder wording remains on noindex/non-live variants (/classic, /home-v1, V1/V5/journey, src/pages/landing-v2 sections, docs/seo) if he wants it purged.
+
