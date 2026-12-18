@@ -22,7 +22,7 @@ Only the LAST phase merges to `main` (Cloudflare Pages auto-deploys main → liv
 | # | Phase | Status |
 |---|---|---|
 | P1 | Discovery + infrastructure + hub skeleton + first template `leave-request` end-to-end | DONE |
-| P2 | Templates: sick-leave, apology-late, apology-absence, apology-late-reply, decline-job-offer | TODO |
+| P2 | Templates: sick-leave, apology-late, apology-absence, apology-late-reply, decline-job-offer | DONE |
 | P3 | Templates: thank-you-manager, thank-you-employee, reply-thank-you, resignation, job-application | TODO |
 | P4 | Templates: reply-interview-invitation, accept-job-offer, follow-up, meeting-request, formal-company-email | TODO |
 | P5 | `/guide/self-introduction-interview` (8 intros + «جهّز تعريفك» client-side helper) + cross-link with `/guide/english-for-job-interviews` | TODO |
@@ -104,3 +104,7 @@ _(each phase appends: what was done, files changed, commit hash, blockers)_
 - Verified on the build: `/emails` and `/emails/leave-request` HTML contain all templates/translations without JS (5/5 cards, first `<details>` open), types = Article+BreadcrumbList+FAQPage / CollectionPage+ItemList+BreadcrumbList+FAQPage, no Person, canonical self-referencing, title ends « | أكاديمية طلاقة». Not yet done (P6): visual check at mobile width and a real click test of the copy button in a browser; internal-link blocks (spec D).
 - No routing change was needed (`/emails*` is not in the React router; Cloudflare serves dist/emails.html and dist/emails/<slug>.html extensionless).
 - Blockers: none. Notes for later phases: `related:` may name template slugs not written yet (skipped until they exist); P7 IndexNow list is in the spec.
+
+### P2 — DONE (pushed to feat/email-library; commit hash in `git log`)
+- Wrote 5 content files only (no code changes), 4 templates each, 10-11 phrase rows, 6 mistakes rows, 3 FAQ, Saudi notes without law numbers: `content/emails/sick-leave.md` (1,700 words total), `apology-late.md` (1,559), `apology-absence.md` (1,652), `apology-late-reply.md` (1,577), `decline-job-offer.md` (1,508). All PASS in `emails-report.mjs --built` (visible words without JS 1.8-2.1k), 0 duplicates, banned-string grep clean, templates 4/4 in HTML, no Person.
+- Editor pass done: fixed two mistake-table reasons and a typo. Blockers: none. Note for P3/P4: avoid reusing table rows and closing phrases already used (e.g. «شكراً لصبرك», «Thank you for your patience»).
