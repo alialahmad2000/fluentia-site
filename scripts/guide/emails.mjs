@@ -1,0 +1,159 @@
+// «مكتبة نماذج الإيميلات» — /emails (hub) and /emails/<slug> (one page per situation).
+// Built by scripts/build-guide.mjs from content/emails/*.md, through the SAME pipeline as the guide pages
+// (JSON-LD, .md mirror, sitemap, llms files). This module owns only what is specific to emails:
+//   - the :::email block (one copy-ready template card)      parseEmailBlock / emailCardHtml / emailCardMd
+//   - the hub slot {{email_hub}} (filter + cards by situation)  emailHubHtml / emailHubMd
+//   - the per-page CTA box, the CSS and the copy/filter/track script.
+// Flat solid colours only (no gradient, glow, blur or shadow). No third-party script.
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** The six situations of the hub, in display order. `group:` in a template's front matter uses the key. */
+export const EMAIL_GROUPS = [
+  { key: "leave", ar: "إجازات" },
+  { key: "apology", ar: "اعتذار" },
+  { key: "thanks", ar: "شكر" },
+  { key: "jobs", ar: "وظائف ومقابلات" },
+  { key: "followup", ar: "متابعة وردود" },
+  { key: "resignation", ar: "استقالة" },
+];
+
+/** The 16 planned template slugs (spec §B). A `related:` entry that is planned but not written yet is skipped, not an error. */
+export const EMAIL_PLAN = [
+  "leave-request", "sick-leave", "apology-late", "apology-absence", "apology-late-reply", "decline-job-offer",
+  "thank-you-manager", "thank-you-employee", "reply-thank-you", "resignation", "job-application",
+  "reply-interview-invitation", "accept-job-offer", "follow-up", "meeting-request", "formal-company-email",
+];
+
+export const EMAIL_HUB_PATH = "/emails";
+export const EMAIL_HUB_CRUMB = "نماذج إيميلات العمل";
+
+/**
+ * :::email block → { title, use, subject, en, ar }.
+ *   title: / use: / subject:   single-line fields (before the first `---` line)
+ *   --- en                     the English email body (everything until the next separator)
+ *   --- ar                     the Arabic translation (first line may be «الموضوع: …»)
+ */
+export function parseEmailBlock(lines, where) {
+  const f = { title: "", use: "", subject: "", en: [], ar: [] };
+  let mode = "head";
+  for (const raw of lines) {
+    const line = raw.replace(/\s+$/, "");
+    const sep = line.match(/^---\s*(en|ar)\s*$/);
+    if (sep) { mode = sep[1]; continue; }
+    if (mode === "head") {
+      const m = line.match(/^(title|use|subject):\s*(.*)$/);
+      if (m) f[m[1]] = m[2].trim();
+      else if (line.trim()) throw new Error(`${where}: unexpected line in :::email header «${line}»`);
+    } else f[mode].push(line);
+  }
+  const trim = (a) => a.join("\n").replace(/^\n+|\n+$/g, "");
+  const out = { title: f.title, use: f.use, subject: f.subject, en: trim(f.en), ar: trim(f.ar) };
+  for (const k of ["title", "use", "subject", "en", "ar"]) if (!out[k]) throw new Error(`${where}: :::email block is missing «${k}»`);
+  return out;
+}
+
+const arParas = (ar) =>
+  ar.split(/\n{2,}/).map((p) => `<p>${p.split("\n").map(esc).join("<br>")}</p>`).join("");
+
+export function emailCardHtml(b, n, slug) {
+  const id = `t${n}`;
+  return `<section class="em" id="${id}" aria-labelledby="${id}h">
+<h3 id="${id}h">نموذج ${n}: ${esc(b.title)}</h3>
+<p class="em-use"><strong>متى تستخدم هذا النموذج:</strong> ${esc(b.use)}</p>
+<div class="em-card" dir="ltr" lang="en" data-v="${n}">
+<div class="em-bar"><span class="em-lab">Email ${n}</span><span class="em-act"><span class="em-ok" role="status" aria-live="polite"></span><button type="button" class="em-copy" hidden dir="rtl" lang="ar" aria-label="نسخ الإيميل: ${esc(b.title)}">نسخ الإيميل</button></span></div>
+<p class="em-subj"><span class="em-k">Subject:</span> <span class="em-s">${esc(b.subject)}</span></p>
+<pre class="em-body" tabindex="0">${esc(b.en)}</pre>
+</div>
+<details class="em-ar"${n === 1 ? " open" : ""}><summary>الترجمة بالعربي</summary><div class="em-ar-body" dir="rtl" lang="ar">${arParas(b.ar)}</div></details>
+</section>`;
+}
+
+export function emailCardMd(b, n) {
+  return `### نموذج ${n}: ${b.title}\n\n**متى تستخدم هذا النموذج:** ${b.use}\n\nSubject: ${b.subject}\n\n${b.en.split("\n").map((l) => `    ${l}`.replace(/\s+$/, "")).join("\n")}\n\n**الترجمة بالعربي:**\n\n${b.ar}`;
+}
+
+/** Hub cards: only the template pages that exist (the plan fills in as phases land). */
+function hubGroups(emailPages) {
+  return EMAIL_GROUPS.map((g) => ({ ...g, items: emailPages.filter((p) => p.group === g.key).sort((a, b) => a.order - b.order) })).filter((g) => g.items.length);
+}
+
+export function emailHubHtml(emailPages) {
+  const groups = hubGroups(emailPages);
+  const body = groups
+    .map((g) => `<section class="hub-group em-g" aria-labelledby="eg-${g.key}"><h2 id="eg-${g.key}">${esc(g.ar)}</h2><ul class="cards">${g.items
+      .map((p) => `<li data-t="${esc(`${p.crumb} ${p.summary} ${p.h1}`.toLowerCase())}"><a class="card" href="${p.path}"><span class="card-t">${esc(p.crumb)}</span><span class="card-s">${esc(p.summary)}</span></a></li>`)
+      .join("")}</ul></section>`)
+    .join("\n");
+  return `<div class="em-hub">
+<div class="em-search" hidden><label for="em-q">ابحث عن نموذج</label><input id="em-q" type="search" autocomplete="off" placeholder="مثال: إجازة، اعتذار، استقالة"><p class="em-none" role="status" aria-live="polite" hidden>لا يوجد نموذج بهذا الاسم. جرّب كلمة أخرى.</p></div>
+${body}
+</div>`;
+}
+
+export function emailHubMd(emailPages) {
+  return hubGroups(emailPages)
+    .map((g) => `### ${g.ar}\n${g.items.map((p) => `- [${p.crumb}](${p.url}): ${p.summary}`).join("\n")}`)
+    .join("\n\n");
+}
+
+/** CTA box at the end of every template page and the hub (spec §B.9). Reuses the guide's .cbx box. */
+export function emailCtaHtml(page) {
+  const s = encodeURIComponent(page.slug.replace("/", "-"));
+  return `<aside class="cbx cbx--em" aria-label="التدريب على إنجليزي العمل"><p class="cbx-h">تقدر تنسخ الإيميل، بس الاجتماع والمكالمة ما فيها نسخ</p><p class="cbx-p">في أكاديمية طلاقة مدرّبون ومدرّبات سعوديون يدرّبونك على إنجليزي العمل: إيميلات، اجتماعات، ومقابلات، ويشرحون لك بالعربي أولاً.</p><div class="cbx-row"><a class="btn" href="/level-test?src=${s}" data-cta="email_level_test">اختبر مستواك مجاناً</a><a class="btn btn--ghost" href="/english-course-online?src=${s}" data-cta="email_course">دورة طلاقة أونلاين</a></div><p class="cbx-sub"><a href="/business?src=${s}" data-cta="email_business">لتدريب فريق كامل</a></p></aside>`;
+}
+
+export const emailCss = `
+.em{margin-top:30px}
+.em h3{margin-top:0}
+.em-use{margin-top:8px!important;color:var(--text-2)!important;font-size:16px}
+.em-card{margin-top:12px;border:1px solid var(--line-2);border-radius:16px;background:var(--panel);overflow:hidden;text-align:left}
+.em-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px 8px 16px;border-bottom:1px solid var(--line);background:var(--panel-2)}
+.em-lab{font-size:13px;letter-spacing:.04em;color:var(--text-3);text-transform:uppercase}
+.em-act{display:inline-flex;align-items:center;gap:10px}
+.em-ok{font-size:14px;color:var(--gold)}
+.em-copy{min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:var(--cta);color:var(--cta-ink);font:inherit;font-weight:700;font-size:15.5px;cursor:pointer}
+.em-copy:hover{background:#5ccafa}
+.em-copy:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.em-subj{margin:0;padding:12px 16px 0;font-size:16px;line-height:1.7;color:var(--cream)}
+.em-k{color:var(--text-3)}
+.em-body{margin:0;padding:10px 16px 16px;font-family:"Readex Pro",system-ui,sans-serif;font-size:16.5px;line-height:1.8;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+.em-ar{margin-top:10px;border:1px solid var(--line);border-radius:14px;background:rgba(16,28,56,.55)}
+.em-ar summary{min-height:48px;display:flex;align-items:center;padding:8px 16px;cursor:pointer;font-weight:600;color:var(--cream)}
+.em-ar summary:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:12px}
+.em-ar-body{padding:0 16px 14px}
+.em-ar-body p{margin-top:10px;font-size:16px;line-height:1.95;color:var(--text-2)}
+.em-search{margin-top:20px}
+.em-search label{display:block;font-weight:600;color:var(--cream)}
+.em-search input{margin-top:8px;width:100%;min-height:48px;padding:10px 16px;border:1px solid var(--line-2);border-radius:14px;background:var(--panel);color:var(--text);font:inherit;font-size:16px}
+.em-search input:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.em-none{margin-top:10px;color:var(--text-2)}
+.em-g[hidden],.em-hub li[hidden]{display:none}
+.cbx-sub{margin:12px 0 0;font-size:15.5px}
+@media (max-width:560px){.em-body{font-size:15.5px;padding:8px 14px 14px}.em-bar{padding-inline:10px}}
+`;
+
+// One inline script per email page: unhide the copy buttons and the filter (they do nothing without JS), copy, filter, track.
+// iOS Safari: execCommand("copy") on a selected readonly textarea runs INSIDE the tap (clipboard.writeText is the fallback);
+// the textarea is 16px so Safari does not zoom. Events (through window.flTrack from track-inline.mjs, GA4 + TikTok):
+//   email_template_copy {slug, variant}   cta_click {source_page, cta_id, destination}
+export const emailScript = `<script>(function(){
+var path=location.pathname,slug=path.replace(/^\\/emails\\/?/,"")||"index";
+function tr(n,p,id){p.page_path=path;try{if(window.flTrack)window.flTrack(n,p,"ClickButton",{content_id:id,content_name:n});else if(window.gtag)window.gtag("event",n,p)}catch(e){}}
+var bs=document.querySelectorAll(".em-copy");for(var i=0;i<bs.length;i++)bs[i].hidden=false;
+var sb=document.querySelector(".em-search");if(sb)sb.hidden=false;
+function fb(t){var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(a);return ok}
+document.addEventListener("click",function(ev){
+var t=ev.target,b=t&&t.closest&&t.closest(".em-copy");
+if(b){var c=b.closest(".em-card"),txt="Subject: "+c.querySelector(".em-s").textContent+"\\n\\n"+c.querySelector(".em-body").textContent,s=c.querySelector(".em-ok");
+var done=function(ok){s.textContent=ok?"تم النسخ":"تعذّر النسخ: حدّد النص وانسخه يدوياً";clearTimeout(b._t);b._t=setTimeout(function(){s.textContent=""},2400);if(ok)tr("email_template_copy",{slug:slug,variant:Number(c.getAttribute("data-v"))},"email_"+slug+"_"+c.getAttribute("data-v"))};
+if(fb(txt))done(true);else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)});else done(false);
+return}
+var a=t&&t.closest&&t.closest("a[data-cta]");if(a)tr("cta_click",{source_page:path,cta_id:a.getAttribute("data-cta"),destination:a.getAttribute("href")||""},"cta_"+a.getAttribute("data-cta"));
+},true);
+var q=document.getElementById("em-q");
+if(q){q.addEventListener("input",function(){var v=q.value.trim().toLowerCase(),shown=0;
+var gs=document.querySelectorAll(".em-g");for(var g=0;g<gs.length;g++){var li=gs[g].querySelectorAll("li"),n=0;for(var k=0;k<li.length;k++){var hit=!v||li[k].getAttribute("data-t").indexOf(v)>-1;li[k].hidden=!hit;if(hit)n++}gs[g].hidden=!n;shown+=n}
+var none=document.querySelector(".em-none");if(none)none.hidden=shown>0})}
+})();</script>`;

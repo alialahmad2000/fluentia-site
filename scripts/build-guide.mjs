@@ -39,6 +39,7 @@ import { packagesHtml, packagesMd, packagesCss } from "./guide/packages-html.mjs
 import { ctaBoxCss, ctaBoxHtml, ctaBoxMd, hasCtaBox, isCtaBoxSlot } from "./guide/cta-boxes.mjs";
 import { extraSlotHtml, extraSlotMd, extraCss, isExtraSlot } from "./guide/extra-slots.mjs";
 import { trackScript } from "./guide/track-inline.mjs";
+import { EMAIL_GROUPS, EMAIL_PLAN, EMAIL_HUB_CRUMB, EMAIL_HUB_PATH, emailCardHtml, emailCardMd, emailCss, emailCtaHtml, emailHubHtml, emailHubMd, emailScript, parseEmailBlock } from "./guide/emails.mjs";
 import { faqHtml, faqMd, faqCss, faqScript, faqItemsOfBody, isFaqSlot } from "./guide/faq-html.mjs";
 
 import { toPortal } from "../src/lib/portal.js";
@@ -59,6 +60,9 @@ import {
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "content", "guide");
+const SRC_EMAILS = join(ROOT, "content", "emails"); // «مكتبة نماذج الإيميلات»: /emails + /emails/<slug> (scripts/guide/emails.mjs)
+let EMAIL_PAGES = []; // set in main before rendering: the email template pages that exist (feeds the hub slot)
+const isEmail = (p) => p.kind === "email" || p.kind === "emailhub";
 const DIST = join(ROOT, "dist");
 
 // OpenAI Ads (ChatGPT Ads) pixel: the ID lives once, in .env (VITE_OPENAI_PIXEL_ID), like the SPA.
@@ -130,7 +134,7 @@ function priceTokens(name, raw) {
     .replace(/\{\{price:(\w+)\}\}/g, (_, k) => num(k));
 }
 
-function parseFile(name, raw) {
+function parseFile(name, raw, opts = {}) {
   raw = priceTokens(name, raw);
   const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!m) fail(`${name}: no frontmatter`);
@@ -144,8 +148,9 @@ function parseFile(name, raw) {
     if (/^".*"$/.test(value)) value = value.slice(1, -1);
     fm[key] = value;
   }
+  if (opts.email) fm.section = fm.section || "emails"; // email pages are not in a guide-hub section
   for (const k of REQUIRED) if (!fm[k] && fm[k] !== "0") fail(`${name}: frontmatter is missing «${k}»`);
-  if (!SECTIONS[fm.section]) fail(`${name}: unknown section «${fm.section}»`);
+  if (!opts.email && !SECTIONS[fm.section]) fail(`${name}: unknown section «${fm.section}»`);
   const page = {
     file: name,
     slug: fm.slug,
@@ -166,7 +171,8 @@ function parseFile(name, raw) {
     lang: fm.lang === "en" ? "en" : "ar",
     // press = the press kit; page = a site page built from markdown (/prices, /business, /ai: phase 3 B):
     // own URL via `path:`, no «دليل طلاقة» crumb, WebPage schema (or `schema:`), full brand title.
-    kind: fm.kind === "press" ? "press" : fm.kind === "page" ? "page" : "guide",
+    kind: opts.email ? (fm.slug === "index" ? "emailhub" : "email") : fm.kind === "press" ? "press" : fm.kind === "page" ? "page" : "guide",
+    group: fm.group || null, // emails only: one of EMAIL_GROUPS keys
     schema: fm.schema || null,
     // money pages (2026-12-18): `ld: course|service` adds Course+Offer / Service+OfferCatalog JSON-LD for the packages in `ldPackages` (asas,tamayuz,fardi,intensive)
     ld: fm.ld || null,
@@ -177,6 +183,12 @@ function parseFile(name, raw) {
   };
   page.path = page.slug === "index" ? "/guide/" : page.slug.startsWith("en/") ? `/${page.slug}` : `/guide/${page.slug}`;
   if (fm.path) page.path = fm.path; // e.g. the press kit lives at /press, not /guide/press
+  if (opts.email) {
+    if (page.kind === "email" && !EMAIL_GROUPS.some((g) => g.key === page.group)) fail(`${name}: «group» must be one of ${EMAIL_GROUPS.map((g) => g.key).join(", ")}`);
+    if (page.kind === "email" && !EMAIL_PLAN.includes(page.slug)) fail(`${name}: «${page.slug}» is not in EMAIL_PLAN (scripts/guide/emails.mjs)`);
+    page.path = page.kind === "emailhub" ? EMAIL_HUB_PATH : `${EMAIL_HUB_PATH}/${page.slug}`;
+    page.slug = page.kind === "emailhub" ? "emails/index" : `emails/${page.slug}`;
+  }
   page.url = `${SITE}${page.path}`;
   page.mdPath = page.slug === "index" ? "/guide/index.md" : `${page.path}.md`;
   return page;
@@ -191,7 +203,14 @@ function blocks(md) {
     const line = lines[i];
     if (!line.trim()) { i += 1; continue; }
     let m;
-    if ((m = line.match(/^\{\{(\w+)\}\}\s*$/))) {
+    if (/^:::email\s*$/.test(line)) {
+      const buf = [];
+      i += 1;
+      while (i < lines.length && !/^:::\s*$/.test(lines[i])) buf.push(lines[i++]);
+      if (i >= lines.length) fail("an :::email block is not closed with :::");
+      i += 1;
+      out.push({ type: "email", ...parseEmailBlock(buf, "email block") });
+    } else if ((m = line.match(/^\{\{(\w+)\}\}\s*$/))) {
       out.push({ type: "slot", name: m[1] });
       i += 1;
     } else if ((m = line.match(/^(#{2,3})\s+(.*)$/))) {
@@ -217,7 +236,7 @@ function blocks(md) {
       out.push({ type: "ol", items });
     } else {
       const buf = [];
-      while (i < lines.length && lines[i].trim() && !/^(#{2,3}\s|\||>|[-*]\s|\d+[.)]\s|\{\{)/.test(lines[i])) buf.push(lines[i++].trim());
+      while (i < lines.length && lines[i].trim() && !/^(#{2,3}\s|\||>|[-*]\s|\d+[.)]\s|\{\{|:::)/.test(lines[i])) buf.push(lines[i++].trim());
       out.push({ type: "p", text: buf.join(" ") });
     }
   }
@@ -319,6 +338,7 @@ function pressSlot(name, lang, slug) {
     return `<div class="press-shots">${PRESS_SHOTS.map((s) => `<figure class="press-shot"><img src="/next/${s.file}.webp" width="1170" height="2532" alt="${esc(en ? `Fluentia platform: ${s.en}` : `منصّة طلاقة: ${s.ar}`)}" loading="lazy" decoding="async"><figcaption><span>${esc(en ? s.en : s.ar)}</span><span class="dl"><a href="/next/${s.file}.webp" download>WEBP</a></span></figcaption></figure>`).join("")}</div>`;
   }
   if (name === "packages") return packagesHtml();
+  if (name === "email_hub") return emailHubHtml(EMAIL_PAGES);
   if (isFaqSlot(name)) return faqHtml(name);
   if (isExtraSlot(name)) return extraSlotHtml(name);
   fail(`unknown slot {{${name}}}`);
@@ -329,6 +349,7 @@ function pressSlotMd(name, lang, slug) {
   if (name === "logos") return PRESS_LOGOS.map((l) => `- ${en ? l.en : l.ar}: ${l.formats.map((f) => `${SITE}/brand/press/${l.base}.${f}`).join(" , ")}`).join("\n");
   if (name === "shots") return PRESS_SHOTS.map((s) => `- ${en ? s.en : s.ar}: ${SITE}/next/${s.file}.webp`).join("\n");
   if (name === "packages") return packagesMd();
+  if (name === "email_hub") return emailHubMd(EMAIL_PAGES);
   if (isFaqSlot(name)) return faqMd(name);
   if (isExtraSlot(name)) return extraSlotMd(name);
   fail(`unknown slot {{${name}}}`);
@@ -336,6 +357,7 @@ function pressSlotMd(name, lang, slug) {
 
 function renderBlocks(bl, toc, lang, slug) {
   let h2n = 0;
+  let en = 0;
   return bl
     .map((b) => {
       switch (b.type) {
@@ -346,6 +368,7 @@ function renderBlocks(bl, toc, lang, slug) {
           return `<h2 id="${id}">${inline(b.text)}</h2>`;
         }
         case "h3": return `<h3>${inline(b.text)}</h3>`;
+        case "email": en += 1; return emailCardHtml(b, en, slug);
         case "slot": return pressSlot(b.name, lang, slug);
         case "p": return `<p>${inline(b.text)}</p>`;
         case "callout": return `<aside class="note"><p>${inline(b.text)}</p></aside>`;
@@ -429,7 +452,7 @@ function hubList(pages, current) {
 function relatedList(page, bySlug) {
   const items = page.related.map((s) => bySlug.get(s)).filter(Boolean);
   if (!items.length) return "";
-  const head = page.lang === "en" ? "Related pages" : "صفحات ذات صلة";
+  const head = page.lang === "en" ? "Related pages" : page.kind === "email" ? "نماذج قريبة" : "صفحات ذات صلة";
   return `<nav class="related" aria-labelledby="rel-h"><h2 id="rel-h">${head}</h2><ul class="cards">${items
     .map((p) => `<li><a class="card" href="${p.path}"><span class="card-t">${esc(p.h1)}</span><span class="card-s">${esc(p.summary)}</span></a></li>`)
     .join("")}</ul></nav>`;
@@ -439,15 +462,15 @@ function jsonLd(page, faq, howto, pages) {
   const hub = pages.find((p) => p.slug === "index");
   const crumbs = [
     { name: page.lang === "en" ? "Home" : "الرئيسية", item: `${SITE}/` },
-    ...(page.slug === "index" || page.lang === "en" || page.kind === "page" ? [] : [{ name: "دليل طلاقة", item: hub.url }]),
+    ...(page.slug === "index" || page.lang === "en" || page.kind === "page" || page.kind === "emailhub" ? [] : page.kind === "email" ? [{ name: EMAIL_HUB_CRUMB, item: `${SITE}${EMAIL_HUB_PATH}` }] : [{ name: "دليل طلاقة", item: hub.url }]),
     { name: page.crumb, item: page.url },
   ];
   const out = [
     ORG_LD, // WebSite lives on the homepage only (2026-12-19); pages point at it by @id
-    page.kind === "press" || page.kind === "page"
+    page.kind === "press" || page.kind === "page" || page.kind === "emailhub"
       ? {
           "@context": "https://schema.org",
-          "@type": page.schema || "WebPage",
+          "@type": page.kind === "emailhub" ? "CollectionPage" : page.schema || "WebPage",
           "@id": `${page.url}#webpage`,
           url: page.url,
           name: page.title,
@@ -500,6 +523,16 @@ function jsonLd(page, faq, howto, pages) {
       description: page.description,
       inLanguage: "ar",
       step: howto.steps.map((s, n) => ({ "@type": "HowToStep", position: n + 1, name: s.name, text: s.text.join(" ") })),
+    });
+  }
+  if (page.kind === "emailhub") {
+    out.push({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "@id": `${page.url}#list`,
+      name: page.h1,
+      numberOfItems: EMAIL_PAGES.length,
+      itemListElement: EMAIL_PAGES.map((p, n) => ({ "@type": "ListItem", position: n + 1, name: p.crumb, url: p.url })),
     });
   }
   if (page.slug === "pricing") out.push(...coursesLd(page.url));
@@ -591,7 +624,7 @@ function renderPage(page, pages, bySlug) {
   const bl = blocks(page.body);
   if (!bl.length || bl[0].type !== "p") fail(`${page.file}: the page must open with the answer paragraph`);
   const faq = extractFaq(page, bl);
-  if (page.slug !== "index" && !faq.length) fail(`${page.file}: no FAQ found (## أسئلة شائعة → ### questions)`);
+  if (page.slug !== "index" && page.kind !== "emailhub" && !faq.length) fail(`${page.file}: no FAQ found (## أسئلة شائعة → ### questions)`);
   const howto = page.howto ? extractHowto(bl) : null;
   if (page.howto && (!howto || !howto.steps.length)) fail(`${page.file}: howto: true but no «## خطوات…» section with ### steps`);
   const toc = [];
@@ -616,7 +649,9 @@ function renderPage(page, pages, bySlug) {
     ? `<a href="/">Fluentia Academy</a><span aria-hidden="true">›</span><span aria-current="page">${esc(page.crumb)}</span>`
     : page.slug === "index"
       ? `<a href="/">الرئيسية</a><span aria-hidden="true">‹</span><span aria-current="page">دليل طلاقة</span>`
-      : page.kind === "page"
+      : page.kind === "email"
+        ? `<a href="/">الرئيسية</a><span aria-hidden="true">‹</span><a href="${EMAIL_HUB_PATH}">${EMAIL_HUB_CRUMB}</a><span aria-hidden="true">‹</span><span aria-current="page">${esc(page.crumb)}</span>`
+      : page.kind === "page" || page.kind === "emailhub"
         ? `<a href="/">الرئيسية</a><span aria-hidden="true">‹</span><span aria-current="page">${esc(page.crumb)}</span>`
       : `<a href="/">الرئيسية</a><span aria-hidden="true">‹</span><a href="/guide/">دليل طلاقة</a><span aria-hidden="true">‹</span><span aria-current="page">${esc(page.crumb)}</span>`;
 
@@ -655,7 +690,7 @@ ${alternates.join("\n")}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/brand/app-tile-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/brand/app-tile-180.png">
-<meta property="og:type" content="${page.kind === "page" ? "website" : "article"}">
+<meta property="og:type" content="${page.kind === "page" || page.kind === "emailhub" ? "website" : "article"}">
 <meta property="og:site_name" content="أكاديمية طلاقة">
 <meta property="og:locale" content="${en ? "en_US" : "ar_SA"}">
 <meta property="og:url" content="${page.url}">
@@ -671,7 +706,7 @@ ${alternates.join("\n")}
 <meta name="twitter:title" content="${esc(page.h1)}">
 <meta name="twitter:description" content="${esc(page.description)}">
 <meta name="twitter:image" content="${OG_GUIDE}">
-<style>${CSS}${/^\{\{(cta_ielts|cta_work|mistakes_\w+)\}\}\s*$/m.test(page.body) ? extraCss : ""}${/^\{\{cta_(top|end)\}\}\s*$/m.test(page.body) ? ctaBoxCss : ""}${/^\{\{packages\}\}\s*$/m.test(page.body) ? packagesCss : ""}${/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqCss : ""}</style>
+<style>${CSS}${/^\{\{(cta_ielts|cta_work|mistakes_\w+)\}\}\s*$/m.test(page.body) ? extraCss : ""}${/^\{\{cta_(top|end)\}\}\s*$/m.test(page.body) || isEmail(page) ? ctaBoxCss : ""}${isEmail(page) ? emailCss : ""}${/^\{\{packages\}\}\s*$/m.test(page.body) ? packagesCss : ""}${/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqCss : ""}</style>
 ${ld.join("\n")}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-19G2SJ1WYL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-19G2SJ1WYL');</script>
@@ -686,7 +721,7 @@ ${OPENAI_PIXEL}
   <nav class="crumbs" aria-label="${en ? "Breadcrumb" : "مسار التنقل"}">${crumbHtml}</nav>
   <article class="doc">
     <header class="doc-head">
-      ${page.slug === "index" ? "" : `<p class="eyebrow">${en ? "Fluentia Academy · fact sheet" : page.kind === "page" ? "أكاديمية طلاقة · Fluentia Academy" : `دليل طلاقة · ${SECTIONS[page.section]}`}</p>`}
+      ${page.slug === "index" ? "" : `<p class="eyebrow">${en ? "Fluentia Academy · fact sheet" : page.kind === "page" ? "أكاديمية طلاقة · Fluentia Academy" : isEmail(page) ? "أكاديمية طلاقة · نماذج إيميلات العمل" : `دليل طلاقة · ${SECTIONS[page.section]}`}</p>`}
       <h1>${esc(page.h1)}</h1>
       <p class="updated">${updated}</p>
     </header>
@@ -697,7 +732,7 @@ ${bodyHtml}
     </div>
     ${hub}
   </article>
-  ${page.slug === "index" ? "" : ctaBox(page)}
+  ${page.slug === "index" ? "" : isEmail(page) ? emailCtaHtml(page) : ctaBox(page)}
   ${page.slug === "index" ? ctaBox(page) : relatedList(page, bySlug)}
 </main>
 <footer class="foot wrap">
@@ -720,7 +755,7 @@ ${bodyHtml}
   </div>
   ${legalRow(en)}
 </footer>
-${/^\{\{(faq_\w+|packages)\}\}\s*$/m.test(page.body) ? trackScript + "\n" : ""}${/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqScript + "\n" : ""}</body>
+${/^\{\{(faq_\w+|packages)\}\}\s*$/m.test(page.body) || isEmail(page) ? trackScript + "\n" : ""}${isEmail(page) ? emailScript + "\n" : ""}${/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqScript + "\n" : ""}</body>
 </html>
 `;
   return { html, faq, howto };
@@ -742,8 +777,9 @@ function legalRow(en) {
 // ── markdown mirror / llms files ─────────────────────────────────────────────
 
 function mirror(page) {
+  const mirrorN = { n: 0 };
   const updated = page.lang === "en" ? `Last updated: ${page.dateModified}` : `آخر تحديث: ${page.dateModified}`;
-  return `# ${page.h1}\n\n> ${page.description}\n\n${updated} · ${page.url}\n\n${page.body.trim().replace(/^\{\{(\w+)\}\}\s*$/gm, (_, n) => pressSlotMd(n, page.lang, page.slug))}\n`;
+  return `# ${page.h1}\n\n> ${page.description}\n\n${updated} · ${page.url}\n\n${page.body.trim().replace(/^:::email\n([\s\S]*?)\n:::\s*$/gm, (_, inner) => emailCardMd(parseEmailBlock(inner.split("\n"), "mirror"), ++mirrorN.n)).replace(/^\{\{(\w+)\}\}\s*$/gm, (_, n) => pressSlotMd(n, page.lang, page.slug))}\n`;
 }
 
 function priceLine(p) {
@@ -826,9 +862,24 @@ if (!existsSync(DIST)) fail("dist/ does not exist — run vite build first");
 const files = (await readdir(SRC)).filter((f) => f.endsWith(".md") && f !== "README.md");
 const pages = [];
 for (const f of files) pages.push(parseFile(f, await readFile(join(SRC, f), "utf8")));
+if (existsSync(SRC_EMAILS)) {
+  for (const f of (await readdir(SRC_EMAILS)).filter((x) => x.endsWith(".md") && x !== "README.md")) pages.push(parseFile(`emails/${f}`, await readFile(join(SRC_EMAILS, f), "utf8"), { email: true }));
+}
 pages.sort((a, b) => a.order - b.order);
 const bySlug = new Map(pages.map((p) => [p.slug, p]));
 if (!bySlug.has("index")) fail("content/guide/index.md is missing");
+if (new Set(pages.map((p) => p.path)).size !== pages.length) fail("two pages share one URL path");
+EMAIL_PAGES = pages.filter((p) => p.kind === "email");
+// Email pages: `related:` takes template slugs («sick-leave») or guide slugs; a template that is planned but not written yet is skipped.
+for (const p of pages.filter((x) => x.kind === "email")) {
+  p.related = p.related.map((r) => (bySlug.has(`emails/${r}`) ? `emails/${r}` : r)).filter((r) => {
+    if (bySlug.has(r)) return true;
+    if (EMAIL_PLAN.includes(r)) return false;
+    return true; // unknown → the generic check below fails with a clear message
+  });
+  const n = (p.body.match(/^:::email\s*$/gm) || []).length;
+  if (n < 3 || n > 5) fail(`${p.file}: a template page needs 3–5 :::email blocks (has ${n})`);
+}
 
 for (const p of pages) {
   for (const r of p.related) if (!bySlug.has(r)) fail(`${p.file}: related slug «${r}» does not exist`);
@@ -848,6 +899,7 @@ for (const p of pages) {
   if (p.description.length < 110 || p.description.length > 170) console.warn(`  ! ${p.file}: description is ${p.description.length} chars (target 140–160)`);
 }
 
+const emailsMarked = { done: false };
 const llmsFull = [llmsHead(), `\n_Last updated: ${pages.reduce((m, p) => (p.dateModified > m ? p.dateModified : m), "")}_\n`];
 const sitemapUrls = [];
 for (const page of pages) {
@@ -858,7 +910,7 @@ for (const page of pages) {
   await mkdir(dirname(mdFile), { recursive: true });
   await writeFile(htmlFile, html, "utf8");
   await writeFile(mdFile, mirror(page), "utf8");
-  llmsFull.push(`\n---\n\n${mirror(page)}`);
+  llmsFull.push(`\n---\n\n${isEmail(page) && !emailsMarked.done ? ((emailsMarked.done = true), "## Free English work-email templates (Arabic)\n\n") : ""}${mirror(page)}`);
   sitemapUrls.push({ loc: page.url, lastmod: page.dateModified, priority: page.slug === "index" || page.section === "core" ? "0.8" : "0.6" });
   console.log(`  ✓ ${page.path.padEnd(48)} ${Math.round(html.length / 1024)} kB`);
 }
@@ -878,6 +930,9 @@ ${list((p) => p.section === "intent" || p.section === "decision")}
 
 ## صفحات تعليمية
 ${list((p) => p.section === "learn")}
+
+## Free English work-email templates (Arabic)
+${list((p) => isEmail(p))}
 
 ## مجلة طلاقة — مقالات مطوّلة عن الإنجليزي في بيئة العمل
 ${JOURNAL_MANIFESTO} [فهرس المجلة](${SITE}/journal)

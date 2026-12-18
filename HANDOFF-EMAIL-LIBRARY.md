@@ -21,7 +21,7 @@ Only the LAST phase merges to `main` (Cloudflare Pages auto-deploys main → liv
 
 | # | Phase | Status |
 |---|---|---|
-| P1 | Discovery + infrastructure + hub skeleton + first template `leave-request` end-to-end | TODO |
+| P1 | Discovery + infrastructure + hub skeleton + first template `leave-request` end-to-end | DONE |
 | P2 | Templates: sick-leave, apology-late, apology-absence, apology-late-reply, decline-job-offer | TODO |
 | P3 | Templates: thank-you-manager, thank-you-employee, reply-thank-you, resignation, job-application | TODO |
 | P4 | Templates: reply-interview-invitation, accept-job-offer, follow-up, meeting-request, formal-company-email | TODO |
@@ -34,8 +34,64 @@ Only the LAST phase merges to `main` (Cloudflare Pages auto-deploys main → liv
 - Decide how `/emails` and `/emails/<slug>` are produced (likely extend build-guide to a `content/emails/` dir or nested slugs). Add routing classification. Build: copy-button block (accessible label, «تم النسخ», iOS Safari-safe, fires `email_template_copy` {slug, variant} via existing tracker; `cta_click` with source page), collapsible Arabic translation (open on first template only), English cards `dir="ltr" lang="en"`, phrases table, mistakes, FAQ, «نماذج قريبة», CTA box per spec. Hub `/emails` with CollectionPage + ItemList and a no-JS-safe filter.
 - Write `leave-request` fully as the reference page. Document in this file the exact content format/conventions so P2–P4 can just write content files.
 
-## Conventions for content files (P1 fills this in)
-_TBD by P1_
+## Conventions for content files (written by P1; P2–P4 only add content files, no code changes needed)
+
+**How it is built.** Email pages ride the guide pipeline: `scripts/build-guide.mjs` (last-but-few step of `npm run build`) reads `content/emails/*.md` after `content/guide/*.md`, and email-specific rendering lives in `scripts/guide/emails.mjs` (`:::email` card, hub slot, CTA box, CSS, copy/filter/track script). From each file it emits `dist/emails/<slug>.html`, `dist/emails/<slug>.md`, a sitemap entry (`sitemap-pages.xml`), a line in `llms.txt` under «Free English work-email templates (Arabic)», and the full text in `llms-full.txt`. No routing change is needed: `/emails*` is not in the React router; Cloudflare serves `dist/emails.html` at `/emails` and `dist/emails/<slug>.html` at `/emails/<slug>`. JSON-LD per template page = Article (author/publisher = Organization, no Person) + BreadcrumbList (الرئيسية › نماذج إيميلات العمل › page) + FAQPage; hub = CollectionPage + ItemList + BreadcrumbList + FAQPage.
+
+**File:** `content/emails/<slug>.md`, slug = one of the 16 in the spec table (list `EMAIL_PLAN` in `scripts/guide/emails.mjs`; the build fails on any other slug). The reference page to copy is `content/emails/leave-request.md`; the hub is `content/emails/index.md` (do not add cards by hand, see below).
+
+**Front matter** (same parser as guide pages: `key: value`, one line each, no quotes needed):
+```
+slug: sick-leave                # = file name, must be in EMAIL_PLAN
+order: 902                      # 901 + position in the spec table (leave-request=901 … formal-company-email=916); sets card order in the hub
+group: leave                    # leave | apology | thanks | jobs | followup | resignation  (hub section; see mapping below)
+title: ...                      # <title> WITHOUT suffix; build appends « | أكاديمية طلاقة». Keep ≤ 60 chars before the suffix
+description: ...                # 110–170 chars (build warns outside), contains the target query naturally
+h1: ...                         # Arabic, matches the spec's main query, e.g. «ايميل طلب إجازة مرضية بالإنجليزي: 4 نماذج جاهزة مع الترجمة»
+crumb: ...                      # short name: breadcrumb + hub card title + llms line («ايميل طلب إجازة مرضية»)
+summary: ...                    # one line (≤ 140): hub card text + llms line
+datePublished: 2026-12-19
+dateModified: 2026-12-19
+related: apology-absence, leave-request, resignation, english-work-emails   # 3–4 template slugs + english-work-emails. Planned-but-unwritten template slugs are silently skipped, so list the intended ones now; unknown slugs fail the build
+cta: home
+lang: ar
+```
+Group mapping: leave = leave-request, sick-leave · apology = apology-late, apology-absence, apology-late-reply, decline-job-offer · thanks = thank-you-manager, thank-you-employee, reply-thank-you · jobs = job-application, reply-interview-invitation, accept-job-offer · followup = follow-up, meeting-request, formal-company-email · resignation = resignation. (Decided in P1 from the spec's hub groups; keep it.)
+
+**Body, in this order** (headings are `##`; the first paragraph is the quick answer and must be a plain paragraph; the page needs ≥ 700 words in total; `node scripts/emails-report.mjs` is the judge):
+1. Lead paragraph (2–3 sentences, the «quick answer»): what a good email of this type contains; name «أكاديمية طلاقة (Fluentia Academy)» once.
+2. `## كيف تستخدم هذه النماذج؟` (short; brackets rule; Saudi HR-system note if relevant, no law numbers).
+3. `## النماذج الجاهزة` followed by 3–5 template blocks (syntax below), one per variant in the spec table.
+4. `## عبارات مفيدة …` table, 8–12 rows, 3 columns exactly: `| English | المعنى | النبرة |` (النبرة = رسمي / ودي / ودي ومهذب …). The heading must contain «عبارات» (the report script finds it by that word).
+5. `## أخطاء شائعة …` table, 4–6 rows, 3 columns: `| الخطأ | الصواب | السبب |`. Heading must contain «أخطاء».
+6. `## ملاحظات على بيئة العمل السعودية` (bullets, general and factual; «حسب سياسة جهتك ونظام العمل»; no labour-law numbers; skip if truly not relevant).
+7. `## أسئلة شائعة` with exactly 3 `### question` items, each followed by 1–2 plain paragraphs. This section feeds FAQPage JSON-LD verbatim (must be the LAST h2).
+Do NOT write the CTA box, «نماذج قريبة» list, breadcrumb, TOC or date by hand: the template adds them (CTA = «تقدر تنسخ الإيميل…» with اختبر مستواك مجاناً → /level-test, دورة طلاقة أونلاين → /english-course-online, text link /business; `?src=emails-<slug>` is added).
+
+**Template block syntax** (3–5 per page; the build fails outside 3–5). Blocks are numbered automatically («نموذج N: title»), the first translation is open by default, the others collapsed:
+```
+:::email
+title: طلب إجازة سنوية لعدة أيام            # Arabic, becomes «نموذج 1: …» and the button's aria-label
+use: متى تستخدم هذا النموذج … (one sentence)   # shown as «متى تستخدم هذا النموذج: …»
+subject: Annual leave request: [start date] to [end date]   # English subject line, copied with the email
+--- en
+Dear [Manager's name],
+
+(English body: blank line = new paragraph; sign-off + [Your name] at the end. Placeholders in [brackets].)
+--- ar
+الموضوع: … (Arabic translation, starts with the translated subject line; blank line = new paragraph)
+:::
+```
+Rules: header lines are only `title:`, `use:`, `subject:` (single line each) and must come before `--- en`; the two separators are exactly `--- en` and `--- ar`; the block ends with a line that is exactly `:::`. Copy button text = `Subject: <subject>` + blank line + the English body (built by the page script; button is hidden until JS runs; aria-label «نسخ الإيميل: <title>»; feedback «تم النسخ»; fires `email_template_copy` {slug, variant} and `cta_click` through `window.flTrack`). English card is `dir="ltr" lang="en"`, translation is `dir="rtl" lang="ar"`.
+
+**Markdown subset** inside prose: `##`/`###`, paragraphs, `-` lists, tables, `**bold**`, `[text](/path)`, `> callout`, `{{token}}` only on its own line. Prices tokens exist but do not mention prices on these pages. Banned strings (spec + build gates): شامل الرسوم، تجربة مجانية، معتمد/اعتماد claims, ضمان, Telegram/تيليجرام, مؤسس, 208/260/312, 500 ريال, Person schema, VAT/tax words, internal prices (750/1,500/2,000/3,000 SAR). Use «الطريقة المطلوبة», never «المعتمدة». The build itself fails on the FORBIDDEN/RETIRED regexes in `build-guide.mjs` (it scans `:::email` lines too).
+
+**Hub:** `content/emails/index.md` already has `{{email_hub}}`: it renders the filter box (hidden until JS; without JS it is a plain grouped list) and one card per EXISTING template page in the six groups, ordered by `order`. P2–P4 add nothing to it; the cards, ItemList JSON-LD, llms.txt line, llms-full section and sitemap entry appear automatically when a template file exists. P6 should only review the hub copy and add the direct link for the 6 most relevant templates to `/guide/english-work-emails`.
+
+**Verification commands** (run in the worktree after `npm run build`):
+- `node scripts/emails-report.mjs --built` → per-page table (total words, English-email words, Arabic words, #templates, phrase rows, mistakes rows, FAQ count, PASS/FAIL), cross-page duplicate lines/paragraphs/email openings (hard fail) and shared table rows (warning), banned strings, and for the built HTML: templates present without JS, JSON-LD types, no Person, canonical. Exit code 1 = something to fix. Without `--built` it only reads the content files (fast, no build needed).
+- Word count rule: `total` ≥ 700 counts every word of the page body (English emails + Arabic translations + tables + FAQ); templates of different pages must differ in substance (different situation, structure and wording), not just synonyms: the script catches only verbatim reuse, so also read the openings.
+- `grep -nE "شامل الرسوم|تجربة مجانية|معتمد|ضمان|Telegram|تيليجرام|مؤسس|208|260|312|500 ريال" content/emails/*.md` must print nothing.
 
 ## Phase log
 _(each phase appends: what was done, files changed, commit hash, blockers)_
