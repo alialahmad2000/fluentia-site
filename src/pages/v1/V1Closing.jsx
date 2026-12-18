@@ -5,7 +5,7 @@ import { STORIES, FAQ, FOUNDER, FINAL_CTA, FOOTER, NAV } from "../landing-v2/con
 import { Reveal, staggerParent, staggerItem, EASE, SPRING_SMOOTH } from "./motion";
 import { Magnetic } from "./V1Interactive";
 import BrandMark from "../../components/BrandMark";
-import { LegalStyles, LegalLine, PaymentBadges } from "../../components/LegalFooter";
+import { LegalStyles, LegalLine, PaymentBadges, SiteLinks } from "../../components/LegalFooter";
 import { LEGAL_LINKS } from "../../content/legal";
 import HomePicture from "../v5/HomePicture";
 import { useCta } from "./ctaContext";
@@ -324,7 +324,8 @@ export function V1FinalCTA({ data = FINAL_CTA } = {}) {
  * Footer
  * ──────────────────────────────────────────────────────────── */
 
-export function V1Footer() {
+/** `siteLinks` — a campaign page (cta context) still lists the site's main pages (brand sitelinks 2026-12-19, /private). */
+export function V1Footer({ siteLinks = false }) {
   const cta = useCta();
   return (
     <footer style={{ borderTop: "1px solid var(--v1-line)", padding: "clamp(44px, 6vw, 72px) 0 40px", position: "relative" }}>
@@ -389,6 +390,8 @@ export function V1Footer() {
           </>
           )}
         </div>
+
+        {cta && siteLinks ? <SiteLinks style={{ marginTop: 36, color: "var(--v1-t-mute)" }} /> : null}
 
         {/* Legal row — entity + CR + address, the four policies, accepted payment methods
             (Moyasar activation + Ministry of Commerce). Facts: src/content/legal.js. */}

@@ -498,7 +498,7 @@ export default function PrivatePage() {
               <V1FAQ data={FAQ_PRIVATE} closed />
               <V1FinalCTA data={FINAL} />
             </main>
-            <V1Footer />
+            <V1Footer siteLinks />
           </div>
           <SpotlightController />
 
