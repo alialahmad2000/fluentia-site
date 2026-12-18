@@ -166,6 +166,9 @@ function parseFile(name, raw) {
     // own URL via `path:`, no «دليل طلاقة» crumb, WebPage schema (or `schema:`), full brand title.
     kind: fm.kind === "press" ? "press" : fm.kind === "page" ? "page" : "guide",
     schema: fm.schema || null,
+    // money pages (2026-12-18): `ld: course|service` adds Course+Offer / Service+OfferCatalog JSON-LD for the packages in `ldPackages` (asas,tamayuz,fardi,intensive)
+    ld: fm.ld || null,
+    ldPackages: (fm.ldPackages || "asas,tamayuz,fardi,intensive").split(",").map((x) => x.trim()).filter(Boolean),
     // all pages use Organization as Article author (founder Person node removed 2026-12-18).
     author: "organization",
     body: m[2].replace(/\r/g, "").trim(),
@@ -497,11 +500,56 @@ function jsonLd(page, faq, howto, pages) {
   }
   if (page.slug === "pricing") out.push(...coursesLd(page.url));
   if (page.slug === "business") out.push(businessServiceLd(page));
+  if (page.ld === "course") out.push(...moneyCoursesLd(page));
+  if (page.ld === "service") out.push(moneyServiceLd(page));
   return out.map((o) => {
     const s = JSON.stringify(o).replace(/</g, "\\u003c");
     JSON.parse(s); // must round-trip
     return `<script type="application/ld+json">${s}</script>`;
   });
+}
+
+const PKG_KEYS = ["asas", "tamayuz", "fardi", "intensive"];
+const pickPackages = (page) => packages().filter((_, i) => page.ldPackages.includes(PKG_KEYS[i]));
+
+/** Money pages: one Course + Offer per package listed in `ldPackages` (official monthly SAR prices). */
+function moneyCoursesLd(page) {
+  const all = coursesLd(page.url);
+  return all.filter((_, i) => page.ldPackages.includes(PKG_KEYS[i]));
+}
+
+/** Money pages: a Service whose OfferCatalog lists the packages with their official prices. */
+function moneyServiceLd(page) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${page.url}#service`,
+    name: page.h1,
+    serviceType: "Live online English classes for adults",
+    description: page.description,
+    url: page.url,
+    inLanguage: "ar",
+    provider: { "@id": ORG_ID },
+    areaServed: [
+      { "@type": "City", name: "Riyadh" },
+      { "@type": "Country", name: "Saudi Arabia" },
+    ],
+    audience: { "@type": "Audience", audienceType: "Arabic-speaking adults learning English" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "باقات أكاديمية طلاقة",
+      itemListElement: pickPackages(page).map((p) => ({
+        "@type": "Offer",
+        name: p.name,
+        description: p.desc,
+        category: "Subscription",
+        price: p.price,
+        priceCurrency: "SAR",
+        availability: "https://schema.org/InStock",
+        url: page.url,
+      })),
+    },
+  };
 }
 
 /** /business: the corporate offer as a Service. No Offer/price node: there is no seat price (FACTS §00). */

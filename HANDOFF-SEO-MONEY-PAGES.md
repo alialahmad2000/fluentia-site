@@ -35,7 +35,7 @@
 - Do all of §1 (Person/founder removal everywhere incl. llms*.txt, about, en/about, press, ai; alternateName;
   disambiguation vs fluentlyacadmic.com and fluentia-academy.com).
 
-### P2 — New money pages A: /english-course-online + /academy (brief §2 rows 1 and 4) — TODO
+### P2 — New money pages A: /english-course-online + /academy (brief §2 rows 1 and 4) — DONE
 ### P3 — New money pages B: /riyadh + /adults + homepage hero link to /adults + homepage «دورة طلاقة» in title/H2 (brief §2 rows 2, 3, 7) — TODO
 ### P4 — Strengthen /guide/private-english-teacher-online, /private («تدريب انجليزي فردي»), /guide/ielts-private-training + its inbound links (brief §2 rows 5–6) — TODO
 ### P5 — Convert existing traffic: CTA boxes + in-text links on the 10 pages (brief §3) + CTR title/meta rewrites (brief §4) + 3–6 inbound links into each new page — TODO
@@ -94,5 +94,13 @@
 - Files: index.html, scripts/guide/org.mjs, scripts/build-guide.mjs, scripts/seo/{entity-check,weekly-check}.mjs, src/content/{seo,eliteContent}.js, src/lib/siteCheckout.js, src/pages/{AboutPage,articles/ArticlePage,journal/JournalArticle,level-test-v2/LevelTestV2,work/WorkEnglishPage}.jsx, 23x content/guide/*.md (incl. README).
 - Commit: 3a992e9 (code) + handoff commit (see git log). Pushed to origin/feat/seo-money-pages.
 - Blockers: none. Not verified by full build (no node_modules/dist; deliberately skipped, see gotchas); syntax-checked with node --check and ORG_LD==index.html verified.
+
+### P2 — DONE
+- Did: added 2 md money pages (`kind: page`, 1,000-1,050 words each, one H1, FAQ 8Q): `/english-course-online` (title «كورس إنجليزي أونلاين بمدربين سعوديين من 780 ر.س | طلاقة», 55 chars; Course+Offer x4 JSON-LD) and `/academy` (title «أكاديمية إنجليزي أونلاين في السعودية | أكاديمية طلاقة», 53 chars; Service + OfferCatalog with 4 Offers). Both also carry WebPage + BreadcrumbList + FAQPage; built-in CTA box (/checkout/asas + /level-test + WhatsApp) comes from the template.
+- Build hook added in scripts/build-guide.mjs: front-matter `ld: course|service` (+ optional `ldPackages: asas,tamayuz,fardi,intensive`) -> moneyCoursesLd / moneyServiceLd. P3 pages (/riyadh, /adults) can reuse it (`ld: service` or `course`).
+- Verified in dist after one `npm run build` (exit 0, check-jsonld-all/faq/home OK): 200-able static html, 1 H1, unique title, meta desc (english-course-online shortened afterwards to 150 chars, not rebuilt), self-canonical, all JSON-LD parses, in sitemap-pages.xml + llms.txt; none of the banned strings in the 2 pages (208/312 only appear inside SVG path data).
+- Files: content/guide/english-course-online.md, content/guide/academy.md, scripts/build-guide.mjs, this handoff.
+- Not done (by design, P5): inbound links from related guides into the 2 new pages; llms "Other pages" needs nothing (md pages auto-listed by section). Note: running `node scripts/build-guide.mjs` alone on an existing dist fails ("no </urlset>"); use full `npm run build`.
+- Blockers: none. node_modules now installed in the worktree (gitignored); dist/ exists from this build.
 
 ## FINAL REPORT
