@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/sync-prices.mjs && vite build && vite build --config vite.ssr.config.js && node scripts/prerender-meta.mjs && node scripts/build-guide.mjs && node scripts/build-sitemaps.mjs && node scripts/check-home-jsonld.mjs && node scripts/check-faq-jsonld.mjs && node scripts/check-jsonld-all.mjs",
+    "build": "node scripts/sync-prices.mjs && vite build && vite build --config vite.ssr.config.js && node scripts/prerender-meta.mjs && node scripts/build-guide.mjs && node scripts/build-sitemaps.mjs && node scripts/check-home-jsonld.mjs && node scripts/check-faq-jsonld.mjs && node scripts/check-jsonld-all.mjs && node scripts/check-founder-wording.mjs",
     "prices": "node scripts/sync-prices.mjs",
     "guide": "node scripts/build-guide.mjs",
     "seo:lastmod": "node scripts/seo/lastmod.mjs",

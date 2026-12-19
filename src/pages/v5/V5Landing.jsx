@@ -69,7 +69,7 @@ export default function V5Landing({ cinematic = false }) {
             <V1Pricing />
             {/* Stories hidden until real quotes exist — see STORIES in landing-v2/content.js */}
             <V1FAQ />
-            <Chapter num={6} label="كلمة المؤسس" />
+            <Chapter num={6} label="كلمة الفريق" />
             <V1Founder />
             <V1FinalCTA />
           </main>

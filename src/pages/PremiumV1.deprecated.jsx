@@ -49,7 +49,7 @@ const SECTIONS = [
   { id: 'stories',      number: '08', label: 'Student Stories',  title: 'Anonymous Case Studies',
     note: 'M.A., K.S., F.R. with specific results. Quote-style cards.' },
 
-  { id: 'founder',      number: '09', label: 'Founder Note',     title: 'Why Dr. Ali Built Fluentia',
+  { id: 'founder',      number: '09', label: 'Team Note',        title: 'Why We Built Fluentia',
     note: 'Warm, personal. After value is established, the story builds trust.' },
 
   { id: 'cta-footer',   number: '10', label: 'Final CTA',        title: 'Ready When You Are',

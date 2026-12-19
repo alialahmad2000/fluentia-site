@@ -113,7 +113,7 @@ const DOT_SECTIONS = [
   { id: "worth", label: "لماذا طلاقة" },
   { id: "pricing", label: "الباقات" },
   { id: "faq", label: "أسئلة" },
-  { id: "founder", label: "المؤسس" },
+  { id: "founder", label: "كلمتنا" },
 ];
 
 export function DotNav() {

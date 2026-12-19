@@ -100,7 +100,7 @@ export default function FounderSection() {
                 boxShadow: "var(--lp-shadow-amber-strong)",
               }}
             >
-              ع
+              ط
             </div>
             <div>
               <div

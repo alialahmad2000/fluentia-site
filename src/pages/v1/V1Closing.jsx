@@ -194,7 +194,7 @@ export function V1FAQ({ data = FAQ, embedded = false, closed = false, footerLink
 }
 
 /* ────────────────────────────────────────────────────────────
- * Founder — editorial letter with monogram seal
+ * Team letter — editorial letter with monogram seal
  * ──────────────────────────────────────────────────────────── */
 export function V1Founder() {
   return (
@@ -212,7 +212,7 @@ export function V1Founder() {
               fontFamily: "var(--v1-display)", fontSize: "2rem", fontWeight: 700, color: "var(--v1-gold-soft)",
               boxShadow: "0 0 40px rgba(242,193,78,0.12)",
             }}>
-              ع
+              ط
             </div>
             <span className="v1-eyebrow" style={{ color: "var(--v1-gold)", marginTop: 28 }}>{FOUNDER.eyebrow}</span>
             <h2 className="v1-headline" style={{ fontSize: "var(--v1-d2)" }}>{FOUNDER.headline}</h2>
@@ -247,7 +247,7 @@ export function V1Founder() {
               fontFamily: "'Aref Ruqaa', var(--v1-display)", fontSize: "2.5rem", fontWeight: 400,
               color: "var(--v1-gold-soft)", opacity: 0.9, lineHeight: 1.4,
             }}>
-              د. علي
+              طلاقة
             </span>
           </div>
         </Reveal>
