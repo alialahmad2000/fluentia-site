@@ -894,12 +894,13 @@ function renderLight(page, darkHtml, { crumbHtml, updated, lead, rest, bySlug, h
     if (nextH2 < 0) nextH2 = rest.length;
     const introHtml = renderBlocksLight(rest.slice(0, h2At), toc, page.lang, page.slug, state, { landing: true });
     state.h2n += 1;
+    toc.push({ id: `s${state.h2n}`, text: plain(rest[h2At].text) });
     const pkgH2 = rest[h2At];
     const compareHtml = renderBlocksLight(rest.slice(h2At + 1, nextH2), [], page.lang, page.slug, state, { landing: true });
     const band = IL.section(
       `<div class="il-sec-head"><h2 class="il-h2" id="s${state.h2n}">${inline(pkgH2.text)}</h2></div>${packageCards({ src })}<div class="il-prose il-land-compare">${compareHtml}</div>`,
       { tone: "sunken", labelledby: `s${state.h2n}` });
-    const restHtml = renderBlocksLight(rest.slice(nextH2), [], page.lang, page.slug, state, { landing: true });
+    const restHtml = renderBlocksLight(rest.slice(nextH2), toc, page.lang, page.slug, state, { landing: true });
     const { buyHref, levelHref } = ctaParts(page);
     const actionsHtml = IL.button({ href: buyHref, label: "اشترك الحين", cta: "adults_hero_buy" }) + IL.button({ href: levelHref, label: "اختبر مستواك مجاناً", variant: "secondary", cta: "adults_hero_level" });
     const factsHtml = IL.facts([
@@ -908,7 +909,7 @@ function renderLight(page, darkHtml, { crumbHtml, updated, lead, rest, bySlug, h
       { label: "وحدة على المنصّة بين الحصص", value: "72" },
       { label: "حصص المجموعات بعد الساعة", value: "8", unit: "مساءً" },
     ]);
-    return done(landingMain({ page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: inline(lead.text), actionsHtml, factsHtml, introHtml, packagesHtml: band, restHtml, ctaHtml, relatedHtml }));
+    return done(landingMain({ page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: inline(lead.text), actionsHtml, factsHtml, tocItems: toc, introHtml, packagesHtml: band, restHtml, ctaHtml, relatedHtml }));
   }
 
   const bodyHtml = renderBlocksLight(rest, toc, page.lang, page.slug, state);

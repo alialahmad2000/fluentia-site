@@ -114,7 +114,7 @@ ${packagesHtml}
  * the first sections, the packages band, the rest, the CTA. The text of the page is the page's own; the hero only
  * restates it (the lead paragraph, the price and the numbers that are already in the body).
  */
-export function landingMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, actionsHtml, factsHtml, introHtml, packagesHtml, restHtml, ctaHtml, relatedHtml }) {
+export function landingMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, actionsHtml, factsHtml, tocItems = [], introHtml, packagesHtml, restHtml, ctaHtml, relatedHtml }) {
   return `<div class="il-land-top">
   <div class="il-wrap">
     <nav class="il-crumbs" aria-label="مسار التنقل">${crumbHtml}</nav>
@@ -131,6 +131,7 @@ export function landingMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, a
   </div>
 </div>
 <div class="il-wrap il-land-body">
+  <nav class="il-jump" aria-labelledby="toc-h"><h2 id="toc-h">في هذه الصفحة</h2><ol>${tocItems.map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join("")}</ol></nav>
   <div class="il-prose il-land-prose">
 ${introHtml}
   </div>

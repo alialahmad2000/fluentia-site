@@ -662,3 +662,9 @@ html.il-html .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
   .il-land-facts { margin-top: 0; }
   .il-land-facts .il-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.il-jump { max-width: 760px; margin: 0 auto clamp(32px, 4vw, 48px); }
+.il-jump h2 { font-size: 14px; line-height: 1.6; font-weight: 700; color: var(--il-ink-2); margin-bottom: 10px; }
+.il-jump ol { display: flex; flex-wrap: wrap; gap: 8px; }
+.il-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border: 1px solid var(--il-line-2); border-radius: var(--il-pill); background: var(--il-surface); font-size: 15px; line-height: 1.5; color: var(--il-ink); text-decoration: none; }
+@media (hover: hover) { .il-jump a:hover { border-color: var(--il-ink); } }
+.il-prose .il-feat, .il-prose .il-flow { padding: 0; margin-inline: 0; }
