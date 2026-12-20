@@ -39,7 +39,7 @@ Started 2026-12-20. An orchestrator runs ONE fresh subagent per phase, in order.
 | P1 | Shared light system for BOTH page systems: tokens, full homepage header + footer, section, button, card, package cards, table, FAQ accordion, breadcrumb, CTA band. One source of truth for React and the static generator. `/` unchanged | opus | DONE |
 | P2 | Guide/article template rebuilt on it (all `/guide/*`, city, `/emails*`, press, ai, en pages), then `/adults` as a landing page (spec 3g) | sonnet | DONE (728f05d) |
 | P3 | `/business` bespoke (3a) | sonnet | DONE (see P3 log) |
-| P4 | `/prices` bespoke (3f) | sonnet | TODO |
+| P4 | `/prices` bespoke (3f) | sonnet | DONE (see P4 log) |
 | P5 | `/private` premium (3d) | sonnet | TODO |
 | P6 | `/about` (3c) + `/stories` (3b) | sonnet | TODO |
 | P7 | `/level-test` (3e), visual layer only, one full live run | sonnet | TODO |
@@ -104,3 +104,10 @@ Live `/adults` at 1440 (scroll 0 and 700):
 
 ### Orchestrator review of P3 (2026-12-21): for P10
 - `/business` at 390: the hero eyebrow sits ~8 px under the sticky header. The top padding of the static landing hero on mobile is too tight (compare the homepage hero's top spacing). Check every `il-land-top`/bespoke hero at 390.
+
+## P4 log (/prices bespoke pricing page) — DONE
+- Commits: 918872c (+ this HANDOFF commit). `pricing.md` is `theme: light` + `layout: prices`; `scripts/guide/light-prices.mjs` (`pricesMain`) builds it, wired in `renderLight` like `business`. CSS: `il-pr-*` block at the end of `il.css`.
+- Page: hero (H1, «باختصار» summary card, navy price-at-a-glance, jump chips) -> packages band (shared `packageCards` shown ONCE, two tracks, who-fits from existing COPY; phones: each track is a swipe row, next card peeks) -> private compare table, Malak story, FIT list + picker (existing `script()` from packages-html.mjs, now exported), paths -> markdown sections: «جدول الأسعار» transposed to a 4-column comparison table (stacked per row on phones), details cards, terms, business/free pair, choose, sources, FAQ accordion. Anchors kept: `rp-track-*`, `rp-fit`, `rp-picker`, `pk-result`, `rp-<card>`.
+- Dead dark path REMOVED (build output of all 81 pages + .md mirrors + llms*.txt + sitemap verified byte-identical before/after): `scripts/guide/guide.css`, the dark body/footer/`<style>` template in `renderPage` (now builds only the head, passed as `headHtml` to `lightHead`/`lightPage`), `renderBlocks`, `ctaBox`, `hubList`, `relatedList`, `legalRow`, `tocHtml`. Left (harmless dead exports, no longer imported): `packagesHtml`/`packagesCss`, `faqCss`, `extraCss`, `emailCss`, `introCss`, `ctaBoxCss`, `emailCtaHtml`, `introCtaHtml` in their modules; the `lightSlot` «not a light slot yet — P4» guard. Non-light pages now fail the build.
+- QA on my preview deployment: parity `/prices --expect-light` 0 FAIL; 7 other static pages + `/` 0 FAIL; shots 390/1440: no overflow, gradient, glow or blur (navy blocks are the intentional homepage navy). Reviewed the 390 carousel, chips row (one-row scroll on phones), stacked tables.
+- Note for P5+: `lightTable` / `IL.table({stack:true})` both stack on phones; `.il-pr-jump` shows how to make a long TOC a one-row scroller on phones.
