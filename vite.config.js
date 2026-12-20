@@ -44,12 +44,14 @@ export default defineConfig({
         main: root('./index.html'),
         tour: root('./tour.html'),
       },
-      // inner-light (docs/inner-light): the light inner-page system is ONE chunk, so its stylesheet is one cacheable
-      // assets/inner-light-<hash>.css that the React pages (via the manifest) and the static guide pages
-      // (scripts/build-guide.mjs) both link. Nothing on `/` imports these modules.
+      // inner-light (docs/inner-light): the light stylesheet is ONE cacheable assets/inner-light-<hash>.css that the
+      // React pages (via the manifest) and the static guide pages (scripts/build-guide.mjs) both link.
+      // ONLY il.css goes in the manual chunk: it has no imports, so the chunk is pure CSS. Listing the JS modules
+      // here made Rollup move their shared dependencies (prices, whatsapp, track…) into the chunk, and then the
+      // main entry, `/` included, loaded it (seen on the P1 preview, 2026-12-21).
       output: {
         manualChunks(id) {
-          if (/[\\/]src[\\/]inner-light[\\/](index\.jsx|il\.css|shell\.js|components\.js|packages\.js|menu\.js|routes\.js)$/.test(id)) return 'inner-light'
+          if (/[\\/]src[\\/]inner-light[\\/]il\.css$/.test(id)) return 'inner-light'
         },
       },
     },
