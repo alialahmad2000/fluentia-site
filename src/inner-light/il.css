@@ -796,7 +796,7 @@ html.il-html .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
 .il-bz-quote-h .il-actions { margin-top: 26px; }
 
 /* subtle reveal: CSS-only, content is visible without it and under reduced motion */
-@keyframes il-bz-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes il-bz-rise { from { opacity: .6; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .il-bz-rv { animation: il-bz-rise .6s var(--il-ease) both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
