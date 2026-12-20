@@ -668,3 +668,4 @@ html.il-html .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
 .il-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border: 1px solid var(--il-line-2); border-radius: var(--il-pill); background: var(--il-surface); font-size: 15px; line-height: 1.5; color: var(--il-ink); text-decoration: none; }
 @media (hover: hover) { .il-jump a:hover { border-color: var(--il-ink); } }
 .il-prose .il-feat, .il-prose .il-flow { padding: 0; margin-inline: 0; }
+.il .nw { white-space: nowrap; }
