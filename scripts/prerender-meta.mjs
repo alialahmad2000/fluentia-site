@@ -38,6 +38,7 @@ import { JOURNAL } from "../src/content/journal/index.js";
 import { WORK_PAGES } from "../src/content/workEnglish.js";
 import { assertRouterClassified, cloudflareRedirectsFile } from "./cloudflare-routing.mjs";
 import { expectedRewrites } from "./sync-vercel-rewrites.mjs";
+import { LIGHT_ROUTES } from "../src/inner-light/routes.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -329,7 +330,9 @@ function chunkHead(html, path) {
  *  key / scroll, or after 8 s at the latest). Until it has run, a tap on a WhatsApp link is held,
  *  the entry is loaded at once, and the tap is replayed (once a placeholder href="#" has been filled in by hydration, waiting up to 10 s) so installWhatsAppClickTracking
  *  (src/lib/track.js) still sees it and no conversion event is lost. */
-const LIGHT_THEME_ROUTES = new Set(["/"]);
+// `/` plus the inner pages converted to the light system (src/inner-light/routes.js, docs/inner-light/COMPONENTS.md).
+const LIGHT_THEME_ROUTES = new Set(["/", ...LIGHT_ROUTES]);
+const LIGHT_INNER_ROUTES = new Set(LIGHT_ROUTES);
 const LIGHT_THEME_COLOR = "#FAF8F4";
 const DEFER_MAIN_ROUTES = new Set(["/"]); // Phase 3: the light page became `/`. Guarantees below (Orchestrator decision).
 function deferMain(html, path) {
@@ -408,6 +411,14 @@ for (const seo of targets) {
   page = withBreadcrumb(page, seo);
   // Routes on the light design get the light page's background as the browser chrome colour (= --bg-page in src/pages/preview-light/tokens.css).
   if (LIGHT_THEME_ROUTES.has(seo.path)) page = page.replace(/<meta name="theme-color" content="[^"]*"\s*\/?>/, `<meta name="theme-color" content="${LIGHT_THEME_COLOR}" />`);
+  // inner-light pages: the light ground from the very first byte (html.il-html paints #FAF8F4 before any CSS file
+  // arrives), and the light stylesheet must be in the head (LightPage's data-route-chunk) or the page would paint unstyled.
+  if (LIGHT_INNER_ROUTES.has(seo.path)) {
+    if (!/data-route-chunk="/.test(page) || !/\/assets\/inner-light-[^"]+\.css/.test(page)) throw new Error(`inner-light: ${seo.path} is in LIGHT_ROUTES but its page has no <LightPage chunk> / inner-light CSS in the head`);
+    page = page
+      .replace(/<html lang="(ar|en)" dir="(rtl|ltr)"/, '<html class="il-html" lang="$1" dir="$2"')
+      .replace("</head>", `    <style>html.il-html,html.il-html body{background:${LIGHT_THEME_COLOR};color:#0F1B2D}</style>\n    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/kufam-800-arabic.woff2">\n  </head>`);
+  }
   await writeFile(file, page, "utf8");
   written += 1;
   console.log(`  ✓ ${seo.path.padEnd(28)} → ${file.replace(`${ROOT}/`, "")}  (${Math.round(page.length / 1024)} kB)`);

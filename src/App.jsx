@@ -45,6 +45,10 @@ const AscentLanding = lazy(() => import('./pages/ascent/AscentLanding'));
 const JourneyLanding = lazy(() => import('./pages/journey/JourneyLanding'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+// inner-light (docs/inner-light): the light inner-page system. A converted route gets the light fallback below
+// and is listed in src/inner-light/routes.js. /il-gallery = the component gallery (noindex, unlinked; P10 removes it).
+const InnerLightGallery = lazy(() => import('./inner-light/Gallery'));
+const LightFallback = <div style={{minHeight:'100vh',background:'#FAF8F4'}} />;
 const TermsOfService = lazy(() => import('./pages/TermsOfService'));
 import LegalFooter from './components/LegalFooter';
 import { PRICES, fmt } from './content/prices.js';
@@ -1405,7 +1409,8 @@ function AppRoutes(){
       <Route path="/work-english/:slug" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#0a0e1a'}} />}><WorkEnglishPage /></Suspense>} />
       {/* «الأفعال الشاذة» — free public irregular-verbs reference + trainer (prerendered, indexable). */}
       <Route path="/verbs" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#050b16'}} />}><VerbsPage /></Suspense>} />
-      <Route path="/privacy" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#060e1c'}} />}><PrivacyPolicy /></Suspense>} />
+      <Route path="/privacy" element={<Suspense fallback={LightFallback}><PrivacyPolicy /></Suspense>} />
+      <Route path="/il-gallery" element={<Suspense fallback={LightFallback}><InnerLightGallery /></Suspense>} />
       <Route path="/terms" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#060e1c'}} />}><TermsOfService /></Suspense>} />
       <Route path="/subscription-policy" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#060e1c'}} />}><SubscriptionPolicy /></Suspense>} />
       <Route path="/complaints" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#060e1c'}} />}><ComplaintsPolicy /></Suspense>} />

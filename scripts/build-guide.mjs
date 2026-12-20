@@ -41,6 +41,8 @@ import { extraSlotHtml, extraSlotMd, extraCss, isExtraSlot } from "./guide/extra
 import { trackScript } from "./guide/track-inline.mjs";
 import { EMAIL_GROUPS, EMAIL_PLAN, EMAIL_HUB_CRUMB, EMAIL_HUB_PATH, emailCardHtml, emailCardMd, emailCss, emailCtaHtml, emailHubHtml, emailHubMd, emailScript, parseEmailBlock, isIntroSlot, introHelperHtml, introHelperMd, introCtaHtml, introCss } from "./guide/emails.mjs";
 import { faqHtml, faqMd, faqCss, faqScript, faqItemsOfBody, isFaqSlot } from "./guide/faq-html.mjs";
+import { lightAssets, lightCta, lightPage, lightRelated } from "./guide/light-template.mjs";
+import { GUIDE_CORE } from "../src/content/guideCore.js";
 
 import { toPortal } from "../src/lib/portal.js";
 import {
@@ -181,6 +183,8 @@ function parseFile(name, raw, opts = {}) {
     ldPackages: (fm.ldPackages || "asas,tamayuz,fardi,intensive").split(",").map((x) => x.trim()).filter(Boolean),
     // all pages use Organization as Article author (founder Person node removed 2026-12-18).
     author: "organization",
+    // inner-light (2026-12-21): `theme: light` renders the page with the light template (scripts/guide/light-template.mjs).
+    theme: fm.theme === "light" ? "light" : null,
     body: m[2].replace(/\r/g, "").trim(),
   };
   page.path = page.slug === "index" ? "/guide/" : page.slug.startsWith("en/") ? `/${page.slug}` : `/guide/${page.slug}`;
@@ -359,7 +363,7 @@ function pressSlotMd(name, lang, slug) {
   fail(`unknown slot {{${name}}}`);
 }
 
-function renderBlocks(bl, toc, lang, slug) {
+function renderBlocks(bl, toc, lang, slug, light = false) {
   let h2n = 0;
   let en = 0;
   return bl
@@ -375,11 +379,11 @@ function renderBlocks(bl, toc, lang, slug) {
         case "email": en += 1; return emailCardHtml(b, en, slug);
         case "slot": return pressSlot(b.name, lang, slug);
         case "p": return `<p>${inline(b.text)}</p>`;
-        case "callout": return `<aside class="note"><p>${inline(b.text)}</p></aside>`;
+        case "callout": return `<aside class="${light ? "il-note" : "note"}"><p>${inline(b.text)}</p></aside>`;
         case "ul": return `<ul>${b.items.map((x) => `<li>${inline(x)}</li>`).join("")}</ul>`;
         case "ol": return `<ol>${b.items.map((x) => `<li>${inline(x)}</li>`).join("")}</ol>`;
         case "table":
-          return `<div class="table" tabindex="0" role="region" aria-label="جدول"><table><thead><tr>${b.head.map((c) => `<th scope="col" dir="auto">${inline(c)}</th>`).join("")}</tr></thead><tbody>${b.rows
+          return `<div class="${light ? "il-table" : "table"}" tabindex="0" role="region" aria-label="جدول"><table><thead><tr>${b.head.map((c) => `<th scope="col" dir="auto">${inline(c)}</th>`).join("")}</tr></thead><tbody>${b.rows
             .map((r) => `<tr>${r.map((c, ci) => (ci === 0 ? `<th scope="row" dir="auto">${inline(c)}</th>` : `<td dir="auto">${inline(c)}</td>`)).join("")}</tr>`)
             .join("")}</tbody></table></div>`;
         default: return "";
@@ -415,22 +419,31 @@ const campaign0 = (page) => encodeURIComponent(page.slug.replace("/", "-"));
 // «طالب وميزانيتك محدودة؟ كلّمنا» (the price ladder, 2026-12-10): same message as src/components/pricing/TopTiers.jsx.
 const STUDENT_WA = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("السلام عليكم، أدرس حالياً وميزانيتي محدودة. وش الخيار اللي يناسبني؟")}`;
 
-function ctaBox(page) {
+/** The words and links of the page-end CTA, shared by the dark ctaBox and the light template. */
+function ctaParts(page) {
   const { bookHref, waHref } = bookingLinks(page);
   const levelHref = `/level-test?src=guide_${encodeURIComponent(page.slug.replace("/", "-"))}`;
+  const en = page.lang === "en";
+  const lead = en
+    ? `Choose your package and pay directly; a group usually starts within a week or two. Private packages can also start with a paid initial meeting (SAR ${PRICES.meeting} by card, Apple Pay or bank transfer, deducted from the first month). Monthly subscription, no long-term commitment.`
+    : page.cta === "private"
+      ? `التدريب الفردي تشترك فيه مباشرة، أو تبدأ بلقاء مبدئي مع د. علي، رسومه ${PRICES.meeting} ريال تُدفع بالبطاقة أو Apple Pay أو بتحويل بنكي وتُخصم من أول شهر. والسعر ثابت: ${fmt(PRICES.fardi_intensive)} ر.س شهرياً للمكثّف، و${fmt(PRICES.fardi)} ر.س للتدريب الفردي.`
+      : `تختار باقتك وتدفع مباشرة، والمجموعة تبدأ عند اكتمالها، بلا تاريخ بدء ثابت. والتدريب الفردي تقدر تبدأه باشتراك مباشر، أو بلقاء مبدئي رسومه ${PRICES.meeting} ريال تُخصم من أول شهر.`;
+  // 2026-12-10 direct checkout: static link, price and seat line live on the checkout page (server-driven).
+  const buyHref = `/checkout/${page.cta === "private" ? "private" : "asas"}?src=guide_${campaign0(page)}`;
+  return { en, lead, bookHref, waHref, levelHref, buyHref, waDisplay: WA_DISPLAY, studentWa: STUDENT_WA, isPrivate: page.cta === "private" };
+}
+
+function ctaBox(page) {
+  const { lead, bookHref, waHref, levelHref, buyHref } = ctaParts(page);
   if (page.lang === "en") {
     return `<section class="cta" aria-labelledby="cta-h">
   <h2 id="cta-h">Subscribe now</h2>
-  <p>Choose your package and pay directly; a group usually starts within a week or two. Private packages can also start with a paid initial meeting (SAR ${PRICES.meeting} by card, Apple Pay or bank transfer, deducted from the first month). Monthly subscription, no long-term commitment.</p>
+  <p>${lead}</p>
   <div class="cta-row"><a class="btn" href="${esc(bookHref)}">See the packages</a><a class="btn btn--ghost" href="${esc(waHref)}">WhatsApp ${WA_DISPLAY}</a></div>
 </section>`;
   }
-  const lead = page.cta === "private"
-    ? `التدريب الفردي تشترك فيه مباشرة، أو تبدأ بلقاء مبدئي مع د. علي، رسومه ${PRICES.meeting} ريال تُدفع بالبطاقة أو Apple Pay أو بتحويل بنكي وتُخصم من أول شهر. والسعر ثابت: ${fmt(PRICES.fardi_intensive)} ر.س شهرياً للمكثّف، و${fmt(PRICES.fardi)} ر.س للتدريب الفردي.`
-    : `تختار باقتك وتدفع مباشرة، والمجموعة تبدأ عند اكتمالها، بلا تاريخ بدء ثابت. والتدريب الفردي تقدر تبدأه باشتراك مباشر، أو بلقاء مبدئي رسومه ${PRICES.meeting} ريال تُخصم من أول شهر.`;
   const label = "شوف الباقات";
-  // 2026-12-10 direct checkout: static link, price and seat line live on the checkout page (server-driven).
-  const buyHref = `/checkout/${page.cta === "private" ? "private" : "asas"}?src=guide_${campaign0(page)}`;
   return `<section class="cta" aria-labelledby="cta-h">
   <h2 id="cta-h">الخطوة الأولى: اشترك الحين</h2>
   <p>${lead}</p>
@@ -762,7 +775,29 @@ ${bodyHtml}
 ${/^\{\{(faq_\w+|packages)\}\}\s*$/m.test(page.body) || hasCards(page) ? trackScript + "\n" : ""}${hasCards(page) ? emailScript + "\n" : ""}${/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqScript + "\n" : ""}</body>
 </html>
 `;
+  if (page.theme === "light") return { html: renderLight(page, html, { crumbHtml, updated, lead, rest, bySlug }), faq, howto };
   return { html, faq, howto };
+}
+
+// ── inner-light: the same page on the light system (frontmatter `theme: light`) ──
+let LIGHT_ASSETS = null; // set in main when at least one page is light
+function renderLight(page, darkHtml, { crumbHtml, updated, lead, rest, bySlug }) {
+  if (!LIGHT_ASSETS) fail("inner-light: light assets not prepared");
+  if (page.slug === "index" || page.kind === "email" || page.kind === "emailhub" || page.kind === "press" || page.cta === "intro")
+    fail(`${page.file}: theme: light does not support this page kind yet (index / email / press / intro CTA) — P2`);
+  if (/^\{\{\w+\}\}\s*$/m.test(page.body) || /^:::/m.test(page.body)) fail(`${page.file}: theme: light does not support {{slots}} or ::: blocks yet — P2`);
+  const toc = [];
+  const bodyHtml = renderBlocks(rest, toc, page.lang, page.slug, true);
+  const en = page.lang === "en";
+  const eyebrow = en ? "Fluentia Academy · fact sheet" : page.kind === "page" ? "أكاديمية طلاقة · Fluentia Academy" : `دليل طلاقة · ${SECTIONS[page.section]}`;
+  const items = page.related.map((s) => bySlug.get(s)).filter(Boolean);
+  return lightPage({
+    page, darkHtml, assets: LIGHT_ASSETS,
+    crumbHtml, eyebrow, updatedHtml: updated, leadHtml: inline(lead.text), tocItems: toc, bodyHtml,
+    ctaHtml: lightCta(ctaParts(page)),
+    relatedHtml: lightRelated({ head: en ? "Related pages" : "صفحات ذات صلة", items }),
+    scripts: "",
+  });
 }
 
 // ── legal row (Moyasar + Ministry of Commerce): same facts as the React footer,
@@ -902,6 +937,17 @@ for (const p of pages) {
   if (bt.length > 75) console.warn(`  ! ${p.file}: branded title is ${bt.length} chars (target ≤ 60-70)`);
   if (p.description.length < 110 || p.description.length > 170) console.warn(`  ! ${p.file}: description is ${p.description.length} chars (target 140–160)`);
 }
+
+// The light footer (src/inner-light/shell.js) lists the core guide pages from src/content/guideCore.js, which has
+// no filesystem access: it must stay equal to what the dark footer derives from the frontmatter here.
+{
+  const core = pages
+    .filter((p) => p.lang === "ar" && p.slug !== "index" && p.section === "core")
+    .sort((a, b) => a.order - b.order)
+    .map((p) => ({ href: p.path, label: p.crumb }));
+  if (JSON.stringify(core) !== JSON.stringify(GUIDE_CORE)) fail(`src/content/guideCore.js no longer matches the core guide pages — set it to:\n${JSON.stringify(core, null, 2)}`);
+}
+if (pages.some((p) => p.theme === "light")) LIGHT_ASSETS = await lightAssets(ROOT, DIST);
 
 const emailsMarked = { done: false };
 const llmsFull = [llmsHead(), `\n_Last updated: ${pages.reduce((m, p) => (p.dateModified > m ? p.dateModified : m), "")}_\n`];

@@ -44,6 +44,14 @@ export default defineConfig({
         main: root('./index.html'),
         tour: root('./tour.html'),
       },
+      // inner-light (docs/inner-light): the light inner-page system is ONE chunk, so its stylesheet is one cacheable
+      // assets/inner-light-<hash>.css that the React pages (via the manifest) and the static guide pages
+      // (scripts/build-guide.mjs) both link. Nothing on `/` imports these modules.
+      output: {
+        manualChunks(id) {
+          if (/[\\/]src[\\/]inner-light[\\/](index\.jsx|il\.css|shell\.js|components\.js|packages\.js|menu\.js|routes\.js)$/.test(id)) return 'inner-light'
+        },
+      },
     },
   },
 })

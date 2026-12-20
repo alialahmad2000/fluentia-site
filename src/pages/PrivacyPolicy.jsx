@@ -1,75 +1,25 @@
 import React from 'react';
 import Seo from "../components/Seo";
-import LegalLayout from './_shared/LegalLayout';
-import { Dates, LegalIdentity } from './_shared/legalText';
+// inner-light P1: /privacy is the React proof page of the light system (docs/inner-light/COMPONENTS.md).
+// Same text, headings, ids and links as before; only the frame and the styling changed.
+import { LegalPage, Dates, LegalIdentity, EnglishVersion } from '../inner-light/legal';
 import { LEGAL, LEGAL_DATES } from '../content/legal';
 
-const H1 = (props) => (
-  <h1
-    style={{
-      fontFamily: "'Playfair Display', Georgia, serif",
-      fontSize: 'clamp(1.75rem, 4vw, 2.5rem)',
-      fontWeight: 900,
-      color: '#f8fafc',
-      margin: '0 0 0.5rem',
-      lineHeight: 1.2,
-    }}
-    {...props}
-  />
-);
-
-const H2 = (props) => (
-  <h2
-    style={{
-      fontSize: '1.375rem',
-      fontWeight: 800,
-      color: '#38bdf8',
-      marginTop: '2.25rem',
-      marginBottom: '0.75rem',
-    }}
-    {...props}
-  />
-);
-
-const P = (props) => (
-  <p
-    style={{
-      fontSize: '1.0625rem',
-      lineHeight: 1.9,
-      color: '#cbd5e1',
-      margin: '0 0 1rem',
-    }}
-    {...props}
-  />
-);
-
-const Ul = (props) => (
-  <ul
-    style={{
-      fontSize: '1.0625rem',
-      lineHeight: 1.9,
-      color: '#cbd5e1',
-      paddingInlineStart: '1.5rem',
-      margin: '0 0 1rem',
-    }}
-    {...props}
-  />
-);
+const H2 = (props) => <h2 {...props} />;
+const P = (props) => <p {...props} />;
+const Ul = (props) => <ul {...props} />;
 
 export default function PrivacyPolicy() {
   const effective = LEGAL_DATES.privacyEffective;
   const updated = LEGAL_DATES.privacyUpdated;
   return (
-    <LegalLayout>
+    <LegalPage path="/privacy" chunk="PrivacyPolicy" title="سياسة الخصوصية" dates={<Dates effective={effective} updated={updated} />}>
       <Seo path="/privacy" />
-
-      <H1>سياسة الخصوصية</H1>
-      <Dates effective={effective} updated={updated} />
 
       <P>
         المسؤول عن بياناتك: {LEGAL.nameAr} ({LEGAL.brandAr})، {LEGAL.crLabelAr} <span dir="ltr">{LEGAL.cr}</span>،{' '}
         {LEGAL.addressAr}. بيانات المنشأة كاملة في{' '}
-        <a href="#legal-identity" style={{ color: '#38bdf8', textDecoration: 'none' }}>آخر الصفحة</a>.
+        <a href="#legal-identity">آخر الصفحة</a>.
       </P>
 
       <H2>1. مقدمة</H2>
@@ -173,7 +123,7 @@ export default function PrivacyPolicy() {
       </Ul>
       <P>
         لممارسة أيٍّ من هذه الحقوق، راسلنا على{' '}
-        <a href={`mailto:${LEGAL.email}`} style={{ color: '#38bdf8', textDecoration: 'none' }}>
+        <a href={`mailto:${LEGAL.email}`}>
           {LEGAL.email}
         </a>{' '}
         وسنرد خلال 30 يوماً.
@@ -197,11 +147,8 @@ export default function PrivacyPolicy() {
         <button
           type="button"
           onClick={() => window.dispatchEvent(new Event('fluentia-open-cookie-settings'))}
-          style={{
-            font: 'inherit', fontWeight: 700, color: '#38bdf8', background: 'rgba(56,189,248,0.08)',
-            border: '1px solid rgba(56,189,248,0.3)', borderRadius: '0.5rem', padding: '0.5rem 0.875rem',
-            minHeight: 44, cursor: 'pointer', marginBlockStart: '0.25rem',
-          }}
+          className="il-btn il-btn--secondary il-btn--sm"
+          style={{ marginBlockStart: '0.25rem' }}
         >
           إعدادات ملفات تعريف الارتباط
         </button>
@@ -234,7 +181,7 @@ export default function PrivacyPolicy() {
       <H2>11. التواصل</H2>
       <P>
         لأي استفسار حول الخصوصية أو بياناتك، راسلنا:{' '}
-        <a href={`mailto:${LEGAL.email}`} style={{ color: '#38bdf8', textDecoration: 'none' }}>
+        <a href={`mailto:${LEGAL.email}`}>
           {LEGAL.email}
         </a>
       </P>
@@ -293,29 +240,7 @@ export default function PrivacyPolicy() {
       <LegalIdentity />
 
       {/* English section */}
-      <details
-        style={{
-          marginTop: '2.5rem',
-          padding: '1rem 1.25rem',
-          background: 'rgba(255,255,255,0.025)',
-          border: '1px solid rgba(255,255,255,0.06)',
-          borderRadius: '0.75rem',
-        }}
-      >
-        <summary style={{ cursor: 'pointer', fontWeight: 700, color: '#38bdf8', fontSize: '1rem' }}>
-          English version
-        </summary>
-        <div
-          dir="ltr"
-          style={{
-            marginTop: '1rem',
-            fontSize: '1rem',
-            lineHeight: 1.8,
-            color: '#cbd5e1',
-            fontFamily: "'Segoe UI', -apple-system, sans-serif",
-          }}
-        >
-          <h3 style={{ color: '#f8fafc', fontSize: '1.25rem' }}>Privacy Policy — Fluentia Academy</h3>
+      <EnglishVersion title="Privacy Policy — Fluentia Academy">
           <p>
             <strong>Effective:</strong> {effective.en} · <strong>Last updated:</strong> {updated.en}
           </p>
@@ -350,7 +275,7 @@ export default function PrivacyPolicy() {
           <p>
             <strong>Your rights (aligned with Saudi PDPL):</strong> access, correct, delete, object,
             withdraw consent, data portability. Email{' '}
-            <a href={`mailto:${LEGAL.email}`} style={{ color: '#38bdf8' }}>
+            <a href={`mailto:${LEGAL.email}`}>
               {LEGAL.email}
             </a>{' '}
             to exercise any right.
@@ -390,8 +315,7 @@ export default function PrivacyPolicy() {
           </p>
           <p>Governing law: Kingdom of Saudi Arabia (PDPL, Royal Decree No. M/19).</p>
           <LegalIdentity en />
-        </div>
-      </details>
-    </LegalLayout>
+      </EnglishVersion>
+    </LegalPage>
   );
 }

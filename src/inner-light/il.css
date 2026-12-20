@@ -331,6 +331,20 @@ select.il-input { padding-inline-end: 44px; background-image: url("data:image/sv
 .il-prose .il-faq p, .il-prose .il-faq li { color: var(--il-ink-2); }
 .il-prose .il-faq summary h3 { margin: 0; font: inherit; }
 
+/* legal / policy pages (src/inner-light/legal.jsx) */
+.il-section.il-legal { padding-top: clamp(24px, 4vw, 44px); }
+.il-legal-head { margin: 8px 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--il-line); }
+.il-legal-head .il-h1 { font-size: clamp(30px, 4vw, 46px); }
+.il-legal-head .il-updated { margin-top: 12px; }
+.il-legal-id { margin-block: 20px 0; }
+.il-legal-id-h { font-weight: 700; color: var(--il-ink); margin-bottom: 6px; }
+.il-legal-id .il-rows dd { font-size: 15.5px; }
+.il-legal-id a, .il-legal-en a { color: var(--il-ink); text-decoration: underline; text-decoration-color: #A89F8E; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.il-prose .il-legal-en { margin-top: 48px; }
+.il-legal-en .il-faq-a { padding-top: 4px; font-size: 16px; }
+.il-legal-en .il-faq-a h3 { margin-top: 0; }
+.il-legal-end { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--il-line); font-size: 14px; color: var(--il-ink-3); }
+
 /* article layout: reading column + a contents list that stays beside it on wide screens */
 .il-doc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-bottom: var(--il-section); }
 .il-doc > * { min-width: 0; }
@@ -348,6 +362,14 @@ select.il-input { padding-inline-end: 44px; background-image: url("data:image/sv
   .il-doc > .il-toc li + li { border-top: 0; }
   .il-doc > .il-toc a { min-height: 0; padding-block: 7px; font-size: 14.5px; }
 }
+
+/* static guide pages (theme: light): lead under the head, then CTA band + related pages after the article */
+.il-doc.il-guide { padding-bottom: clamp(40px, 6vw, 72px); }
+.il-guide > .il-head { padding-bottom: 0; }
+.il-guide-lead { max-width: var(--il-read); }
+.il-guide-end { padding-bottom: var(--il-section); }
+.il-guide-end > * + * { margin-top: clamp(40px, 6vw, 72px); }
+.il-related > .il-h3 { margin-bottom: 18px; }
 
 /* ---- institution logos + the exact disclaimer ---- */
 .il-logos-h { font-size: 14px; line-height: 1.7; font-weight: 600; color: var(--il-ink-2); }
@@ -471,7 +493,7 @@ select.il-input { padding-inline-end: 44px; background-image: url("data:image/sv
 .il-footer a { color: var(--il-on-navy); text-decoration: none; }
 @media (hover: hover) { .il-footer a:hover { color: var(--il-cream); text-decoration: underline; text-underline-offset: 4px; } }
 .il-foot-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
-@media (min-width: 900px) { .il-foot-grid { grid-template-columns: 1.5fr 2fr 1fr; gap: 48px; } }
+@media (min-width: 900px) { .il-foot-grid { grid-template-columns: 1.6fr 1fr 1fr; gap: 48px; } }
 .il-footer .il-foot-brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--il-cream); font-family: Alexandria, Kufam, Tajawal, sans-serif; font-size: 24px; line-height: 1; font-weight: 800; }
 .il-foot-brand img { width: 30px; height: 30px; }
 .il-foot-brand small { font-family: var(--il-font); font-size: 11.5px; font-weight: 600; letter-spacing: .16em; color: var(--il-on-navy); }
