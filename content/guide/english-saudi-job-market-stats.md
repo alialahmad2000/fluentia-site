@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: english-saudi-job-market-stats
 order: 51
 section: intent

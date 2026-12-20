@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: ielts-preparation-online-saudi
 order: 34
 section: intent

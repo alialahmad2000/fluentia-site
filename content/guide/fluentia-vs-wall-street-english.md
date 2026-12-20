@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: fluentia-vs-wall-street-english
 order: 43
 section: decision

@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: ielts-requirements-saudi-universities
 order: 46
 section: intent

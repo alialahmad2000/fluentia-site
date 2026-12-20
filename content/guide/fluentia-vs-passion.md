@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: fluentia-vs-passion
 order: 29
 section: decision

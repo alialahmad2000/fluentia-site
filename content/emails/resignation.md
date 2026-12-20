@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: resignation
 order: 910
 group: resignation

@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: english-for-work-saudi
 order: 55
 section: learn

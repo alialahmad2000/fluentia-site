@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: meeting-request
 order: 915
 group: followup

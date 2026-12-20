@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: job-application
 order: 911
 group: jobs

@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: private-training
 order: 6
 section: core

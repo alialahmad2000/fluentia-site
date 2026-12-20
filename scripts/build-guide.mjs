@@ -41,7 +41,11 @@ import { extraSlotHtml, extraSlotMd, extraCss, isExtraSlot } from "./guide/extra
 import { trackScript } from "./guide/track-inline.mjs";
 import { EMAIL_GROUPS, EMAIL_PLAN, EMAIL_HUB_CRUMB, EMAIL_HUB_PATH, emailCardHtml, emailCardMd, emailCss, emailCtaHtml, emailHubHtml, emailHubMd, emailScript, parseEmailBlock, isIntroSlot, introHelperHtml, introHelperMd, introCtaHtml, introCss } from "./guide/emails.mjs";
 import { faqHtml, faqMd, faqCss, faqScript, faqItemsOfBody, isFaqSlot } from "./guide/faq-html.mjs";
-import { lightAssets, lightCta, lightPage, lightRelated } from "./guide/light-template.mjs";
+import { lightAssets, lightCta, lightPage, lightRelated, standardMain, landingMain } from "./guide/light-template.mjs";
+import { lightBtn, faqLight, hubLight, emailHubLight, emailCtaLight, introCtaLight } from "./guide/light-slots.mjs";
+import { packageCards } from "../src/inner-light/packages.js";
+import * as IL from "../src/inner-light/components.js";
+import { COPY as PK_COPY } from "../src/content/packagesSection.js";
 import { GUIDE_CORE } from "../src/content/guideCore.js";
 
 import { toPortal } from "../src/lib/portal.js";
@@ -185,6 +189,7 @@ function parseFile(name, raw, opts = {}) {
     author: "organization",
     // inner-light (2026-12-21): `theme: light` renders the page with the light template (scripts/guide/light-template.mjs).
     theme: fm.theme === "light" ? "light" : null,
+    layout: fm.layout === "landing" ? "landing" : null, // inner-light: the landing layout (light pages only), see light-template.mjs landingMain()
     body: m[2].replace(/\r/g, "").trim(),
   };
   page.path = page.slug === "index" ? "/guide/" : page.slug.startsWith("en/") ? `/${page.slug}` : `/guide/${page.slug}`;
@@ -330,7 +335,8 @@ const PRESS_SHOTS = [
   { file: "shot-vocab", ar: "المفردات: بطاقة كلمة بمعناها بالعربي ومثال ونطق", en: "Vocabulary: a word card with its Arabic meaning, an example and audio" },
   { file: "shot-shadow", ar: "الترديد بصوتك: جملة إنجليزية مع نسبة تطابق النطق", en: "Shadowing: an English sentence with a pronunciation match score" },
 ];
-function pressSlot(name, lang, slug) {
+function pressSlot(name, lang, slug, light = false) {
+  if (light) return lightSlot(name, lang, slug);
   if (isCtaBoxSlot(name)) return ctaBoxHtml(slug, name.slice(4));
   const en = lang === "en";
   if (name === "logos") {
@@ -361,6 +367,87 @@ function pressSlotMd(name, lang, slug) {
   if (isFaqSlot(name)) return faqMd(name);
   if (isExtraSlot(name)) return extraSlotMd(name);
   fail(`unknown slot {{${name}}}`);
+}
+
+
+/** The light versions of the slots (scripts/guide/light-slots.mjs). Markup that scripts hook on keeps its class names. */
+function lightSlot(name, lang, slug) {
+  if (name === "packages") fail("inner-light: {{packages}} (the /prices page) is not a light slot yet — P4");
+  if (name === "logos" || name === "shots") return pressSlot(name, lang, slug, false);
+  if (isCtaBoxSlot(name)) return lightBtn(ctaBoxHtml(slug, name.slice(4)));
+  if (name === "email_hub") return emailHubLight(EMAIL_PAGES);
+  if (isIntroSlot(name)) return lightBtn(introHelperHtml());
+  if (isFaqSlot(name)) return faqLight(name);
+  if (isExtraSlot(name)) return lightBtn(extraSlotHtml(name));
+  fail(`unknown slot {{${name}}}`);
+}
+
+const splitLead = (text) => {
+  const m = String(text).match(/^\*\*(.+?)\*\*\s*([\s\S]*)$/);
+  return m ? { t: m[1], d: m[2] } : null;
+};
+
+/** One markdown table as the light table. ≤ 4 columns: each row becomes a card on phones; wider ones scroll with the first column pinned. */
+function lightTable(b) {
+  const stack = b.head.length <= 4;
+  return `<div class="il-table${stack ? " il-table--stack" : ""}" tabindex="0" role="region" aria-label="جدول"><table><thead><tr>${b.head.map((c) => `<th scope="col" dir="auto">${inline(c)}</th>`).join("")}</tr></thead><tbody>${b.rows
+    .map((r) => `<tr>${r.map((c, ci) => (ci === 0 ? `<th scope="row" dir="auto">${inline(c)}</th>` : `<td dir="auto"${stack ? ` data-label="${esc(plain(b.head[ci] ?? ""))}"` : ""}>${inline(c)}</td>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+
+/**
+ * Blocks → light HTML. `state` carries the h2 counter (ids s1, s2… as in the dark page) and the email-card counter
+ * across segments. The «أسئلة شائعة» section becomes the shared accordion (questions stay H3, answers stay in the HTML).
+ */
+function renderBlocksLight(bl, toc, lang, slug, state, { landing = false } = {}) {
+  const one = (b) => {
+    switch (b.type) {
+      case "h3": return `<h3>${inline(b.text)}</h3>`;
+      case "email": state.en += 1; return emailCardHtml(b, state.en, slug);
+      case "slot": return pressSlot(b.name, lang, slug, true);
+      case "p": return `<p>${inline(b.text)}</p>`;
+      case "callout": return `<aside class="il-note"><p>${inline(b.text)}</p></aside>`;
+      case "ul": {
+        const parts = b.items.map(splitLead);
+        if (landing && b.items.length >= 3 && parts.every((x) => x && x.d)) {
+          return `<ul class="il-feat">${parts.map((x) => `<li><strong class="il-feat-t">${inline(x.t)}</strong><span class="il-feat-d">${inline(x.d)}</span></li>`).join("")}</ul>`;
+        }
+        return `<ul>${b.items.map((x) => `<li>${inline(x)}</li>`).join("")}</ul>`;
+      }
+      case "ol": {
+        const parts = b.items.map(splitLead);
+        if (landing && parts.every((x) => x && x.d)) {
+          return `<ol class="il-flow">${parts.map((x) => `<li><strong class="il-flow-t">${inline(x.t)}</strong><span class="il-flow-d">${inline(x.d)}</span></li>`).join("")}</ol>`;
+        }
+        return `<ol>${b.items.map((x) => `<li>${inline(x)}</li>`).join("")}</ol>`;
+      }
+      case "table": return lightTable(b);
+      default: return "";
+    }
+  };
+  const out = [];
+  for (let i = 0; i < bl.length; i += 1) {
+    const b = bl[i];
+    if (b.type !== "h2") { out.push(one(b)); continue; }
+    state.h2n += 1;
+    const id = `s${state.h2n}`;
+    toc.push({ id, text: plain(b.text) });
+    out.push(`<h2 id="${id}">${inline(b.text)}</h2>`);
+    if (!FAQ_HEADINGS.test(plain(b.text))) continue;
+    // FAQ section: ### question + answer blocks → accordion
+    let j = i + 1;
+    const items = [];
+    const pre = [];
+    while (j < bl.length && bl[j].type !== "h2") {
+      if (bl[j].type === "h3") items.push({ q: plain(bl[j].text), html: [] });
+      else if (items.length) items[items.length - 1].html.push(one(bl[j]));
+      else pre.push(one(bl[j]));
+      j += 1;
+    }
+    if (!items.length) continue;
+    out.push(...pre, IL.faq(items.map((x) => ({ q: x.q, aHtml: x.html.join("") })), { level: 3 }));
+    i = j - 1;
+  }
+  return out.join("\n");
 }
 
 function renderBlocks(bl, toc, lang, slug, light = false) {
@@ -775,29 +862,62 @@ ${bodyHtml}
 ${/^\{\{(faq_\w+|packages)\}\}\s*$/m.test(page.body) || hasCards(page) ? trackScript + "\n" : ""}${hasCards(page) ? emailScript + "\n" : ""}${/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqScript + "\n" : ""}</body>
 </html>
 `;
-  if (page.theme === "light") return { html: renderLight(page, html, { crumbHtml, updated, lead, rest, bySlug }), faq, howto };
+  if (page.theme === "light") return { html: renderLight(page, html, { crumbHtml, updated, lead, rest, bySlug, pages }), faq, howto };
   return { html, faq, howto };
 }
 
 // ── inner-light: the same page on the light system (frontmatter `theme: light`) ──
 let LIGHT_ASSETS = null; // set in main when at least one page is light
-function renderLight(page, darkHtml, { crumbHtml, updated, lead, rest, bySlug }) {
+function renderLight(page, darkHtml, { crumbHtml, updated, lead, rest, bySlug, hub: darkHub, pages }) {
   if (!LIGHT_ASSETS) fail("inner-light: light assets not prepared");
-  if (page.slug === "index" || page.kind === "email" || page.kind === "emailhub" || page.kind === "press" || page.cta === "intro")
-    fail(`${page.file}: theme: light does not support this page kind yet (index / email / press / intro CTA) — P2`);
-  if (/^\{\{\w+\}\}\s*$/m.test(page.body) || /^:::/m.test(page.body)) fail(`${page.file}: theme: light does not support {{slots}} or ::: blocks yet — P2`);
-  const toc = [];
-  const bodyHtml = renderBlocks(rest, toc, page.lang, page.slug, true);
   const en = page.lang === "en";
-  const eyebrow = en ? "Fluentia Academy · fact sheet" : page.kind === "page" ? "أكاديمية طلاقة · Fluentia Academy" : `دليل طلاقة · ${SECTIONS[page.section]}`;
+  const state = { h2n: 0, en: 0 };
+  const toc = [];
+  const eyebrow = page.slug === "index" ? "" : en ? "Fluentia Academy · fact sheet" : page.kind === "page" ? "أكاديمية طلاقة · Fluentia Academy" : isEmail(page) ? "أكاديمية طلاقة · نماذج إيميلات العمل" : `دليل طلاقة · ${SECTIONS[page.section]}`;
   const items = page.related.map((s) => bySlug.get(s)).filter(Boolean);
-  return lightPage({
-    page, darkHtml, assets: LIGHT_ASSETS,
-    crumbHtml, eyebrow, updatedHtml: updated, leadHtml: inline(lead.text), tocItems: toc, bodyHtml,
-    ctaHtml: lightCta(ctaParts(page)),
-    relatedHtml: lightRelated({ head: en ? "Related pages" : "صفحات ذات صلة", items }),
-    scripts: "",
-  });
+  const relatedHtml = page.slug === "index" ? "" : lightRelated({ head: en ? "Related pages" : page.kind === "email" ? "نماذج قريبة" : "صفحات ذات صلة", items });
+  const ctaHtml = page.slug === "index" ? lightCta(ctaParts(page)) : isEmail(page) ? emailCtaLight(page) : page.cta === "intro" ? introCtaLight(page) : lightCta(ctaParts(page));
+  const src = `guide_${campaign0(page)}`;
+  const packagesBand = (innerAfter = "") => IL.section(
+    IL.sectionHead({ id: "packages", title: PK_COPY.heading, level: 2, leadHtml: `${esc(PK_COPY.renew)} <a href="${PK_COPY.policyHref}">${esc(PK_COPY.policyLabel)}</a>` }) + packageCards({ src }) + innerAfter,
+    { tone: "sunken", labelledby: "packages" });
+  const pkgIdx = rest.findIndex((b) => b.type === "table" && /^الباقة/.test(plain(b.head[0] || "")));
+  const trackers = (/^\{\{faq_\w+\}\}\s*$/m.test(page.body) || hasCards(page) ? trackScript + "\n" : "") + (hasCards(page) ? emailScript + "\n" : "") + (/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqScript + "\n" : "");
+  const done = (mainHtml) => lightPage({ page, darkHtml, assets: LIGHT_ASSETS, mainHtml, scripts: trackers });
+
+  if (page.layout === "landing") {
+    if (pkgIdx < 0) fail(`${page.file}: layout: landing needs a packages table («الباقة») in its body`);
+    let h2At = pkgIdx;
+    while (h2At >= 0 && rest[h2At].type !== "h2") h2At -= 1;
+    if (h2At < 0) fail(`${page.file}: the packages table has no H2 above it`);
+    let nextH2 = rest.findIndex((b, i) => i > pkgIdx && b.type === "h2");
+    if (nextH2 < 0) nextH2 = rest.length;
+    const introHtml = renderBlocksLight(rest.slice(0, h2At), toc, page.lang, page.slug, state, { landing: true });
+    state.h2n += 1;
+    const pkgH2 = rest[h2At];
+    const compareHtml = renderBlocksLight(rest.slice(h2At + 1, nextH2), [], page.lang, page.slug, state, { landing: true });
+    const band = IL.section(
+      `<div class="il-sec-head"><h2 class="il-h2" id="s${state.h2n}">${inline(pkgH2.text)}</h2></div>${packageCards({ src })}<div class="il-prose il-land-compare">${compareHtml}</div>`,
+      { tone: "sunken", labelledby: `s${state.h2n}` });
+    const restHtml = renderBlocksLight(rest.slice(nextH2), [], page.lang, page.slug, state, { landing: true });
+    const { buyHref, levelHref } = ctaParts(page);
+    const actionsHtml = IL.button({ href: buyHref, label: "اشترك الحين", cta: "adults_hero_buy" }) + IL.button({ href: levelHref, label: "اختبر مستواك مجاناً", variant: "secondary", cta: "adults_hero_level" });
+    const factsHtml = IL.facts([
+      { label: "تبدأ الباقات من", value: fmt(PRICES.asas), unit: "ر.س شهرياً" },
+      { label: "طلاب كحد أقصى في المجموعة", value: "7" },
+      { label: "وحدة على المنصّة بين الحصص", value: "72" },
+      { label: "حصص المجموعات بعد الساعة", value: "8", unit: "مساءً" },
+    ]);
+    return done(landingMain({ page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: inline(lead.text), actionsHtml, factsHtml, introHtml, packagesHtml: band, restHtml, ctaHtml, relatedHtml }));
+  }
+
+  const bodyHtml = renderBlocksLight(rest, toc, page.lang, page.slug, state);
+  const showPackages = pkgIdx >= 0 && page.lang === "ar" && page.kind !== "press" && !["ai", "index"].includes(page.slug);
+  return done(standardMain({
+    page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: inline(lead.text), tocItems: toc, bodyHtml,
+    hubHtml: page.slug === "index" ? hubLight(pages, page, SECTIONS) : "",
+    packagesHtml: showPackages ? packagesBand() : "", ctaHtml, relatedHtml,
+  }));
 }
 
 // ── legal row (Moyasar + Ministry of Commerce): same facts as the React footer,

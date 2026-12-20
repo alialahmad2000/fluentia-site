@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: scholarship-english-requirements
 order: 45
 section: intent

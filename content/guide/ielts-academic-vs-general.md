@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: ielts-academic-vs-general
 order: 49
 section: learn

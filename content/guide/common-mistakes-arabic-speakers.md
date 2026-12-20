@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: common-mistakes-arabic-speakers
 order: 22
 section: learn

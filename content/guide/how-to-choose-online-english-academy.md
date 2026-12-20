@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: how-to-choose-online-english-academy
 order: 14
 section: decision

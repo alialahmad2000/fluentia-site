@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: apology-absence
 order: 904
 group: apology

@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: saudi-english-proficiency-ef-epi
 order: 52
 section: decision

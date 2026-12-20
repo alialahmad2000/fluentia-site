@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: riyadh
 path: /riyadh
 kind: page

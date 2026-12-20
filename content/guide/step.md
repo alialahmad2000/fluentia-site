@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: step
 order: 12
 section: intent

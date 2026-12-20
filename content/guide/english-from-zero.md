@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: english-from-zero
 order: 8
 section: intent

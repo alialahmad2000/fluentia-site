@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: english-for-job-interviews
 order: 19
 section: learn

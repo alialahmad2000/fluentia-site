@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: ielts-for-nurses-health-saudi
 order: 47
 section: intent

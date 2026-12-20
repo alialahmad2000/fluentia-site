@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: english-pronunciation-arabic-speakers
 order: 58
 section: learn

@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: english-conversation-course
 order: 34
 section: intent

@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: fluentia-vs-berlitz
 order: 27
 section: decision

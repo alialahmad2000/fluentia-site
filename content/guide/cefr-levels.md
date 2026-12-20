@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: cefr-levels
 order: 17
 section: learn

@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: en/about
 order: 24
 section: trust

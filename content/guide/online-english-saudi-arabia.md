@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: online-english-saudi-arabia
 order: 13
 section: intent

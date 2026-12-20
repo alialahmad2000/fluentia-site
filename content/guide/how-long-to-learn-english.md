@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: how-long-to-learn-english
 order: 18
 section: learn

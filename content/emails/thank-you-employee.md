@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: thank-you-employee
 order: 908
 group: thanks

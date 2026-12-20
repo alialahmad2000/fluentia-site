@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: leave-request
 order: 901
 group: leave

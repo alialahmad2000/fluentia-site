@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: ielts
 order: 10
 section: intent

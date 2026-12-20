@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: academy
 path: /academy
 kind: page

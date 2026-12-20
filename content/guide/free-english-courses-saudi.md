@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: free-english-courses-saudi
 order: 50
 section: decision

@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: english-meetings-calls
 order: 56
 section: learn

@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: english-course-online
 path: /english-course-online
 kind: page

@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: fluentia-vs-british-council
 order: 42
 section: decision

@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: english-work-emails
 order: 54
 section: learn

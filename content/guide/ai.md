@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: ai
 path: /ai
 kind: page

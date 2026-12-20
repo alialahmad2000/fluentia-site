@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: en/press
 kind: press
 order: 38

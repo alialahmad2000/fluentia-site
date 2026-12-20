@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: formal-company-email
 order: 916
 group: followup

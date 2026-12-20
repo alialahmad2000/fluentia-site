@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: saudi-english-mistakes-data
 order: 36
 section: trust

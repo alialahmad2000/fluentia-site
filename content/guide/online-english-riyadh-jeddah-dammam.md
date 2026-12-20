@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: online-english-riyadh-jeddah-dammam
 order: 35
 section: intent

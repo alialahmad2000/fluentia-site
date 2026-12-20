@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: decline-job-offer
 order: 906
 group: apology

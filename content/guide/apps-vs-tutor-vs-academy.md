@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: apps-vs-tutor-vs-academy
 order: 15
 section: decision

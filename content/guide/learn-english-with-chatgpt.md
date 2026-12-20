@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: learn-english-with-chatgpt
 order: 53
 section: decision

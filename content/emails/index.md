@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: index
 order: 900
 title: نماذج إيميلات العمل بالإنجليزي جاهزة للنسخ

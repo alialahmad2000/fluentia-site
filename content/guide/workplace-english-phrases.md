@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: workplace-english-phrases
 order: 20
 section: learn

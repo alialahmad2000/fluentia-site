@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: reply-interview-invitation
 order: 912
 group: jobs

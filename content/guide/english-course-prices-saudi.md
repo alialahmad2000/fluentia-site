@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: english-course-prices-saudi
 order: 30
 section: decision

@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: index
 order: 1
 section: core

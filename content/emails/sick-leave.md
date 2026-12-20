@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: sick-leave
 order: 902
 group: leave

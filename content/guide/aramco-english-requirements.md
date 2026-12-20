@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: aramco-english-requirements
 order: 57
 section: intent

@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: group-vs-private
 order: 16
 section: decision

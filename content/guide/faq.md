@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: faq
 order: 4
 section: core

@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: ielts-private-training
 order: 33
 section: intent

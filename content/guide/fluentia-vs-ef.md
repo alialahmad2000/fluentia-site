@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: fluentia-vs-ef
 order: 28
 section: decision

@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: thank-you-manager
 order: 907
 group: thanks

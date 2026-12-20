@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: irregular-verbs
 order: 21
 section: learn

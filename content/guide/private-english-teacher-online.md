@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: private-english-teacher-online
 order: 32
 section: intent

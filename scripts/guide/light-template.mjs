@@ -72,12 +72,84 @@ export function lightRelated({ head, items }) {
   return `<nav class="il-related" aria-labelledby="rel-h"><h2 class="il-h3" id="rel-h">${esc(head)}</h2>${linkCards(items.map((p) => ({ href: p.path, title: p.h1, text: p.summary })))}</nav>`;
 }
 
-/** The whole light page. */
-export function lightPage({ page, darkHtml, assets, crumbHtml, eyebrow, updatedHtml, leadHtml, tocItems, bodyHtml, ctaHtml, relatedHtml, scripts }) {
+const SUMMARY_LABEL = { ar: "باختصار", en: "In short" };
+
+/** Summary «باختصار»: the answer paragraph, in a clean card. */
+const summaryHtml = (en, leadHtml) =>
+  `<div class="il-summary il-guide-sum"><p class="il-summary-h">${en ? SUMMARY_LABEL.en : SUMMARY_LABEL.ar}</p><p>${leadHtml}</p></div>`;
+
+/** The article layout: crumbs, hero, summary, contents rail + prose, then (wide) hub / packages / CTA / related. */
+export function standardMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, tocItems, bodyHtml, hubHtml = "", packagesHtml = "", ctaHtml, relatedHtml }) {
   const en = page.lang === "en";
-  const toc = tocItems.length >= 4
+  const toc = tocItems.length >= 4 && page.slug !== "index"
     ? `<nav class="il-toc" aria-labelledby="toc-h"><h2 id="toc-h">${en ? "On this page" : "في هذه الصفحة"}</h2><ol>${tocItems.map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join("")}</ol></nav>`
     : "";
+  return `<div class="il-wrap">
+  <nav class="il-crumbs" aria-label="${en ? "Breadcrumb" : "مسار التنقل"}">${crumbHtml}</nav>
+  <article class="il-doc il-guide${page.kind === "press" ? " il-press" : ""}">
+    <header class="il-head il-guide-head">
+      <div class="il-head-in">
+        ${eyebrow ? `<p class="il-eyebrow">${eyebrow}</p>` : ""}
+        <h1 class="il-h1">${esc(page.h1)}</h1>
+        <p class="il-updated">${updatedHtml}</p>
+      </div>
+    </header>
+    ${summaryHtml(en, leadHtml)}
+    ${toc}
+    <div class="il-prose">
+${bodyHtml}
+    </div>
+  </article>
+</div>
+${hubHtml ? `<div class="il-wrap il-guide-hub">${hubHtml}</div>` : ""}
+${packagesHtml}
+<div class="il-wrap il-guide-end">
+  ${ctaHtml}
+  ${relatedHtml}
+</div>`;
+}
+
+/**
+ * The landing layout (frontmatter `layout: landing`, used by /adults): a poster hero with the actions, a facts strip,
+ * the first sections, the packages band, the rest, the CTA. The text of the page is the page's own; the hero only
+ * restates it (the lead paragraph, the price and the numbers that are already in the body).
+ */
+export function landingMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, actionsHtml, factsHtml, introHtml, packagesHtml, restHtml, ctaHtml, relatedHtml }) {
+  return `<div class="il-land-top">
+  <div class="il-wrap">
+    <nav class="il-crumbs" aria-label="مسار التنقل">${crumbHtml}</nav>
+    <header class="il-land-hero">
+      <div class="il-land-copy">
+        ${eyebrow ? `<p class="il-eyebrow">${eyebrow}</p>` : ""}
+        <h1 class="il-h1 il-land-h1">${esc(page.h1)}</h1>
+        <p class="il-lead il-land-lead">${leadHtml}</p>
+        <div class="il-actions il-land-actions">${actionsHtml}</div>
+        <p class="il-updated">${updatedHtml}</p>
+      </div>
+      <div class="il-land-facts">${factsHtml}</div>
+    </header>
+  </div>
+</div>
+<div class="il-wrap il-land-body">
+  <div class="il-prose il-land-prose">
+${introHtml}
+  </div>
+</div>
+${packagesHtml}
+<div class="il-wrap il-land-body il-land-rest">
+  <div class="il-prose il-land-prose">
+${restHtml}
+  </div>
+</div>
+<div class="il-wrap il-guide-end">
+  ${ctaHtml}
+  ${relatedHtml}
+</div>`;
+}
+
+/** The whole light page. `mainHtml` = standardMain() or landingMain(). */
+export function lightPage({ page, darkHtml, assets, mainHtml, scripts }) {
+  const en = page.lang === "en";
   return `<!doctype html>
 <html class="il-html" lang="${en ? "en" : "ar"}" dir="${en ? "ltr" : "rtl"}">
 <head>${lightHead(darkHtml, assets)}<script defer src="${assets.jsHref}"></script>
@@ -85,27 +157,7 @@ export function lightPage({ page, darkHtml, assets, crumbHtml, eyebrow, updatedH
 <body class="il">
 ${headerHtml({ path: page.path, lang: page.lang })}
 <main id="il-main" class="il-main">
-<div class="il-wrap">
-  <nav class="il-crumbs" aria-label="${en ? "Breadcrumb" : "مسار التنقل"}">${crumbHtml}</nav>
-  <article class="il-doc il-guide">
-    <header class="il-head">
-      <div class="il-head-in">
-        ${eyebrow ? `<p class="il-eyebrow">${eyebrow}</p>` : ""}
-        <h1 class="il-h1">${esc(page.h1)}</h1>
-        <p class="il-updated">${updatedHtml}</p>
-      </div>
-    </header>
-    <p class="il-lead il-guide-lead">${leadHtml}</p>
-    ${toc}
-    <div class="il-prose">
-${bodyHtml}
-    </div>
-  </article>
-</div>
-<div class="il-wrap il-guide-end">
-  ${ctaHtml}
-  ${relatedHtml}
-</div>
+${mainHtml}
 </main>
 ${footerHtml({ lang: page.lang })}
 ${scripts}</body>

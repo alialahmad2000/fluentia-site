@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: follow-up
 order: 914
 group: followup

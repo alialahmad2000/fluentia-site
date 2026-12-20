@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: press
 path: /press
 kind: press

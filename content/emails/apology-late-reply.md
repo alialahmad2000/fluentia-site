@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: apology-late-reply
 order: 905
 group: apology

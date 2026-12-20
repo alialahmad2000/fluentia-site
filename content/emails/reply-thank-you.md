@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: reply-thank-you
 order: 909
 group: thanks

@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: self-introduction-interview
 order: 59
 section: learn

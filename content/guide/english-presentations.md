@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: english-presentations
 order: 55
 section: learn

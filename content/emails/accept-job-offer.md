@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: accept-job-offer
 order: 913
 group: jobs

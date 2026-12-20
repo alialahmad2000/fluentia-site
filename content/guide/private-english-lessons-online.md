@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: private-english-lessons-online
 order: 11
 section: intent

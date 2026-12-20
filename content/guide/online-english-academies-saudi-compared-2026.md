@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: online-english-academies-saudi-compared-2026
 order: 25
 section: decision

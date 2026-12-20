@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: fluentia-vs-preply
 order: 26
 section: decision

@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: fluentia-vs-yalla-english
 order: 44
 section: decision

@@ -1,4 +1,6 @@
 ---
+theme: light
+layout: landing
 slug: adults
 path: /adults
 kind: page

@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: speaking-fluency
 order: 9
 section: intent

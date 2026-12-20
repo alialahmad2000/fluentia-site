@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: apology-late
 order: 903
 group: apology

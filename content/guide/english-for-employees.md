@@ -1,4 +1,5 @@
 ---
+theme: light
 slug: english-for-employees
 order: 31
 section: intent
