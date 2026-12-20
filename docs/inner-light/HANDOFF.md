@@ -87,3 +87,9 @@ Delivered: the shared light system in `src/inner-light/` + `scripts/guide/light-
 - `/adults`: frontmatter `layout: landing` -> poster hero (two actions, facts strip from numbers already in the body), feature cards for the first `ul`, numbered flow for the `ol`, jump links (keeps the `/adults#sN` anchors), packages band with the table under it, FAQ accordion, CTA.
 - Trackers: `trackScript` only where the dark page had it (faq slot pages, `:::` cards); the new package cards on other guide pages have no tracker.
 - Checks: llms.txt, llms-full.txt, sitemap.xml and the .md mirrors byte-identical to before; JSON-LD identical on all 81 pages. Preview parity: 81 static URLs --expect-light -> only /business and /prices fail (intentionally dark); all 130 baseline URLs 0 FAILED, 1 pre-existing warn (/privacy, header/footer links).
+
+### Orchestrator review of P2 (2026-12-21), assigned to P3 as a first small task
+Live `/adults` at 1440 (scroll 0 and 700):
+1. ~200 px dead band between the hero's last-updated line and «في هذه الصفحة» (`.il-land-top` is 928 px tall; the bottom padding or a min-height is too generous). Tighten it to the section rhythm the homepage uses.
+2. Axis mismatch: the hero text's right edge is at x≈1310, but the body column (contents chips, H2s, cards) ends at x≈1100. On a landing-style page, the body should share the hero's right edge, or the hero should share the body's grid. Pick one axis, and check the other P2 page types for the same issue.
+3. Gap: the new package cards on guide pages have no click tracking (P2 note). Check what the homepage package cards fire and copy that exactly. If the homepage fires nothing on them, leave it.
