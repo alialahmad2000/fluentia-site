@@ -20,6 +20,7 @@
  * A JSON report is written to <outDir>/report.json and a short table to stdout. Images stay out of git: keep outDir outside the repo.
  * Exit code 1 when any page has overflow, errors, a gradient, a glow, a blur or a serif heading.
  */
+import { CHROMIUM_ARGS } from "./pages-dev-route.mjs";
 import { createRequire } from "node:module";
 import { mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
@@ -114,7 +115,7 @@ function audit() {
 
 const slug = (p) => (p === "/" ? "home" : p.replace(/^\//, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/-+$/, "").slice(0, 50) || "page");
 const { chromium } = loadPlaywright();
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: CHROMIUM_ARGS });
 const report = []; let bad = 0;
 try {
   for (const p of targets) for (const w of widths) {

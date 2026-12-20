@@ -22,6 +22,7 @@
  * (fluentia.academy, www., *.pages.dev, the preview host) compare equal.
  *   --expect-light  also FAIL when theme-color is not #FAF8F4 (use on converted pages).
  */
+import "./pages-dev-route.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { gzipSync, gunzipSync } from "node:zlib";
