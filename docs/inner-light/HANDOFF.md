@@ -35,7 +35,7 @@ Started 2026-12-20. An orchestrator runs ONE fresh subagent per phase, in order.
 ## Phases
 | # | Phase | Model | Status |
 |---|---|---|---|
-| P0 | Discovery + baseline: extract the homepage design tokens and patterns → `DESIGN-SYSTEM.md`; every public route with its source file, system, layout and theme → `ROUTES.md`; parity tool `tools/inner-light/parity.mjs` + baseline of every public URL from production | sonnet | TODO |
+| P0 | Discovery + baseline: extract the homepage design tokens and patterns → `DESIGN-SYSTEM.md`; every public route with its source file, system, layout and theme → `ROUTES.md`; parity tool `tools/inner-light/parity.mjs` + baseline of every public URL from production | sonnet | DONE |
 | P1 | Shared light system for BOTH page systems: tokens, full homepage header + footer, section, button, card, package cards, table, FAQ accordion, breadcrumb, CTA band. One source of truth for React and the static generator. `/` unchanged | opus | TODO |
 | P2 | Guide/article template rebuilt on it (all `/guide/*`, city, `/emails*`, press, ai, en pages), then `/adults` as a landing page (spec 3g) | sonnet | TODO |
 | P3 | `/business` bespoke (3a) | sonnet | TODO |
@@ -50,3 +50,17 @@ Started 2026-12-20. An orchestrator runs ONE fresh subagent per phase, in order.
 Out of scope: `/` itself, noindex archives (`/home-dark /home-v1 /join-v1 /classic /v1 /v2 /v4 /v5 /cine* /journey /ascent /aurora /legacy /preview* /start-v1 /level-test-v1 /join-classic`), `/tour`, app.fluentia.academy.
 
 ## Phase log
+
+### P0 — DONE (2026-12-20)
+Delivered: `DESIGN-SYSTEM.md`, `ROUTES.md`, `tools/inner-light/parity.mjs`, `tools/inner-light/shot.mjs`, baseline.
+- **Baseline**: `docs/inner-light/baseline/` (130 URLs from production sitemaps + checkout/support/status extras, 14 redirects, 2 non-HTML hashes; 3.9 MB, in repo). Taken 2026-12-20 from https://fluentia.academy.
+- **Parity**: `node tools/inner-light/parity.mjs compare docs/inner-light/baseline <baseUrl> [paths…] [--expect-light] [--quiet]` (exit 1 on any FAIL). Re-snapshot: `… snapshot <baseUrl> <outDir>`. Proven: prod vs baseline = 130 clean; a tampered copy fails (title, JSON-LD, h1 count, canonical, missing heading/link/text). Hosts `*.pages.dev`/preview are normalised to `ORIGIN`. Reordering tolerated; text/link/heading *moved* into header/footer = WARN; removed = FAIL. Use `--expect-light` on pages that should have `theme-color #FAF8F4`.
+- **Screenshots**: `node tools/inner-light/shot.mjs <baseUrl> <outDir> [paths…] [--widths 390,1440] [--no-images]`. Playwright is not a project dependency; shot.mjs finds it via `$PLAYWRIGHT_DIR`, `./node_modules`, then `~/projects/fluentia-lms/node_modules/playwright` (v1.60, matches cached chromium-1223), then the npx cache. Blocks analytics/pixel hosts. Baselines: `~/worktrees/_inner-light-shots/before/` (`/ /business /stories /about /private /level-test /prices /adults`, 390 + 1440, `report.json`). The `/` ones are P1's proof that the homepage did not change.
+- **Cloudflare preview**: branch `feat/inner-light` DID build: `wrangler pages deployment list --project-name fluentia-site` shows Preview / `feat/inner-light` / `09b942c` → `https://c903e59f.fluentia-site.pages.dev` (per-deploy URL; branch alias is presumably `https://feat-inner-light.fluentia-site.pages.dev`, unverified). **Waiting**: poll that command (`--json` ignores format, parse the table) until a row with your commit sha appears (~2-6 min); each push makes a new hash URL. **Caveat**: from this Mac every `*.pages.dev` host (even the production alias) timed out in TLS, so content of the preview was NOT fetched and `parity compare <preview>` was not run. If it still times out in your session, verify previews through `npx wrangler pages deployment list` + the Cloudflare dashboard link and run parity after merge against `https://fluentia.academy`.
+- **Findings / contradictions**:
+  1. Logo disclaimer on `/` reads «وهذا **ما** يعني شراكة أو اعتماد منها» (`PreviewLight.jsx:40`): almost certainly missing «لا». Not changed (frozen content); needs Ali's decision.
+  2. Live navy package card is `fardi` (التدريب الفردي), not the 3,100 intensive (stale comments in `sections.css`).
+  3. Dark/other pages the handoff table misses: `/mac/` (static, P9), `/status` (third dark `#0a0e1a`, P9); `/careers/pledge|invite`, `/m/:token`, booking pages are already light but in warm `#fbf6ee` (P9 = re-skin). See ROUTES.md.
+  4. The "light system" is the old dark page overridden by `.theme-light` CSS (inlined `?inline` strings), so P1 cannot just import it: see DESIGN-SYSTEM.md §0.
+  5. The spec says `git add -A` + push to main; handoff rules override it (precise paths, branch only).
+  6. `shot.mjs`: 2 console errors on `/` are Supabase `ERR_NAME_NOT_RESOLVED` from this sandbox, not a page bug. `/business`, `/prices`, `/adults` report 2 gradients each (guide.css), `/private` 59 gradients + 83 shadows: P2/P5 targets.
