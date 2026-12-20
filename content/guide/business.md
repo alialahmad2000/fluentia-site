@@ -16,6 +16,8 @@ related: english-for-employees, pricing, group-vs-private, private-training, how
 cta: home
 howto: false
 lang: ar
+theme: light
+layout: business
 ---
 أكاديمية طلاقة (Fluentia Academy) تدرّب موظفي الشركات والجهات على الإنجليزي أونلاين، بحصص مباشرة عبر Google Meet مع مدربين ومدربات سعوديين، في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي. الموظفون يدخلون نفس باقات الأكاديمية بأسعارها الشهرية (من {{price:asas}} إلى {{price:fardi_intensive}} ريال للموظف)، وللشركات: عرض حسب عدد الموظفين. تبدأ الجهة برسالة على [واتساب](https://wa.me/966558669974) أو على البريد hi@fluentia.academy فيها عدد الموظفين وهدف التدريب.
 

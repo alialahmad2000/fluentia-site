@@ -41,6 +41,7 @@ import { extraSlotHtml, extraSlotMd, extraCss, isExtraSlot } from "./guide/extra
 import { trackScript } from "./guide/track-inline.mjs";
 import { EMAIL_GROUPS, EMAIL_PLAN, EMAIL_HUB_CRUMB, EMAIL_HUB_PATH, emailCardHtml, emailCardMd, emailCss, emailCtaHtml, emailHubHtml, emailHubMd, emailScript, parseEmailBlock, isIntroSlot, introHelperHtml, introHelperMd, introCtaHtml, introCss } from "./guide/emails.mjs";
 import { faqHtml, faqMd, faqCss, faqScript, faqItemsOfBody, isFaqSlot } from "./guide/faq-html.mjs";
+import { businessMain } from "./guide/light-business.mjs";
 import { lightAssets, lightCta, lightPage, lightRelated, standardMain, landingMain } from "./guide/light-template.mjs";
 import { lightBtn, faqLight, hubLight, emailHubLight, emailCtaLight, introCtaLight } from "./guide/light-slots.mjs";
 import { packageCards } from "../src/inner-light/packages.js";
@@ -189,7 +190,7 @@ function parseFile(name, raw, opts = {}) {
     author: "organization",
     // inner-light (2026-12-21): `theme: light` renders the page with the light template (scripts/guide/light-template.mjs).
     theme: fm.theme === "light" ? "light" : null,
-    layout: fm.layout === "landing" ? "landing" : null, // inner-light: the landing layout (light pages only), see light-template.mjs landingMain()
+    layout: fm.layout === "landing" ? "landing" : fm.layout === "business" ? "business" : null, // inner-light: the landing layout (light pages only), see light-template.mjs landingMain()
     body: m[2].replace(/\r/g, "").trim(),
   };
   page.path = page.slug === "index" ? "/guide/" : page.slug.startsWith("en/") ? `/${page.slug}` : `/guide/${page.slug}`;
@@ -882,8 +883,26 @@ function renderLight(page, darkHtml, { crumbHtml, updated, lead, rest, bySlug, h
     IL.sectionHead({ id: "packages", title: PK_COPY.heading, level: 2, leadHtml: `${esc(PK_COPY.renew)} <a href="${PK_COPY.policyHref}">${esc(PK_COPY.policyLabel)}</a>` }) + packageCards({ src }) + innerAfter,
     { tone: "sunken", labelledby: "packages" });
   const pkgIdx = rest.findIndex((b) => b.type === "table" && /^الباقة/.test(plain(b.head[0] || "")));
-  const trackers = (/^\{\{faq_\w+\}\}\s*$/m.test(page.body) || hasCards(page) ? trackScript + "\n" : "") + (hasCards(page) ? emailScript + "\n" : "") + (/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqScript + "\n" : "");
+  const showPk = page.layout === "landing" || (pkgIdx >= 0 && page.lang === "ar" && page.kind !== "press" && !["ai", "index"].includes(page.slug));
+  const trackers = (/^\{\{faq_\w+\}\}\s*$/m.test(page.body) || hasCards(page) || showPk ? trackScript + "\n" : "") + (hasCards(page) ? emailScript + "\n" : "") + (/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqScript + "\n" : "");
   const done = (mainHtml) => lightPage({ page, darkHtml, assets: LIGHT_ASSETS, mainHtml, scripts: trackers });
+
+  if (page.layout === "business") {
+    // /business: bespoke B2B layout (scripts/guide/light-business.mjs); the FAQ blocks become the shared accordion
+    const f0 = rest.findIndex((b) => b.type === "h2" && FAQ_HEADINGS.test(plain(b.text)));
+    if (f0 < 0) fail(`${page.file}: layout: business needs an «أسئلة شائعة» section`);
+    const items = [];
+    for (const b of rest.slice(f0 + 1)) {
+      if (b.type === "h3") items.push({ q: plain(b.text), html: [] });
+      else if (items.length && b.type === "p") items[items.length - 1].html.push(`<p>${inline(b.text)}</p>`);
+    }
+    const faqHtml = IL.faq(items.map((x) => ({ q: x.q, aHtml: x.html.join("") })), { level: 3 });
+    const mainRest = rest.slice(0, f0 + 1);
+    return done(businessMain({
+      page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: inline(lead.text),
+      rest: mainRest, inline, plain, splitLead, lightTable, faqHtml, packagesHtml: packageCards({ src }), ctaHtml, relatedHtml,
+    }));
+  }
 
   if (page.layout === "landing") {
     if (pkgIdx < 0) fail(`${page.file}: layout: landing needs a packages table («الباقة») in its body`);
