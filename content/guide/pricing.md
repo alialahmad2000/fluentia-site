@@ -14,6 +14,8 @@ datePublished: 2026-10-27
 dateModified: 2026-12-18
 related: private-training, group-vs-private, business, english-course-prices-saudi, faq, how-it-works, ielts-preparation-online-saudi, english-for-work-saudi
 cta: home
+theme: light
+layout: prices
 howto: false
 lang: ar
 ---

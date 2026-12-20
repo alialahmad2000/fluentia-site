@@ -35,13 +35,14 @@ import { SITE_FOOTER_LINKS, STUDENT_LOGIN } from "../src/content/siteNav.js";
 import { PRICES, fmt } from "../src/content/prices.js";
 import { QUOTABLE, QUOTABLE_TITLE } from "../src/content/quotableFacts.js";
 import { PAYMENT_MARKS } from "../src/content/paymentMarks.js";
-import { packagesHtml, packagesMd, packagesCss } from "./guide/packages-html.mjs";
-import { ctaBoxCss, ctaBoxHtml, ctaBoxMd, hasCtaBox, isCtaBoxSlot } from "./guide/cta-boxes.mjs";
-import { extraSlotHtml, extraSlotMd, extraCss, isExtraSlot } from "./guide/extra-slots.mjs";
+import { packagesMd } from "./guide/packages-html.mjs";
+import { ctaBoxHtml, ctaBoxMd, hasCtaBox, isCtaBoxSlot } from "./guide/cta-boxes.mjs";
+import { extraSlotHtml, extraSlotMd, isExtraSlot } from "./guide/extra-slots.mjs";
 import { trackScript } from "./guide/track-inline.mjs";
-import { EMAIL_GROUPS, EMAIL_PLAN, EMAIL_HUB_CRUMB, EMAIL_HUB_PATH, emailCardHtml, emailCardMd, emailCss, emailCtaHtml, emailHubHtml, emailHubMd, emailScript, parseEmailBlock, isIntroSlot, introHelperHtml, introHelperMd, introCtaHtml, introCss } from "./guide/emails.mjs";
-import { faqHtml, faqMd, faqCss, faqScript, faqItemsOfBody, isFaqSlot } from "./guide/faq-html.mjs";
+import { EMAIL_GROUPS, EMAIL_PLAN, EMAIL_HUB_CRUMB, EMAIL_HUB_PATH, emailCardHtml, emailCardMd, emailHubHtml, emailHubMd, emailScript, parseEmailBlock, isIntroSlot, introHelperHtml, introHelperMd } from "./guide/emails.mjs";
+import { faqHtml, faqMd, faqScript, faqItemsOfBody, isFaqSlot } from "./guide/faq-html.mjs";
 import { businessMain } from "./guide/light-business.mjs";
+import { pricesMain } from "./guide/light-prices.mjs";
 import { lightAssets, lightCta, lightPage, lightRelated, standardMain, landingMain } from "./guide/light-template.mjs";
 import { lightBtn, faqLight, hubLight, emailHubLight, emailCtaLight, introCtaLight } from "./guide/light-slots.mjs";
 import { packageCards } from "../src/inner-light/packages.js";
@@ -190,7 +191,7 @@ function parseFile(name, raw, opts = {}) {
     author: "organization",
     // inner-light (2026-12-21): `theme: light` renders the page with the light template (scripts/guide/light-template.mjs).
     theme: fm.theme === "light" ? "light" : null,
-    layout: fm.layout === "landing" ? "landing" : fm.layout === "business" ? "business" : null, // inner-light: the landing layout (light pages only), see light-template.mjs landingMain()
+    layout: ["landing", "business", "prices"].includes(fm.layout) ? fm.layout : null, // inner-light: the landing layout (light pages only), see light-template.mjs landingMain()
     body: m[2].replace(/\r/g, "").trim(),
   };
   page.path = page.slug === "index" ? "/guide/" : page.slug.startsWith("en/") ? `/${page.slug}` : `/guide/${page.slug}`;
@@ -451,35 +452,6 @@ function renderBlocksLight(bl, toc, lang, slug, state, { landing = false } = {})
   return out.join("\n");
 }
 
-function renderBlocks(bl, toc, lang, slug, light = false) {
-  let h2n = 0;
-  let en = 0;
-  return bl
-    .map((b) => {
-      switch (b.type) {
-        case "h2": {
-          h2n += 1;
-          const id = `s${h2n}`;
-          toc.push({ id, text: plain(b.text) });
-          return `<h2 id="${id}">${inline(b.text)}</h2>`;
-        }
-        case "h3": return `<h3>${inline(b.text)}</h3>`;
-        case "email": en += 1; return emailCardHtml(b, en, slug);
-        case "slot": return pressSlot(b.name, lang, slug);
-        case "p": return `<p>${inline(b.text)}</p>`;
-        case "callout": return `<aside class="${light ? "il-note" : "note"}"><p>${inline(b.text)}</p></aside>`;
-        case "ul": return `<ul>${b.items.map((x) => `<li>${inline(x)}</li>`).join("")}</ul>`;
-        case "ol": return `<ol>${b.items.map((x) => `<li>${inline(x)}</li>`).join("")}</ol>`;
-        case "table":
-          return `<div class="${light ? "il-table" : "table"}" tabindex="0" role="region" aria-label="جدول"><table><thead><tr>${b.head.map((c) => `<th scope="col" dir="auto">${inline(c)}</th>`).join("")}</tr></thead><tbody>${b.rows
-            .map((r) => `<tr>${r.map((c, ci) => (ci === 0 ? `<th scope="row" dir="auto">${inline(c)}</th>` : `<td dir="auto">${inline(c)}</td>`)).join("")}</tr>`)
-            .join("")}</tbody></table></div>`;
-        default: return "";
-      }
-    })
-    .join("\n");
-}
-
 // war plan §3.7: guide pages end «| طلاقة»; the press kit and the site pages (/prices, /business, /ai) keep
 // the full «| أكاديمية طلاقة Fluentia Academy».
 // 2026-12-19 brand sitelinks: every Arabic page ends « | أكاديمية طلاقة»; titleExact pages are normalised too.
@@ -520,47 +492,6 @@ function ctaParts(page) {
   // 2026-12-10 direct checkout: static link, price and seat line live on the checkout page (server-driven).
   const buyHref = `/checkout/${page.cta === "private" ? "private" : "asas"}?src=guide_${campaign0(page)}`;
   return { en, lead, bookHref, waHref, levelHref, buyHref, waDisplay: WA_DISPLAY, studentWa: STUDENT_WA, isPrivate: page.cta === "private" };
-}
-
-function ctaBox(page) {
-  const { lead, bookHref, waHref, levelHref, buyHref } = ctaParts(page);
-  if (page.lang === "en") {
-    return `<section class="cta" aria-labelledby="cta-h">
-  <h2 id="cta-h">Subscribe now</h2>
-  <p>${lead}</p>
-  <div class="cta-row"><a class="btn" href="${esc(bookHref)}">See the packages</a><a class="btn btn--ghost" href="${esc(waHref)}">WhatsApp ${WA_DISPLAY}</a></div>
-</section>`;
-  }
-  const label = "شوف الباقات";
-  return `<section class="cta" aria-labelledby="cta-h">
-  <h2 id="cta-h">الخطوة الأولى: اشترك الحين</h2>
-  <p>${lead}</p>
-  <div class="cta-row"><a class="btn" href="${esc(buyHref)}" data-cta="buy_guide">اشترك الحين</a><a class="btn btn--ghost" href="${esc(bookHref)}">${label}</a><a class="btn btn--ghost" href="${esc(waHref)}"><span>واتساب <bdi>${WA_DISPLAY}</bdi></span></a></div>
-  <p class="cta-sub"><a href="${esc(levelHref)}">أو البدء باختبار تحديد المستوى المجاني — نحو 10 دقائق</a></p>${page.cta === "private" ? `
-  <p class="cta-sub"><a href="${esc(STUDENT_WA)}" data-cta="student_budget">طالب وميزانيتك محدودة؟ كلّمنا</a></p>` : ""}
-</section>`;
-}
-
-function hubList(pages, current) {
-  const groups = Object.entries(SECTIONS)
-    .map(([key, name]) => {
-      const items = pages.filter((p) => p.section === key && p.slug !== "index" && p.lang === "ar").sort((a, b) => a.order - b.order);
-      if (!items.length) return "";
-      return `<section class="hub-group" aria-labelledby="g-${key}"><h2 id="g-${key}">${name}</h2><ul class="cards">${items
-        .map((p) => `<li><a class="card${p === current ? " is-current" : ""}" href="${p.path}"><span class="card-t">${esc(p.h1)}</span><span class="card-s">${esc(p.summary)}</span></a></li>`)
-        .join("")}</ul></section>`;
-    })
-    .join("\n");
-  return groups;
-}
-
-function relatedList(page, bySlug) {
-  const items = page.related.map((s) => bySlug.get(s)).filter(Boolean);
-  if (!items.length) return "";
-  const head = page.lang === "en" ? "Related pages" : page.kind === "email" ? "نماذج قريبة" : "صفحات ذات صلة";
-  return `<nav class="related" aria-labelledby="rel-h"><h2 id="rel-h">${head}</h2><ul class="cards">${items
-    .map((p) => `<li><a class="card" href="${p.path}"><span class="card-t">${esc(p.h1)}</span><span class="card-s">${esc(p.summary)}</span></a></li>`)
-    .join("")}</ul></nav>`;
 }
 
 function jsonLd(page, faq, howto, pages) {
@@ -716,15 +647,6 @@ function businessServiceLd(page) {
   };
 }
 
-// Fonts are same-origin (phase 3 D): Readex Pro v27 is self-hosted in public/fonts/readex-pro-v27-*.woff2 (Google's
-// files, same subsets and unicode-ranges; @font-face at the top of guide.css), so no third-party CSS or connection.
-// The <head> preloads, first thing, the arabic + latin subsets of Readex Pro and both Kufam files: every page needs
-// the latin subsets (spaces, digits, brackets). The race: first paint uses the fallback, and a font that lands more than
-// ~0.6–0.9 s later re-wraps the long lead (CLS 0.085–0.10 on /prices in the lab; the occasional slow gstatic fetch
-// is what Lighthouse caught in phase 3 B). A new Google version = new files with a new version in the name
-// (public/_headers caches /fonts/readex-pro-v27-* for a year, immutable).
-const CSS = await readFile(join(ROOT, "scripts", "guide", "guide.css"), "utf8");
-
 function renderPage(page, pages, bySlug) {
   const bl = blocks(page.body);
   if (!bl.length || bl[0].type !== "p") fail(`${page.file}: the page must open with the answer paragraph`);
@@ -734,7 +656,6 @@ function renderPage(page, pages, bySlug) {
   if (page.howto && (!howto || !howto.steps.length)) fail(`${page.file}: howto: true but no «## خطوات…» section with ### steps`);
   const toc = [];
   const [lead, ...rest] = bl;
-  const bodyHtml = renderBlocks(rest, toc, page.lang, page.slug);
   const en = page.lang === "en";
   const dir = en ? "ltr" : "rtl";
   const enAlt = bySlug.get("en/about");
@@ -760,25 +681,10 @@ function renderPage(page, pages, bySlug) {
         ? `<a href="/">الرئيسية</a><span aria-hidden="true">‹</span><span aria-current="page">${esc(page.crumb)}</span>`
       : `<a href="/">الرئيسية</a><span aria-hidden="true">‹</span><a href="/guide/">دليل طلاقة</a><span aria-hidden="true">‹</span><span aria-current="page">${esc(page.crumb)}</span>`;
 
-  const tocHtml = toc.length >= 4 && page.slug !== "index"
-    ? `<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">${en ? "On this page" : "في هذه الصفحة"}</h2><ol>${toc
-        .map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`)
-        .join("")}</ol></nav>`
-    : "";
-
   const updated = en ? `Last updated: <time datetime="${page.dateModified}">${dateText(page.dateModified, "en")}</time>` : `آخر تحديث: <time datetime="${page.dateModified}">${dateText(page.dateModified, "ar")}</time>`;
-  const hub = page.slug === "index" ? hubList(pages, page) : "";
   const ld = jsonLd(page, faq, howto, pages);
 
-  const footerGuide = pages
-    .filter((p) => p.lang === "ar" && p.slug !== "index" && p.section === "core")
-    .sort((a, b) => a.order - b.order)
-    .map((p) => `<li><a href="${p.path}">${esc(p.crumb)}</a></li>`)
-    .join("");
-
-  const html = `<!doctype html>
-<html lang="${en ? "en" : "ar"}" dir="${dir}">
-<head>
+  const headHtml = `
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preload" href="/fonts/readex-pro-v27-arabic.woff2" as="font" type="font/woff2" crossorigin>
@@ -811,65 +717,18 @@ ${alternates.join("\n")}
 <meta name="twitter:title" content="${esc(page.h1)}">
 <meta name="twitter:description" content="${esc(page.description)}">
 <meta name="twitter:image" content="${OG_GUIDE}">
-<style>${CSS}${/^\{\{(cta_ielts|cta_work|mistakes_\w+)\}\}\s*$/m.test(page.body) ? extraCss : ""}${/^\{\{cta_(top|end)\}\}\s*$/m.test(page.body) || hasCards(page) ? ctaBoxCss : ""}${hasCards(page) ? emailCss : ""}${/^\{\{intro_helper\}\}\s*$/m.test(page.body) ? introCss : ""}${/^\{\{packages\}\}\s*$/m.test(page.body) ? packagesCss : ""}${/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqCss : ""}</style>
 ${ld.join("\n")}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-19G2SJ1WYL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-19G2SJ1WYL');</script>
 ${OPENAI_PIXEL}
-</head>
-<body${page.kind === "press" ? ' class="press"' : ""}>
-<header class="top wrap">
-  <a class="brand" href="/"><img src="/brand/app-tile-96.png" width="32" height="32" alt=""><span>${en ? "Fluentia Academy" : "أكاديمية طلاقة"}</span></a>
-  <a class="top-link" href="${en ? "/guide/" : "/"}">${en ? "دليل طلاقة (Arabic)" : "الموقع الرئيسي"}</a>
-</header>
-<main class="wrap">
-  <nav class="crumbs" aria-label="${en ? "Breadcrumb" : "مسار التنقل"}">${crumbHtml}</nav>
-  <article class="doc">
-    <header class="doc-head">
-      ${page.slug === "index" ? "" : `<p class="eyebrow">${en ? "Fluentia Academy · fact sheet" : page.kind === "page" ? "أكاديمية طلاقة · Fluentia Academy" : isEmail(page) ? "أكاديمية طلاقة · نماذج إيميلات العمل" : `دليل طلاقة · ${SECTIONS[page.section]}`}</p>`}
-      <h1>${esc(page.h1)}</h1>
-      <p class="updated">${updated}</p>
-    </header>
-    <p class="lead">${inline(lead.text)}</p>
-    ${tocHtml}
-    <div class="prose">
-${bodyHtml}
-    </div>
-    ${hub}
-  </article>
-  ${page.slug === "index" ? "" : isEmail(page) ? emailCtaHtml(page) : page.cta === "intro" ? introCtaHtml(page) : ctaBox(page)}
-  ${page.slug === "index" ? ctaBox(page) : relatedList(page, bySlug)}
-</main>
-<footer class="foot wrap">
-  ${en ? "" : `<nav class="foot-col" aria-label="صفحات أكاديمية طلاقة">
-    <p class="foot-h"><a href="/">أكاديمية طلاقة</a></p>
-    <ul>${SITE_FOOTER_LINKS.map((l) => `<li><a href="${l.href}">${esc(l.label)}</a></li>`).join("")}<li><a href="${STUDENT_LOGIN.href}">${esc(STUDENT_LOGIN.label)}</a></li></ul>
-  </nav>`}
-  <div class="foot-col">
-    <p class="foot-brand">أكاديمية طلاقة · Fluentia Academy</p>
-    <p class="foot-note">${en ? esc(DISAMBIGUATION_EN) : esc(DISAMBIGUATION_AR)}</p>
-    <p class="foot-contact"><a href="https://wa.me/${WA_NUMBER}">واتساب <bdi>${WA_DISPLAY}</bdi></a> · <a href="mailto:${EMAIL}"><bdi>${EMAIL}</bdi></a> · ${PROFILES.map((p) => `<a href="${p.url}" rel="noopener" target="_blank">${p.label}</a>`).join(" · ")}</p>
-  </div>
-  <div class="foot-col">
-    <p class="foot-h"><a href="/guide/">دليل طلاقة</a></p>
-    <ul>${footerGuide}<li><a href="/business">للشركات</a></li><li><a href="/press">للإعلام</a></li><li><a href="/ai">معلومات للذكاء الاصطناعي والصحافة</a></li><li><a href="/en/about">English</a></li></ul>
-  </div>
-  <div class="foot-col">
-    <p class="foot-h">أدوات مجانية</p>
-    <ul><li><a href="/level-test">اختبار تحديد المستوى</a></li><li><a href="/verbs">الأفعال الشاذة</a></li><li><a href="/work-english">الإنجليزي للعمل</a></li></ul>
-  </div>
-  ${legalRow(en)}
-</footer>
-${/^\{\{(faq_\w+|packages)\}\}\s*$/m.test(page.body) || hasCards(page) ? trackScript + "\n" : ""}${hasCards(page) ? emailScript + "\n" : ""}${/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqScript + "\n" : ""}</body>
-</html>
 `;
-  if (page.theme === "light") return { html: renderLight(page, html, { crumbHtml, updated, lead, rest, bySlug, pages }), faq, howto };
-  return { html, faq, howto };
+  if (page.theme !== "light") fail(`${page.file}: every page is on the light system now (frontmatter theme: light)`);
+  return { html: renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, pages }), faq, howto };
 }
 
 // ── inner-light: the same page on the light system (frontmatter `theme: light`) ──
 let LIGHT_ASSETS = null; // set in main when at least one page is light
-function renderLight(page, darkHtml, { crumbHtml, updated, lead, rest, bySlug, hub: darkHub, pages }) {
+function renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, pages }) {
   if (!LIGHT_ASSETS) fail("inner-light: light assets not prepared");
   const en = page.lang === "en";
   const state = { h2n: 0, en: 0 };
@@ -885,7 +744,7 @@ function renderLight(page, darkHtml, { crumbHtml, updated, lead, rest, bySlug, h
   const pkgIdx = rest.findIndex((b) => b.type === "table" && /^الباقة/.test(plain(b.head[0] || "")));
   const showPk = page.layout === "landing" || (pkgIdx >= 0 && page.lang === "ar" && page.kind !== "press" && !["ai", "index"].includes(page.slug));
   const trackers = (/^\{\{faq_\w+\}\}\s*$/m.test(page.body) || hasCards(page) || showPk ? trackScript + "\n" : "") + (hasCards(page) ? emailScript + "\n" : "") + (/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqScript + "\n" : "");
-  const done = (mainHtml) => lightPage({ page, darkHtml, assets: LIGHT_ASSETS, mainHtml, scripts: trackers });
+  const done = (mainHtml) => lightPage({ page, headHtml, assets: LIGHT_ASSETS, mainHtml, scripts: trackers });
 
   if (page.layout === "business") {
     // /business: bespoke B2B layout (scripts/guide/light-business.mjs); the FAQ blocks become the shared accordion
@@ -901,6 +760,15 @@ function renderLight(page, darkHtml, { crumbHtml, updated, lead, rest, bySlug, h
     return done(businessMain({
       page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: inline(lead.text),
       rest: mainRest, inline, plain, splitLead, lightTable, faqHtml, packagesHtml: packageCards({ src }), ctaHtml, relatedHtml,
+    }));
+  }
+
+  if (page.layout === "prices") {
+    // /prices: bespoke pricing layout (scripts/guide/light-prices.mjs); the four package cards are the shared homepage cards, shown once
+    const gen = (bl) => renderBlocksLight(bl, toc, page.lang, page.slug, state);
+    return done(pricesMain({
+      page, crumbHtml, eyebrow, updatedHtml: updated, lead, rest, inline, plain, gen, lightTable, src: "prices",
+      ctaHtml, relatedHtml, tocOut: () => toc,
     }));
   }
 
@@ -938,19 +806,6 @@ function renderLight(page, darkHtml, { crumbHtml, updated, lead, rest, bySlug, h
     hubHtml: page.slug === "index" ? hubLight(pages, page, SECTIONS) : "",
     packagesHtml: showPackages ? packagesBand() : "", ctaHtml, relatedHtml,
   }));
-}
-
-// ── legal row (Moyasar + Ministry of Commerce): same facts as the React footer,
-// from src/content/legal.js + src/content/paymentMarks.js.
-function legalRow(en) {
-  const links = LEGAL_LINKS.map((l) => `<li><a href="${l.href}">${esc(en ? l.en : l.ar)}</a></li>`).join("");
-  const label = en ? "We accept" : "وسائل الدفع المقبولة";
-  const marks = PAYMENT_MARKS.map((m) => `<li${m.className ? ` class="${m.className}"` : ""}>${m.svg}</li>`).join("");
-  return `<div class="foot-legal" dir="${en ? "ltr" : "rtl"}">
-    <ul class="foot-legal-links" aria-label="${en ? "Legal" : "السياسات"}">${links}</ul>
-    <div class="foot-pay"><span>${label}</span><ul aria-label="${label}" dir="ltr">${marks}</ul></div>
-    <p class="foot-entity">${esc(en ? LEGAL_LINE_EN : LEGAL_LINE_AR)}</p>
-  </div>`;
 }
 
 // ── markdown mirror / llms files ─────────────────────────────────────────────

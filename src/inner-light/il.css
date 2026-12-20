@@ -804,3 +804,135 @@ html.il-html .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
 }
 
 .il-bz-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── /prices: the pricing page (scripts/guide/light-prices.mjs) ───────────────────────────────── */
+.il-pr-top { background: var(--il-page); }
+.il-pr-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 4vw, 48px); padding-block: clamp(20px, 4vw, 44px) clamp(32px, 5vw, 56px); align-items: start; }
+@media (min-width: 1000px) { .il-pr-hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; align-items: center; } }
+.il-pr-copy > * + * { margin-top: 18px; }
+.il-pr-h1 { font-size: clamp(29px, 4.2vw, 50px); line-height: 1.38; text-wrap: balance; }
+.il-pr-sum { max-width: 40em; }
+.il-pr-sum-k { color: var(--il-gold-ink); }
+.il-pr-intro { max-width: 40em; font-size: 15.5px; line-height: 1.85; color: var(--il-ink-2); }
+.il-pr-glance { padding: clamp(24px, 3vw, 34px); border-radius: var(--il-r-l); }
+.il-pr-glance > * + * { margin-top: 20px; }
+.il-pr-glance-p { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; color: var(--il-on-navy-2); font-size: 17px; }
+.il-pr-glance-n { font-family: var(--il-display); font-weight: var(--il-display-w); font-size: clamp(34px, 4.4vw, 48px); line-height: 1.2; color: var(--il-cream); font-variant-numeric: tabular-nums; }
+.il-pr-glance-per { color: var(--il-on-navy); font-size: 15px; }
+.il-pr-glance ul { display: grid; gap: 12px; padding-top: 20px; border-top: 1px solid var(--il-rule-navy-2); }
+.il-pr-glance li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.75; color: var(--il-on-navy-2); }
+.il-pr-glance li svg { flex: none; margin-top: 6px; color: var(--il-gold); }
+.il-pr-toc { padding-block: 0; }
+.il-pr-jump { max-width: none; margin: 0; padding-block: clamp(4px, 1vw, 8px) clamp(24px, 3vw, 36px); }
+
+/* packages */
+.il-pr-pk .il-sec-head { margin-bottom: 18px; }
+.il-pr-pk .il-sec-head .il-lead { margin-inline: auto; }
+.il-pr-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; max-width: 900px; margin: 0 auto 28px; }
+.il-pr-facts li { display: flex; align-items: flex-start; gap: 8px; font-size: 15px; line-height: 1.75; color: var(--il-ink-2); }
+.il-pr-facts svg { flex: none; margin-top: 6px; color: var(--il-gold-ink); }
+.il-pr-choose { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 760px; margin: 0 auto clamp(32px, 4vw, 48px); }
+@media (min-width: 620px) { .il-pr-choose { grid-template-columns: 1fr 1fr; } }
+.il-pr-choose a { display: flex; flex-direction: column; gap: 2px; min-height: 44px; padding: 16px 20px; background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-r); text-decoration: none; color: var(--il-ink); transition: border-color .2s; }
+.il-pr-choose b { font-size: 19px; font-weight: 700; }
+.il-pr-cp { font-weight: 700; color: var(--il-gold-ink); font-size: 15px; }
+.il-pr-cb { font-size: 14.5px; line-height: 1.7; color: var(--il-ink-2); }
+@media (hover: hover) { .il-pr-choose a:hover { border-color: var(--il-ink); } }
+.il-pr-track + .il-pr-track { margin-top: clamp(40px, 6vw, 72px); }
+.il-pr-track-h { max-width: 1000px; margin: 0 auto 18px; }
+.il-pr-track-h p { margin-top: 2px; font-size: 15.5px; color: var(--il-ink-2); }
+.il-pr-track .il-packages { max-width: 1000px; }
+.il-pr-anchor { position: absolute; width: 0; height: 0; }
+.il-pr-track .il-packages { position: relative; }
+/* phones: each track is a swipe row (2 cards, the next one peeks), so four tall cards do not become one endless column */
+@media (max-width: 759px) {
+  .il-pr-track .il-packages { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; margin-inline: calc(var(--il-gut) * -1); padding: 2px var(--il-gut) 14px; scroll-padding-inline: var(--il-gut); align-items: stretch; }
+  .il-pr-track .il-packages > .il-pk { flex: 0 0 min(86%, 340px); scroll-snap-align: start; }
+}
+.il-pr-compare { max-width: 1000px; margin: clamp(28px, 4vw, 40px) auto 0; }
+.il-pr-h3 { font-size: clamp(19px, 2vw, 22px); line-height: 1.5; font-weight: 700; color: var(--il-ink); }
+.il-pr-h4 { margin-bottom: 12px; font-size: 17px; line-height: 1.6; font-weight: 700; }
+.il-pr-compare .il-table { background: var(--il-surface); }
+.il-pr-story { display: grid; gap: 6px; max-width: 1000px; margin: 18px auto 0; padding: 22px 24px; background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-r); border-inline-start: 4px solid var(--il-gold); }
+.il-pr-story blockquote { display: grid; gap: 4px; }
+.il-pr-sq { font-family: var(--il-display); font-weight: var(--il-display-w); font-size: 20px; line-height: 1.5; }
+.il-pr-sw { font-size: 14.5px; color: var(--il-ink-3); }
+.il-pr-story .il-link { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.il-pr-decide { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 1000px; margin: clamp(44px, 6vw, 72px) auto 0; }
+@media (min-width: 900px) { .il-pr-decide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; } }
+.il-pr-fit, .il-pr-picker { padding: 24px 22px; background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-r-l); }
+.il-pr-fit ul { display: grid; margin-top: 8px; }
+.il-pr-fit li { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding-block: 12px; border-top: 1px solid var(--il-line); }
+.il-pr-fit li:first-child { border-top: 0; }
+.il-pr-need { font-size: 15.5px; line-height: 1.7; color: var(--il-ink-2); }
+.il-pr-fit a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; color: var(--il-ink); text-decoration: none; }
+.il-pr-fit a svg { color: var(--il-gold-ink); }
+@media (hover: hover) { .il-pr-fit a:hover { text-decoration: underline; text-underline-offset: 5px; } }
+.il-pr-picker fieldset { margin-top: 18px; }
+.il-pr-picker legend { display: flex; align-items: center; gap: 10px; padding: 0; margin-bottom: 10px; font-size: 15.5px; font-weight: 600; }
+.il-pr-qn { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--il-navy); color: var(--il-cream); font-size: 13px; font-weight: 700; }
+.il-pr-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.il-pr-opts label { position: relative; }
+.il-pr-opts input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.il-pr-opts span { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 18px; background: var(--il-page); border: 1px solid var(--il-line-2); border-radius: var(--il-pill); font-size: 15px; transition: border-color .2s, background-color .2s; }
+.il-pr-opts input:checked + span { background: var(--il-navy); border-color: var(--il-navy); color: var(--il-cream); }
+.il-pr-opts input:focus-visible + span { outline: 2px solid var(--il-ink); outline-offset: 3px; }
+.il-pr-result:not(:empty) { margin-top: 20px; padding: 18px; background: var(--il-sunken); border-radius: var(--il-r); display: grid; gap: 8px; justify-items: start; }
+.il-pr-result .pk-rl { font-weight: 700; }
+.il-pr-result .pk-rn { font-size: 14.5px; color: var(--il-ink-2); }
+.il-pr-result .pk-buy { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: var(--il-r); background: var(--il-gold); color: var(--il-ink); font-weight: 700; text-decoration: none; }
+.il-pr-result .pk-rk { display: inline-flex; align-items: center; min-height: 44px; color: var(--il-ink); font-weight: 600; }
+.il-pr-paths { display: grid; gap: 20px; max-width: 1000px; margin: clamp(32px, 4vw, 48px) auto 0; padding: 24px 22px; border: 1px solid var(--il-line-2); border-radius: var(--il-r-l); }
+@media (min-width: 900px) { .il-pr-paths { grid-template-columns: 1fr 1fr; gap: 40px; padding: 28px 32px; } }
+.il-pr-paths > div { display: grid; gap: 14px; align-content: start; justify-items: start; }
+.il-pr-paths p { color: var(--il-ink-2); }
+.il-pr-pl { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* comparison table: packages are the columns; on phones each attribute becomes a block listing the four */
+.il-pr-cmp { position: relative; max-width: 100%; background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-r); overflow-x: auto; }
+.il-pr-cmp table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; line-height: 1.75; }
+.il-pr-cmp th, .il-pr-cmp td { padding: 16px 18px; text-align: start; vertical-align: top; border-top: 1px solid var(--il-line); }
+.il-pr-cmp thead th { border-top: 0; background: var(--il-sunken); font-size: 15.5px; font-weight: 700; vertical-align: bottom; }
+.il-pr-cmp thead th.is-p { background: var(--il-navy); color: var(--il-cream); }
+.il-pr-cmp .il-pr-corner { color: var(--il-ink-3); font-size: 13.5px; font-weight: 600; }
+.il-pr-cmp tbody th { width: 11em; font-weight: 600; color: var(--il-ink); background: var(--il-page); }
+.il-pr-cmp td { color: var(--il-ink-2); }
+.il-pr-cmp td.is-price { font-size: 17px; font-weight: 700; color: var(--il-ink); font-variant-numeric: tabular-nums; }
+.il-pr-cmp td.is-p, .il-pr-cmp thead th.is-p + th.is-p { border-inline-start: 0; }
+.il-pr-cmp td.is-p:first-of-type, .il-pr-cmp th.is-p:first-of-type { }
+@media (max-width: 899px) {
+  .il-pr-cmp { overflow: visible; background: none; border: 0; border-radius: 0; }
+  .il-pr-cmp table, .il-pr-cmp tbody, .il-pr-cmp tr, .il-pr-cmp th, .il-pr-cmp td { display: block; }
+  .il-pr-cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); }
+  .il-pr-cmp tbody tr { padding: 16px 18px 6px; background: var(--il-surface); border: 1px solid var(--il-line); border-radius: var(--il-r); }
+  .il-pr-cmp tbody tr + tr { margin-top: 12px; }
+  .il-pr-cmp tbody th { width: auto; padding: 0 0 8px; border: 0; background: none; font-size: 16.5px; font-weight: 700; }
+  .il-pr-cmp td { display: grid; grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--il-line); }
+  .il-pr-cmp td::before { content: attr(data-label); font-size: 13.5px; font-weight: 600; color: var(--il-ink-3); }
+}
+@media (min-width: 900px) { .il-pr-cmp td.is-g:nth-of-type(2), .il-pr-cmp td.is-p:nth-of-type(3) { border-inline-start: 1px solid var(--il-line); } .il-pr-cmp thead th:nth-of-type(3) { border-inline-start: 1px solid var(--il-rule-navy); } }
+.il-pr-after { max-width: 46em; margin-top: 26px; display: grid; gap: 14px; color: var(--il-ink-2); }
+.il-pr-after a { font-weight: 600; }
+
+/* what each package includes */
+.il-pr-dgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 760px) { .il-pr-dgrid { grid-template-columns: 1fr 1fr; gap: 20px; } }
+.il-pr-detail { padding: 26px 24px; background: var(--il-page); border: 1px solid var(--il-line); border-radius: var(--il-r-l); }
+.il-pr-detail h2 { margin-top: 0; font-family: var(--il-font); font-size: 19px; font-weight: 700; line-height: 1.55; }
+.il-pr-detail ul { font-size: 15.5px; }
+.il-pr-detail .il-h3 { font-size: 19px; }
+
+.il-pr-duo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 900px) { .il-pr-duo { grid-template-columns: 1fr 1fr; gap: 24px; } }
+.il-pr-card { padding: 26px 24px; background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-r-l); }
+.il-pr-card h2 { margin-top: 0; font-size: 22px; }
+.il-pr-src { font-size: 15px; }
+.il-pr-src li, .il-pr-src p { color: var(--il-ink-2); }
+.il-pr-src h2 { font-size: 20px; }
+@media (max-width: 759px) {
+  .il-pr-jump { padding-bottom: 20px; }
+  .il-pr-jump ul, .il-pr-jump ol { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(var(--il-gut) * -1); padding: 2px var(--il-gut) 8px; -webkit-overflow-scrolling: touch; }
+  .il-pr-jump li { flex: none; }
+  .il-pr-jump a { white-space: nowrap; }
+  .il-pr-sum { font-size: 16px; }
+}

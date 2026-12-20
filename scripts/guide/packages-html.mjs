@@ -41,7 +41,7 @@ ${PICKER.questions
 }
 
 // the picker script: recommend() is inlined from the shared module so both pages use the same rules
-function script() {
+export function script() {
   const data = JSON.stringify({
     cards: Object.fromEntries(Object.values(CARDS).map((c) => [c.id, { short: c.short, cta: c.cta, slug: c.slug }])),
     notes: PICKER.notes,

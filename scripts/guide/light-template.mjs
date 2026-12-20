@@ -38,13 +38,12 @@ export async function lightAssets(ROOT, DIST) {
   return { cssHref: `/assets/${css[0]}`, jsHref: `/assets/${name}`, cssText: readFileSync(join(dir, css[0]), "utf8") };
 }
 
-/** The dark page's head, made light. */
-export function lightHead(darkHtml, { cssHref }) {
-  const head = darkHtml.match(/<head>([\s\S]*?)<\/head>/)[1];
-  const out = head
+/** The page head (meta, canonical, OG, JSON-LD, pixels, built by renderPage) with the light theme-color and stylesheet. */
+export function lightHead(headHtml, { cssHref }) {
+  const out = headHtml
     .replace(/<meta name="theme-color" content="[^"]*">/, `<meta name="theme-color" content="${LIGHT_COLOR}">`)
-    .replace(/<style>[\s\S]*?<\/style>/, `<style>html.il-html,html.il-html body{background:${LIGHT_COLOR};color:#0F1B2D}</style>\n<link rel="stylesheet" href="${cssHref}">`);
-  if (!out.includes(LIGHT_COLOR) || !out.includes(cssHref)) throw new Error("inner-light: the dark head changed shape (theme-color / <style>) — update scripts/guide/light-template.mjs");
+    .replace(/(<script type="application\/ld\+json")/, `<style>html.il-html,html.il-html body{background:${LIGHT_COLOR};color:#0F1B2D}</style>\n<link rel="stylesheet" href="${cssHref}">\n$1`);
+  if (!out.includes(LIGHT_COLOR) || !out.includes(cssHref)) throw new Error("inner-light: the page head changed shape (theme-color / JSON-LD) — update scripts/guide/light-template.mjs");
   return out;
 }
 
@@ -149,11 +148,11 @@ ${restHtml}
 }
 
 /** The whole light page. `mainHtml` = standardMain() or landingMain(). */
-export function lightPage({ page, darkHtml, assets, mainHtml, scripts }) {
+export function lightPage({ page, headHtml, assets, mainHtml, scripts }) {
   const en = page.lang === "en";
   return `<!doctype html>
 <html class="il-html" lang="${en ? "en" : "ar"}" dir="${en ? "ltr" : "rtl"}">
-<head>${lightHead(darkHtml, assets)}<script defer src="${assets.jsHref}"></script>
+<head>${lightHead(headHtml, assets)}<script defer src="${assets.jsHref}"></script>
 </head>
 <body class="il">
 ${headerHtml({ path: page.path, lang: page.lang })}
