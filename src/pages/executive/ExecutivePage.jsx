@@ -8,10 +8,21 @@ import {
   EXEC_DAYS, EXEC_FACTS, EXEC_FAQ, EXEC_FEE_LINE, EXEC_INCLUDES, EXEC_WEEKS, execFaqLd,
 } from '../../content/sprintPages';
 
+/**
+ * Over the prerendered page the radios are already there and the visitor may have picked one before the JS ran:
+ * keep that pick. On a client-side render there is nothing yet, so read the URL.
+ */
+function initialKind() {
+  if (typeof window === 'undefined') return 'executive';
+  const teams = document.getElementById('sx-kind-teams');
+  if (teams) return teams.checked ? 'teams' : 'executive';
+  return new URLSearchParams(window.location.search).get('kind') === 'teams' ? 'teams' : 'executive';
+}
+
 /** /executive — «الإنجليزية لبيئة العمل للتنفيذيين»: 30 days, fee on request (no public price, Ali 2026-12-10), plan by week, Teams, contact form. */
 export default function ExecutivePage() {
   // /business sends companies here with ?kind=teams#contact (headcount, goal, duration quote request).
-  const [kind, setKind] = useState(() => (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('kind') === 'teams' ? 'teams' : 'executive'));
+  const [kind, setKind] = useState(initialKind);
   useEffect(() => {
     if (window.location.hash === '#contact' && new URLSearchParams(window.location.search).get('kind') === 'teams') {
       const t = setTimeout(() => document.getElementById('contact')?.scrollIntoView({ block: 'start' }), 300);

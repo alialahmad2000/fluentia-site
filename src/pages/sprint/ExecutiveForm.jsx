@@ -14,6 +14,8 @@ const ERR = {
 };
 const GOALS = ['اجتماعات العمل', 'الإيميلات والمراسلات', 'العروض التقديمية', 'مقابلات العمل', 'إنجليزي عام للعمل', 'غير ذلك'];
 const DURATIONS = ['شهر واحد', '3 أشهر', '6 أشهر', '12 شهراً', 'لم نحدد بعد'];
+const KINDS = [['executive', 'لي شخصياً'], ['teams', 'لفريق في شركتي']];
+const PRESELECT = "if(/[?&]kind=teams(&|$)/.test(location.search)){var r=document.getElementById('sx-kind-teams');if(r)r.checked=true}";
 const FIELD_AR = { name: 'الاسم', phone: 'رقم الجوال', email: 'الإيميل', company: 'اسم الشركة', headcount: 'عدد الموظفين', message: 'الرسالة' };
 
 export default function ExecutiveForm({ kind, setKind }) {
@@ -23,6 +25,15 @@ export default function ExecutiveForm({ kind, setKind }) {
   const busy = useRef(false);
   const teams = kind === 'teams';
   const set = (k) => (e) => setV((o) => ({ ...o, [k]: e.target.value }));
+
+  // Two options, so every arrow goes to the other one (Safari's own radios neither wrap nor mirror in RTL).
+  function onArrow(e) {
+    if (!/^Arrow(Left|Right|Up|Down)$/.test(e.key)) return;
+    e.preventDefault();
+    const next = teams ? 'executive' : 'teams';
+    setKind(next);
+    document.getElementById(`sx-kind-${next}`)?.focus();
+  }
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -64,11 +75,18 @@ export default function ExecutiveForm({ kind, setKind }) {
   }
 
   return (
-    <form className="sx-form" onSubmit={onSubmit} noValidate>
-      <div className="sx-kind" role="radiogroup" aria-label="نوع الطلب">
-        <button type="button" role="radio" aria-checked={!teams} className={!teams ? 'is-on' : ''} onClick={() => setKind('executive')}>لي شخصياً</button>
-        <button type="button" role="radio" aria-checked={teams} className={teams ? 'is-on' : ''} onClick={() => setKind('teams')}>لفريق في شركتي</button>
+    <form className={`sx-form${teams ? ' is-teams' : ''}`} onSubmit={onSubmit} noValidate>
+      {/* Native radios: the selected style follows :checked, so it works before the JS arrives and with arrow keys. */}
+      <div className="sx-kind" role="radiogroup" aria-label="نوع الطلب" onKeyDown={onArrow}>
+        {KINDS.map(([value, label]) => (
+          <label key={value} className="sx-opt">
+            <input type="radio" name="kind" id={`sx-kind-${value}`} value={value} checked={kind === value} aria-checked={kind === value} onChange={() => setKind(value)} />
+            <span>{label}</span>
+          </label>
+        ))}
       </div>
+      {/* Preselect ?kind=teams while the page is still the prerendered HTML. */}
+      <script dangerouslySetInnerHTML={{ __html: PRESELECT }} />
 
       <label className="sx-label">الاسم
         <input className="sx-input" value={v.name} onChange={set('name')} autoComplete="name" maxLength={80} required />
@@ -76,33 +94,32 @@ export default function ExecutiveForm({ kind, setKind }) {
       <label className="sx-label">رقم الجوال
         <input className="sx-input" dir="ltr" inputMode="tel" autoComplete="tel" placeholder="5XXXXXXXX" value={v.phone} onChange={set('phone')} maxLength={20} required />
       </label>
-      <label className="sx-label">{teams ? 'اسم الشركة' : 'الشركة (اختياري)'}
+      <label className="sx-label">
+        <span className="sx-team-only">اسم الشركة</span>
+        <span className="sx-solo-only">الشركة (اختياري)</span>
         <input className="sx-input" value={v.company} onChange={set('company')} autoComplete="organization" maxLength={120} />
       </label>
       <label className="sx-label">المنصب (اختياري)
         <input className="sx-input" value={v.role} onChange={set('role')} autoComplete="organization-title" maxLength={80} />
       </label>
-      {teams && (
+      {/* team fields are always in the HTML; CSS shows them when «لفريق في شركتي» is checked */}
+      <div className="sx-team-only sx-team">
         <label className="sx-label">عدد الموظفين
           <input className="sx-input sx-input--num" dir="ltr" inputMode="numeric" value={v.headcount} onChange={set('headcount')} maxLength={4} />
         </label>
-      )}
-      {teams && (
-        <>
-          <label className="sx-label">الهدف من التدريب
-            <select className="sx-input" value={v.goal} onChange={set('goal')} required>
-              <option value="">اختر</option>
-              {GOALS.map((g) => <option key={g} value={g}>{g}</option>)}
-            </select>
-          </label>
-          <label className="sx-label">مدة التدريب المطلوبة
-            <select className="sx-input" value={v.duration} onChange={set('duration')} required>
-              <option value="">اختر</option>
-              {DURATIONS.map((d) => <option key={d} value={d}>{d}</option>)}
-            </select>
-          </label>
-        </>
-      )}
+        <label className="sx-label">الهدف من التدريب
+          <select className="sx-input" value={v.goal} onChange={set('goal')}>
+            <option value="">اختر</option>
+            {GOALS.map((g) => <option key={g} value={g}>{g}</option>)}
+          </select>
+        </label>
+        <label className="sx-label">مدة التدريب المطلوبة
+          <select className="sx-input" value={v.duration} onChange={set('duration')}>
+            <option value="">اختر</option>
+            {DURATIONS.map((d) => <option key={d} value={d}>{d}</option>)}
+          </select>
+        </label>
+      </div>
       <label className="sx-label">الإيميل (اختياري)
         <input className="sx-input" dir="ltr" type="email" autoComplete="email" value={v.email} onChange={set('email')} maxLength={200} />
       </label>

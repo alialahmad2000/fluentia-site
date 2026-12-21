@@ -73,8 +73,23 @@
 .sx .pay-terms { margin: 0; font-size: 14px; line-height: 1.85; color: var(--il-ink-2); }
 .sx .pay-terms a { color: var(--il-ink); text-decoration: underline; text-underline-offset: 4px; }
 .sx .sx-kind { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.sx .sx-kind button { min-height: 52px; padding: 0 12px; background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-r); font-weight: 600; cursor: pointer; }
-.sx .sx-kind button.is-on { background: var(--il-navy); border-color: var(--il-navy); color: var(--il-cream); }
+.sx .sx-opt { position: relative; display: grid; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sx .sx-opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.sx .sx-opt > span { pointer-events: none; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 14px; background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-r); font-weight: 600; line-height: 1.5; }
+.sx .sx-opt > span::before { content: ""; flex: none; box-sizing: border-box; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--il-ink-3); background: var(--il-surface); }
+.sx .sx-opt input:checked + span { background: var(--il-navy); border-color: var(--il-navy); color: var(--il-cream); }
+.sx .sx-opt input:checked + span::before { border: 6px solid var(--il-gold); background: var(--il-navy); }
+.sx .sx-opt input:focus-visible + span { outline: 2px solid var(--il-ink); outline-offset: 3px; }
+/* team-only / personal-only fields: the class follows React, :has() covers the moments before it runs */
+.sx .sx-form .sx-team-only { display: none; }
+.sx .sx-form.is-teams span.sx-team-only { display: inline; }
+.sx .sx-form.is-teams .sx-team { display: grid; gap: 14px; }
+.sx .sx-form.is-teams .sx-solo-only { display: none; }
+.sx .sx-form:has(#sx-kind-teams:checked) span.sx-team-only { display: inline; }
+.sx .sx-form:has(#sx-kind-teams:checked) .sx-team { display: grid; gap: 14px; }
+.sx .sx-form:has(#sx-kind-teams:checked) .sx-solo-only { display: none; }
+.sx .sx-form:has(#sx-kind-executive:checked) .sx-team-only { display: none; }
+.sx .sx-form:has(#sx-kind-executive:checked) span.sx-solo-only { display: inline; }
 .sx .sx-done { padding: 22px; background: var(--il-surface); border: 1px solid var(--il-ok); border-radius: var(--il-r); }
 .sx .sx-done h3 { font-weight: 700; font-size: 20px; margin-bottom: 6px; }
 .sx .sx-teams { display: grid; gap: 14px; justify-items: start; padding: clamp(24px, 4vw, 40px); background: var(--il-navy); color: var(--il-cream); border-radius: var(--il-r-l); }
