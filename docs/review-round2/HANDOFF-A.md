@@ -39,7 +39,7 @@ Sessions B, C and D start after this one and build on its components, so everyth
 | P2 | **N13 foundation:** fresh SEO baseline, type scale, reading components, section headings, hero standard, in both page systems | DONE 2026-12-21 (`aae7070`) |
 | P3 | **N15 navigation kit** wired into guide / article / journal / emails / glossary / interview pages + interview hero fix | DONE 2026-12-21 |
 | P4 | **N4 + SEATS on the site:** one PackageCards / PackageCompare everywhere, live seat line everywhere | DONE 2026-12-21 (`9f2461d`) |
-| P5 | **N13 applied** to `/`, `/prices`, `/about` | DONE |
+| P5 | **N13 applied** to `/`, `/prices`, `/about` | DONE 2026-12-21 (`68464ba`) |
 | P6 | **QA on production + `A-REPORT.md`** | TODO |
 
 ### P1 detail
@@ -289,7 +289,7 @@ Left alone on purpose: package cards, the height reserved for the seat line, sec
 - Hero: title, first paragraph (still one paragraph, first sentence larger), two buttons (added: «شوف الباقات», «اختبر مستواك مجاناً»), and «فكرة الأكاديمية بسيطة…» moved up from the story into a navy panel.
 - The seven fact cards became one board. The numbered list, which was not a sequence, became three rows beside a real screenshot of the platform. Story timeline beside the «د. علي» card. Identity table as a card. The prices sentence became a board linking to each package on `/prices`.
 - Not changed: JSON-LD, alternateName, meta, the first paragraph's words, English version, contact band.
-- The scroll fade was removed. Text fonts now load early (`prerender-meta.mjs`): layout shift on first paint was 0.11–0.27 before P5, rose to 0.25 with the new layout, and is 0.001 now.
+- The scroll fade was removed. Text fonts now load early (`prerender-meta.mjs`): layout shift on first paint was 0.11–0.27 before P5, rose to 0.25 with the new layout, and is now 0.001 in 5 of 6 loads on production. One phone load still gave 0.15, when the text font arrived after the first paint.
 
 **Files:** `src/pages/preview-light/sections.css`, `content/guide/pricing.md`, `scripts/guide/light-prices.mjs`, `scripts/prerender-meta.mjs`, `src/inner-light/il.css` (`il-pr-*` only), `src/pages/AboutPage.{jsx,css}`.
 
