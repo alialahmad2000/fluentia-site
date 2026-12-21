@@ -46,7 +46,7 @@ for (const { key, e } of pending) {
   if (service) headers.authorization = `Bearer ${service}`;
   let status = 0, body = null;
   try {
-    const res = await fetch(ENDPOINT, { method: "POST", headers, body: JSON.stringify(e.lead) });
+    const res = await fetch(ENDPOINT, { method: "POST", headers, body: JSON.stringify({ ...e.lead, via: "fallback", received_at: e.received_at }) });
     status = res.status; try { body = await res.json(); } catch { /* none */ }
   } catch (err) { console.log(`  ${key.slice(5, 13)}… network error, left pending`); continue; }
   if (status === 200 && body && body.ok) {
