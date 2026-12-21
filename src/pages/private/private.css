@@ -204,7 +204,7 @@ body:has(.pv) .st-sound, body:has(.pv) .st-viewer-close { -webkit-backdrop-filte
 .pv .pv-day.is-class { background: var(--il-navy); border-color: var(--il-navy); }
 .pv .pv-day.is-class .pv-day-name, .pv .pv-day.is-class .pv-day-chip b { color: var(--il-cream); }
 .pv .pv-day.is-class .pv-day-chip span { color: var(--il-on-navy); }
-.pv .pv-day.is-practice::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 4px; background: var(--il-gold); }
+.pv .pv-day.is-practice::before { content: ""; position: absolute; inset-block: 22px; inset-inline-start: -1px; width: 4px; background: var(--il-gold); border-start-end-radius: 4px; border-end-end-radius: 4px; }
 @media (min-width: 760px) {
   .pv .pv-week { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
   .pv .pv-day { flex-direction: column; align-items: flex-start; justify-content: space-between; min-height: 172px; padding: 22px 20px 22px; border-radius: 18px; }
