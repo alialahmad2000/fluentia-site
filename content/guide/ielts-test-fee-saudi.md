@@ -3,24 +3,25 @@ theme: light
 slug: ielts-test-fee-saudi
 order: 48
 section: intent
-title: رسوم اختبار IELTS في السعودية 2026: من 1,705 ر.س
-description: رسوم IELTS في السعودية 2026: تبدأ من 1,705 ر.س للاختبار على الكمبيوتر، وإعادة مهارة واحدة من 1,075 ر.س، حسب IDP وBritish Council. والتحضير رسومه منفصلة.
-h1: رسوم اختبار IELTS في السعودية: كم سعر الاختبار وإعادة مهارة واحدة؟
+title: سعر اختبار الآيلتس في السعودية 2026: 1,705 ريال | أكاديمية طلاقة
+titleExact: true
+description: سعر اختبار الآيلتس (IELTS) في السعودية 1,705 ريال على الكمبيوتر عند IDP وBritish Council، وإعادة مهارة واحدة 1,075 ريال. جدول كامل بالأنواع ومحدّث ديسمبر 2026.
+h1: سعر اختبار الآيلتس في السعودية 2026: كم رسوم IELTS وبكم الإعادة؟
 crumb: رسوم اختبار IELTS
 summary: رسوم اختبار IELTS في السعودية عند IDP وBritish Council، ورسوم إعادة مهارة واحدة وIELTS for UKVI، وتكلفة التحضير منفصلة عن الرسوم.
 datePublished: 2026-12-09
-dateModified: 2026-12-18
+dateModified: 2026-12-21
 related: ielts, ielts-academic-vs-general, ielts-for-nurses-health-saudi, ielts-private-training, english-course-prices-saudi, pricing, ielts-preparation-online-saudi
 cta: private
 howto: false
 lang: ar
 author: organization
 ---
-رسوم اختبار IELTS في السعودية عند IDP وBritish Council تبدأ من 1,705 ر.س للاختبار على الكمبيوتر، Academic أو General Training، حسب صفحاتهما بتاريخ 9 ديسمبر 2026. وهذه رسوم الاختبار فقط، أما التحضير في أكاديمية طلاقة (Fluentia Academy) فداخل التدريب الفردي بـ{{price:fardi}} ر.س شهرياً.
+سعر اختبار الآيلتس (IELTS) في السعودية 1,705 ر.س على الكمبيوتر، وهو نفسه لـ Academic أو General Training، وتحدّده IDP وBritish Council في صفحات الحجز الرسمية، راجعناها بتاريخ 21 ديسمبر 2026. وهذه رسوم الاختبار فقط، أما التحضير في أكاديمية طلاقة (Fluentia Academy) فداخل التدريب الفردي بـ{{price:fardi}} ر.س شهرياً.
 
-## كم رسوم اختبار IELTS في السعودية؟
+## كم سعر اختبار الآيلتس ورسومه في السعودية؟
 
-جهتان تنظّمان اختبار IELTS في السعودية: IDP وBritish Council. هذه الرسوم كما تنشرها صفحاتهما في السعودية، راجعناها بتاريخ 9 ديسمبر 2026:
+جهتان تنظّمان اختبار IELTS في السعودية: IDP وBritish Council. هذه الرسوم كما تنشرها صفحاتهما في السعودية، راجعناها بتاريخ 21 ديسمبر 2026:
 
 | نوع الاختبار | IDP | British Council |
 |---|---|---|
@@ -37,7 +38,7 @@ author: organization
 
 {{cta_top}}
 
-## ما هي إعادة مهارة واحدة (One Skill Retake)؟
+## بكم إعادة مهارة واحدة في الآيلتس (One Skill Retake)؟
 
 خيار لإعادة مهارة واحدة بدل الاختبار كاملاً، برسوم أقل. حسب صفحة British Council في السعودية: تُعاد مهارة واحدة مرة واحدة لكل اختبار أصلي، خلال 60 يوماً من تاريخ الاختبار الأصلي، ودرجات المهارات الأخرى تبقى كما هي.
 
@@ -53,7 +54,7 @@ author: organization
 
 صفحة IDP تذكر مراكز في مدن منها الرياض وجدة والدمام ومكة والمدينة وتبوك. وصفحة British Council تذكر 17 موقعاً رسمياً لمراكز الاختبار في السعودية، والاختبار على الكمبيوتر في مراكزها بالرياض وجدة والدمام، وتقول إنها أوقفت IELTS for UKVI على الورق في السعودية. والنوع المطلوب (Academic أو General Training) تحدّده الجهة الطالبة، والفرق بينهما في [IELTS Academic أم General Training؟](/guide/ielts-academic-vs-general).
 
-## كم تكلفة التحضير مقارنة برسوم الاختبار؟
+## كم تكلفة التحضير مقارنة برسوم اختبار الايلتس؟
 
 رسوم الاختبار تُدفع لجهة الاختبار عند الحجز، وكل محاولة كاملة لها رسومها. أما التحضير في أكاديمية طلاقة فداخل التدريب الفردي فقط:
 
@@ -69,7 +70,7 @@ author: organization
 ## أسئلة شائعة
 
 ### كم سعر اختبار الآيلتس في السعودية؟
-حسب صفحتي IDP وBritish Council بتاريخ 9 ديسمبر 2026: 1,705 ر.س لاختبار Academic أو General Training على الكمبيوتر، و1,875 ر.س عند IDP بالكتابة على الورق، و1,815 ر.س لاختبار IELTS for UKVI.
+حسب صفحتي IDP وBritish Council بتاريخ 21 ديسمبر 2026: 1,705 ر.س لاختبار Academic أو General Training على الكمبيوتر، و1,875 ر.س عند IDP بالكتابة على الورق، و1,815 ر.س لاختبار IELTS for UKVI.
 
 ### كم رسوم إعادة مهارة واحدة في IELTS؟
 عند IDP: 1,075 ر.س بالكتابة على الكمبيوتر و1,180 ر.س بالكتابة على الورق. وعند British Council: 1,075 ر.س في صفحة الحجز و1,099 ر.س في صفحة One Skill Retake، فالمبلغ يُؤكَّد وقت الحجز.
@@ -80,13 +81,25 @@ author: organization
 ### متى تطلع نتيجة IELTS على الكمبيوتر؟
 صفحة IDP في السعودية تقول إن نتيجة الاختبار على الكمبيوتر تصدر خلال 1 إلى 5 أيام بعد يوم الاختبار.
 
+### بكم اختبار الايلتس في السعودية؟
+1,705 ر.س للاختبار الكامل على الكمبيوتر، Academic أو General Training، عند IDP وBritish Council، حسب صفحتيهما بتاريخ 21 ديسمبر 2026. وإعادة مهارة واحدة 1,075 ر.س، وIELTS for UKVI 1,815 ر.س.
+
+### هل سعر الآيلتس الأكاديمي نفس العام (General)؟
+نعم، الرسوم واحدة للنوعين: 1,705 ر.س على الكمبيوتر عند IDP وBritish Council. الفرق في محتوى القراءة والكتابة وفي الجهة التي تطلب كل نوع، وتجده في [IELTS Academic أم General Training؟](/guide/ielts-academic-vs-general).
+
+### ليش بعض المواقع تقول 1,636 ريال؟
+بعض المواقع تنشر رقم 1,636 ريال، وهو لا يطابق ما تعرضه صفحات الحجز الرسمية اليوم: 1,705 ر.س على الكمبيوتر بتاريخ 21 ديسمبر 2026. اعتمد دائماً على صفحة الحجز عند IDP أو British Council لأن الرسوم تُحدَّث عندهما.
+
+### كم درجة الآيلتس المطلوبة للابتعاث؟
+تختلف حسب المسار: السنة التحضيرية قبل البكالوريوس في برنامج خادم الحرمين الشريفين للابتعاث IELTS لا يقل عن 5.5 أو ما يعادلها، وبكالوريوس الطب وماجستير التمريض 5.5 في IELTS أو 46 في TOEFL iBT. والمسارات كلها في [شروط اللغة للابتعاث](/guide/scholarship-english-requirements).
+
 ### كم يكلّف التحضير لـ IELTS في أكاديمية طلاقة؟
 التحضير داخل التدريب الفردي ({{price:fardi}} ر.س شهرياً) أو التدريب الفردي المكثّف ({{price:fardi_intensive}} ر.س شهرياً)، ولا توجد باقة IELTS منفصلة. وتقدر تشترك مباشرة، أو تبدأ بلقاء مبدئي رسومه {{price:meeting}} ريال وتُخصم من أول شهر.
 
 ## المصادر وتاريخ المراجعة
 
-- IDP: [مواعيد ورسوم IELTS في السعودية](https://ielts.idp.com/saudiarabia/test-dates/en-gb)، راجعناها بتاريخ 9 ديسمبر 2026.
-- British Council: [حجز اختبار IELTS في السعودية](https://saudiarabia.britishcouncil.org/en/exam/ielts/book-test) و[إعادة مهارة واحدة](https://saudiarabia.britishcouncil.org/en/exam/ielts/one-skill-retake) و[المواعيد والرسوم والمراكز](https://saudiarabia.britishcouncil.org/en/exam/ielts/dates-fees-locations)، راجعناها بتاريخ 9 ديسمبر 2026.
+- IDP: [مواعيد ورسوم IELTS في السعودية](https://ielts.idp.com/saudiarabia/test-dates/en-gb)، راجعناها بتاريخ 21 ديسمبر 2026.
+- British Council: [حجز اختبار IELTS في السعودية](https://saudiarabia.britishcouncil.org/en/exam/ielts/book-test) و[إعادة مهارة واحدة](https://saudiarabia.britishcouncil.org/en/exam/ielts/one-skill-retake) و[المواعيد والرسوم والمراكز](https://saudiarabia.britishcouncil.org/en/exam/ielts/dates-fees-locations)، راجعناها بتاريخ 21 ديسمبر 2026.
 - ielts.org: [تحديث طريقة تقديم IELTS](https://ielts.org/news-and-insights/updates-to-ielts-test-delivery)، منشور بتاريخ 5 مارس 2026، راجعناه بتاريخ 9 ديسمبر 2026.
 - معلومات أكاديمية طلاقة من صفحتي [الأسعار](/prices) و[التدريب الفردي](/private)، راجعناهما بتاريخ 9 ديسمبر 2026.
 

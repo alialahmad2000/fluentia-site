@@ -56,7 +56,7 @@ export const ORG_LD = {
   "@id": ORG_ID,
   name: "أكاديمية طلاقة",
   legalName: "معهد الطلاقة والمعرفة",
-  alternateName: ["Fluentia Academy", "Fluentia"],
+  alternateName: ["Fluentia Academy", "Fluentia", "طلاقة", "منصة طلاقة", "أكاديمية الطلاقة"], // SEO bundle P1: Arabic searches
   url: `${SITE}/`,
   logo: { "@type": "ImageObject", url: `${SITE}/logo.png`, width: 512, height: 512 },
   image: `${SITE}/og/home-v3.png`,
