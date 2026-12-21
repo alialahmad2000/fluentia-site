@@ -536,6 +536,8 @@ select.il-input { padding-inline-end: 44px; background-image: url("data:image/sv
 .il-pk-seats { margin-top: 6px; text-align: center; font-size: 14px; font-weight: 600; color: var(--il-ink-2); }
 .il-pk-avail { margin-top: 4px; text-align: center; font-size: 13px; color: var(--il-ink-3); }
 .il-pk-link { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; margin-top: 2px; font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--il-line-2); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.il-pk-reg { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 4px; font-size: 14px; font-weight: 500; text-align: center; text-decoration: underline; text-decoration-color: var(--il-line-2); text-decoration-thickness: 1px; text-underline-offset: 4px; color: var(--il-ink-2); }
+.il-pk.is-navy .il-pk-reg { color: var(--il-on-navy); text-decoration-color: #4F5F78; }
 .il-pk.is-navy { background: var(--il-navy); border-color: var(--il-navy); color: var(--il-cream); }
 .il .il-pk.is-navy :focus-visible { outline-color: var(--il-cream); }
 .il-pk.is-navy :is(.il-pk-desc, .il-pk-price .il-pk-per, .il-pk-nums span, .il-pk-numsnote, .il-pk-dur, .il-pk-avail) { color: var(--il-on-navy); }

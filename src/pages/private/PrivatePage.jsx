@@ -23,6 +23,7 @@ import { Helmet } from "react-helmet-async";
 import Seo from "../../components/Seo";
 import { LightPage } from "../../inner-light";
 import BuyButton from "../checkout/BuyButton";
+import { registerAttrObj } from "../../register/attrs";
 import { StudentLine } from "../../components/pricing/TopTiers";
 import StoriesProvider from "../../components/stories/StoriesProvider";
 import StoriesFeature from "../../components/stories/StoriesFeature";
@@ -334,6 +335,7 @@ function PlanCompare() {
                   <b>{p.pkg.price.toLocaleString("en-US")}</b>{"\u00a0"}<span className="pv-plan-cur">ر.س</span>{" "}<span className="pv-plan-per">/{"\u00a0"}شهرياً</span>
                 </span>
                 <BuyButton slug={p.card.slug} src="private_compare" />
+                <a {...registerAttrObj({ pkg: p.pkg.id === "fardi_intensive" ? "intensive" : "private", from: "private_card_secondary" })} className="pv-plan-reg">محتار؟ سجّل اهتمامك ونتواصل معك</a>
               </th>
             ))}
           </tr>

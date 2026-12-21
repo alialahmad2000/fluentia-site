@@ -15,6 +15,7 @@
  */
 import { CARDS, COPY, fmtPrice } from "../content/packagesSection.js";
 import { esc, ICON } from "./shell.js";
+import { registerAttrs } from "../register/attrs.js";
 
 export const PACKAGE_IDS = ["asas", "tamayuz", "fardi", "intensive"];
 const COLLAPSE_AFTER = 4;
@@ -26,7 +27,7 @@ function privateHref(pkg, src) {
   return `/private?${p.toString()}`;
 }
 
-export function packageCard(c, { src = "", who = true, fit, level = 3, more = true } = {}) {
+export function packageCard(c, { src = "", who = true, fit, level = 3, more = true, registerLink = "" } = {}) {
   const collapsible = c.inside.length > COLLAPSE_AFTER + 1;
   const nameId = `ilpk-${c.id}-n`;
   const tg = `ilpk-${c.id}-tg`;
@@ -48,6 +49,7 @@ export function packageCard(c, { src = "", who = true, fit, level = 3, more = tr
   ${collapsible ? `<label class="il-pk-more" for="${tg}"><span class="il-off">شوف كل التفاصيل</span><span class="il-on">إخفاء التفاصيل</span></label>` : ""}
   <div class="il-pk-dur">${c.durLines.map((l) => `<p>${esc(l)}</p>`).join("")}</div>
   <a class="il-pk-buy" href="/checkout/${c.slug}${qs}" data-cta="buy_${c.slug}" data-pkg="${c.slug}" data-pkg-name="${esc(c.short)}">${esc(c.cta)}</a>
+  ${registerLink ? `<a class="il-pk-reg"${registerAttrs({ pkg: c.id === "fardi" ? "private" : c.id, from: registerLink })}>محتار؟ سجّل اهتمامك ونتواصل معك</a>` : ""}
   <p class="il-pk-under">${esc(c.priceUnder)}</p>
   ${c.seatLine ? `<p class="il-pk-seats">${esc(c.seatLine)}</p>` : ""}
   <p class="il-pk-avail">${esc(c.availLine)}</p>
@@ -56,9 +58,9 @@ export function packageCard(c, { src = "", who = true, fit, level = 3, more = tr
 }
 
 /** The cards in a grid. `only` keeps a subset in the given order. */
-export function packageCards({ only = PACKAGE_IDS, src = "", who = true, fit, level = 3, more = true, label } = {}) {
+export function packageCards({ only = PACKAGE_IDS, src = "", who = true, fit, level = 3, more = true, label, registerLink = "" } = {}) {
   const list = only.map((id) => CARDS[id]).filter(Boolean);
   return `<div class="il-packages pk${list.length === 1 ? " il-packages--one" : ""}"${label ? ` role="group" aria-label="${esc(label)}"` : ""}>
-${list.map((c) => packageCard(c, { src, who, fit, level, more })).join("\n")}
+${list.map((c) => packageCard(c, { src, who, fit, level, more, registerLink })).join("\n")}
 </div>`;
 }

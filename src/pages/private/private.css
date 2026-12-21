@@ -391,3 +391,7 @@ td.is-navy .pv-yes { background: var(--il-gold); color: var(--il-ink); }
   .pv .pv-start .il-btn { padding-inline: 18px; font-size: 16px; white-space: nowrap; }
   .pv .pv-spec-line { padding-inline: 18px; font-size: 16px; line-height: 1.8; }
 }
+
+/* secondary register link under each plan's buy button (P0 C) */
+.pv .pv-plan .pv-plan-reg { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 4px; font-size: 14px; font-weight: 500; text-align: center; color: var(--il-ink-2); text-decoration: underline; text-decoration-color: var(--il-line-2); text-underline-offset: 4px; }
+.pv .pv-plan.is-navy .pv-plan-reg { color: var(--il-on-navy); text-decoration-color: #4F5F78; }

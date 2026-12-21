@@ -73,7 +73,7 @@ export function pricesMain({ page, crumbHtml, eyebrow, updatedHtml, lead, rest, 
 
   // ── packages ──
   const trackHtml = (t) => {
-    const cards = packageCards({ only: t.cards, src, level: 4 }).replace(/<article id="ilpk-(\w+)"/g, '<span class="il-pr-anchor" id="rp-$1"></span><article id="ilpk-$1"');
+    const cards = packageCards({ only: t.cards, src, level: 4, registerLink: "prices_card_secondary" }).replace(/<article id="ilpk-(\w+)"/g, '<span class="il-pr-anchor" id="rp-$1"></span><article id="ilpk-$1"');
     const extra = t.id === "private"
       ? `<div class="il-pr-compare"><h4 class="il-pr-h4">${esc(COPY.compareHeading)}</h4>${IL.table({ head: COMPARE.head, rows: COMPARE.rows.map((r) => r.map(esc)), label: COPY.compareHeading, stack: true })}</div>
 <aside class="il-pr-story" aria-label="قصة طالبة في التدريب الفردي"><blockquote><p class="il-pr-sq">«${esc(MALAK.quote)}»</p><p>${esc(MALAK.line)}</p></blockquote><p class="il-pr-sw">${esc(MALAK.who)}</p><a class="il-link" href="${MALAK.href}" data-cta="packages_malak">${esc(MALAK.linkLabel)} ←</a></aside>`
