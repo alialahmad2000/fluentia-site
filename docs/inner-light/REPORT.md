@@ -56,23 +56,40 @@ Production theme survey (2026-12-21): 120 pages have `html.il-html` + #FAF8F4. A
 | `/llms.txt`, `/guide/index.md`, `.md` mirrors, sitemap | Text files, not pages. Byte-identical. |
 | Legacy components no longer rendered (`_shared/LegalLayout.jsx`, `legalText.jsx`, `components/partners/ApplyForm`, `_shared/CommissionCalculator`, `_shared/FAQList`, dead CSS exports in `scripts/guide/*`) | Left in place on purpose (HANDOFF: do not remove unused legacy files unless told). Only `/il-gallery` was removed, as P1 required. |
 
-## 5. Pending Supabase restore (not counted as failures)
+## 5. Live-data re-check after the Supabase restore (P11, 2026-12-21)
 
-The Supabase org is paused for non-payment (since 2026-12-17, `nmjexpuycmqcxuxljier.supabase.co` does not resolve).
-Every data-driven step below was verified only for its visual layer and its empty/error state. Re-check each one once
-the org is restored:
+Supabase came back on 2026-12-21 11:52 UTC. Every item that was "pending restore" was re-checked on production with live
+data at 390 and 1440. "Mocked" means the browser answered that one call itself, so nothing was written and nobody was
+messaged.
 
-- `/checkout/asas` (+ tamayuz, private, intensive): the Moyasar form mounts in `[data-testid=moyasar-holder]` (today the page shows the existing «payment paused» WhatsApp fallback, which is also why the right column looks half-empty), and a test payment returns to `/checkout/welcome`.
-- `/checkout/welcome`: server-side verification of a real payment id.
-- `/level-test`: full run, result page, lead capture, and the P10 teaser-chip layout on a seeded run.
-- `/executive`, `/waves`: lead forms submit (edge functions), seat counts.
-- `/meeting`: `meeting_start` + Moyasar checkout, the paid-meeting verify.
-- `/join/meeting/:token`: transfer + receipt upload.
-- `/partners`: apply form submit, then `/partners/submitted`.
-- `/i/:code`: invite code lookup.
-- `/m/:token`: meeting notes.
-- `/careers`: apply flow, voice notes, `/careers/pledge/:token`, `/careers/invite/:token`.
-- `/book`, `/booking`, `/meetings` …: booking notes that read live rows.
+| Item | Verified | Not exercised, and why |
+|---|---|---|
+| `/checkout/asas`, `tamayuz`, `private`, `intensive` | Live config: 780 / 1,555 / 2,070 / 3,100. The real Moyasar form (live publishable key) mounts in `[data-testid=moyasar-holder]`: 4 inputs navy on white, 16 px, 48 px high; card icons, Apple Pay button, card-save line and navy pay button all legible. Chromium 390 + 1440, WebKit 390. | `start` was mocked, so no lead or checkout row. No card entered, no payment, so the return to `/checkout/welcome` was not exercised. Samsung Pay is not offered by the form. |
+| `/elite`, `/checkout/elite`, `/checkout/full-fluency` | Live 9,900 and 27,900; same form, own look intact. | Same as above. |
+| `/checkout/welcome` | Opened without an id: right light state. | Server verification of a paid session: needs a real payment. |
+| `/level-test` | One full real run to the result: 27 questions, 5 audio clips play, writing accepted, teaser chip inside its card at 390, result, 5 skill bars, plan, share card PNG. Result links (`/prices?src=level_test`, WhatsApp) seen and checked in a second run whose server calls were blocked. | Speaking step skipped. |
+| `/executive`, `/waves` | `/executive` form (7 fields) loads; `/waves` shows live seat counts. | Submit: it would create a lead. |
+| `/meeting` | Form loads; with `meeting_start` mocked the real Moyasar form mounts for 53 SAR (restyled in P11, see below). | Real `meeting_start`, payment and paid-meeting verify. |
+| `/join/meeting/:token` | Invalid link live; pay, review and scheduled looks mocked. | Real link: opening one writes a payment row, and there is no test row. Receipt upload. |
+| `/partners` | Form loads; `/partners/submitted` renders. | Submit: it would create an application. |
+| `/i/:code` | A test account's code opened live without counting an open; invalid code live. | - |
+| `/m/:token` | Invalid link live; proposed and confirmed looks mocked. | Real link: belongs to a customer. |
+| `/careers` | Live jobs; apply form, chat and voice cards through the built-in `?preview=1` mode, which saves nothing. | Real application. |
+| `/careers/pledge/:token`, `/careers/invite/:token` | Invalid link live; pending, signed and confirmed looks mocked. | Real links: they belong to applicants, opening an invite can expire it, and there is no test row. |
+| `/book`, `/booking`, `/meetings` | Static note, by design: there are no slots to load. | - |
+
+Submit handlers: the diff against `f8bdcbf` is class names and markup only (`PartnerApplyForm.jsx` is a new file with the same
+endpoint, headers, fields and redirect). All 11 edge functions these pages call are deployed and ACTIVE.
+
+Visual defects found with live data, all fixed in P11: the Moyasar form on `/meeting` showed the provider's own periwinkle
+skin with near-invisible placeholders; Arabic values in the bank-transfer panel sat away from their labels; the order bar on
+`/checkout/full-fluency` broke its label onto two lines at 390; `/partners` showed its FAQ eyebrow twice.
+
+Seen but not a redesign fault, so not changed: `/waves` shows 12 of 12 seats left for أساس and تميّز, while the checkout for the
+same packages says «القروب الجاي باقي فيه 3 مقاعد». The two numbers come from different live sources (`sprint-public` and
+the `scarcity` block of the `site-checkout` config).
+
+Self-check and parity on production after the fixes: self-check 134 pages, 3,364 checks at 390 and 1440, 0 FAIL; parity 130 URLs, 0 FAILED, 112 clean, 18 known "moved to header/footer" warnings.
 
 ## 6. P10 fixes
 
@@ -137,7 +154,7 @@ Run on 2026-12-21. Preview = my P10 deployment `0e325d58` (commit 3ef79b3), 390 
 
 The 18 parity warnings are all "moved to header/footer": policy links, payment marks and the entity line that the old pages
 had in-page and that now sit in the shared footer. Nothing was removed.
-The pending-Supabase list (section 5) is printed by the tool and not counted.
+The live-data steps (section 5) are printed by the tool and not counted; P11 re-checked them by hand.
 
 ## 9. Live links
 
