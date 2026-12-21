@@ -37,11 +37,11 @@ const LIGHT = "#faf8f4";
 const WA = "966558669974";
 
 /** Light routes that are not in the sitemaps, so not in the baseline. */
-const EXTRA_PATHS = ["/partners/submitted"];
+const EXTRA_PATHS = ["/partners/submitted", "/mac/"];
 /** Not on the light system on purpose: /elite keeps its bespoke identity; text files have no theme. */
 const NOT_LIGHT = new Set(["/elite", "/llms.txt", "/guide/index.md"]);
 /** Light, but on their own system (no html.il-html): the untouched homepage, the pay pages, status and support. */
-const NOT_IL = (p) => p === "/" || p.startsWith("/checkout/") || p === "/status" || p === "/support/";
+const NOT_IL = (p) => p === "/" || p.startsWith("/checkout/") || p === "/status" || p === "/support/" || p === "/mac/";
 const isText = (p) => /\.(txt|md)$/.test(p);
 
 export const PENDING_SUPABASE = [
@@ -186,8 +186,8 @@ if (!noRender) {
           const light = !NOT_LIGHT.has(p);
           if (light) rec(p, "render", `ground #FAF8F4 ${tag}`, [a.bodyBg, a.htmlBg, a.ground].includes("rgb(250, 248, 244)"), `body ${a.bodyBg} html ${a.htmlBg} ground ${a.ground}`);
           if (light && !NOT_IL(p)) rec(p, "render", `site header + footer ${tag}`, a.ilHeader && a.ilFooter, `il-header ${a.ilHeader} il-footer ${a.ilFooter}`);
-          // own systems: /checkout/* has its own pay header and no footer; /status is a standalone status board (P9, no site chrome)
-          else if (light && p !== "/status") rec(p, "render", `header + footer ${tag}`, (a.anyHeader || p.startsWith("/checkout/")) && (a.anyFooter || p.startsWith("/checkout/")), `header ${a.anyHeader} footer ${a.anyFooter}`);
+          // own systems: /checkout/* has its own pay header and no footer; /status and /mac/ are standalone pages (P9, no site chrome)
+          else if (light && p !== "/status" && p !== "/mac/") rec(p, "render", `header + footer ${tag}`, (a.anyHeader || p.startsWith("/checkout/")) && (a.anyFooter || p.startsWith("/checkout/")), `header ${a.anyHeader} footer ${a.anyFooter}`);
           if (light) {
             rec(p, "render", `no gradient ${tag}`, a.gradients.length === 0, a.gradients.slice(0, 3).join(" | "));
             rec(p, "render", `no glow/shadow blur ${tag}`, a.glows.length === 0, a.glows.slice(0, 3).join(" | "));
