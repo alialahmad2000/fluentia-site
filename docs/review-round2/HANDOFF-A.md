@@ -34,7 +34,7 @@ Sessions B, C and D start after this one and build on its components, so everyth
 ## Phases
 | # | Phase | Status |
 |---|---|---|
-| P1 | **SEATS backend + LMS admin** (DB, functions, both admins) | TODO |
+| P1 | **SEATS backend + LMS admin** (DB, functions, both admins) | DONE 2026-12-21 (LMS `7923c2fd`) |
 | P2 | **N13 foundation:** fresh SEO baseline, type scale, reading components, section headings, hero standard, in both page systems | TODO |
 | P3 | **N15 navigation kit** wired into guide / article / journal / emails / glossary / interview pages + interview hero fix | TODO |
 | P4 | **N4 + SEATS on the site:** one PackageCards / PackageCompare everywhere, live seat line everywhere | TODO |
@@ -62,3 +62,53 @@ Sessions B, C and D start after this one and build on its components, so everyth
 - See spec «Apply the new system to the main pages now», «QA», «Report».
 
 ## Phase log
+
+### P1 · SEATS backend + LMS admin · DONE 2026-12-21
+**LMS commits on main:** `7923c2fd` (the work), `ca977efa` (only records register-first's migration 20261221220000, already live in production but not pushed by its session, so the drift gate refused every push; byte copy of their file, its four function bodies compared with production and identical). Live on app.fluentia.academy since 18:28.
+
+**How the site reads the counter (P4)**
+- **Use the endpoint the site already calls:** `POST https://nmjexpuycmqcxuxljier.supabase.co/functions/v1/site-checkout`, body `{"action":"config"}`, no key → `scarcity.asas` and `scarcity.tamayuz` = `{ "show": true, "seats": 3, "text_ar": "باقي 3 مقاعد في القروب الجاي" }`. Render `text_ar` as it comes; the database writes the correct Arabic for 1 / 2 / 3–10 / 11+ and for 0. `private` and `intensive` are always `{show:false, seats:0, text_ar:""}`. `src/lib/siteCheckout.js` already caches it for 60 s (memory + sessionStorage `dc_cfg_v1`); the function sends no cache header.
+- **0 is not "sold" for asas / tamayuz:** keep the button, show «اكتمل القروب الحالي — سجّل الحين لحجز مقعدك في القروب الجاي». Sold at 0 stays for `elite` / `full-fluency` only (`soldOut()` already does this).
+- **Lighter read, numbers only:** `GET …/rest/v1/seat_counters?select=package,remaining,updated_at` with the publishable key. Name the columns: `select=*` is refused on purpose. The caller then has to write the text itself.
+- **/waves:** `POST …/functions/v1/sprint-public` `{"action":"waves"}` → `waves[0].packages.asas` = `{seats, taken:0, remaining, text_ar}`. `seats` now equals `remaining`, so until P4 the page reads «3 من 3». P4: show `text_ar`, drop «من N», and check the `WAVES_FAQ` sentence about the live number.
+- **P4 must remove the hardcoded numbers in `src/content/seats.js`** (asas 4, tamayuz 3, fardi 2, fardi_intensive 1). Until then the cards on `/`, `/prices` and the guides can disagree with checkout (asas shows 4 there, 3 at checkout). Also check seat wording in `src/pages/next/JoinHome.jsx`, `JoinApply.legacy.jsx`, `landing-v2/*`, `App.jsx`, `seo.js`.
+
+**What was built**
+- Migration `20261221230000_seat_counters.sql`: `seat_counters` (seeded 3 / 3), `seat_ledger` (one row per payment reference), trigger `seat_on_paid`, admin RPCs `seat_counters_admin()` / `seat_counters_set(jsonb)` (full admin only), and new versions of `site_checkout_public_config`, `site_checkout_scarcity_set`, `sprint_wave_seats`, each built from its live definition.
+- Admin: card «مقاعد القروب الجاي» in «مدفوعات الموقع المباشرة». Old: `/admin/direct-checkouts`, `/admin/billing?tab=direct`. New: `/staff/direct-checkouts`, `/staff/billing?tab=direct`. The top tiers keep their own editor below it. The second seat editor in «سباق 100 ألف» is now a read-only line with a link.
+- LMS files: `src/features/billingAdmin/{SeatCard.jsx,DirectCheckouts.jsx,api.js,billingAdmin.css}`, `src/features/sprint/{SprintPage.jsx,api.js}`, `docs/claude/changelog/2026-12.md`, `FLUENTIA-SPEC.md`. No edge function was deployed (both pass the database result through).
+
+**Which payments take a seat (first time paid / verified, asas or tamayuz)**
+| Path | Table |
+|---|---|
+| Site checkout (invite codes included) and offer links | `billing_guest_checkouts`, purpose package |
+| Group link by card / by transfer | `billing_guest_checkouts`, purpose group / `group_open_applications` approved (asas) |
+| Join portal and waitlist | `join_payments` verified, not the meeting fee |
+| Enroll-B by card or transfer | `enroll_b_payment_submissions`, first installment |
+| Payment links | `billing_payment_links`, package or custom |
+| A new student's first in-app payment | `billing_checkouts`, not card_update |
+
+Not counted: renewals, later installments, current students, card saves, 53 SAR meetings, test mode, QA phones, top tiers, private packages, custom amounts that name no package.
+
+**Decisions**
+- The same person paying for the same package twice within 45 days, by any path, takes one seat.
+- A sale at 0 is still recorded; the number stays 0.
+- A refund does not give the seat back, and a payment typed by hand into `payments` does not take one (it carries no reliable package). The admin corrects the number in the card.
+- No backfill: no live paid asas / tamayuz sale existed in the checkout tables.
+- The admin sprint line says the number shows across the whole site. That becomes true with P4.
+
+**Old values (backup, also in the migration header)**
+- `crm_settings.direct_checkout_scarcity` (last changed 2026-12-10 06:25:36 UTC): `{"asas": {"show": true, "seats": 3, "text_ar": "القروب الجاي باقي فيه 3 مقاعد"}, "elite": {"show": true, "seats": 1, "text_ar": "مقعد واحد هالشهر"}, "private": {"show": true, "seats": 1, "text_ar": "باقي مقعد واحد هالشهر"}, "tamayuz": {"show": true, "seats": 3, "text_ar": "القروب الجاي باقي فيه 3 مقاعد"}, "intensive": {"show": true, "seats": 1, "text_ar": "باقي مقعد واحد هالشهر"}, "full-fluency": {"show": true, "seats": 1, "text_ar": "مقعد واحد هالربع"}}`
+- `sprint_config.waves`: `[{"key": "next", "seats": {"asas": 12, "tamayuz": 12}, "label_ar": "القروب القادم"}]` (row unchanged, its seats are no longer read).
+
+**Verified**
+- 65 checks in one transaction before applying, plus 4 more after, every one rolled back, all passed: each table above took a seat (site checkout through the real `billing_apply_guest_payment`, the others by changing the row's status), webhook replay, second path for the same person, floor at 0, renewal / meeting / card save / test mode (Enroll-B card included) / top tier / private excluded, a forced counter error left the payment paid and was logged, writes and admin RPCs refused for anon, student, trainer, coach, coordinator, sales agent and restricted admin, allowed for a full admin.
+- After applying: ledger row equals the file (md5), counters 3 / 3, seat ledger empty, both live endpoints and the anon read return the new values, anon write refused.
+- Production bundle has the new code, and both admins render the card at 1280 and 390 plus the sprint line. The full-admin view was drawn with the test admin account: the restriction flag and the money data were simulated in the browser and saves were intercepted there.
+
+**Not verified**
+- No real full-admin sign-in was used, so nobody has saved a number through the live screen yet (the same RPC passed as a full admin in the rolled-back test).
+- No real sale has moved the counter yet.
+- `npm run security` still ends with its older repo-wide findings (they fail its baseline); none names a seat object.
+
+**Blockers:** none.
