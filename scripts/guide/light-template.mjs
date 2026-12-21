@@ -151,45 +151,7 @@ ${packagesHtml}
 </div>`;
 }
 
-/**
- * The landing layout (frontmatter `layout: landing`, used by /adults): a poster hero with the actions, a facts strip,
- * the first sections, the packages band, the rest, the CTA. The text of the page is the page's own; the hero only
- * restates it (the lead paragraph, the price and the numbers that are already in the body).
- */
-export function landingMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, actionsHtml, factsHtml, tocItems = [], introHtml, packagesHtml, restHtml, ctaHtml, relatedHtml }) {
-  return `<div class="il-land-top">
-  <div class="il-wrap">
-    <nav class="il-crumbs" aria-label="مسار التنقل">${crumbHtml}</nav>
-    <header class="il-land-hero">
-      <div class="il-land-copy">
-        <h1 class="il-h1 il-land-h1">${esc(page.h1)}</h1>
-        ${leadHtml}
-        <div class="il-actions il-land-actions">${actionsHtml}</div>
-        ${metaHtml(eyebrow, updatedHtml)}
-      </div>
-      <div class="il-land-facts">${factsHtml}</div>
-    </header>
-  </div>
-</div>
-<div class="il-wrap il-land-body">
-  <nav class="il-jump" aria-labelledby="toc-h" data-il-toc><h2 id="toc-h">في هذه الصفحة</h2><ol>${tocItems.map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join("")}</ol></nav>
-  <div class="il-prose il-land-prose">
-${introHtml}
-  </div>
-</div>
-${packagesHtml}
-<div class="il-wrap il-land-body il-land-rest">
-  <div class="il-prose il-land-prose">
-${restHtml}
-  </div>
-</div>
-<div class="il-wrap il-guide-end">
-  ${ctaHtml}
-  ${relatedHtml}
-</div>`;
-}
-
-/** The whole light page. `mainHtml` = standardMain() or landingMain(). */
+/** The whole light page. `mainHtml` = standardMain() or a layout file's main (light-adults, light-business, light-prices). */
 export function lightPage({ page, headHtml, assets, mainHtml, scripts, nav = false }) {
   const en = page.lang === "en";
   return `<!doctype html>

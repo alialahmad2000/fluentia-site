@@ -47,8 +47,9 @@ import { emailHubGrid, emailHubMain } from "./guide/email-hub.mjs";
 import { emailWorkspace, emailTableClass, emailNavLabel, emailPageCss, emailPageScript } from "./guide/email-page.mjs";
 import { faqHtml, faqMd, faqScript, faqItemsOfBody, isFaqSlot } from "./guide/faq-html.mjs";
 import { businessMain } from "./guide/light-business.mjs";
+import { adultsMain } from "./guide/light-adults.mjs";
 import { pricesMain } from "./guide/light-prices.mjs";
-import { lightAssets, lightCta, lightPage, lightRelated, standardMain, landingMain, pageHasNav } from "./guide/light-template.mjs";
+import { lightAssets, lightCta, lightPage, lightRelated, standardMain, pageHasNav } from "./guide/light-template.mjs";
 import { lightBtn, faqLight, hubLight, emailCtaLight, introCtaLight } from "./guide/light-slots.mjs";
 import { packageCards } from "../src/inner-light/packages.js";
 import * as IL from "../src/inner-light/components.js";
@@ -1008,30 +1009,41 @@ function renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, p
   }
 
   if (page.layout === "landing") {
+    // /adults: bespoke landing layout (scripts/guide/light-adults.mjs). The H2 sections keep their #sN ids (markdown order);
+    // the packages section and the FAQ get their own bands, the rest is the long guide lower on the page.
     if (pkgIdx < 0) fail(`${page.file}: layout: landing needs a packages table («الباقة») in its body`);
-    let h2At = pkgIdx;
-    while (h2At >= 0 && rest[h2At].type !== "h2") h2At -= 1;
-    if (h2At < 0) fail(`${page.file}: the packages table has no H2 above it`);
-    let nextH2 = rest.findIndex((b, i) => i > pkgIdx && b.type === "h2");
-    if (nextH2 < 0) nextH2 = rest.length;
-    const introHtml = renderBlocksLight(rest.slice(0, h2At), toc, page.lang, page.slug, state, { landing: true });
-    state.h2n += 1;
-    toc.push({ id: `s${state.h2n}`, text: plain(rest[h2At].text) });
-    const pkgH2 = rest[h2At];
-    const compareHtml = renderBlocksLight(rest.slice(h2At + 1, nextH2), [], page.lang, page.slug, state, { landing: true });
-    const band = IL.section(
-      `<div class="il-sec-head"><h2 class="il-h2" id="s${state.h2n}">${inline(pkgH2.text)}</h2></div>${packageCards({ src })}<div class="il-prose il-land-compare">${compareHtml}</div>`,
-      { tone: "sunken", labelledby: `s${state.h2n}` });
-    const restHtml = renderBlocksLight(rest.slice(nextH2), toc, page.lang, page.slug, state, { landing: true });
+    const secs = [];
+    for (const b of rest) if (b.type === "h2") secs.push({ h2: b, blocks: [] }); else if (secs.length) secs[secs.length - 1].blocks.push(b); else fail(`${page.file}: layout: landing expects an H2 right after the lead`);
+    let pkg = null;
+    let faq = null;
+    let guideHtml = "";
+    for (const sec of secs) {
+      const head = { id: `s${state.h2n + 1}`, html: headInline(sec.h2.text) };
+      if (FAQ_HEADINGS.test(plain(sec.h2.text))) {
+        state.h2n += 1;
+        toc.push({ id: head.id, text: plain(sec.h2.text) });
+        const items = [];
+        for (const b of sec.blocks) {
+          if (b.type === "h3") items.push({ q: plain(b.text), html: [] });
+          else if (items.length && b.type === "p") items[items.length - 1].html.push(`<p>${inline(b.text)}</p>`);
+          else fail(`${page.file}: the FAQ takes ### questions and paragraphs only`);
+        }
+        faq = { head, html: IL.faq(items.map((x) => ({ q: x.q, aHtml: x.html.join("") })), { level: 3 }) };
+      } else if (sec.blocks.some((b) => b === rest[pkgIdx])) {
+        state.h2n += 1;
+        toc.push({ id: head.id, text: plain(sec.h2.text) });
+        pkg = { head, html: renderBlocksLight(sec.blocks, [], page.lang, page.slug, state, { landing: true }) };
+      } else {
+        guideHtml += renderBlocksLight([sec.h2, ...sec.blocks], toc, page.lang, page.slug, state, { landing: true }) + "\n";
+      }
+    }
+    if (!pkg || !faq) fail(`${page.file}: layout: landing needs a packages section and an «أسئلة شائعة» section`);
     const { buyHref, levelHref } = ctaParts(page);
     const actionsHtml = IL.button({ href: buyHref, label: "اشترك الحين", cta: "adults_hero_buy" }) + IL.button({ href: levelHref, label: "اختبر مستواك مجاناً", variant: "secondary", cta: "adults_hero_level" });
-    const factsHtml = IL.facts([
-      { label: "تبدأ الباقات من", value: fmt(PRICES.asas), unit: "ر.س شهرياً" },
-      { label: "طلاب كحد أقصى في المجموعة", value: "7" },
-      { label: "وحدة على المنصّة بين الحصص", value: "72" },
-      { label: "حصص المجموعات بعد الساعة", value: "8", unit: "مساءً" },
-    ]);
-    return done(landingMain({ page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: IL.heroLead(lead.text, inline, plainLen, "il-land-lead"), actionsHtml, factsHtml, tocItems: toc, introHtml, packagesHtml: band, restHtml, ctaHtml, relatedHtml }), true);
+    return done(adultsMain({
+      page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: IL.heroLead(lead.text, inline, plainLen, "il-ad-lead"), actionsHtml, tocItems: toc,
+      guideHtml, pkgHead: pkg.head, packagesHtml: packageCards({ src }), compareHtml: pkg.html, faqHead: faq.head, faqHtml: faq.html, ctaHtml, relatedHtml,
+    }), true);
   }
 
   const h2Count = rest.filter((b) => b.type === "h2").length;

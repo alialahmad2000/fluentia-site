@@ -13,7 +13,7 @@ h1: تعلم الإنجليزي للكبار أونلاين: من الصفر و�
 crumb: الإنجليزي للكبار
 summary: تعلم الإنجليزي للكبار أونلاين: مدربون سعوديون يشرحون بالعربي، حصص مباشرة بعد الدوام، ومنهج من Pre-A1 إلى C1، من 780 ر.س شهرياً.
 datePublished: 2026-12-18
-dateModified: 2026-12-18
+dateModified: 2026-12-22
 related: english-from-zero, how-it-works, group-vs-private, english-for-employees, english-course-prices-saudi, how-to-choose-online-english-academy
 cta: home
 howto: false
