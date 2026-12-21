@@ -35,7 +35,37 @@ export async function lightAssets(ROOT, DIST) {
   const code = out.outputFiles[0].text;
   const name = `inner-light-menu-${createHash("sha256").update(code).digest("hex").slice(0, 8)}.js`;
   writeFileSync(join(dir, name), code, "utf8");
-  return { cssHref: `/assets/${css[0]}`, jsHref: `/assets/${name}`, cssText: readFileSync(join(dir, css[0]), "utf8") };
+  const reg = await registerAssets(ROOT, dir, build);
+  return { cssHref: `/assets/${css[0]}`, jsHref: `/assets/${name}`, registerOpenerHref: reg.openerHref, cssText: readFileSync(join(dir, css[0]), "utf8") };
+}
+
+/**
+ * The registration sheet for pages with no React: the full form (src/register, vanilla DOM) as one IIFE + one CSS file,
+ * and a ~700-byte opener that every page loads. The opener fetches the big files only on the first click on a
+ * [data-register] element; if that fails it follows the element's href (/register?pkg=…), so the link always works.
+ */
+async function registerAssets(ROOT, dir, build) {
+  let openai = process.env.VITE_OPENAI_PIXEL_ID || "";
+  if (!openai) {
+    try { openai = (/^VITE_OPENAI_PIXEL_ID=(.*)$/m.exec(readFileSync(join(ROOT, ".env"), "utf8")) || [])[1] || ""; } catch { /* no .env */ }
+  }
+  const env = { VITE_OPENAI_PIXEL_ID: openai.trim() };
+  if (process.env.VITE_REGISTER_ENDPOINT) env.VITE_REGISTER_ENDPOINT = process.env.VITE_REGISTER_ENDPOINT;
+  const out = await build({
+    entryPoints: [join(ROOT, "src", "register", "static-entry.js")],
+    bundle: true, minify: true, format: "iife", target: ["safari14", "chrome90"], write: false, legalComments: "none",
+    outdir: "reg-out", define: { "import.meta.env": JSON.stringify(env) }, logLevel: "warning",
+  });
+  const jsFile = out.outputFiles.find((f) => f.path.endsWith(".js"));
+  const cssFile = out.outputFiles.find((f) => f.path.endsWith(".css"));
+  const hash = createHash("sha256").update(jsFile.text).update(cssFile ? cssFile.text : "").digest("hex").slice(0, 8);
+  const jsName = `register-${hash}.js`, cssName = `register-${hash}.css`;
+  writeFileSync(join(dir, jsName), jsFile.text, "utf8");
+  if (cssFile) writeFileSync(join(dir, cssName), cssFile.text, "utf8");
+  const opener = `(function(){var J="/assets/${jsName}",C="/assets/${cssName}",p=null;function load(){if(p)return p;p=new Promise(function(ok,no){var l=document.createElement("link");l.rel="stylesheet";l.href=C;document.head.appendChild(l);var s=document.createElement("script");s.src=J;s.onload=function(){window.FluentiaRegister?ok(window.FluentiaRegister):no()};s.onerror=no;document.head.appendChild(s)});p.catch(function(){p=null});return p}document.addEventListener("click",function(e){if(e.defaultPrevented||e.button>0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var el=e.target&&e.target.closest&&e.target.closest("[data-register]");if(!el)return;e.preventDefault();load().then(function(r){var c=r.contextFromElement(el);c.returnTo=el;r.open(c)}).catch(function(){var h=el.getAttribute("href");if(h)location.href=h})})})();`;
+  const openerName = `register-opener-${createHash("sha256").update(opener).digest("hex").slice(0, 8)}.js`;
+  writeFileSync(join(dir, openerName), opener, "utf8");
+  return { openerHref: `/assets/${openerName}` };
 }
 
 /** The page head (meta, canonical, OG, JSON-LD, pixels, built by renderPage) with the light theme-color and stylesheet. */
@@ -152,7 +182,7 @@ export function lightPage({ page, headHtml, assets, mainHtml, scripts }) {
   const en = page.lang === "en";
   return `<!doctype html>
 <html class="il-html" lang="${en ? "en" : "ar"}" dir="${en ? "ltr" : "rtl"}">
-<head>${lightHead(headHtml, assets)}<script defer src="${assets.jsHref}"></script>
+<head>${lightHead(headHtml, assets)}<script defer src="${assets.jsHref}"></script><script defer src="${assets.registerOpenerHref}"></script>
 </head>
 <body class="il">
 ${headerHtml({ path: page.path, lang: page.lang })}

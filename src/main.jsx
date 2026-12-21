@@ -57,6 +57,7 @@ import { captureRefFromUrl } from './utils/affiliateTracking'
 import { captureAttribution, getAttribution } from './lib/attribution'
 import { installPortalLinks } from './lib/portal'
 import { installWhatsAppClickTracking } from './lib/track'
+import { installRegisterOpener } from './register/open'
 
 // Capture affiliate ref code on first load
 captureRefFromUrl()
@@ -64,6 +65,7 @@ captureRefFromUrl()
 // string, and count every WhatsApp tap (the site's main conversion path).
 captureAttribution()
 installWhatsAppClickTracking()
+installRegisterOpener()
 installPortalLinks(getAttribution) // no-op while the join portal switch is off (src/lib/portal.js)
 
 const tree = (

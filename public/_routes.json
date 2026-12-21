@@ -3,7 +3,8 @@
   "include": [
     "/tour",
     "/tour/*",
-    "/status-data"
+    "/status-data",
+    "/api/register-fallback"
   ],
   "exclude": [
     "/tour/*.mp3",

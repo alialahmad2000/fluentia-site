@@ -8,7 +8,7 @@
 export const LIGHT_ROUTES = [
   "/privacy", "/private", "/about", "/stories", "/level-test",
   // P8 (Sweep A)
-  "/work-english", "/articles", "/journal", "/verbs", "/meeting", "/executive", "/waves",
+  "/work-english", "/articles", "/journal", "/verbs", "/meeting", "/executive", "/waves", "/register",
   "/partners", "/partners/terms", "/partners/submitted",
   // P9 (Sweep B)
   "/terms", "/subscription-policy", "/complaints", "/careers", "/en/careers",

@@ -155,6 +155,10 @@
       "destination": "/waves.html"
     },
     {
+      "source": "/register",
+      "destination": "/register.html"
+    },
+    {
       "source": "/executive",
       "destination": "/executive.html"
     },

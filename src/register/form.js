@@ -1,0 +1,301 @@
+import { h, svg } from "./dom";
+import { COPY, GOALS, PACKAGES, PREFS, TIMES } from "./config";
+import { cleanTyping, normalizePhone, toWesternDigits } from "./phone";
+import { submitRegistration, newSubmissionId } from "./submit";
+import { clearDraft, loadDraft, saveDraft } from "./draft";
+import { trackSuccess } from "./tracking";
+import { getAttribution } from "../lib/attribution";
+import { getStoredRef, getVisitorId } from "../utils/affiliateTracking";
+import { CONTACT } from "../lib/contact";
+
+const PKG_SET = new Set(PACKAGES.map((p) => p[0]));
+const GOAL_SET = new Set(GOALS.map((p) => p[0]));
+const EXTRA_KEYS = ["company", "team_size", "level", "from", "plan", "note"];
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+let uid = 0;
+
+export function cleanLocation(s, fallback) {
+  const t = String(s || "").toLowerCase().replace(/[^a-z0-9_.:-]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 40);
+  return t.length >= 2 ? t : fallback;
+}
+
+/**
+ * createForm({ ctx, onClose }) → { el, focusFirst(), destroy() }
+ * ctx: { pkg, goal, goalDetail, from, level, extra, name, phone, formLocation }
+ */
+export function createForm({ ctx = {}, onClose } = {}) {
+  const id = "rg" + ++uid;
+  const draft = loadDraft();
+  const v = {
+    name: ctx.name ?? draft.name ?? "",
+    phone: ctx.phone ?? draft.phone ?? "",
+    email: draft.email ?? "",
+    pkg: PKG_SET.has(ctx.pkg) ? ctx.pkg : PKG_SET.has(draft.pkg) ? draft.pkg : "",
+    goal: GOAL_SET.has(ctx.goal) ? ctx.goal : GOAL_SET.has(draft.goal) ? draft.goal : "",
+    goalDetail: ctx.goalDetail ?? draft.goalDetail ?? "",
+    time: draft.time || "",
+    pref: draft.pref || "call",
+  };
+  const touched = {};
+  let sid = draft.sid || newSubmissionId();
+  let sending = false;
+  let done = false;
+  const refs = {};
+
+  const root = h("div", { class: "rg-form-root" });
+
+  function persist() {
+    saveDraft({ ...v, sid });
+  }
+
+  /* ---------- field helpers ---------- */
+  function field(key, label, input, opts = {}) {
+    const err = h("p", { class: "rg-err", id: `${id}-${key}-err`, "aria-live": "polite" });
+    refs[key + "Err"] = err;
+    input.setAttribute("aria-describedby", err.id + (opts.hint ? ` ${id}-${key}-hint` : ""));
+    return h(
+      "div",
+      { class: "rg-field" },
+      h("label", { class: "rg-label", for: input.id }, label, opts.optional ? h("span", { class: "rg-opt", text: "اختياري" }) : null),
+      input,
+      opts.hint ? h("p", { class: "rg-hint", id: `${id}-${key}-hint`, text: opts.hint }) : null,
+      err,
+    );
+  }
+
+  function chips(key, legend, options, { optional, deselect, required } = {}) {
+    const err = h("p", { class: "rg-err", id: `${id}-${key}-err`, "aria-live": "polite" });
+    refs[key + "Err"] = err;
+    const set = h("fieldset", { class: "rg-set", "aria-describedby": err.id, "aria-required": required ? "true" : null });
+    set.append(h("legend", { class: "rg-label" }, legend, optional ? h("span", { class: "rg-opt", text: "اختياري" }) : null));
+    const row = h("div", { class: "rg-chips" });
+    refs[key + "Inputs"] = [];
+    for (const [val, text] of options) {
+      const input = h("input", { type: "radio", name: `${id}-${key}`, value: val, class: "rg-chip-in" });
+      if (v[key === "time" ? "time" : key === "pref" ? "pref" : key] === val) input.checked = true;
+      let was = input.checked;
+      input.addEventListener("pointerdown", () => { was = input.checked; });
+      input.addEventListener("keydown", (e) => { if (e.key === " ") was = input.checked; });
+      input.addEventListener("click", () => {
+        if (deselect && was) { input.checked = false; v[key] = ""; } else v[key] = val;
+        was = input.checked;
+        touched[key] = true;
+        persist();
+        if (key === "goal") syncGoalDetail();
+        if (key === "pref") syncEmailRequired();
+        validateField(key, true);
+      });
+      refs[key + "Inputs"].push(input);
+      row.append(h("label", { class: "rg-chip" }, input, h("span", { class: "rg-chip-tx", text })));
+    }
+    set.append(row, err);
+    return set;
+  }
+
+  /* ---------- inputs ---------- */
+  const nameIn = h("input", { type: "text", id: `${id}-name`, class: "rg-input", name: "name", autocomplete: "name", enterkeyhint: "next", maxlength: "80", required: "true", "aria-required": "true", value: v.name });
+  nameIn.addEventListener("input", () => { v.name = nameIn.value; persist(); if (touched.name) validateField("name"); });
+  nameIn.addEventListener("blur", () => { touched.name = true; validateField("name"); });
+
+  const phoneIn = h("input", { type: "tel", id: `${id}-phone`, class: "rg-input rg-input--ltr", name: "tel", autocomplete: "tel", inputmode: "tel", enterkeyhint: "next", dir: "ltr", maxlength: "24", required: "true", "aria-required": "true", placeholder: "05XXXXXXXX", value: v.phone });
+  phoneIn.addEventListener("input", () => {
+    const c = cleanTyping(phoneIn.value);
+    if (c !== phoneIn.value) {
+      const pos = phoneIn.selectionStart;
+      phoneIn.value = c;
+      try { phoneIn.setSelectionRange(pos, pos); } catch { /* ignore */ }
+    }
+    v.phone = phoneIn.value; persist();
+    if (touched.phone) validateField("phone");
+  });
+  phoneIn.addEventListener("blur", () => { touched.phone = true; validateField("phone"); });
+
+  const emailIn = h("input", { type: "email", id: `${id}-email`, class: "rg-input rg-input--ltr", name: "email", autocomplete: "email", inputmode: "email", enterkeyhint: "done", dir: "ltr", maxlength: "120", value: v.email, autocapitalize: "off", spellcheck: "false" });
+  emailIn.addEventListener("input", () => { v.email = emailIn.value; persist(); if (touched.email) validateField("email"); });
+  emailIn.addEventListener("blur", () => { touched.email = true; validateField("email"); });
+
+  const detailIn = h("input", { type: "text", id: `${id}-detail`, class: "rg-input", name: "goal_detail", maxlength: "200", enterkeyhint: "next", value: v.goalDetail, autocomplete: "off" });
+  detailIn.addEventListener("input", () => { v.goalDetail = detailIn.value; persist(); });
+
+  const hp = h("input", { type: "text", name: "fx_hp", tabindex: "-1", autocomplete: "off", "aria-hidden": "true" });
+  const hpWrap = h("div", { class: "rg-hp", "aria-hidden": "true" }, hp);
+
+  const nameF = field("name", "الاسم", nameIn);
+  const phoneF = field("phone", "رقم الجوال", phoneIn);
+  const pkgF = chips("pkg", "الباقة اللي تهمّك", PACKAGES, { required: true });
+  const goalF = chips("goal", "هدفك من الإنجليزي", GOALS, { required: true });
+  const detailF = h("div", { class: "rg-field rg-detail", hidden: "true" }, h("label", { class: "rg-label", for: detailIn.id }, "وش هدفك بالتحديد؟", h("span", { class: "rg-opt", text: "اختياري" })), detailIn);
+  const timeF = chips("time", "أنسب وقت للتواصل", TIMES, { optional: true, deselect: true });
+  const prefF = chips("pref", "طريقة التواصل", PREFS, {});
+  const emailF = field("email", "الإيميل", emailIn, { optional: true });
+  refs.emailLabelOpt = emailF.querySelector(".rg-opt");
+
+  function syncGoalDetail() { detailF.hidden = v.goal !== "other"; }
+  function syncEmailRequired() {
+    const need = v.pref === "email";
+    emailIn.required = need;
+    emailIn.setAttribute("aria-required", need ? "true" : "false");
+    if (refs.emailLabelOpt) refs.emailLabelOpt.hidden = need;
+    if (touched.email) validateField("email");
+  }
+
+  /* ---------- validation ---------- */
+  function validateField(key, quiet) {
+    let msg = "";
+    if (key === "name") { if (v.name.trim().length < 2) msg = COPY.errName; }
+    else if (key === "phone") { if (!normalizePhone(v.phone).ok) msg = COPY.errPhone; }
+    else if (key === "pkg") { if (!v.pkg) msg = COPY.errPackage; }
+    else if (key === "goal") { if (!v.goal) msg = COPY.errGoal; }
+    else if (key === "email") {
+      const e = v.email.trim();
+      if (v.pref === "email" && !e) msg = COPY.errEmailNeeded;
+      else if (e && !EMAIL_RE.test(e)) msg = COPY.errEmail;
+    }
+    const err = refs[key + "Err"];
+    if (err) err.textContent = msg;
+    const inp = { name: nameIn, phone: phoneIn, email: emailIn }[key];
+    if (inp) inp.setAttribute("aria-invalid", msg ? "true" : "false");
+    if (refs[key + "Inputs"]) refs[key + "Inputs"].forEach((i) => i.setAttribute("aria-invalid", msg ? "true" : "false"));
+    return !msg;
+  }
+
+  function validateAll() {
+    const order = ["name", "phone", "pkg", "goal", "email"];
+    let first = null;
+    for (const k of order) {
+      touched[k] = true;
+      if (!validateField(k) && !first) first = k;
+    }
+    return first;
+  }
+  function focusKey(k) {
+    const el = { name: nameIn, phone: phoneIn, email: emailIn }[k] || (refs[k + "Inputs"] && (refs[k + "Inputs"].find((i) => i.checked) || refs[k + "Inputs"][0]));
+    if (el) { el.focus({ preventScroll: false }); try { el.scrollIntoView({ block: "center", behavior: "auto" }); } catch { /* ignore */ } }
+  }
+
+  /* ---------- states ---------- */
+  const alertBox = h("div", { class: "rg-alert", role: "alert", hidden: "true" });
+  const submitBtn = h("button", { type: "submit", class: "rg-btn rg-btn--primary", text: COPY.submit });
+
+  function showAlert(title, body, withCall) {
+    alertBox.replaceChildren(
+      h("strong", { class: "rg-alert-t", text: title }),
+      h("p", { class: "rg-alert-b", text: body }),
+      withCall ? h("a", { class: "rg-alert-call", href: `tel:${CONTACT.phone}`, dir: "ltr" }, "اتصال: ", h("bdi", { text: CONTACT.phoneDisplay })) : null,
+    );
+    alertBox.hidden = false;
+  }
+
+  function setSending(on) {
+    sending = on;
+    submitBtn.disabled = on;
+    submitBtn.setAttribute("aria-busy", on ? "true" : "false");
+    submitBtn.textContent = on ? COPY.sending : (alertBox.hidden ? COPY.submit : COPY.retry);
+    form.classList.toggle("is-sending", on);
+  }
+
+  function buildPayload() {
+    const ph = normalizePhone(v.phone);
+    const attr = getAttribution() || {};
+    const q = new URLSearchParams(location.search);
+    const loc = ctx.formLocation || "sheet";
+    const extra = {};
+    if (ctx.extra && typeof ctx.extra === "object") for (const k of EXTRA_KEYS) if (ctx.extra[k]) extra[k] = String(ctx.extra[k]).slice(0, 200);
+    if (ctx.level) extra.level = String(ctx.level).slice(0, 60);
+    if (ctx.from) extra.from = String(ctx.from).slice(0, 60);
+    const p = {
+      submission_id: sid,
+      form_location: loc,
+      name: v.name.trim().slice(0, 80),
+      phone: ph.national,
+      package: v.pkg,
+      goal: v.goal,
+      goal_detail: v.goal === "other" ? v.goalDetail.trim().slice(0, 500) : "",
+      contact_pref: v.pref || "call",
+      contact_time: v.time,
+      email: v.email.trim(),
+      path: location.pathname,
+      utm_source: q.get("utm_source") || attr.utm_source || "",
+      utm_medium: q.get("utm_medium") || attr.utm_medium || "",
+      utm_campaign: q.get("utm_campaign") || attr.utm_campaign || "",
+      ref_code: getStoredRef() || "",
+      visitor_id: getVisitorId() || "",
+      hp: hp.value || "",
+    };
+    if (/^0500009\d{3}$/.test(ph.national)) p.test = true;
+    if (Object.keys(extra).length) p.extra = extra;
+    for (const k of Object.keys(p)) if (p[k] === "" || p[k] == null) delete p[k];
+    if (hp.value) p.hp = hp.value;
+    return p;
+  }
+
+  async function onSubmit(e) {
+    e.preventDefault();
+    if (sending || done) return;
+    const bad = validateAll();
+    if (bad) { focusKey(bad); return; }
+    alertBox.hidden = true;
+    setSending(true);
+    persist();
+    const payload = buildPayload();
+    const r = await submitRegistration(payload);
+    if (r.state === "ok") {
+      done = true;
+      trackSuccess({ submissionId: sid, isTest: !!payload.test, formLocation: payload.form_location, pkg: v.pkg, goal: v.goal, name: v.name.trim(), phone: payload.phone, path: payload.path });
+      clearDraft();
+      showThanks();
+      return;
+    }
+    if (r.state === "refused") {
+      if (r.status === 429) showAlert("طلبات كثيرة", COPY.limited, true);
+      else {
+        const map = { invalid_name: "name", invalid_phone: "phone", invalid_email: "email", invalid_package: "pkg", invalid_goal: "goal" };
+        const k = map[r.error];
+        if (k) { refs[k + "Err"].textContent = r.message || ({ name: COPY.errName, phone: COPY.errPhone, email: COPY.errEmail, pkg: COPY.errPackage, goal: COPY.errGoal })[k]; focusKey(k); }
+        else showAlert("راجع بياناتك", r.message || "في بيانات ما انقبلت. راجعها وجرّب مرة ثانية.", true);
+      }
+    } else {
+      showAlert(COPY.failedTitle, COPY.failedBody, true);
+    }
+    setSending(false);
+    if (!alertBox.hidden) { try { alertBox.scrollIntoView({ block: "center" }); } catch { /* ignore */ } }
+  }
+
+  function showThanks() {
+    const nm = v.name.trim();
+    let shown = nm;
+    if (nm.length > 32) { const cut = nm.slice(0, 32); shown = cut.slice(0, Math.max(cut.lastIndexOf(" "), 8)).trim(); }
+    const box = h(
+      "div",
+      { class: "rg-thanks", tabindex: "-1", role: "status" },
+      svg('<svg class="rg-tick" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="24" fill="#15803D"/><path d="M14 25l7 7 13-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
+      h("h2", { class: "rg-thanks-t" }, "وصلنا طلبك يا ", h("bdi", { class: "rg-thanks-name", text: shown }), "."),
+      h("p", { class: "rg-thanks-b", text: "بنتواصل معك خلال 24 ساعة." }),
+      h("div", { class: "rg-thanks-links" },
+        h("a", { class: "rg-btn rg-btn--primary", href: "/level-test", text: "اختبر مستواك مجاناً" }),
+        h("a", { class: "rg-btn rg-btn--ghost", href: "/prices", text: "شوف الباقات" }),
+      ),
+      onClose ? h("button", { type: "button", class: "rg-link", onclick: onClose, text: "إغلاق" }) : null,
+    );
+    root.replaceChildren(box);
+    root.classList.add("is-done");
+    root.dispatchEvent(new CustomEvent("rg:done", { bubbles: true }));
+    box.focus();
+    try { box.scrollIntoView({ block: "start" }); } catch { /* ignore */ }
+  }
+
+  /* ---------- assemble ---------- */
+  const form = h("form", { class: "rg-form", novalidate: "true", autocomplete: "on", "aria-label": COPY.title, onsubmit: onSubmit },
+    nameF, phoneF, pkgF, goalF, detailF, timeF, prefF, emailF, hpWrap, alertBox,
+    h("div", { class: "rg-foot" }, submitBtn),
+  );
+  root.append(form);
+  syncGoalDetail();
+  syncEmailRequired();
+
+  return {
+    el: root,
+    focusFirst() { nameIn.focus({ preventScroll: true }); },
+    destroy() {},
+  };
+}

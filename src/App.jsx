@@ -26,6 +26,7 @@ const MeetingConfirmPage = lazy(() => import('./pages/meeting/MeetingConfirmPage
 const RequestReceivedPage = lazy(() => import('./pages/meeting/RequestReceivedPage'));
 const MeetingExplainer = lazy(() => import('./pages/meeting/MeetingExplainer'));
 const WavesPage = lazy(() => import('./pages/sprint/WavesPage'));
+const RegisterPage = lazy(() => import('./pages/register/RegisterPage'));
 const ExecutivePage = lazy(() => import('./pages/executive/ExecutivePage'));
 const InvitePage = lazy(() => import('./pages/invite/InvitePage'));
 const PrivatePage = lazy(() => import('./pages/private/PrivatePage'));
@@ -1360,6 +1361,7 @@ function AppRoutes(){
       {/* 2026-12-06: /meeting explains the private lane's initial meeting (prerendered, indexable). /meeting/* and /meetings keep the note. */}
       {/* 2026-12-09 (Sprint 100K P5): December waves with live seats, and the executive/Teams program + contact form. Prerendered, indexable. */}
       <Route path="/waves" element={<Suspense fallback={LightFallback}><WavesPage /></Suspense>} />
+      <Route path="/register" element={<Suspense fallback={LightFallback}><RegisterPage /></Suspense>} />
       <Route path="/executive" element={<Suspense fallback={LightFallback}><ExecutivePage /></Suspense>} />
       <Route path="/meeting" element={<Suspense fallback={LightFallback}><MeetingExplainer /></Suspense>} />
       <Route path="/meeting/:rest" element={<Suspense fallback={LightFallback}><RequestReceivedPage /></Suspense>} />

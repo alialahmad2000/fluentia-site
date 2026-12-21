@@ -37,7 +37,7 @@ const LIGHT = "#faf8f4";
 const WA = "966558669974";
 
 /** Light routes that are not in the sitemaps, so not in the baseline. */
-const EXTRA_PATHS = ["/partners/submitted", "/mac/"];
+const EXTRA_PATHS = ["/partners/submitted", "/mac/", "/register"];
 /** Not on the light system on purpose: /elite keeps its bespoke identity; text files have no theme. */
 const NOT_LIGHT = new Set(["/elite", "/llms.txt", "/guide/index.md"]);
 /** Light, but on their own system (no html.il-html): the untouched homepage, the pay pages, status and support. */
