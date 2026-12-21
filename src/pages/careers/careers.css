@@ -439,3 +439,9 @@
 .cr-composer{background:var(--bg)}
 .cr-hero{padding-block-start:clamp(8px,3vw,40px)}
 .cr-root .cr-top{justify-content:flex-end;min-height:56px}
+/* P10 (desktop): the «English» chip sat 6px under the site header with the steps card glued to it, while the hero
+   copy sank to the card's bottom edge. Give the chip row air and centre the copy against the card. */
+@media(min-width:1024px){
+  .cr-root .cr-top.wide{min-height:0;padding-block:clamp(16px,2vw,28px) 16px}
+  .cr-root .cr-land{align-items:center}
+}

@@ -12,7 +12,9 @@
 .sx .sx-facts span { font-size: 14px; color: var(--il-ink-3); }
 .sx .sx-facts strong { font-family: var(--il-display); font-weight: var(--il-display-w); font-size: clamp(17px, 2vw, 22px); line-height: 1.5; }
 @media (max-width: 640px) {
-  .sx .sx-facts { grid-template-columns: minmax(0, 1fr); gap: 0; background: var(--il-surface); border: 1px solid var(--il-line); border-radius: var(--il-r); }
+  /* P10: the rows' square white corners painted over the box's rounded ones, and the faint --il-line edge vanished
+     on the page colour: clip the rows and use the stronger hairline. */
+  .sx .sx-facts { grid-template-columns: minmax(0, 1fr); gap: 0; background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-r); overflow: hidden; }
   .sx .sx-facts li { flex-direction: row; justify-content: space-between; align-items: baseline; border: 0; border-radius: 0; padding: 14px 18px; }
   .sx .sx-facts li + li { border-top: 1px solid var(--il-line); }
 }

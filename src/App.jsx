@@ -46,8 +46,7 @@ const JourneyLanding = lazy(() => import('./pages/journey/JourneyLanding'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 // inner-light (docs/inner-light): the light inner-page system. A converted route gets the light fallback below
-// and is listed in src/inner-light/routes.js. /il-gallery = the component gallery (noindex, unlinked; P10 removes it).
-const InnerLightGallery = lazy(() => import('./inner-light/Gallery'));
+// and is listed in src/inner-light/routes.js.
 const LightFallback = <div style={{minHeight:'100vh',background:'#FAF8F4'}} />;
 const TermsOfService = lazy(() => import('./pages/TermsOfService'));
 import LegalFooter from './components/LegalFooter';
@@ -1410,7 +1409,6 @@ function AppRoutes(){
       {/* «الأفعال الشاذة» — free public irregular-verbs reference + trainer (prerendered, indexable). */}
       <Route path="/verbs" element={<Suspense fallback={LightFallback}><VerbsPage /></Suspense>} />
       <Route path="/privacy" element={<Suspense fallback={LightFallback}><PrivacyPolicy /></Suspense>} />
-      <Route path="/il-gallery" element={<Suspense fallback={LightFallback}><InnerLightGallery /></Suspense>} />
       <Route path="/terms" element={<Suspense fallback={LightFallback}><TermsOfService /></Suspense>} />
       <Route path="/subscription-policy" element={<Suspense fallback={LightFallback}><SubscriptionPolicy /></Suspense>} />
       <Route path="/complaints" element={<Suspense fallback={LightFallback}><ComplaintsPolicy /></Suspense>} />

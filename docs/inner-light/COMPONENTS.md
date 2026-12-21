@@ -10,9 +10,9 @@ Both render **the same HTML strings** (shell.js, components.js, packages.js), so
 both systems. Styles live in one file, `src/inner-light/il.css`, which builds to the cacheable
 `/assets/inner-light-<hash>.css`. Both systems link it, and nothing on `/` loads it.
 
-You can see every component live at **`/il-gallery`**: noindex, unlinked, not in the sitemap. **P10 removes it**
-(its route in App.jsx, `Gallery.jsx`, the CLIENT_ONLY_ROUTES entry in scripts/cloudflare-routing.mjs, the
-`public/_headers` block and its LIGHT_ROUTES entry).
+The temporary component gallery at `/il-gallery` was **removed in P10** (route, `Gallery.jsx`, the CLIENT_ONLY_ROUTES
+entry, the `public/_headers` block and the LIGHT_ROUTES entry). Every component is visible on the live pages listed
+below.
 
 ## Files
 

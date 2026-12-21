@@ -38,6 +38,9 @@ html.il-html ::selection { background: #F2B544; color: #0F1B2D; }
   --il-r-s: 10px; --il-r: 12px; --il-r-l: 20px; --il-pill: 999px;
   --il-section: clamp(64px, 9vw, 112px);
   --il-head-h: 68px;
+  /* P10: one shared breathing space between the fixed header and the first line of every hero (crumbs,
+     eyebrow or H1). Heroes keep their own padding on top of it; tune the whole site's hero offset here. */
+  --il-top-air: clamp(10px, 1.4vw, 20px);
   --il-ease: cubic-bezier(.22, 1, .36, 1);
 
   position: relative; min-height: 100vh;
@@ -72,7 +75,7 @@ html.il-html ::selection { background: #F2B544; color: #0F1B2D; }
 .il .il-skip:focus { top: 12px; }
 
 /* ---- layout ---- */
-.il-main { display: block; padding-top: var(--il-head-h); }
+.il-main { display: block; padding-top: calc(var(--il-head-h) + var(--il-top-air)); }
 .il-wrap { width: 100%; max-width: calc(var(--il-wrap) + 2 * var(--il-gut)); margin-inline: auto; padding-inline: var(--il-gut); }
 .il-wrap--read { max-width: calc(var(--il-read) + 2 * var(--il-gut)); }
 .il-section { padding-block: var(--il-section); }
@@ -440,7 +443,15 @@ select.il-input { padding-inline-end: 44px; background-image: url("data:image/sv
 .il-brand img { width: 30px; height: 30px; object-fit: contain; flex: none; }
 .il-nav { display: none; }
 .il-header-end { display: flex; align-items: center; gap: 10px; }
-.il-header .il-btn--sm { font-size: 15px; }
+.il-header .il-btn--sm { font-size: 15px; white-space: nowrap; }
+/* P10: narrow phones (320–359px): «اشترك الحين» wrapped to two lines. The menu button keeps its 44px icon and an
+   accessible name (aria-label on the summary); its visible word goes, and the buy button tightens. */
+@media (max-width: 359px) {
+  .il-header-in { gap: 8px; padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); }
+  .il-header .il-btn--sm { padding-inline: 16px; }
+  .il-menu > summary { width: 44px; padding: 0; justify-content: center; }
+  .il-menu > summary .il-menu-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
 @media (max-width: 400px) { .il-header-in > .il-brand > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 @media (min-width: 1024px) {
   .il-header-in { display: grid; grid-template-columns: 1fr auto 1fr; padding-inline: 4.5vw; }
@@ -950,3 +961,10 @@ html.il-html .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
 .il-404-card .il-actions.il-404-actions { justify-content: center; margin-top: 28px; }
 .il-404-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; margin-top: 20px; }
 .il-404-more a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* P10: stacked tables on phones. Generated cells carry dir="auto", so a cell whose first strong letter is Latin («B1»,
+   «IELTS…») became an LTR grid and put its label on the left while every other row had it on the right (/business
+   report example at 390). On Arabic pages the stacked row always reads right to left; the Latin inside still isolates. */
+@media (max-width: 699px) {
+  html[dir="rtl"] .il-table--stack td[dir="auto"] { direction: rtl; }
+}

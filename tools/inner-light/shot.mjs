@@ -133,6 +133,9 @@ try {
     await page.waitForTimeout(700);
     // scroll through so reveal animations fire, then back to top
     await page.evaluate(async () => {
+      // P10: html.il-html has scroll-behavior:smooth, so scrollTo() animated and the viewport shot was taken mid-scroll
+      // (the hero looked tucked under the header). Jump instead.
+      document.documentElement.style.scrollBehavior = "auto";
       const step = Math.max(200, Math.round(window.innerHeight * 0.6)); const total = () => document.documentElement.scrollHeight;
       for (let y = 0; y < total(); y += step) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); }
       window.scrollTo(0, total()); await new Promise((r) => setTimeout(r, 300)); window.scrollTo(0, 0); await new Promise((r) => setTimeout(r, 300));

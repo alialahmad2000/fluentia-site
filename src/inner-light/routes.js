@@ -6,7 +6,7 @@
  * The static guide pages opt in with `theme: light` in their frontmatter instead.
  */
 export const LIGHT_ROUTES = [
-  "/privacy", "/il-gallery", "/private", "/about", "/stories", "/level-test",
+  "/privacy", "/private", "/about", "/stories", "/level-test",
   // P8 (Sweep A)
   "/work-english", "/articles", "/journal", "/verbs", "/meeting", "/executive", "/waves",
   "/partners", "/partners/terms", "/partners/submitted",
@@ -34,6 +34,8 @@ export const LIGHT_SHELL_ROUTES = [
   "/i/*", "/join/meeting/*",
   // /checkout/* client-only pages (own pay header, light tokens in co.css) and the /w WhatsApp interstitial
   "/checkout/welcome", "/checkout/test", "/checkout/pay", "/checkout/elite", "/checkout/full-fluency", "/w",
+  // P10: /partners/submitted is a LIGHT_ROUTES page (P8) but is client-only, so it was still served the dark shell first.
+  "/partners/submitted",
 ];
 export const isLightShell = (rule) => LIGHT_SHELL_ROUTES.includes(rule);
 

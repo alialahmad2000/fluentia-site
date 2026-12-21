@@ -536,3 +536,13 @@ html.jg-js .jg .g-rv:not(.is-in) { opacity: 0; transform: translateY(22px); }
 .jg .g-hero { background: var(--il-navy); }
 .jg .g-opt, .jg .g-pair { min-height: 56px; }
 .jg .g-plate-art picture, .jg .g-duo picture { display: block; }
+
+/* P10: masthead + opening plate rhythm.
+   - «مجلة طلاقة.» mega title: Kufam's dots and stems rise above the 1em box, so with line-height 1 they touched the
+     rule above (and were visibly cut against it on 320–390 phones). Room above the glyphs, not a smaller title.
+   - issue number «01» sat on the rule under the masthead: a little air.
+   - article plate: a 16/9 photo at 1180px was ~660px tall, pushing the H1 below the fold at 1440. Cap it so the
+     title starts on the first screen; phones keep their 4/3 frame. */
+.jg .g-mega { padding-block: 0.2em 0.03em; line-height: 1.05; }
+.jg .g-cover-grid { padding-block-start: clamp(22px, 3vw, 36px); }
+@media (min-width: 701px) { .jg .g-plate-art { aspect-ratio: 2 / 1; max-height: min(54vh, 520px); } }

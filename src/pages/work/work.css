@@ -125,3 +125,21 @@
 .we .il-backrow { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 20px 0; }
 .we .il-backrow a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--il-line-2); border-radius: var(--il-pill); color: var(--il-ink-2); font-size: 14px; text-decoration: none; background: var(--il-surface); }
 @media (hover: hover) { .we .il-backrow a:hover { border-color: var(--il-navy); color: var(--il-navy); } }
+
+/* P10: the 11 domain cards left a hole at the end of the last row (4 columns at 1440 = 4+4+3). Fixed column counts per
+   width, and the last card widens to close the row. Below 600px it stays one column. */
+@media (min-width: 600px) and (max-width: 859px) {
+  .we .we-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .we .we-grid > li:last-child:nth-child(2n+1) { grid-column: span 2; }
+}
+@media (min-width: 860px) and (max-width: 1199px) {
+  .we .we-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .we .we-grid > li:last-child:nth-child(3n+2) { grid-column: span 2; }
+  .we .we-grid > li:last-child:nth-child(3n+1) { grid-column: span 3; }
+}
+@media (min-width: 1200px) {
+  .we .we-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .we .we-grid > li:last-child:nth-child(4n+3) { grid-column: span 2; }
+  .we .we-grid > li:last-child:nth-child(4n+2) { grid-column: span 3; }
+  .we .we-grid > li:last-child:nth-child(4n+1) { grid-column: span 4; }
+}

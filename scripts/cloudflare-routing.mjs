@@ -81,9 +81,6 @@ export const CLIENT_ONLY_ROUTES = [
   // Homepage visual-direction previews (/preview, /preview/a|b|c): client-rendered,
   // noindex (meta + the X-Robots-Tag in public/_headers), never in the sitemap.
   ...HOME_PREVIEW_ROUTES,
-  // inner-light P1: the component gallery of the light inner-page system (src/inner-light/Gallery.jsx). noindex
-  // (meta + X-Robots-Tag in public/_headers), unlinked, never in the sitemap. P10 removes it.
-  "/il-gallery",
   // /home-dark (the previous dark homepage, rollback target) is NOT here: it is prerendered via PAGE_SEO (noindex,
   // nofollow) so it paints like the original. /preview-light is a 301 to `/` (REDIRECTS).
 ];

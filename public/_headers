@@ -107,10 +107,6 @@
 /preview/*
   X-Robots-Tag: noindex, nofollow
 
-# inner-light P1: the light component gallery (src/inner-light/Gallery.jsx). Unlinked, never indexed. P10 removes it.
-/il-gallery
-  X-Robots-Tag: noindex, nofollow
-
 # Client-only design candidates, superseded homepages and utility pages: the raw
 # shell already says noindex (scripts/prerender-meta.mjs); the header says it to
 # crawlers that never parse HTML. robots.txt no longer Disallows these, because a

@@ -7,7 +7,7 @@ import PayTerms from '../../components/PayTerms';
  * Pay for the initial meeting by card (mada / Visa / Mastercard / Apple Pay) without an account.
  * Name + phone + email + free-text times are collected BEFORE paying; there is no slot picker (Ali sets the time).
  * After the payment Moyasar returns to /meeting?cid=…&id=…&status=… and this component verifies it server-side.
- * Flat: ja-* classes only.
+ * Flat: light-system il-* classes only (no gradients, glows or shadows).
  * Backend down (2026-12-17): `meeting_start` failing (network / no answer in 15 s) keeps everything typed and adds a primary
  * WhatsApp button that carries it. A verify that cannot reach the server says «ما قدرنا نتأكد», never «ما تمت» or «وصلتنا».
  */
