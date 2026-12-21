@@ -10,8 +10,8 @@
 .we .we-hero { padding-block: clamp(8px, 2vw, 24px) clamp(28px, 4vw, 48px); }
 .we .we-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
 @media (min-width: 980px) { .we .we-hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(40px, 5vw, 80px); } }
-.we .we-h1 { font-size: clamp(30px, 4.2vw, 52px); line-height: 1.32; max-width: 16em; margin-top: 12px; }
-.we .we-answer { margin-top: 22px; padding: 18px 20px; background: var(--il-surface); border: 1px solid var(--il-line); border-inline-start: 4px solid var(--il-gold); border-radius: var(--il-r); font-size: 17px; line-height: 1.95; color: var(--il-ink); }
+.we .we-h1 { font-size: var(--il-fs-h1-land); line-height: 1.34; max-width: 16em; margin-top: 12px; }
+.we .we-answer { margin-top: 22px; padding: 18px 20px; background: var(--il-surface); border: 1px solid var(--il-line); border-radius: var(--il-r); font-size: 17px; line-height: 1.95; color: var(--il-ink); }
 .we .we-intro p { margin-top: 16px; font-size: 17px; line-height: 1.95; color: var(--il-ink-2); max-width: 40em; }
 .we .we-aside { display: grid; gap: 12px; }
 .we .we-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }

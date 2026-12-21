@@ -110,20 +110,24 @@ export function SectionHead({ id, eyebrow, title, lead, level = 2, center }) {
   );
 }
 
-/** Crumbs + eyebrow + H1 + «آخر تحديث» + lead + actions. `crumbs`: [{ href, label }] (last = this page). */
-export function PageHead({ crumbs, eyebrow, title, updated, lead, actions, center, lang = "ar", id = "il-h1", children }) {
+/** The hero standard: crumbs + H1 + «آخر تحديث» + a short lead + ONE primary and ONE secondary action, then optionally `facts`
+ *  (one stat strip: [{ value, unit, label }]) and `visual` (one designed node beside the text on wide screens).
+ *  `land` = the larger landing H1. `crumbs`: [{ href, label }] (last = this page). */
+export function PageHead({ crumbs, eyebrow, title, updated, lead, actions, facts, visual, land, center, lang = "ar", id = "il-h1", children }) {
   return (
     <>
       {crumbs ? <Html html={C.crumbs(crumbs, { lang })} /> : null}
-      <header className={`il-head${center ? " il-head--center" : ""}`}>
+      <header className={`il-head${center ? " il-head--center" : ""}${visual ? " il-head--visual" : ""}`}>
         <div className="il-head-in">
           {eyebrow ? <p className="il-eyebrow">{eyebrow}</p> : null}
-          <h1 className="il-h1" id={id}>{title}</h1>
+          <h1 className={`il-h1${land ? " il-h1--land" : ""}`} id={id}>{title}</h1>
           {updated ? <Html html={C.updated(updated, { lang })} /> : null}
           {lead ? <p className="il-lead">{lead}</p> : null}
           {children}
           {actions ? <div className="il-actions">{actions}</div> : null}
         </div>
+        {visual ? <div className="il-head-visual">{visual}</div> : null}
+        {facts ? <Html html={C.facts(facts)} /> : null}
       </header>
     </>
   );
@@ -141,6 +145,49 @@ export const Summary = ({ title, children, id }) => (
     {children}
   </div>
 );
+
+/* Reading components (docs/review-round2/SYSTEM.md). A string child becomes a paragraph; JSX passes through. */
+const para = (children) => (typeof children === "string" ? <p>{children}</p> : children);
+
+/** A larger intro paragraph. */
+export const Lead = ({ children }) => <p className="il-lead">{children}</p>;
+
+/** A labelled note. kind: "summary" (باختصار) | "important" (مهم) | "tip" (نصيحة); `title` replaces the label. */
+export const Callout = ({ kind = "tip", title, lang = "ar", children }) => (
+  <aside className={`il-note il-note--${kind}`}>
+    <p className="il-note-h">{title ?? C.CALLOUT_LABELS[kind][lang]}</p>
+    {para(children)}
+  </aside>
+);
+
+/** The ONE sentence to remember, under a highlighter. */
+export const KeyPoint = ({ children }) => <p className="il-key"><mark>{children}</mark></p>;
+
+/** A secondary remark, smaller and muted. */
+export const Aside = ({ children }) => <div className="il-aside">{para(children)}</div>;
+
+/** A sentence set large; `by` = who said it. */
+export const PullQuote = ({ by, children }) => (
+  <figure className="il-pull">
+    <blockquote>{para(children)}</blockquote>
+    {by ? <figcaption>{by}</figcaption> : null}
+  </figure>
+);
+
+/** Two or three options side by side. columns: [{ title, body }] (body = node). level: heading level of the titles, 0 = plain text. */
+export function Compare({ columns, level = 3, label }) {
+  const T = level ? `h${level}` : "p";
+  return (
+    <div className="il-compare" role={label ? "group" : undefined} aria-label={label} style={columns.length > 2 ? { "--n": columns.length } : undefined}>
+      {columns.map((c, i) => (
+        <div className="il-compare-c" key={i}>
+          <T className="il-compare-t">{c.title}</T>
+          {para(c.body)}
+        </div>
+      ))}
+    </div>
+  );
+}
 
 /** variant: primary | secondary | quiet. `href` makes it a link. For «سجّل اهتمامك» spread registerAttrObj({…}) (src/register/attrs.js). */
 export function Button({ href, variant = "primary", size, block, cta, external, children, ...rest }) {
@@ -201,6 +248,9 @@ export const Updated = ({ iso, lang }) => <Html html={C.updated(iso, { lang })} 
 export const LinkCards = ({ items, label }) => <Html html={C.linkCards(items, { label })} />;
 export const Steps = ({ items, row, level }) => <Html html={C.steps(items, { row, level })} />;
 export const Facts = ({ items }) => <Html html={C.facts(items)} />;
+/** The spec's names for two components that already existed. */
+export const StatStrip = Facts;
+export const SectionHeading = SectionHead;
 export const Ticks = ({ items }) => <Html html={C.ticks(items)} />;
 export const Quote = (props) => <Html html={C.quote(props)} />;
 export const Table = (props) => <Html html={C.table(props)} />;

@@ -14,13 +14,17 @@ The temporary component gallery at `/il-gallery` was **removed in P10** (route, 
 entry, the `public/_headers` block and the LIGHT_ROUTES entry). Every component is visible on the live pages listed
 below.
 
+> **Round 2 (2026-12-21):** the reading components (Lead, Callout, KeyPoint, Aside, PullQuote, Compare, StatStrip,
+> SectionHeading), the hero standard, the type scale and the `:::` markdown blocks are documented in
+> [`docs/review-round2/SYSTEM.md`](../review-round2/SYSTEM.md). Start there when you restructure a page.
+
 ## Files
 
 | File | What it holds |
 |---|---|
 | `il.css` | Tokens and every component style, scoped under `.il` / `html.il-html`, with its own reset, so it cannot leak into `/`, the archives or the checkout. Declares the same font files `/` uses (Readex Pro, Kufam 800 from `/fonts`). |
 | `shell.js` | `headerHtml({path, lang})`, `footerHtml({lang})`: the homepage nav (src/content/siteNav.js), the mobile menu, «اشترك الحين», and the footer with the legal line, policy links, payment marks, guide links and free tools. Also `esc`, `ICON`, `waLink`, `WA_NUMBER`, `WA_DISPLAY`. |
-| `components.js` | HTML builders: section, sectionHead, crumbs, updated, button, registerButton, actions, pageHead, summaryCard, card, linkCards, steps, facts, ticks, rows, quote, note, table, faq, toc, ctaBand, field, logoStrip. |
+| `components.js` | HTML builders: section, sectionHead, crumbs, updated, button, registerButton, actions, pageHead, summaryCard, card, linkCards, steps, facts, ticks, rows, quote, note, callout, keyPoint, lead, aside, pullQuote, compare, table, faq, toc, ctaBand, field, logoStrip, and the text helpers sentences, paragraphs, answerHtml, heroLead. |
 | `packages.js` | `packageCards(opts)`: the homepage package cards (same data: src/content/packagesSection.js ← homePackages.js + prices.js + seats.js). |
 | `menu.js` | The header enhancer (solid-on-scroll, menu open/close animation, scroll lock, Esc, focus trap, back button closes). `menu-static.js` is its entry for the static pages. |
 | `routes.js` | `LIGHT_ROUTES` (React routes that are light), `LIGHT_THEME_COLOR` `#FAF8F4`. |
@@ -112,9 +116,9 @@ React pages get the same events (`view_packages`, `package_cta_click`, `faq_open
 | Component | React | Static | Notes |
 |---|---|---|---|
 | Page frame | `<LightPage path lang chunk>` | `headerHtml({path,lang})` + `<main id="il-main" class="il-main">` + `footerHtml({lang})` inside `<body class="il">` | Skip link, fixed header 68px, `main` is offset |
-| Section | `<Section tone="page\|sunken\|surface\|navy" width="wide\|read" tight flush id labelledby>` | `C.section(html, {tone,width,tight,flush,id,labelledby})` | wide 1180px, read 740px, gutters 20→48px |
+| Section | `<Section tone="page\|sunken\|surface\|navy" width="wide\|read" tight flush id labelledby>` | `C.section(html, {tone,width,tight,flush,id,labelledby})` | wide 1180px, read 690px, gutters 20→48px |
 | Section heading | `<SectionHead eyebrow title lead level center id>` | `C.sectionHead({eyebrow,title,lead,level,center,id})` | |
-| Page head | `<PageHead crumbs eyebrow title updated lead actions center lang>` | `C.pageHead({crumbsHtml,eyebrow,h1,lead,updatedHtml,actionsHtml,center})` | One H1 |
+| Page head | `<PageHead crumbs eyebrow title updated lead actions facts visual land center lang>` | `C.pageHead({crumbsHtml,eyebrow,h1,lead,updatedHtml,actionsHtml,factsHtml,visualHtml,land,center})` | One H1. Standard: SYSTEM.md |
 | Breadcrumb | `<Crumbs items lang>` | `C.crumbs([{href,label},{label}], {lang})` | Last item = current page |
 | Last updated | `<Updated iso lang>` | `C.updated("2026-12-18", {lang})` | «آخر تحديث: 18 ديسمبر 2026», Gregorian, Western numerals |
 | Buttons | `<Button href variant="primary\|secondary\|quiet" size="sm" block cta external>` | `C.button({href,label,variant,size,block,cta,external,arrow})`, `C.registerButton({ctx,label,cta,variant,size,block})`, `C.actions(html)` | 48px (sm 44px) touch targets; `cta` → `data-cta` |

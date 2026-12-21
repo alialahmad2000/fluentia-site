@@ -34,14 +34,26 @@ html.il-html ::selection { background: #F2B544; color: #0F1B2D; }
   --il-font: "Readex Pro Variable", "Readex Pro", Tajawal, system-ui, -apple-system, "Segoe UI", sans-serif;
   --il-display: Kufam, Alexandria, Tajawal, system-ui, sans-serif;
   --il-display-w: 800;
-  --il-wrap: 1180px; --il-read: 740px; --il-gut: clamp(20px, 4.5vw, 48px);
+  --il-wrap: 1180px; --il-read: 690px; --il-gut: clamp(20px, 4.5vw, 48px);
   --il-r-s: 10px; --il-r: 12px; --il-r-l: 20px; --il-pill: 999px;
-  --il-section: clamp(64px, 9vw, 112px);
+  --il-section: clamp(56px, 7.5vw, 96px);
   --il-head-h: 68px;
   /* P10: one shared breathing space between the fixed header and the first line of every hero (crumbs,
      eyebrow or H1). Heroes keep their own padding on top of it; tune the whole site's hero offset here. */
   --il-top-air: clamp(10px, 1.4vw, 20px);
   --il-ease: cubic-bezier(.22, 1, .36, 1);
+
+  /* Round 2 (N13): ONE type scale. Pages take these tokens, never their own clamp().
+     h1 = guides, articles, legal · h1-land = sales and landing heroes (2 lines on a laptop, 3 on a phone). */
+  --il-fs-h1: clamp(27px, 3.3vw, 42px); --il-fs-h1-land: clamp(29px, 3.5vw, 47px);
+  --il-fs-h2: clamp(24px, 2.7vw, 36px); --il-fs-h2-doc: clamp(20.5px, 1.95vw, 26px); --il-fs-h3: clamp(18.5px, 1.55vw, 21px);
+  --il-fs-lead: clamp(18px, 1.5vw, 20.5px); --il-fs-read: 17px; --il-lh-read: 1.9; --il-fs-small: 14.5px;
+  /* rhythm of long text: between paragraphs, around a block, before a new section */
+  --il-gap-p: 20px; --il-gap-block: 30px; --il-gap-sec: clamp(52px, 5.4vw, 72px);
+  /* flat tints: band = a section starts here · tint = the short answer · mark = the highlighter */
+  --il-band: #ECE5D8; --il-tint: #FBEED1; --il-mark: #FBDFA3;
+  /* where an anchor lands under the fixed header. P3: a sticky bar adds its own height here, once. */
+  --il-anchor: calc(var(--il-head-h) + 24px);
 
   position: relative; min-height: 100vh;
   background: var(--il-page); color: var(--il-ink);
@@ -49,6 +61,7 @@ html.il-html ::selection { background: #F2B544; color: #0F1B2D; }
   text-align: start; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
 .il[lang="en"], .il [lang="en"] { --il-display: "Readex Pro Variable", "Readex Pro", system-ui, sans-serif; --il-display-w: 700; }
+@media (min-width: 1000px) { .il { --il-fs-read: 18px; } }
 @media (max-width: 760px) { .il { font-size: 16px; } }
 
 /* a small reset, zero specificity so any component rule wins */
@@ -61,7 +74,7 @@ html.il-html ::selection { background: #F2B544; color: #0F1B2D; }
 :where(.il) :where(a) { color: inherit; }
 :where(.il) :where(button, input, select, textarea) { font: inherit; color: inherit; letter-spacing: inherit; }
 :where(.il) :where(fieldset) { border: 0; min-width: 0; }
-.il [id] { scroll-margin-top: calc(var(--il-head-h) + 24px); }
+.il [id] { scroll-margin-top: var(--il-anchor); }
 .il :focus-visible { outline: 2px solid var(--il-ink); outline-offset: 3px; border-radius: 4px; }
 .il .il-navy :focus-visible, .il .il-footer :focus-visible { outline-color: var(--il-cream); }
 .il [hidden] { display: none !important; }
@@ -93,12 +106,16 @@ html.il-html ::selection { background: #F2B544; color: #0F1B2D; }
 
 /* ---- type ---- */
 .il-h1, .il-h2, .il-h3 { font-family: var(--il-display); font-weight: var(--il-display-w); color: inherit; text-wrap: balance; }
-.il-h1 { font-size: clamp(33px, 4.7vw, 58px); line-height: 1.28; }
-.il-h2 { font-size: clamp(27px, 3.3vw, 42px); line-height: 1.32; }
-.il-h3 { font-size: clamp(20px, 1.9vw, 24px); line-height: 1.45; }
+.il-h1 { font-size: var(--il-fs-h1); line-height: 1.38; }
+.il-h1--land { font-size: var(--il-fs-h1-land); line-height: 1.34; }
+.il-h2 { font-size: var(--il-fs-h2); line-height: 1.4; }
+.il-h3 { font-size: var(--il-fs-h3); line-height: 1.5; }
 .il-h4 { font-size: 18px; line-height: 1.55; font-weight: 700; }
-.il-lead { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.8; color: var(--il-ink-2); text-wrap: pretty; }
-.il-small { font-size: 14px; line-height: 1.75; color: var(--il-ink-2); }
+.il-lead { font-size: var(--il-fs-lead); line-height: 1.85; color: var(--il-ink-2); text-wrap: pretty; }
+/* the rest of a long hero paragraph, under its first sentence */
+.il-lead-more { max-width: 40em; font-size: 16.5px; line-height: 1.85; color: var(--il-ink-2); text-wrap: pretty; }
+.il-lead + .il-lead-more { margin-top: 10px; }
+.il-small { font-size: var(--il-fs-small); line-height: 1.8; color: var(--il-ink-2); }
 .il-muted { color: var(--il-ink-3); }
 .il-accent { color: var(--il-gold-ink); }
 .il-navy .il-accent { color: var(--il-gold); }
@@ -106,6 +123,9 @@ html.il-html ::selection { background: #F2B544; color: #0F1B2D; }
 .il-eyebrow { font-size: 14px; line-height: 1.6; font-weight: 600; color: var(--il-ink-2); }
 .il-navy .il-eyebrow { color: var(--il-on-navy); }
 .il-updated { font-size: 14px; line-height: 1.7; color: var(--il-ink-3); }
+/* one quiet line under the H1: which series the page belongs to, and when it was updated */
+.il-meta { display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 14.5px; line-height: 1.75; color: var(--il-ink-3); }
+.il-meta > :first-child:not(:last-child) { color: var(--il-ink-2); font-weight: 600; }
 .il-link { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: var(--il-line-2); text-decoration-thickness: 1px; text-underline-offset: 5px; transition: text-decoration-color .2s; }
 .il-navy .il-link { text-decoration-color: #4F5F78; }
 @media (hover: hover) { .il-link:hover { text-decoration-color: currentColor; } }
@@ -121,13 +141,20 @@ html.il-html ::selection { background: #F2B544; color: #0F1B2D; }
 .il-crumbs [aria-current] { display: inline-flex; align-items: center; min-height: 44px; }
 @media (hover: hover) { .il-crumbs a:hover { color: var(--il-ink); text-decoration: underline; text-underline-offset: 4px; } }
 .il-head { padding-block: clamp(20px, 3vw, 40px) clamp(32px, 4vw, 48px); }
-.il-head-in { max-width: 820px; }
+.il-head-in { max-width: 860px; }
 .il-head-in > * + * { margin-top: 14px; }
 .il-head .il-h1 { margin-top: 10px; }
 .il-head .il-lead { margin-top: 18px; max-width: 46em; }
 .il-head .il-actions { margin-top: 28px; }
 .il-head--center .il-head-in { margin-inline: auto; text-align: center; }
 .il-head--center .il-actions { justify-content: center; }
+.il-head .il-facts { margin-top: clamp(28px, 3vw, 36px); }
+.il-head-visual { min-width: 0; margin-top: 32px; }
+@media (min-width: 1000px) {
+  .il-head--visual { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 64px; align-items: center; }
+  .il-head--visual > .il-head-visual { margin-top: 0; }
+  .il-head--visual > .il-facts { grid-column: 1 / -1; margin-top: 0; }
+}
 
 /* ---- buttons ---- */
 .il-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
@@ -186,15 +213,49 @@ html.il-html ::selection { background: #F2B544; color: #0F1B2D; }
   .il[dir="ltr"] .il-linkcard:hover > svg { transform: scaleX(-1) translateX(-3px); }
 }
 
-/* summary card: the answer first */
-.il-summary { padding: 24px 22px; background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-r-l); border-inline-start: 4px solid var(--il-gold); font-size: clamp(17px, 1.4vw, 19px); line-height: 1.9; color: var(--il-ink); text-wrap: pretty; }
-@media (min-width: 760px) { .il-summary { padding: 28px 32px; } }
-.il-summary > * + * { margin-top: 12px; }
-.il-summary-h { font-size: 15px; font-weight: 700; color: var(--il-ink); }
+/* «باختصار»: the answer first. The first sentence is the answer (.il-summary-a), the rest is detail. */
+.il-summary { padding: 20px 20px 22px; background: var(--il-tint); border-radius: var(--il-r); font-size: var(--il-fs-read); line-height: 1.85; color: var(--il-ink); text-wrap: pretty; }
+@media (min-width: 760px) { .il-summary { padding: 24px 28px 26px; } }
+.il-summary > * + * { margin-top: 10px; }
+.il-summary .il-summary-a { font-size: var(--il-fs-lead); line-height: 1.75; font-weight: 500; }
+.il-summary-h { font-size: 15px; line-height: 1.6; font-weight: 700; color: var(--il-gold-ink); }
 .il-summary strong { font-weight: 700; }
 
-/* note inside an article */
-.il-note { padding: 18px 20px; background: var(--il-sunken); border-radius: var(--il-r); color: var(--il-ink); }
+/* notes inside an article: .il-note = a quiet remark. The labelled ones: tip (نصيحة), important (مهم, the loud one:
+   at most once or twice on a page) and summary (باختصار, the same tint as the page's own short answer). */
+.il-note { padding: 18px 20px; background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-r); color: var(--il-ink); }
+@media (min-width: 760px) { .il-note { padding: 20px 26px; } }
+.il-note > * + * { margin-top: 10px; }
+.il-note-h { font-size: 15px; line-height: 1.6; font-weight: 700; color: var(--il-gold-ink); }
+.il-note-h + * { margin-top: 4px; }
+.il-note--summary { background: var(--il-tint); border-color: var(--il-tint); }
+.il-note--important { background: var(--il-navy); border-color: var(--il-navy); color: var(--il-cream); }
+.il-note--important .il-note-h { color: var(--il-gold); }
+
+/* key point: the ONE sentence to remember, under a highlighter pen */
+.il-key { font-size: clamp(19px, 1.75vw, 23px); line-height: 2; font-weight: 600; color: var(--il-ink); text-wrap: pretty; }
+.il-key > mark { padding: .14em .4em .2em; margin-inline: -.4em; background: var(--il-mark); color: inherit; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* secondary remark: smaller and quieter than the text around it */
+.il-aside { font-size: var(--il-fs-small); line-height: 1.85; color: var(--il-ink-3); }
+.il-aside > * + * { margin-top: 8px; }
+
+/* pull quote: words that are already on the page or a real quote, set large between two lines */
+.il-pull { padding-block: 26px; border-block: 1px solid var(--il-line-2); }
+.il-pull blockquote { font-family: var(--il-display); font-weight: var(--il-display-w); font-size: clamp(21px, 2.1vw, 28px); line-height: 1.65; color: var(--il-ink); text-wrap: balance; }
+.il-pull figcaption { margin-top: 12px; font-size: 14.5px; line-height: 1.7; color: var(--il-ink-2); }
+
+/* compare: two options side by side in one frame, stacked on phones */
+.il-compare { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-r); overflow: hidden; }
+.il-compare-c { min-width: 0; padding: 0 20px 22px; }
+.il-compare-c + .il-compare-c { border-top: 1px solid var(--il-line-2); }
+.il-compare-c > .il-compare-t { margin: 0 -20px 16px; padding: 13px 20px; background: var(--il-sunken); border-bottom: 1px solid var(--il-line-2); font-size: 17.5px; line-height: 1.6; font-weight: 700; color: var(--il-ink); }
+.il-compare-c > * + * { margin-top: 12px; }
+@media (min-width: 700px) {
+  .il-compare { grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); }
+  .il-compare-c { padding-inline: 24px; } .il-compare-c > .il-compare-t { margin-inline: -24px; padding-inline: 24px; }
+  .il-compare-c + .il-compare-c { border-top: 0; border-inline-start: 1px solid var(--il-line-2); }
+}
 
 /* steps: numbered, one hairline between them */
 .il-steps { counter-reset: il-step; display: grid; gap: 0; }
@@ -209,14 +270,15 @@ html.il-html ::selection { background: #F2B544; color: #0F1B2D; }
   .il-steps--row > li::before { position: static; margin-bottom: 14px; }
 }
 
-/* facts: a number and what it counts */
-.il-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-@media (min-width: 760px) { .il-facts { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; } }
-.il-facts > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; padding: 18px 18px; background: var(--il-surface); border: 1px solid var(--il-line); border-radius: var(--il-r); }
-.il-facts dd { font-size: clamp(28px, 3vw, 40px); line-height: 1.1; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--il-ink); }
-.il-facts dd small { font-size: .45em; font-weight: 600; letter-spacing: 0; margin-inline-start: .3em; }
+/* facts = the stat strip: a number and what it counts, in ONE frame with hairlines (an odd last cell fills its row) */
+.il-facts { display: flex; flex-wrap: wrap; gap: 1px; background: var(--il-line-2); border: 1px solid var(--il-line-2); border-radius: var(--il-r); overflow: hidden; }
+.il-facts > div { flex: 1 1 calc(50% - 1px); min-width: 0; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; padding: 16px 16px 14px; background: var(--il-surface); }
+@media (min-width: 760px) { .il-facts > div { flex-basis: 168px; padding: 20px 22px 18px; } }
+.il-facts dd { font-size: clamp(25px, 2.5vw, 34px); line-height: 1.2; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--il-ink); }
+.il-facts dd small { font-size: 14.5px; font-weight: 600; letter-spacing: 0; margin-inline-start: .4em; }
 .il-facts dt { font-size: 14.5px; line-height: 1.6; color: var(--il-ink-2); }
-.il-navy .il-facts > div { background: var(--il-navy-2); border-color: var(--il-navy-2); }
+.il-navy .il-facts { background: var(--il-rule-navy-2); border-color: var(--il-rule-navy-2); }
+.il-navy .il-facts > div { background: var(--il-navy-2); }
 .il-navy .il-facts dd { color: var(--il-gold); } .il-navy .il-facts dt { color: var(--il-on-navy); }
 
 /* ticks list */
@@ -248,22 +310,43 @@ html.il-html ::selection { background: #F2B544; color: #0F1B2D; }
 .il-table tbody th { font-weight: 600; color: var(--il-ink); }
 .il-table td { color: var(--il-ink-2); font-variant-numeric: tabular-nums; }
 .il-table td strong { color: var(--il-ink); }
+/* a cell that is only a number or a price */
+.il-table td.is-num { white-space: nowrap; font-size: 1.08em; font-weight: 700; color: var(--il-ink); }
 .il-table .is-us { background: var(--il-page); color: var(--il-ink); font-weight: 600; }
 .il-table thead .is-us { background: var(--il-navy); color: var(--il-cream); }
 @media (max-width: 699px) {
-  .il-table:not(.il-table--stack) th, .il-table:not(.il-table--stack) td { min-width: 8.6rem; padding: 12px 14px; }
-  .il-table:not(.il-table--stack) tbody th:first-child, .il-table:not(.il-table--stack) thead th:first-child { position: sticky; inset-inline-start: 0; z-index: 1; min-width: 7rem; max-width: 9.5rem; border-inline-end: 1px solid var(--il-line); }
-  .il-table:not(.il-table--stack) tbody th:first-child { background: var(--il-surface); }
+  .il-table:not(.il-table--stack, .il-table--fit) th, .il-table:not(.il-table--stack, .il-table--fit) td { min-width: 8.6rem; padding: 12px 14px; }
+  .il-table:not(.il-table--stack, .il-table--fit) tbody th:first-child, .il-table:not(.il-table--stack, .il-table--fit) thead th:first-child { position: sticky; inset-inline-start: 0; z-index: 1; min-width: 7rem; max-width: 9.5rem; border-inline-end: 1px solid var(--il-line); }
+  .il-table:not(.il-table--stack, .il-table--fit) tbody th:first-child { background: var(--il-surface); }
   .il-table--stack { overflow: visible; background: none; border: 0; border-radius: 0; }
   .il-table--stack table, .il-table--stack tbody, .il-table--stack tr, .il-table--stack th, .il-table--stack td { display: block; }
   .il-table--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); }
-  .il-table--stack tr { padding: 18px 18px 8px; background: var(--il-surface); border: 1px solid var(--il-line); border-radius: var(--il-r); }
+  .il-table--stack tr { padding: 15px 18px 6px; background: var(--il-surface); border: 1px solid var(--il-line); border-radius: var(--il-r); }
   .il-table--stack tr + tr { margin-top: 12px; }
   .il-table--stack th, .il-table--stack td { padding: 0; border: 0; }
   .il-table--stack tbody th { padding-bottom: 8px; font-size: 17px; font-weight: 700; }
-  .il-table--stack td { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr); gap: 12px; padding-block: 10px; border-top: 1px solid var(--il-line); background: none; }
-  .il-table--stack td::before { content: attr(data-label); font-size: 14px; color: var(--il-ink-3); font-weight: 400; }
+  .il-table--stack td { display: grid; grid-template-columns: minmax(0, 5.6em) minmax(0, 1fr); gap: 12px; padding-block: 9px; border-top: 1px solid var(--il-line); background: none; }
+  .il-table--stack td::before { content: attr(data-label); padding-top: .12em; font-size: 13.5px; color: var(--il-ink-3); font-weight: 400; }
   .il-table--stack td.is-us { background: none; color: var(--il-ink); }
+  /* inside an article: one frame, each row a titled group (fewer boxes, less scrolling) */
+  .il-prose .il-table--stack { background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-r); overflow: hidden; }
+  .il-prose .il-table--stack tr { padding: 0 16px 8px; border: 0; border-radius: 0; background: none; }
+  .il-prose .il-table--stack tr + tr { margin-top: 0; }
+  .il-prose .il-table--stack tbody th { margin: 0 -16px; padding: 9px 16px; background: var(--il-sunken); font-size: 16px; line-height: 1.6; }
+  .il-prose .il-table--stack tr + tr > th { border-top: 1px solid var(--il-line-2); }
+  .il-prose .il-table--stack th + td { border-top: 0; }
+  /* two values per row: side by side under the row title, so they can be compared */
+  .il-prose .il-table--plain td { display: block; }
+  .il-prose .il-table--plain td::before { content: none; }
+  .il-prose .il-table--pair tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; padding-bottom: 12px; }
+  .il-prose .il-table--pair tbody th { grid-column: 1 / -1; }
+  .il-prose .il-table--pair td { display: block; border-top: 0; padding-block: 10px 0; line-height: 1.65; }
+  .il-prose .il-table--pair td::before { display: block; margin-bottom: 2px; padding-top: 0; line-height: 1.5; }
+  .il-table--fit th, .il-table--fit td { padding: 11px 13px; }
+  .il .il-table--tight:not(.il-table--stack, .il-table--fit) :is(th, td) { min-width: 0; padding: 11px 10px; white-space: nowrap; }
+  .il .il-table--tight:not(.il-table--stack, .il-table--fit) tr > th:first-child { min-width: 0; }
+  .il-prose .il-table--four table { font-size: 14.5px; }
+  .il-table--four th, .il-table--four td { padding: 10px 9px; }
 }
 
 /* ---- FAQ: native details, the answer is always in the HTML ---- */
@@ -311,31 +394,57 @@ select.il-input { padding-inline-end: 44px; background-image: url("data:image/sv
 .il-check { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; font-size: 15.5px; line-height: 1.7; cursor: pointer; }
 .il-check input { flex: none; width: 22px; height: 22px; margin: 3px 0 0; accent-color: var(--il-navy); }
 
-/* ---- article prose ---- */
-.il-prose { overflow-wrap: break-word; }
-.il-prose > * + * { margin-top: 18px; }
-.il-prose h2 { margin-top: 56px; font-family: var(--il-display); font-weight: var(--il-display-w); font-size: clamp(23px, 2.3vw, 30px); line-height: 1.45; color: var(--il-ink); text-wrap: balance; }
-.il-prose h3 { margin-top: 36px; font-size: clamp(18px, 1.5vw, 20px); line-height: 1.6; font-weight: 700; color: var(--il-ink); text-wrap: pretty; }
+/* ---- article prose ----
+   Reading size 17px (18 on wide screens) in a 690px column = about 70 Arabic characters a line. Every H2 opens with a
+   flat band across the column, so a skimming eye sees where each section starts; H3 stays plain. */
+.il-prose { overflow-wrap: break-word; font-size: var(--il-fs-read); line-height: var(--il-lh-read); }
+.il-prose > * + * { margin-top: var(--il-gap-p); }
+.il-prose h2 { font-family: var(--il-display); font-weight: var(--il-display-w); font-size: var(--il-fs-h2-doc); line-height: 1.5; color: var(--il-ink); text-wrap: balance; }
+.il-prose > h2 { margin-top: var(--il-gap-sec); padding: 11px 18px 12px; background: var(--il-band); border-radius: var(--il-r-s); }
+.il-prose h3 { margin-top: 38px; font-size: var(--il-fs-h3); line-height: 1.6; font-weight: 700; color: var(--il-ink); text-wrap: pretty; }
 .il-prose > :first-child { margin-top: 0; }
-.il-prose h2 + *, .il-prose h3 + * { margin-top: 12px; }
+.il-prose h2 + * { margin-top: 18px; } .il-prose h3 + * { margin-top: 10px; }
+.il-prose > h2 + h3 { margin-top: 24px; }
 .il-prose p, .il-prose li { color: #2C3849; text-wrap: pretty; }
 .il-prose strong { font-weight: 700; color: var(--il-ink); }
-.il-prose ul, .il-prose ol { padding-inline-start: 26px; }
+.il-prose ul, .il-prose ol { padding-inline-start: 24px; }
 .il-prose ul { list-style: disc; } .il-prose ol { list-style: decimal; }
-.il-prose li + li { margin-top: 10px; }
+.il-prose li + li { margin-top: 11px; }
+/* «English. — ترجمة»: two lines, each in its own direction */
+.il-prose .il-bi-en, .il-prose .il-bi-ar { display: block; }
+.il-prose .il-bi-en { font-weight: 500; color: var(--il-ink); text-align: left; line-height: 1.7; }
+.il-prose .il-bi-ar { margin-top: 2px; color: var(--il-ink-2); }
+.il-prose .il-bi-dash { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.il-prose li.il-bi { position: relative; }
+/* five or more very short items: two columns instead of a long thin list */
+.il-prose ul.il-cols { columns: 2; column-gap: 28px; }
+.il-prose ul.il-cols > li { margin-top: 0; padding-bottom: 9px; break-inside: avoid; }
 .il-prose li::marker { color: var(--il-gold-ink); font-weight: 600; }
 .il-prose a:not([class]) { color: var(--il-ink); font-weight: 500; text-decoration: underline; text-decoration-color: #A89F8E; text-decoration-thickness: 1px; text-underline-offset: 5px; transition: text-decoration-color .2s; }
 @media (hover: hover) { .il-prose a:not([class]):hover { text-decoration-color: var(--il-ink); } }
 .il-prose code { padding: .1em .4em; border-radius: 6px; background: var(--il-sunken); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
 .il-prose hr { height: 1px; border: 0; background: var(--il-line); margin-block: 40px; }
-.il-prose .il-table, .il-prose .il-note, .il-prose .il-faq, .il-prose .il-card { margin-block: 26px; }
+.il-prose > .il-html-host > :is(.il-table, .il-faq, .il-card, .il-steps, .il-facts), .il-prose > :is(.il-table, .il-note, .il-faq, .il-card, .il-compare, .il-steps, .il-facts, .il-pull, .il-key, .il-summary) { margin-block: var(--il-gap-block); }
+.il-prose > h2 + :is(.il-table, .il-note, .il-faq, .il-card, .il-compare, .il-steps, .il-facts, .il-pull, .il-key, .il-summary) { margin-top: 20px; }
+.il-prose .il-faq, .il-prose .il-table { font-size: 16.5px; line-height: 1.85; }
+/* component lists are not bullet lists */
+.il-prose :is(.il-steps, .il-links, .il-ticks) { padding: 0; list-style: none; }
+.il-prose :is(.il-steps, .il-links, .il-ticks) > li { margin-top: 0; }
+.il-prose .il-steps-t { margin-top: 0; font-size: 18px; color: var(--il-ink); } .il-prose .il-pull blockquote p { color: inherit; } .il-prose .il-steps-t + * { margin-top: 4px; }
+.il-prose .il-steps > li > p, .il-prose .il-compare p, .il-prose .il-compare li { font-size: 16.5px; line-height: 1.85; }
+.il-prose .il-compare ul, .il-prose .il-compare ol { padding-inline-start: 20px; }
+.il-prose .il-note p, .il-prose .il-note li, .il-prose .il-key, .il-prose .il-summary p { color: var(--il-ink); }
+.il-prose .il-note .il-note-h { color: var(--il-gold-ink); }
+.il-prose .il-note--important :is(p, li, strong, a:not([class])) { color: var(--il-cream); }
+.il-prose .il-note.il-note--important > p.il-note-h { color: var(--il-gold); }
+.il-prose .il-aside :is(p, li) { color: var(--il-ink-3); }
 .il-prose .il-faq p, .il-prose .il-faq li { color: var(--il-ink-2); }
 .il-prose .il-faq summary h3 { margin: 0; font: inherit; }
+.il-prose .il-steps > li > :first-child:is(.il-steps-d) { padding-top: 6px; }
 
 /* legal / policy pages (src/inner-light/legal.jsx) */
 .il-section.il-legal { padding-top: clamp(24px, 4vw, 44px); }
 .il-legal-head { margin: 8px 0 36px; padding-bottom: 28px; border-bottom: 1px solid var(--il-line); }
-.il-legal-head .il-h1 { font-size: clamp(30px, 4vw, 46px); }
 .il-legal-head .il-updated { margin-top: 12px; }
 .il-legal-id { margin-block: 20px 0; }
 .il-legal-id-h { font-weight: 700; color: var(--il-ink); margin-bottom: 6px; }
@@ -357,9 +466,13 @@ select.il-input { padding-inline-end: 44px; background-image: url("data:image/sv
 .il-toc li + li { border-top: 1px solid var(--il-line); }
 @media (hover: hover) { .il-toc a:hover { color: var(--il-ink); text-decoration: underline; text-underline-offset: 4px; } }
 @media (min-width: 1080px) {
-  .il-doc { grid-template-columns: minmax(0, var(--il-read)) 300px; column-gap: 0; justify-content: space-between; align-items: start; }
+  .il-doc { grid-template-columns: minmax(0, var(--il-read)) 300px; gap: 0; justify-content: space-between; align-items: start; }
+  /* margins, not row-gap: the rail spans 40 rows, and 38 empty rows of gap left a 1,000px hole under every article */
+  .il-doc > * + *, .il-doc > .il-head + .il-summary { margin-top: 28px; }
   .il-doc > * { grid-column: 1; }
-  .il-doc > .il-toc { grid-column: 2; grid-row: 2 / span 40; position: sticky; top: calc(var(--il-head-h) + 24px); max-height: calc(100vh - var(--il-head-h) - 48px); overflow-y: auto; padding: 4px 22px; background: none; border: 0; border-inline-start: 1px solid var(--il-line-2); border-radius: 0; }
+  .il-doc > .il-head { grid-column: 1 / -1; }
+  .il-doc > .il-summary ~ .il-prose { margin-top: 46px; }
+  .il-doc > .il-toc { grid-column: 2; grid-row: 2 / span 40; position: sticky; top: var(--il-anchor); max-height: calc(100vh - var(--il-head-h) - 48px); overflow-y: auto; padding: 4px 22px; background: none; border: 0; border-inline-start: 1px solid var(--il-line-2); border-radius: 0; }
   .il-doc > .il-toc li + li { border-top: 0; }
   .il-doc > .il-toc a { min-height: 0; padding-block: 7px; font-size: 14.5px; }
 }
@@ -533,7 +646,6 @@ select.il-input { padding-inline-end: 44px; background-image: url("data:image/sv
 
 /* ---- static guide slots (scripts/guide/light-slots.mjs): class names are shared with the inline scripts ---- */
 .il-guide-sum { max-width: var(--il-read); margin: 0; }
-.il-guide-sum p:not(.il-summary-h) { font-size: clamp(17px, 1.5vw, 19px); line-height: 1.85; color: var(--il-ink); text-wrap: pretty; }
 .il-guide-hub { padding-bottom: clamp(24px, 4vw, 48px); }
 .il-hub-group + .il-hub-group { margin-top: clamp(36px, 5vw, 56px); }
 .il-hub-group > h2 { font-family: var(--il-display); font-weight: var(--il-display-w); font-size: clamp(22px, 2.4vw, 28px); line-height: 1.4; margin-bottom: 16px; }
@@ -569,7 +681,7 @@ select.il-input { padding-inline-end: 44px; background-image: url("data:image/sv
 .il-prose .chart-n { margin-top: 14px; font-size: 13.5px; line-height: 1.9; color: var(--il-ink-3); }
 @media (min-width: 720px) { .il-prose .bars li { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr) auto; grid-template-areas: "l t v"; align-items: center; } }
 /* inline CTA box inside an article */
-.il-prose .cbx { margin: 32px 0; padding: 22px 22px; background: var(--il-surface); border: 1px solid var(--il-line-2); border-inline-start: 4px solid var(--il-gold); border-radius: var(--il-r); }
+.il-prose .cbx { margin: 32px 0; padding: 22px 22px; background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-r); }
 .il-prose .cbx-h { font-family: var(--il-display); font-weight: var(--il-display-w); font-size: clamp(19px, 2.4vw, 23px); line-height: 1.5; margin: 0; }
 .il-prose .cbx-p { margin: 8px 0 0; color: var(--il-ink-2); }
 .il-prose .cbx-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
@@ -619,16 +731,15 @@ select.il-input { padding-inline-end: 44px; background-image: url("data:image/sv
 .il-land-top { background: var(--il-page); padding-bottom: 0; }
 .il-land-hero { padding-block: clamp(20px, 4vw, 52px) clamp(20px, 3vw, 32px); }
 .il-land-copy { max-width: 820px; }
-.il-land-copy > * + * { margin-top: 18px; }
-.il-land-h1 { font-size: clamp(34px, 5vw, 60px); line-height: 1.25; }
-.il-land-lead { font-size: clamp(18px, 1.9vw, 22px); max-width: 640px; color: var(--il-ink-2); }
+.il-land-copy > * + * { margin-top: 18px; } .il-land-copy > .il-lead-more { margin-top: 10px; }
+.il-land-h1 { font-size: var(--il-fs-h1-land); line-height: 1.34; }
+.il-land-lead { max-width: 640px; color: var(--il-ink-2); }
 .il-land-actions { margin-top: 28px !important; }
 .il-land-actions .il-btn { min-height: 58px; padding-inline: 34px; font-size: 18px; }
-.il-land-body { padding-block: clamp(28px, 4vw, 56px) 0; }
+.il-land-body { padding-block: clamp(28px, 4vw, 56px) clamp(48px, 6vw, 80px); }
 .il-land-rest { padding-bottom: clamp(48px, 6vw, 88px); }
 .il-land-prose { max-width: none; margin-inline: 0; }
-.il-land-prose > :where(p, h2, h3, ul:not(.il-feat), ol, .il-note) { max-width: 760px; }
-.il-land-prose h2 { margin-top: clamp(40px, 5vw, 64px); }
+.il-land-prose > :where(p, h3, ul:not(.il-feat), ol, .il-note) { max-width: 760px; }
 .il-land-prose > h2:first-child { margin-top: 0; }
 .il-land-compare { margin-top: clamp(28px, 4vw, 44px); }
 .il-feat { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 0; list-style: none; margin-top: 22px; }
@@ -670,7 +781,7 @@ html.il-html .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
 @media (min-width: 1000px) {
   .il-land-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 56px; align-items: center; }
   .il-land-facts { margin-top: 0; }
-  .il-land-facts .il-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .il-land-facts .il-facts > div { flex-basis: calc(50% - 1px); }
 }
 .il-jump { max-width: 760px; margin: 0 0 clamp(28px, 4vw, 44px); }
 .il-jump h2 { font-size: 14px; line-height: 1.6; font-weight: 700; color: var(--il-ink-2); margin-bottom: 10px; }
@@ -685,7 +796,7 @@ html.il-html .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
 .il-bz-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 5vw, 56px); padding-block: clamp(20px, 4vw, 48px) clamp(36px, 5vw, 64px); align-items: center; }
 @media (min-width: 1000px) { .il-bz-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; } }
 .il-bz-copy > * + * { margin-top: 18px; }
-.il-bz-h1 { font-size: clamp(30px, 4.6vw, 54px); line-height: 1.35; }
+.il-bz-h1 { font-size: var(--il-fs-h1-land); line-height: 1.36; }
 .il-bz-lead { max-width: 34em; }
 @media (max-width: 599px) { .il-bz-lead { font-size: 16.5px; line-height: 1.85; } }
 .il-bz-actions { margin-top: 28px !important; }
@@ -819,7 +930,7 @@ html.il-html .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
 .il-pr-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 4vw, 48px); padding-block: clamp(20px, 4vw, 44px) clamp(32px, 5vw, 56px); align-items: start; }
 @media (min-width: 1000px) { .il-pr-hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; align-items: center; } }
 .il-pr-copy > * + * { margin-top: 18px; }
-.il-pr-h1 { font-size: clamp(29px, 4.2vw, 50px); line-height: 1.38; text-wrap: balance; }
+.il-pr-h1 { font-size: var(--il-fs-h1-land); line-height: 1.36; text-wrap: balance; }
 .il-pr-sum { max-width: 40em; }
 .il-pr-sum-k { color: var(--il-gold-ink); }
 .il-pr-intro { max-width: 40em; font-size: 15.5px; line-height: 1.85; color: var(--il-ink-2); }
@@ -862,7 +973,7 @@ html.il-html .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
 .il-pr-h3 { font-size: clamp(19px, 2vw, 22px); line-height: 1.5; font-weight: 700; color: var(--il-ink); }
 .il-pr-h4 { margin-bottom: 12px; font-size: 17px; line-height: 1.6; font-weight: 700; }
 .il-pr-compare .il-table { background: var(--il-surface); }
-.il-pr-story { display: grid; gap: 6px; max-width: 1000px; margin: 18px auto 0; padding: 22px 24px; background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-r); border-inline-start: 4px solid var(--il-gold); }
+.il-pr-story { display: grid; gap: 6px; max-width: 1000px; margin: 18px auto 0; padding: 22px 24px; background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-r); }
 .il-pr-story blockquote { display: grid; gap: 4px; }
 .il-pr-sq { font-family: var(--il-display); font-weight: var(--il-display-w); font-size: 20px; line-height: 1.5; }
 .il-pr-sw { font-size: 14.5px; color: var(--il-ink-3); }
@@ -927,6 +1038,8 @@ html.il-html .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
 .il-pr-dgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 @media (min-width: 760px) { .il-pr-dgrid { grid-template-columns: 1fr 1fr; gap: 20px; } }
 .il-pr-detail { padding: 26px 24px; background: var(--il-page); border: 1px solid var(--il-line); border-radius: var(--il-r-l); }
+/* these headings title a card, they do not start a section: no band */
+.il-prose:is(.il-pr-detail, .il-pr-card) > h2 { padding: 0; background: none; border-radius: 0; }
 .il-pr-detail h2 { margin-top: 0; font-family: var(--il-font); font-size: 19px; font-weight: 700; line-height: 1.55; }
 .il-pr-detail ul { font-size: 15.5px; }
 .il-pr-detail .il-h3 { font-size: 19px; }

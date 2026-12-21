@@ -103,9 +103,12 @@ export function lightRelated({ head, items }) {
 
 const SUMMARY_LABEL = { ar: "باختصار", en: "In short" };
 
-/** Summary «باختصار»: the answer paragraph, in a clean card. */
+/** Summary «باختصار»: the answer paragraph (IL.answerHtml: first sentence larger), on the flat tint. */
 const summaryHtml = (en, leadHtml) =>
-  `<div class="il-summary il-guide-sum"><p class="il-summary-h">${en ? SUMMARY_LABEL.en : SUMMARY_LABEL.ar}</p><p>${leadHtml}</p></div>`;
+  `<div class="il-summary il-guide-sum"><p class="il-summary-h">${en ? SUMMARY_LABEL.en : SUMMARY_LABEL.ar}</p>${leadHtml}</div>`;
+
+/** The quiet line under the H1: the series and «آخر تحديث» (R2: it used to be an eyebrow above every H1). */
+const metaHtml = (series, updatedHtml) => `<p class="il-meta">${series ? `<span>${series}</span> ` : ""}<span>${updatedHtml}</span></p>`;
 
 /** The article layout: crumbs, hero, summary, contents rail + prose, then (wide) hub / packages / CTA / related. */
 export function standardMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, tocItems, bodyHtml, hubHtml = "", packagesHtml = "", ctaHtml, relatedHtml }) {
@@ -118,9 +121,8 @@ export function standardMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, 
   <article class="il-doc il-guide${page.kind === "press" ? " il-press" : ""}">
     <header class="il-head il-guide-head">
       <div class="il-head-in">
-        ${eyebrow ? `<p class="il-eyebrow">${eyebrow}</p>` : ""}
         <h1 class="il-h1">${esc(page.h1)}</h1>
-        <p class="il-updated">${updatedHtml}</p>
+        ${metaHtml(eyebrow, updatedHtml)}
       </div>
     </header>
     ${summaryHtml(en, leadHtml)}
@@ -149,11 +151,10 @@ export function landingMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, a
     <nav class="il-crumbs" aria-label="مسار التنقل">${crumbHtml}</nav>
     <header class="il-land-hero">
       <div class="il-land-copy">
-        ${eyebrow ? `<p class="il-eyebrow">${eyebrow}</p>` : ""}
         <h1 class="il-h1 il-land-h1">${esc(page.h1)}</h1>
-        <p class="il-lead il-land-lead">${leadHtml}</p>
+        ${leadHtml}
         <div class="il-actions il-land-actions">${actionsHtml}</div>
-        <p class="il-updated">${updatedHtml}</p>
+        ${metaHtml(eyebrow, updatedHtml)}
       </div>
       <div class="il-land-facts">${factsHtml}</div>
     </header>

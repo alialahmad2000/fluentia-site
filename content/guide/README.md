@@ -44,7 +44,11 @@ The answer — one or more paragraphs.
 
 Supported markdown: `##`/`###` headings, paragraphs, `-` and `1.` lists, tables
 (`| a | b |` with a `|---|` row), `**bold**`, `[text](/path)`, `> callout`.
-No raw HTML. The page template adds: «آخر تحديث», breadcrumb, related links,
+No raw HTML. **Reading blocks** (`:::summary`, `:::important`, `:::tip`, `:::key`, `:::lead`, `:::aside`, `:::quote`,
+`:::stats`, `:::steps`, `:::compare`, each closed with `:::`): syntax, when to use each and when not to are in
+`docs/review-round2/SYSTEM.md`; the page to copy from is `private-training.md`. Not allowed inside «أسئلة شائعة».
+Long paragraphs are split between sentences by the template, and an item written `English — عربي` prints as two lines.
+The page template adds: «آخر تحديث», breadcrumb, related links,
 and the booking box — do not write those by hand.
 
 The last `## أسئلة شائعة` section feeds FAQPage JSON-LD **verbatim** (the visible

@@ -58,7 +58,7 @@
   font-size: 14px; font-weight: 600; color: var(--il-ink-2);
 }
 .lt2-eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--il-gold); }
-.lt2-h1 { font-family: var(--il-display); font-weight: var(--il-display-w); font-size: clamp(32px, 8.4vw, 54px); line-height: 1.28; margin: 0 0 16px; text-wrap: balance; color: var(--il-ink); }
+.lt2-h1 { font-family: var(--il-display); font-weight: var(--il-display-w); font-size: var(--il-fs-h1-land); line-height: 1.28; margin: 0 0 16px; text-wrap: balance; color: var(--il-ink); }
 .lt2-lede { color: var(--il-ink-2); font-size: 17.5px; line-height: 1.8; margin: 0 0 26px; max-width: 24em; }
 .lt2-trust { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 0; margin: 22px 0 0; color: var(--il-ink-2); font-size: 15px; }
 .lt2-trust li { display: inline-flex; align-items: center; gap: 8px; }
@@ -70,7 +70,6 @@
 .lt2-hero .lt2-cta.is-block { max-width: 420px; }
 @media (min-width: 900px) {
   .lt2-hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 72px; }
-  .lt2-h1 { font-size: 56px; }
 }
 
 /* ── The product card: sun meter + level + skill bars ─────────────────────── */

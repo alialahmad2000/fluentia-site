@@ -22,7 +22,7 @@
 .sx .sx-sec { padding-block: clamp(32px, 5vw, 64px) 0; }
 .sx .sx-sec:last-of-type { padding-bottom: clamp(56px, 8vw, 112px); }
 .sx .sx-h2 { font-family: var(--il-display); font-weight: var(--il-display-w); font-size: clamp(25px, 2.8vw, 36px); line-height: 1.4; margin-bottom: 20px; text-wrap: balance; }
-.sx .sx-note { margin-top: 18px; max-width: 46em; padding: 12px 18px; border-inline-start: 3px solid var(--il-gold); background: var(--il-sunken); border-radius: 0 var(--il-r-s) var(--il-r-s) 0; color: var(--il-ink); }
+.sx .sx-note { margin-top: 18px; max-width: 46em; padding: 12px 18px; background: var(--il-sunken); border-radius: var(--il-r-s); color: var(--il-ink); }
 .sx[dir="rtl"] .sx-note, .sx [dir="rtl"] .sx-note { border-radius: var(--il-r-s) 0 0 var(--il-r-s); }
 
 /* fee */

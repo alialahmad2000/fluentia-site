@@ -76,7 +76,7 @@ export function businessMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, 
       <div class="il-bz-copy">
         ${eyebrow ? `<p class="il-eyebrow">${eyebrow}</p>` : ""}
         <h1 class="il-h1 il-bz-h1">${esc(page.h1)}</h1>
-        <p class="il-lead il-bz-lead">${leadHtml}</p>
+        ${leadHtml}
         <div class="il-actions il-bz-actions">${formBtn("business_hero_quote")}${waBtn("business_hero_wa")}</div>
         ${introP}
         <p class="il-updated">${updatedHtml}</p>

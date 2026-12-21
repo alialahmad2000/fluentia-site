@@ -6,7 +6,7 @@
 
 /* ---- hub ---- */
 .ar .ar-hub-t { padding-block: clamp(16px, 3vw, 36px) clamp(8px, 2vw, 24px); }
-.ar .ar-hub-t .il-h1 { margin-top: 10px; font-size: clamp(36px, 5.4vw, 66px); }
+.ar .ar-hub-t .il-h1 { margin-top: 10px; font-size: var(--il-fs-h1-land); line-height: 1.34; }
 .ar .ar-hub-t .il-lead { margin-top: 16px; max-width: 34em; }
 .ar .ar-pill { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 24px; padding: 0 22px; background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-pill); font-weight: 600; font-size: 16px; text-decoration: none; }
 @media (hover: hover) { .ar .ar-pill:hover { border-color: var(--il-ink); } }
@@ -25,26 +25,23 @@
 /* ---- article ---- */
 .ar .ar-art { padding-bottom: clamp(56px, 8vw, 112px); }
 .ar .ar-head { padding-block: clamp(16px, 3vw, 32px) clamp(20px, 3vw, 32px); }
-.ar .ar-h1 { margin-top: 10px; font-size: clamp(30px, 4.4vw, 50px); line-height: 1.35; }
+.ar .ar-h1 { margin-top: 10px; }
 .ar .ar-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 20px; font-size: 14.5px; color: var(--il-ink-3); }
 .ar .ar-by { color: var(--il-ink); font-weight: 700; }
-.ar .ar-answer { margin-top: 26px; padding: 18px 22px; background: var(--il-surface); border: 1px solid var(--il-line); border-inline-start: 4px solid var(--il-gold); border-radius: var(--il-r); font-size: 17.5px; line-height: 1.95; color: var(--il-ink); }
-.ar .ar-body > p { font-size: 17.5px; line-height: 2; }
-.ar .ar-body h2 { font-size: clamp(25px, 2.6vw, 32px); }
-.ar .ar-quote { padding: 18px 24px; margin-block: 28px; background: var(--il-sunken); border-inline-start: 4px solid var(--il-gold); border-radius: var(--il-r); font-family: var(--il-display); font-weight: var(--il-display-w); font-size: clamp(20px, 2vw, 24px); line-height: 1.7; color: var(--il-ink); }
+.ar .ar-answer { margin-top: 26px; padding: 18px 22px; background: var(--il-tint); border-radius: var(--il-r); font-size: 17.5px; line-height: 1.95; color: var(--il-ink); }
+.ar .ar-quote { padding: 24px 0; margin-block: 32px; border-block: 1px solid var(--il-line-2); font-family: var(--il-display); font-weight: var(--il-display-w); font-size: clamp(20px, 2vw, 24px); line-height: 1.7; color: var(--il-ink); }
 .ar .ar-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .ar .ar-list li { display: flex; align-items: flex-start; gap: 14px; margin-top: 0; padding: 14px 16px; background: var(--il-surface); border: 1px solid var(--il-line); border-radius: var(--il-r); font-size: 17px; line-height: 1.85; }
 .ar .ar-n { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-top: 3px; border-radius: 50%; background: var(--il-sunken); border: 1px solid var(--il-line-2); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ar .ar-pair { display: block; flex: 1; min-width: 0; }
 .ar .ar-pair-en { display: block; text-align: left; font-family: var(--il-font); font-weight: 600; color: var(--il-ink); }
 .ar .ar-pair-ar { display: block; margin-top: 4px; color: var(--il-ink-2); }
-.ar .ar-cta { margin-block: 36px; padding: clamp(20px, 3vw, 30px); background: var(--il-sunken); border: 1px solid var(--il-line); border-inline-start: 4px solid var(--il-gold); border-radius: var(--il-r); }
+.ar .ar-cta { margin-block: 36px; padding: clamp(20px, 3vw, 30px); background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-r); }
 .ar .ar-cta-h { font-family: var(--il-display); font-weight: var(--il-display-w); font-size: clamp(20px, 2vw, 25px); line-height: 1.5; color: var(--il-ink); }
 .ar .ar-cta-p { margin-top: 8px; font-size: 16.5px; line-height: 1.9; color: var(--il-ink-2); }
 .ar .ar-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .ar .ar-sec { margin-top: clamp(36px, 5vw, 56px); }
-.ar .ar-h2 { font-size: clamp(25px, 2.6vw, 32px); line-height: 1.4; margin-bottom: 18px; }
-.ar .ar-h2--s { font-size: clamp(21px, 2vw, 25px); }
+.ar .ar-h2 { font-size: var(--il-fs-h2-doc); line-height: 1.5; margin-bottom: 18px; padding: 11px 18px 12px; background: var(--il-band); border-radius: var(--il-r-s); }
 .ar .ar-links { display: grid; gap: 4px; }
 .ar .ar-links li { padding-inline-start: 18px; position: relative; line-height: 1.9; }
 .ar .ar-links li::before { content: ""; position: absolute; inset-inline-start: 0; top: .95em; width: 6px; height: 6px; border-radius: 50%; background: var(--il-gold); }

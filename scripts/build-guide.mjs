@@ -207,6 +207,11 @@ function parseFile(name, raw, opts = {}) {
   return page;
 }
 
+/** The reading blocks. "summary" and "stats" ADD text (they restate); the others wrap text of the page. */
+const BOXES = ["summary", "important", "tip", "key", "lead", "aside", "quote", "stats", "steps", "compare"];
+/** Blocks with the wrappers opened: JSON-LD reads this, so wrapping existing text never changes the schema. */
+const flat = (bl) => bl.flatMap((b) => (b.type !== "box" ? [b] : ["summary", "stats"].includes(b.kind) ? [] : b.bl));
+
 /** Markdown subset → blocks. Kept deliberately small: the content is ours. */
 function blocks(md) {
   const lines = md.split("\n");
@@ -223,6 +228,17 @@ function blocks(md) {
       if (i >= lines.length) fail(`an :::${m[1]} block is not closed with :::`);
       i += 1;
       out.push({ type: "email", ...parseEmailBlock(buf, `${m[1]} block`, m[1]) });
+    } else if ((m = line.match(/^:::(\w+)\s*$/))) {
+      // Round 2 reading blocks (docs/review-round2/SYSTEM.md): :::summary … ::: around ordinary markdown
+      if (!BOXES.includes(m[1])) fail(`unknown block :::${m[1]} (use ${BOXES.join(", ")}, email, intro)`);
+      const buf = [];
+      i += 1;
+      while (i < lines.length && !/^:::/.test(lines[i])) buf.push(lines[i++]);
+      if (i >= lines.length || !/^:::\s*$/.test(lines[i])) fail(`a :::${m[1]} block is not closed with ::: (blocks cannot be nested)`);
+      i += 1;
+      const inner = blocks(buf.join("\n"));
+      if (!inner.length) fail(`an empty :::${m[1]} block`);
+      out.push({ type: "box", kind: m[1], bl: inner });
     } else if ((m = line.match(/^\{\{(\w+)\}\}\s*$/))) {
       out.push({ type: "slot", name: m[1] });
       i += 1;
@@ -398,11 +414,89 @@ const splitLead = (text) => {
   return m ? { t: m[1], d: m[2] } : null;
 };
 
-/** One markdown table as the light table. ≤ 4 columns: each row becomes a card on phones; wider ones scroll with the first column pinned. */
+/**
+ * One markdown table as the light table. On phones: ≤ 3 short columns stay a table (--fit); two values per row sit side by
+ * side under the row's title (--pair); other tables of ≤ 4 columns read as rows of label + value (--stack); wider ones scroll
+ * with the first column pinned (--tight when every cell is short, so more columns show before the swipe).
+ */
+const NUM_CELL = /^\d[\d,.]*\s*(ر\.س|ريال|٪|%|SAR)?$/; // a cell that is only a number or a price reads heavier
+// an all-English cell is one LTR run, or its «?» and «.» jump to the wrong end
+const cellInline = (c) => (/[A-Za-z]/.test(c) && !/[\u0600-\u06FF]/.test(c) ? `<bdi dir="ltr">${inline(c)}</bdi>` : inline(c));
+// two-column tables whose second header says nothing the row doesn't: on phones the label isn't repeated on every row
+const PLAIN_HEAD = new Set(["المعنى", "الشرح", "المعلومة", "ماذا يعني", "Fact", "What it is"]);
 function lightTable(b) {
-  const stack = b.head.length <= 4;
-  return `<div class="il-table${stack ? " il-table--stack" : ""}" tabindex="0" role="region" aria-label="جدول"><table><thead><tr>${b.head.map((c) => `<th scope="col" dir="auto">${inline(c)}</th>`).join("")}</tr></thead><tbody>${b.rows
-    .map((r) => `<tr>${r.map((c, ci) => (ci === 0 ? `<th scope="row" dir="auto">${inline(c)}</th>` : `<td dir="auto"${stack ? ` data-label="${esc(plain(b.head[ci] ?? ""))}"` : ""}>${inline(c)}</td>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const cells = [b.head, ...b.rows].map((r) => r.map((c) => plainLen(c)));
+  const n = b.head.length;
+  const widest = b.head.map((_, i) => Math.max(...cells.map((r) => r[i] || 0)));
+  const total = widest.reduce((a, w) => a + w, 0);
+  const fit = (n <= 3 && total <= (n === 2 ? 46 : 38) && widest.every((w) => w <= 24)) || (n === 4 && total <= 44 && widest.every((w) => w <= 14));
+  const stack = !fit && n <= 4;
+  const pair = stack && n === 3 && widest[1] <= 46 && widest[2] <= 46;
+  return `<div class="il-table${fit ? ` il-table--fit${n === 4 ? " il-table--four" : ""}` : stack ? " il-table--stack" : widest.every((w) => w <= 14) ? " il-table--tight" : ""}${pair ? " il-table--pair" : ""}${stack && n === 2 && PLAIN_HEAD.has(plain(b.head[1]).trim()) ? " il-table--plain" : ""}" tabindex="0" role="region" aria-label="جدول"><table><thead><tr>${b.head.map((c) => `<th scope="col" dir="auto">${inline(c)}</th>`).join("")}</tr></thead><tbody>${b.rows
+    .map((r) => `<tr>${r.map((c, ci) => (ci === 0 ? `<th scope="row" dir="auto">${inline(c)}</th>` : `<td dir="auto"${NUM_CELL.test(plain(c)) ? ' class="is-num"' : ""}${stack ? ` data-label="${esc(plain(b.head[ci] ?? ""))}"` : ""}>${cellInline(c)}</td>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+
+const plainLen = (s) => plain(s).length;
+
+/** «English sentence. — ترجمتها» → the English on its own LTR line, the Arabic under it (the dash stays in the text). */
+function listItem(x) {
+  const m = x.match(/^([^\u0600-\u06FF]*[A-Za-z]\S*\s[^\u0600-\u06FF]*?) — (.*[\u0600-\u06FF].*)$/);
+  if (!m || /\]\(|\*\*:|:\*\*/.test(m[1])) return `<li>${inline(x)}</li>`;
+  return `<li class="il-bi"><span class="il-bi-en" lang="en" dir="ltr">${inline(m[1])}</span><span class="il-bi-dash"> — </span><span class="il-bi-ar">${inline(m[2])}</span></li>`;
+}
+
+/** An Arabic heading that ends in an English question keeps its «?» on the English side. */
+const headInline = (s) => inline(s).replace(/([A-Za-z][A-Za-z0-9 ,'’…-]*(?:&#39;[A-Za-z0-9 ,'’…-]+)*[?!.]+)$/, (m, run, at) => (at ? `<bdi dir="ltr">${run}</bdi>` : m));
+
+/** One ::: block → its component (src/inner-light/components.js). `one` renders an ordinary block. */
+function boxHtml(b, one, lang) {
+  const all = () => b.bl.map(one).join("");
+  const text = () => {
+    if (b.bl.some((x) => x.type !== "p")) fail(`:::${b.kind} takes one paragraph of plain text`);
+    return b.bl.map((x) => inline(x.text)).join(" ");
+  };
+  switch (b.kind) {
+    case "summary": case "important": case "tip": return IL.callout({ kind: b.kind, html: all(), lang });
+    case "key": return IL.keyPoint(text());
+    case "lead": return IL.lead(text());
+    case "aside": return IL.aside(all());
+    case "quote": { // the last line «— الاسم» is who said it
+      const m = b.bl.map((x) => x.text || "").join(" ").match(/^([\s\S]*?)(?:\s+—\s+([^—]+))?$/);
+      return IL.pullQuote({ html: inline(m[1]), by: m[2] });
+    }
+    case "stats": return IL.facts((b.bl[0].type === "ul" ? b.bl[0].items : []).map((x) => {
+      const m = x.match(/^(\S+)\s*([^|]*)\|\s*(.+)$/);
+      if (!m) fail(`:::stats lines read «- 12 حصة | what it counts» (got «${x}»)`);
+      return { value: m[1], unit: m[2].trim(), label: m[3].trim() };
+    }));
+    case "steps": case "compare": {
+      // titles: «### عنوان» (stays an H3) or, in a list / on its own line, «**عنوان**»
+      if (b.kind === "steps" && b.bl.length === 1 && b.bl[0].type === "ol") {
+        return IL.steps(b.bl[0].items.map((x) => { const s = splitLead(x); return s ? { titleHtml: inline(s.t), html: s.d ? `<p class="il-steps-d">${inline(s.d)}</p>` : "" } : { html: `<p class="il-steps-d">${inline(x)}</p>` }; }), { level: 0 });
+      }
+      const cols = [];
+      let level = 3;
+      for (const x of b.bl) {
+        const t = x.type === "h3" ? x.text : x.type === "p" ? (x.text.match(/^\*\*([^*]+)\*\*$/) || [])[1] : null;
+        if (t) { cols.push({ titleHtml: inline(t), html: "" }); if (x.type === "p") level = 0; }
+        else if (!cols.length) fail(`:::${b.kind} must start with a title («### …» or «**…**» on its own line)`);
+        else cols[cols.length - 1].html += one(x);
+      }
+      if (b.kind === "steps") return IL.steps(cols, { level });
+      if (cols.length < 2 || cols.length > 3) fail(":::compare needs 2 or 3 titled columns");
+      return IL.compare(cols, { level });
+    }
+    default: return fail(`unknown block :::${b.kind}`);
+  }
+}
+
+/** The same blocks in the markdown mirror: plain markdown, no fences, nothing lost. */
+function boxMd(kind, inner, lang) {
+  const t = inner.trim();
+  if (["summary", "important", "tip"].includes(kind)) return `**${IL.CALLOUT_LABELS[kind][lang === "en" ? "en" : "ar"]}:** ${t}`;
+  if (kind === "stats") return t.replace(/^-\s*([^|]*?)\s*\|\s*/gm, "- $1: ");
+  if (kind === "quote") return t.replace(/^/gm, "> ");
+  return t;
 }
 
 /**
@@ -412,24 +506,26 @@ function lightTable(b) {
 function renderBlocksLight(bl, toc, lang, slug, state, { landing = false } = {}) {
   const one = (b) => {
     switch (b.type) {
-      case "h3": return `<h3>${inline(b.text)}</h3>`;
+      case "h3": return `<h3>${headInline(b.text)}</h3>`;
       case "email": state.en += 1; return emailCardHtml(b, state.en, slug);
       case "slot": return pressSlot(b.name, lang, slug, true);
-      case "p": return `<p>${inline(b.text)}</p>`;
+      case "p": return IL.paragraphs(b.text, { len: plainLen }).map((t) => `<p>${inline(t)}</p>`).join("\n"); // a wall of text is cut between sentences
+      case "box": return boxHtml(b, one, lang);
       case "callout": return `<aside class="il-note"><p>${inline(b.text)}</p></aside>`;
       case "ul": {
         const parts = b.items.map(splitLead);
         if (landing && b.items.length >= 3 && parts.every((x) => x && x.d)) {
           return `<ul class="il-feat">${parts.map((x) => `<li><strong class="il-feat-t">${inline(x.t)}</strong><span class="il-feat-d">${inline(x.d)}</span></li>`).join("")}</ul>`;
         }
-        return `<ul>${b.items.map((x) => `<li>${inline(x)}</li>`).join("")}</ul>`;
+        const short = b.items.length >= 5 && b.items.every((x) => plainLen(x) <= 20);
+        return `<ul${short ? ' class="il-cols"' : ""}>${b.items.map(listItem).join("")}</ul>`;
       }
       case "ol": {
         const parts = b.items.map(splitLead);
         if (landing && parts.every((x) => x && x.d)) {
           return `<ol class="il-flow">${parts.map((x) => `<li><strong class="il-flow-t">${inline(x.t)}</strong><span class="il-flow-d">${inline(x.d)}</span></li>`).join("")}</ol>`;
         }
-        return `<ol>${b.items.map((x) => `<li>${inline(x)}</li>`).join("")}</ol>`;
+        return `<ol>${b.items.map(listItem).join("")}</ol>`;
       }
       case "table": return lightTable(b);
       default: return "";
@@ -442,7 +538,7 @@ function renderBlocksLight(bl, toc, lang, slug, state, { landing = false } = {})
     state.h2n += 1;
     const id = `s${state.h2n}`;
     toc.push({ id, text: plain(b.text) });
-    out.push(`<h2 id="${id}">${inline(b.text)}</h2>`);
+    out.push(`<h2 id="${id}">${headInline(b.text)}</h2>`);
     if (!FAQ_HEADINGS.test(plain(b.text))) continue;
     // FAQ section: ### question + answer blocks → accordion
     let j = i + 1;
@@ -657,9 +753,12 @@ function businessServiceLd(page) {
 function renderPage(page, pages, bySlug) {
   const bl = blocks(page.body);
   if (!bl.length || bl[0].type !== "p") fail(`${page.file}: the page must open with the answer paragraph`);
-  const faq = extractFaq(page, bl);
+  const faqAt = bl.findIndex((b) => b.type === "h2" && FAQ_HEADINGS.test(plain(b.text)));
+  if (faqAt >= 0 && bl.slice(faqAt).some((b, k, a) => b.type === "box" && !a.slice(1, k).some((x) => x.type === "h2"))) fail(`${page.file}: no ::: blocks inside the FAQ section (its text is the schema text)`);
+  if (page.layout === "business" && bl.some((b) => b.type === "box")) fail(`${page.file}: layout: business has its own template, ::: blocks are not supported there`);
+  const faq = extractFaq(page, flat(bl));
   if (page.slug !== "index" && page.kind !== "emailhub" && !faq.length) fail(`${page.file}: no FAQ found (## أسئلة شائعة → ### questions)`);
-  const howto = page.howto ? extractHowto(bl) : null;
+  const howto = page.howto ? extractHowto(flat(bl)) : null;
   if (page.howto && (!howto || !howto.steps.length)) fail(`${page.file}: howto: true but no «## خطوات…» section with ### steps`);
   const toc = [];
   const [lead, ...rest] = bl;
@@ -765,7 +864,7 @@ function renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, p
     const faqHtml = IL.faq(items.map((x) => ({ q: x.q, aHtml: x.html.join("") })), { level: 3 });
     const mainRest = rest.slice(0, f0 + 1);
     return done(businessMain({
-      page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: inline(lead.text),
+      page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: IL.heroLead(lead.text, inline, plainLen, "il-bz-lead"),
       rest: mainRest, inline, plain, splitLead, lightTable, faqHtml, packagesHtml: packageCards({ src }), ctaHtml, relatedHtml,
     }));
   }
@@ -803,13 +902,13 @@ function renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, p
       { label: "وحدة على المنصّة بين الحصص", value: "72" },
       { label: "حصص المجموعات بعد الساعة", value: "8", unit: "مساءً" },
     ]);
-    return done(landingMain({ page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: inline(lead.text), actionsHtml, factsHtml, tocItems: toc, introHtml, packagesHtml: band, restHtml, ctaHtml, relatedHtml }));
+    return done(landingMain({ page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: IL.heroLead(lead.text, inline, plainLen, "il-land-lead"), actionsHtml, factsHtml, tocItems: toc, introHtml, packagesHtml: band, restHtml, ctaHtml, relatedHtml }));
   }
 
   const bodyHtml = renderBlocksLight(rest, toc, page.lang, page.slug, state);
   const showPackages = pkgIdx >= 0 && page.lang === "ar" && page.kind !== "press" && !["ai", "index"].includes(page.slug);
   return done(standardMain({
-    page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: inline(lead.text), tocItems: toc, bodyHtml,
+    page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: IL.answerHtml(lead.text, inline, plainLen), tocItems: toc, bodyHtml,
     hubHtml: page.slug === "index" ? hubLight(pages, page, SECTIONS) : "",
     packagesHtml: showPackages ? packagesBand() : "", ctaHtml, relatedHtml,
   }));
@@ -820,7 +919,7 @@ function renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, p
 function mirror(page) {
   const mirrorN = { n: 0 };
   const updated = page.lang === "en" ? `Last updated: ${page.dateModified}` : `آخر تحديث: ${page.dateModified}`;
-  return `# ${page.h1}\n\n> ${page.description}\n\n${updated} · ${page.url}\n\n${page.body.trim().replace(/^:::(email|intro)\n([\s\S]*?)\n:::\s*$/gm, (_, k, inner) => emailCardMd(parseEmailBlock(inner.split("\n"), "mirror", k), ++mirrorN.n)).replace(/^\{\{(\w+)\}\}\s*$/gm, (_, n) => pressSlotMd(n, page.lang, page.slug))}\n`;
+  return `# ${page.h1}\n\n> ${page.description}\n\n${updated} · ${page.url}\n\n${page.body.trim().replace(/^:::(email|intro)\n([\s\S]*?)\n:::\s*$/gm, (_, k, inner) => emailCardMd(parseEmailBlock(inner.split("\n"), "mirror", k), ++mirrorN.n)).replace(/^:::(\w+)\n([\s\S]*?)\n:::\s*$/gm, (_, k, inner) => boxMd(k, inner, page.lang)).replace(/^\{\{(\w+)\}\}\s*$/gm, (_, n) => pressSlotMd(n, page.lang, page.slug))}\n`;
 }
 
 function priceLine(p) {

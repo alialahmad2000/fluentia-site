@@ -69,22 +69,77 @@ export function registerButton({ ctx = {}, label = "سجّل اهتمامك", la
 export const actions = (html, { center = false } = {}) => `<div class="il-actions"${center ? ' style="justify-content:center"' : ""}>${html}</div>`;
 
 /**
- * Page head: crumbs (optional), eyebrow, the H1, «آخر تحديث», the lead, actions.
- * `h1Html` allows one emphasised word: `كيف <span class="il-accent">تبدأ</span>`.
+ * The hero standard: crumbs, the H1 (`land: true` = the larger landing size), «آخر تحديث», a short lead, ONE primary and
+ * ONE secondary action, then optionally one stat strip (`factsHtml` = facts([...])) and one designed visual (`visualHtml`).
  */
-export function pageHead({ crumbsHtml = "", eyebrow, h1, h1Html, lead, leadHtml, updatedHtml = "", actionsHtml = "", center = false, id = "il-h1" } = {}) {
-  return `${crumbsHtml}<header class="il-head${center ? " il-head--center" : ""}">
+export function pageHead({ crumbsHtml = "", eyebrow, h1, h1Html, lead, leadHtml, updatedHtml = "", actionsHtml = "", factsHtml = "", visualHtml = "", land = false, center = false, id = "il-h1" } = {}) {
+  return `${crumbsHtml}<header class="il-head${center ? " il-head--center" : ""}${visualHtml ? " il-head--visual" : ""}">
   <div class="il-head-in">
     ${eyebrow ? `<p class="il-eyebrow">${esc(eyebrow)}</p>` : ""}
-    <h1 class="il-h1" id="${esc(id)}">${h1Html ?? esc(h1)}</h1>
+    <h1 class="il-h1${land ? " il-h1--land" : ""}" id="${esc(id)}">${h1Html ?? esc(h1)}</h1>
     ${updatedHtml}
     ${leadHtml || lead ? `<p class="il-lead">${leadHtml ?? esc(lead)}</p>` : ""}
     ${actionsHtml ? `<div class="il-actions">${actionsHtml}</div>` : ""}
   </div>
+  ${visualHtml ? `<div class="il-head-visual">${visualHtml}</div>` : ""}
+  ${factsHtml}
 </header>`.replace(/^\s*\n/gm, "");
 }
 
-/** The answer first: a white card with a gold edge. */
+/**
+ * Text → sentences (". ", "؟ ", "! "), never inside **bold**, a [link](…), (…) or «…», and never after a short
+ * abbreviation («د. علي», "Dr. ", "1. "). Used to give long paragraphs a rhythm without touching a word.
+ */
+export function sentences(text) {
+  const out = [];
+  let from = 0;
+  const re = /[.؟!?]\s+/g;
+  const count = (s, ch) => s.split(ch).length - 1;
+  for (let m; (m = re.exec(text)); ) {
+    const s = text.slice(from, m.index + 1);
+    const word = s.slice(0, -1).split(/\s/).pop() || "";
+    if (m[0][0] === "." && word.replace(/[^\p{L}\p{N}]/gu, "").length < 3) continue;
+    if (count(s, "**") % 2 || count(s, "`") % 2 || count(s, "[") !== count(s, "]") || count(s, "(") !== count(s, ")") || count(s, "«") !== count(s, "»") || count(s, "\"") % 2) continue;
+    out.push(s);
+    from = m.index + m[0].length;
+  }
+  if (from < text.length) out.push(text.slice(from));
+  return out;
+}
+
+/** A wall of text → 2–3 shorter paragraphs, cut only between sentences. Short paragraphs come back as they are. */
+export function paragraphs(text, { over = 300, target = 170, len = (s) => s.length } = {}) {
+  if (len(text) <= over) return [text];
+  const out = [];
+  let cur = "";
+  for (const s of sentences(text)) {
+    if (cur && len(cur) >= target) { out.push(cur); cur = s; }
+    else cur = cur ? `${cur} ${s}` : s;
+  }
+  if (cur) { if (out.length && len(cur) < 70) out[out.length - 1] += ` ${cur}`; else out.push(cur); }
+  return out;
+}
+
+/**
+ * The inside of a «باختصار» box from one answer paragraph: the first sentence is the answer (larger), the rest is detail.
+ * A first sentence that is too long to be a headline answer stays at reading size. `fmt` = markdown inline → HTML.
+ */
+export function answerHtml(text, fmt = esc, len = (s) => s.length) {
+  const [first, ...rest] = sentences(text);
+  const tail = rest.join(" ");
+  if (!tail || len(first) > 190) return paragraphs(text, { len }).map((p) => `<p>${fmt(p)}</p>`).join("");
+  return `<p class="il-summary-a">${fmt(first)}</p>${paragraphs(tail, { over: 240, len }).map((p) => `<p>${fmt(p)}</p>`).join("")}`;
+}
+
+/** A hero intro from one long paragraph: the first sentence is the lead, the rest is smaller text under it. */
+export function heroLead(text, fmt = esc, len = (s) => s.length, className = "") {
+  const [first, ...rest] = sentences(text);
+  const cls = `il-lead${className ? ` ${className}` : ""}`;
+  if (!rest.length || len(text) < 150) return `<p class="${cls}">${fmt(text)}</p>`;
+  return `<p class="${cls}">${fmt(first)}</p>${paragraphs(rest.join(" "), { len }).map((p) => `<p class="il-lead-more">${fmt(p)}</p>`).join("")}`;
+}
+
+/** The answer first, on a flat gold tint. */
 export const summaryCard = ({ title, html, id } = {}) =>
   `<div class="il-summary"${attrs({ id })}>${title ? `<p class="il-summary-h">${esc(title)}</p>` : ""}${html}</div>`;
 
@@ -101,12 +156,13 @@ export function linkCards(items, { label } = {}) {
 
 /** Numbered steps. items: [{ title, text | html }]. row: side by side on wide screens. */
 export function steps(items, { row = false, level = 3 } = {}) {
+  const tag = level ? `h${level}` : "p"; // level 0: the titles are not headings (a list inside a section)
   return `<ol class="il-steps${row ? " il-steps--row" : ""}">${items
-    .map((s) => `<li><h${level} class="il-steps-t">${esc(s.title)}</h${level}>${s.html ?? (s.text ? `<p class="il-steps-d">${esc(s.text)}</p>` : "")}</li>`)
+    .map((s) => `<li>${s.title || s.titleHtml ? `<${tag} class="il-steps-t">${s.titleHtml ?? esc(s.title)}</${tag}>` : ""}${s.html ?? (s.text ? `<p class="il-steps-d">${esc(s.text)}</p>` : "")}</li>`)
     .join("")}</ol>`;
 }
 
-/** Facts: a number and what it counts. items: [{ value, unit, label }]. Facts only from docs/seo/FACTS.md. */
+/** Facts = the stat strip: one frame, 3–6 numbers and what each counts. items: [{ value, unit, label }]. Facts only from docs/seo/FACTS.md. */
 export function facts(items) {
   return `<dl class="il-facts">${items
     .map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}${f.unit ? `<small>${esc(f.unit)}</small>` : ""}</dd></div>`)
@@ -124,8 +180,36 @@ export function quote({ text, name, role, large = false, cite } = {}) {
   return `<figure class="il-quote${large ? " il-quote--lg" : ""}"><blockquote${attrs({ cite })}><p>${esc(text)}</p></blockquote>${name || role ? `<figcaption>${name ? `<b>${esc(name)}</b>` : ""}${role ? esc(role) : ""}</figcaption>` : ""}</figure>`;
 }
 
-/** A note inside an article. */
+/** A quiet remark inside an article (markdown `>`). */
 export const note = (html) => `<aside class="il-note">${html}</aside>`;
+
+export const CALLOUT_LABELS = { summary: { ar: "باختصار", en: "In short" }, important: { ar: "مهم", en: "Important" }, tip: { ar: "نصيحة", en: "Tip" } };
+/** A labelled note. kind: "summary" (restates its section, nothing new) | "important" (navy, once or twice a page) | "tip". */
+export function callout({ kind = "tip", html, title, lang = "ar" } = {}) {
+  const label = title ?? CALLOUT_LABELS[kind]?.[lang];
+  if (!label) throw new Error(`callout: unknown kind «${kind}»`);
+  return `<aside class="il-note il-note--${kind}"><p class="il-note-h">${esc(label)}</p>${html}</aside>`;
+}
+
+/** The ONE sentence to remember, under a highlighter. One per section at most. */
+export const keyPoint = (html) => `<p class="il-key"><mark>${html}</mark></p>`;
+
+/** A larger intro paragraph (first lines of a section or a page). */
+export const lead = (html) => `<p class="il-lead">${html}</p>`;
+
+/** A secondary remark, smaller and muted. */
+export const aside = (html) => `<div class="il-aside">${html}</div>`;
+
+/** A sentence set large: a real quote (`by` = who said it) or a line that is already on the page. */
+export const pullQuote = ({ text, html, by } = {}) => `<figure class="il-pull"><blockquote><p>${html ?? esc(text)}</p></blockquote>${by ? `<figcaption>${esc(by)}</figcaption>` : ""}</figure>`;
+
+/** Two (or three) options side by side in one frame. columns: [{ title | titleHtml, html }]. level: heading level of the titles, 0 = plain text. */
+export function compare(columns, { level = 3, label } = {}) {
+  const tag = level ? `h${level}` : "p";
+  return `<div class="il-compare"${attrs({ role: label ? "group" : undefined, "aria-label": label })}${columns.length > 2 ? ` style="--n:${columns.length}"` : ""}>${columns
+    .map((c) => `<div class="il-compare-c"><${tag} class="il-compare-t">${c.titleHtml ?? esc(c.title)}</${tag}>${c.html}</div>`)
+    .join("")}</div>`;
+}
 
 /**
  * A table that never breaks the page: it scrolls inside its frame on phones with the first column pinned,
