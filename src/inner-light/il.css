@@ -633,7 +633,8 @@ select.il-input { padding-inline-end: 44px; background-image: url("data:image/sv
 @media (max-width: 760px) { .il-foot-list--cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; } }
 .il-foot-more { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 @media (min-width: 900px) { .il-foot-more { grid-template-columns: 2fr 1fr; gap: 48px; } }
-.il-foot-more .il-foot-h a { color: var(--il-cream); }
+.il-foot-more .il-foot-h a, .il-foot-h a { color: var(--il-cream); text-decoration: none; }
+@media (hover: hover) { .il-foot-h a:hover { text-decoration: underline; text-underline-offset: 4px; } }
 .il-foot-row .il-foot-note { margin-top: 18px; }
 @media (max-width: 760px), (pointer: coarse) { .il-foot-list a { min-height: 44px; } }
 .il-foot-row { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--il-rule-navy); }
@@ -1211,3 +1212,7 @@ html.il-html .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
 @media (max-width: 699px) {
   html[dir="rtl"] .il-table--stack td[dir="auto"] { direction: rtl; }
 }
+
+/* tocAfter (frontmatter): the article is split in two around the contents box; the second part opens like any section */
+.il-doc > .il-toc ~ .il-prose--cont { margin-top: calc(var(--il-gap-sec) - 28px); }
+@media (min-width: 1080px) { .il-doc > .il-toc ~ .il-prose--cont { margin-top: var(--il-gap-sec); } }

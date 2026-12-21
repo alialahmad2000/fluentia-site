@@ -117,11 +117,18 @@ export const pageHasNav = (page, sections, words) => page.slug !== "index" && pa
  * The article layout: crumbs, hero, summary, contents rail + prose, then (wide) hub / packages / CTA / related.
  * `cards` (from `{card: …}` on headings) makes it a hub page: the topics come right under the H1, before the answer.
  */
-export function standardMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, tocItems, words = 0, readText = "", cards = [], bodyHtml, hubHtml = "", packagesHtml = "", ctaHtml, relatedHtml }) {
+export function standardMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, tocItems, words = 0, readText = "", cards = [], bodyHtml, tocAfter = 0, hubHtml = "", packagesHtml = "", ctaHtml, relatedHtml }) {
   const en = page.lang === "en";
   const nav = pageHasNav(page, tocItems.length, words);
   const hub = cards.length > 0;
   const toc = nav ? tocHtml(tocItems, { lang: page.lang, cards: hub }) : "";
+  // frontmatter `tocAfter: N` (nav pages only): the contents box comes after the first N sections, so a table in section 1 is
+  // not pushed down by it. The text splits at the start of section N+1; the box stays a direct child of .il-doc (desktop rail).
+  const cut = nav && tocAfter > 0 && tocAfter < tocItems.length ? bodyHtml.indexOf(`<h2 id="s${tocAfter + 1}"`) : -1;
+  const read = nav ? " data-il-read" : "";
+  const prosePart = cut > 0
+    ? `${`<div class="il-prose"${read}>\n${bodyHtml.slice(0, cut).trimEnd()}\n    </div>`}\n    ${toc}\n    <div class="il-prose il-prose--cont"${read}>\n${bodyHtml.slice(cut)}\n    </div>`
+    : `${toc}\n    <div class="il-prose"${read}>\n${bodyHtml}\n    </div>`;
   return `<div class="il-wrap">
   <nav class="il-crumbs" aria-label="${en ? "Breadcrumb" : "مسار التنقل"}">${crumbHtml}</nav>
   <article class="il-doc il-guide${page.kind === "press" ? " il-press" : ""}${hub ? " il-doc--hub" : ""}">
@@ -133,10 +140,7 @@ export function standardMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, 
     </header>
     ${hub ? topicCards(cards, { label: page.topics }) + `\n    ${metaHtml(eyebrow, updatedHtml, [`<span>${readText}</span>`])}` : ""}
     ${summaryHtml(en, leadHtml)}
-    ${toc}
-    <div class="il-prose"${nav ? " data-il-read" : ""}>
-${bodyHtml}
-    </div>
+    ${prosePart}
   </article>
 </div>
 ${hubHtml ? `<div class="il-wrap il-guide-hub">${hubHtml}</div>` : ""}

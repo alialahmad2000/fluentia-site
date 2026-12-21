@@ -1,0 +1,48 @@
+/* Free score tools. Flat solid colours only (no gradient, glow, blur or shadow). Logical properties: RTL first. */
+.st-tool { margin-block: 18px 8px; padding: 18px; background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-r); }
+.st-tool[hidden] { display: none; }
+.st-form { display: grid; gap: 14px; }
+.st-modes { display: flex; flex-wrap: wrap; gap: 8px; }
+.st-mode { min-height: 44px; padding: 8px 16px; font: inherit; font-size: 15px; color: var(--il-ink); background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-pill); cursor: pointer; }
+.st-mode[aria-pressed="true"] { color: var(--il-cream); background: var(--il-navy); border-color: var(--il-navy); }
+.st-label { display: block; margin-block-end: 6px; font-size: 15px; font-weight: 600; color: var(--il-ink); }
+.st-sub { margin: 4px 0 -4px; font-size: 15px; color: var(--il-ink-2); }
+.st-input, .st-select { box-sizing: border-box; width: 100%; min-height: 48px; padding: 8px 14px; font: inherit; font-size: 18px; color: var(--il-ink); background: var(--il-page); border: 1px solid var(--il-line-2); border-radius: var(--il-r-s); text-align: start; }
+.st-input:focus-visible, .st-select:focus-visible, .st-mode:focus-visible { outline: 3px solid var(--il-gold); outline-offset: 2px; }
+.st-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .st-grid { grid-template-columns: 1fr 1fr; } .st-grid--3 { grid-template-columns: repeat(3, 1fr); } }
+.st-hint { margin: 0; font-size: 14px; color: var(--il-ink-3); line-height: 1.7; }
+.st-out { margin-block-start: 16px; }
+.st-out:empty { display: none; }
+.st-msg { margin: 0; padding: 12px 14px; background: var(--il-sunken); border-radius: var(--il-r-s); color: var(--il-ink); }
+.st-msg--warn { background: var(--il-tint); color: var(--il-ink); border-inline-start: 4px solid var(--il-gold); }
+.st-big { margin: 0; font-family: var(--il-display); font-weight: var(--il-display-w); font-size: clamp(32px, 7vw, 46px); line-height: 1.3; color: var(--il-ink); }
+.st-lead { margin: 6px 0 0; font-size: 16.5px; line-height: 1.8; color: var(--il-ink); }
+.st-math { margin: 6px 0 0; font-size: 15.5px; line-height: 1.8; color: var(--il-ink-2); }
+.st-note { margin: 12px 0 0; font-size: 14px; color: var(--il-ink-3); line-height: 1.7; }
+.st-cards { display: grid; gap: 12px; margin: 12px 0 0; padding: 0; list-style: none; }
+@media (min-width: 720px) { .st-cards { grid-template-columns: 1fr 1fr; } }
+.st-card { margin: 0; padding: 14px 16px; background: var(--il-page); border: 1px solid var(--il-line-2); border-inline-start: 4px solid var(--il-line-2); border-radius: var(--il-r-s); }
+.st-card--ok, .st-card--pass { border-inline-start-color: var(--il-ok); }
+.st-card--fail { border-inline-start-color: var(--il-bad); }
+.st-card--above, .st-card--below, .st-card--gap { border-inline-start-color: var(--il-gold-ink); }
+.st-card p { margin: 0; }
+.st-card-n { font-weight: 700; font-size: 16.5px; color: var(--il-ink); }
+.st-card-s { margin-block-start: 2px !important; font-size: 13.5px; color: var(--il-ink-3); line-height: 1.6; }
+.st-card-r { margin-block-start: 8px !important; font-size: 17px; font-weight: 700; color: var(--il-ink); line-height: 1.6; }
+.st-card-l { margin-block-start: 4px !important; font-size: 14.5px; color: var(--il-ink-2); line-height: 1.7; }
+.st-card-src { margin-block-start: 8px !important; font-size: 13.5px; color: var(--il-ink-3); }
+.st-tag { display: inline-block; padding: 1px 10px; font-size: 13.5px; font-weight: 700; color: var(--il-ink); background: var(--il-mark); border-radius: var(--il-pill); }
+.st-card--pass .st-tag { background: #D7EBDC; }
+.st-card--fail .st-tag { background: #F6D6D6; }
+.st-nojs { margin: 12px 0; padding: 12px 14px; background: var(--il-sunken); border-radius: var(--il-r-s); }
+/* server-rendered parts */
+.st-src { margin-block: 10px 0; font-size: 14px; color: var(--il-ink-3); line-height: 1.7; }
+.st-scope { color: var(--il-ink-2); }
+.st-srclist { padding-inline-start: 20px; font-size: 14.5px; color: var(--il-ink-2); }
+.st-scores { display: grid; gap: 0; }
+.st-score { padding-block: 14px; border-top: 1px solid var(--il-line); scroll-margin-top: var(--il-anchor); }
+.st-score h3 { margin: 0 0 6px; }
+.st-score p { margin: 0; }
+.il-table small { color: var(--il-ink-3); }
+.il-prose h3[id^="tbl-"] { scroll-margin-top: var(--il-anchor); }

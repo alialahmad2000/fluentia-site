@@ -9,7 +9,7 @@ h1: IELTS Academic أم General Training: أي نوع يُطلب للابتعا�
 crumb: IELTS Academic أم General
 summary: الفرق بين IELTS Academic وGeneral Training في القراءة والكتابة، وأي نوع تطلبه جهات الابتعاث والجامعات وهيئات التمريض والهجرة.
 datePublished: 2026-12-09
-dateModified: 2026-12-09
+dateModified: 2026-12-21
 related: ielts, ielts-test-fee-saudi, scholarship-english-requirements, ielts-requirements-saudi-universities, ielts-for-nurses-health-saudi, ielts-private-training, ielts-preparation-online-saudi
 cta: private
 howto: false
@@ -29,6 +29,8 @@ author: organization
 | الكتابة: المهمة الثانية | مقال | مقال رداً على رأي أو حجة أو مشكلة |
 
 وتظهر النتيجة، حسب صفحة IDP عن Academic، درجة (Band) لكل مهارة ودرجة كلية هي متوسط المهارات الأربع مقرَّباً إلى أقرب نصف درجة. والتحضير يختلف في القراءة والكتابة، لذلك يُحدَّد النوع قبل بداية التحضير.
+
+وجدول تحويل الإجابات الصحيحة إلى Band يختلف بين القراءة الأكاديمية والقراءة العامة، وهو في [حاسبة درجة الآيلتس المجانية](/tools/ielts-band-calculator).
 
 ## أي نوع IELTS يُطلب حسب الهدف؟
 

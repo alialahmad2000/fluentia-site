@@ -47,6 +47,9 @@ export function enhanceNav(nav) {
 
   const root = nav.closest(".il") || document.body;
   const read = document.querySelector("[data-il-read]") || nav.closest("main") || root;
+  // tocAfter pages split the article in two [data-il-read] blocks around the contents box: progress runs first → last
+  const reads = [...document.querySelectorAll("[data-il-read]")];
+  const readRect = () => { const a = read.getBoundingClientRect(); if (reads.length < 2) return a; const z = reads[reads.length - 1].getBoundingClientRect(); return { top: a.top, bottom: z.bottom, height: z.bottom - a.top }; };
   const header = root.querySelector("[data-il-header]");
   const t = TEXT[nav.closest('[lang="en"]') ? "en" : "ar"];
   const always = nav.getAttribute("data-bar") === "all";
@@ -119,7 +122,7 @@ export function enhanceNav(nav) {
     const end = !document.body.style.top && window.scrollY + vh >= doc.scrollHeight - 2;
     if (end && aimed && aimed.el.getBoundingClientRect().top < vh) x = aimed;
     mark(x);
-    const r = read.getBoundingClientRect();
+    const r = readRect();
     if (line) {
       const total = r.height - (vh - hh);
       const v = total > 0 ? Math.min(1, Math.max(0, (hh - r.top) / total)) : 0;

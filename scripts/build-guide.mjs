@@ -39,6 +39,7 @@ import { packagesMd } from "./guide/packages-html.mjs";
 import { registerAttrs } from "../src/register/attrs.js";
 import { ctaBoxHtml, ctaBoxMd, hasCtaBox, isCtaBoxSlot } from "./guide/cta-boxes.mjs";
 import { extraSlotHtml, extraSlotMd, isExtraSlot } from "./guide/extra-slots.mjs";
+import { isToolsPage, isToolsSlot, toolsAssets, toolsCtaHtml, toolsHeadHtml, toolsLd, toolsLlms, toolsSlotHtml, toolsSlotMd } from "./guide/tools-slots.mjs";
 import { trackScript } from "./guide/track-inline.mjs";
 import { EMAIL_GROUPS, EMAIL_PLAN, EMAIL_HUB_CRUMB, EMAIL_HUB_PATH, emailCardHtml, emailCardMd, emailHubHtml, emailHubMd, emailScript, parseEmailBlock, isIntroSlot, introHelperHtml, introHelperMd } from "./guide/emails.mjs";
 import { faqHtml, faqMd, faqScript, faqItemsOfBody, isFaqSlot } from "./guide/faq-html.mjs";
@@ -160,7 +161,7 @@ function parseFile(name, raw, opts = {}) {
   }
   if (opts.email) fm.section = fm.section || "emails"; // email pages are not in a guide-hub section
   for (const k of REQUIRED) if (!fm[k] && fm[k] !== "0") fail(`${name}: frontmatter is missing «${k}»`);
-  if (!opts.email && !SECTIONS[fm.section]) fail(`${name}: unknown section «${fm.section}»`);
+  if (!opts.email && fm.section !== "tools" && !SECTIONS[fm.section]) fail(`${name}: unknown section «${fm.section}»`);
   const page = {
     file: name,
     slug: fm.slug,
@@ -175,7 +176,9 @@ function parseFile(name, raw, opts = {}) {
     datePublished: fm.datePublished,
     dateModified: fm.dateModified,
     related: fm.related.split(",").map((s) => s.trim()).filter(Boolean),
-    cta: fm.cta === "private" ? "private" : fm.cta === "intro" ? "intro" : "home",
+    cta: fm.cta === "private" ? "private" : fm.cta === "intro" ? "intro" : fm.cta === "tools" ? "tools" : "home",
+    // inner-light: `tocAfter: N` puts the contents box after the first N sections instead of before the text (see light-template.mjs standardMain)
+    tocAfter: /^[1-9]\d?$/.test(fm.tocAfter || "") ? Number(fm.tocAfter) : 0,
     howto: fm.howto === "true",
     faqAll: fm.faqAll === "true",
     lang: fm.lang === "en" ? "en" : "ar",
@@ -398,6 +401,7 @@ function pressSlot(name, lang, slug, light = false) {
   if (isIntroSlot(name)) return introHelperHtml();
   if (isFaqSlot(name)) return faqHtml(name);
   if (isExtraSlot(name)) return extraSlotHtml(name);
+  if (isToolsSlot(name)) return toolsSlotHtml(name, { linkCards: IL.linkCards });
   fail(`unknown slot {{${name}}}`);
 }
 function pressSlotMd(name, lang, slug) {
@@ -410,6 +414,7 @@ function pressSlotMd(name, lang, slug) {
   if (isIntroSlot(name)) return introHelperMd();
   if (isFaqSlot(name)) return faqMd(name);
   if (isExtraSlot(name)) return extraSlotMd(name);
+  if (isToolsSlot(name)) return toolsSlotMd(name);
   fail(`unknown slot {{${name}}}`);
 }
 
@@ -423,6 +428,7 @@ function lightSlot(name, lang, slug) {
   if (isIntroSlot(name)) return lightBtn(introHelperHtml());
   if (isFaqSlot(name)) return faqLight(name);
   if (isExtraSlot(name)) return lightBtn(extraSlotHtml(name));
+  if (isToolsSlot(name)) return toolsSlotHtml(name, { linkCards: IL.linkCards });
   fail(`unknown slot {{${name}}}`);
 }
 
@@ -744,6 +750,7 @@ function jsonLd(page, faq, howto, pages) {
       itemListElement: EMAIL_PAGES.map((p, n) => ({ "@type": "ListItem", position: n + 1, name: p.crumb, url: p.url })),
     });
   }
+  out.push(...toolsLd(page, { SITE, ORG_ID, pages }));
   if (page.slug === "pricing") out.push(...coursesLd(page.url));
   if (page.slug === "business") out.push(businessServiceLd(page));
   if (page.ld === "course") out.push(...moneyCoursesLd(page));
@@ -893,7 +900,7 @@ ${alternates.join("\n")}
 <meta name="twitter:title" content="${esc(page.h1)}">
 <meta name="twitter:description" content="${esc(page.description)}">
 <meta name="twitter:image" content="${OG_GUIDE}">
-${ld.join("\n")}
+${ld.join("\n")}${toolsHeadHtml(page)}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-19G2SJ1WYL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-19G2SJ1WYL');</script>
 ${OPENAI_PIXEL}
@@ -912,14 +919,14 @@ function renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, p
   const eyebrow = page.slug === "index" ? "" : en ? "Fluentia Academy · fact sheet" : page.kind === "page" ? "أكاديمية طلاقة · Fluentia Academy" : isEmail(page) ? "أكاديمية طلاقة · نماذج إيميلات العمل" : `دليل طلاقة · ${SECTIONS[page.section]}`;
   const items = page.related.map((s) => bySlug.get(s)).filter(Boolean);
   const relatedHtml = page.slug === "index" ? "" : lightRelated({ head: en ? "Related pages" : page.kind === "email" ? "نماذج قريبة" : "صفحات ذات صلة", items });
-  const ctaHtml = page.slug === "index" ? lightCta(ctaParts(page)) : isEmail(page) ? emailCtaLight(page) : page.cta === "intro" ? introCtaLight(page) : lightCta(ctaParts(page));
+  const ctaHtml = page.slug === "index" ? lightCta(ctaParts(page)) : isEmail(page) ? emailCtaLight(page) : page.cta === "intro" ? introCtaLight(page) : page.cta === "tools" ? toolsCtaHtml(campaign0(page)) : lightCta(ctaParts(page));
   const src = `guide_${campaign0(page)}`;
   const packagesBand = (innerAfter = "") => IL.section(
     IL.sectionHead({ id: "packages", title: PK_COPY.heading, level: 2, leadHtml: `${esc(PK_COPY.renew)} <a href="${PK_COPY.policyHref}">${esc(PK_COPY.policyLabel)}</a>` }) + packageCards({ src }) + innerAfter,
     { tone: "sunken", labelledby: "packages" });
   const pkgIdx = rest.findIndex((b) => b.type === "table" && /^الباقة/.test(plain(b.head[0] || "")));
   const showPk = page.layout === "landing" || (pkgIdx >= 0 && page.lang === "ar" && page.kind !== "press" && !["ai", "index"].includes(page.slug));
-  const trackers = (/^\{\{faq_\w+\}\}\s*$/m.test(page.body) || hasCards(page) || showPk ? trackScript + "\n" : "") + (hasCards(page) ? emailScript + "\n" : "") + (/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqScript + "\n" : "");
+  const trackers = (/^\{\{faq_\w+\}\}\s*$/m.test(page.body) || hasCards(page) || showPk ? trackScript + "\n" : "") + (hasCards(page) ? emailScript + "\n" : "") + (/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqScript + "\n" : "") + (isToolsPage(page) ? trackScript + "\n" : "");
   const done = (mainHtml, nav = false) => lightPage({ page, headHtml, assets: LIGHT_ASSETS, mainHtml, scripts: trackers, nav });
 
   if (page.layout === "business") {
@@ -979,10 +986,10 @@ function renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, p
   const words = wordCount(page.body);
   const nav = pageHasNav(page, h2Count, words);
   const cards = [];
-  const bodyHtml = renderBlocksLight(rest, toc, page.lang, page.slug, state, { nav, cards, mid: nav ? midCtas(page, h2Count) : {} });
+  const bodyHtml = renderBlocksLight(rest, toc, page.lang, page.slug, state, { nav, cards, mid: nav && page.cta !== "tools" ? midCtas(page, h2Count) : {} });
   const showPackages = pkgIdx >= 0 && page.lang === "ar" && page.kind !== "press" && !["ai", "index"].includes(page.slug);
   return done(standardMain({
-    page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: IL.answerHtml(lead.text, inline, plainLen), tocItems: toc, words, readText: IL.readTime(words, page.lang), cards, bodyHtml,
+    page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: IL.answerHtml(lead.text, inline, plainLen), tocItems: toc, words, readText: IL.readTime(words, page.lang), cards, bodyHtml, tocAfter: page.tocAfter,
     hubHtml: page.slug === "index" ? hubLight(pages, page, SECTIONS) : "",
     packagesHtml: showPackages ? packagesBand() : "", ctaHtml, relatedHtml,
   }), nav);
@@ -1123,6 +1130,7 @@ for (const p of pages) {
   if (JSON.stringify(core) !== JSON.stringify(GUIDE_CORE)) fail(`src/content/guideCore.js no longer matches the core guide pages — set it to:\n${JSON.stringify(core, null, 2)}`);
 }
 if (pages.some((p) => p.theme === "light")) LIGHT_ASSETS = await lightAssets(ROOT, DIST);
+if (pages.some(isToolsPage)) await toolsAssets(ROOT, DIST);
 
 const emailsMarked = { done: false };
 const llmsFull = [llmsHead(), `\n_Last updated: ${pages.reduce((m, p) => (p.dateModified > m ? p.dateModified : m), "")}_\n`];
@@ -1158,6 +1166,7 @@ ${list((p) => p.section === "learn")}
 
 ## Free English work-email templates (Arabic)
 ${list((p) => isEmail(p))}
+${toolsLlms(pages, SITE)}
 
 ## مجلة طلاقة — مقالات مطوّلة عن الإنجليزي في بيئة العمل
 ${JOURNAL_MANIFESTO} [فهرس المجلة](${SITE}/journal)

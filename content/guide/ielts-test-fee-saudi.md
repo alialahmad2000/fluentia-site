@@ -11,6 +11,7 @@ crumb: رسوم اختبار IELTS
 summary: رسوم اختبار IELTS في السعودية عند IDP وBritish Council، ورسوم إعادة مهارة واحدة وIELTS for UKVI، وتكلفة التحضير منفصلة عن الرسوم.
 datePublished: 2026-12-09
 dateModified: 2026-12-21
+tocAfter: 1
 related: ielts, ielts-academic-vs-general, ielts-for-nurses-health-saudi, ielts-private-training, english-course-prices-saudi, pricing, ielts-preparation-online-saudi
 cta: private
 howto: false
@@ -53,6 +54,8 @@ author: organization
 ## أين يُقدَّم اختبار IELTS في السعودية؟
 
 صفحة IDP تذكر مراكز في مدن منها الرياض وجدة والدمام ومكة والمدينة وتبوك. وصفحة British Council تذكر 17 موقعاً رسمياً لمراكز الاختبار في السعودية، والاختبار على الكمبيوتر في مراكزها بالرياض وجدة والدمام، وتقول إنها أوقفت IELTS for UKVI على الورق في السعودية. والنوع المطلوب (Academic أو General Training) تحدّده الجهة الطالبة، والفرق بينهما في [IELTS Academic أم General Training؟](/guide/ielts-academic-vs-general).
+
+وبعد الاختبار التجريبي، تقدر تحوّل عدد إجاباتك الصحيحة إلى Band تقريبي بـ[حاسبة درجة الآيلتس المجانية](/tools/ielts-band-calculator).
 
 ## كم تكلفة التحضير مقارنة برسوم اختبار الايلتس؟
 

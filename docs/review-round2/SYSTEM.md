@@ -223,6 +223,9 @@ middle of a page renumbers the ones after it.** Put new sections at the end when
   line under its H2 in the contents list. With cards the page becomes a **hub**: smaller H1, then the cards, then the answer.
   Names of 1 to 3 words: three columns on a phone. Front matter `topics:` is the line above the cards. On phones the cards
   replace the contents list. The live example is `/guide/english-for-job-interviews` (21 cards).
+- Front matter `tocAfter: N` (a number, pages that get the contents list): the contents box sits after the first N sections instead of above
+  the text, so a table or a tool in section 1 is not pushed down by it. The text is two `.il-prose` blocks around the box (both `data-il-read`,
+  the progress line runs across both); desktop keeps the box in the right rail. Pages without it are unchanged. Used on `/tools/*` and `/guide/ielts-test-fee-saudi`.
 - `:::brief`: one or two sentences directly under the heading. **Written by a person who has read the section. It only says
   again what the section says: no new fact, number or promise.** Skip it when the section already opens with `:::summary` or
   `:::key`, and in المصادر and the FAQ.

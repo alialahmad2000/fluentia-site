@@ -9,7 +9,7 @@ h1: متطلبات IELTS في الجامعات السعودية: كم درجة �
 crumb: IELTS في الجامعات السعودية
 summary: أمثلة من صفحات جامعة الملك سعود وأم القرى والملك خالد لدرجات IELTS في الماجستير والدكتوراه، وجدول المعادلة مع STEP وTOEFL.
 datePublished: 2026-12-09
-dateModified: 2026-12-18
+dateModified: 2026-12-21
 related: ielts, step, ielts-academic-vs-general, scholarship-english-requirements, ielts-private-training, cefr-levels
 cta: private
 howto: false
@@ -56,6 +56,8 @@ author: organization
 | 60 | 4 | 45 | 450 |
 
 هذا جدول جامعة الملك سعود، وجهات أخرى قد تستخدم معادلة مختلفة، فالمرجع جدول الجهة التي يُقدَّم لها.
+
+وإذا كنت تقارن درجة ستيب بدرجة آيلتس، فجداول عدة جامعات سعودية في صفحة واحدة مع حاسبة: [تحويل ستيب إلى آيلتس حسب الجامعة](/tools/step-to-ielts).
 
 ## شروط تتكرر في صفحات الجامعات
 

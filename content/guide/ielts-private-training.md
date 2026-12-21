@@ -12,7 +12,7 @@ h1: دورة IELTS خصوصي أونلاين مع مدرب سعودي: السع�
 crumb: IELTS خصوصي أونلاين
 summary: التحضير لـ IELTS داخل برنامجي التدريب الفردي فقط في طلاقة: السعر، وما يشمله، ولمن يناسب، وما لا نقدّمه.
 datePublished: 2026-12-08
-dateModified: 2026-12-18
+dateModified: 2026-12-21
 related: ielts, ielts-test-fee-saudi, ielts-requirements-saudi-universities, ielts-academic-vs-general, scholarship-english-requirements, private-training, cefr-levels, step, private-english-teacher-online, english-course-prices-saudi, ielts-preparation-online-saudi
 cta: private
 howto: false
@@ -51,6 +51,8 @@ lang: ar
 | وظيفة أو ترقية | درجة تحددها الشركة أو الجهة | غالباً تحتاج المحادثة والكتابة أولاً |
 
 والوقت يعتمد على الفجوة: من يفصله نصف درجة قد يكفيه 4 أسابيع مركّزة، ومن يفصله أكثر من ذلك يحتاج 8 أسابيع أو أطول. ولا نعد بمدة ثابتة لأن النتيجة تتبع التزامك. تفاصيل الجامعات في [متطلبات IELTS للجامعات السعودية](/guide/ielts-requirements-saudi-universities)، وللابتعاث في [متطلبات الإنجليزي للابتعاث](/guide/scholarship-english-requirements).
+
+وإذا عندك درجات ثلاث مهارات وتبغى تعرف كم تحتاج في الرابعة لتصل إلى درجتك المطلوبة، فهذا تحسبه [حاسبة درجة الآيلتس المجانية](/tools/ielts-band-calculator).
 
 ## كيف تُدرَّب المهارات الأربع؟
 

@@ -133,7 +133,7 @@ export function footerHtml({ lang = "ar" } = {}) {
     <div class="il-foot-row">
       <div class="il-foot-more" lang="ar" dir="rtl">
         <nav aria-labelledby="il-f-guide"><p class="il-foot-h" id="il-f-guide"><a href="/guide/">دليل طلاقة</a></p><ul class="il-foot-inline">${guide}<li><a href="/business">للشركات</a></li><li><a href="/en/about" lang="en" dir="ltr">English</a></li></ul></nav>
-        <nav aria-labelledby="il-f-tools"><p class="il-foot-h" id="il-f-tools">أدوات مجانية</p><ul class="il-foot-inline"><li><a href="/level-test">اختبار تحديد المستوى</a></li><li><a href="/verbs">الأفعال الشاذة</a></li><li><a href="/work-english">الإنجليزي للعمل</a></li></ul></nav>
+        <nav aria-labelledby="il-f-tools"><p class="il-foot-h" id="il-f-tools"><a href="/tools">أدوات مجانية</a></p><ul class="il-foot-inline"><li><a href="/level-test">اختبار تحديد المستوى</a></li><li><a href="/verbs">الأفعال الشاذة</a></li><li><a href="/work-english">الإنجليزي للعمل</a></li></ul></nav>
       </div>
       <p class="il-foot-note">${esc(en ? DISAMBIGUATION_EN : DISAMBIGUATION_AR)}</p>
     </div>
