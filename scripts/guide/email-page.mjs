@@ -51,6 +51,8 @@ export const emailPageCss = `<style>
 @media (min-width:1280px){
 .il-doc.ew-doc{grid-template-columns:minmax(0,880px) 260px}
 .ew-doc .il-prose>:not(.ew):not(.ew-cards),.ew-doc .il-guide-sum,.ew-doc>.il-guide-sum~.il-guide-sum{max-width:var(--il-read)}
+.il.il .ew-doc .il-prose>:is(.ew,.ew-cards)+.il-next{max-width:none}
+.il.il .ew-doc .il-prose>h2:is(:has(+.ew),:has(+.ew-cards),:has(+p+.ew-cards)){max-width:none}
 }
 .ew{margin-top:20px}
 .ew-tabs{display:grid;gap:8px;margin-bottom:16px}
@@ -82,6 +84,7 @@ export const emailPageCss = `<style>
 .il-prose .ew-f .ew-hint{margin-top:4px;font-size:13px;line-height:1.6;color:var(--il-ink-2)}
 .il-prose .ew-panel .ew-ctx{margin-top:6px;font-size:13.5px;line-height:1.7;color:var(--il-ink-2);text-align:left;overflow-wrap:anywhere}
 .ew-ctx .ew-ph{padding:0 3px}
+.ew-ctx .ew-ph.is-empty{white-space:nowrap}
 .ew-panel-end{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .ew-mini{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 18px;border:1px solid var(--il-line-2);border-radius:var(--il-pill);background:var(--il-surface);color:var(--il-ink);font:inherit;font-size:14.5px;font-weight:600;text-decoration:none;cursor:pointer}
 .il-prose .ew-panel .ew-said{flex-basis:100%;font-size:13.5px;line-height:1.6;color:var(--il-ink-2);min-height:1.6em}
@@ -107,6 +110,11 @@ export const emailPageCss = `<style>
 .il-prose .ew-act .em-ok{flex-basis:100%;margin:0;font-size:14px;line-height:1.7}
 .ew-act .em-ok:empty{display:none}
 @media (min-width:700px){.ew-act .em-copy,.ew-act .ew-mini{flex:0 0 auto;padding-inline:22px}}
+/* the translation is a disclosure: say so, the flex summary drops the native marker */
+.il .ew .em-ar>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+.ew .em-ar>summary::-webkit-details-marker{display:none}
+.ew .em-ar>summary::after{content:"إظهار";flex:none;padding:2px 14px;border:1px solid var(--il-line-2);border-radius:var(--il-pill);background:var(--il-surface);color:var(--il-ink);font-size:13.5px;font-weight:600;line-height:1.8}
+.ew .em-ar[open]>summary::after{content:"إخفاء"}
 /* phrases and mistakes: the same table, drawn as cards */
 .il-prose .ew-cards .il-table{border:0;background:none;overflow:visible;border-radius:0}
 .il-prose .ew-cards table{display:block;width:100%;min-width:0;border:0;background:none;font-size:16px}
@@ -120,7 +128,8 @@ export const emailPageCss = `<style>
 .il-prose .ew-cards--phr td:last-child{align-self:flex-start;margin-top:auto;padding:2px 12px;border-radius:var(--il-pill);background:var(--il-sunken);font-size:13.5px}
 .il-prose .ew-cards--fix tbody th::before{content:"✕ الخطأ";display:block;margin-bottom:2px;font-size:13px;font-weight:700;color:#A32020;direction:rtl;text-align:right}
 .il-prose .ew-cards--fix tbody th,.il-prose .ew-cards--fix td:nth-child(2){direction:ltr;text-align:left}
-.il-prose .ew-cards--fix td:nth-child(2){margin-top:6px;font-weight:600}
+.il-prose .ew-cards--fix tbody tr>th{font-weight:600;color:var(--il-ink-2)}
+.il-prose .ew-cards--fix tbody tr>td:nth-child(2){margin-top:6px;font-weight:700;color:var(--il-ink)}
 .il-prose .ew-cards--fix td:nth-child(2)::before{content:"✓ الصواب";display:block;margin-bottom:2px;font-size:13px;font-weight:700;color:var(--il-ok);direction:rtl;text-align:right}
 .il-prose .ew-cards--fix tbody tr td:last-child{margin-top:6px;padding-top:8px;border-top:1px solid var(--il-line)!important;font-size:14.5px;color:var(--il-ink-2)}
 @media print{.ew.is-on .ew-main>.em:not(.is-cur){display:block}.ew-panel,.ew-tabs,.ew-act{display:none}}
