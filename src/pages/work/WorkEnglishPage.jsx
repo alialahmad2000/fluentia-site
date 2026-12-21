@@ -8,6 +8,7 @@ import { workPageSeo, SITE } from "../../content/seo";
 import { useTrialHref } from "../../lib/trialLink";
 import { track } from "../../lib/track";
 import { LightPage, Section, Button, Crumbs, Faq, InPageNav, NextSection, HashLink, SectionsLink, readTime } from "../../inner-light";
+import PdfDownload from "./PdfDownload";
 import "./work.css";
 
 /* ============================================================================
@@ -16,8 +17,8 @@ import "./work.css";
  * Built for the searches that actually happen: «مصطلحات <مجال> بالانجليزي»
  * + "pdf" / "مترجمة" / "مع النطق". So: terms grouped by real work situation with
  * Arabic and an example, a pronunciation button (device speech — optional, only
- * rendered where the browser has it), a print stylesheet that turns the page into
- * the PDF people look for, then phrases, mistakes, a dialogue, an FAQ, and the
+ * rendered where the browser has it), a ready-made PDF of the same content
+ * (PdfDownload; the print stylesheet covers ⌘P), then phrases, mistakes, a dialogue, an FAQ, and the
  * door into «درسك الأول» for this field.
  *
  * Content is data (src/content/work-english/<slug>.js). No 2nd-person gendered
@@ -158,12 +159,7 @@ export default function WorkEnglishPage() {
               <span className="we-stat"><b>{page.mistakes.length}</b><span>أخطاء شائعة</span></span>
             </div>
             <div className="we-actions">
-              <Button
-                variant="secondary"
-                onClick={() => { track("work_glossary_print", { field: page.slug }); window.print(); }}
-              >
-                طباعة القائمة أو حفظها PDF
-              </Button>
+              <PdfDownload slug={page.slug} />
               <Button
                 href={trialHref}
                 cta={`work_${page.slug}_top`}

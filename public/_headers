@@ -150,3 +150,28 @@
 # 2026-12-10 direct checkout: payer-specific pages, never indexed (the shell also says noindex).
 /checkout/*
   X-Robots-Tag: noindex, nofollow
+
+# Work-English PDFs (scripts/work-pdf/build.mjs): each one names its web page as canonical, so search engines rank the
+# page, not a second copy of it. No Content-Disposition: inside an app's browser the file must still open.
+/work-english/pdf/fluentia-medical-terms.pdf
+  Link: <https://fluentia.academy/work-english/medical>; rel="canonical"
+/work-english/pdf/fluentia-nursing-terms.pdf
+  Link: <https://fluentia.academy/work-english/nursing>; rel="canonical"
+/work-english/pdf/fluentia-pharmacy-terms.pdf
+  Link: <https://fluentia.academy/work-english/pharmacy>; rel="canonical"
+/work-english/pdf/fluentia-medical-lab-terms.pdf
+  Link: <https://fluentia.academy/work-english/medical-lab>; rel="canonical"
+/work-english/pdf/fluentia-accounting-terms.pdf
+  Link: <https://fluentia.academy/work-english/accounting>; rel="canonical"
+/work-english/pdf/fluentia-banking-terms.pdf
+  Link: <https://fluentia.academy/work-english/banking>; rel="canonical"
+/work-english/pdf/fluentia-engineering-terms.pdf
+  Link: <https://fluentia.academy/work-english/engineering>; rel="canonical"
+/work-english/pdf/fluentia-it-terms.pdf
+  Link: <https://fluentia.academy/work-english/it>; rel="canonical"
+/work-english/pdf/fluentia-marketing-terms.pdf
+  Link: <https://fluentia.academy/work-english/marketing>; rel="canonical"
+/work-english/pdf/fluentia-hr-terms.pdf
+  Link: <https://fluentia.academy/work-english/hr>; rel="canonical"
+/work-english/pdf/fluentia-legal-terms.pdf
+  Link: <https://fluentia.academy/work-english/legal>; rel="canonical"

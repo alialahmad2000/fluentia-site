@@ -1,0 +1,7 @@
+/* PdfDownload: the button and the line under it. No page scope, so it can sit anywhere. */
+.pdf-dl { flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.il .pdf-dl .il-btn { width: 100%; flex: none; }
+.il .pdf-dl-note { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 6px; font-size: 14px; line-height: 1.7; color: var(--il-ink-2); text-align: center; }
+.il .pdf-dl-note a, .il .pdf-dl-note button { display: inline-flex; align-items: center; min-height: 44px; font: inherit; font-weight: 600; color: var(--il-ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--il-line-2); }
+.il .pdf-dl-copied { overflow-wrap: anywhere; }
+@media print { .pdf-dl { display: none; } }

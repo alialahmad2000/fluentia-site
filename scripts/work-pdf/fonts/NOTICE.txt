@@ -1,0 +1,2 @@
+Modified copies (see ../fonts.py) of Readex Pro and Kufam from public/fonts, both under the SIL Open Font License 1.1
+(https://openfontlicense.org). Used only to build the work-English PDFs.

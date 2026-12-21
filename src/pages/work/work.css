@@ -18,8 +18,8 @@
 .we .we-stat { display: flex; flex-direction: column; gap: 4px; padding: 16px 14px; background: var(--il-surface); border: 1px solid var(--il-line); border-radius: var(--il-r); min-width: 0; }
 .we .we-stat b { font-size: clamp(28px, 3.4vw, 40px); line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--il-ink); }
 .we .we-stat span { font-size: 14px; line-height: 1.5; color: var(--il-ink-2); }
-.we .we-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.we .we-actions .il-btn { flex: 1 1 220px; }
+.we .we-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; }
+.we .we-actions > .il-btn { flex: 1 1 220px; }
 
 /* ---- TOC chips ---- */
 .we .we-meta { margin-top: 10px; }
@@ -118,15 +118,23 @@
 .we .we-faq-wrap { max-width: var(--il-read); }
 .we .we-foot { padding-block: 32px 8px; color: var(--il-ink-3); font-size: 14px; }
 
-/* print = the "pdf" people search for */
+/* print (⌘P). The designed copy is the ready-made PDF (PdfDownload); this keeps a print of the page itself clean. */
 @media print {
-  .we .il-header, .we .il-footer, .we .il-crumbs, .we-actions, .il-toc-host, .we-cta, .we-related, .we-say, .we-noprint { display: none !important; }
-  html.il-html, html.il-html body, .we { background: #fff !important; color: #111 !important; }
+  @page { margin: 13mm 12mm; }
+  .we .il-header, .we .il-footer, .we .il-crumbs, .we .il-backrow, .we-actions, .il-toc-host, .we-cta, .we-related, .we-say, .we-noprint { display: none !important; }
+  html.il-html, html.il-html body, .we { background: #fff !important; color: #111 !important; font-size: 11pt; }
   .we .il-main { padding-top: 0 !important; }
   .we * { color: #111 !important; background: transparent !important; border-color: #ccc !important; }
+  /* answers are inside closed <details> */
+  .we .il-faq-item::details-content { content-visibility: visible; display: block; block-size: auto; }
   .we .il-faq-item .il-faq-a { display: block !important; }
-  .we-term, .we-phrase, .we-mistake, .we-line { break-inside: avoid; }
-  .we-sec { padding-top: 18px; }
+  .we-term, .we-phrase, .we-mistake, .we-line, .we .il-faq-item { break-inside: avoid; }
+  /* a heading stays with what follows it */
+  .we .we-h2 { break-after: avoid; break-inside: avoid; font-size: 16pt; margin-bottom: 8px; }
+  .we .we-terms { border: 0; border-radius: 0; overflow: visible; }
+  .we .we-sec { padding-top: 16px; }
+  .we .we-term { padding: 7px 4px; }
+  .we .we-phrase, .we .we-mistake { padding: 8px 10px; }
 }
 
 .we .il-backrow { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 20px 0; }

@@ -1,0 +1,46 @@
+{
+  "accounting": {
+    "source": "63471bcc592949ac",
+    "bytes": 152188
+  },
+  "banking": {
+    "source": "65baa9a08e03595d",
+    "bytes": 134564
+  },
+  "engineering": {
+    "source": "72f9b2ed641daf0b",
+    "bytes": 154091
+  },
+  "hr": {
+    "source": "4bb6fc00f890b343",
+    "bytes": 141202
+  },
+  "it": {
+    "source": "e09e76b12cc7c4ae",
+    "bytes": 148199
+  },
+  "legal": {
+    "source": "0c3d70e6d0833ba4",
+    "bytes": 146975
+  },
+  "marketing": {
+    "source": "fda6bb84326600a9",
+    "bytes": 147191
+  },
+  "medical": {
+    "source": "8ab95e4190d907d0",
+    "bytes": 133640
+  },
+  "medical-lab": {
+    "source": "a46078ba5b2ce128",
+    "bytes": 143191
+  },
+  "nursing": {
+    "source": "d3e1cfb2d453b25d",
+    "bytes": 137996
+  },
+  "pharmacy": {
+    "source": "f9afafe0d6cc7fb9",
+    "bytes": 133333
+  }
+}
