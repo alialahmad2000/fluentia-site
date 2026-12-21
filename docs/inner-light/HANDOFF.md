@@ -123,3 +123,4 @@ Live `/adults` at 1440 (scroll 0 and 700):
 - QA: parity `--expect-light` /private 0 FAIL 0 WARN (preview + production); `/`, /prices, /business, /guide/faq, /meeting 0 FAIL; shots 390/1440 no gradient/glow/blur/overflow; checkout URLs (`/checkout/{private,intensive}?src=private|private_compare`) render the right package on production. Three visual rounds (dev, preview ×2): mobile buy buttons/labels/chips, start-card buttons on one line, practice-day marker, specimen leading.
 - Gotcha: the homepage hero is an A/B test (`flu_hero_variant`, `?h=a|b`): pin `?h=a` before any `/` pixel compare, and use reduced motion (the reveal timing makes plain full-page shots differ run to run).
 
+- (P5 review) `/private` at 390, scroll 0: the H1 starts right under the sticky header with no breathing room (the eyebrow is not visible at the top). Same issue as `/business`. P10: fix the mobile hero top spacing across all bespoke heroes in one place.
