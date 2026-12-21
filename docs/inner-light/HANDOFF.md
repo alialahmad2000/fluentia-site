@@ -41,7 +41,7 @@ Started 2026-12-20. An orchestrator runs ONE fresh subagent per phase, in order.
 | P3 | `/business` bespoke (3a) | sonnet | DONE (see P3 log) |
 | P4 | `/prices` bespoke (3f) | sonnet | DONE (see P4 log) |
 | P5 | `/private` premium (3d) | sonnet | DONE |
-| P6 | `/about` (3c) + `/stories` (3b) | sonnet | TODO |
+| P6 | `/about` (3c) + `/stories` (3b) | sonnet | DONE |
 | P7 | `/level-test` (3e), visual layer only, one full live run | sonnet | TODO |
 | P8 | Sweep A: `/work-english*`, `/articles*`, `/journal*`, `/verbs`, `/meeting`, `/executive`, `/partners*`, `/waves` | sonnet | TODO |
 | P9 | Sweep B: `/careers` (ar/en + pledge/invite), legal pages, 404, `/elite`, `/i/:code`, `/m/:token`, booking pages, static pages in `public/` such as support, `/checkout/*` + welcome (visual layer only; payment logic untouched), plus anything else ROUTES.md marks dark | opus | TODO |
@@ -124,3 +124,10 @@ Live `/adults` at 1440 (scroll 0 and 700):
 - Gotcha: the homepage hero is an A/B test (`flu_hero_variant`, `?h=a|b`): pin `?h=a` before any `/` pixel compare, and use reduced motion (the reveal timing makes plain full-page shots differ run to run).
 
 - (P5 review) `/private` at 390, scroll 0: the H1 starts right under the sticky header with no breathing room (the eyebrow is not visible at the top). Same issue as `/business`. P10: fix the mobile hero top spacing across all bespoke heroes in one place.
+
+### P6 log: /about + /stories (DONE)
+- Commits on main: e4a34b9, f00b436, b181120. Files: `src/pages/AboutPage.jsx` + `AboutPage.css`, `src/pages/stories/StoriesPage.jsx` + `stories-page.css`, `src/App.jsx` (light Suspense fallback), `src/inner-light/routes.js`.
+- /about: H1 text unchanged, Latin run isolated with `<Lat>`; 7-fact designed grid (sources: the page's own wording); identity table, timeline, pillars, English version kept as `<details>`, last-updated line kept. Mentor wording: nothing says «مدربين» for mentors; nothing to report. No FAQ on either page, FAQ build gate untouched.
+- /stories: featured poster card opens the existing `StoriesProvider` viewer (tap = sound, `?s=malak` = muted deep link). No file in `src/components/stories/*` changed, so `/` and /private are untouched by construction. The viewer is portalled outside `.il`, so it is flattened only on /stories through `html.sp-html` (toggled in a useEffect, removed on unmount) in `stories-page.css`.
+- QA: parity `--expect-light` /about, /stories, /private, /prices 0 FAIL on preview and production; `/` clean. Video: Chromium + WebKit (production) tap plays unmuted with playsinline; Chromium deep link plays muted; headless WebKit deep link stays paused (autoplay policy of headless; viewer code is unchanged from before).
+- Notes for P10: the new heroes carry crumbs so 390 spacing is OK; /about 390 is long (identity table stacks), fine. The tiny clipped-chip bug fixed with `<bdi>` for the duration chip.
