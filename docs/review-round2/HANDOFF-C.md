@@ -1,0 +1,87 @@
+# Round 2 · Session C (content pages + free tools): HANDOFF
+
+**Spec (source of truth, read in full first):** `docs/review-round2/C-SPEC.md` (copy of `~/Downloads/fluentia-r2-C-content-tools.md`).
+Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order. Each phase updates this file.
+
+## Where to work
+- Private worktree `~/projects/fluentia-site-C`, branch `round2-C` (cut from origin/main 39af361). `node_modules` is a private copy, `.env.local` is there (never commit it). Never work in `~/projects/fluentia-site` (shared).
+- **Sessions B (sales pages) and D (LMS, level names) push to the same `main` at the same time.** `git fetch origin && git rebase origin/main` right before every push. On a conflict keep BOTH sides' work.
+- Session A's shared files are off-limits for rewrites: `src/inner-light/*`, `scripts/guide/packages-html.mjs`, `scripts/guide/light-*.mjs`. A truly needed new shared component goes in a NEW file. In `scripts/build-guide.mjs` and other shared build files make only small, local hooks, because B edits near there too.
+
+## Read before touching code
+`CLAUDE.md`, `README.md` (routing), **`docs/review-round2/SYSTEM.md` (all of it)**, the "Rules for every phase" of `docs/review-round2/HANDOFF-A.md`, `docs/review-round2/A-REPORT.md` section 8, and `docs/inner-light/HANDOFF.md` (how to preview static pages and React pages without a build).
+
+## Rules for every phase
+- **Never run `vite build` / `npm run build` locally.** The Vite DEV server and single node scripts are fine. The build on Cloudflare is the real check: it runs `check-*.mjs` gates, and a new route FAILS the build until it is classified in `scripts/cloudflare-routing.mjs`.
+- **Ship path:** commit → `git push origin round2-C` → wait for the preview deployment with YOUR sha (`npx wrangler pages deployment list --project-name fluentia-site`; alias `https://round2-c.fluentia-site.pages.dev`; this Mac reaches pages.dev only through `tools/inner-light/pages-dev-route.mjs` or `curl --connect-to ::104.21.32.1:443`) → test and screenshot there → fetch + rebase → `git push origin HEAD:main` (fast-forward, NEVER force; if a rebased branch must be re-pushed use `--force-with-lease` on `round2-C` only) → confirm production serves the new CONTENT and `#root` renders. HTTP 200 proves nothing.
+- **Never `git add -A` / `.` / `-u`**: this overrides the spec; the repo's CLAUDE.md forbids it. Stage precise paths. Message `Round 2 C: <what> (<IDs>)`, ending with any attribution line your own instructions give.
+- **Don't delete content.** URLs, titles, meta, canonicals, JSON-LD, H1/H2/H3 text, FAQ wording, body text, internal links, `?src=`, checkout URLs, pixels, sitemap and llms.txt all stay. Existing anchors (`#sN`, `#tN`, `#g-N`, `#phrases`, …) keep working. Text that sits behind a tab, accordion or filter must still be in the served HTML and readable with JS off.
+- Flat solid colours only: no gradients, glows, blurs, blobs or gradient buttons. No generic "AI" look (no eyebrow over everything, no icon-in-a-tinted-square grids, no decorative numbers). References: Stripe, Linear, Apple, Notion for teams, GOV.UK.
+- Copy: no accreditation, guarantees, free trial class, volume discounts, refund wording, start dates, payment fees, Telegram, WhatsApp links, «VIP»; never 208/260/312. Always «د. علي», never «علي» alone. «مرشدين أكاديميين» for practice sessions. Brand in Arabic = طلاقة. Natural Saudi Arabic, gender-neutral where the reader's gender is unknown, Western numerals. Packages at most once per page, only through the shared component.
+- RTL: logical properties (inline-start is the RIGHT); isolate Latin runs with `<bdi>`/`dir`. iPhone Safari first: 390 px, 44 px targets, inputs ≥ 16 px (no zoom), safe areas, no regex lookbehind, `prefers-reduced-motion`. No horizontal scroll. Contrast ≥ 4.5:1. Overlays use `src/lib/scrollLock.js`.
+- **Many visitors arrive inside the TikTok / Instagram in-app browser**, where `window.print()`, blob downloads and sometimes the clipboard silently do nothing. A feature must never fail silently: use a real same-origin file URL where possible, detect failure, and offer the visible next step.
+- localStorage always in try/catch. User-typed values go to the page through `textContent`/`value`, never `innerHTML`, and are never sent to analytics or to any server.
+- **SEE your work:** screenshot 1440 and 390, open the PNGs, criticise honestly, fix, at least 2 rounds. Test in Chromium AND WebKit. QA browsers must BLOCK analytics hosts (`BLOCK` in `tools/inner-light/lib.mjs`). Never submit real leads, forms or payments. Screenshots stay out of git: `~/worktrees/_r2-c-shots/`.
+- SEO check of every touched URL before shipping: `tools/inner-light/parity.mjs` against a production baseline (P1 takes a fresh one into `docs/review-round2/baseline-c/`, before any change). Intended differences are listed in this file, with the reason.
+- One heavy process at a time; kill your dev servers and browsers when done. Complex shell goes into a script file. Don't launch subagents that build.
+- At the end update this file: phase DONE, what was done, files, commits, blockers, decisions, what later phases need. Commit and push that too.
+
+## Decisions already made
+- **N11 (tracking) is referenced by the spec but not defined in it, nor in the A or B specs.** We take it as "GA4 + TikTok custom events through the site's existing helpers": `track()` / `trackClick()` in `src/lib/track.js` for React pages, `window.flTrack` (`scripts/guide/track-inline.mjs`) for static pages. snake_case names. Keep every existing event (`email_template_copy`, `work_glossary_print`, `trial_click`, …) firing. List every new event in the table "Events" below. If main gains an N11 convention from B or D, follow it.
+- Spec wording wins for button labels and headings it gives in «».
+
+## Phases
+| # | Phase | Status |
+|---|---|---|
+| P1 | **N9a:** baseline, then the email tool on the 16 template pages | TODO |
+| P2 | **N9b:** `/emails` index (hero, search + filters) and a full N9 check in both engines | TODO |
+| P3 | **N12a:** 11 pre-built branded PDFs, reliable download, print stylesheet | TODO |
+| P4 | **N12b-pages:** field pages: hero, sticky section bar, term search + category chips | TODO |
+| P5 | **N12b + N12c:** `/work-english` index: sectors, hero, order | TODO |
+| P6 | **N15-interview** + kit check on every other long guide / article | TODO |
+| P7 | **N14a:** `/tools/cv` builder: form, helpers, templates, live preview, storage | TODO |
+| P8 | **N14b:** CV PDF + text output, funnel, SEO, links from `/tools` and the CV article, tracking | TODO |
+| P9 | **QA on production** (spec "QA") + fixes + `C-REPORT.md` | TODO |
+
+### P1 detail (N9, template pages)
+- Files: `scripts/guide/emails.mjs` (cards, CSS, inline script), `content/emails/*.md` (16 pages, 4 to 5 templates each; 370 distinct placeholders across EN and AR). `/guide/self-introduction-interview` reuses `.em-card` and the copy script: it must keep working unchanged.
+- One template open at a time, chosen from a switcher of situations. All templates stay in the served HTML; with JS off every template shows. `#tN` links open the right template.
+- **Fill panel: "same thing, one field".** `[Your name]`/`[your name]`, `[date]`, `[Manager's name]` and so on are typed once and reused in every template and page. Watch for the traps: `[Name]` (recipient) is not `[Your name]`; `[date]` can mean different dates inside one email; `[a / b / c]` is a choice (offer a select plus free text); some brackets are whole sentences to write. Show the fields of the open template first, not 30 inputs at once. Arabic labels, English input. The Arabic translation has its own bracket names: map a value into it only where that is certain, otherwise leave the Arabic placeholder.
+- Unfilled placeholders are highlighted in the preview (not by colour alone). Copy with placeholders still empty works, but says how many are left. A «مسح بياناتي» control clears stored values.
+- Buttons: «نسخ الإيميل», «نسخ الموضوع», «فتح في البريد» (mailto, `encodeURIComponent`, CRLF line breaks; check long bodies), each with visible confirmation.
+- «عبارات مفيدة» and «أخطاء شائعة» → compact cards or accordions. Section nav (N15 kit): النماذج · العبارات · الأخطاء · ملاحظات العمل السعودي · أسئلة شائعة (only the ones the page has).
+- Hero per N13 with «انتقل للنماذج الجاهزة».
+### P2 detail
+- Index: hero per N13, searchable grid with filter chips by situation, no hidden cards without JS, a useful empty state, counts. Search should tolerate Arabic spelling variants (أ/ا, ة/ه, ى/ي, إيميل/ايميل). Filter state in the URL hash or query only if it creates no indexable duplicates.
+### P3 detail
+- Extend the pattern of `brochures/build.mjs` (Playwright from another checkout, fonts embedded, vector logo). A script such as `scripts/work-pdf/build.mjs` reads `src/content/work-english/*.js`, so PDFs can be rebuilt when content changes. Output `public/work-english/pdf/fluentia-<field>-terms.pdf` or similar (spec example `fluentia-medical-terms.pdf`); check it does not collide with the `/work-english/*` routing and is served as `application/pdf`.
+- Correct Arabic shaping and RTL, **selectable text that extracts in the right order** (check with `pdftotext`), sensible page breaks, header/footer with the site address, small files. LOOK at rendered pages of all 11.
+- Button: real `<a href download>` with «جاري التحميل» / «تم» feedback that is true, not a timer guess, and a visible fallback link. The existing label «طباعة القائمة أو حفظها PDF» and the FAQ answers that mention printing must stay true. Print stylesheet reviewed too (print to PDF in Chromium, look at it).
+- Keep `work_glossary_print` for print; add a download event.
+### P4 detail
+- `src/pages/work/WorkEnglishPage.jsx`, `work.css`. Hero per N13. Bar: المصطلحات · الجمل الجاهزة · الأخطاء الشائعة · نموذج وحدة · أسئلة. The page's groups are already real work situations: use them as the filter chips, with short labels per field. Search matches English and Arabic (with spelling tolerance). `#g-N` anchors keep working even when a filter is active. The dialogue section stays.
+### P5 detail
+- `src/pages/work/WorkEnglishHub.jsx`. Every card visible, no dropdowns. Sectors: القطاع الصحي (medical, nursing, pharmacy, medical-lab); المال والأعمال (accounting, banking, …); الهندسة والتقنية (engineering, it); place marketing, hr and legal in the sectors where a Saudi professional would look for them. All sector chips visible in the first screen at 390 too.
+- Order: hero → sectors + cards → how to use the lists → sample unit → FAQ → CTA; the two guide-link lists stay (place them sensibly). The secondary «اطبع قائمة PDF» must lead to something that works (e.g. the 11 PDFs from P3).
+### P6 detail
+- `content/guide/english-for-job-interviews.md` was already tuned by A (topic cards, hero, phone bar). Verify each N15-interview bullet on production at 390 and 1440 in both engines and fix what is not truly good: the H1 must not be cut under the header.
+- Then check every other long guide and `/articles/*` page: the kit renders, anchors land right, nothing overflows, no broken component. Fix page-specific problems, and hand-tune the worst walls of text using SYSTEM.md (bold, lists, tables, «باختصار» written by hand, restating only what the section says). B owns the sales guides: check B's spec `~/Downloads/fluentia-r2-B-sales-pages.md` and skip the pages it lists.
+### P7 / P8 detail
+- Follow how `/tools/*` works today: `content/guide/tools-*.md`, `scripts/guide/tools-slots.mjs`, `src/score-tools/client.js`, routing in `scripts/cloudflare-routing.mjs`, `scripts/build-sitemaps.mjs`, llms files.
+- Steps in the spec's order. Arabic labels and hints, English output. Verb bank and phrases come from the CV article (`سيرة-ذاتية-بالانجليزي` in `src/content/articles.js` / `articleUpgrades.js`) plus carefully correct English additions; summary starters for all 11 work-english fields. A visitor can add several jobs, reorder and delete. Warn when Arabic letters are typed in an English field. Do not ask for photo, ID number, religion or marital status.
+- 2 to 3 flat templates; ATS = single column, no tables or graphics. Live preview on desktop; on phones a clear switch between form and preview.
+- PDF: made in the browser, loaded only when needed, embedded font, real selectable text in reading order (check with `pdftotext`), automatic page breaks, no dangling headings. Works in WebKit. In an in-app browser, where a blob download fails, offer sharing the file or a clear "open in Safari" step, and "copy as text" always works.
+- CTA after download is soft, never a gate. **Check that «التدريب الفردي يشمل تصحيح كتابي» is true against the package data (`src/content/packagesSection.js`) before printing it**; if it is not exactly true, say what is.
+- SEO: H1 on «سيرة ذاتية بالانجليزي» without cannibalising the article (tool intent vs article intent; keep the article's own title and H1), FAQ, WebApplication schema, sitemap, llms.txt, card on `/tools`, prominent link from the CV article(s).
+### P9 detail
+- Do the spec's QA list on PRODUCTION, end to end, as an independent check that doesn't trust the phase logs. Run parity over all sitemap URLs. Write `docs/review-round2/C-REPORT.md` in English: table N9, N12, N12b, N12c, N15-interview, N14 with status and live link, partial or blocked items with the reason, what was not verified (a real iPhone), and what needs Ali. Add a short Arabic summary at the end.
+
+## Events
+| Event | Where | Params | New? |
+|---|---|---|---|
+
+## Intended SEO differences
+| URL | What | Why |
+|---|---|---|
+
+## Phase log
