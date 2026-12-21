@@ -81,9 +81,10 @@
   font-size: 13px; font-weight: 600; color: var(--il-gold-ink); background: var(--il-sunken); border: 1px solid var(--il-line); border-radius: var(--il-pill);
 }
 .lt2-sun { display: block; width: 100%; height: auto; }
-.lt2-level { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 8px; min-height: 58px; }
+.lt2-level { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; min-height: 58px; }
 .lt2-level-name { font-family: var(--il-display); font-weight: var(--il-display-w); font-size: 26px; line-height: 1.3; color: var(--il-ink); }
-.lt2-level-code { font-family: var(--code); font-weight: 800; font-size: 56px; line-height: .9; color: var(--il-ink); direction: ltr; letter-spacing: .01em; }
+.lt2-level-code { font-family: var(--code); font-weight: 800; font-size: 56px; line-height: .9; color: var(--il-ink); direction: ltr; letter-spacing: .01em; white-space: nowrap; flex: none; }
+.lt2-level-name { min-width: 0; }
 .lt2-life { color: var(--il-ink-2); margin: 8px 0 0; font-size: 16px; line-height: 1.8; }
 .lt2-bars { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; padding-top: 18px; border-top: 1px solid var(--il-line); }
 .lt2-bars li { display: grid; grid-template-columns: 82px 1fr 5.4em; align-items: center; gap: 12px; font-size: 14.5px; color: var(--il-ink-2); }
@@ -103,7 +104,7 @@
 .lt2-how > div { background: var(--il-surface); border: 1px solid var(--il-line); border-radius: var(--lt-r); padding: 22px 22px 24px; }
 .lt2-how h3 { font-size: 18px; line-height: 1.5; margin: 0 0 6px; font-weight: 700; color: var(--il-ink); }
 .lt2-how p { margin: 0; color: var(--il-ink-2); font-size: 16px; }
-@media (min-width: 900px) { .lt2-how { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+@media (min-width: 900px) { .lt2-how { grid-template-columns: repeat(2, 1fr); gap: 18px; } }
 .lt2-levels { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; background: var(--il-surface); border: 1px solid var(--il-line); border-radius: var(--lt-r); overflow: hidden; }
 .lt2-levels li { display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: baseline; padding: 16px 22px; border-bottom: 1px solid var(--il-line); }
 .lt2-levels li:last-child { border-bottom: 0; }
@@ -119,7 +120,6 @@
 .lt2-faq p { margin: 0; padding: 0 22px 20px; color: var(--il-ink-2); }
 .lt2-final { text-align: center; padding-block: clamp(48px, 7vw, 88px); }
 .lt2-final .lt2-h2 { margin-bottom: 20px; }
-.lt2-section, .lt2-final { content-visibility: auto; contain-intrinsic-size: auto 800px; }
 
 /* ── Test shell: calm, one thing at a time ───────────────────────────────── */
 .lt2-testroot { display: flex; flex-direction: column; min-height: 100dvh; }
@@ -202,7 +202,7 @@
 .lt2-play:active { transform: scale(.95); }
 .lt2-play svg { width: 26px; height: 26px; }
 .lt2-play[disabled] { background: var(--il-sunken); color: var(--il-ink-3); cursor: not-allowed; }
-.lt2-player-meta { display: grid; gap: 2px; font-size: 15.5px; min-width: 0; }
+.lt2-player-meta { display: grid; gap: 2px; font-size: 15.5px; min-width: 0; flex: 1; }
 .lt2-player-meta b { font-weight: 700; color: var(--il-ink); }
 .lt2-player-meta span { color: var(--il-ink-2); font-size: 14px; }
 .lt2-wave { display: flex; gap: 3px; align-items: center; height: 26px; margin-inline-start: auto; }
