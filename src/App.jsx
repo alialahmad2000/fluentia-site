@@ -1337,7 +1337,7 @@ function AppRoutes(){
         : <Suspense fallback={JOIN_CLASSIC_FALLBACK}><JoinPage /></Suspense>} />
       {/* The TikTok campaign page as it was before the waiting list (2026-12-04), frozen. noindex. */}
       {/* «اللقاء المبدئي المدفوع» (lane P): transfer + receipt + email, then the time Ali sets. noindex, client-only. */}
-      <Route path="/join/meeting/:token" element={<Suspense fallback={APPLY_FALLBACK}><MeetingPayRoute /></Suspense>} />
+      <Route path="/join/meeting/:token" element={<Suspense fallback={LightFallback}><MeetingPayRoute /></Suspense>} />
       <Route path="/join-v1" element={<Suspense fallback={NEXT_FALLBACK}><NextLanding campaign seoPath="/join-v1" /></Suspense>} />
       <Route path="/join-classic" element={<Suspense fallback={JOIN_CLASSIC_FALLBACK}><JoinPage /></Suspense>} />
       <Route path="/careers" element={<Suspense fallback={LightFallback}><CareersPage /></Suspense>} />
@@ -1350,8 +1350,8 @@ function AppRoutes(){
       <Route path="/en/careers/invite/:token" element={<Suspense fallback={LightFallback}><CareersInvitePage lang="en" /></Suspense>} />
       {/* 2026-11-25 «لا حجز ذاتي»: confirm the ONE time Ali proposed (single-use token). noindex. */}
       {/* 2026-12-10 direct «احجز مقعدك»: one-screen card checkout + the post-payment registration. noindex, client-only. */}
-      <Route path="/checkout/welcome" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#060914'}} />}><WelcomePage /></Suspense>} />
-      <Route path="/checkout/:pkg" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#060914'}} />}><CheckoutPage /></Suspense>} />
+      <Route path="/checkout/welcome" element={<Suspense fallback={LightFallback}><WelcomePage /></Suspense>} />
+      <Route path="/checkout/:pkg" element={<Suspense fallback={LightFallback}><CheckoutPage /></Suspense>} />
       <Route path="/m/:token" element={<Suspense fallback={LightFallback}><MeetingConfirmPage /></Suspense>} />
       {/* Old booking-style URLs never show slots or a 404 — just the neutral note. */}
       <Route path="/book" element={<Suspense fallback={LightFallback}><RequestReceivedPage /></Suspense>} />
@@ -1372,7 +1372,7 @@ function AppRoutes(){
       <Route path="/appointment" element={<Suspense fallback={LightFallback}><RequestReceivedPage /></Suspense>} />
       {/* v1.4 P8 — a personal invite link (fluentia.academy/i/<code>). With the iPhone app installed iOS opens
           the app (public/.well-known/apple-app-site-association); everyone else lands here. noindex. */}
-      <Route path="/i/:code" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#0b1024'}} />}><InvitePage /></Suspense>} />
+      <Route path="/i/:code" element={<Suspense fallback={LightFallback}><InvitePage /></Suspense>} />
       <Route path="/private" element={<Suspense fallback={LightFallback}><PrivatePage /></Suspense>} />
       {/* 2026-12-10 top tiers: «الطلاقة الكاملة» + «برنامج النخبة» (prerendered, indexable, never advertised). */}
       <Route path="/elite" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#0d1f1a'}} />}><ElitePage /></Suspense>} />
@@ -1414,7 +1414,7 @@ function AppRoutes(){
       <Route path="/terms" element={<Suspense fallback={LightFallback}><TermsOfService /></Suspense>} />
       <Route path="/subscription-policy" element={<Suspense fallback={LightFallback}><SubscriptionPolicy /></Suspense>} />
       <Route path="/complaints" element={<Suspense fallback={LightFallback}><ComplaintsPolicy /></Suspense>} />
-      <Route path="/w" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#0a1225'}} />}><WhatsAppRedirect /></Suspense>} />
+      <Route path="/w" element={<Suspense fallback={LightFallback}><WhatsAppRedirect /></Suspense>} />
       <Route path="/v1" element={<Suspense fallback={VFallback}><V1Landing /></Suspense>} />
       {/* /v4 = same page, fresh path — /v1 was 308-redirected to / for months and
           browsers cache permanent redirects, so some visitors can't reach /v1 */}

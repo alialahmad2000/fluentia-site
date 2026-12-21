@@ -38,7 +38,7 @@ import { JOURNAL } from "../src/content/journal/index.js";
 import { WORK_PAGES } from "../src/content/workEnglish.js";
 import { assertRouterClassified, cloudflareRedirectsFile } from "./cloudflare-routing.mjs";
 import { expectedRewrites } from "./sync-vercel-rewrites.mjs";
-import { LIGHT_ROUTES, isLightRoute } from "../src/inner-light/routes.js";
+import { LIGHT_ROUTES, isLightRoute, isLightThemeOnly } from "../src/inner-light/routes.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -348,7 +348,7 @@ function chunkHead(html, path) {
  *  the entry is loaded at once, and the tap is replayed (once a placeholder href="#" has been filled in by hydration, waiting up to 10 s) so installWhatsAppClickTracking
  *  (src/lib/track.js) still sees it and no conversion event is lost. */
 // `/` plus the inner pages converted to the light system (src/inner-light/routes.js, docs/inner-light/COMPONENTS.md).
-const LIGHT_THEME_ROUTES = { has: (p) => p === "/" || isLightRoute(p) };
+const LIGHT_THEME_ROUTES = { has: (p) => p === "/" || isLightRoute(p) || isLightThemeOnly(p) };
 const LIGHT_INNER_ROUTES = { has: (p) => isLightRoute(p) };
 const LIGHT_THEME_COLOR = "#FAF8F4";
 const DEFER_MAIN_ROUTES = new Set(["/"]); // Phase 3: the light page became `/`. Guarantees below (Orchestrator decision).
@@ -430,6 +430,8 @@ for (const seo of targets) {
   if (LIGHT_THEME_ROUTES.has(seo.path)) page = page.replace(/<meta name="theme-color" content="[^"]*"\s*\/?>/, `<meta name="theme-color" content="${LIGHT_THEME_COLOR}" />`);
   // inner-light pages: the light ground from the very first byte (html.il-html paints #FAF8F4 before any CSS file
   // arrives), and the light stylesheet must be in the head (LightPage's data-route-chunk) or the page would paint unstyled.
+  // inner-light P9: light-painted pages that are not <LightPage> (/checkout/<pkg>): the light ground from the first byte too.
+  if (isLightThemeOnly(seo.path) && !LIGHT_INNER_ROUTES.has(seo.path)) page = page.replace("</head>", `    <style>html,body{background:${LIGHT_THEME_COLOR}}</style>\n  </head>`);
   if (LIGHT_INNER_ROUTES.has(seo.path)) {
     if (!/data-route-chunk="/.test(page) || !/\/assets\/inner-light-[^"]+\.css/.test(page)) throw new Error(`inner-light: ${seo.path} is in LIGHT_ROUTES but its page has no <LightPage chunk> / inner-light CSS in the head`);
     page = page

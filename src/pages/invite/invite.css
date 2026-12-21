@@ -111,3 +111,21 @@
 .inv-app { display: flex; flex-direction: column; gap: 14px; }
 .inv-foot { text-align: center; }
 .inv-foot a { color: var(--inv-muted); }
+
+/* inner-light P9 (2026-12-21): inside <LightPage> (site header + footer); the light system's tokens. Still flat. */
+.inv {
+  --inv-bg: #FAF8F4;
+  --inv-card: #FFFFFF;
+  --inv-line: #D4CEC2;
+  --inv-text: #0F1B2D;
+  --inv-muted: #4A5568;
+  --inv-azure: #0F1B2D;
+  --inv-azure-ink: #0F1B2D;
+  --inv-bad: #B91C1C;
+  min-height: 0;
+}
+.inv .inv-top { justify-content: flex-end; }
+.inv .inv-btn--primary { background: #F2B544; border-color: #F2B544; color: #0F1B2D; }
+@media (hover: hover) { .inv .inv-btn--primary:hover { background: #E9A933; border-color: #E9A933; } }
+.inv .inv-wrap { padding-block: clamp(16px, 4vw, 40px) clamp(40px, 6vw, 72px); }
+.inv .inv-btn { border-radius: 999px; border-color: #D4CEC2; }

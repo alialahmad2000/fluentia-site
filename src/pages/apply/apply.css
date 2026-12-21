@@ -343,3 +343,18 @@
 .pay-terms { margin: 10px 0 0; text-align: center; font-size: 12.5px; line-height: 1.7; color: var(--ja-muted); }
 .pay-terms a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .pay-terms a:focus-visible { outline: 2px solid var(--ja-sky); outline-offset: 2px; border-radius: 2px; }
+
+/* inner-light P9 (2026-12-21): /join/meeting/:token (MeetingPay, .ja.jm-page) on the light system's tokens. Presentation only:
+   its own focused pay header stays (like /checkout), flat, no shadows. Nothing else that uses .ja changes. */
+.ja.jm-page {
+  --ja-bg: #FAF8F4; --ja-card: #FFFFFF; --ja-raise: #F3F0EA;
+  --ja-line: #E6E1D8; --ja-line-strong: #D4CEC2;
+  --ja-text: #0F1B2D; --ja-muted: #4A5568;
+  --ja-sky: #0F1B2D; --ja-sky-soft: #4A5568;
+  --ja-cta: #F2B544; --ja-cta-ink: #0F1B2D; --ja-err: #B91C1C; --ja-sand: #F3F0EA;
+}
+.jm-page .ja-top { background: #FFFFFF; }
+.jm-page .ja-btn--primary:hover { background: #E9A933; border-color: #E9A933; }
+.jm-page .jm-fee { border-color: #D4CEC2; background: #FAF8F4; }
+.jm-page .jm-fee strong { color: #0F1B2D; }
+.jm-page .jm-ok { color: #15803D; }

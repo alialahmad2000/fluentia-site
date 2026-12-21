@@ -6,7 +6,8 @@ import { rememberInviteRef } from "../../utils/affiliateTracking";
 import { fireLeadTracking, stripPhone, toLocalPhone, toAsciiDigits } from "../../lib/leads/submitLead";
 import { buildWhatsAppUrl } from "../../lib/whatsapp";
 import "./invite.css";
-import LegalFooter from "../../components/LegalFooter";
+// inner-light P9: on the light system (site header + footer, light tokens in invite.css). Words, calls, tracking unchanged.
+import { LightPage } from "../../inner-light";
 
 /**
  * v1.4 P8 — fluentia.academy/i/<code>, a personal invite link.
@@ -160,14 +161,14 @@ export default function InvitePage() {
   };
 
   return (
-    <main className="inv" dir={en ? "ltr" : "rtl"} lang={en ? "en" : "ar"}>
+    <LightPage path="/i" lang={en ? "en" : "ar"} chunk="InvitePage">
+    <div className="inv" dir={en ? "ltr" : "rtl"} lang={en ? "en" : "ar"}>
       <Helmet htmlAttributes={{ lang: en ? "en" : "ar", dir: en ? "ltr" : "rtl" }}>
         <title>{en ? "An invite to Fluentia" : "دعوة إلى طلاقة"}</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <div className="inv-wrap">
         <header className="inv-top">
-          <a className="inv-brand" href="/">{en ? "Fluentia" : "طلاقة"}</a>
           <button type="button" className="inv-lang" onClick={toggleLang}>{t.lang}</button>
         </header>
 
@@ -227,9 +228,9 @@ export default function InvitePage() {
 
         <footer className="inv-foot">
           <a href={en ? "/en" : "/"}>{t.home}</a>
-          <LegalFooter en={en} style={{ width: '100%', flexBasis: '100%', marginTop: 18 }} />
         </footer>
       </div>
-    </main>
+    </div>
+    </LightPage>
   );
 }

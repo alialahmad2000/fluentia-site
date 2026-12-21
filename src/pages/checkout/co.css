@@ -245,3 +245,15 @@
 .co-down-p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--co-ink); }
 .co-alert .co-help { display: flex; margin-block-start: 4px; }
 .co a.co-btn--primary { color: #fff; text-decoration: none; } /* beats `.ja a { color: inherit }` for link buttons */
+
+/* inner-light P9 (2026-12-21): the light system's palette. Presentation only: tokens re-pointed, nothing else.
+   Page ground = #FAF8F4 (same as every inner page), panels white, ink/lines from the light system. The top-tier
+   summary panel (.co-sum--dark, /checkout/elite and /checkout/full-fluency) stays navy, as on /elite. */
+.ja.co {
+  --co-ink: #0F1B2D; --co-muted: #4A5568;
+  --co-line: #E6E1D8; --co-line-strong: #D4CEC2;
+  --co-surface: #F3F0EA; --co-err: #B91C1C;
+  --ja-bg: #FAF8F4;
+  background: #FAF8F4;
+}
+.co-input::placeholder, .co .ja-input::placeholder { color: #5F6B7E; }

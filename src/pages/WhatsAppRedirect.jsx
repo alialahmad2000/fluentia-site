@@ -101,18 +101,19 @@ export default function WhatsAppRedirect() {
     return () => clearTimeout(timer);
   }, []);
 
+  // inner-light P9: light, flat interstitial (was a navy gradient with a serif wordmark). Same words, link, timing and events.
   return (
     <div
       dir="rtl"
       style={{
         minHeight: '100vh',
-        background: 'linear-gradient(180deg, #0a1225 0%, #1a2d50 100%)',
-        color: '#f8fafc',
+        background: '#FAF8F4',
+        color: '#0F1B2D',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        fontFamily: "'Tajawal', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif",
+        fontFamily: "'Readex Pro Variable', 'Readex Pro', 'Tajawal', system-ui, -apple-system, sans-serif",
         padding: '20px',
         textAlign: 'center',
       }}
@@ -120,12 +121,12 @@ export default function WhatsAppRedirect() {
       {/* Brand */}
       <div
         style={{
-          fontFamily: "'Playfair Display', serif",
-          fontSize: '32px',
-          fontWeight: 700,
-          color: '#38bdf8',
+          fontFamily: "'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif",
+          fontSize: '30px',
+          fontWeight: 800,
+          color: '#0F1B2D',
           marginBottom: '32px',
-          letterSpacing: '-0.5px',
+          letterSpacing: '0',
         }}
       >
         Fluentia
@@ -157,7 +158,7 @@ export default function WhatsAppRedirect() {
       <div
         style={{
           fontSize: '16px',
-          color: '#7dd3fc',
+          color: '#4A5568',
           marginBottom: '32px',
           maxWidth: '400px',
           lineHeight: 1.6,
@@ -171,10 +172,13 @@ export default function WhatsAppRedirect() {
         href={waURL}
         onClick={fireTrackingOnce}
         style={{
-          color: '#f8fafc',
-          fontSize: '14px',
+          color: '#0F1B2D',
+          fontSize: '15px',
           textDecoration: 'underline',
-          opacity: 0.7,
+          textUnderlineOffset: '4px',
+          display: 'inline-flex',
+          alignItems: 'center',
+          minHeight: '44px',
           marginTop: '16px',
         }}
       >
@@ -186,6 +190,7 @@ export default function WhatsAppRedirect() {
           0%, 100% { transform: scale(1); opacity: 1; }
           50% { transform: scale(1.1); opacity: 0.85; }
         }
+        @media (prefers-reduced-motion: reduce) { [style*="waPulse"] { animation: none !important; } }
       `}</style>
     </div>
   );

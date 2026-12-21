@@ -30,8 +30,20 @@ export const LIGHT_SHELL_ROUTES = [
   "/careers/pledge/*", "/en/careers/pledge/*", "/careers/invite/*", "/en/careers/invite/*", "/m/*",
   "/book", "/booking", "/meetings", "/interview", "/schedule", "/appointment",
   "/book/*", "/booking/*", "/meeting/*", "/interview/*", "/schedule/*",
+  // /i/:code (InvitePage inside <LightPage>), /join/meeting/:token (MeetingPay: own pay header, light tokens)
+  "/i/*", "/join/meeting/*",
+  // /checkout/* client-only pages (own pay header, light tokens in co.css) and the /w WhatsApp interstitial
+  "/checkout/welcome", "/checkout/test", "/checkout/pay", "/checkout/elite", "/checkout/full-fluency", "/w",
 ];
 export const isLightShell = (rule) => LIGHT_SHELL_ROUTES.includes(rule);
+
+/**
+ * P9: prerendered pages that paint light but are NOT <LightPage> (they keep their own focused pay header): the
+ * /checkout/<pkg> pages. prerender-meta.mjs bakes theme-color #FAF8F4 and the light html/body ground for them,
+ * without the il-html class or the light stylesheet. Presentation only.
+ */
+export const LIGHT_THEME_ONLY_PREFIXES = ["/checkout/"];
+export const isLightThemeOnly = (path) => LIGHT_THEME_ONLY_PREFIXES.some((x) => String(path || "").startsWith(x));
 export const isLightRoute = (path) => {
   const p = String(path || "").replace(/(.)\/+$/, "$1");
   return LIGHT_ROUTES.includes(p) || LIGHT_PREFIXES.some((x) => p.startsWith(x));
