@@ -580,7 +580,7 @@ function renderBlocksLight(bl, toc, lang, slug, state, { landing = false, nav = 
   const end = () => {
     if (!nav || !seen) return;
     const n = h2s[seen];
-    out.push(IL.nextSection({ next: n && { id: `s${state.h2n + 1}`, text: n.nav || (emailTool && emailNavLabel(plain(n.text))) || plain(n.text) }, lang }));
+    out.push(IL.nextSection({ next: n && { id: `s${state.h2n + 1}`, text: n.nav || plain(n.text) }, lang }));
     if (mid[seen]) out.push(mid[seen]);
   };
   const card = (b, id) => {
