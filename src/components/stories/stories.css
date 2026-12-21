@@ -517,3 +517,16 @@
 .st-testi-who { margin: 0; display: flex; flex-direction: column; gap: 2px; }
 .st-testi-who b { font-size: 16px; color: var(--st-cream); }
 .st-testi-who span { font-size: 14px; line-height: 1.5; color: var(--st-faint); }
+
+/* the light pages open the viewer flat, as /stories does (stories-page.css): no scrim, blur or shadow */
+:is(html.il-html, html:has(.theme-light)) .st-viewer-bg { display: none; }
+:is(html.il-html, html:has(.theme-light)) .st-viewer { background: #0F1B2D; }
+:is(html.il-html, html:has(.theme-light)) .st-viewer-top { background: none; }
+:is(html.il-html, html:has(.theme-light)) .st-viewer-frame { box-shadow: none; }
+:is(html.il-html, html:has(.theme-light)) :is(.st-icon-btn, .st-paused) { background: rgba(15, 27, 45, .86); -webkit-backdrop-filter: none; backdrop-filter: none; }
+:is(html.il-html, html:has(.theme-light)) .st-sound { box-shadow: none; }
+:is(html.il-html, html:has(.theme-light)) .st-viewer-bottom { background: #0F1B2D; }
+:is(html.il-html, html:has(.theme-light)) .st-viewer-cta { background: #F2B544; color: #0F1B2D; }
+:is(html.il-html, html:has(.theme-light)) :is(.st-icon-btn, .st-viewer-cta, .st-sound):focus-visible { outline-color: #FAF8F4; }
+@media (max-width: 699px) { :is(html.il-html, html:has(.theme-light)) .st-viewer-top { padding-bottom: 12px; background: rgba(15, 27, 45, .86); } } /* the name stays readable over a bright video */
+:is(html.il-html, html:has(.theme-light)) .st-viewer .st-avatar { background: #F2B544; color: #0F1B2D; }

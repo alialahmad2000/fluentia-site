@@ -464,10 +464,11 @@ function lightTable(b) {
   const fit = (n <= 3 && total <= (n === 2 ? 46 : 38) && widest.every((w) => w <= 24)) || (n === 4 && total <= 44 && widest.every((w) => w <= 14));
   const stack = !fit && n <= 4;
   const pair = stack && n === 3 && widest[1] <= 46 && widest[2] <= 46;
+  // stacked cells are a two-column grid on phones: the <span> keeps text + link + text one item
   // numbers, codes and names («94%», «A1», «Preply») sit under their right-aligned header; a column of English sentences stays left
   const rs = b.head.map((_, i) => b.rows.every((r) => plainLen(r[i] ?? "") <= 14) || b.rows.some((r) => hasAr(r[i])));
   return `<div class="il-table${fit ? ` il-table--fit${n === 4 ? " il-table--four" : ""}` : stack ? " il-table--stack" : widest.every((w) => w <= 14) ? " il-table--tight" : ""}${pair ? " il-table--pair" : ""}${stack && n === 2 && PLAIN_HEAD.has(plain(b.head[1]).trim()) ? " il-table--plain" : ""}" tabindex="0" role="region" aria-label="جدول"><table><thead><tr>${b.head.map((c, ci) => `<th scope="col" dir="${cellDir(c)}"${cellCls("", c, rs[ci] && !hasAr(c))}>${inline(c)}</th>`).join("")}</tr></thead><tbody>${b.rows
-    .map((r) => `<tr${isTopPkg(r[0]) ? ' class="is-top"' : ""}>${r.map((c, ci) => (ci === 0 ? `<th scope="row" dir="${cellDir(c)}"${rs[0] && !hasAr(c) ? ' class="is-rs"' : ""}>${inline(c)}</th>` : `<td dir="${cellDir(c)}"${cellCls(c, b.head[ci], rs[ci])}${stack ? ` data-label="${esc(plain(b.head[ci] ?? ""))}"` : ""}>${cellInline(c)}</td>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
+    .map((r) => `<tr${isTopPkg(r[0]) ? ' class="is-top"' : ""}>${r.map((c, ci) => (ci === 0 ? `<th scope="row" dir="${cellDir(c)}"${rs[0] && !hasAr(c) ? ' class="is-rs"' : ""}>${inline(c)}</th>` : `<td dir="${cellDir(c)}"${cellCls(c, b.head[ci], rs[ci])}${stack ? ` data-label="${esc(plain(b.head[ci] ?? ""))}"` : ""}>${stack ? `<span>${cellInline(c)}</span>` : cellInline(c)}</td>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 
 const plainLen = (s) => plain(s).length;
