@@ -384,3 +384,10 @@ td.is-navy .pv-yes { background: var(--il-gold); color: var(--il-ink); }
     .pv .pv-rv { animation: pv-rise .6s var(--il-ease) both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
   }
 }
+
+/* round 2 (preview): keep the start-card buttons on one line at 390, calmer specimen leading on phones */
+@media (max-width: 520px) {
+  .pv .pv-start { padding-inline: 18px; }
+  .pv .pv-start .il-btn { padding-inline: 18px; font-size: 16px; white-space: nowrap; }
+  .pv .pv-spec-line { padding-inline: 18px; font-size: 16px; line-height: 1.8; }
+}

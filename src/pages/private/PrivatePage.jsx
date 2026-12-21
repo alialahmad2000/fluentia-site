@@ -106,6 +106,13 @@ const EXTRA_ROWS = [
 const IELTS_ON_BOTH = CARDS.fardi.inside.includes(IELTS_LINE) && CARDS.intensive.inside.includes(IELTS_LINE);
 
 /** «(Fluentia Academy)» inside Arabic text: one unbroken, isolated run so the brackets never flip. */
+/** Keep «د. علي» on one line (a lone «د.» at a line end reads as a typo). Text is unchanged. */
+function KeepDr({ text }) {
+  const parts = String(text).split("د. علي");
+  if (parts.length < 2) return text;
+  return parts.flatMap((p, i) => (i ? [<span key={i} className="il-nw">د. علي</span>, p] : [p]));
+}
+
 function AnswerText({ text }) {
   const BRAND = "(Fluentia Academy)";
   const i = text.indexOf(BRAND);
@@ -293,7 +300,7 @@ function FieldSpecimen() {
           </div>
 
           <div className="pv-field-cta">
-            <a href={joinHref()} className="il-btn il-btn--primary">{JOIN_LABEL} ←</a>
+            <a href={joinHref()} className="il-btn il-btn--primary">{JOIN_LABEL} <span aria-hidden="true">←</span></a>
           </div>
         </div>
       </div>
@@ -485,7 +492,7 @@ export default function PrivatePage() {
         <section className="pv-brief" aria-labelledby="pv-quick-h">
           <div className="il-wrap">
             <p className="pv-answer">
-              <AnswerText text={ANSWER.text} /> {ANSWER.waitlist}{" "}
+              <AnswerText text={ANSWER.text} /> <KeepDr text={ANSWER.waitlist} />{" "}
               <span className="il-nw pv-updated">آخر تحديث: <time dateTime={ANSWER.updated.iso}>{ANSWER.updated.ar}</time>.</span>
             </p>
             <div className="pv-quick">
@@ -494,7 +501,7 @@ export default function PrivatePage() {
                 {QUICK.items.map((it) => (
                   <div key={it.q} className="pv-quick-row">
                     <dt>{it.q}</dt>
-                    <dd>{it.a}</dd>
+                    <dd><KeepDr text={it.a} /></dd>
                   </div>
                 ))}
               </dl>
@@ -650,7 +657,7 @@ export default function PrivatePage() {
           <div className="il-wrap">
             <div className="pv-start" id="private-form" ref={formRef}>
               <p className="pv-start-t">
-                التدريب الفردي تشترك فيه مباشرة، وبعدها تكمّل بياناتك وهدفك ونرتّب معك أول حصة. وإذا تفضّل تبدأ بلقاء مبدئي مع د. علي، رسومه 53 ريال وتُخصم من أول شهر.
+                التدريب الفردي تشترك فيه مباشرة، وبعدها تكمّل بياناتك وهدفك ونرتّب معك أول حصة. وإذا تفضّل تبدأ بلقاء مبدئي مع <span className="il-nw">د. علي</span>، رسومه 53 ريال وتُخصم من أول شهر.
               </p>
               <div className="pv-ctas pv-ctas--center">
                 <a href={joinHref()} className="il-btn il-btn--primary">{JOIN_LABEL} <span aria-hidden="true">←</span></a>
