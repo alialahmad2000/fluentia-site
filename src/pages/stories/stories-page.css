@@ -24,7 +24,7 @@
 .sp .sp-player-dur { inset-inline-end: 14px; font-variant-numeric: tabular-nums; }
 .sp .sp-player-dur bdi { direction: ltr; }
 .sp .sp-live { width: 8px; height: 8px; border-radius: 50%; background: var(--il-gold); }
-.sp .sp-player-play { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; margin: -34px; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: var(--il-gold); color: var(--il-ink); transition: transform .4s var(--il-ease), background-color .25s; }
+.sp .sp-player-play { position: absolute; inset-block-start: 40%; inset-inline-start: 50%; margin: -34px; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: var(--il-gold); color: var(--il-ink); transition: transform .4s var(--il-ease), background-color .25s; }
 .sp .sp-player-play svg { margin-inline-start: 3px; }
 @media (hover: hover) { .sp .sp-player:hover .sp-player-play { transform: scale(1.06); background: var(--il-gold-hover); } }
 
@@ -36,6 +36,14 @@
 .sp .sp-watch { margin-top: 28px; gap: 10px; }
 .sp .sp-watch-num { direction: ltr; font-variant-numeric: tabular-nums; font-family: var(--il-font); font-weight: 600; font-size: 15px; opacity: .8; }
 @media (max-width: 520px) { .sp .sp-watch { width: 100%; } }
+
+/* caption inside the poster: a flat navy panel carrying the title and the student (the card's own text) */
+.sp .sp-player-cap { position: absolute; inset-inline: 0; bottom: 0; display: grid; gap: 10px; padding: 14px 16px 16px; background: var(--il-navy); text-align: start; }
+.sp .sp-player-title { font-family: var(--il-display); font-weight: 800; font-size: 17px; line-height: 1.5; color: var(--il-cream); text-wrap: balance; }
+.sp .sp-player-who { display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 10px; align-items: center; }
+.sp .sp-avatar { grid-row: span 2; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--il-gold); color: var(--il-ink); font-family: var(--il-display); font-weight: 800; font-size: 14px; }
+.sp .sp-player-name { font-size: 14.5px; font-weight: 700; line-height: 1.4; color: var(--il-cream); }
+.sp .sp-player-role { font-size: 12.5px; line-height: 1.5; color: var(--il-on-navy); }
 
 /* ---- more stories (when there are several) ---- */
 .sp .sp-more { padding-block: 0 clamp(48px, 6vw, 80px); }

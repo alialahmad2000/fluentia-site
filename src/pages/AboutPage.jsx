@@ -249,6 +249,10 @@ export default function AboutPage() {
             </p>
           </div>
         </details>
+        <p className="ab-end">
+          <span>آخر تحديث: <time dateTime="2026-12-17">17 ديسمبر 2026</time></span>
+          <span>© 2026 أكاديمية طلاقة</span>
+        </p>
       </Section>
 
       {/* ── contact ── */}

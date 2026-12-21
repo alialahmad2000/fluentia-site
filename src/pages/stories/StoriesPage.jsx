@@ -48,8 +48,16 @@ function Featured({ story }) {
         <button type="button" className="sp-player" onClick={() => open(story.id)} aria-haspopup="dialog" aria-label={`شاهد قصة ${story.name} (${durationLabel(story.duration)})`}>
           <img src={story.poster} alt="" width="720" height="1280" loading="eager" decoding="async" />
           <span className="sp-player-chip"><span className="sp-live" aria-hidden="true" />قصة حقيقية</span>
-          <span className="sp-player-play" aria-hidden="true"><Play size={30} fill="currentColor" /></span>
           <span className="sp-player-dur"><bdi>{formatDuration(story.duration)}</bdi></span>
+          <span className="sp-player-play" aria-hidden="true"><Play size={30} fill="currentColor" /></span>
+          <span className="sp-player-cap">
+            <span className="sp-player-title">«{story.headline}»</span>
+            <span className="sp-player-who">
+              <span className="sp-avatar" aria-hidden="true">{story.name.slice(0, 1)}</span>
+              <span className="sp-player-name">{story.name}</span>
+              <span className="sp-player-role">{story.role}</span>
+            </span>
+          </span>
         </button>
       </div>
       <figure className="sp-feature-text">

@@ -87,6 +87,9 @@
 .ab .ab-en-body p + p { margin-top: 12px; }
 .ab .ab-en-body a { display: inline-flex; align-items: center; min-height: 44px; color: var(--il-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
+/* ---- closing line ---- */
+.ab .ab-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; max-width: 760px; margin: 28px auto 0; padding-top: 16px; border-top: 1px solid var(--il-line); font-size: 14px; color: var(--il-ink-3); }
+
 /* ---- contact band ---- */
 .ab .ab-contact { padding-block: clamp(56px, 8vw, 104px); }
 .ab .ab-contact-in { max-width: 760px; }
