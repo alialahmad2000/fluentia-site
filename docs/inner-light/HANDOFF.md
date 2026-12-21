@@ -154,3 +154,5 @@ Live `/adults` at 1440 (scroll 0 and 700):
 - **Not converted / dropped:** partners-submitted old social icons; journal exhibit variants/motifs/shapes removed (all entries share one light plate layout; the plate is a framed 16/9 photo, ~660px tall at 1440 — consider shrinking in P10); unused legacy files left in place (`components/partners/ApplyForm`, `_shared/CommissionCalculator`, `_shared/FAQList`); stale comment "Flat: ja-* classes only." in MeetingCheckout.
 - **Supabase-unverified (org paused):** executive/waves forms and seats, meeting checkout, partners apply form: visual layer only, empty/error states checked, no live data.
 - **For P10:** hero top spacing at 390, journal plate height, mega-title crop on `/journal` at small widths, recheck data-driven forms after Supabase restore.
+
+- Orchestrator after P8: /work-english at 390 — eyebrow «قوائم مجانية قابلة للطباعة» is clipped under the sticky header at scrollY 0. Same root cause as the /business and /private mobile heroes: fix it ONCE in the shared hero/header offset and re-check every hero at 390.
