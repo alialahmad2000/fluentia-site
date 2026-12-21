@@ -46,6 +46,20 @@ body:has(.theme-light) { background: var(--bg-page); }
 .theme-light .fx-head[data-solid] { background: var(--bg-surface); box-shadow: 0 1px 0 var(--border); }
 .theme-light .fx-head .fx-btn--nav { background: var(--gold-cta); color: var(--text-primary); }
 .theme-light .fx-menu-toggle { border-color: var(--border-strong); color: var(--text-primary); }
+/* 1024–1199: the links tighten a little, or the logo touches «الأسعار» (same values as .il-header in il.css) */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .theme-light .fx-head { padding-inline: 24px; }
+  .theme-light .fx-nav { gap: 14px; }
+  .theme-light .fx-nav-link { font-size: 14px; }
+  .theme-light .fx-nav-sep { margin-inline: -4px; }
+  .theme-light .fx-nav-login { font-size: 13.5px; }
+}
+/* 320–359: both buttons fit inside the page edges */
+@media (max-width: 359px) {
+  .theme-light .fx-head { gap: 8px; padding-inline: 16px; }
+  .theme-light .fx-head .fx-btn--nav { padding-inline: 14px; }
+  .theme-light .fx-head .fx-menu-toggle { padding-inline: 12px; }
+}
 
 /* ---- 0 Hero (DawnHero.jsx): no stars / glow / horizon / grain / bloom ---- */
 .theme-light .dh-stars,

@@ -251,7 +251,7 @@ export function readTime(words, lang = "ar") {
 }
 export function minutesText(n, lang = "ar") {
   if (lang === "en") return `${n} min read`;
-  return n === 1 ? "دقيقة قراءة" : n === 2 ? "دقيقتان قراءة" : n <= 10 ? `${n} دقائق قراءة` : `${n} دقيقة قراءة`;
+  return n === 1 ? "دقيقة قراءة" : n === 2 ? "دقيقتان للقراءة" : n <= 10 ? `${n} دقائق قراءة` : `${n} دقيقة قراءة`;
 }
 
 /** The hero's «الأقسام (11)» button on phones: a link to the contents list, and the sheet once nav.js runs. */

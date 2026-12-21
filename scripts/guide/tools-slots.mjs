@@ -19,9 +19,13 @@ export const isToolsSlot = (n) => /^tools_[a-z_]+$/.test(n);
 const ltr = (s) => `<bdi dir="ltr">${esc(s)}</bdi>`;
 const rng = (a, b) => (a === b ? String(a) : `${a}–${b}`);
 
+// only a number / band / range is a number cell (bold, one line); a sentence wraps like any other text
+const NUM_ONLY = /^[\d.,–\-\/\s%<>≥≤+]+$/;
+const isNum = (c) => NUM_ONLY.test(String(c).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">"));
+
 const table = (head, rows, { fit = true, four = false, label = "جدول" } = {}) =>
-  `<div class="il-table${fit ? ` il-table--fit${four ? " il-table--four" : ""}` : " il-table--stack"}" tabindex="0" role="region" aria-label="${esc(label)}"><table><thead><tr>${head.map((h) => `<th scope="col" dir="auto">${h}</th>`).join("")}</tr></thead><tbody>${rows
-    .map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row" dir="auto">${c}</th>` : `<td class="is-num"${fit ? "" : ` data-label="${esc(head[i].replace(/<[^>]+>/g, ""))}"`}>${c}</td>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
+  `<div class="il-table${fit ? ` il-table--fit${four ? " il-table--four" : ""}` : " il-table--stack"}" tabindex="0" role="region" aria-label="${esc(label)}"><table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows
+    .map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${c}</th>` : `<td${isNum(c) ? ' class="is-num"' : ""}${fit ? "" : ` data-label="${esc(head[i].replace(/<[^>]+>/g, ""))}"`}>${c}</td>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
 
 const source = (u, text) =>
   `<p class="st-src">${text ? `${text} ` : ""}المصدر: <a href="${esc(u.url)}" target="_blank" rel="noopener">المصدر الرسمي (صفحة الجامعة)</a> · آخر مراجعة: ${esc(u.reviewed)}</p>`;

@@ -419,7 +419,7 @@ export function V1Footer({ siteLinks = false }) {
         /* Touch: every footer link gets a 44px hit area (WCAG 2.5.5) without growing the
            footer — the long link list flows into two columns, the rows stay tight. */
         @media (max-width: 760px), (pointer: coarse) {
-          .v1-scope .v1-flink { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+          .v1-scope .v1-flink { display: inline-flex; align-items: center; column-gap: .35em; min-height: 44px; min-width: 44px; }
           .v1-scope .v1-flist { gap: 0 !important; }
         }
         @media (max-width: 760px) {

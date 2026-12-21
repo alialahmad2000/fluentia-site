@@ -280,8 +280,9 @@ td.is-navy .pv-yes { background: var(--il-gold); color: var(--il-ink); }
   border: 1px solid var(--il-line-2); border-radius: var(--il-r); font-size: 15.5px; line-height: 1.5; font-weight: 600; color: var(--il-ink); text-align: center; text-decoration: none;
   transition: border-color .25s;
 }
-.pv td.is-navy .pv-plan-start { border-color: var(--il-rule-navy-2); color: var(--il-cream); }
-@media (hover: hover) { .pv .pv-plan-start:hover { border-color: var(--il-ink); } .pv td.is-navy .pv-plan-start:hover { border-color: var(--il-cream); } }
+/* المكثّف is the flagship (N4): its button is the gold one here too */
+.pv td.is-navy .pv-plan-start { background: var(--il-gold); border-color: var(--il-gold); color: var(--il-ink); }
+@media (hover: hover) { .pv .pv-plan-start:hover { border-color: var(--il-ink); } .pv td.is-navy .pv-plan-start:hover { background: var(--il-gold-hover); border-color: var(--il-gold-hover); } }
 .pv td.is-navy .pv-plan-start:focus-visible { outline-color: var(--il-cream); }
 .pv .pv-cmp-note { max-width: 46em; margin: 32px auto 0; text-align: center; font-size: 15px; line-height: 1.8; color: var(--il-ink-2); text-wrap: balance; }
 .pv .pv-student { color: var(--il-ink); }
@@ -309,6 +310,7 @@ td.is-navy .pv-yes { background: var(--il-gold); color: var(--il-ink); }
   .pv .pv-cmp tbody { margin-top: 18px; }
   .pv .pv-cmp tbody th { grid-column: 1 / -1; padding: 16px 0 6px; font-size: 13.5px; color: var(--il-ink-3); }
   .pv .pv-cmp tbody td, .pv .pv-cmp tbody td.is-navy { padding: 0 0 16px; background: none; border: 0; color: var(--il-ink); font-size: 15px; }
+  .pv .pv-cmp tbody td.is-navy { margin-bottom: 14px; padding: 8px 10px 10px; background: var(--il-tint); border-radius: 10px; }
   .pv .pv-cmp-who td.is-navy li { color: var(--il-ink-2); }
   .pv .pv-cmp-who td.is-navy li::before { background: var(--il-gold-ink); }
   .pv .pv-cmp-who li { font-size: 14px; }
@@ -317,7 +319,6 @@ td.is-navy .pv-yes { background: var(--il-gold); color: var(--il-ink); }
   .pv .pv-cmp tbody tr + tr { border-top: 1px solid var(--il-line); }
   .pv .pv-cmp tfoot { margin-top: 8px; }
   .pv .pv-cmp tfoot td, .pv .pv-cmp tfoot td:not(.pv-cmp-corner), .pv .pv-cmp tfoot td.is-navy { padding: 0; background: none; border: 0; border-radius: 0; }
-  .pv td.is-navy .pv-plan-start { border-color: var(--il-line-2); color: var(--il-ink); }
   .pv .pv-plan-start { font-size: 14px; padding: 8px 10px; }
   /* each value carries its plan's short badge, so a row reads on its own mid-scroll */
   .pv .pv-cmp tbody td[data-plan]::before { content: attr(data-plan); display: block; margin-bottom: 2px; font-size: 12px; line-height: 1.6; font-weight: 600; color: var(--il-gold-ink); }

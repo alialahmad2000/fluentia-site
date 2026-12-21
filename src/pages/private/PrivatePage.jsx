@@ -632,7 +632,7 @@ export default function PrivatePage() {
         </section>
 
         {/* ── Who it is for ── */}
-        <section id="whofor" className="il-section pv-sec pv-sec--top0" aria-labelledby="pv-fit-h">
+        <section id="whofor" className="il-section pv-sec" aria-labelledby="pv-fit-h">
           <div className="il-wrap">
             <div className="pv-sec-head">
               <p className="pv-eyebrow">{FIT.eyebrow}</p>

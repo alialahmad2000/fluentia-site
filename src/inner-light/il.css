@@ -350,6 +350,8 @@ html.il-html ::selection { background: #F2B544; color: #0F1B2D; }
   .il-prose .il-table--pair tbody th { grid-column: 1 / -1; }
   .il-prose .il-table--pair td { display: block; border-top: 0; padding-block: 10px 0; line-height: 1.65; }
   .il-prose .il-table--pair td::before { display: block; margin-bottom: 2px; padding-top: 0; line-height: 1.5; }
+  /* المكثّف keeps its tint here too: the cell becomes a tinted block under the row title (N4) */
+  .il-prose .il-table--pair td.is-us { background: var(--il-tint); border-radius: 8px; margin-inline: -8px; margin-top: 8px; padding: 2px 8px 6px; }
   .il-table--fit th, .il-table--fit td { padding: 11px 13px; }
   /* المكثّف against التدريب الفردي (packageCompare): both values stay side by side */
   .il .il-table--vs:not(.il-table--stack, .il-table--fit) :is(th, td) { min-width: 0; padding: 12px 10px; font-size: 14.5px; }
@@ -636,6 +638,14 @@ select.il-input { padding-inline-end: 44px; background-image: url("data:image/sv
   .il-nav a.il-nav-login { font-size: 14px; font-weight: 400; }
   .il-menu { display: none; }
 }
+/* small laptops and tablets on their side: Safari sets the labels a little wider, so the logo touched the first link */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .il-header-in { padding-inline: 24px; }
+  .il-nav { gap: 14px; }
+  .il-nav a { font-size: 14px; }
+  .il-nav-sep { margin-inline: -4px; }
+  .il-nav a.il-nav-login { font-size: 13.5px; }
+}
 @media (hover: hover) and (min-width: 1024px) { .il-nav a:hover { color: var(--il-ink); } .il-nav a:hover::after { transform: scaleX(1); } }
 
 /* phone menu: a native <details>, so it opens without JavaScript; menu.js adds Esc, focus, scroll lock, back gesture */
@@ -682,7 +692,7 @@ select.il-input { padding-inline-end: 44px; background-image: url("data:image/sv
 .il-foot-tag { margin-top: 14px; max-width: 380px; text-wrap: pretty; }
 .il-foot-h { font-size: 15px; line-height: 1.7; font-weight: 700; color: var(--il-cream); }
 .il-foot-list { margin-top: 6px; }
-.il-foot-list a { display: inline-flex; align-items: center; min-height: 40px; }
+.il-foot-list a { display: inline-flex; align-items: center; column-gap: .35em; min-height: 40px; }
 @media (max-width: 760px) { .il-foot-list--cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; } }
 .il-foot-more { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 @media (min-width: 900px) { .il-foot-more { grid-template-columns: 2fr 1fr; gap: 48px; } }

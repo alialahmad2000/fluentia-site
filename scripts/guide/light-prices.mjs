@@ -74,7 +74,7 @@ export function pricesMain({ page, crumbHtml, eyebrow, updatedHtml, lead, rest, 
       </div>
       <aside class="il-pr-glance il-navy" aria-label="${esc(COPY.heading)}">
         <p class="il-pr-glance-p"><bdi class="il-pr-glance-n">${lo} – ${hi}</bdi> <span>ر.س</span> <span class="il-pr-glance-per">/ شهرياً</span></p>
-        <p class="il-pr-board"><span class="il-pr-board-h">${inline(m[2])}</span> ${board}</p>
+        <p class="il-pr-board"><span class="il-pr-board-h">${inline(m[2]).replace("Google Meet:", '<span class="il-nw">Google Meet:</span>')}</span> ${board}</p>
         <ul>
           <li>${ICON.tick(16)}<span>${esc(COPY.renew)}</span></li>
           <li>${ICON.tick(16)}<span>${esc(COPY.liveDur)}</span></li>
