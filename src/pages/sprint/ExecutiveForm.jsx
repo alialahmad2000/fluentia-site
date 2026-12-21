@@ -56,7 +56,7 @@ export default function ExecutiveForm({ kind, setKind }) {
 
   if (status === 'done') {
     return (
-      <div className="je-done" role="status">
+      <div className="sx-done" role="status">
         <h3>وصل طلبك</h3>
         <p>سيتواصل معك أحد أعضاء فريق طلاقة على الجوال الذي أدخلته، لترتيب التفاصيل.</p>
       </div>
@@ -64,61 +64,61 @@ export default function ExecutiveForm({ kind, setKind }) {
   }
 
   return (
-    <form className="je-form" onSubmit={onSubmit} noValidate>
-      <div className="je-kind" role="radiogroup" aria-label="نوع الطلب">
+    <form className="sx-form" onSubmit={onSubmit} noValidate>
+      <div className="sx-kind" role="radiogroup" aria-label="نوع الطلب">
         <button type="button" role="radio" aria-checked={!teams} className={!teams ? 'is-on' : ''} onClick={() => setKind('executive')}>لي شخصياً</button>
         <button type="button" role="radio" aria-checked={teams} className={teams ? 'is-on' : ''} onClick={() => setKind('teams')}>لفريق في شركتي</button>
       </div>
 
-      <label className="je-f">الاسم
-        <input className="ja-input" value={v.name} onChange={set('name')} autoComplete="name" maxLength={80} required />
+      <label className="sx-label">الاسم
+        <input className="sx-input" value={v.name} onChange={set('name')} autoComplete="name" maxLength={80} required />
       </label>
-      <label className="je-f">رقم الجوال
-        <input className="ja-input" dir="ltr" inputMode="tel" autoComplete="tel" placeholder="5XXXXXXXX" value={v.phone} onChange={set('phone')} maxLength={20} required />
+      <label className="sx-label">رقم الجوال
+        <input className="sx-input" dir="ltr" inputMode="tel" autoComplete="tel" placeholder="5XXXXXXXX" value={v.phone} onChange={set('phone')} maxLength={20} required />
       </label>
-      <label className="je-f">{teams ? 'اسم الشركة' : 'الشركة (اختياري)'}
-        <input className="ja-input" value={v.company} onChange={set('company')} autoComplete="organization" maxLength={120} />
+      <label className="sx-label">{teams ? 'اسم الشركة' : 'الشركة (اختياري)'}
+        <input className="sx-input" value={v.company} onChange={set('company')} autoComplete="organization" maxLength={120} />
       </label>
-      <label className="je-f">المنصب (اختياري)
-        <input className="ja-input" value={v.role} onChange={set('role')} autoComplete="organization-title" maxLength={80} />
+      <label className="sx-label">المنصب (اختياري)
+        <input className="sx-input" value={v.role} onChange={set('role')} autoComplete="organization-title" maxLength={80} />
       </label>
       {teams && (
-        <label className="je-f">عدد الموظفين
-          <input className="ja-input ja-input--num" dir="ltr" inputMode="numeric" value={v.headcount} onChange={set('headcount')} maxLength={4} />
+        <label className="sx-label">عدد الموظفين
+          <input className="sx-input sx-input--num" dir="ltr" inputMode="numeric" value={v.headcount} onChange={set('headcount')} maxLength={4} />
         </label>
       )}
       {teams && (
         <>
-          <label className="je-f">الهدف من التدريب
-            <select className="ja-input" value={v.goal} onChange={set('goal')} required>
+          <label className="sx-label">الهدف من التدريب
+            <select className="sx-input" value={v.goal} onChange={set('goal')} required>
               <option value="">اختر</option>
               {GOALS.map((g) => <option key={g} value={g}>{g}</option>)}
             </select>
           </label>
-          <label className="je-f">مدة التدريب المطلوبة
-            <select className="ja-input" value={v.duration} onChange={set('duration')} required>
+          <label className="sx-label">مدة التدريب المطلوبة
+            <select className="sx-input" value={v.duration} onChange={set('duration')} required>
               <option value="">اختر</option>
               {DURATIONS.map((d) => <option key={d} value={d}>{d}</option>)}
             </select>
           </label>
         </>
       )}
-      <label className="je-f">الإيميل (اختياري)
-        <input className="ja-input" dir="ltr" type="email" autoComplete="email" value={v.email} onChange={set('email')} maxLength={200} />
+      <label className="sx-label">الإيميل (اختياري)
+        <input className="sx-input" dir="ltr" type="email" autoComplete="email" value={v.email} onChange={set('email')} maxLength={200} />
       </label>
-      <label className="je-f">رسالتك (اختياري)
-        <textarea className="ja-input ja-textarea" value={v.message} onChange={set('message')} maxLength={800} />
+      <label className="sx-label">رسالتك (اختياري)
+        <textarea className="sx-input sx-textarea" value={v.message} onChange={set('message')} maxLength={800} />
       </label>
       {/* honeypot: people never see or fill it */}
-      <div className="je-hp" aria-hidden="true">
+      <div className="sx-hp" aria-hidden="true">
         <label>لا تملأ هذا الحقل<input tabIndex={-1} autoComplete="off" value={v.hp} onChange={set('hp')} /></label>
       </div>
 
-      {err && <p className="ja-err" role="alert">{err}</p>}
-      <button type="submit" className="ja-btn ja-btn--primary ja-btn--big" disabled={status === 'sending'}>
+      {err && <p className="sx-warn" role="alert">{err}</p>}
+      <button type="submit" className="il-btn il-btn--primary" disabled={status === 'sending'}>
         {status === 'sending' ? 'جارٍ الإرسال…' : 'أرسل الطلب'}
       </button>
-      <p className="je-small">نستخدم بياناتك للرد على طلبك فقط، ولا نرسل لك رسائل تسويقية.</p>
+      <p className="sx-small">نستخدم بياناتك للرد على طلبك فقط، ولا نرسل لك رسائل تسويقية.</p>
     </form>
   );
 }

@@ -60,12 +60,12 @@ export default function JournalIndex() {
   };
 
   return (
-    <Shell preloadImage="cover">
+    <Shell path={JOURNAL_PATH} chunk="JournalIndex" preloadImage="cover">
       <Seo path={JOURNAL_PATH} />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(ld)}</script>
       </Helmet>
-      <main>
+      <div>
         <header id="fx-top" className="g-cover g-paper">
           <div className="g-wrap">
             <div className="g-bar">
@@ -164,7 +164,7 @@ export default function JournalIndex() {
             <a href="/#fx-pricing" className="g-cta g-rv" style={{ textDecoration: "none" }}>اشترك الحين</a>
           </div>
         </section>
-      </main>
+      </div>
     </Shell>
   );
 }

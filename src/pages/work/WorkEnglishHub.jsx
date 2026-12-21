@@ -1,15 +1,13 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Seo from "../../components/Seo";
-import { PrimaryCTA } from "../../components/landing";
-import { WorkBar } from "./WorkEnglishPage";
+import { LightPage, Section, Button, Crumbs, Faq } from "../../inner-light";
 import { WORK_PAGES, WORK_HUB_PATH, WORK_ARTICLE_SLUGS, termCount, workPath } from "../../content/workEnglish";
 import { ARTICLES } from "../../content/articles";
 import { SITE } from "../../content/seo";
 import { useTrialHref } from "../../lib/trialLink";
 import { track } from "../../lib/track";
 import "./work.css";
-import LegalFooter from "../../components/LegalFooter";
 
 /* /work-english — the hub of the work-English cluster: every field glossary and
  * the work guides (interview, formal email, CV, work phrases). Internal links
@@ -57,7 +55,7 @@ export default function WorkEnglishHub() {
   };
 
   return (
-    <div className="lp-scope we">
+    <LightPage path="/work-english" chunk="WorkEnglishHub" className="we">
       <Seo path={WORK_HUB_PATH} />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(collectionLd)}</script>
@@ -65,18 +63,17 @@ export default function WorkEnglishHub() {
         <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
       </Helmet>
 
-      <WorkBar />
-
-      <main className="we-wrap">
-        <header className="we-head">
-          <nav className="we-crumbs" aria-label="مسار الصفحة">
-            <Link to="/">الرئيسية</Link><span aria-hidden>/</span><span>الإنجليزي للعمل</span>
-          </nav>
-          <h1 className="we-h1">الإنجليزي للعمل: مصطلحات كل مجال بالإنجليزي مع الترجمة</h1>
-          <p className="we-answer">
-            أكاديمية طلاقة (Fluentia Academy) تجمع هنا مصطلحات {WORK_PAGES.length} مجالاً مهنياً بالإنجليزي مع الترجمة العربية ومثال لكل مصطلح وجمل جاهزة للعمل،
-            والقوائم مجانية وقابلة للطباعة PDF. آخر تحديث {HUB_UPDATED}.
-          </p>
+      <Section tight className="we-hero">
+        <Crumbs items={[{ href: "/", label: "الرئيسية" }, { label: "الإنجليزي للعمل" }]} />
+        <div className="we-hero-grid">
+          <div>
+            <p className="il-eyebrow">قوائم مجانية قابلة للطباعة</p>
+            <h1 className="il-h1 we-h1">الإنجليزي للعمل: مصطلحات كل مجال بالإنجليزي مع الترجمة</h1>
+            <p className="we-answer">
+              أكاديمية طلاقة (<bdi dir="ltr">Fluentia Academy</bdi>) تجمع هنا مصطلحات {WORK_PAGES.length} مجالاً مهنياً بالإنجليزي مع الترجمة العربية ومثال لكل مصطلح وجمل جاهزة للعمل،
+              والقوائم مجانية وقابلة للطباعة PDF. آخر تحديث {HUB_UPDATED}.
+            </p>
+          </div>
           <div className="we-intro">
             <p>
               في بيئات عمل كثيرة في المملكة تكون الإنجليزية لغة الملفات والاجتماعات والأنظمة، ولكل مجال
@@ -88,8 +85,10 @@ export default function WorkEnglishHub() {
               المصطلحات مستخدمة في نص حقيقي.
             </p>
           </div>
-        </header>
+        </div>
+      </Section>
 
+      <Section tight>
         <section className="we-sec">
           <h2 className="we-h2">اختيار المجال</h2>
           <ul className="we-grid">
@@ -139,28 +138,22 @@ export default function WorkEnglishHub() {
             على المنصّة بدون مدرّب ومن غير حساب.
           </p>
           <div className="links">
-            <PrimaryCTA href={trialHref} data-cta="work_hub_cta" onClick={() => track("trial_click", { source: "work_english_hub" })}>
+            <Button href={trialHref} cta="work_hub_cta" onClick={() => track("trial_click", { source: "work_english_hub" })}>
               شوف نموذج وحدة من مجالك ←
-            </PrimaryCTA>
-            <a className="we-ghost" href="/level-test">اختبار تحديد المستوى</a>
+            </Button>
+            <Button href="/level-test" variant="secondary">اختبار تحديد المستوى</Button>
           </div>
         </aside>
 
-        <section className="we-sec we-faq">
+        <section className="we-sec">
           <h2 className="we-h2">أسئلة شائعة</h2>
-          {HUB_FAQ.map(({ q, a }) => (
-            <details key={q}>
-              <summary>{q}</summary>
-              <p>{a}</p>
-            </details>
-          ))}
+          <div className="we-faq-wrap">
+            <Faq items={HUB_FAQ.map(({ q, a }) => ({ q, a }))} />
+          </div>
         </section>
 
-        <footer className="we-foot">
-          أكاديمية طلاقة · آخر تحديث {HUB_UPDATED}
-          <LegalFooter style={{ width: '100%', flexBasis: '100%', marginTop: 18 }} />
-        </footer>
-      </main>
-    </div>
+        <p className="we-foot">أكاديمية طلاقة · آخر تحديث {HUB_UPDATED}</p>
+      </Section>
+    </LightPage>
   );
 }

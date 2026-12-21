@@ -7,11 +7,11 @@ import { useEffect, useState } from "react";
  * stage stops sticking (CSS), so nothing is ever left hidden.
  * Render must stay pure (no window/document): pages are prerendered on the server.
  */
-export const LIME = "#c6ff3d";
-export const WHITE = "#f4f4f4";
-export const INK = "#0b0b0c";
-export const DISP = "Alexandria, 'IBM Plex Sans Arabic', system-ui, sans-serif";
-export const TEXT = "'IBM Plex Sans Arabic', Alexandria, system-ui, sans-serif";
+export const LIME = "#F2B544";
+export const WHITE = "#FAF8F4";
+export const INK = "#0F1B2D";
+export const DISP = "Kufam, Readex Pro, system-ui, sans-serif";
+export const TEXT = "Readex Pro, system-ui, sans-serif";
 
 export const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 export const seg = (p, a, b) => clamp((p - a) / (b - a));

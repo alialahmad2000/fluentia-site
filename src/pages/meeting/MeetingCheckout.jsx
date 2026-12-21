@@ -117,50 +117,50 @@ export default function MeetingCheckout() {
   ].filter(Boolean).join('\n'))}`;
   const waCheck = `https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم، دفعت رسوم اللقاء المبدئي وأبي أتأكد إن الدفعة وصلت.')}`;
   if (result === 'checking') {
-    return <section className="jx-cta" id="pay" aria-live="polite"><h2 className="jx-h2">نتأكد من دفعتك</h2><p>لحظات…</p></section>;
+    return <section className="sx-box sx-box--white" id="pay" aria-live="polite"><h2 className="sx-h2">نتأكد من دفعتك</h2><p>لحظات…</p></section>;
   }
   if (result && result.paid) {
     return (
-      <section className="jx-cta" id="pay" data-testid="meeting-paid">
-        <h2 className="jx-h2">وصلتنا دفعتك، شكراً لك</h2>
+      <section className="sx-box sx-box--white" id="pay" data-testid="meeting-paid">
+        <h2 className="sx-h2">وصلتنا دفعتك، شكراً لك</h2>
         <p>أرسلنا لك الإيصال على إيميلك. نراجع الأوقات اللي كتبتها، ونرسل لك موعد اللقاء مع د. علي على الإيميل والواتساب قريباً.</p>
         <p>تُخصم رسوم اللقاء المبدئي من أول شهر عند اشتراكك.</p>
       </section>
     );
   }
   return (
-    <section className="jx-cta" id="pay" aria-labelledby="jx-pay-h">
-      <h2 className="jx-h2" id="jx-pay-h">اطلب لقاءك المبدئي</h2>
+    <section className="sx-box sx-box--white" id="pay" aria-labelledby="jx-pay-h">
+      <h2 className="sx-h2" id="jx-pay-h">اطلب لقاءك المبدئي</h2>
       {result && result.unknown && (
-        <p className="jm-warn" role="alert">ما قدرنا نتأكد من دفعتك الحين. <a href={waCheck} target="_blank" rel="noopener noreferrer">راسلنا على واتساب</a> ونتأكد لك منها.</p>
+        <p className="sx-warn" role="alert">ما قدرنا نتأكد من دفعتك الحين. <a href={waCheck} target="_blank" rel="noopener noreferrer">راسلنا على واتساب</a> ونتأكد لك منها.</p>
       )}
       {result && !result.paid && !result.unknown && (
-        <p className="jm-warn" role="alert">{result.message ? `ما تمت عملية الدفع: ${result.message}` : 'ما تمت عملية الدفع، وما انسحب منك أي مبلغ.'} <a href={wa} target="_blank" rel="noopener noreferrer">راسلنا على واتساب</a> إذا تحتاج مساعدة.</p>
+        <p className="sx-warn" role="alert">{result.message ? `ما تمت عملية الدفع: ${result.message}` : 'ما تمت عملية الدفع، وما انسحب منك أي مبلغ.'} <a href={wa} target="_blank" rel="noopener noreferrer">راسلنا على واتساب</a> إذا تحتاج مساعدة.</p>
       )}
       {!co ? (
-        <form className="jm-form" onSubmit={submit} noValidate style={{ width: '100%' }}>
+        <form className="sx-form" onSubmit={submit} noValidate style={{ width: '100%' }}>
           <p>اكتب بياناتك ثم ادفع رسوم اللقاء بمدى أو Apple Pay أو البطاقة. بعد الدفع نراجع طلبك ويرسل لك د. علي الموعد.</p>
-          <label className="jm-label" htmlFor="mc-name">الاسم</label>
-          <input id="mc-name" className="ja-input" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={bad.name ? 'true' : undefined} />
-          <label className="jm-label" htmlFor="mc-phone">جوال الواتساب</label>
-          <input id="mc-phone" className="ja-input" dir="ltr" inputMode="tel" autoComplete="tel" placeholder="05XXXXXXXX" value={phone} onChange={(e) => setPhone(e.target.value)} aria-invalid={bad.phone ? 'true' : undefined} />
-          <label className="jm-label" htmlFor="mc-email">الإيميل</label>
-          <input id="mc-email" className="ja-input" dir="ltr" type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={bad.email ? 'true' : undefined} />
-          <label className="jm-label" htmlFor="mc-times">الأوقات اللي تناسبك للقاء</label>
-          <textarea id="mc-times" className="ja-input" rows={3} placeholder="مثال: الأحد والثلاثاء بعد العصر" value={times} onChange={(e) => setTimes(e.target.value)} aria-invalid={bad.times ? 'true' : undefined} />
+          <label className="sx-label sx-label--bare" htmlFor="mc-name">الاسم</label>
+          <input id="mc-name" className="sx-input" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={bad.name ? 'true' : undefined} />
+          <label className="sx-label sx-label--bare" htmlFor="mc-phone">جوال الواتساب</label>
+          <input id="mc-phone" className="sx-input" dir="ltr" inputMode="tel" autoComplete="tel" placeholder="05XXXXXXXX" value={phone} onChange={(e) => setPhone(e.target.value)} aria-invalid={bad.phone ? 'true' : undefined} />
+          <label className="sx-label sx-label--bare" htmlFor="mc-email">الإيميل</label>
+          <input id="mc-email" className="sx-input" dir="ltr" type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={bad.email ? 'true' : undefined} />
+          <label className="sx-label sx-label--bare" htmlFor="mc-times">الأوقات اللي تناسبك للقاء</label>
+          <textarea id="mc-times" className="sx-input" rows={3} placeholder="مثال: الأحد والثلاثاء بعد العصر" value={times} onChange={(e) => setTimes(e.target.value)} aria-invalid={bad.times ? 'true' : undefined} />
           <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)} style={{ position: 'absolute', insetInlineStart: '-9999px', width: 1, height: 1, opacity: 0 }} />
-          {err && <p className="jm-warn" role="alert">{err}</p>}
+          {err && <p className="sx-warn" role="alert">{err}</p>}
           {down && (
-            <a className="ja-btn ja-btn--primary ja-btn--big" href={waBook} target="_blank" rel="noopener noreferrer" data-testid="meeting-wa">كمّل حجزك على واتساب</a>
+            <a className="il-btn il-btn--primary" href={waBook} target="_blank" rel="noopener noreferrer" data-testid="meeting-wa">كمّل حجزك على واتساب</a>
           )}
-          <button type="submit" className={`ja-btn ${down ? '' : 'ja-btn--primary '}ja-btn--big`} disabled={busy}>{busy ? 'لحظات…' : down ? 'إعادة المحاولة' : `ادفع ${MEETING_FEE_SAR} ريال`}</button>
+          <button type="submit" className={`il-btn il-btn--${down ? 'secondary' : 'primary'}`} disabled={busy}>{busy ? 'لحظات…' : down ? 'إعادة المحاولة' : `ادفع ${MEETING_FEE_SAR} ريال`}</button>
           <PayTerms />
           <small>مدى أو Apple Pay أو البطاقة (فيزا، ماستركارد) عبر صفحة مُيسّر الآمنة. بيانات بطاقتك ما تمر علينا ولا نحفظها.</small>
         </form>
       ) : (
         <div style={{ width: '100%' }}>
           <p>المبلغ: <strong>{co.amount_halalas / 100}</strong> ريال.</p>
-          {err && <p className="jm-warn" role="alert">{err}</p>}
+          {err && <p className="sx-warn" role="alert">{err}</p>}
           <div ref={holder} dir="ltr" lang="ar" style={{ background: '#fff', borderRadius: 12, padding: 12 }} />
           <PayTerms />
         </div>

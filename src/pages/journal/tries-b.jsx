@@ -68,7 +68,7 @@ function FiveSeconds() {
       <div className="g-five-timer" role="timer" aria-live="off" aria-label={`${left} ثواني`}>
         <svg viewBox="0 0 132 132" aria-hidden="true">
           <circle cx="66" cy="66" r="58" fill="none" stroke="rgba(11,11,12,.15)" strokeWidth="8" />
-          <circle cx="66" cy="66" r="58" fill="none" stroke="#0b0b0c" strokeWidth="8" strokeDasharray={C.toFixed(1)} strokeDashoffset={((1 - left / 5) * C).toFixed(1)} />
+          <circle cx="66" cy="66" r="58" fill="none" stroke="#0F1B2D" strokeWidth="8" strokeDasharray={C.toFixed(1)} strokeDashoffset={((1 - left / 5) * C).toFixed(1)} />
         </svg>
         <b>{left}</b>
       </div>

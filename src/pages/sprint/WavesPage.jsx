@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Seo from '../../components/Seo';
 import SprintShell from './SprintShell';
+import { Section, Button, Faq } from '../../inner-light';
 import { PRICES, fmt } from "../../content/prices.js";
 import { toPortal } from "../../lib/portal";
 import {
@@ -15,29 +16,27 @@ import {
 function WaveCard({ wave, seats, loaded }) {
   const wkey = wave.key || 'next';
   return (
-    <article className="jw-wave" aria-label={wave.label_ar}>
-      <p className="jw-wave-k">{wave.label_ar}</p>
-      <h3 className="jw-wave-d">{START_LINE_AR}</h3>
-      <p className="jw-wave-t">ويكون فيه مدرب. الحصص {CLASS_TIME_AR}</p>
-      <div className="jw-pk">
+    <article className="sx-wave" aria-label={wave.label_ar}>
+      <p className="sx-wave-k">{wave.label_ar}</p>
+      <h3 className="sx-wave-d">{START_LINE_AR}</h3>
+      <p className="sx-wave-t">ويكون فيه مدرب. الحصص {CLASS_TIME_AR}</p>
+      <div className="sx-pk">
         {WAVE_PACKAGES.map((pk) => {
           const s = seats?.[pk.id];
           return (
-            <div key={pk.id} className="jw-pk-row">
+            <div key={pk.id} className="sx-pk-row">
               <div>
                 <strong>{pk.name}</strong>
-                <span className="jw-price"><bdi>{pk.price.toLocaleString('en-US')}</bdi> ريال {pk.note}</span>
+                <span className="sx-price"><bdi>{pk.price.toLocaleString('en-US')}</bdi> ريال {pk.note}</span>
               </div>
-              <div className="jw-seats" aria-live="polite">
-                {!loaded ? <span className="jw-muted">جارٍ تحميل المقاعد…</span>
+              <div className="sx-seats" aria-live="polite">
+                {!loaded ? <span className="sx-muted">جارٍ تحميل المقاعد…</span>
                   : s ? (s.remaining > 0
                     ? <span>المقاعد المتبقية <strong><bdi>{s.remaining}</bdi></strong> من <bdi>{s.seats}</bdi></span>
                     : <span>اكتملت المقاعد لهذه الدفعة.</span>)
-                    : <span className="jw-muted">تعذّر عرض المقاعد الآن</span>}
+                    : <span className="sx-muted">تعذّر عرض المقاعد الآن</span>}
               </div>
-              <a className="ja-btn ja-btn--primary jw-btn" href="/#packages">
-                شوف الباقات
-              </a>
+              <Button href="/#packages">شوف الباقات</Button>
             </div>
           );
         })}
@@ -58,56 +57,55 @@ export default function WavesPage() {
   }, []);
   const list = state.waves ? state.waves.slice(0, 1) : FALLBACK_WAVES;
   return (
-    <SprintShell chunk="WavesPage" waText="مرحباً، عندي سؤال عن القروبات الجماعية">
+    <SprintShell path="/waves" chunk="WavesPage">
       <Seo path="/waves" />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(wavesFaqLd())}</script>
       </Helmet>
 
-      <section className="jx-hero" aria-labelledby="jw-h">
-        <p className="ja-kicker">القروبات الجماعية</p>
-        <h1 className="ja-h1" id="jw-h">انضم إلى القروب القادم</h1>
-        <p className="ja-lead">
+      <Section tight className="sx-hero" labelledby="jw-h">
+        <p className="il-eyebrow">القروبات الجماعية</p>
+        <h1 className="il-h1" id="jw-h">انضم إلى القروب القادم</h1>
+        <p className="il-lead">
           قروبات إنجليزي مباشرة أونلاين مع مدربين ومدربات سعوديين، والحصص {CLASS_TIME_AR}.
           يمكنك اختيار الباقة وتقديم طلبك في 5 دقائق تقريباً.
         </p>
-      </section>
+      </Section>
 
-      <section aria-labelledby="jw-waves-h">
-        <h2 className="jx-h2" id="jw-waves-h">المقاعد المتبقية في القروب القادم</h2>
-        <div className="jw-waves">
+      <Section tight labelledby="jw-waves-h" className="sx-sec">
+        <h2 className="sx-h2" id="jw-waves-h">المقاعد المتبقية في القروب القادم</h2>
+        <div className="sx-waves">
           {list.map((w) => (
             <WaveCard key={w.key || w.date || "next"} wave={w} seats={state.waves ? w.packages : null} loaded={state.loaded} />
           ))}
         </div>
-        <p className="jx-note">
+        <p className="sx-note">
           الأسعار شهرية: أساس {PRICES.asas} ريال، وتميّز {fmt(PRICES.tamayuz)} ريال. عدد المقاعد يُقرأ مباشرة من نظام الحجز عند فتح الصفحة.
         </p>
-      </section>
+      </Section>
 
-      <section className="jx-fee" aria-labelledby="jw-lt-h">
-        <h2 className="jx-h2" id="jw-lt-h">ما مستواك الحالي؟</h2>
-        <p className="jx-fee-note">اختبار المستوى مجاني وقصير، ونتيجته تحدد القروب الأنسب لك.</p>
-        <p><a className="ja-btn ja-btn--big jw-ghost" href="/level-test">اختبار المستوى المجاني</a></p>
-      </section>
-
-      <section aria-labelledby="jw-faq-h">
-        <h2 className="jx-h2" id="jw-faq-h">أسئلة عن القروبات</h2>
-        <div className="jx-faq">
-          {WAVES_FAQ.map((f) => (
-            <details key={f.q} className="jx-qa">
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
+      <Section tight labelledby="jw-lt-h" className="sx-sec">
+        <div className="sx-fee">
+          <h2 className="sx-h2" id="jw-lt-h">ما مستواك الحالي؟</h2>
+          <p className="sx-fee-note">اختبار المستوى مجاني وقصير، ونتيجته تحدد القروب الأنسب لك.</p>
+          <p className="sx-actions"><Button href="/level-test" variant="secondary">اختبار المستوى المجاني</Button></p>
         </div>
-      </section>
+      </Section>
 
-      <section className="jx-cta" aria-labelledby="jw-cta-h">
-        <h2 className="jx-h2" id="jw-cta-h">ابدأ من الباقات</h2>
-        <p>اختر الباقة اللي تناسبك واشترك مباشرة، ونحجز لك مقعداً في القروب المناسب لمستواك ووقتك.</p>
-        <a className="ja-btn ja-btn--primary ja-btn--big" href="/#packages">شوف الباقات</a>
-      </section>
+      <Section tight labelledby="jw-faq-h" className="sx-sec">
+        <h2 className="sx-h2" id="jw-faq-h">أسئلة عن القروبات</h2>
+        <div className="sx-faq">
+          <Faq items={WAVES_FAQ.map((f) => ({ q: f.q, a: f.a }))} />
+        </div>
+      </Section>
+
+      <Section tight labelledby="jw-cta-h" className="sx-sec">
+        <div className="sx-box">
+          <h2 className="sx-h2" id="jw-cta-h">ابدأ من الباقات</h2>
+          <p>اختر الباقة اللي تناسبك واشترك مباشرة، ونحجز لك مقعداً في القروب المناسب لمستواك ووقتك.</p>
+          <Button href="/#packages">شوف الباقات</Button>
+        </div>
+      </Section>
     </SprintShell>
   );
 }

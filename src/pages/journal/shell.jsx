@@ -1,18 +1,11 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import "../../styles/v1-tokens.css";
-import "../../styles/v5-tokens.css";
-// Inlined, as on the homepage: the prerendered page paints styled at once.
-import NEXT_CSS from "../next/next.css?inline";
-import GALLERY_CSS from "./gallery.css?inline";
-import SCENES_A_CSS from "./scenes-a.css?inline";
-import SCENES_B_CSS from "./scenes-b.css?inline";
-import TRIES_B_CSS from "./tries-b.css?inline";
-import { V1Footer } from "../v1/V1Closing";
-import Header from "../next/Header";
-import { JOURNAL_PATH, parseInline } from "../../content/journal/index.js";
-
-const CSS = NEXT_CSS + GALLERY_CSS + SCENES_A_CSS + SCENES_B_CSS + TRIES_B_CSS;
+import { LightPage } from "../../inner-light";
+import "./gallery.css";
+import "./scenes-a.css";
+import "./scenes-b.css";
+import "./tries-b.css";
+import { parseInline } from "../../content/journal/index.js";
 
 /** {{English}} → isolated LTR run, **x** → bold. */
 export function Inline({ text }) {
@@ -89,18 +82,12 @@ export function Art({ name, alt = "", eager = false, wide = false, sizes = "100v
   );
 }
 
-/** «مجلة طلاقة» chrome: self-hosted type, header, lead modal, footer. Journal pages only. */
-export default function Shell({ children, grid = true, preloadImage }) {
-  useEffect(() => {
-    document.documentElement.classList.add("jg-on");
-    return () => document.documentElement.classList.remove("jg-on", "jg-js");
-  }, []);
+/** «مجلة طلاقة» chrome: the light system's header and footer around the Gallery layout. */
+export default function Shell({ children, path, chunk, preloadImage }) {
+  useEffect(() => () => document.documentElement.classList.remove("jg-js"), []);
   return (
-    <div className="v1-scope v5-scope fx-next jg" dir="rtl">
-      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+    <LightPage path={path} chunk={chunk} className="jg">
       <Helmet>
-        <link rel="preload" as="font" type="font/woff2" href="/fonts/alexandria-var-arabic.woff2" crossOrigin="" />
-        <link rel="preload" as="font" type="font/woff2" href="/fonts/plex-arabic-400-arabic.woff2" crossOrigin="" />
         {preloadImage ? (
           <link
             rel="preload"
@@ -114,14 +101,7 @@ export default function Shell({ children, grid = true, preloadImage }) {
           />
         ) : null}
       </Helmet>
-      <Header page={JOURNAL_PATH} />
-      {grid ? (
-        <div className="g-cols" aria-hidden="true">
-          {Array.from({ length: 12 }, (_, i) => <i key={i} />)}
-        </div>
-      ) : null}
       {children}
-      <div className="fx-footer"><V1Footer /></div>
-    </div>
+    </LightPage>
   );
 }

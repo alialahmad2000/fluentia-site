@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Seo from "../../components/Seo";
-import SiteHeader from "../../components/SiteHeader";
-import { Container, EyebrowLabel, Reveal } from "../../components/landing";
+import { LightPage, Section, Crumbs } from "../../inner-light";
 import { ARTICLES } from "../../content/articles";
-import LegalFooter from "../../components/LegalFooter";
+import "./articles.css";
 
 const SITE = "https://fluentia.academy";
 
+/** /articles — light hub (inner-light P8): a lead article, then the rest in a grid. Same content, links and JSON-LD as before. */
 export default function ArticlesIndex() {
   const collectionLd = {
     "@context": "https://schema.org",
@@ -20,155 +20,39 @@ export default function ArticlesIndex() {
   };
 
   return (
-    <div className="lp-scope" style={{ minHeight: "100vh" }}>
+    <LightPage path="/articles" chunk="ArticlesIndex" className="ar">
       <Seo path="/articles" />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(collectionLd)}</script>
       </Helmet>
 
-      <SiteHeader src="articles" />
-
-      <Container style={{ paddingBlock: "var(--lp-space-3xl)" }}>
-        <Reveal>
-          <div style={{ maxWidth: "var(--lp-max-w-text)", marginBottom: "var(--lp-space-2xl)" }}>
-            <EyebrowLabel>المقالات</EyebrowLabel>
-            <h1
-              style={{
-                fontFamily: "var(--lp-font-display)",
-                fontSize: "var(--lp-display-2)",
-                fontWeight: 800,
-                color: "var(--lp-text-strong)",
-                lineHeight: 1.2,
-                letterSpacing: "-0.02em",
-                margin: 0,
-                marginBottom: "var(--lp-space-md)",
-              }}
-            >
-              مقالات طلاقة
-            </h1>
-            <p
-              style={{
-                fontSize: "var(--lp-body-l)",
-                color: "var(--lp-text-muted)",
-                lineHeight: 1.7,
-                margin: 0,
-              }}
-            >
-              كتابات صريحة عن تعلّم الإنجليزي للكبار — لماذا تتعثّر المحاولات، وكيف تكسر الحاجز فعلاً.
-            </p>
-            <Link
-              to="/work-english"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "var(--lp-space-sm)",
-                minHeight: 44,
-                marginTop: "var(--lp-space-lg)",
-                padding: "0 var(--lp-space-lg)",
-                borderRadius: "999px",
-                border: "1px solid var(--lp-border-amber)",
-                background: "linear-gradient(180deg, var(--lp-bg-raised), var(--lp-bg-elevated))",
-                color: "var(--lp-amber-bright)",
-                fontSize: "var(--lp-body-s)",
-                fontWeight: 600,
-                textDecoration: "none",
-              }}
-            >
-              الإنجليزي للعمل: مصطلحات كل مجال
-              <span aria-hidden>←</span>
-            </Link>
-          </div>
-        </Reveal>
-
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
-            gap: "var(--lp-space-lg)",
-          }}
-        >
-          {ARTICLES.map((a, i) => (
-            <Reveal key={a.slug} delay={i * 0.06}>
-              <Link
-                to={`/articles/${a.slug}`}
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  height: "100%",
-                  textDecoration: "none",
-                  padding: "var(--lp-space-xl)",
-                  background:
-                    "linear-gradient(180deg, var(--lp-bg-raised), var(--lp-bg-elevated))",
-                  border: "1px solid var(--lp-border-subtle)",
-                  borderRadius: "var(--lp-radius-lg)",
-                  transition:
-                    "transform var(--lp-dur-med) var(--lp-ease), border-color var(--lp-dur-med) var(--lp-ease)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = "translateY(-4px)";
-                  e.currentTarget.style.borderColor = "var(--lp-border-amber)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = "translateY(0)";
-                  e.currentTarget.style.borderColor = "var(--lp-border-subtle)";
-                }}
-              >
-                <div
-                  style={{
-                    color: "var(--lp-amber)",
-                    fontFamily: "var(--lp-font-display)",
-                    fontSize: "var(--lp-caption)",
-                    fontWeight: 700,
-                    letterSpacing: "0.12em",
-                    marginBottom: "var(--lp-space-md)",
-                  }}
-                >
-                  {a.eyebrow}
-                </div>
-                <h2
-                  style={{
-                    fontFamily: "var(--lp-font-display)",
-                    fontSize: "var(--lp-h3)",
-                    fontWeight: 800,
-                    color: "var(--lp-text-strong)",
-                    lineHeight: 1.35,
-                    margin: 0,
-                    marginBottom: "var(--lp-space-md)",
-                  }}
-                >
-                  {a.title}
-                </h2>
-                <p
-                  style={{
-                    fontSize: "var(--lp-body-s)",
-                    color: "var(--lp-text-muted)",
-                    lineHeight: 1.7,
-                    margin: 0,
-                    marginBottom: "var(--lp-space-lg)",
-                  }}
-                >
-                  {a.description}
-                </p>
-                <div
-                  style={{
-                    marginTop: "auto",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "var(--lp-space-sm)",
-                    color: "var(--lp-amber-bright)",
-                    fontSize: "var(--lp-body-s)",
-                    fontWeight: 600,
-                  }}
-                >
-                  اقرأ المقال
-                  <span aria-hidden>←</span>
-                </div>
-              </Link>
-            </Reveal>
-          ))}
+      <Section tight className="ar-hub-head">
+        <Crumbs items={[{ href: "/", label: "الرئيسية" }, { label: "المقالات" }]} />
+        <div className="ar-hub-t">
+          <p className="il-eyebrow">المقالات</p>
+          <h1 className="il-h1">مقالات طلاقة</h1>
+          <p className="il-lead">كتابات صريحة عن تعلّم الإنجليزي للكبار — لماذا تتعثّر المحاولات، وكيف تكسر الحاجز فعلاً.</p>
+          <Link to="/work-english" className="ar-pill">
+            الإنجليزي للعمل: مصطلحات كل مجال
+            <span aria-hidden="true">←</span>
+          </Link>
         </div>
-      </Container>
-      <footer style={{ padding: '28px 20px 36px', borderTop: '1px solid rgba(148,163,184,.18)', color: '#94a3b8' }}><LegalFooter /></footer>
-    </div>
+      </Section>
+
+      <Section tight className="ar-hub-list">
+        <ul className="ar-grid">
+          {ARTICLES.map((a, i) => (
+            <li key={a.slug} className={i === 0 ? "is-lead" : undefined}>
+              <Link to={`/articles/${a.slug}`} className="ar-card">
+                <span className="ar-card-e">{a.eyebrow}</span>
+                <h2 className="ar-card-t">{a.title}</h2>
+                <p className="ar-card-d">{a.description}</p>
+                <span className="ar-card-go">اقرأ المقال <span aria-hidden="true">←</span></span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </LightPage>
   );
 }

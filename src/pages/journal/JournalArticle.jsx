@@ -128,7 +128,7 @@ function ArticleView({ article }) {
   let firstP = true;
 
   return (
-    <Shell preloadImage={`plate-${article.slug}`}>
+    <Shell path={journalPath(article.slug)} chunk="JournalArticle" preloadImage={`plate-${article.slug}`}>
       <Seo entry={seo} />
       <Helmet>
         <meta property="article:published_time" content={article.date} />
@@ -137,7 +137,7 @@ function ArticleView({ article }) {
         <script type="application/ld+json">{JSON.stringify(crumbs)}</script>
       </Helmet>
       <div className="g-progress" aria-hidden="true"><i ref={barRef} /></div>
-      <main>
+      <div>
         <article className={`g-x g-x--${x.plate} g-pull-${x.pull} g-ld-${x.lead}`}>
           <header id="fx-top" className="g-plate">
             <div className="g-plate-art" ref={artRef}>
@@ -263,7 +263,7 @@ function ArticleView({ article }) {
             </section>
           ) : null}
         </article>
-      </main>
+      </div>
       {share ? <ShareSheet article={article} number={number} quote={share} onClose={() => setShare(null)} /> : null}
     </Shell>
   );

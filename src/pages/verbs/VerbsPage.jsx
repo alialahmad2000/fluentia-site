@@ -1,8 +1,7 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import Seo from "../../components/Seo";
-import BrandMark from "../../components/BrandMark";
-import Starfield from "../next/Starfield";
+import { LightPage } from "../../inner-light";
 import { GROUPS, IRREGULAR_VERBS, TIERS, VERB_COUNT } from "../../content/irregularVerbs";
 import { SITE } from "../../content/seo";
 import { track } from "../../lib/track";
@@ -11,7 +10,6 @@ import { KEYS, normalize, onPlaying, playVerb, readJson, writeJson } from "./lib
 import { IconSprite, ListHead, Mixed, VerbRow } from "./VerbList";
 import Practice from "./Practice";
 import VERBS_CSS from "./verbs.css?inline";
-import LegalFooter from "../../components/LegalFooter";
 
 /**
  * /verbs — «الأفعال الشاذة», Fluentia's first free public tool.
@@ -118,7 +116,7 @@ function StickyCta() {
     let io = null;
     // Over the practice card it would sit on «أعرفه»; over the footer, on its links.
     const covered = new Set();
-    const targets = [document.getElementById("vb-practice"), document.querySelector(".vb-foot")].filter(Boolean);
+    const targets = [document.getElementById("vb-practice"), document.querySelector(".il-footer")].filter(Boolean);
     if (targets.length && typeof IntersectionObserver !== "undefined") {
       io = new IntersectionObserver((entries) => {
         entries.forEach((e) => (e.isIntersecting ? covered.add(e.target) : covered.delete(e.target)));
@@ -255,7 +253,7 @@ export default function VerbsPage() {
   const latinQuery = /^[a-z\s]+$/.test(q);
 
   return (
-    <div className="vb" dir="rtl" lang="ar">
+    <LightPage path="/verbs" chunk="VerbsPage" className="vb">
       <style dangerouslySetInnerHTML={{ __html: VERBS_CSS }} />
       <link rel="preload" as="font" type="font/woff2" href="/fonts/kufam-800-arabic.woff2" crossOrigin="" />
       <Seo path="/verbs" />
@@ -264,22 +262,9 @@ export default function VerbsPage() {
         <script type="application/ld+json">{JSON.stringify(appLd)}</script>
         <script type="application/ld+json">{JSON.stringify(crumbLd)}</script>
       </Helmet>
-      <Starfield density={stars} />
       <IconSprite />
 
-      <header className="vb-top">
-        <a href="/" className="vb-brand" aria-label="أكاديمية طلاقة — الصفحة الرئيسية">
-          <BrandMark size={26} />
-          <span className="vb-brand-ar">طلاقة</span>
-        </a>
-        <nav className="vb-nav" aria-label="أقسام الصفحة">
-          <a href="#vb-table">الجدول</a>
-          <a href="#vb-practice">التدريب</a>
-          <a href="#vb-faq">أسئلة شائعة</a>
-        </nav>
-      </header>
-
-      <main className="vb-main">
+      <div className="vb-main">
         <section className="vb-hero" aria-labelledby="vb-h1">
           <p className="vb-eyebrow">{HERO.eyebrow}</p>
           <h1 id="vb-h1" className="vb-h1">{HERO.h1}</h1>
@@ -448,24 +433,9 @@ export default function VerbsPage() {
         </section>
 
         <CtaBox pos="end" />
-      </main>
-
-      <footer className="vb-foot">
-        <a href="/" className="vb-brand">
-          <BrandMark size={22} />
-          <span className="vb-brand-ar">أكاديمية طلاقة</span>
-        </a>
-        <nav aria-label="روابط">
-          <a href="/">الرئيسية</a>
-          <a href="/level-test">اختبار تحديد المستوى</a>
-          <a href="/work-english">الإنجليزي للعمل</a>
-          <a href="/articles">مقالات</a>
-        </nav>
-        <p className="vb-foot-note">أداة مجانية من أكاديمية طلاقة. النطق مولّد آلياً بصوت أمريكي.</p>
-        <LegalFooter style={{ width: '100%', flexBasis: '100%', marginTop: 18 }} />
-      </footer>
+      </div>
 
       <StickyCta />
-    </div>
+    </LightPage>
   );
 }

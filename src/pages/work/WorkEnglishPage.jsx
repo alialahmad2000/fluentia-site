@@ -2,15 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Seo from "../../components/Seo";
-import BrandMark from "../../components/BrandMark";
-import { PrimaryCTA } from "../../components/landing";
 import NotFound from "../NotFound";
 import { getWorkPage, termCount, workPath, WORK_HUB_PATH, WORK_PAGES } from "../../content/workEnglish";
 import { workPageSeo, SITE } from "../../content/seo";
 import { useTrialHref } from "../../lib/trialLink";
 import { track } from "../../lib/track";
+import { LightPage, Section, Button, Crumbs, Faq } from "../../inner-light";
 import "./work.css";
-import LegalFooter from "../../components/LegalFooter";
 
 /* ============================================================================
  * /work-english/:slug — one field's work-English glossary.
@@ -25,20 +23,6 @@ import LegalFooter from "../../components/LegalFooter";
  * Content is data (src/content/work-english/<slug>.js). No 2nd-person gendered
  * verbs in the template copy — the reader's gender is unknown.
  * ========================================================================== */
-
-export function WorkBar() {
-  return (
-    <div className="we-bar">
-      <div className="we-wrap">
-        <Link to="/" className="we-brand" aria-label="أكاديمية طلاقة — الرئيسية">
-          <BrandMark size={26} />
-          <span>طلاقة</span>
-        </Link>
-        <Link to={WORK_HUB_PATH} className="we-barlink">الإنجليزي للعمل ←</Link>
-      </div>
-    </div>
-  );
-}
 
 function useSpeech(field) {
   const [can, setCan] = useState(false);
@@ -127,7 +111,7 @@ export default function WorkEnglishPage() {
     : null;
 
   return (
-    <div className="lp-scope we">
+    <LightPage path="/work-english" chunk="WorkEnglishPage" className="we">
       <Seo entry={workPageSeo(page)} />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>
@@ -136,54 +120,53 @@ export default function WorkEnglishPage() {
         {faqLd ? <script type="application/ld+json">{JSON.stringify(faqLd)}</script> : null}
       </Helmet>
 
-      <WorkBar />
+      <Section tight className="we-hero">
+        <Crumbs items={[{ href: "/", label: "الرئيسية" }, { href: WORK_HUB_PATH, label: "الإنجليزي للعمل" }, { label: page.field }]} />
+        <div className="we-hero-grid">
+          <div>
+            <p className="il-eyebrow">الإنجليزي للعمل</p>
+            <h1 className="il-h1 we-h1">{page.h1}</h1>
+            <p className="we-answer">
+              تقدّم أكاديمية طلاقة (<bdi dir="ltr">Fluentia Academy</bdi>) في هذه الصفحة {nTerms} مصطلحاً في {page.field} بالإنجليزي مع الترجمة العربية ومثال لكل مصطلح،
+              و{page.phrases.length} جملة جاهزة و{page.mistakes.length} أخطاء شائعة. القائمة مجانية وقابلة للطباعة بصيغة PDF، وبعدها نموذج وحدة على نص من
+              المجال نفسه بدون حساب. آخر تحديث {page.dateModified}.
+            </p>
+            <div className="we-intro">
+              {page.intro.map((p, i) => <p key={i}>{p}</p>)}
+            </div>
+          </div>
+          <div className="we-aside">
+            <div className="we-stats">
+              <span className="we-stat"><b>{nTerms}</b><span>مصطلحاً</span></span>
+              <span className="we-stat"><b>{page.phrases.length}</b><span>جملة جاهزة</span></span>
+              <span className="we-stat"><b>{page.mistakes.length}</b><span>أخطاء شائعة</span></span>
+            </div>
+            <div className="we-actions">
+              <Button
+                variant="secondary"
+                onClick={() => { track("work_glossary_print", { field: page.slug }); window.print(); }}
+              >
+                طباعة القائمة أو حفظها PDF
+              </Button>
+              <Button
+                href={trialHref}
+                cta={`work_${page.slug}_top`}
+                onClick={() => track("trial_click", { source: "work_english", field: page.slug, position: "top" })}
+              >
+                شوف نموذج وحدة من هذا المجال ←
+              </Button>
+            </div>
+          </div>
+        </div>
+        <ul className="we-toc" aria-label="أقسام الصفحة">
+          {page.groups.map((g, i) => <li key={g.title}><a href={`#g-${i}`}>{g.title}</a></li>)}
+          <li><a href="#phrases">جمل جاهزة</a></li>
+          <li><a href="#mistakes">أخطاء شائعة</a></li>
+          {page.dialogue ? <li><a href="#dialogue">حوار من العمل</a></li> : null}
+        </ul>
+      </Section>
 
-      <main className="we-wrap">
-        <header className="we-head">
-          <nav className="we-crumbs" aria-label="مسار الصفحة">
-            <Link to="/">الرئيسية</Link><span aria-hidden>/</span>
-            <Link to={WORK_HUB_PATH}>الإنجليزي للعمل</Link><span aria-hidden>/</span>
-            <span>{page.field}</span>
-          </nav>
-          <h1 className="we-h1">{page.h1}</h1>
-          <p className="we-answer">
-            تقدّم أكاديمية طلاقة (Fluentia Academy) في هذه الصفحة {nTerms} مصطلحاً في {page.field} بالإنجليزي مع الترجمة العربية ومثال لكل مصطلح،
-            و{page.phrases.length} جملة جاهزة و{page.mistakes.length} أخطاء شائعة. القائمة مجانية وقابلة للطباعة بصيغة PDF، وبعدها نموذج وحدة على نص من
-            المجال نفسه بدون حساب. آخر تحديث {page.dateModified}.
-          </p>
-          <div className="we-intro">
-            {page.intro.map((p, i) => <p key={i}>{p}</p>)}
-          </div>
-          <div className="we-stats">
-            <span className="we-stat"><b>{nTerms}</b> مصطلحاً</span>
-            <span className="we-stat"><b>{page.phrases.length}</b> جملة جاهزة</span>
-            <span className="we-stat"><b>{page.mistakes.length}</b> أخطاء شائعة</span>
-          </div>
-          <div className="we-actions">
-            <button
-              type="button"
-              className="we-ghost"
-              onClick={() => { track("work_glossary_print", { field: page.slug }); window.print(); }}
-            >
-              طباعة القائمة أو حفظها PDF
-            </button>
-            <a
-              className="we-ghost"
-              href={trialHref}
-              data-cta={`work_${page.slug}_top`}
-              onClick={() => track("trial_click", { source: "work_english", field: page.slug, position: "top" })}
-            >
-              شوف نموذج وحدة من هذا المجال ←
-            </a>
-          </div>
-          <ul className="we-toc" aria-label="أقسام الصفحة">
-            {page.groups.map((g, i) => <li key={g.title}><a href={`#g-${i}`}>{g.title}</a></li>)}
-            <li><a href="#phrases">جمل جاهزة</a></li>
-            <li><a href="#mistakes">أخطاء شائعة</a></li>
-            {page.dialogue ? <li><a href="#dialogue">حوار من العمل</a></li> : null}
-          </ul>
-        </header>
-
+      <Section tight>
         {page.groups.map((g, i) => (
           <section key={g.title} id={`g-${i}`} className="we-sec">
             <h2 className="we-h2">{g.title}</h2>
@@ -254,41 +237,35 @@ export default function WorkEnglishPage() {
             اختبار تحديد المستوى المجاني في عشر دقائق.
           </p>
           <div className="links">
-            <PrimaryCTA
+            <Button
               href={trialHref}
-              data-cta={`work_${page.slug}_cta`}
+              cta={`work_${page.slug}_cta`}
               onClick={() => track("trial_click", { source: "work_english", field: page.slug, position: "bottom" })}
             >
               شوف نموذج وحدة من مجال {page.field} ←
-            </PrimaryCTA>
-            <a className="we-ghost" href="/level-test">اختبار تحديد المستوى</a>
+            </Button>
+            <Button href="/level-test" variant="secondary">اختبار تحديد المستوى</Button>
           </div>
         </aside>
 
         {page.faq?.length ? (
-          <section className="we-sec we-faq">
+          <section className="we-sec">
             <h2 className="we-h2">أسئلة شائعة</h2>
-            {page.faq.map(({ q, a }) => (
-              <details key={q}>
-                <summary>{q}</summary>
-                <p>{a}</p>
-              </details>
-            ))}
+            <div className="we-faq-wrap">
+              <Faq items={page.faq.map(({ q, a }) => ({ q, a }))} />
+            </div>
           </section>
         ) : null}
 
-        {/* Booking door for the reader who wants a plan, not just the glossary.
-            Plain <a> so the prerendered page works before hydration. */}
-        <aside className="we-cta">
+        {/* Booking door for the reader who wants a plan, not just the glossary. */}
+        <aside className="we-cta we-cta--soft">
           <h2>الخطوة الأولى: اشترك الحين</h2>
           <p>
             تختار باقتك وتدفع مباشرة، والمجموعة تبدأ عند اكتمالها، بلا تاريخ بدء ثابت. والتدريب الفردي تقدر تشترك فيه مباشرة، أو تبدأ بلقاء مبدئي رسومه 53 ريال تُخصم من أول شهر.
           </p>
           <div className="links">
-            <PrimaryCTA href={`/prices?src=work_${page.slug}`} data-cta={`work_${page.slug}_book`}>
-              شوف الباقات ←
-            </PrimaryCTA>
-            <a className="we-ghost" href="/level-test">اختبار تحديد المستوى</a>
+            <Button href={`/prices?src=work_${page.slug}`} cta={`work_${page.slug}_book`}>شوف الباقات ←</Button>
+            <Button href="/level-test" variant="secondary">اختبار تحديد المستوى</Button>
           </div>
         </aside>
 
@@ -310,11 +287,8 @@ export default function WorkEnglishPage() {
           </ul>
         </section>
 
-        <footer className="we-foot">
-          أكاديمية طلاقة · آخر تحديث {page.dateModified}
-          <LegalFooter style={{ width: '100%', flexBasis: '100%', marginTop: 18 }} />
-        </footer>
-      </main>
-    </div>
+        <p className="we-foot">أكاديمية طلاقة · آخر تحديث {page.dateModified}</p>
+      </Section>
+    </LightPage>
   );
 }

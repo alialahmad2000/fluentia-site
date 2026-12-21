@@ -41,7 +41,7 @@ function ClockArt({ p }) {
         ) : null}
         {ticks}
         <line x1={cx} y1={cy} x2={f1(x1)} y2={f1(y1)} stroke={WHITE} strokeWidth="2" />
-        <rect x="118" y="168" width="164" height="64" fill="#0b0b0c" />
+        <rect x="118" y="168" width="164" height="64" fill="#0F1B2D" />
         <text x={cx} y={cy + 20} textAnchor="middle" fill={WHITE} direction="ltr" style={{ font: `900 58px ${DISP}`, fontFeatureSettings: '"tnum"' }}>{`${mm}:${ss}`}</text>
       </svg>
       <ol className="g-stations" aria-label="المحطات الخمس">
@@ -102,12 +102,12 @@ function PlugArt({ p }) {
   return (
     <svg viewBox="0 0 800 360" role="img" aria-label="فيش بأسنان دائرية أمام مقبس بفتحات مسطّحة؛ يتغيّر شكل الأسنان فيركب">
       <rect x="150" y="60" width="200" height="240" fill={fitted ? LIME : "none"} fillOpacity={fitted ? 0.18 : 0} stroke={fitted ? LIME : WHITE} strokeOpacity={fitted ? 1 : 0.6} strokeWidth="2" />
-      <rect x="282" y="122" width="64" height="16" fill="#0b0b0c" stroke={WHITE} strokeOpacity="0.8" />
-      <rect x="282" y="202" width="64" height="16" fill="#0b0b0c" stroke={WHITE} strokeOpacity="0.8" />
+      <rect x="282" y="122" width="64" height="16" fill="#0F1B2D" stroke={WHITE} strokeOpacity="0.8" />
+      <rect x="282" y="202" width="64" height="16" fill="#0F1B2D" stroke={WHITE} strokeOpacity="0.8" />
       <g transform={`translate(${f1(x - 640)} 0)`}>
         <rect x={f1(640 - pinW + 2)} y={f1(130 - pinH / 2)} width={f1(pinW)} height={f1(pinH)} rx={f1(pinR)} fill={fitted ? LIME : WHITE} />
         <rect x={f1(640 - pinW + 2)} y={f1(210 - pinH / 2)} width={f1(pinW)} height={f1(pinH)} rx={f1(pinR)} fill={fitted ? LIME : WHITE} />
-        <rect x="640" y="80" width="150" height="200" fill="#0b0b0c" stroke={WHITE} strokeWidth="2" />
+        <rect x="640" y="80" width="150" height="200" fill="#0F1B2D" stroke={WHITE} strokeWidth="2" />
         <line x1="640" y1="180" x2="800" y2="180" stroke={WHITE} strokeOpacity="0.2" />
       </g>
       {p > 0.18 && p < 0.42 ? (

@@ -1,11 +1,11 @@
 /**
  * Quote cards in the gallery look, painted on a canvas: the article's own
- * monochrome plate (story / post crop), a black gradient, a lime block, the
+ * monochrome plate (story / post crop), a flat navy veil, a lime block, the
  * quote in huge Alexandria. Browser-only; import lazily.
  */
 export const SIZES = { story: [1080, 1920], post: [1080, 1350] };
-const LIME = "#c6ff3d";
-const INK = "#0b0b0c";
+const LIME = "#F2B544";
+const INK = "#0F1B2D";
 const DISP = "Alexandria, 'IBM Plex Sans Arabic', system-ui, sans-serif";
 const TXT = "'IBM Plex Sans Arabic', Alexandria, system-ui, sans-serif";
 
@@ -56,9 +56,7 @@ export async function paint({ kind, slug, quote, title, number }) {
   ctx.fillStyle = INK; ctx.fillRect(0, 0, W, H);
   const img = await loadImage(`/images/journal/gallery/plate-${slug}-${kind}.webp`);
   if (img) cover(ctx, img, W, H);
-  const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, "rgba(11,11,12,0.55)"); g.addColorStop(0.35, "rgba(11,11,12,0.35)"); g.addColorStop(1, "rgba(11,11,12,0.95)");
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(15,27,45,0.72)"; ctx.fillRect(0, 0, W, H);
   const m = 80;
   // top rule + brand
   ctx.direction = "rtl"; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";

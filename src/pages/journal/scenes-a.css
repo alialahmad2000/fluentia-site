@@ -9,9 +9,9 @@
 
 .jg .g-meters { width: 100%; max-width: 1000px; height: 100%; max-height: 560px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 3vw, 40px); align-items: stretch; }
 .jg .g-mcol { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; min-height: 0; }
-.jg .g-mtrack { position: relative; min-height: 120px; border-block-end: 2px solid currentColor; border-inline: 1px solid rgba(11, 11, 12, 0.25); overflow: hidden; }
+.jg .g-mtrack { position: relative; min-height: 120px; border-block-end: 2px solid currentColor; border-inline: 1px solid rgba(15, 27, 45, 0.25); overflow: hidden; }
 .jg .g-mtrack i { position: absolute; inset: 0; background: currentColor; transform-origin: 50% 100%; transform: scaleY(0.02); will-change: transform; }
-.jg .g-mcol.is-accent .g-mtrack i { background: repeating-linear-gradient(135deg, currentColor 0 6px, transparent 6px 12px); }
+.jg .g-mcol.is-accent .g-mtrack i { background: var(--lime); }
 .jg .g-mlabel { display: grid; gap: 2px; font-family: var(--g-disp); font-weight: 800; font-size: clamp(14px, 2.2vw, 26px); line-height: 1.35; }
 .jg .g-men { font-family: var(--g-text); font-weight: 600; font-size: clamp(10px, 1.4vw, 15px); letter-spacing: 0.02em; word-break: break-word; opacity: 0.8; }
 

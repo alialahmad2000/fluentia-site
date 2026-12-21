@@ -1,13 +1,12 @@
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Seo from '../../components/Seo';
-import { LegalLine, LegalLinks, LegalStyles, SiteLinks } from '../../components/LegalFooter';
-import { MARK_BOX, MARK_PATHS } from '../../lib/brandMark';
+import { LightPage, Section, Button, Faq } from '../../inner-light';
 import {
   MEETING_FEE_SAR, MEETING_HOST, MEETING_MINUTES, MEETING_STEPS, MEETING_FAQ, meetingFaqLd,
 } from '../../content/paidMeeting';
 import MeetingCheckout from './MeetingCheckout';
-import '../apply/apply.css';
+import '../sprint/sprint.css';
 
 /**
  * /meeting — «اللقاء المبدئي للتدريب الفردي» explained (2026-12-06).
@@ -16,17 +15,6 @@ import '../apply/apply.css';
  * the time is set by us. /meetings and /meeting/* still show the neutral note.
  * Flat: the .ja shell from apply.css, 1px borders, no shadows or gradients.
  */
-const WA = '966558669974';
-
-function Mark({ size = 24 }) {
-  const [bx, by, bw, bh] = MARK_BOX;
-  const tones = ['#7dd3fc', '#38bdf8', '#0ea5e9', '#0369a1'];
-  return (
-    <svg width={size} height={size * (bh / bw)} viewBox={`${bx} ${by} ${bw} ${bh}`} aria-hidden="true" focusable="false">
-      {MARK_PATHS.map(([t, d], i) => <path key={i} d={d} fill={tones[t]} />)}
-    </svg>
-  );
-}
 
 export default function MeetingExplainer() {
   // #faq-… in the URL opens that question (the FAQ is closed by default).
@@ -39,88 +27,68 @@ export default function MeetingExplainer() {
     window.addEventListener('hashchange', open);
     return () => window.removeEventListener('hashchange', open);
   }, []);
-  const waHelp = `https://wa.me/${WA}?text=${encodeURIComponent('مرحباً، عندي سؤال عن اللقاء المبدئي للتدريب الفردي')}`;
   return (
-    <div className="ja jx" dir="rtl" lang="ar" data-route-chunk="MeetingExplainer">
+    <LightPage path="/meeting" chunk="MeetingExplainer" className="sx">
       <Seo path="/meeting" />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(meetingFaqLd())}</script>
       </Helmet>
-      <LegalStyles />
-      <header className="ja-top">
-        <div className="ja-wrap ja-top-in">
-          <a href="/" className="ja-brand" aria-label="أكاديمية طلاقة، الصفحة الرئيسية">
-            <Mark size={24} />
-            <span>طلاقة</span>
-          </a>
-          <a className="ja-top-help" href={waHelp} target="_blank" rel="noopener noreferrer">مساعدة على واتساب</a>
+
+      <Section tight className="sx-hero" labelledby="jx-h">
+        <p className="il-eyebrow">التدريب الفردي</p>
+        <h1 className="il-h1" id="jx-h">اللقاء المبدئي</h1>
+        <p className="il-lead">
+          قبل ما تبدأ التدريب الفردي، تجلس {MEETING_MINUTES} مع {MEETING_HOST} على Google{' '}Meet.
+          يسمع إنجليزيك، ويفهم هدفك ووقتك، وتطلع بخطة واضحة مبنية عليك.
+        </p>
+        <ul className="sx-facts" aria-label="ملخص اللقاء">
+          <li><span>المدة</span><strong>{MEETING_MINUTES}</strong></li>
+          <li><span>مع</span><strong>{MEETING_HOST}</strong></li>
+          <li><span>أين</span><strong>Google Meet</strong></li>
+        </ul>
+      </Section>
+
+      <Section tight labelledby="jx-fee-h" className="sx-sec">
+        <div className="sx-fee">
+          <h2 className="sx-h2" id="jx-fee-h">رسوم اللقاء المبدئي</h2>
+          <p className="sx-fee-n"><strong>{MEETING_FEE_SAR}</strong> ريال</p>
+          <p className="sx-fee-note">تُخصم من أول شهر عند اشتراكك. تدفع بالبطاقة (مدى أو Apple Pay أو فيزا وماستركارد) عبر صفحة آمنة من مُيسّر، أو بتحويل بنكي ترفع إيصاله من رابط اللقاء اللي يوصلك بعد طلب اللقاء.</p>
         </div>
-      </header>
+      </Section>
 
-      <main className="ja-wrap jx-main" id="main">
-        <section className="jx-hero" aria-labelledby="jx-h">
-          <p className="ja-kicker">التدريب الفردي</p>
-          <h1 className="ja-h1" id="jx-h">اللقاء المبدئي</h1>
-          <p className="ja-lead">
-            قبل ما تبدأ التدريب الفردي، تجلس {MEETING_MINUTES} مع {MEETING_HOST} على Google{' '}Meet.
-            يسمع إنجليزيك، ويفهم هدفك ووقتك، وتطلع بخطة واضحة مبنية عليك.
-          </p>
-          <ul className="jx-facts" aria-label="ملخص اللقاء">
-            <li><span>المدة</span><strong>{MEETING_MINUTES}</strong></li>
-            <li><span>مع</span><strong>{MEETING_HOST}</strong></li>
-            <li><span>أين</span><strong>Google Meet</strong></li>
-          </ul>
-        </section>
+      <Section tight labelledby="jx-steps-h" className="sx-sec">
+        <h2 className="sx-h2" id="jx-steps-h">كيف يمشي</h2>
+        <ol className="sx-steps sx-steps--2">
+          {MEETING_STEPS.map((s, i) => (
+            <li key={s.k} className="sx-step">
+              <span className="sx-num" aria-hidden="true">{i + 1}</span>
+              <strong>{s.k}</strong>
+              <span>{s.t}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="sx-note">ما تختار الموعد بنفسك: تكتب لنا الأوقات اللي تناسبك، ويرسل لك د. علي الموعد بعد ما نراجع طلبك.</p>
+      </Section>
 
-        <section className="jx-fee" aria-labelledby="jx-fee-h">
-          <h2 className="jx-h2" id="jx-fee-h">رسوم اللقاء المبدئي</h2>
-          <p className="jx-fee-n"><strong>{MEETING_FEE_SAR}</strong> ريال</p>
-          <p className="jx-fee-note">تُخصم من أول شهر عند اشتراكك. تدفع بالبطاقة (مدى أو Apple Pay أو فيزا وماستركارد) عبر صفحة آمنة من مُيسّر، أو بتحويل بنكي ترفع إيصاله من رابط اللقاء اللي يوصلك بعد طلب اللقاء.</p>
-        </section>
+      <Section tight labelledby="jx-faq-h" className="sx-sec">
+        <h2 className="sx-h2" id="jx-faq-h">أسئلة عن اللقاء</h2>
+        <div className="sx-faq">
+          <Faq items={MEETING_FAQ.map((f) => ({ id: f.anchor.replace(/^faq-/, ''), q: f.q, a: f.a }))} />
+        </div>
+      </Section>
 
-        <section aria-labelledby="jx-steps-h">
-          <h2 className="jx-h2" id="jx-steps-h">كيف يمشي</h2>
-          <ol className="jx-steps">
-            {MEETING_STEPS.map((s, i) => (
-              <li key={s.k} className="jx-step">
-                <span className="jx-num" aria-hidden="true">{i + 1}</span>
-                <strong>{s.k}</strong>
-                <span>{s.t}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="jx-note">ما تختار الموعد بنفسك: تكتب لنا الأوقات اللي تناسبك، ويرسل لك د. علي الموعد بعد ما نراجع طلبك.</p>
-        </section>
-
-        <section aria-labelledby="jx-faq-h">
-          <h2 className="jx-h2" id="jx-faq-h">أسئلة عن اللقاء</h2>
-          <div className="jx-faq">
-            {MEETING_FAQ.map((f) => (
-              <details key={f.id} id={f.anchor} className="jx-qa">
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-
+      <Section tight className="sx-sec">
         <MeetingCheckout />
+      </Section>
 
-        <section className="jx-cta" aria-labelledby="jx-cta-h">
-          <h2 className="jx-h2" id="jx-cta-h">أو اشترك مباشرة</h2>
+      <Section tight labelledby="jx-cta-h" className="sx-sec">
+        <div className="sx-box">
+          <h2 className="sx-h2" id="jx-cta-h">أو اشترك مباشرة</h2>
           <p>اللقاء المبدئي اختياري. تقدر تختار باقتك وتدفع مباشرة، وتحدد معنا الخطة بعد الاشتراك.</p>
-          <a className="ja-btn ja-btn--primary ja-btn--big" href="/prices?src=meeting_page">اشترك الحين</a>
-          <a className="jx-sub-link" href="/#fx-lanes">قارن القروب والفردي</a>
-        </section>
-      </main>
-
-      <footer className="ja-foot">
-        <div className="ja-wrap">
-          <SiteLinks />
-          <LegalLinks />
-          <LegalLine />
+          <Button href="/prices?src=meeting_page">اشترك الحين</Button>
+          <a className="sx-sub" href="/#fx-lanes">قارن القروب والفردي</a>
         </div>
-      </footer>
-    </div>
+      </Section>
+    </LightPage>
   );
 }
