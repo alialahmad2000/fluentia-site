@@ -1004,7 +1004,7 @@ function renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, p
     const gridHeadHtml = `<h2 id="s1">${headInline(rest[at].text)}</h2>`;
     const gridHtml = renderBlocksLight([rest[slot]], toc, page.lang, page.slug, state);
     const proseHtml = renderBlocksLight([...rest.slice(0, at), ...rest.slice(slot + 1)], toc, page.lang, page.slug, state);
-    return done(emailHubMain({ page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: IL.heroLead(lead.text, inline, plainLen), gridHeadHtml, gridHtml, proseHtml, ctaHtml, emailPages: EMAIL_PAGES }), false);
+    return done(emailHubMain({ page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: IL.heroLead(lead.text, inline, plainLen), gridHeadHtml, gridHtml, proseHtml, ctaHtml, relatedHtml, emailPages: EMAIL_PAGES }), false);
   }
 
   if (page.layout === "landing") {

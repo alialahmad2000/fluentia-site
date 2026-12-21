@@ -87,7 +87,7 @@ const SAMPLE = `<div class="eh-visual" aria-hidden="true">
 </div>
 </div>`;
 
-export function emailHubMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, gridHeadHtml, gridHtml, proseHtml, ctaHtml, emailPages }) {
+export function emailHubMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, gridHeadHtml, gridHtml, proseHtml, ctaHtml, relatedHtml, emailPages }) {
   const groups = groupsOf(emailPages);
   const total = groups.reduce((n, g) => n + count(g.items), 0);
   return `${emailHubCss}
@@ -115,6 +115,7 @@ ${proseHtml}
 </div>
 <div class="il-wrap il-guide-end">
   ${ctaHtml}
+  ${relatedHtml}
 </div>${emailHubScript}`;
 }
 
