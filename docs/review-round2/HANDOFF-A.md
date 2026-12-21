@@ -39,7 +39,7 @@ Sessions B, C and D start after this one and build on its components, so everyth
 | P2 | **N13 foundation:** fresh SEO baseline, type scale, reading components, section headings, hero standard, in both page systems | DONE 2026-12-21 (`aae7070`) |
 | P3 | **N15 navigation kit** wired into guide / article / journal / emails / glossary / interview pages + interview hero fix | DONE 2026-12-21 |
 | P4 | **N4 + SEATS on the site:** one PackageCards / PackageCompare everywhere, live seat line everywhere | DONE 2026-12-21 (`9f2461d`) |
-| P5 | **N13 applied** to `/`, `/prices`, `/about` | TODO |
+| P5 | **N13 applied** to `/`, `/prices`, `/about` | DONE |
 | P6 | **QA on production + `A-REPORT.md`** | TODO |
 
 ### P1 detail
@@ -263,5 +263,53 @@ Before splitting: check Search Console for the queries each section already wins
 - No real iPhone, no real payment, no real sale moving the counter. The live server was only seen at 3; the other values were mocked in the browser.
 - Not checked that `package_cta_click` arrives in analytics (hosts are blocked in QA). The markup the tracker reads is unchanged.
 - Nothing yet shows that buyers choose المكثّف more often. Compare `package_cta_click` by package before and after 21 Dec.
+
+**Blockers:** none.
+
+### P5 · N13 on `/`, `/prices`, `/about` · DONE 2026-12-21
+**Commits on main:** `68464ba` (the three pages), `b331b3d` (/about title on Safari), `8d9f40f` (/about fonts), plus the commit that adds this entry. Live on fluentia.academy.
+
+**`/`: spacing and type only.** Same sections, order, copy, images, package cards. All of it is the last block of `sections.css`:
+1. «وش طريقة التعلّم اللي تناسبك؟» touched the chapter title above it: 14–24px of air added.
+2. The line under «قروب أو فردي» sits as far from its title as in the other chapters (6–12px added).
+3. «هل طلاقة مناسبة لك؟» and the FAQ were the only blocks in another typeface: now Readex Pro like the rest. In the fit section: label 14px, intro 17px regular, list text regular weight, 28–44px above the two cards.
+4. «أسئلة صريحة» stood about 130px above its first question: the extra top padding is gone.
+5. «وش الباقة اللي تناسبك؟»: need and answer aligned on one line, rows 6px padding.
+6. «ساعدني أختار»: even padding (20–28px); no empty gap after the last question.
+7. The note under the hero logos is 13.5px (it was the smallest reading line on the page).
+
+Left alone on purpose: package cards, the height reserved for the seat line, section rhythm, Malak's card, the final navy band.
+
+**`/prices`** (cards, seat line, register links, `rp-*` anchors, checkout links, FAQ wording unchanged)
+- Hero: navy price board with the four prices beside the title; the intro paragraph became four short facts; the jump list has short names and fits one row on desktop.
+- «ماذا تشمل…» × 4, payment, terms and «كيف تختار»: heading on one side, content on the other. Benefits are tick lists, terms are a two-column list, the المكثّف block is the only tinted one, each «لو تبي…» line ends in its package.
+- Key phrases bolded by hand in `content/guide/pricing.md`. No word changed; `{nav:}` names added.
+
+**`/about`**
+- Hero: title, first paragraph (still one paragraph, first sentence larger), two buttons (added: «شوف الباقات», «اختبر مستواك مجاناً»), and «فكرة الأكاديمية بسيطة…» moved up from the story into a navy panel.
+- The seven fact cards became one board. The numbered list, which was not a sequence, became three rows beside a real screenshot of the platform. Story timeline beside the «د. علي» card. Identity table as a card. The prices sentence became a board linking to each package on `/prices`.
+- Not changed: JSON-LD, alternateName, meta, the first paragraph's words, English version, contact band.
+- The scroll fade was removed. Text fonts now load early (`prerender-meta.mjs`): layout shift on first paint was 0.11–0.27 before P5, rose to 0.25 with the new layout, and is 0.001 now.
+
+**Files:** `src/pages/preview-light/sections.css`, `content/guide/pricing.md`, `scripts/guide/light-prices.mjs`, `scripts/prerender-meta.mjs`, `src/inner-light/il.css` (`il-pr-*` only), `src/pages/AboutPage.{jsx,css}`.
+
+**Decisions**
+- Nothing new in the shared system: the `il-pr-*` and `ab-*` classes belong to these two pages. SYSTEM.md is unchanged.
+- The hero buttons on `/about` report as `about_hero_packages` and `about_hero_level`.
+
+**Verified**
+- **Parity** against `baseline-p4/`: the same 32 differences as before P5, line for line; `/about` clean; no other page changed. `prices.md` and `llms-full.txt` differ from the old ones only by `**bold**`.
+- **Production, Chromium and WebKit, 320 / 390 / 768 / 1024 / 1440:** the three pages answer, render, no page error, no sideways scroll, no broken image. No JS (WebKit 390 and 1440, Chromium on the preview): all sections there. The P4 suite with reduced motion: cards, seat line, register links correct on the three pages.
+- **Section navigation on `/prices`:** 43 of 43 (WebKit) and 45 of 45 (Chromium).
+- Selfcheck on the preview: 135 pages, 2,125 checks, 0 failed. Contrast at least 4.5:1 on the three pages (one false alarm: «مثال من المنصة» is measured against the phone it stands above).
+- At least two rounds of screenshots per page, opened and read.
+
+**Not verified**
+- No real iPhone. No new independent score for `/prices` and `/about`: the critique was mine.
+- Clicks reaching analytics (hosts are blocked in QA).
+
+**For P6**
+- WebKit at 1024px: the header logo «طلاقة» touches the first menu item «الأسعار», on every inner page. It is older than P5 and lives in the shared header, so it was not touched here.
+- `/waves` twice showed «جارٍ تحميل المقاعد…» after the test's wait, in each engine, as in P4. Loaded 8 more times on production: filled every time, in 1.6 to 2.6 s.
 
 **Blockers:** none.
