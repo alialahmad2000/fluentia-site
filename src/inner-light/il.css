@@ -997,8 +997,46 @@ html.il-html .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
 .il-bz-lead { max-width: 34em; }
 @media (max-width: 599px) { .il-bz-lead { font-size: 16.5px; line-height: 1.85; } }
 .il-bz-actions { margin-top: 28px !important; }
-.il-bz-note { font-size: 15.5px; line-height: 1.8; color: var(--il-ink-2); }
-.il-bz-note a { color: var(--il-ink); font-weight: 600; }
+.il-bz-points { display: grid; gap: 8px; margin-inline: 0; margin-bottom: 0; padding: 0; list-style: none; font-weight: 600; font-size: 16.5px; line-height: 1.7; }
+.il-bz-points li { position: relative; text-wrap: balance; padding-inline-start: 30px; }
+.il-bz-points li::before { content: ""; position: absolute; inset-inline-start: 4px; top: .42em; width: 7px; height: 12px; border: solid var(--il-ok); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.il-bz-price { font-size: 15px; color: var(--il-ink-2); }
+/* phones: the page list as two compact columns, so the first section is not nine chips away */
+@media (max-width: 640px) {
+  .il-bz-toc ul, .il-bz-toc ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .il-bz-toc li, .il-bz-toc li a { display: flex; width: 100%; }
+  .il-bz-toc li a { align-items: center; min-height: 48px; padding: 6px 12px; border-radius: var(--il-r-s); font-size: 13.5px; line-height: 1.5; }
+}
+.il-bz-answer { max-width: 46em; margin-bottom: 36px; }
+.il-bz-answer > p + p { margin-top: 10px; }
+
+/* «ليش طلاقة»: one ruled panel, a large real figure per cell */
+.il-bz-why { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; margin: 0; padding: 0; list-style: none; background: var(--il-line-2); border: 1px solid var(--il-line-2); border-radius: var(--il-r-l); overflow: hidden; }
+.il-bz-why > li { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-content: start; column-gap: 12px; padding: 18px 16px; background: var(--il-surface); }
+.il-bz-why > li.il-navy { background: var(--il-navy); color: var(--il-cream); }
+.il-bz-mark { grid-row: span 2; font-family: var(--il-display); font-weight: var(--il-display-w); font-size: 20px; line-height: 1.45; white-space: nowrap; }
+.il-bz-why > li:nth-child(6) .il-bz-mark { white-space: normal; font-size: 19px; }
+.il-bz-why-t { font-weight: 700; font-size: 17px; line-height: 1.55; text-wrap: balance; }
+.il-bz-why-d { margin-top: 4px; font-size: 15.5px; line-height: 1.8; color: var(--il-ink-2); text-wrap: pretty; }
+.il-bz-why > li.il-navy .il-bz-mark { color: var(--il-gold); }
+.il-bz-why > li.il-navy .il-bz-why-d { color: var(--il-on-navy-2); }
+.il .il-bz-why-d a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 700px) { .il-bz-why { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) {
+  .il-bz-why { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .il-bz-why > li { display: flex; flex-direction: column; padding: 28px 24px 30px; }
+  .il-bz-mark, .il-bz-why > li:nth-child(6) .il-bz-mark { font-size: 42px; line-height: 1.3; min-height: 1.3em; margin-bottom: 18px; white-space: nowrap; }
+}
+
+/* what HR receives: three ruled columns */
+.il-bz-cols { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+.il-bz-cols > li { display: flex; flex-direction: column; gap: 6px; padding-block: 18px; border-top: 2px solid var(--il-ink); }
+@media (min-width: 760px) { .il-bz-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } }
+
+/* what staff learn: term and text on one ruled row */
+.il-bz-dl { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--il-line-2); }
+.il-bz-dl > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding-block: 18px; border-top: 1px solid var(--il-line-2); }
+@media (min-width: 760px) { .il-bz-dl > li { grid-template-columns: 15em minmax(0, 1fr); gap: 32px; align-items: baseline; } }
 .il-bz-side { min-width: 0; }
 
 /* the product-UI card: a sample HR report */
@@ -1056,15 +1094,9 @@ html.il-html .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
 }
 
 /* feature cards */
-.il-bz-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 0; padding: 0; list-style: none; }
-.il-bz-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 26px 24px; background: var(--il-surface); border: 1px solid var(--il-line); border-radius: var(--il-r-l); }
-.il-section.il-surface .il-bz-card { background: var(--il-page); }
 .il-bz-card-t { font-family: var(--il-display); font-weight: var(--il-display-w); font-size: 19px; line-height: 1.5; text-wrap: balance; }
 .il-bz-card-d { color: var(--il-ink-2); text-wrap: pretty; }
-@media (min-width: 760px) { .il-bz-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .il-bz-cards--lrn { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .il-bz-cards--lrn { grid-template-columns: repeat(6, minmax(0, 1fr)); } .il-bz-cards--lrn > li { grid-column: span 2; } .il-bz-cards--lrn > li:nth-child(n+4) { grid-column: span 3; } }
 
-/* the sample report as a product table */
 .il-bz-sample-n { max-width: 46em; margin-bottom: 22px; color: var(--il-ink-2); text-wrap: pretty; }
 .il-bz-sample-n strong { color: var(--il-ink); }
 .il-bz-rep, .il-bz-sched { background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-r-l); overflow: hidden; }
@@ -1073,7 +1105,7 @@ html.il-html .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
 .il-bz-cell { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .il-bz-rep-tbl td .il-bz-bar { width: 120px; max-width: 100%; margin: 0; }
 .il-bz-pill { display: inline-block; padding: 0 12px; border-radius: var(--il-pill); background: var(--il-navy); color: var(--il-cream); font-weight: 700; font-size: 14px; line-height: 1.8; }
-.il-bz-chip { display: inline-block; padding: 4px 12px; border-radius: var(--il-r-s); background: var(--il-sunken); border-inline-start: 3px solid var(--il-gold); color: var(--il-ink); font-size: 14.5px; line-height: 1.7; }
+.il-bz-chip { display: inline-block; padding: 4px 12px; border-radius: var(--il-r-s); background: var(--il-sunken); color: var(--il-ink); font-size: 14.5px; line-height: 1.7; }
 @media (max-width: 759px) {
   .il-bz-rep .il-table--stack tr, .il-bz-sched .il-table--stack tr { background: none; border: 0; border-radius: 0; border-top: 1px solid var(--il-line); padding-inline: 18px; }
   .il-bz-rep .il-table--stack tr + tr, .il-bz-sched .il-table--stack tr + tr { margin-top: 0; }
