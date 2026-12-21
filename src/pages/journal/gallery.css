@@ -502,7 +502,7 @@ html.jg-js .jg .g-rv:not(.is-in) { opacity: 0; transform: translateY(22px); }
 
 /* opening plate: framed photograph, then the title on the page — no overlay on the picture */
 .jg .g-plate { background: var(--il-page); color: var(--ink); min-height: 0; display: block; overflow: visible; isolation: auto; padding-top: 16px; }
-.jg .g-plate-art { position: relative; inset: auto; width: min(var(--il-wrap, 1180px), calc(100% - 2 * var(--g-gut))); margin-inline: auto; aspect-ratio: 16 / 9; border-radius: var(--il-r-l); overflow: hidden; transform: none !important; will-change: auto; background: var(--il-sunken); }
+.jg .g-plate-art { position: relative; z-index: auto; inset: auto; width: min(var(--il-wrap, 1180px), calc(100% - 2 * var(--g-gut))); margin-inline: auto; aspect-ratio: 16 / 9; border-radius: var(--il-r-l); overflow: hidden; transform: none !important; will-change: auto; background: var(--il-sunken); }
 @media (max-width: 700px) { .jg .g-plate-art { aspect-ratio: 4 / 3; } }
 .jg .g-plate-art img { object-fit: cover; }
 .jg .g-motif, .jg .g-shape, .jg .g-cue { display: none !important; }
@@ -535,3 +535,4 @@ html.jg-js .jg .g-rv:not(.is-in) { opacity: 0; transform: translateY(22px); }
 .jg .g-invite { background: var(--il-navy); color: var(--il-on-navy); }
 .jg .g-hero { background: var(--il-navy); }
 .jg .g-opt, .jg .g-pair { min-height: 56px; }
+.jg .g-plate-art picture, .jg .g-duo picture { display: block; }
