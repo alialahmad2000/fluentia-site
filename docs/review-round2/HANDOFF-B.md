@@ -37,7 +37,7 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 ## Phases
 | # | Phase | Status |
 |---|---|---|
-| P1 | **N6** stories library (first, because N8 and N3 read from it) | TODO |
+| P1 | **N6** stories library (first, because N8 and N3 read from it) | DONE (2026-12-22) |
 | P2 | **N2** `/executive` form, then **N1** `/business` | TODO |
 | P3 | **N8** `/adults` full redesign | TODO |
 | P4 | **N3** `/private` polish | TODO |
@@ -79,3 +79,20 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 - Independent pass on PRODUCTION of every bullet in the spec, not from the logs below. Fix what fails. Parity for every touched URL. Then `docs/review-round2/B-REPORT.md` in English: table of N1, N2, N3, N8, N6, N16 with status and live link, bullets that are partial or blocked with the reason, not verified, needs Ali; short Arabic summary at the end.
 
 ## Phase log
+
+### P1 (N6) · DONE · 2026-12-22 · commits f111eee, d2e7d53 (on main, live)
+**Live:** https://fluentia.academy/stories · https://fluentia.academy/stories/malak
+**Done:** one file per story (`content/stories/<slug>.md`) → `scripts/sync-stories.mjs` (checks + writes `src/data/stories.generated.js` and `storyBodies.generated.js`; first build step; `npm run stories`). Prerendered story pages with Article + BreadcrumbList, canonical, sitemap, llms.txt, CTA. `/stories`: featured video, then (from the 2nd story) «قصص من طلابنا» cards + filters (الحالة، المجال، الباقة; a group shows only with 2+ different values; no filters and no card list with one video story). Guide for Ali: `docs/stories/HOW-TO-ADD.md`, template `content/stories/_template.md`.
+**Files:** the above, `src/data/stories.js`, `src/pages/stories/{StoriesPage,StoryPage,StoryList,parts}.jsx` + `stories-page.css`, `App.jsx`, `content/seo.js` (`storySeo`), `inner-light/routes.js`, `scripts/{prerender-meta,build-sitemaps,build-guide,sync-vercel-rewrites,seo/lastmod}.mjs`, `vercel.json`, `public/_headers`, `package.json`.
+**Decisions:** only ملاك is seeded, with facts from her published words; her «باختصار» fields are left empty (they would repeat the full text below). The written text is the video captions verbatim (her last sentence is not in the site video, so it is not included). `_headers`: `/stories/*` became `*.mp4` + `*.webp` so story HTML is not cached for a week. Testimonials stay quotes. Tested with 1/3/12 temporary stories (removed, never committed).
+**Blockers:** none. **For Ali:** send new stories with written consent (HOW-TO-ADD).
+
+**How P3 (/adults) and P4 (/private) read stories** (never copy story text into a page):
+```js
+import { ALL_STORIES, STORIES, storiesFor, storyPath } from "../../data/stories";
+// ALL_STORIES: every story, featured then newest. STORIES: video stories only. storiesFor("private"): video + private.
+// each: id/slug, name, gender, kind, kindLabel, field, job, packageLabel, role, headline, excerpt, video?, poster?, duration?
+import { StoryCardLight } from "../stories/StoryList"; // light card linking to storyPath(s); its CSS is stories-page.css scoped under `.sp`
+```
+Long fields (needed, weak_points, progress, body…): `import BODIES from "../../data/storyBodies.generated.js"` → `BODIES[slug]` (keep out of pages that don't need it). The dark `StoriesProvider` + `StoryCard`/`StoriesFeature` take video stories only. Quotes without a story: `preview-light/sections/testimonials.js`. Always handle an empty list (hide the section).
+
