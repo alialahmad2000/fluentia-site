@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>تطبيق طلاقة للماك: تحميل | أكاديمية طلاقة Fluentia Academy</title>
 <meta name="description" content="تطبيق طلاقة لأجهزة الماك: المنصة نفسها وبالحساب نفسه في تطبيق مستقل، أسرع من المتصفح، وتصله التحديثات تلقائيًا. مجاني لطلاب أكاديمية طلاقة.">
-<meta name="theme-color" content="#0a1020">
+<meta name="theme-color" content="#FAF8F4">
 <link rel="canonical" href="https://fluentia.academy/mac/">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/mac/icon.png">
@@ -138,6 +138,29 @@ footer a:hover { color: var(--text); }
   .shot { margin-top: 44px; border-radius: 10px; }
   .meta span:not(:last-child)::after { margin-inline: 8px; }
 }
+
+/* inner-light P9 (2026-12-21): the light system. Flat only: the radial "planet" dome and the drop shadows are gone,
+   every navy surface is re-pointed to the light tokens. Same words, links, images, structure and script. */
+:root {
+  --ground: #FAF8F4; --ground-2: #F3F0EA; --panel: #FFFFFF; --line: #E6E1D8; --line-2: #D4CEC2;
+  --cream: #0F1B2D; --text: #0F1B2D; --text-2: #4A5568; --text-3: #5F6B7E;
+  --sky: #9A5B0B; --cta: #F2B544; --cta-ink: #0F1B2D;
+}
+.planet { display: none; }
+.app-icon, .fig-dialog { filter: none; }
+h1 span { color: #9A5B0B; }
+.top-link { display: inline-flex; align-items: center; min-height: 44px; }
+.top-link:hover { border-color: #0F1B2D; }
+.cta:hover { transform: none; background: #E9A933; }
+.cta:focus-visible { outline-color: #0F1B2D; }
+.notmac { background: #FFFFFF; }
+.shot { border-color: #D4CEC2; box-shadow: none; }
+.feature i { background: #FBF1DC; }
+.n { border-color: #D4CEC2; }
+.ui { background: #F3F0EA; }
+.ui-en { background: #F3F0EA; }
+.calm { border-color: #E6E1D8; border-inline-start-color: #F2B544; background: #FFFFFF; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; }
 </style>
 </head>
 <body>

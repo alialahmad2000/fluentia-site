@@ -6,7 +6,7 @@
 <title>حالة منصة طلاقة</title>
 <meta name="description" content="حالة منصة طلاقة الآن: هل المنصة تعمل؟">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a0e1a">
+<meta name="theme-color" content="#FAF8F4">
 <link rel="icon" href="/favicon.ico">
 <!--
   fluentia.academy/status, the public status page (2026-11-12, reliability guardrails).
@@ -16,8 +16,9 @@
 -->
 <style>
   :root {
-    --bg: #0a0e1a; --raised: #0f1525; --line: rgba(255,255,255,.08); --ink: #eef1f7; --muted: #9aa4b8;
-    --ok: #34d399; --warn: #fbbf24; --down: #f87171; --unknown: #94a3b8;
+    /* inner-light P9 (2026-12-21): the light system's tokens, flat status dots (no halo). Same words, script and data. */
+    --bg: #FAF8F4; --raised: #FFFFFF; --line: #E6E1D8; --ink: #0F1B2D; --muted: #4A5568;
+    --ok: #15803D; --warn: #B45309; --down: #B91C1C; --unknown: #5F6B7E;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); }
@@ -27,14 +28,14 @@
     padding: max(32px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
   }
   main { width: 100%; max-width: 560px; }
-  .brand { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 15px; margin-block-end: 28px; text-decoration: none; }
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--muted); font-size: 15px; margin-block-end: 28px; text-decoration: none; }
   .brand img { width: 30px; height: 30px; border-radius: 8px; }
   .card { background: var(--raised); border: 1px solid var(--line); border-radius: 20px; padding: 28px 24px; }
   .state { display: flex; align-items: center; gap: 14px; }
-  .dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--unknown); box-shadow: 0 0 0 6px color-mix(in srgb, var(--unknown) 18%, transparent); }
-  .dot.ok { background: var(--ok); box-shadow: 0 0 0 6px color-mix(in srgb, var(--ok) 18%, transparent); }
-  .dot.warn { background: var(--warn); box-shadow: 0 0 0 6px color-mix(in srgb, var(--warn) 18%, transparent); }
-  .dot.down { background: var(--down); box-shadow: 0 0 0 6px color-mix(in srgb, var(--down) 18%, transparent); }
+  .dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--unknown); }
+  .dot.ok { background: var(--ok); }
+  .dot.warn { background: var(--warn); }
+  .dot.down { background: var(--down); }
   @media (prefers-reduced-motion: no-preference) { .dot.down, .dot.warn { animation: pulse 2s ease-in-out infinite; } }
   @keyframes pulse { 50% { opacity: .55; } }
   h1 { font-size: 22px; line-height: 1.5; margin: 0; font-weight: 700; }
@@ -45,7 +46,8 @@
   .meta { color: var(--muted); font-size: 13px; margin-top: 18px; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
   .actions a { color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
-  .actions a.primary { background: #ffffff; color: #0a0e1a; border-color: #ffffff; font-weight: 600; }
+  .actions a.primary { background: #F2B544; color: #0F1B2D; border-color: #F2B544; font-weight: 600; }
+  .actions a:not(.primary) { border-color: #D4CEC2; }
   .bdi { unicode-bidi: isolate; direction: ltr; display: inline-block; }
 </style>
 </head>
