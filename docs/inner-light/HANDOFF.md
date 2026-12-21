@@ -42,7 +42,7 @@ Started 2026-12-20. An orchestrator runs ONE fresh subagent per phase, in order.
 | P4 | `/prices` bespoke (3f) | sonnet | DONE (see P4 log) |
 | P5 | `/private` premium (3d) | sonnet | DONE |
 | P6 | `/about` (3c) + `/stories` (3b) | sonnet | DONE |
-| P7 | `/level-test` (3e), visual layer only, one full live run | sonnet | TODO |
+| P7 | `/level-test` (3e), visual layer only, one full live run | sonnet | DONE |
 | P8 | Sweep A: `/work-english*`, `/articles*`, `/journal*`, `/verbs`, `/meeting`, `/executive`, `/partners*`, `/waves` | sonnet | TODO |
 | P9 | Sweep B: `/careers` (ar/en + pledge/invite), legal pages, 404, `/elite`, `/i/:code`, `/m/:token`, booking pages, static pages in `public/` such as support, `/checkout/*` + welcome (visual layer only; payment logic untouched), plus anything else ROUTES.md marks dark | opus | TODO |
 | P10 | Full production QA of every URL (spec Self-check), independent design critique, fixes, final re-check → `REPORT.md` | sonnet | TODO |
@@ -131,3 +131,11 @@ Live `/adults` at 1440 (scroll 0 and 700):
 - /stories: featured poster card opens the existing `StoriesProvider` viewer (tap = sound, `?s=malak` = muted deep link). No file in `src/components/stories/*` changed, so `/` and /private are untouched by construction. The viewer is portalled outside `.il`, so it is flattened only on /stories through `html.sp-html` (toggled in a useEffect, removed on unmount) in `stories-page.css`.
 - QA: parity `--expect-light` /about, /stories, /private, /prices 0 FAIL on preview and production; `/` clean. Video: Chromium + WebKit (production) tap plays unmuted with playsinline; Chromium deep link plays muted; headless WebKit deep link stays paused (autoplay policy of headless; viewer code is unchanged from before).
 - Notes for P10: the new heroes carry crumbs so 390 spacing is OK; /about 390 is long (identity table stacks), fine. The tiny clipped-chip bug fixed with `<bdi>` for the duration chip.
+
+## P7 log (/level-test) — DONE, commits 3d38950 + cab4715 (on main)
+- Files: `src/pages/level-test-v2/{LevelTestV2.jsx,lt2.css,SunMeter.jsx}`, `src/inner-light/routes.js` (+`/level-test`), `src/App.jsx` (LightFallback for v2). Logic files (engine/run/api/events/bank/TestApp/ResultView/content/shareCard) have ZERO diff.
+- Pattern: landing = `<LightPage path chunk className="lt2">`; test/result screens use a local `TestShell` (adds `il-html`, `.il lt2-testroot`, `data-route-chunk`). SunMeter now flat (no glow/gradient).
+- Two visual rounds at 390/1440 (shots in ~/worktrees/_inner-light-shots/p7). Parity `--expect-light`: 0 FAIL on preview and production.
+- Live run on production (analytics blocked): questions + all 4 audio clips loaded; flow STOPS at the teaser, which REQUIRES a phone number before the result. Not entered (no fake data). Result screen verified only on preview with a seeded run (Supabase blocked). Real result CTAs/links not exercised on production.
+- DB side effect: the run called `level-test-submit` (per-answer calls) with a throwaway first name «اختبار»; no attempt id captured in localStorage (att=null). Nothing deleted.
+- Note for P10: shared hero spacing not touched.
