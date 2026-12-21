@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "../../inner-light";
 import { track } from "../../lib/track";
 import "./pdf-download.css";
@@ -24,7 +24,9 @@ export default function PdfDownload({ slug, label = "طباعة القائمة �
   const [state, setState] = useState({ step: "idle" });
   const [copied, setCopied] = useState("");
   const href = pdfHref(slug);
-  const embedded = inApp();
+  // after mount, not during render: the prerendered HTML is the ordinary link and React does not patch it on hydration
+  const [embedded, setEmbedded] = useState(false);
+  useEffect(() => setEmbedded(inApp()), []);
 
   const check = async () => {
     try {
