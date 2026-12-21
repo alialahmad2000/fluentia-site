@@ -35,7 +35,7 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 ## Phases
 | # | Phase | Status |
 |---|---|---|
-| P1 | **N9a:** baseline, then the email tool on the 16 template pages | TODO |
+| P1 | **N9a:** baseline, then the email tool on the 16 template pages | DONE (2026-12-22) |
 | P2 | **N9b:** `/emails` index (hero, search + filters) and a full N9 check in both engines | TODO |
 | P3 | **N12a:** 11 pre-built branded PDFs, reliable download, print stylesheet | TODO |
 | P4 | **N12b-pages:** field pages: hero, sticky section bar, term search + category chips | TODO |
@@ -81,9 +81,30 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 ## Events
 | Event | Where | Params | New? |
 |---|---|---|---|
+| `email_template_copy` | «نسخ الإيميل» on `/emails/<slug>` (and the intro guide) | slug, variant | kept |
+| `email_subject_copy` | «نسخ الموضوع» | slug, variant | new |
+| `email_mailto_open` | «فتح في البريد» | slug, variant | new |
+| `email_template_switch` | situation switcher | slug, variant, page_path | new |
+| `email_fill_start` | first typed value per page view | slug, variant, page_path | new |
+| `email_data_clear` | «مسح بياناتي» | slug, variant, page_path | new |
+
+No event carries a typed value (checked in both engines).
 
 ## Intended SEO differences
 | URL | What | Why |
 |---|---|---|
+| 16 × `/emails/<slug>` | Added: hero links «انتقل للنماذج الجاهزة» / «العبارات المفيدة», `#tN` switcher links, short contents-list labels (طريقة الاستخدام · النماذج · العبارات · الأخطاء · ملاحظات العمل السعودي). Nothing removed; H1/H2/H3 and «التالي» wording unchanged | N9 hero, switcher, N15 nav |
+| `/elite` | parity `--expect-light` reports dark theme-color | expected: `/elite` stays dark, not touched |
+| `/llms.txt`, `/stories` | differ from baseline-c (`/stories/malak`) | Session B's stories library, shipped between baseline and P1 |
 
 ## Phase log
+
+### P1 (N9a) · DONE 2026-12-22
+**Live:** all 16 `/emails/<slug>` pages. One template at a time from a situation switcher; fill panel (Arabic labels, English input) with live preview in the email, subject and, where certain, the Arabic translation; on phones a one-line preview under each field; unfilled blanks marked (colour + dashed outline) and counted; نسخ الإيميل / نسخ الموضوع / فتح في البريد; مسح بياناتي; phrases and mistakes as cards; hero buttons.
+**Commits:** `2eb4159` baseline, `3b1609c` tool, `7cabc75` «التالي» wording (main after the P1 push).
+**Files:** `scripts/guide/email-fields.mjs` (dictionary + resolver), `scripts/guide/email-page.mjs` (markup, CSS, client script), `scripts/guide/emails.mjs` (card `{tool:true}`, subject copy, mailto, count), `scripts/build-guide.mjs` (small hooks, `emailHero`), `scripts/check-email-fields.mjs`, `docs/review-round2/baseline-c/`.
+**Decisions:** only `g.*` values (name, phone, email, company …) are shared across pages and `p.*` within a page; dates, numbers and recipients are stored per template so one date never lands in another. A new bracket in `content/emails/*.md` FAILS the build until it gets a label/mapping: add it to `email-fields.mjs`, check with `node scripts/check-email-fields.mjs` (`--dump` prints the mapping). 42 Arabic brackets stay as written on purpose (long text, choices, uncertain).
+**Verified on production:** Chromium + WebKit: fill → preview, value survives template switch / reload / other page, copy and subject read back, `#tN`, every field of all 65 templates drives its blanks, no h-scroll at 390, targets ≥ 44 px, JS off (all templates + translations, no dead controls), localStorage blocked, clear, intro guide unchanged; mailto URL checked in Chromium (longest of all templates 1348 chars); parity 134 URLs.
+**Not verified:** real iPhone and keyboard, TikTok/Instagram in-app browser, a mail app actually opening from the mailto, events arriving in GA4/TikTok (hosts blocked in QA).
+**Blockers:** none.
+**For P2 / later:** `/emails` index was not touched. `emails.mjs` `emailScript` also holds the hub filter. QA against pages.dev in WebKit: route requests through node `fetch` after importing `tools/inner-light/pages-dev-route.mjs`. Local preview without a build: throwaway `dist/` with `dist/assets/inner-light-TEST.css` and a stub `sitemap.xml`, then `node scripts/build-guide.mjs`; delete after.
