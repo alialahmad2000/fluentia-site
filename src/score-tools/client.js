@@ -45,13 +45,13 @@ function initStep(tool) {
       if (r.status === "empty") return (out.innerHTML = "");
       if (r.status === "invalid") return msg(out, "اكتب رقماً فقط، مثل 83 أو 72.5.", "warn");
       if (r.status === "range") return msg(out, "درجة ستيب بين 0 و100. راجع الرقم في شهادتك.", "warn");
-      out.innerHTML = `<p class="st-lead">نتيجة درجة ستيب ${ltr(r.score)} عند كل جهة:</p>${cardsHtml(r.cards)}<p class="st-note">كل جهة تقرر ما تقبله. هذه جداول منشورة في صفحاتها وليست جدولاً من هيئة تقويم التعليم والتدريب.</p>`;
+      out.innerHTML = `<p class="st-lead">نتيجة درجة ستيب ${ltr(r.score)} عند كل جهة:</p>${cardsHtml(r.cards)}<p class="st-note">كل جهة تقرر ما تقبله. كل جدول رسمي من الجامعة التي نشرته، وليس جدولاً من هيئة تقويم التعليم والتدريب.</p>`;
       used1("step_to_ielts", "step");
     } else {
       const r = bandToStep(input.value);
       if (r.status === "empty") return (out.innerHTML = "");
       if (r.status === "invalid") return msg(out, "اكتب درجة آيلتس بين 0 و9 بمضاعفات 0.5، مثل 6 أو 6.5.", "warn");
-      out.innerHTML = `<p class="st-lead">آيلتس ${ltr(fmtBand(r.halves))} عند كل جهة:</p>${cardsHtml(r.cards)}<p class="st-note">كل جهة تقرر ما تقبله. هذه جداول منشورة في صفحاتها وليست جدولاً من هيئة تقويم التعليم والتدريب.</p>`;
+      out.innerHTML = `<p class="st-lead">آيلتس ${ltr(fmtBand(r.halves))} عند كل جهة:</p>${cardsHtml(r.cards)}<p class="st-note">كل جهة تقرر ما تقبله. كل جدول رسمي من الجامعة التي نشرته، وليس جدولاً من هيئة تقويم التعليم والتدريب.</p>`;
       used1("step_to_ielts", "ielts");
     }
   };
