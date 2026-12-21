@@ -87,7 +87,7 @@ export function businessMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, 
 </div>`;
 
   const trust = `<div class="il-wrap il-bz-trust">${IL.logoStrip({ center: true })}</div>`;
-  const jump = (items) => `<nav class="il-jump il-bz-jump" aria-labelledby="toc-h"><h2 id="toc-h">في هذه الصفحة</h2><ol>${items.map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join("")}</ol></nav>`;
+  const jump = (items) => `<nav class="il-jump il-bz-jump" aria-labelledby="toc-h" data-il-toc><h2 id="toc-h">في هذه الصفحة</h2><ol>${items.map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join("")}</ol></nav>`;
   const tocOrder = ["steps", "hr", "report", "price", "learn", "sched", "measure", "quote", "faq"];
   const toc = jump(tocOrder.map((k) => ({ id: id(k), text: plain(S(k).h2.text) })));
 

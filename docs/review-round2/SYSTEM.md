@@ -178,6 +178,92 @@ Markdown `> text`, React `<aside className="il-note">`. A plain remark with no l
 Markdown tables as usual. The first column is the row title, so put the thing being described there.
 React: `<Table head rows label stack us />`.
 
+## In-page navigation (N15)
+
+A reader who wants one topic must see, from the first screen, that the page has it.
+Most of the kit is automatic. **Your job on each page is the short names, the «باختصار» lines, and topic cards if the page is a hub.**
+
+### What a page gets by itself
+
+A page qualifies with **3 or more sections, or 2 sections and more than about 600 words** (three phone screens). Shorter
+pages get nothing.
+
+| Piece | Where | Automatic? |
+|---|---|---|
+| Contents list «في هذه الصفحة» | rail beside the text from 1080px; compact 2-column card under the answer below that | yes |
+| «الأقسام (11)» button and reading time | under the H1 (the button only below 1080px) | yes |
+| Bar under the header: «القسم 3 من 11», the section's name, «الأقسام» | below 1080px, once the list has scrolled away; gone again after the article | yes |
+| Sheet with every section | opened by the bar or by the button in the hero | yes |
+| Current section highlighted, progress line | everywhere | yes |
+| «التالي: …» and «إلى الأعلى» | end of each section | yes |
+| Quiet CTA between sections | markdown pages with 6+ sections: one; 11+: two. None on English, press and /ai pages, or if the page has `{{cta_top}}` | yes |
+| «#» beside a heading (copy the link) | mouse only, hidden from screen readers | yes |
+| Short names for the list and the bar | `{nav: …}` | **you** |
+| «باختصار: …» at the top of a section | `:::brief` | **you** |
+| Topic cards in the first screen | `{card: …}` | **you** |
+
+Anchors are `#s1`, `#s2` … in the order of the H2s, and links to them exist outside the site: **adding a section in the
+middle of a page renumbers the ones after it.** Put new sections at the end when you can.
+
+### Markdown
+
+```
+## أسئلة الدافع: لماذا هذه الوظيفة ولماذا الآن؟ {nav: أسئلة الدافع}
+
+:::brief
+اربط إجابتك بشيء محدد عن الجهة وبدليل من خبرتك.
+:::
+
+### السؤال 2: Why do you want to work here? {card: لماذا شركتنا؟ | Why do you want to work here?}
+```
+
+- `{nav: name}`: 2 to 4 words, for headings over about 30 characters. The heading itself does not change, and the note never
+  reaches the HTML heading, the schema, the `.md` mirror or `llms-full.txt`.
+- `{card: name | English or a small second line}`: works on H2 and H3. An H3 with a card also gets an anchor (`#s3-1`) and a
+  line under its H2 in the contents list. With cards the page becomes a **hub**: smaller H1, then the cards, then the answer.
+  Names of 1 to 3 words: three columns on a phone. Front matter `topics:` is the line above the cards. On phones the cards
+  replace the contents list. The live example is `/guide/english-for-job-interviews` (21 cards).
+- `:::brief`: one or two sentences directly under the heading. **Written by a person who has read the section. It only says
+  again what the section says: no new fact, number or promise.** Skip it when the section already opens with `:::summary` or
+  `:::key`, and in المصادر and the FAQ.
+- Written so far: the interview guide and `/guide/private-training`. **All other pages are for sessions B and C.**
+
+### React
+
+```jsx
+import { LightPage, InPageNav, NextSection, HashLink, SectionsLink, Brief, TopicCards } from "../../inner-light";
+
+const sections = [{ id: "s1", text: "العنوان كاملاً", label: "اسم قصير" }, …];
+
+<LightPage path="/x" chunk="X" nav>                      {/* nav: anchors land under the phone bar */}
+  <Section tight>
+    <div className="il-doc">
+      <header>… <SectionsLink count={sections.length} /></header>
+      <InPageNav items={sections} />
+      <div data-il-read>                                 {/* the progress line measures this */}
+        <h2 id="s1">العنوان كاملاً<HashLink id="s1" /></h2>
+        <Brief text="…" />
+        …
+        <NextSection next={sections[1]} />               {/* the last section: no `next`, only «إلى الأعلى» */}
+```
+
+- `<TopicCards items label>` takes `{ id, text, sub }`.
+- `bar="all"` with `<LightPage nav="all">`: a page with no rail keeps the bar on wide screens too (the journal).
+- `progress="off"`: the page has its own progress line (the journal).
+- `className` / `hostClass`: your own look for the list (the journal's `g-nav`).
+- `readTime(words)` and `minutesText(minutes)` give «6 دقائق قراءة».
+- In `src/content/articles.js`, an H2 block may carry `nav: "اسم قصير"`.
+
+The spec's `SectionProgress` and `ReadingProgress` are the bar and the line that `InPageNav` adds (`src/inner-light/nav.js`);
+there is nothing to place by hand.
+
+### Rules
+
+- Main content is never folded. Accordions are for the FAQ and for extra examples.
+- Nothing scrolls by itself. Every jump is an ordinary `#link`, so it works without JavaScript.
+- One contents list per page. New fixed bars must not sit at `top: var(--il-head-h)`; the navigation bar lives there (z 55).
+- Do not put a `scroll-margin-top` number on a heading; use `var(--il-anchor)`.
+
 ## The hero standard
 
 H1 (2 lines on desktop, up to 4 short ones on a phone) → «آخر تحديث» if the page has one → one short intro → one primary

@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { LightPage, Section, Button, Crumbs, Faq } from "../../inner-light";
+import { LightPage, Section, Button, Crumbs, Faq, InPageNav, NextSection, HashLink, SectionsLink } from "../../inner-light";
 import { getArticle } from "../../content/articles";
 import { articleSeo } from "../../content/seo";
 import Seo from "../../components/Seo";
@@ -70,8 +70,21 @@ function CtaBox({ box, money, slug, pos }) {
   );
 }
 
-function Block({ block }) {
-  if (block.type === "h2") return <h2>{block.text}</h2>;
+/** The quiet CTA between two sections, for the articles that have no CTA box of their own. Same links as the page's end. */
+function MidCta({ slug }) {
+  return (
+    <aside aria-label="الخطوة التالية" className="il-mid">
+      <p>تبغى تعرف من وين تبدأ؟ اختبار تحديد المستوى مجاني ويأخذ نحو 10 دقائق.</p>
+      <div className="il-actions">
+        <Button href="/level-test" cta="article_mid_level">اختبر مستواك مجاناً</Button>
+        <Button href={`/prices?src=article_${encodeURIComponent(slug)}`} cta="article_mid_prices" variant="secondary">شوف الباقات</Button>
+      </div>
+    </aside>
+  );
+}
+
+function Block({ block, id }) {
+  if (block.type === "h2") return <h2 id={id}>{block.text}<HashLink id={id} /></h2>;
   if (block.type === "quote") return <blockquote className="ar-quote">{block.text}</blockquote>;
   if (block.type === "list") {
     return (
@@ -149,8 +162,18 @@ export default function ArticlePage() {
       })()
     : -1;
 
+  // in-page navigation (N15): body sections s1, s2 … (`nav` on a block = a shorter name), then the FAQ and the sources
+  const h2At = article.body.map((b, i) => (b.type === "h2" ? i : -1)).filter((i) => i >= 0);
+  const sections = [
+    ...h2At.map((i, k) => ({ id: `s${k + 1}`, text: article.body[i].text, label: article.body[i].nav })),
+    ...(article.faq?.length ? [{ id: "art-faq", text: "أسئلة شائعة" }] : []),
+    ...(article.sources?.length ? [{ id: "art-src", text: "مصادر وأرقام للتحقق", label: "المصادر" }] : []),
+  ];
+  const midAt = !article.cta && h2At.length >= 6 ? h2At[Math.round(h2At.length / 2)] : -1;
+  const next = (id) => sections[sections.findIndex((s) => s.id === id) + 1];
+
   return (
-    <LightPage path="/articles" chunk="ArticlePage" className="ar">
+    <LightPage path="/articles" chunk="ArticlePage" className="ar" nav>
       <Seo entry={articleSeo(article)} />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(articleLd)}</script>
@@ -158,7 +181,8 @@ export default function ArticlePage() {
         {faqLd ? <script type="application/ld+json">{JSON.stringify(faqLd)}</script> : null}
       </Helmet>
 
-      <Section width="read" tight className="ar-art">
+      <Section tight className="ar-art">
+        <div className="il-doc ar-doc">
         <Crumbs sep="/" items={[{ href: "/", label: "الرئيسية" }, { href: "/articles", label: "المقالات" }, { label: article.seoTitle || article.title }]} />
         <header className="ar-head">
           <p className="il-eyebrow">{article.eyebrow}</p>
@@ -176,22 +200,30 @@ export default function ArticlePage() {
               </>
             ) : null}
           </div>
+          <SectionsLink count={sections.length} />
           {article.answer ? <p className="ar-answer">{article.answer}</p> : null}
         </header>
 
+        <InPageNav items={sections} />
+
+        <div className="ar-main" data-il-read>
         <div className="il-prose ar-body">
           {article.body.map((block, i) => (
             <Fragment key={i}>
+              {h2At.indexOf(i) > 0 ? <NextSection next={sections[h2At.indexOf(i)]} /> : null}
+              {i === midAt ? <MidCta slug={article.slug} /> : null}
               {article.cta && i === ctaTopAt ? <CtaBox box={article.cta.top} money={article.cta.money} slug={article.slug} pos="top" /> : null}
-              <Block block={block} />
+              <Block block={block} id={h2At.includes(i) ? `s${h2At.indexOf(i) + 1}` : undefined} />
             </Fragment>
           ))}
+          {h2At.length ? <NextSection next={sections[h2At.length]} /> : null}
         </div>
 
         {article.faq?.length ? (
           <section aria-labelledby="art-faq" className="ar-sec">
             <h2 id="art-faq" className="il-h2 ar-h2">أسئلة شائعة</h2>
             <Faq items={article.faq.map(({ q, a }) => ({ q, a }))} />
+            <NextSection next={next("art-faq")} />
           </section>
         ) : null}
 
@@ -233,6 +265,8 @@ export default function ArticlePage() {
           <p className="ar-end-link"><a href="/level-test">أو البدء باختبار تحديد المستوى المجاني — نحو 10 دقائق ←</a></p>
           {article.guide ? <p className="ar-end-link"><a href={article.guide.href}>{article.guide.label} ←</a></p> : null}
           <nav className="il-backrow" aria-label="العودة"><a href="/"><bdi>Fluentia</bdi></a><a href="/articles">المقالات ←</a></nav>
+        </div>
+        </div>
         </div>
       </Section>
     </LightPage>

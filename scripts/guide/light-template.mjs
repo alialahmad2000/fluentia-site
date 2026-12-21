@@ -14,7 +14,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { headerHtml, footerHtml, ICON } from "../../src/inner-light/shell.js";
-import { linkCards } from "../../src/inner-light/components.js";
+import { linkCards, toc as tocHtml, topicCards, sectionsLink, needsNav } from "../../src/inner-light/components.js";
 
 const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export const LIGHT_COLOR = "#FAF8F4";
@@ -108,26 +108,33 @@ const summaryHtml = (en, leadHtml) =>
   `<div class="il-summary il-guide-sum"><p class="il-summary-h">${en ? SUMMARY_LABEL.en : SUMMARY_LABEL.ar}</p>${leadHtml}</div>`;
 
 /** The quiet line under the H1: the series and «آخر تحديث» (R2: it used to be an eyebrow above every H1). */
-const metaHtml = (series, updatedHtml) => `<p class="il-meta">${series ? `<span>${series}</span> ` : ""}<span>${updatedHtml}</span></p>`;
+const metaHtml = (series, updatedHtml, more = []) => `<p class="il-meta">${series ? `<span>${series}</span> ` : ""}<span>${updatedHtml}</span>${more.filter(Boolean).map((x) => ` ${x}`).join("")}</p>`;
 
-/** The article layout: crumbs, hero, summary, contents rail + prose, then (wide) hub / packages / CTA / related. */
-export function standardMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, tocItems, bodyHtml, hubHtml = "", packagesHtml = "", ctaHtml, relatedHtml }) {
+/** Pages with the in-page navigation (N15): everything long except the /guide/ hub, which is a list of links already. */
+export const pageHasNav = (page, sections, words) => page.slug !== "index" && page.kind !== "emailhub" && needsNav(sections, words);
+
+/**
+ * The article layout: crumbs, hero, summary, contents rail + prose, then (wide) hub / packages / CTA / related.
+ * `cards` (from `{card: …}` on headings) makes it a hub page: the topics come right under the H1, before the answer.
+ */
+export function standardMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, tocItems, words = 0, readText = "", cards = [], bodyHtml, hubHtml = "", packagesHtml = "", ctaHtml, relatedHtml }) {
   const en = page.lang === "en";
-  const toc = tocItems.length >= 4 && page.slug !== "index"
-    ? `<nav class="il-toc" aria-labelledby="toc-h"><h2 id="toc-h">${en ? "On this page" : "في هذه الصفحة"}</h2><ol>${tocItems.map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join("")}</ol></nav>`
-    : "";
+  const nav = pageHasNav(page, tocItems.length, words);
+  const hub = cards.length > 0;
+  const toc = nav ? tocHtml(tocItems, { lang: page.lang, cards: hub }) : "";
   return `<div class="il-wrap">
   <nav class="il-crumbs" aria-label="${en ? "Breadcrumb" : "مسار التنقل"}">${crumbHtml}</nav>
-  <article class="il-doc il-guide${page.kind === "press" ? " il-press" : ""}">
+  <article class="il-doc il-guide${page.kind === "press" ? " il-press" : ""}${hub ? " il-doc--hub" : ""}">
     <header class="il-head il-guide-head">
       <div class="il-head-in">
         <h1 class="il-h1">${esc(page.h1)}</h1>
-        ${metaHtml(eyebrow, updatedHtml)}
+        ${hub ? "" : metaHtml(eyebrow, updatedHtml, nav ? [`<span>${readText}</span>`, sectionsLink(tocItems.length, { lang: page.lang })] : [])}
       </div>
     </header>
+    ${hub ? topicCards(cards, { label: page.topics }) + `\n    ${metaHtml(eyebrow, updatedHtml, [`<span>${readText}</span>`])}` : ""}
     ${summaryHtml(en, leadHtml)}
     ${toc}
-    <div class="il-prose">
+    <div class="il-prose"${nav ? " data-il-read" : ""}>
 ${bodyHtml}
     </div>
   </article>
@@ -161,7 +168,7 @@ export function landingMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, a
   </div>
 </div>
 <div class="il-wrap il-land-body">
-  <nav class="il-jump" aria-labelledby="toc-h"><h2 id="toc-h">في هذه الصفحة</h2><ol>${tocItems.map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join("")}</ol></nav>
+  <nav class="il-jump" aria-labelledby="toc-h" data-il-toc><h2 id="toc-h">في هذه الصفحة</h2><ol>${tocItems.map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join("")}</ol></nav>
   <div class="il-prose il-land-prose">
 ${introHtml}
   </div>
@@ -179,7 +186,7 @@ ${restHtml}
 }
 
 /** The whole light page. `mainHtml` = standardMain() or landingMain(). */
-export function lightPage({ page, headHtml, assets, mainHtml, scripts }) {
+export function lightPage({ page, headHtml, assets, mainHtml, scripts, nav = false }) {
   const en = page.lang === "en";
   return `<!doctype html>
 <html class="il-html" lang="${en ? "en" : "ar"}" dir="${en ? "ltr" : "rtl"}">
@@ -187,7 +194,7 @@ export function lightPage({ page, headHtml, assets, mainHtml, scripts }) {
 </head>
 <body class="il">
 ${headerHtml({ path: page.path, lang: page.lang })}
-<main id="il-main" class="il-main">
+<main id="il-main" class="il-main${nav ? " il-nav-on" : ""}">
 ${mainHtml}
 </main>
 ${footerHtml({ lang: page.lang })}

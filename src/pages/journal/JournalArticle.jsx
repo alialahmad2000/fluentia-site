@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Seo from "../../components/Seo";
@@ -16,6 +16,7 @@ import {
   relatedArticles,
   wordCount,
 } from "../../content/journal/index.js";
+import { InPageNav, NextSection, HashLink, SectionsLink } from "../../inner-light";
 import Shell, { Art, Inline, pad2, useReveal } from "./shell";
 
 // Below-the-fold art loads in its own chunks. The prerendered HTML already
@@ -124,11 +125,13 @@ function ArticleView({ article }) {
   };
 
   const numbered = article.body.some(([t, v]) => t === "h" && /^\s*\d+\.\s/.test(v));
+  // in-page navigation (N15): every body heading is a section
+  const headings = article.body.map(([t, v], i) => (t === "h" ? { i, text: plain(v).replace(/^\s*\d+\.\s*/, "") } : null)).filter(Boolean).map((h, k) => ({ ...h, id: `s${k + 1}` }));
   let seq = 0;
   let firstP = true;
 
   return (
-    <Shell path={journalPath(article.slug)} chunk="JournalArticle" preloadImage={`plate-${article.slug}`}>
+    <Shell nav="all" path={journalPath(article.slug)} chunk="JournalArticle" preloadImage={`plate-${article.slug}`}>
       <Seo entry={seo} />
       <Helmet>
         <meta property="article:published_time" content={article.date} />
@@ -163,18 +166,24 @@ function ArticleView({ article }) {
                 <div><small>القراءة</small>{readLabel(article)}</div>
                 <div><small>المقال</small><span dir="ltr">{pad2(number)} / {pad2(JOURNAL.length)}</span></div>
               </div>
+              <SectionsLink count={headings.length} />
               {AUDIO_ENABLED && article.audio ? <AudioPlayer src={article.audio} /> : null}
             </div>
           </header>
 
-          <div className="g-body" ref={bodyRef}>
+          <div className="g-body" ref={bodyRef} data-il-read>
             <div className="g-wrap">
               <div className="g-12">
                 {article.body.map((block, i) => {
                   const [type, v] = block;
                   if (type === "p" && firstP) {
                     firstP = false;
-                    return <Lead key={i} text={v} kind={x.lead} number={number} />;
+                    return (
+                      <Fragment key={i}>
+                        <Lead text={v} kind={x.lead} number={number} />
+                        <InPageNav items={headings} className="g-nav" hostClass="g-b" bar="all" progress="off" />
+                      </Fragment>
+                    );
                   }
                   if (type === "h") {
                     const m = /^\s*(\d+)\.\s*([\s\S]*)$/.exec(v);
@@ -182,11 +191,15 @@ function ArticleView({ article }) {
                     if (m) label = <span className="g-num">{pad2(Number(m[1]))}</span>;
                     else if (numbered) label = <span className="g-num g-num--sq" aria-hidden="true" />;
                     else label = <span className="g-num" aria-hidden="true">{pad2(++seq)}</span>;
+                    const k = headings.findIndex((h) => h.i === i);
                     return (
-                      <div key={i} className="g-h g-rv">
-                        {label}
-                        <h2><Inline text={m ? m[2] : v} /></h2>
-                      </div>
+                      <Fragment key={i}>
+                        {k > 0 ? <div className="g-b g-next"><NextSection next={headings[k]} /></div> : null}
+                        <div className="g-h g-rv">
+                          {label}
+                          <h2 id={headings[k].id}><Inline text={m ? m[2] : v} /><HashLink id={headings[k].id} /></h2>
+                        </div>
+                      </Fragment>
                     );
                   }
                   return <Block key={i} block={block} onShare={setShare} />;

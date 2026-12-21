@@ -119,7 +119,7 @@ ${cmpHtml}
   const secSources = `<section class="il-section il-section--tight il-surface"><div class="il-wrap il-wrap--read"><div class="il-prose il-pr-src">${gen([S("sources").h2, ...S("sources").blocks])}</div></div></section>`;
   const secFaq = `<section class="il-section il-sunken"><div class="il-wrap il-wrap--read"><div class="il-prose">${gen([S("faq").h2, ...S("faq").blocks])}</div></div></section>`;
 
-  const toc = `<nav class="il-jump il-pr-jump" aria-labelledby="toc-h"><h2 id="toc-h">في هذه الصفحة</h2><ol>${tocOut().map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join("")}</ol></nav>`;
+  const toc = `<nav class="il-jump il-pr-jump" aria-labelledby="toc-h" data-il-toc><h2 id="toc-h">في هذه الصفحة</h2><ol>${tocOut().map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join("")}</ol></nav>`;
 
   return `${hero}
 <div class="il-wrap il-pr-toc">${toc}</div>

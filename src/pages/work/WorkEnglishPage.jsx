@@ -7,7 +7,7 @@ import { getWorkPage, termCount, workPath, WORK_HUB_PATH, WORK_PAGES } from "../
 import { workPageSeo, SITE } from "../../content/seo";
 import { useTrialHref } from "../../lib/trialLink";
 import { track } from "../../lib/track";
-import { LightPage, Section, Button, Crumbs, Faq } from "../../inner-light";
+import { LightPage, Section, Button, Crumbs, Faq, InPageNav, NextSection, HashLink, SectionsLink, readTime } from "../../inner-light";
 import "./work.css";
 
 /* ============================================================================
@@ -57,6 +57,9 @@ function SayButton({ can, say, text }) {
     </button>
   );
 }
+
+/** Every word of the page's data, for the read time. */
+const wordsIn = (v) => (typeof v === "string" ? v.trim().split(/\s+/).filter(Boolean).length : v && typeof v === "object" ? Object.values(v).reduce((n, x) => n + wordsIn(x), 0) : 0);
 
 export default function WorkEnglishPage() {
   const { slug } = useParams();
@@ -110,8 +113,18 @@ export default function WorkEnglishPage() {
       }
     : null;
 
+  // in-page navigation (N15)
+  const sections = [
+    ...page.groups.map((g, i) => ({ id: `g-${i}`, text: g.title })),
+    { id: "phrases", text: "جمل جاهزة" },
+    { id: "mistakes", text: "أخطاء شائعة" },
+    ...(page.dialogue ? [{ id: "dialogue", text: "حوار من العمل" }] : []),
+    ...(page.faq?.length ? [{ id: "faq", text: "أسئلة شائعة" }] : []),
+  ];
+  const next = (id) => <NextSection next={sections[sections.findIndex((s) => s.id === id) + 1]} />;
+
   return (
-    <LightPage path="/work-english" chunk="WorkEnglishPage" className="we">
+    <LightPage path="/work-english" chunk="WorkEnglishPage" className="we" nav>
       <Seo entry={workPageSeo(page)} />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>
@@ -126,6 +139,8 @@ export default function WorkEnglishPage() {
           <div>
             <p className="il-eyebrow">الإنجليزي للعمل</p>
             <h1 className="il-h1 we-h1">{page.h1}</h1>
+            <p className="il-meta we-meta"><span>{readTime(wordsIn(page))}</span></p>
+            <SectionsLink count={sections.length} />
             <p className="we-answer">
               تقدّم أكاديمية طلاقة (<bdi dir="ltr">Fluentia Academy</bdi>) في هذه الصفحة {nTerms} مصطلحاً في {page.field} بالإنجليزي مع الترجمة العربية ومثال لكل مصطلح،
               و{page.phrases.length} جملة جاهزة و{page.mistakes.length} أخطاء شائعة. القائمة مجانية وقابلة للطباعة بصيغة PDF، وبعدها نموذج وحدة على نص من
@@ -158,18 +173,15 @@ export default function WorkEnglishPage() {
             </div>
           </div>
         </div>
-        <ul className="we-toc" aria-label="أقسام الصفحة">
-          {page.groups.map((g, i) => <li key={g.title}><a href={`#g-${i}`}>{g.title}</a></li>)}
-          <li><a href="#phrases">جمل جاهزة</a></li>
-          <li><a href="#mistakes">أخطاء شائعة</a></li>
-          {page.dialogue ? <li><a href="#dialogue">حوار من العمل</a></li> : null}
-        </ul>
       </Section>
 
-      <Section tight>
+      <Section tight className="we-doc-s">
+        <div className="il-doc we-doc">
+        <InPageNav items={sections} />
+        <div className="we-main" data-il-read>
         {page.groups.map((g, i) => (
           <section key={g.title} id={`g-${i}`} className="we-sec">
-            <h2 className="we-h2">{g.title}</h2>
+            <h2 className="we-h2">{g.title}<HashLink id={`g-${i}`} /></h2>
             <ul className="we-terms">
               {g.terms.map((t) => (
                 <li key={t.en} className="we-term">
@@ -184,6 +196,7 @@ export default function WorkEnglishPage() {
                 </li>
               ))}
             </ul>
+            {next(`g-${i}`)}
           </section>
         ))}
 
@@ -198,6 +211,7 @@ export default function WorkEnglishPage() {
               </li>
             ))}
           </ul>
+          {next("phrases")}
         </section>
 
         <section id="mistakes" className="we-sec">
@@ -211,6 +225,7 @@ export default function WorkEnglishPage() {
               </div>
             ))}
           </div>
+          {next("mistakes")}
         </section>
 
         {page.dialogue ? (
@@ -226,6 +241,7 @@ export default function WorkEnglishPage() {
                 </div>
               ))}
             </div>
+            {next("dialogue")}
           </section>
         ) : null}
 
@@ -249,7 +265,7 @@ export default function WorkEnglishPage() {
         </aside>
 
         {page.faq?.length ? (
-          <section className="we-sec">
+          <section id="faq" className="we-sec">
             <h2 className="we-h2">أسئلة شائعة</h2>
             <div className="we-faq-wrap">
               <Faq items={page.faq.map(({ q, a }) => ({ q, a }))} />
@@ -289,6 +305,8 @@ export default function WorkEnglishPage() {
 
         <p className="we-foot">أكاديمية طلاقة · آخر تحديث {page.dateModified}</p>
         <nav className="il-backrow" aria-label="العودة"><a href="/">طلاقة</a><a href={WORK_HUB_PATH}>الإنجليزي للعمل ←</a></nav>
+        </div>
+        </div>
       </Section>
     </LightPage>
   );

@@ -546,3 +546,12 @@ html.jg-js .jg .g-rv:not(.is-in) { opacity: 0; transform: translateY(22px); }
 .jg .g-mega { padding-block: 0.2em 0.03em; line-height: 1.05; }
 .jg .g-cover-grid { padding-block-start: clamp(22px, 3vw, 36px); }
 @media (min-width: 701px) { .jg .g-plate-art { aspect-ratio: 2 / 1; max-height: min(54vh, 520px); } }
+
+/* in-page navigation (N15): the journal's own contents list; the bar and the sheet are the shared ones */
+.jg .g-nav { margin-block: clamp(28px, 4vw, 44px); }
+.jg .g-nav h2 { margin: 0 0 8px; font-family: var(--g-text); font-size: 15px; line-height: 1.6; font-weight: 700; color: var(--il-ink-2); }
+.jg .g-nav ol { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--il-line-2); }
+.jg .g-nav a { display: flex; align-items: center; min-height: 48px; padding: 9px 0; border-block-end: 1px solid var(--il-line-2); font-size: 16px; line-height: 1.6; font-weight: 500; color: var(--il-ink); text-decoration: none; }
+@media (hover: hover) { .jg .g-nav a:hover { text-decoration: underline; text-underline-offset: 4px; } }
+.jg .g-next { margin-top: 28px; }
+.jg .il-spy-now, .jg .il-sec-h { font-family: var(--g-text); }

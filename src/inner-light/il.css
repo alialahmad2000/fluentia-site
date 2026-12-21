@@ -416,6 +416,9 @@ select.il-input { padding-inline-end: 44px; background-image: url("data:image/sv
 .il-prose .il-bi-ar { margin-top: 2px; color: var(--il-ink-2); }
 .il-prose .il-bi-dash { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .il-prose li.il-bi { position: relative; }
+/* WebKit puts the ::marker beside the English line (over its first letter): draw the bullet instead */
+.il-prose ul > li.il-bi { list-style: none; }
+.il-prose ul > li.il-bi::before { content: ""; position: absolute; inset-inline-start: -17px; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--il-gold-ink); }
 /* five or more very short items: two columns instead of a long thin list */
 .il-prose ul.il-cols { columns: 2; column-gap: 28px; }
 .il-prose ul.il-cols > li { margin-top: 0; padding-bottom: 9px; break-inside: avoid; }
@@ -772,6 +775,131 @@ html.il-html .flu-cookie-btn-primary, html.il-html .flu-cookie-btn-primary:hover
 html.il-html .flu-cookie-btn-secondary, html.il-html .flu-cookie-btn-secondary:hover { background: #FFFFFF; color: #0F1B2D; border-color: #D4CEC2; }
 html.il-html .flu-cookie-btn-ghost { color: #4A5568; }
 html.il-html .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
+
+/* ── in-page navigation (N15): nav.js + the builders in components.js. SYSTEM.md "In-page navigation" ─────────── */
+/* long pages: the phone bar's height is part of the anchor offset, so a #link lands under the bar (also before the JS runs) */
+.il { --il-spy-h: 54px; }
+.il-nav-on--all { --il-anchor: calc(var(--il-head-h) + var(--il-spy-h) + 16px); }
+@media (max-width: 1079.98px) { .il-nav-on { --il-anchor: calc(var(--il-head-h) + var(--il-spy-h) + 16px); } }
+
+/* the contents list */
+.il-toc a[aria-current="true"] { color: var(--il-ink); background: var(--il-band); border-radius: var(--il-r-s); }
+.il-toc ol ol { margin-top: 0; padding-inline-start: 14px; }
+.il-toc ol ol li:first-child { border-top: 1px solid var(--il-line); }
+@media (max-width: 1079.98px) {
+  .il-toc--cards { display: none; } /* a hub page: the topic cards are the list on phones */
+  .il-toc a[aria-current="true"] { background: none; }
+  /* two (three on tablets) columns, so 11 sections are one glance and not a screen of rows */
+  .il-toc { padding: 14px 18px 10px; }
+  .il-toc > ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 0 18px; margin-top: 6px; }
+  .il-toc > ol > li, .il-toc > ol > li + li { display: flex; border-top: 1px solid var(--il-line); }
+  .il-toc > ol > li > a { width: 100%; font-size: 14.5px; line-height: 1.5; }
+}
+@media (min-width: 1080px) {
+  .il-doc > .il-toc-host { grid-column: 2; grid-row: 2 / span 40; position: sticky; top: var(--il-anchor); }
+  .il-toc-host > .il-toc { max-height: calc(100vh - var(--il-head-h) - 48px); overflow-y: auto; padding: 4px 22px; background: none; border: 0; border-inline-start: 1px solid var(--il-line-2); border-radius: 0; }
+  .il-toc-host > .il-toc li + li { border-top: 0; }
+  .il-toc-host > .il-toc a { min-height: 0; padding-block: 7px; font-size: 14.5px; }
+  .il-doc .il-toc { overscroll-behavior: contain; padding-inline: 12px 0; }
+  .il-doc .il-toc :is(h2, a) { padding-inline: 12px; }
+  .il-doc .il-toc ol ol li:first-child { border-top: 0; }
+  .il-doc .il-toc ol ol a { padding-block: 5px; font-size: 14px; color: var(--il-ink-3); }
+  .il-doc .il-toc ol ol a[aria-current="true"] { color: var(--il-ink); }
+}
+
+/* «الأقسام (11)» in the hero, phones only: the first screen says the page has sections */
+.il-meta-jump { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-block: 6px 0; padding: 6px 16px; border: 1px solid var(--il-line-2); border-radius: var(--il-pill); background: var(--il-surface); font-size: 15px; line-height: 1.5; font-weight: 600; color: var(--il-ink); text-decoration: none; }
+@media (hover: hover) { .il-meta-jump:hover { border-color: var(--il-ink); } }
+@media (min-width: 1080px) { .il-meta-jump, .il-meta-jump-host { display: none; } }
+
+/* the bar under the header: overlays the page, so it never moves anything */
+.il-spy { position: fixed; top: var(--il-head-h); left: 0; right: 0; z-index: 55; height: var(--il-spy-h); background: var(--il-surface); border-bottom: 1px solid var(--il-line-2); transform: translateY(-101%); visibility: hidden; transition: transform .32s var(--il-ease), visibility 0s linear .32s; }
+.il-spy.is-on { transform: none; visibility: visible; transition: transform .32s var(--il-ease), visibility 0s; }
+@media (min-width: 1080px) { .il-spy:not(.il-spy--all) { display: none; } }
+.il-spy-btn { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; max-width: 1180px; height: 100%; margin-inline: auto; padding: 0 max(20px, env(safe-area-inset-left)) 0 max(20px, env(safe-area-inset-right)); border: 0; background: none; color: var(--il-ink); font: inherit; text-align: start; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.il-spy-btn:focus-visible { outline: 3px solid var(--il-ink); outline-offset: -4px; }
+.il-spy-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.il-spy-step { font-size: 12.5px; line-height: 1.5; color: var(--il-ink-3); }
+.il-spy-now { font-size: 15px; line-height: 1.55; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: start; }
+.il-spy-now[dir="auto"] { unicode-bidi: plaintext; text-align: right; }
+[dir="ltr"] .il-spy-now[dir="auto"] { text-align: left; }
+.il-spy-pill { display: inline-flex; align-items: center; gap: 7px; flex: none; min-height: 36px; padding: 0 14px; border: 1px solid var(--il-line-2); border-radius: var(--il-pill); background: var(--il-page); font-size: 14.5px; font-weight: 700; }
+
+/* reading progress: one flat line at the bottom edge of the header (under the bar when the bar is out) */
+.il-progress { position: fixed; top: calc(var(--il-head-h) - 3px); left: 0; right: 0; z-index: 61; height: 3px; pointer-events: none; }
+.il-progress i { display: block; height: 100%; background: var(--il-gold); transform: scaleX(0); transform-origin: 100% 50%; }
+[dir="ltr"] > .il-progress i { transform-origin: 0 50%; }
+
+/* the sections sheet (over the cookie banner, 9999) */
+.il-sec { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 10040; display: flex; align-items: flex-end; justify-content: center; background: rgba(15, 27, 45, 0); transition: background-color .32s linear; }
+.il-sec.is-on { background: rgba(15, 27, 45, .5); }
+.il-sec-card { display: flex; flex-direction: column; width: 100%; max-width: 640px; max-height: 82vh; max-height: 82dvh; background: var(--il-surface); border-radius: 18px 18px 0 0; outline: 0; transform: translateY(100%); transition: transform .32s var(--il-ease); }
+.il-sec.is-on .il-sec-card { transform: none; }
+.il-sec-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex: none; padding: 10px 20px; border-bottom: 1px solid var(--il-line-2); }
+.il-sec-h { font-size: 17px; line-height: 1.6; font-weight: 700; color: var(--il-ink); }
+.il-sec-x { min-height: 44px; padding: 0 16px; border: 1px solid var(--il-line-2); border-radius: var(--il-pill); background: var(--il-surface); color: var(--il-ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.il-sec-scroll { position: relative; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 6px 20px max(20px, env(safe-area-inset-bottom)); }
+.il-sec-list, .il-sec-list ol { margin: 0; padding: 0; list-style: none; }
+.il-sec-list ol { padding-inline-start: 16px; }
+.il-sec-list a, .il-sec-up { display: flex; align-items: center; min-height: 48px; padding: 9px 12px; font-size: 16px; line-height: 1.6; color: var(--il-ink); text-decoration: none; }
+.il-sec-list li { border-bottom: 1px solid var(--il-line); }
+.il-sec-list li:has(> ol) { border-bottom: 0; }
+.il-sec-list > li > a { font-weight: 600; }
+.il-sec-list ol a { min-height: 44px; font-size: 15.5px; color: var(--il-ink-2); }
+.il-sec-list a[aria-current="true"] { background: var(--il-band); border-radius: var(--il-r-s); color: var(--il-ink); }
+.il-sec-up { margin-top: 4px; font-weight: 600; color: var(--il-ink-2); }
+
+/* «باختصار: …» under a heading */
+.il-prose > .il-brief { font-weight: 500; color: var(--il-ink); text-wrap: pretty; }
+.il-brief > strong:first-child { color: var(--il-gold-ink); font-weight: 700; }
+
+/* the end of a section */
+.il-next { display: flex; align-items: center; justify-content: space-between; gap: 0 20px; border-top: 1px solid var(--il-line); font-size: 15px; line-height: 1.6; }
+.il-prose > .il-next { margin-top: 30px; padding-top: 4px; font-size: 15px; line-height: 1.6; }
+.il-next a, .il-prose .il-next a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--il-ink); text-decoration: none; }
+.il-next .il-next-go { min-width: 0; font-weight: 700; }
+.il-next .il-next-go > span { font-weight: 500; color: var(--il-ink-3); }
+.il-next .il-next-up, .il-prose .il-next .il-next-up { flex: none; margin-inline-start: auto; color: var(--il-ink-3); }
+@media (hover: hover) { .il-next a:hover, .il-prose .il-next a:hover { text-decoration: underline; text-underline-offset: 4px; } }
+
+/* the «#» beside a heading: mouse only */
+.il-hash { display: none; }
+@media (hover: hover) and (min-width: 1080px) {
+  .il-hash, .il-prose .il-hash { display: inline; margin-inline-start: 10px; color: var(--il-ink-3); font-weight: 400; text-decoration: none; opacity: 0; }
+  .il-hash::before { content: "#"; content: "#" / ""; }
+  :is(h2, h3):hover > .il-hash { opacity: 1; }
+}
+
+/* the quiet CTA between two sections */
+.il-mid { padding: 20px; background: var(--il-sunken); border-radius: var(--il-r); }
+.il-prose > .il-mid { margin-block: 30px 0; }
+.il-mid > p, .il-prose .il-mid > p { margin: 0; font-size: 16.5px; line-height: 1.75; font-weight: 600; color: var(--il-ink); }
+.il-mid .il-actions { margin-top: 14px; }
+
+/* hub pages: every topic in the first screen */
+.il-doc--hub > .il-guide-head .il-h1 { font-size: clamp(22px, 2.7vw, 34px); line-height: 1.42; }
+.il-topics-h { font-size: 15px; line-height: 1.6; font-weight: 700; color: var(--il-ink-2); }
+.il-topics ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.il-topics li { display: flex; min-width: 0; }
+.il-topics a { display: flex; flex-direction: column; justify-content: center; width: 100%; min-height: 46px; padding: 3px 6px; border: 1px solid var(--il-line-2); border-radius: var(--il-r-s); background: var(--il-surface); color: var(--il-ink); font-size: 14.5px; line-height: 1.4; font-weight: 600; text-align: center; text-decoration: none; overflow-wrap: break-word; }
+.il-topics-s { display: none; }
+@media (hover: hover) { .il-topics a:hover { border-color: var(--il-ink); } }
+.il-doc--hub > .il-guide-head > .il-head-in > .il-h1 { margin-top: 0; }
+.il-doc--hub > .il-meta + .il-summary { margin-top: 14px; }
+@media (max-width: 1079.98px) { .il-doc--hub { gap: 16px; } .il-doc--hub > .il-meta + .il-summary { margin-top: 0; } }
+@media (min-width: 700px) {
+  .il-topics ul { gap: 10px; }
+  .il-topics a { justify-content: flex-start; padding: 12px 14px; font-size: 16px; line-height: 1.5; text-align: start; }
+  .il-topics-s { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.45; font-weight: 400; color: var(--il-ink-3); }
+  .il-topics-s[dir="ltr"] { text-align: right; }
+}
+@media (min-width: 1080px) {
+  .il-doc > .il-topics { grid-column: 1 / -1; }
+  .il-doc--hub > .il-toc { grid-row: 3 / span 40; }
+  .il-topics ul { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .il-topics a { padding: 10px 12px; font-size: 15.5px; }
+}
+@media print { .il-spy, .il-progress, .il-sec, .il-next, .il-mid, .il-hash, .il-meta-jump, .il-topics { display: none !important; } }
 
 @media (prefers-reduced-motion: reduce) {
   html.il-html { scroll-behavior: auto; }

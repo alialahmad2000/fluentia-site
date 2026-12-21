@@ -24,6 +24,15 @@
 
 /* ---- article ---- */
 .ar .ar-art { padding-bottom: clamp(56px, 8vw, 112px); }
+.ar .ar-doc { padding-bottom: 0; gap: 0; }
+.ar .ar-doc > * + * { margin-top: 0; }
+.ar .ar-doc > :not(.il-toc-host) { width: 100%; max-width: var(--il-read); margin-inline: auto; }
+.ar .ar-doc > .il-toc-host { width: 100%; max-width: var(--il-read); margin: 0 auto 36px; }
+@media (min-width: 1080px) {
+  .ar .ar-doc > :not(.il-toc-host) { margin-inline: 0; }
+  .ar .ar-doc > .il-toc-host { grid-row: 3; margin: 0; }
+}
+.ar .ar-sec .il-next { margin-top: 26px; padding-top: 4px; }
 .ar .ar-head { padding-block: clamp(16px, 3vw, 32px) clamp(20px, 3vw, 32px); }
 .ar .ar-h1 { margin-top: 10px; }
 .ar .ar-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 20px; font-size: 14.5px; color: var(--il-ink-3); }

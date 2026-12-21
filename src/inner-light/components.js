@@ -240,11 +240,59 @@ export function faq(items, { level, label } = {}) {
     .join("")}</div>`;
 }
 
-/** Contents list for long articles. items: [{ id, text }]. Sits beside the text on wide screens inside .il-doc. */
-export function toc(items, { lang = "ar" } = {}) {
-  return `<nav class="il-toc" aria-labelledby="il-toc-h"><h2 id="il-toc-h">${lang === "en" ? "On this page" : "في هذه الصفحة"}</h2><ol>${items
-    .map((t) => `<li><a href="#${esc(t.id)}">${esc(t.text)}</a></li>`)
-    .join("")}</ol></nav>`;
+// ── in-page navigation (N15). Behaviour: ./nav.js · docs/review-round2/SYSTEM.md "In-page navigation" ──
+/** A long page gets the navigation: 3 or more sections, or 2 when the text runs past about three screens. */
+export const needsNav = (sections, words = 0) => sections >= 3 || (sections >= 2 && words > 600);
+
+/** Words → «9 دقائق قراءة» (180 words a minute, like the journal). */
+export function readTime(words, lang = "ar") {
+  const n = Math.max(1, Math.round(words / 180));
+  return minutesText(n, lang);
+}
+export function minutesText(n, lang = "ar") {
+  if (lang === "en") return `${n} min read`;
+  return n === 1 ? "دقيقة قراءة" : n === 2 ? "دقيقتان قراءة" : n <= 10 ? `${n} دقائق قراءة` : `${n} دقيقة قراءة`;
+}
+
+/** The hero's «الأقسام (11)» button on phones: a link to the contents list, and the sheet once nav.js runs. */
+export function sectionsLink(count, { lang = "ar", href = "#toc-h" } = {}) {
+  return `<a class="il-meta-jump" href="${esc(href)}" data-il-sections>${ICON_LIST}${lang === "en" ? `Sections (${count})` : `الأقسام (${count})`}</a>`;
+}
+const ICON_LIST = '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>';
+
+/**
+ * InPageNav: «في هذه الصفحة». items: [{ id, text, label, sub: [{ id, text, label }] }] (label = a shorter name for the
+ * list, the bar and the sheet). A rail beside the text from 1080px, a list under the answer below that.
+ * nav.js turns it into the scroll-spy, the phone bar, the sheet and the progress line. Without JS it is a list of links.
+ */
+export function toc(items, { lang = "ar", cards = false, bar, progress, id = "toc-h", className = "il-toc" } = {}) {
+  const li = (t) => `<li><a href="#${esc(t.id)}">${esc(t.label || t.text)}</a>${t.sub && t.sub.length ? `<ol>${t.sub.map(li).join("")}</ol>` : ""}</li>`;
+  return `<nav class="${esc(className)}${cards ? " il-toc--cards" : ""}" aria-labelledby="${esc(id)}" data-il-toc${attrs({ "data-bar": bar, "data-progress": progress })}><h2 id="${esc(id)}">${lang === "en" ? "On this page" : "في هذه الصفحة"}</h2><ol>${items.map(li).join("")}</ol></nav>`;
+}
+
+/** TopicCards: a hub page's topics, all in the first screen. items: [{ id, label, sub }] (sub = a second line from 700px). */
+export function topicCards(items, { label = "اختر الموضوع", lang = "ar" } = {}) {
+  const ltr = (s) => (/[A-Za-z]/.test(s) && !/[\u0600-\u06FF]/.test(s) ? ' dir="ltr" lang="en"' : "");
+  return `<nav class="il-topics" aria-label="${esc(label)}"><p class="il-topics-h">${esc(label)}</p><ul>${items.map((t) => `<li><a href="#${esc(t.id)}"><span class="il-topics-t"${lang === "ar" ? ltr(t.label) : ""}>${esc(t.label)}</span>${t.sub ? `<span class="il-topics-s"${ltr(t.sub)}>${esc(t.sub)}</span>` : ""}</a></li>`).join("")}</ul></nav>`;
+}
+
+/** NextSection: the end of a section: «التالي: …» and back to the top. No `next` = the last section. */
+export function nextSection({ next, lang = "ar" } = {}) {
+  const en = lang === "en";
+  return `<p class="il-next">${next ? `<a class="il-next-go" href="#${esc(next.id)}"><span>${en ? "Next:" : "التالي:"}</span> ${esc(next.label || next.text)}</a>` : ""}<a class="il-next-up" href="#il-main">${en ? "Back to top" : "إلى الأعلى"}</a></p>`;
+}
+
+/** «باختصار: …» under a section's heading. Hand-written, one or two sentences, only what the section says. */
+export function brief({ html, text, lang = "ar" } = {}) {
+  return `<p class="il-brief"><strong>${lang === "en" ? "In short:" : "باختصار:"}</strong> ${html ?? esc(text)}</p>`;
+}
+
+/** The «#» a mouse finds beside a heading. Hidden from assistive tech and the tab order: the contents list has the same links. */
+export const hashLink = (id) => `<a class="il-hash" href="#${esc(id)}" aria-hidden="true" tabindex="-1"></a>`;
+
+/** A quiet CTA between two sections of a long page: one line and the page's own CTA links. */
+export function midCta({ text, actionsHtml, label = "الخطوة التالية" } = {}) {
+  return `<aside class="il-mid" aria-label="${esc(label)}"><p>${esc(text)}</p><div class="il-actions">${actionsHtml}</div></aside>`;
 }
 
 /** The navy CTA band. `actionsHtml` = buttons; `subHtml` = small links under them. */

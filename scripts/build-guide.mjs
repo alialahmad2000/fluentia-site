@@ -44,7 +44,7 @@ import { EMAIL_GROUPS, EMAIL_PLAN, EMAIL_HUB_CRUMB, EMAIL_HUB_PATH, emailCardHtm
 import { faqHtml, faqMd, faqScript, faqItemsOfBody, isFaqSlot } from "./guide/faq-html.mjs";
 import { businessMain } from "./guide/light-business.mjs";
 import { pricesMain } from "./guide/light-prices.mjs";
-import { lightAssets, lightCta, lightPage, lightRelated, standardMain, landingMain } from "./guide/light-template.mjs";
+import { lightAssets, lightCta, lightPage, lightRelated, standardMain, landingMain, pageHasNav } from "./guide/light-template.mjs";
 import { lightBtn, faqLight, hubLight, emailHubLight, emailCtaLight, introCtaLight } from "./guide/light-slots.mjs";
 import { packageCards } from "../src/inner-light/packages.js";
 import * as IL from "../src/inner-light/components.js";
@@ -182,6 +182,7 @@ function parseFile(name, raw, opts = {}) {
     // press = the press kit; page = a site page built from markdown (/prices, /business, /ai: phase 3 B):
     // own URL via `path:`, no «دليل طلاقة» crumb, WebPage schema (or `schema:`), full brand title.
     kind: opts.email ? (fm.slug === "index" ? "emailhub" : "email") : fm.kind === "press" ? "press" : fm.kind === "page" ? "page" : "guide",
+    topics: fm.topics || undefined, // N15 hub pages: the line above the topic cards ({card: …} on headings)
     group: fm.group || null, // emails only: one of EMAIL_GROUPS keys
     schema: fm.schema || null,
     // money pages (2026-12-18): `ld: course|service` adds Course+Offer / Service+OfferCatalog JSON-LD for the packages in `ldPackages` (asas,tamayuz,fardi,intensive)
@@ -207,10 +208,26 @@ function parseFile(name, raw, opts = {}) {
   return page;
 }
 
-/** The reading blocks. "summary" and "stats" ADD text (they restate); the others wrap text of the page. */
-const BOXES = ["summary", "important", "tip", "key", "lead", "aside", "quote", "stats", "steps", "compare"];
+/** The reading blocks. "brief", "summary" and "stats" ADD text (they restate); the others wrap text of the page. */
+const BOXES = ["brief", "summary", "important", "tip", "key", "lead", "aside", "quote", "stats", "steps", "compare"];
 /** Blocks with the wrappers opened: JSON-LD reads this, so wrapping existing text never changes the schema. */
-const flat = (bl) => bl.flatMap((b) => (b.type !== "box" ? [b] : ["summary", "stats"].includes(b.kind) ? [] : b.bl));
+const flat = (bl) => bl.flatMap((b) => (b.type !== "box" ? [b] : ["brief", "summary", "stats"].includes(b.kind) ? [] : b.bl));
+
+/**
+ * Navigation notes at the end of a heading (N15), never part of its text:
+ *   ## عنوان طويل {nav: اسم قصير}               the name in the contents list, the phone bar and «التالي»
+ *   ### Question {card: اسم قصير | English line}  a topic card in the first screen (and an anchor, for an H3)
+ */
+const HEAD_NOTE = /\s*\{(nav|card):\s*([^{}]+?)\s*\}\s*$/;
+function headNotes(raw) {
+  let text = raw.trim();
+  const out = {};
+  let m;
+  while ((m = text.match(HEAD_NOTE))) { out[m[1]] = m[2]; text = text.slice(0, m.index).trim(); }
+  if (/\{\w+:/.test(text)) fail(`heading «${raw}»: only {nav: …} and {card: …} are known`);
+  return { text, ...out };
+}
+const stripNotes = (md) => md.replace(/^(#{2,3}\s.*)$/gm, (l) => { let t = l; while (HEAD_NOTE.test(t)) t = t.replace(HEAD_NOTE, ""); return t; });
 
 /** Markdown subset → blocks. Kept deliberately small: the content is ours. */
 function blocks(md) {
@@ -243,7 +260,7 @@ function blocks(md) {
       out.push({ type: "slot", name: m[1] });
       i += 1;
     } else if ((m = line.match(/^(#{2,3})\s+(.*)$/))) {
-      out.push({ type: m[1].length === 2 ? "h2" : "h3", text: m[2].trim() });
+      out.push({ type: m[1].length === 2 ? "h2" : "h3", ...headNotes(m[2]) });
       i += 1;
     } else if (/^\|/.test(line)) {
       const rows = [];
@@ -457,6 +474,7 @@ function boxHtml(b, one, lang) {
   };
   switch (b.kind) {
     case "summary": case "important": case "tip": return IL.callout({ kind: b.kind, html: all(), lang });
+    case "brief": return IL.brief({ html: text(), lang });
     case "key": return IL.keyPoint(text());
     case "lead": return IL.lead(text());
     case "aside": return IL.aside(all());
@@ -494,6 +512,7 @@ function boxHtml(b, one, lang) {
 function boxMd(kind, inner, lang) {
   const t = inner.trim();
   if (["summary", "important", "tip"].includes(kind)) return `**${IL.CALLOUT_LABELS[kind][lang === "en" ? "en" : "ar"]}:** ${t}`;
+  if (kind === "brief") return `${lang === "en" ? "In short:" : "باختصار:"} ${t}`;
   if (kind === "stats") return t.replace(/^-\s*([^|]*?)\s*\|\s*/gm, "- $1: ");
   if (kind === "quote") return t.replace(/^/gm, "> ");
   return t;
@@ -503,7 +522,7 @@ function boxMd(kind, inner, lang) {
  * Blocks → light HTML. `state` carries the h2 counter (ids s1, s2… as in the dark page) and the email-card counter
  * across segments. The «أسئلة شائعة» section becomes the shared accordion (questions stay H3, answers stay in the HTML).
  */
-function renderBlocksLight(bl, toc, lang, slug, state, { landing = false } = {}) {
+function renderBlocksLight(bl, toc, lang, slug, state, { landing = false, nav = false, mid = {}, cards = [] } = {}) {
   const one = (b) => {
     switch (b.type) {
       case "h3": return `<h3>${headInline(b.text)}</h3>`;
@@ -532,13 +551,44 @@ function renderBlocksLight(bl, toc, lang, slug, state, { landing = false } = {})
     }
   };
   const out = [];
+  const h2s = bl.filter((b) => b.type === "h2");
+  let seen = 0;
+  // the end of a section: «التالي: …» + back to top, then (on a long page, once or twice) the quiet CTA
+  const end = () => {
+    if (!nav || !seen) return;
+    const n = h2s[seen];
+    out.push(IL.nextSection({ next: n && { id: `s${state.h2n + 1}`, text: n.nav || plain(n.text) }, lang }));
+    if (mid[seen]) out.push(mid[seen]);
+  };
+  const card = (b, id) => {
+    const [label, sub] = b.card.split("|").map((x) => x.trim());
+    cards.push({ id, label, sub });
+    return label;
+  };
   for (let i = 0; i < bl.length; i += 1) {
     const b = bl[i];
-    if (b.type !== "h2") { out.push(one(b)); continue; }
+    if (b.type === "h3" && b.card) {
+      const sec = toc[toc.length - 1];
+      if (!sec) fail(`${slug}: {card: …} on an H3 needs an H2 above it`);
+      sec.sub = sec.sub || [];
+      const id = `${sec.id}-${sec.sub.length + 1}`;
+      sec.sub.push({ id, text: plain(b.text), label: b.nav || card(b, id) });
+      if (b.nav) card(b, id);
+      out.push(`<h3 id="${id}">${headInline(b.text)}${nav ? IL.hashLink(id) : ""}</h3>`);
+      continue;
+    }
+    if (b.type !== "h2") {
+      if (b.type === "box" && b.kind === "brief" && (!i || !["h2", "h3"].includes(bl[i - 1].type))) fail(`${slug}: :::brief goes right under its heading`);
+      out.push(one(b));
+      continue;
+    }
+    end();
+    seen += 1;
     state.h2n += 1;
     const id = `s${state.h2n}`;
-    toc.push({ id, text: plain(b.text) });
-    out.push(`<h2 id="${id}">${headInline(b.text)}</h2>`);
+    toc.push({ id, text: plain(b.text), label: b.nav || (b.card ? b.card.split("|")[0].trim() : undefined) });
+    if (b.card) card(b, id);
+    out.push(`<h2 id="${id}">${headInline(b.text)}${nav ? IL.hashLink(id) : ""}</h2>`);
     if (!FAQ_HEADINGS.test(plain(b.text))) continue;
     // FAQ section: ### question + answer blocks → accordion
     let j = i + 1;
@@ -554,7 +604,27 @@ function renderBlocksLight(bl, toc, lang, slug, state, { landing = false } = {})
     out.push(...pre, IL.faq(items.map((x) => ({ q: x.q, aHtml: x.html.join("") })), { level: 3 }));
     i = j - 1;
   }
+  end();
   return out.join("\n");
+}
+
+/** Words a reader reads: the page's text without the markdown, slots and table rules. */
+const wordCount = (md) => (stripNotes(md).replace(/^\{\{\w+\}\}\s*$/gm, "").replace(/^:::\w*$/gm, "").replace(/\]\([^)]*\)/g, "]").match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}'’.,-]*/gu) || []).length;
+
+/**
+ * The quiet CTA between sections (N15): the page's own CTA links, one line. Long Arabic pages only: one in the middle,
+ * two (a third and two thirds) from 11 sections up. None where the author placed {{cta_top}}, none beside the FAQ.
+ * → { [sections already closed]: html }
+ */
+function midCtas(page, sections) {
+  if (page.lang === "en" || page.kind === "press" || page.slug === "ai" || sections < 6 || /^\{\{cta_\w+\}\}/m.test(page.body)) return {};
+  const at = sections >= 11 ? [Math.round(sections / 3), Math.round((sections * 2) / 3)] : [Math.round(sections / 2)];
+  const s = encodeURIComponent(page.slug.replace("/", "-"));
+  const { buyHref, bookHref, levelHref } = ctaParts(page);
+  const own = isEmail(page) || page.cta === "intro"; // their page-end CTA carries ?src=<slug>, not guide_<slug>
+  const level = { text: "تبغى تعرف من وين تبدأ؟ اختبار تحديد المستوى مجاني ويأخذ نحو 10 دقائق.", actionsHtml: IL.button({ href: own ? `/level-test?src=${s}` : levelHref, label: "اختبر مستواك مجاناً", cta: "guide_mid_level" }) + (own ? "" : IL.button({ href: bookHref, label: "شوف الباقات", variant: "secondary", cta: "guide_mid_packages" })) };
+  const priv = { text: "التدريب الفردي تشترك فيه مباشرة، أو تعرف مستواك أول باختبار مجاني.", actionsHtml: IL.button({ href: buyHref, label: "اشترك الحين", cta: "guide_mid_buy" }) + IL.button({ href: levelHref, label: "اختبر مستواك مجاناً", variant: "secondary", cta: "guide_mid_level" }) };
+  return Object.fromEntries(at.map((k) => [k, IL.midCta(page.cta === "private" ? priv : level)]));
 }
 
 // war plan §3.7: guide pages end «| طلاقة»; the press kit and the site pages (/prices, /business, /ai) keep
@@ -850,7 +920,7 @@ function renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, p
   const pkgIdx = rest.findIndex((b) => b.type === "table" && /^الباقة/.test(plain(b.head[0] || "")));
   const showPk = page.layout === "landing" || (pkgIdx >= 0 && page.lang === "ar" && page.kind !== "press" && !["ai", "index"].includes(page.slug));
   const trackers = (/^\{\{faq_\w+\}\}\s*$/m.test(page.body) || hasCards(page) || showPk ? trackScript + "\n" : "") + (hasCards(page) ? emailScript + "\n" : "") + (/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqScript + "\n" : "");
-  const done = (mainHtml) => lightPage({ page, headHtml, assets: LIGHT_ASSETS, mainHtml, scripts: trackers });
+  const done = (mainHtml, nav = false) => lightPage({ page, headHtml, assets: LIGHT_ASSETS, mainHtml, scripts: trackers, nav });
 
   if (page.layout === "business") {
     // /business: bespoke B2B layout (scripts/guide/light-business.mjs); the FAQ blocks become the shared accordion
@@ -866,7 +936,7 @@ function renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, p
     return done(businessMain({
       page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: IL.heroLead(lead.text, inline, plainLen, "il-bz-lead"),
       rest: mainRest, inline, plain, splitLead, lightTable, faqHtml, packagesHtml: packageCards({ src }), ctaHtml, relatedHtml,
-    }));
+    }), true);
   }
 
   if (page.layout === "prices") {
@@ -875,7 +945,7 @@ function renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, p
     return done(pricesMain({
       page, crumbHtml, eyebrow, updatedHtml: updated, lead, rest, inline, plain, gen, lightTable, src: "prices",
       ctaHtml, relatedHtml, tocOut: () => toc,
-    }));
+    }), true);
   }
 
   if (page.layout === "landing") {
@@ -902,16 +972,20 @@ function renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, p
       { label: "وحدة على المنصّة بين الحصص", value: "72" },
       { label: "حصص المجموعات بعد الساعة", value: "8", unit: "مساءً" },
     ]);
-    return done(landingMain({ page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: IL.heroLead(lead.text, inline, plainLen, "il-land-lead"), actionsHtml, factsHtml, tocItems: toc, introHtml, packagesHtml: band, restHtml, ctaHtml, relatedHtml }));
+    return done(landingMain({ page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: IL.heroLead(lead.text, inline, plainLen, "il-land-lead"), actionsHtml, factsHtml, tocItems: toc, introHtml, packagesHtml: band, restHtml, ctaHtml, relatedHtml }), true);
   }
 
-  const bodyHtml = renderBlocksLight(rest, toc, page.lang, page.slug, state);
+  const h2Count = rest.filter((b) => b.type === "h2").length;
+  const words = wordCount(page.body);
+  const nav = pageHasNav(page, h2Count, words);
+  const cards = [];
+  const bodyHtml = renderBlocksLight(rest, toc, page.lang, page.slug, state, { nav, cards, mid: nav ? midCtas(page, h2Count) : {} });
   const showPackages = pkgIdx >= 0 && page.lang === "ar" && page.kind !== "press" && !["ai", "index"].includes(page.slug);
   return done(standardMain({
-    page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: IL.answerHtml(lead.text, inline, plainLen), tocItems: toc, bodyHtml,
+    page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: IL.answerHtml(lead.text, inline, plainLen), tocItems: toc, words, readText: IL.readTime(words, page.lang), cards, bodyHtml,
     hubHtml: page.slug === "index" ? hubLight(pages, page, SECTIONS) : "",
     packagesHtml: showPackages ? packagesBand() : "", ctaHtml, relatedHtml,
-  }));
+  }), nav);
 }
 
 // ── markdown mirror / llms files ─────────────────────────────────────────────
@@ -919,7 +993,7 @@ function renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, p
 function mirror(page) {
   const mirrorN = { n: 0 };
   const updated = page.lang === "en" ? `Last updated: ${page.dateModified}` : `آخر تحديث: ${page.dateModified}`;
-  return `# ${page.h1}\n\n> ${page.description}\n\n${updated} · ${page.url}\n\n${page.body.trim().replace(/^:::(email|intro)\n([\s\S]*?)\n:::\s*$/gm, (_, k, inner) => emailCardMd(parseEmailBlock(inner.split("\n"), "mirror", k), ++mirrorN.n)).replace(/^:::(\w+)\n([\s\S]*?)\n:::\s*$/gm, (_, k, inner) => boxMd(k, inner, page.lang)).replace(/^\{\{(\w+)\}\}\s*$/gm, (_, n) => pressSlotMd(n, page.lang, page.slug))}\n`;
+  return `# ${page.h1}\n\n> ${page.description}\n\n${updated} · ${page.url}\n\n${stripNotes(page.body.trim()).replace(/^:::(email|intro)\n([\s\S]*?)\n:::\s*$/gm, (_, k, inner) => emailCardMd(parseEmailBlock(inner.split("\n"), "mirror", k), ++mirrorN.n)).replace(/^:::(\w+)\n([\s\S]*?)\n:::\s*$/gm, (_, k, inner) => boxMd(k, inner, page.lang)).replace(/^\{\{(\w+)\}\}\s*$/gm, (_, n) => pressSlotMd(n, page.lang, page.slug))}\n`;
 }
 
 function priceLine(p) {

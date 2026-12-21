@@ -83,10 +83,10 @@ export function Art({ name, alt = "", eager = false, wide = false, sizes = "100v
 }
 
 /** «مجلة طلاقة» chrome: the light system's header and footer around the Gallery layout. */
-export default function Shell({ children, path, chunk, preloadImage }) {
+export default function Shell({ children, path, chunk, nav, preloadImage }) {
   useEffect(() => () => document.documentElement.classList.remove("jg-js"), []);
   return (
-    <LightPage path={path} chunk={chunk} className="jg">
+    <LightPage path={path} chunk={chunk} nav={nav} className="jg">
       <Helmet>
         {preloadImage ? (
           <link

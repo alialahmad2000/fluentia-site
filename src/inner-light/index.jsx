@@ -15,6 +15,7 @@ import { headerHtml, footerHtml } from "./shell.js";
 import * as C from "./components.js";
 import { packageCards } from "./packages.js";
 import { enhanceHeader } from "./menu.js";
+import { enhanceNav } from "./nav.js";
 import { LIGHT_THEME_COLOR } from "./routes.js";
 import { trackClick, trackView, onceHalfVisible } from "../lib/track.js";
 
@@ -26,8 +27,9 @@ export function Html({ html, as: Tag = "div", className = "il-html-host", ...res
 /**
  * The page frame. `path` marks the current nav item; `lang="en"` gives an LTR English page; `chunk` is the
  * lazy() component's name (the file's basename) so the prerender puts its CSS in the <head> (no unstyled flash).
+ * `nav`: the page has an <InPageNav>, so anchors land under the phone bar (nav="all" when its bar shows at every width).
  */
-export function LightPage({ path, lang = "ar", chunk, children, className = "" }) {
+export function LightPage({ path, lang = "ar", chunk, nav, children, className = "" }) {
   const root = useRef(null);
   const en = lang === "en";
   useEffect(() => {
@@ -79,7 +81,7 @@ export function LightPage({ path, lang = "ar", chunk, children, className = "" }
   return (
     <div ref={root} className={`il ${className}`.trim()} dir={en ? "ltr" : "rtl"} lang={en ? "en" : "ar"} data-route-chunk={chunk}>
       <Html html={headerHtml({ path, lang })} />
-      <main id="il-main" className="il-main" tabIndex={-1}>
+      <main id="il-main" className={`il-main${nav ? " il-nav-on" : ""}${nav === "all" ? " il-nav-on--all" : ""}`} tabIndex={-1}>
         {children}
       </main>
       <Html html={footerHtml({ lang })} />
@@ -254,6 +256,34 @@ export const SectionHeading = SectionHead;
 export const Ticks = ({ items }) => <Html html={C.ticks(items)} />;
 export const Quote = (props) => <Html html={C.quote(props)} />;
 export const Table = (props) => <Html html={C.table(props)} />;
-export const Toc = ({ items, lang }) => <Html html={C.toc(items, { lang })} />;
 
+/* ── in-page navigation (N15): docs/review-round2/SYSTEM.md "In-page navigation" ───────── */
 
+/**
+ * «في هذه الصفحة» + scroll-spy, phone bar, sheet and progress line. items: [{ id, text, label }].
+ * The page sets `nav` on <LightPage> (anchors then land under the bar) and `data-il-read` on the article body.
+ * className "il-toc" = rail + phone list; pass another class to style the list yourself. bar="all" keeps the bar on wide screens.
+ */
+export function InPageNav({ items, lang, className, bar, progress, hostClass = "il-toc-host", id }) {
+  const ref = useRef(null);
+  const key = items.map((t) => t.id).join(" ");
+  useEffect(() => {
+    const undo = enhanceNav(ref.current && ref.current.querySelector("nav[data-il-toc]"));
+    // a page rendered in the browser (not from the prerendered HTML) gets its sections after the browser looked for #id
+    const target = window.location.hash.length > 1 && window.scrollY < 4 && document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    if (target) target.scrollIntoView({ behavior: "instant" });
+    return undo;
+  }, [key]);
+  return <div ref={ref} className={hostClass} dangerouslySetInnerHTML={{ __html: C.toc(items, { lang, className, bar, progress, id }) }} />;
+}
+export const Toc = InPageNav;
+export const TopicCards = ({ items, label }) => <Html html={C.topicCards(items, { label })} />;
+/** «التالي: …» + back to top, at the end of a section. next: { id, text, label } or nothing for the last one. */
+export const NextSection = ({ next, lang }) => <Html html={C.nextSection({ next, lang })} />;
+/** «باختصار: …» under a section heading (hand-written). */
+export const Brief = ({ text }) => <p className="il-brief"><strong>باختصار:</strong> {text}</p>;
+export const HashLink = ({ id }) => <a className="il-hash" href={`#${id}`} aria-hidden="true" tabIndex={-1} />;
+/** «6 دقائق قراءة» from a word count or from minutes. */
+export const { readTime, minutesText } = C;
+/** «الأقسام (11)» for the hero of a long page (phones). */
+export const SectionsLink = ({ count }) => <Html as="span" className="il-meta-jump-host" html={C.sectionsLink(count)} />;

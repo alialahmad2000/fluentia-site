@@ -22,12 +22,19 @@
 .we .we-actions .il-btn { flex: 1 1 220px; }
 
 /* ---- TOC chips ---- */
-.we .we-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-.we .we-toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-pill); font-size: 15px; font-weight: 500; color: var(--il-ink-2); text-decoration: none; }
-@media (hover: hover) { .we .we-toc a:hover { color: var(--il-ink); border-color: var(--il-ink); } }
+.we .we-meta { margin-top: 10px; }
+/* contents list beside the glossary on wide screens (the shared rail, SYSTEM.md §10) */
+.we .we-doc { padding-bottom: 0; gap: 0; }
+.we .we-doc > * + * { margin-top: 0; }
+@media (min-width: 1080px) {
+  .we .we-doc { grid-template-columns: minmax(0, 1fr) 240px; column-gap: 48px; }
+  .we .we-doc > .il-toc-host { grid-row: 1; margin-top: clamp(28px, 4vw, 48px); }
+}
+.we .we-doc-s { padding-top: 0; }
+.we .we-sec > .il-next { margin-top: 18px; border-top: 0; }
 
 /* ---- sections ---- */
-.we .we-sec { padding-block: clamp(28px, 4vw, 48px) 0; scroll-margin-top: calc(var(--il-head-h) + 16px); }
+.we .we-sec { padding-block: clamp(28px, 4vw, 48px) 0; scroll-margin-top: calc(var(--il-anchor) - 24px); }
 .we .we-sec:last-child { padding-bottom: clamp(48px, 7vw, 88px); }
 .we .we-h2 { font-family: var(--il-display); font-weight: var(--il-display-w); font-size: clamp(23px, 2.6vw, 32px); line-height: 1.4; margin-bottom: 18px; text-wrap: balance; }
 .we .we-h2 small { display: block; margin-top: 6px; font-family: var(--il-font); font-weight: 400; font-size: 15px; line-height: 1.7; color: var(--il-ink-3); }
@@ -113,7 +120,7 @@
 
 /* print = the "pdf" people search for */
 @media print {
-  .we .il-header, .we .il-footer, .we .il-crumbs, .we-actions, .we-toc, .we-cta, .we-related, .we-say, .we-noprint { display: none !important; }
+  .we .il-header, .we .il-footer, .we .il-crumbs, .we-actions, .il-toc-host, .we-cta, .we-related, .we-say, .we-noprint { display: none !important; }
   html.il-html, html.il-html body, .we { background: #fff !important; color: #111 !important; }
   .we .il-main { padding-top: 0 !important; }
   .we * { color: #111 !important; background: transparent !important; border-color: #ccc !important; }
