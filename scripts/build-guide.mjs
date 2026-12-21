@@ -43,12 +43,13 @@ import { extraSlotHtml, extraSlotMd, isExtraSlot } from "./guide/extra-slots.mjs
 import { isToolsPage, isToolsSlot, toolsAssets, toolsCtaHtml, toolsHeadHtml, toolsLd, toolsLlms, toolsSlotHtml, toolsSlotMd } from "./guide/tools-slots.mjs";
 import { trackScript } from "./guide/track-inline.mjs";
 import { EMAIL_GROUPS, EMAIL_PLAN, EMAIL_HUB_CRUMB, EMAIL_HUB_PATH, emailCardHtml, emailCardMd, emailHubHtml, emailHubMd, emailScript, parseEmailBlock, isIntroSlot, introHelperHtml, introHelperMd } from "./guide/emails.mjs";
+import { emailHubGrid, emailHubMain } from "./guide/email-hub.mjs";
 import { emailWorkspace, emailTableClass, emailNavLabel, emailPageCss, emailPageScript } from "./guide/email-page.mjs";
 import { faqHtml, faqMd, faqScript, faqItemsOfBody, isFaqSlot } from "./guide/faq-html.mjs";
 import { businessMain } from "./guide/light-business.mjs";
 import { pricesMain } from "./guide/light-prices.mjs";
 import { lightAssets, lightCta, lightPage, lightRelated, standardMain, landingMain, pageHasNav } from "./guide/light-template.mjs";
-import { lightBtn, faqLight, hubLight, emailHubLight, emailCtaLight, introCtaLight } from "./guide/light-slots.mjs";
+import { lightBtn, faqLight, hubLight, emailCtaLight, introCtaLight } from "./guide/light-slots.mjs";
 import { packageCards } from "../src/inner-light/packages.js";
 import * as IL from "../src/inner-light/components.js";
 import { CARDS as PKG, COPY as PK_COPY } from "../src/content/packagesSection.js";
@@ -426,7 +427,7 @@ function lightSlot(name, lang, slug) {
   if (name === "packages") fail("{{packages}} belongs to layout: prices (scripts/guide/light-prices.mjs)");
   if (name === "logos" || name === "shots") return pressSlot(name, lang, slug, false);
   if (isCtaBoxSlot(name)) return lightBtn(ctaBoxHtml(slug, name.slice(4)));
-  if (name === "email_hub") return emailHubLight(EMAIL_PAGES);
+  if (name === "email_hub") return emailHubGrid(EMAIL_PAGES);
   if (isIntroSlot(name)) return lightBtn(introHelperHtml());
   if (isFaqSlot(name)) return faqLight(name);
   if (isExtraSlot(name)) return lightBtn(extraSlotHtml(name));
@@ -992,6 +993,18 @@ function renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, p
       page, crumbHtml, eyebrow, updatedHtml: updated, lead, rest, inline, plain, gen, lightTable, src: "prices",
       ctaHtml, relatedHtml, tocOut: () => toc,
     }), true);
+  }
+
+  if (page.kind === "emailhub") {
+    // /emails (N9b): the grid sits right under the hero; the paragraphs that preceded it follow it, then the other sections
+    const at = rest.findIndex((b) => b.type === "h2");
+    const slot = rest.findIndex((b) => b.type === "slot" && b.name === "email_hub");
+    if (at < 0 || slot !== at + 1) fail(`${page.file}: {{email_hub}} must sit directly under the first H2`);
+    state.h2n += 1;
+    const gridHeadHtml = `<h2 id="s1">${headInline(rest[at].text)}</h2>`;
+    const gridHtml = renderBlocksLight([rest[slot]], toc, page.lang, page.slug, state);
+    const proseHtml = renderBlocksLight([...rest.slice(0, at), ...rest.slice(slot + 1)], toc, page.lang, page.slug, state);
+    return done(emailHubMain({ page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: IL.heroLead(lead.text, inline, plainLen), gridHeadHtml, gridHtml, proseHtml, ctaHtml, emailPages: EMAIL_PAGES }), false);
   }
 
   if (page.layout === "landing") {

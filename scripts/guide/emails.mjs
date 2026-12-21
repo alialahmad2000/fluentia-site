@@ -135,7 +135,7 @@ export const emailCss = `
 @media (max-width:560px){.em-body{font-size:15.5px;padding:8px 14px 14px}.em-bar{padding-inline:10px}}
 `;
 
-// One inline script per email page: unhide the copy buttons and the filter (they do nothing without JS), copy, filter, track.
+// One inline script per email page: unhide the copy buttons (they do nothing without JS), copy, track. The /emails filter is in email-hub.mjs.
 // iOS Safari: execCommand("copy") on a selected readonly textarea runs INSIDE the tap (clipboard.writeText is the fallback);
 // the textarea is 16px so Safari does not zoom. Events (through window.flTrack from track-inline.mjs, GA4 + TikTok):
 //   email_template_copy {slug, variant}   cta_click {source_page, cta_id, destination}
@@ -143,7 +143,6 @@ export const emailScript = `<script>(function(){
 var path=location.pathname,slug=path.replace(/^\\/(emails|guide)\\/?/,"")||"index";
 function tr(n,p,id){p.page_path=path;try{if(window.flTrack)window.flTrack(n,p,"ClickButton",{content_id:id,content_name:n});else if(window.gtag)window.gtag("event",n,p)}catch(e){}}
 var bs=document.querySelectorAll(".em-copy,.em-subcopy,.em-mail");for(var i=0;i<bs.length;i++)bs[i].hidden=false;
-var sb=document.querySelector(".em-search");if(sb)sb.hidden=false;
 function fb(t){var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";document.body.appendChild(a);a.focus({preventScroll:true});a.select();a.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(a);return ok}
 function put(t,done){if(fb(t))done(true);else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)});else done(false)}
 function say(c,b,msg,ms){var s=c.querySelector(".em-ok");s.textContent=msg;clearTimeout(c._t);c._t=setTimeout(function(){s.textContent=""},ms||2400)}
@@ -158,10 +157,6 @@ put((se?"Subject: "+se.textContent+"\\n\\n":"")+body,function(ok){say(c,b,ok?"ت
 return}
 var a=t&&t.closest&&t.closest("a[data-cta]");if(a)tr("cta_click",{source_page:path,cta_id:a.getAttribute("data-cta"),destination:a.getAttribute("href")||""},"cta_"+a.getAttribute("data-cta"));
 },true);
-var q=document.getElementById("em-q");
-if(q){q.addEventListener("input",function(){var v=q.value.trim().toLowerCase(),shown=0;
-var gs=document.querySelectorAll(".em-g");for(var g=0;g<gs.length;g++){var li=gs[g].querySelectorAll("li"),n=0;for(var k=0;k<li.length;k++){var hit=!v||li[k].getAttribute("data-t").indexOf(v)>-1;li[k].hidden=!hit;if(hit)n++}gs[g].hidden=!n;shown+=n}
-var none=document.querySelector(".em-none");if(none)none.hidden=shown>0})}
 })();</script>`;
 
 // ── «جهّز تعريفك» (page /guide/self-introduction-interview) ──────────────────────────────────────────────
