@@ -107,7 +107,7 @@ export default function AboutPage() {
         <div className="ab-hero-grid">
           <header className="ab-hero-t">
             <h1 className="il-h1 il-h1--land ab-h1">
-              من نحن — أكاديمية طلاقة (<Lat>Fluentia Academy</Lat>)
+              من نحن — <span className="ab-name">أكاديمية طلاقة</span> <span className="ab-nw">(<Lat>Fluentia Academy</Lat>)</span>
             </h1>
             <p className="ab-intro">
               <span className="ab-intro-1">
