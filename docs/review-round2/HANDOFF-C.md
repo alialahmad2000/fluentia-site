@@ -37,7 +37,7 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 |---|---|---|
 | P1 | **N9a:** baseline, then the email tool on the 16 template pages | DONE (2026-12-22) |
 | P2 | **N9b:** `/emails` index (hero, search + filters) and a full N9 check in both engines | DONE (2026-12-22) |
-| P3 | **N12a:** 11 pre-built branded PDFs, reliable download, print stylesheet | TODO |
+| P3 | **N12a:** 11 pre-built branded PDFs, reliable download, print stylesheet | DONE (2026-12-22) |
 | P4 | **N12b-pages:** field pages: hero, sticky section bar, term search + category chips | TODO |
 | P5 | **N12b + N12c:** `/work-english` index: sectors, hero, order | TODO |
 | P6 | **N15-interview** + kit check on every other long guide / article | TODO |
@@ -81,6 +81,8 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 ## Events
 | Event | Where | Params | New? |
 |---|---|---|---|
+| `work_pdf_download` | PDF button on `/work-english/<slug>`, only after the file is verified (200, `application/pdf`, `%PDF-`) | field, page_path | new |
+| `work_glossary_print` | same button, on every click (it used to fire with `window.print()`) | field | kept |
 | `email_template_copy` | «نسخ الإيميل» on `/emails/<slug>` (and the intro guide) | slug, variant | kept |
 | `email_subject_copy` | «نسخ الموضوع» | slug, variant | new |
 | `email_mailto_open` | «فتح في البريد» | slug, variant | new |
@@ -99,6 +101,8 @@ No event carries a typed value (checked in both engines).
 | `/emails` | Added: hero actions, facts strip, a decorative sample email (aria-hidden), situation chips (`#eg-*`, `#s1`), `#tN` deep links inside the cards. The two intro paragraphs after the lead now follow the grid. Gone: the «باختصار» label (the answer paragraph itself stays, now the hero intro) and the old empty-search sentence «لا يوجد نموذج بهذا الاسم. جرّب كلمة أخرى.» (replaced by a fuller empty state). H1/H2/H3, anchors, related pages and FAQ unchanged | N9 index, N13 hero |
 | `/elite` | parity `--expect-light` reports dark theme-color | expected: `/elite` stays dark, not touched |
 | `/llms.txt`, `/stories` | differ from baseline-c (`/stories/malak`) | Session B's stories library, shipped between baseline and P1 |
+| 11 × `/work-english/<slug>` | «طباعة القائمة أو حفظها PDF» is now a link to the ready PDF; added the line «ملف جاهز بتصميم طلاقة.» and the link «فتح ملف PDF». Nothing removed | N12 |
+| 11 × `/work-english/pdf/*.pdf` | new files; `Link: <page>; rel="canonical"` header (`public/_headers`), not in the sitemap | the PDF should not compete with its page |
 
 ## Phase log
 
@@ -121,3 +125,14 @@ No event carries a typed value (checked in both engines).
 **Not verified:** real iPhone and keyboard, in-app browsers, a mail app actually opening, events arriving in GA4/TikTok.
 **Blockers:** none.
 **For later phases:** the desktop contents-rail links are 37px tall (Session A's shared style, not touched; fine with a mouse).
+
+### P3 (N12a) · DONE 2026-12-22
+**Live:** 11 designed A4 PDFs (10–12 pages, 130–155 KB) at `/work-english/pdf/fluentia-<slug>-terms.pdf`: cover with contents, intro, every group, phrases, mistakes, dialogue, closing box. The field-page button downloads the file («جاري التحميل» → «تم تحميل الملف (N كيلوبايت)», only after a real check of the file), with an always-visible «فتح ملف PDF» link; inside in-app browsers it says so and offers open / copy link instead. Printing the web page itself (⌘P) is tidier: FAQ answers print, headings stay with their content.
+**The bug (why the old button did nothing in Safari on a Mac):** the click fired and `window.print()` was called. WebKit's `LocalDOMWindow::print()` (safari-7618…7622 source) defers the dialog while the page is loading and, after the first load, drops it silently. Here the first interaction makes `index.html` inject `gtag.js` (and `track()` fires), so a script is loading exactly when print is called. Fixed upstream 2026-11-06 (WebKit `e4c679f466`, bug 136335), not in shipping Safari. This is from reading the source: it could NOT be reproduced under automation, and real Safari was not driven. `src/pages/careers` `PledgeCard.jsx` also calls `window.print()` and may have the same problem (not touched).
+**Commits (on main):** `98f39c3` PDFs + button + print CSS, `5e10486` in-app detection after hydration (the prerendered link kept its `download` attribute).
+**Files:** `scripts/work-pdf/` (`build.mjs`, `template.mjs`, `pdf.css`, `stamp.mjs`, `stamps.json`, `fonts.py`, `fix-text.mjs`, `fonts/`), `scripts/check-work-pdf.mjs` (now first in the `build` script), `public/work-english/pdf/` (11 files), `public/_headers`, `package.json`, `src/pages/work/PdfDownload.jsx` + `pdf-download.css`, `WorkEnglishPage.jsx`, `work.css`.
+**After editing `src/content/work-english/*.js`, `template.mjs` or `pdf.css`:** run `node scripts/work-pdf/build.mjs [slug…]` and commit the PDFs and `stamps.json`, otherwise the site build FAILS on purpose. The fonts are patched copies (no lam-alef ligature glyphs, harakat fix) so copy/search returns correct Arabic; rebuild them only with `fonts.py` (needs fonttools + brotli).
+**Verified:** pages of all 11 rendered and looked at, 2 rounds (shaped Arabic, RTL, mixed lines, breaks); text layer with `pdftotext` (all words found except «و» glued to a Latin word); fonts embedded. Production: all 11 return 200 `application/pdf`, byte-identical to the committed files; download in Chromium and WebKit at 1440 and 390 (right name, 133640 bytes, `%PDF-`), in-app user agent path, events in `dataLayer`, `#root` renders. Parity 134 URLs on the preview: the only differences from this phase are in the table above (`/business` is Session B, `/emails` and `/llms.txt` as before).
+**Not verified:** real Safari, real iPhone, real TikTok/Instagram browser, events arriving in GA4/TikTok; the PDFs in Preview/Acrobat/Android viewers.
+**Blockers:** none.
+**For P4:** place `<PdfDownload slug={page.slug} />` (self-contained, own CSS; `label` and `variant` props). **For P5:** link with `pdfHref(slug)` from `PdfDownload.jsx`. The web page's mistake line «debt بنطق…» (Arabic inside an LTR row) reads in the wrong order: pre-existing, worth fixing in P4.
