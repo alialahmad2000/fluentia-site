@@ -4,7 +4,7 @@
 Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order. Each phase updates this file.
 
 ## Where to work
-- Private worktree `~/projects/fluentia-site-C`, branch `round2-C` (cut from origin/main 39af361). `node_modules` is a private copy, `.env.local` is there (never commit it). Never work in `~/projects/fluentia-site` (shared).
+- Private worktree `~/projects/fluentia-site-C`, branch `round2-C` (cut from origin/main 39af361). `node_modules` is a private copy. There is no `.env.local`: only the partner form needs it, and this session does not touch that form. Never work in `~/projects/fluentia-site` (shared).
 - **Sessions B (sales pages) and D (LMS, level names) push to the same `main` at the same time.** `git fetch origin && git rebase origin/main` right before every push. On a conflict keep BOTH sides' work.
 - Session A's shared files are off-limits for rewrites: `src/inner-light/*`, `scripts/guide/packages-html.mjs`, `scripts/guide/light-*.mjs`. A truly needed new shared component goes in a NEW file. In `scripts/build-guide.mjs` and other shared build files make only small, local hooks, because B edits near there too.
 
@@ -23,7 +23,9 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 - localStorage always in try/catch. User-typed values go to the page through `textContent`/`value`, never `innerHTML`, and are never sent to analytics or to any server.
 - **SEE your work:** screenshot 1440 and 390, open the PNGs, criticise honestly, fix, at least 2 rounds. Test in Chromium AND WebKit. QA browsers must BLOCK analytics hosts (`BLOCK` in `tools/inner-light/lib.mjs`). Never submit real leads, forms or payments. Screenshots stay out of git: `~/worktrees/_r2-c-shots/`.
 - SEO check of every touched URL before shipping: `tools/inner-light/parity.mjs` against a production baseline (P1 takes a fresh one into `docs/review-round2/baseline-c/`, before any change). Intended differences are listed in this file, with the reason.
-- One heavy process at a time; kill your dev servers and browsers when done. Complex shell goes into a script file. Don't launch subagents that build.
+- **Keep commands fast, without checking less.** Run every check you normally would, the slow ones too. Split slow ones (page sweeps, the 11 PDFs, the two engines, the two widths) into independent parts and run those at the same time in one tool call, at most 3 browsers together. A measuring script you write should finish in about a minute unless a longer run is needed for a reliable answer. Never at the cost of overloading this Mac (it is short on disk and swap: check `df -h /System/Volumes/Data` before browser runs, want > 5 GB), the project, or the reliability of results.
+- Before deleting anything you didn't create, look at what is in it. If it holds anything beyond what the task mentions, leave it and report it.
+- No other heavy work next to a sweep (no parallel dev servers, installs or renders); kill your dev servers and browsers when done. Complex shell goes into a script file. Don't launch subagents that build.
 - At the end update this file: phase DONE, what was done, files, commits, blockers, decisions, what later phases need. Commit and push that too.
 
 ## Decisions already made
