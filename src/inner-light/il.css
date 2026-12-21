@@ -19,7 +19,9 @@
 
 /* ---- document (opted-in pages only) ---- */
 html.il-html, html.il-html body { margin: 0; padding: 0; background: #FAF8F4; color: #0F1B2D; }
-html.il-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; color-scheme: light; }
+html.il-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: light; }
+/* set by menu.js once the page has loaded: a page opened at #id must land there at once (a gliding first jump misses its target when fonts arrive) */
+html.il-html[data-il-smooth] { scroll-behavior: smooth; }
 html.il-html body { min-height: 100vh; overflow-x: hidden; overflow-x: clip; }
 html.il-html ::selection { background: #F2B544; color: #0F1B2D; }
 
@@ -902,7 +904,7 @@ html.il-html .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
 @media print { .il-spy, .il-progress, .il-sec, .il-next, .il-mid, .il-hash, .il-meta-jump, .il-topics { display: none !important; } }
 
 @media (prefers-reduced-motion: reduce) {
-  html.il-html { scroll-behavior: auto; }
+  html.il-html[data-il-smooth] { scroll-behavior: auto; }
   .il *, .il *::before, .il *::after { animation: none !important; transition: none !important; }
 }
 @media print { .il-header, .il-cta, .il-footer { display: none; } .il-main { padding-top: 0; } }

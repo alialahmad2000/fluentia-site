@@ -14,9 +14,17 @@ import { lockScroll, unlockScroll, popOverlayEntry } from "../lib/scrollLock.js"
 const KEY = "ilmenu";
 const DUR = 200;
 
+/** Smooth #jumps, but only after the page has settled (il.css, html[data-il-smooth]). */
+function smoothAfterLoad() {
+  const set = () => window.setTimeout(() => document.documentElement.setAttribute("data-il-smooth", ""), 600);
+  if (document.readyState === "complete") set();
+  else window.addEventListener("load", set, { once: true });
+}
+
 export function enhanceHeader(header) {
   if (!header || header.__il) return () => {};
   header.__il = true;
+  smoothAfterLoad();
   const menu = header.querySelector("[data-il-menu]");
   const summary = menu && menu.querySelector("summary");
   const off = [];

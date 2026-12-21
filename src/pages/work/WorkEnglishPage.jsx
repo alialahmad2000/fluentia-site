@@ -25,7 +25,7 @@ import "./work.css";
  * ========================================================================== */
 
 function useSpeech(field) {
-  const [can, setCan] = useState(false);
+  const [can, setCan] = useState(null); // null until the browser has answered: the button's place is kept, so nothing moves
   const counted = useRef(false);
   useEffect(() => {
     setCan(typeof window !== "undefined" && "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function");
@@ -50,6 +50,7 @@ function useSpeech(field) {
 }
 
 function SayButton({ can, say, text }) {
+  if (can === null) return <span className="we-say" aria-hidden="true" />;
   if (!can) return null;
   return (
     <button type="button" className="we-say" onClick={() => say(text)} aria-label={`تشغيل نطق ${text}`} title="النطق">
