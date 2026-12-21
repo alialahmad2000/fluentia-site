@@ -43,6 +43,7 @@ import { extraSlotHtml, extraSlotMd, isExtraSlot } from "./guide/extra-slots.mjs
 import { isToolsPage, isToolsSlot, toolsAssets, toolsCtaHtml, toolsHeadHtml, toolsLd, toolsLlms, toolsSlotHtml, toolsSlotMd } from "./guide/tools-slots.mjs";
 import { trackScript } from "./guide/track-inline.mjs";
 import { EMAIL_GROUPS, EMAIL_PLAN, EMAIL_HUB_CRUMB, EMAIL_HUB_PATH, emailCardHtml, emailCardMd, emailHubHtml, emailHubMd, emailScript, parseEmailBlock, isIntroSlot, introHelperHtml, introHelperMd } from "./guide/emails.mjs";
+import { emailWorkspace, emailTableClass, emailNavLabel, emailPageCss, emailPageScript } from "./guide/email-page.mjs";
 import { faqHtml, faqMd, faqScript, faqItemsOfBody, isFaqSlot } from "./guide/faq-html.mjs";
 import { businessMain } from "./guide/light-business.mjs";
 import { pricesMain } from "./guide/light-prices.mjs";
@@ -541,7 +542,7 @@ function boxMd(kind, inner, lang) {
  * Blocks → light HTML. `state` carries the h2 counter (ids s1, s2… as in the dark page) and the email-card counter
  * across segments. The «أسئلة شائعة» section becomes the shared accordion (questions stay H3, answers stay in the HTML).
  */
-function renderBlocksLight(bl, toc, lang, slug, state, { landing = false, nav = false, mid = {}, cards = [] } = {}) {
+function renderBlocksLight(bl, toc, lang, slug, state, { landing = false, nav = false, mid = {}, cards = [], emailTool = false } = {}) {
   const one = (b) => {
     switch (b.type) {
       case "h3": return `<h3>${headInline(b.text)}</h3>`;
@@ -565,7 +566,10 @@ function renderBlocksLight(bl, toc, lang, slug, state, { landing = false, nav = 
         }
         return `<ol>${b.items.map(listItem).join("")}</ol>`;
       }
-      case "table": return lightTable(b);
+      case "table": {
+        const cls = emailTool ? emailTableClass(b.head) : "";
+        return cls ? `<div class="${cls}">${lightTable(b)}</div>` : lightTable(b);
+      }
       default: return "";
     }
   };
@@ -576,7 +580,7 @@ function renderBlocksLight(bl, toc, lang, slug, state, { landing = false, nav = 
   const end = () => {
     if (!nav || !seen) return;
     const n = h2s[seen];
-    out.push(IL.nextSection({ next: n && { id: `s${state.h2n + 1}`, text: n.nav || plain(n.text) }, lang }));
+    out.push(IL.nextSection({ next: n && { id: `s${state.h2n + 1}`, text: n.nav || (emailTool && emailNavLabel(plain(n.text))) || plain(n.text) }, lang }));
     if (mid[seen]) out.push(mid[seen]);
   };
   const card = (b, id) => {
@@ -596,6 +600,15 @@ function renderBlocksLight(bl, toc, lang, slug, state, { landing = false, nav = 
       out.push(`<h3 id="${id}">${headInline(b.text)}${nav ? IL.hashLink(id) : ""}</h3>`);
       continue;
     }
+    if (emailTool && b.type === "email") {
+      const run = [];
+      while (bl[i + run.length]?.type === "email") run.push(bl[i + run.length]);
+      if (state.en) fail(`${slug}: the :::email blocks must sit together (one tool per page)`);
+      out.push(emailWorkspace(run, 1, slug));
+      state.en += run.length;
+      i += run.length - 1;
+      continue;
+    }
     if (b.type !== "h2") {
       if (b.type === "box" && b.kind === "brief" && (!i || !["h2", "h3"].includes(bl[i - 1].type))) fail(`${slug}: :::brief goes right under its heading`);
       out.push(one(b));
@@ -605,7 +618,7 @@ function renderBlocksLight(bl, toc, lang, slug, state, { landing = false, nav = 
     seen += 1;
     state.h2n += 1;
     const id = `s${state.h2n}`;
-    toc.push({ id, text: plain(b.text), label: b.nav || (b.card ? b.card.split("|")[0].trim() : undefined) });
+    toc.push({ id, text: plain(b.text), label: b.nav || (b.card ? b.card.split("|")[0].trim() : undefined) || (emailTool ? emailNavLabel(plain(b.text)) : undefined) });
     if (b.card) card(b, id);
     out.push(`<h2 id="${id}">${headInline(b.text)}${nav ? IL.hashLink(id) : ""}</h2>`);
     if (!FAQ_HEADINGS.test(plain(b.text))) continue;
@@ -625,6 +638,15 @@ function renderBlocksLight(bl, toc, lang, slug, state, { landing = false, nav = 
   }
   end();
   return out.join("\n");
+}
+
+/** The email pages' hero actions: to the templates (primary) and to the phrases. */
+function emailHero(toc) {
+  const to = (label) => toc.find((t) => t.label === label);
+  const templates = to("النماذج");
+  if (!templates) fail("email page: no «النماذج» section for the hero button");
+  const phrases = to("العبارات");
+  return `<div class="il-actions ew-hero">${IL.button({ href: `#${templates.id}`, label: "انتقل للنماذج الجاهزة" })}${phrases ? IL.button({ href: `#${phrases.id}`, label: "العبارات المفيدة", variant: "secondary" }) : ""}</div>`;
 }
 
 /** Words a reader reads: the page's text without the markdown, slots and table rules. */
@@ -943,7 +965,7 @@ function renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, p
     { tone: "sunken", labelledby: "packages" });
   const pkgIdx = rest.findIndex((b) => b.type === "table" && /^الباقة/.test(plain(b.head[0] || "")));
   const showPk = page.layout === "landing" || (pkgIdx >= 0 && page.lang === "ar" && page.kind !== "press" && !["ai", "index"].includes(page.slug));
-  const trackers = (/^\{\{faq_\w+\}\}\s*$/m.test(page.body) || hasCards(page) || showPk ? trackScript + "\n" : "") + (hasCards(page) ? emailScript + "\n" : "") + (/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqScript + "\n" : "") + (isToolsPage(page) ? trackScript + "\n" : "");
+  const trackers = (/^\{\{faq_\w+\}\}\s*$/m.test(page.body) || hasCards(page) || showPk ? trackScript + "\n" : "") + (hasCards(page) ? emailScript + "\n" : "") + (page.kind === "email" ? emailPageScript + "\n" : "") + (/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqScript + "\n" : "") + (isToolsPage(page) ? trackScript + "\n" : "");
   const done = (mainHtml, nav = false) => lightPage({ page, headHtml, assets: LIGHT_ASSETS, mainHtml, scripts: trackers, nav });
 
   if (page.layout === "business") {
@@ -1003,13 +1025,15 @@ function renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, p
   const words = wordCount(page.body);
   const nav = pageHasNav(page, h2Count, words);
   const cards = [];
-  const bodyHtml = renderBlocksLight(rest, toc, page.lang, page.slug, state, { nav, cards, mid: nav && page.cta !== "tools" ? midCtas(page, h2Count) : {} });
+  const emailTool = page.kind === "email";
+  const bodyHtml = renderBlocksLight(rest, toc, page.lang, page.slug, state, { nav, cards, emailTool, mid: nav && page.cta !== "tools" ? midCtas(page, h2Count) : {} });
   const showPackages = pkgIdx >= 0 && page.lang === "ar" && page.kind !== "press" && !["ai", "index"].includes(page.slug);
-  return done(standardMain({
-    page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: IL.answerHtml(lead.text, inline, plainLen), tocItems: toc, words, readText: IL.readTime(words, page.lang), cards, bodyHtml, tocAfter: page.tocAfter,
+  const main = standardMain({
+    page, crumbHtml, eyebrow, updatedHtml: updated, leadHtml: IL.answerHtml(lead.text, inline, plainLen) + (emailTool ? emailHero(toc) : ""), tocItems: toc, words, readText: IL.readTime(words, page.lang), cards, bodyHtml, tocAfter: page.tocAfter,
     hubHtml: page.slug === "index" ? hubLight(pages, page, SECTIONS) : "",
     packagesHtml: showPackages ? packagesBand() : "", ctaHtml, relatedHtml,
-  }), nav);
+  });
+  return done(emailTool ? emailPageCss + "\n" + main.replace('class="il-doc il-guide', 'class="il-doc il-guide ew-doc') : main, nav);
 }
 
 // ── markdown mirror / llms files ─────────────────────────────────────────────

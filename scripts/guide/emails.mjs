@@ -56,16 +56,17 @@ export function parseEmailBlock(lines, where, kind = "email") {
 const arParas = (ar) =>
   ar.split(/\n{2,}/).map((p) => `<p>${p.split("\n").map(esc).join("<br>")}</p>`).join("");
 
-export function emailCardHtml(b, n, slug) {
+export function emailCardHtml(b, n, slug, { tool = false } = {}) {
   const id = `t${n}`;
+  // `tool` (the /emails/<slug> pages, scripts/guide/email-page.mjs): the actions sit under the email, every translation opens
   return `<section class="em" id="${id}" aria-labelledby="${id}h">
 <h3 id="${id}h">نموذج ${n}: ${esc(b.title)}</h3>
 <p class="em-use"><strong>${b.kind === "intro" ? "لمن يناسب" : "متى تستخدم هذا النموذج"}:</strong> ${esc(b.use)}</p>
 <div class="em-card" dir="ltr" lang="en" data-v="${n}">
-<div class="em-bar"><span class="em-lab">${b.kind === "intro" ? "Introduction" : "Email"} ${n}</span><span class="em-act"><span class="em-ok" role="status" aria-live="polite"></span><button type="button" class="em-copy" hidden dir="rtl" lang="ar" aria-label="${b.kind === "intro" ? "نسخ التعريف" : "نسخ الإيميل"}: ${esc(b.title)}">${b.kind === "intro" ? "نسخ التعريف" : "نسخ الإيميل"}</button></span></div>
+${tool ? `<div class="em-bar"><span class="em-lab">Email ${n}</span><span class="ew-left" dir="rtl" lang="ar"></span></div>` : `<div class="em-bar"><span class="em-lab">${b.kind === "intro" ? "Introduction" : "Email"} ${n}</span><span class="em-act"><span class="em-ok" role="status" aria-live="polite"></span><button type="button" class="em-copy" hidden dir="rtl" lang="ar" aria-label="${b.kind === "intro" ? "نسخ التعريف" : "نسخ الإيميل"}: ${esc(b.title)}">${b.kind === "intro" ? "نسخ التعريف" : "نسخ الإيميل"}</button></span></div>`}
 ${b.kind === "intro" ? "" : `<p class="em-subj"><span class="em-k">Subject:</span> <span class="em-s">${esc(b.subject)}</span></p>\n`}<pre class="em-body" tabindex="0">${esc(b.en)}</pre>
-</div>
-<details class="em-ar"${n === 1 ? " open" : ""}><summary>الترجمة بالعربي</summary><div class="em-ar-body" dir="rtl" lang="ar">${arParas(b.ar)}</div></details>
+${tool ? `<div class="ew-act" dir="rtl" lang="ar"><button type="button" class="em-copy" hidden aria-label="نسخ الإيميل: ${esc(b.title)}">نسخ الإيميل</button><button type="button" class="ew-mini em-subcopy" hidden>نسخ الموضوع</button><button type="button" class="ew-mini em-mail" hidden>فتح في البريد</button><p class="em-ok" role="status" aria-live="polite"></p></div>\n` : ""}</div>
+<details class="em-ar"${tool || n === 1 ? " open" : ""}><summary>الترجمة بالعربي</summary><div class="em-ar-body" dir="rtl" lang="ar">${arParas(b.ar)}</div></details>
 </section>`;
 }
 
@@ -141,14 +142,19 @@ export const emailCss = `
 export const emailScript = `<script>(function(){
 var path=location.pathname,slug=path.replace(/^\\/(emails|guide)\\/?/,"")||"index";
 function tr(n,p,id){p.page_path=path;try{if(window.flTrack)window.flTrack(n,p,"ClickButton",{content_id:id,content_name:n});else if(window.gtag)window.gtag("event",n,p)}catch(e){}}
-var bs=document.querySelectorAll(".em-copy");for(var i=0;i<bs.length;i++)bs[i].hidden=false;
+var bs=document.querySelectorAll(".em-copy,.em-subcopy,.em-mail");for(var i=0;i<bs.length;i++)bs[i].hidden=false;
 var sb=document.querySelector(".em-search");if(sb)sb.hidden=false;
-function fb(t){var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(a);return ok}
+function fb(t){var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";document.body.appendChild(a);a.focus({preventScroll:true});a.select();a.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(a);return ok}
+function put(t,done){if(fb(t))done(true);else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)});else done(false)}
+function say(c,b,msg,ms){var s=c.querySelector(".em-ok");s.textContent=msg;clearTimeout(c._t);c._t=setTimeout(function(){s.textContent=""},ms||2400)}
+function left(c){var n=+c.getAttribute("data-left")||0;return!n?"":n===1?"، وباقي خانة واحدة بين قوسين":n===2?"، وباقي خانتين بين قوسين":"، وباقي "+n+(n<11?" خانات":" خانة")+" بين قوسين"}
+var NO="تعذّر النسخ: حدّد النص وانسخه يدوياً";
 document.addEventListener("click",function(ev){
-var t=ev.target,b=t&&t.closest&&t.closest(".em-copy");
-if(b){var c=b.closest(".em-card"),se=c.querySelector(".em-s"),txt=(se?"Subject: "+se.textContent+"\\n\\n":"")+c.querySelector(".em-body").textContent,s=c.querySelector(".em-ok");
-var done=function(ok){s.textContent=ok?"تم النسخ":"تعذّر النسخ: حدّد النص وانسخه يدوياً";clearTimeout(b._t);b._t=setTimeout(function(){s.textContent=""},2400);if(ok)tr("email_template_copy",{slug:slug,variant:Number(c.getAttribute("data-v"))},"email_"+slug+"_"+c.getAttribute("data-v"))};
-if(fb(txt))done(true);else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)});else done(false);
+var t=ev.target,b=t&&t.closest&&t.closest(".em-copy,.em-subcopy,.em-mail");
+if(b){var c=b.closest(".em-card"),se=c.querySelector(".em-s"),v=Number(c.getAttribute("data-v")),p=function(){return{slug:slug,variant:v}},id="email_"+slug+"_"+v,body=c.querySelector(".em-body").textContent,f=b.focus&&function(){try{b.focus({preventScroll:true})}catch(e){}};
+if(b.classList.contains("em-mail")){tr("email_mailto_open",p(),id);say(c,b,"إذا ما انفتح تطبيق البريد، انسخ الإيميل والصقه فيه"+left(c),9000);location.href="mailto:?subject="+encodeURIComponent(se?se.textContent:"")+"&body="+encodeURIComponent(body.replace(/\\r?\\n/g,"\\r\\n"));return}
+if(b.classList.contains("em-subcopy")){put(se.textContent,function(ok){say(c,b,ok?"تم نسخ الموضوع":NO);if(ok)tr("email_subject_copy",p(),id);f&&f()});return}
+put((se?"Subject: "+se.textContent+"\\n\\n":"")+body,function(ok){say(c,b,ok?"تم النسخ"+left(c):NO,left(c)?6000:2400);if(ok)tr("email_template_copy",p(),id);f&&f()});
 return}
 var a=t&&t.closest&&t.closest("a[data-cta]");if(a)tr("cta_click",{source_page:path,cta_id:a.getAttribute("data-cta"),destination:a.getAttribute("href")||""},"cta_"+a.getAttribute("data-cta"));
 },true);
