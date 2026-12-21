@@ -43,7 +43,7 @@ Started 2026-12-20. An orchestrator runs ONE fresh subagent per phase, in order.
 | P5 | `/private` premium (3d) | sonnet | DONE |
 | P6 | `/about` (3c) + `/stories` (3b) | sonnet | DONE |
 | P7 | `/level-test` (3e), visual layer only, one full live run | sonnet | DONE |
-| P8 | Sweep A: `/work-english*`, `/articles*`, `/journal*`, `/verbs`, `/meeting`, `/executive`, `/partners*`, `/waves` | sonnet | TODO |
+| P8 | Sweep A: `/work-english*`, `/articles*`, `/journal*`, `/verbs`, `/meeting`, `/executive`, `/partners*`, `/waves` | sonnet | DONE |
 | P9 | Sweep B: `/careers` (ar/en + pledge/invite), legal pages, 404, `/elite`, `/i/:code`, `/m/:token`, booking pages, static pages in `public/` such as support, `/checkout/*` + welcome (visual layer only; payment logic untouched), plus anything else ROUTES.md marks dark | opus | TODO |
 | P10 | Full production QA of every URL (spec Self-check), independent design critique, fixes, final re-check → `REPORT.md` | sonnet | TODO |
 
@@ -145,3 +145,12 @@ Live `/adults` at 1440 (scroll 0 and 700):
 - Consequence: P7's live run created **no DB rows** (submit calls never reached a server). The level-test result step, lead capture and anything data-driven (careers apply, /i/:code, /m/:token, booking, checkout session creation) cannot be exercised on production until the org is restored. Phases verify the visual layer + static links only; P10 lists the data-driven checks as "pending Supabase restore" instead of failing them.
 - P10 also: check the P7 teaser chip overlap at 390 (chip «نتيجتك جاهزة» over the blurred level title).
 - /about 1440 + /stories 390 viewed after P6: clean (cookie banner overlaps as on `/`, expected).
+
+## P8 log (Sweep A) — DONE, last commit 80afc78 (on main; earlier cd05337, 4194ff1, 2a84142)
+
+- **Converted (LightPage + LIGHT_ROUTES / LIGHT_PREFIXES `/articles/ /journal/ /work-english/`):** `/work-english` hub + 11 sub-pages (scoped `.we`), `/articles` + 2 articles (`.ar`), `/journal` + 6 entries (gallery.css recoloured, `.jg`), `/verbs` (`.vb` remap), `/meeting` (+checkout), `/executive` (`?kind=teams`), `/partners`, `/partners/terms`, `/partners/submitted` (new `partners.css`, `PartnerApplyForm.jsx`), `/waves`. SprintShell is now a thin LightPage wrapper.
+- **Verification:** preview + production parity sweep of all 130 baseline paths = 0 FAIL (15 warnings, text moved to header/footer); `--expect-light` on all P8 paths clean; theme-color `#FAF8F4` baked into prerendered HTML; `/` and `/?h=a` render at 390/1440; FAQ gate passes in build (meeting is `<details>`, script unchanged). Two screenshot rounds at 390/1440. Round 2 caught the journal article plate image hidden behind the page background (z-index -3) — fixed in 80afc78.
+- **Additive shared change:** `crumbs()/Crumbs` accept `sep` (default unchanged); work-english + articles use `sep="/"` and a small `.il-backrow` nav to keep the old crumb/topbar text chunks for parity.
+- **Not converted / dropped:** partners-submitted old social icons; journal exhibit variants/motifs/shapes removed (all entries share one light plate layout; the plate is a framed 16/9 photo, ~660px tall at 1440 — consider shrinking in P10); unused legacy files left in place (`components/partners/ApplyForm`, `_shared/CommissionCalculator`, `_shared/FAQList`); stale comment "Flat: ja-* classes only." in MeetingCheckout.
+- **Supabase-unverified (org paused):** executive/waves forms and seats, meeting checkout, partners apply form: visual layer only, empty/error states checked, no live data.
+- **For P10:** hero top spacing at 390, journal plate height, mega-title crop on `/journal` at small widths, recheck data-driven forms after Supabase restore.
