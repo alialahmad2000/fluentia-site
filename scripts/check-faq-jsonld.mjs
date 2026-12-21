@@ -25,7 +25,7 @@ const PAGES = [
   { key: "home", file: "index.html", kind: "react" },
   { key: "prices", file: "prices.html", kind: "details" },
   { key: "guide", file: "guide/faq.html", kind: "details" },
-  { key: "private", file: "private.html", kind: "react" },
+  { key: "private", file: "private.html", kind: "details" }, // light page since inner-light P5 (native <details>)
   { key: "meeting", file: "meeting.html", kind: "details" },
 ];
 
@@ -48,10 +48,12 @@ function visibleReact(html) {
   return out;
 }
 
-/** Visible Q&As of a details-based page: <details id="faq-q1"><summary>q</summary>…<p>a</p>. */
+/** Visible Q&As of a details-based page: <details id="faq-q1"><summary>q</summary>…<p>a</p>.
+ *  A decorative aria-hidden glyph inside the summary (the «+» on /private) is not part of the question. */
+const dropHidden = (s) => s.replace(/<span\b[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/span>/g, "");
 function visibleDetails(html) {
   return [...html.matchAll(/<details\b[^>]*\bid="(faq-[qm]\d+)"([^>]*)>\s*<summary[^>]*>([\s\S]*?)<\/summary>\s*(?:<div[^>]*>)?\s*<p[^>]*>([\s\S]*?)<\/p>/g)]
-    .map((m) => ({ id: m[1], q: decode(m[3]), a: decode(m[4]), open: /\bopen\b/.test(m[2]) }));
+    .map((m) => ({ id: m[1], q: decode(dropHidden(m[3])), a: decode(m[4]), open: /\bopen\b/.test(m[2]) }));
 }
 
 function ldFaq(html, label) {
