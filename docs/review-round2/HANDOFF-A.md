@@ -59,7 +59,7 @@ Sessions B, C and D start after this one and build on its components, so everyth
 - `InPageNav`, `SectionProgress`, `TopicCards`, `NextSection`, `ReadingProgress` as reusable pieces for both systems, tiny vanilla JS, no scroll-jacking, no layout shift. All N15 bullets of the spec apply. Existing `#sN` anchors must keep working.
 ### P4 detail
 - N4 and SEATS sections of the spec in full. Remove `src/content/seats.js` numbers. The seat line is live: never bake a number that can go stale into the HTML; reserve its space; if the fetch fails show no number. Checkout chooser and `/waves` included. The picker's `recommend()` rules stay (flag it in the report if you think they should change).
-- Carry the «محتار؟ سجّل اهتمامك ونتواصل معك» link into the shared PackageCards on `/prices` and `/private` (register form, that card's package pre-filled, `form_location` "prices_card_secondary"). If it is not on main yet, build it from `~/worktrees/seo-bundle/docs/seo-bundle/SPEC.md`. How it is wired today: commit `0314081` on `feat/seo-bundle` and that session's HANDOFF.md.
+- Carry the «محتار؟ سجّل اهتمامك ونتواصل معك» link into the shared PackageCards on `/prices` and `/private` (register form, that card's package pre-filled, `form_location` "prices_card_secondary"). It is on main since `0314081`: opt-in option `registerLink` in `src/inner-light/packages.js`, passed by `scripts/guide/light-prices.mjs`; on `/private` it is separate markup in `PrivatePage.jsx` with `private_card_secondary`. Details: `docs/seo-bundle/HANDOFF.md`, "P0 C". Do not add it twice, and only on those two pages.
 ### P5 / P6 detail
 - See spec «Apply the new system to the main pages now», «QA», «Report».
 
@@ -157,5 +157,65 @@ Not counted: renewals, later installments, current students, card saves, 53 SAR 
 - No real iPhone; Chromium only. Not every one of the 131 pages was looked at by eye.
 - React `PageHead` with `facts` + `visual` together, and `PullQuote` with a real quote, are not used on a live page yet.
 - The selfcheck was not repeated on production (parity and the pixel check were).
+
+**Blockers:** none.
+
+### P3 · N15 navigation kit · DONE 2026-12-21
+**Commits on main:** `c0cf35a` (the kit), `88f4ed0` + `2db5e8d` (landing on a section opened from a URL), `2c89f50` (fonts, docs), `97989de` (spacing), plus the commit that adds this entry. Live on fluentia.academy.
+**Read "In-page navigation (N15)" in `docs/review-round2/SYSTEM.md` first**: what is automatic, the `{nav:}` / `{card:}` / `:::brief` / `topics:` syntax, the React example, the rules, and what sessions B and C still have to write.
+
+| N15 bullet | Status |
+|---|---|
+| Contents near the top on pages with 3+ sections; skipped on short pages | Done. Rule: 3+ sections, or 2 sections and over 600 words |
+| Desktop side rail with scroll-spy | Done (≥1080px), markdown pages, `/articles/*`, `/work-english/<slug>`. `/journal/*` keeps its single column: own-look list at the top, bar at all widths |
+| Mobile bar: section name + «الأقسام», 300–400 ms, no scroll-jacking | Done. Bar under the header, sheet with the full list, focus trap, Esc, back gesture, reduced motion |
+| Hub topic cards in the first screen | Done on the interview guide (21 cards, all visible at 390×664). The component is ready for other pages |
+| «باختصار» per section | Partial on purpose: written by hand on `/guide/english-for-job-interviews` and `/guide/private-training`. Never generated. Sessions B and C write the rest with `:::brief` |
+| «التالي: …» + back to top | Done on every page with navigation, except landing / business / prices layouts |
+| Progress bar + read time | Done. The journal keeps the progress bar it already had |
+| CTA after key sections | Done with a limit: Arabic markdown pages with 6+ sections get one quiet line in the middle, 11+ sections get two; `/articles/*` get one if they have no CTA box of their own. Same destination as the page's CTA, with its `?src=`. None where the author already placed one (`{{cta_…}}`), none on English pages. No extra package cards. `/work-english/*` and `/journal/*`: nothing added (the glossary pages already have one near the top and at the end; the journal has none in its text, and that is its own voice) |
+| Accordions only for FAQ and extra examples | Done: no main content is in an accordion |
+| Very long pages: hub + sub-pages | Recommendation only, below. No new URLs |
+| Anchor on every H2 + `scroll-margin-top` | Done. `#sN` ids unchanged; every H2 has a shareable # link with an Arabic accessible name |
+| Interview guide hero | Done: smaller H1 (same text), nothing under the header |
+| Reusable components, both systems | Done: `InPageNav`, `SectionProgress`, `TopicCards`, `NextSection`, `ReadingProgress` (`index.jsx` / `components.js`), one vanilla script `src/inner-light/nav.js` |
+
+**Files:** `src/inner-light/{nav.js (new),components.js,index.jsx,il.css,menu.js,menu-static.js}`, `scripts/build-guide.mjs`, `scripts/prerender-meta.mjs`, `scripts/guide/{light-template,light-business,light-prices}.mjs`, `src/pages/{articles,journal,work}`, `content/guide/{english-for-job-interviews,private-training,self-introduction-interview,README}.md`, docs `SYSTEM.md`, `docs/inner-light/COMPONENTS.md`.
+
+**Decisions**
+- `/guide/` (index) and `/emails` (index) get no navigation: they are lists of links already.
+- Landing, business and prices pages keep their jump list in the hero and gain the bar + sheet; no «التالي» links there, they are selling pages.
+- Smooth scrolling starts only after the page has loaded, so a page opened at `#s5` lands on it instead of gliding and missing.
+- Long React pages preload the same four fonts as the static guides.
+- `#sN` ids follow the order of the sections: inserting an H2 in the middle of a page renumbers the ones after it, and old shared links then open a different section. B and C: add new sections near the end, or check who links to `#sN`.
+- The mid-page line on `/guide/private-training` says a private student subscribes directly, or finds their level first with the free test.
+
+**Very long pages: hub + sub-pages (recommendation, nothing created)**
+1. `/guide/english-for-job-interviews` (about 4,900 words, 12 sections): strongest case. Keep it as the hub with every question and a short answer; sub-pages for questions about you, motivation, strengths and weaknesses, STAR, salary and start date, bank interviews.
+2. `/guide/self-introduction-interview` (about 3,800 words): make it the first sub-page of that hub. Agree which page owns «Tell me about yourself» so the two do not compete.
+3. `/guide/workplace-english-phrases` (2,700 words, 16 sections): hub with topic cards first (session B or C); sub-pages only if single topics show search demand.
+4. `/guide/english-work-emails` (2,200 words, 13 sections): already has `/emails/*` as sub-pages; turn its sections into cards that link there.
+5. `/guide/online-english-academies-saudi-compared-2026` (2,400 words): keep as one page, a comparison loses its point when split.
+Before splitting: check Search Console for the queries each section already wins, and keep the hub's text.
+
+**For the next phases**
+- `docs/review-round2/baseline/` is now older than the SEO bundle: on production, parity reports 127 of 131 URLs "FAILED" only because of that session's P1 (`e60685f`: Organization `alternateName`, the two IELTS pages, the first paragraph of `/about`, and related cards that show the new IELTS titles). P4: take a new baseline from production before you start.
+- `/prices` and `/private` cards now carry the register link; see "P4 detail".
+
+**Verified**
+- Parity on the preview, before `e60685f`: 131 URLs, 0 failed, 0 warnings. The only additions not from this phase were the SEO bundle's register links (4 on `/prices`, 2 on `/private`, commit `0314081`).
+- Parity on production, after `e60685f`: the failures above, checked one by one: on 127 of 127 pages the Organization node differs only in `alternateName`; every other difference is on a page or title listed in that session's table.
+- Behaviour suite (fast scrolling, a section opened directly from a URL, bar under the header, sheet open / close / focus trap / Esc / back gesture / focus return, bar gone at the footer, unique ids, dead anchors, no horizontal scroll, reduced motion). Preview: Chromium 380/380 on the three React templates at 320, 390, 768, 1024, 1440; WebKit 373/373 at 320, 390, 768, 1440. Static templates earlier: Chromium 90/90 and 423/426 (3 failures on `/prices`, fixed, then 45/45), WebKit 182/182. Production: WebKit 224/224 at 390 and 1440.
+- No JavaScript (WebKit): lists, cards and all content readable, links land on their section.
+- Layout shift at 390, two loads each: article 0.06 and 0.31 before, 0 after; `/work-english/banking` 0.29 and 0.18 before, 0.12 and 0 after; guides and journal about 0.
+- Selfcheck on the preview: 135 pages, 0 fails. `/` pixel-identical at 390 and 1440, on the preview and on production.
+- `#root` renders with no page errors on production: `/`, `/about`, `/private`, `/articles`, `/work-english`, `/work-english/banking`, `/journal`, `/checkout/asas`.
+- Three rounds of screenshots at 390 and 1440, opened and corrected.
+
+**Not verified**
+- No real iPhone: WebKit in Playwright does not show Safari's collapsing toolbar or its real scroll momentum.
+- The last commit (`97989de`, spacing only) had its spacing measured on the preview, not a second full selfcheck.
+- `/work-english/*` can still shift a little on a slow connection. Not every page was looked at by eye.
+- No analytics check that the new `data-cta` names (`guide_mid_*`, `article_mid_*`) arrive.
 
 **Blockers:** none.
