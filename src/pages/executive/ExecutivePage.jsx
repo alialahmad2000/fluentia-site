@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Seo from '../../components/Seo';
 import SprintShell from '../sprint/SprintShell';
@@ -22,7 +22,11 @@ function initialKind() {
 /** /executive — «الإنجليزية لبيئة العمل للتنفيذيين»: 30 days, fee on request (no public price, Ali 2026-12-10), plan by week, Teams, contact form. */
 export default function ExecutivePage() {
   // /business sends companies here with ?kind=teams#contact (headcount, goal, duration quote request).
-  const [kind, setKind] = useState(initialKind);
+  // Hydration never patches a mismatched attribute (aria-checked, the form's class), so React starts from the
+  // server's value and applies the pick (URL, or a tap made before the JS arrived) as a normal update.
+  const [picked] = useState(initialKind); // read while the server markup is still untouched
+  const [kind, setKind] = useState('executive');
+  useLayoutEffect(() => setKind(picked), [picked]);
   useEffect(() => {
     if (window.location.hash === '#contact' && new URLSearchParams(window.location.search).get('kind') === 'teams') {
       const t = setTimeout(() => document.getElementById('contact')?.scrollIntoView({ block: 'start' }), 300);
