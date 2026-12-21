@@ -40,7 +40,7 @@ Sessions B, C and D start after this one and build on its components, so everyth
 | P3 | **N15 navigation kit** wired into guide / article / journal / emails / glossary / interview pages + interview hero fix | DONE 2026-12-21 |
 | P4 | **N4 + SEATS on the site:** one PackageCards / PackageCompare everywhere, live seat line everywhere | DONE 2026-12-21 (`9f2461d`) |
 | P5 | **N13 applied** to `/`, `/prices`, `/about` | DONE 2026-12-21 (`68464ba`) |
-| P6 | **QA on production + `A-REPORT.md`** | TODO |
+| P6 | **QA on production + `A-REPORT.md`** | DONE 2026-12-22 (`2668eb9`, report below) |
 
 ### P1 detail
 - Table `public.seat_counters` (package `asas` | `tamayuz` primary key, remaining int ≥ 0, updated_at, updated_by). Seed both at 3. RLS: public SELECT; no direct writes from anon/authenticated; admin writes through an admin-checked RPC. Follow the SECURITY DEFINER rules of `~/.claude/CLAUDE.md` / LMS `CLAUDE.md`.
@@ -312,4 +312,21 @@ Left alone on purpose: package cards, the height reserved for the seat line, sec
 - WebKit at 1024px: the header logo «طلاقة» touches the first menu item «الأسعار», on every inner page. It is older than P5 and lives in the shared header, so it was not touched here.
 - `/waves` twice showed «جارٍ تحميل المقاعد…» after the test's wait, in each engine, as in P4. Loaded 8 more times on production: filled every time, in 1.6 to 2.6 s.
 
+**Blockers:** none.
+
+### P6 · QA on production + `A-REPORT.md` · DONE 2026-12-22
+**Commits on main:** `2d892f1`, `6e9c151`, `c7c7a5e`, `2668eb9`, plus the commit that adds `A-REPORT.md` and this entry. Each one was proven on the `feat-r2-a` preview first, then fast-forwarded to main and checked on production by content (new bundle hash, new markup), not by HTTP status.
+**Read `docs/review-round2/A-REPORT.md`**: status per ID, partial bullets, what was not verified, what needs Ali, notes for B, C and D, and QA numbers.
+
+**Fixed**
+- Shared header at 1024–1199 (WebKit: logo touched «الأسعار», up to −4.4 px on `/`), plus the `/` edge at 320 and the footer gap (`il.css`, `sections.css`, `V1Closing.jsx`).
+- Tables: numbers aligned only in numeric cells; numbers and Latin names line up under Arabic headers (`is-rs`). On phones, cell content is wrapped in `<span>`, so "text + link + text" stays one block. That was a live bug on 5 pages (`build-guide.mjs`, `tools-slots.mjs`, `light-prices.mjs`).
+- `/private`: gold primary button for المكثّف, tinted column on phones, spacing (`PrivatePage.jsx`, `private.css`). «دقيقتان للقراءة» (`components.js`).
+- Student-story viewer flat on light pages (`stories.css`): it was the last gradient and blur.
+- **Reading-position bug, live since P3, both engines.** After a contents link, closing the «الأقسام» sheet or the site menu with ✕/Esc threw the reader back to that section. The menu on `/` had the same jump after a `#` link. Cause: `history.back()` onto an entry whose URL has a #fragment, so the browser smooth-scrolls there about 200 ms after popstate. Fix in `src/lib/scrollLock.js` (`popOverlayEntry` holds the position for 900 ms when the close has no `then`; touch, wheel or key ends the hold) and `Header.jsx` (`keep: !then`).
+
+**Verified (production):** 266 page loads (133 × 390/1440): 0 overflow, 0 errors. N15 suite on 12 pages: Chromium 132/132 and WebKit 132/132 after the fix (Chromium 120/132 before). Payment form with `start` mocked: 16/16. Seat line = DB (3/3) everywhere, none on private. Anon can read but not write the seat tables. The LMS bundle has the seat card in the old and the new admin. No-JS reading on 13 key pages. Copy guardrails across all 133 pages. SEO parity against the original baseline: every difference belongs to the SEO bundle's table or to P2–P4 (report, section 6). Selfcheck and header: report, section 7.
+
+**Not verified:** real iPhone, real payment or sale moving the counter, signed-in admin save, analytics arrival.
+**Needs Ali:** `recommend()` picker, «احجز مقعدك» on private packages, hub/sub-page split, refund/manual-payment seat handling (report, section 5).
 **Blockers:** none.
