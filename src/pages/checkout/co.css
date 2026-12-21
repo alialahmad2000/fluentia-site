@@ -53,6 +53,8 @@
 .co-price-u { font-size: 14px; color: var(--s-muted); }
 .co-skel { display: block; width: 160px; height: 32px; border-radius: 6px; background: var(--co-line); }
 .co-seat { margin: 0 0 16px; font-size: 14px; font-weight: 500; color: var(--s-ink); }
+/* two lines reserved on phones (the 0-seats sentence), so the form below never moves when the line arrives */
+@media (max-width: 480px) { .co:not(.co--top) .co-seat { min-height: 3.3em; margin-bottom: 6px; } }
 @media (max-width: 1023.98px) { .co-price--ok { display: none; } .co-h1 { margin-block-end: 8px; } }
 
 /* mobile «تفاصيل الطلب» bar: closed by default, total always visible */

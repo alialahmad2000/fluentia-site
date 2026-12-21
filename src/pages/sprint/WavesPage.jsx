@@ -10,7 +10,7 @@ import {
 } from '../../content/sprintPages';
 
 /**
- * /waves — the next group: no fixed start date («القروب يبدأ أول ما يكتمل»), the live remaining seats per package
+ * /waves — the next group: no fixed start date («القروب يبدأ أول ما يكتمل»), the live seat line per package
  * (sprint-public → sprint_wave_seats: seats only, no personal data), and the one door: /join.
  */
 function WaveCard({ wave, seats, loaded }) {
@@ -30,11 +30,8 @@ function WaveCard({ wave, seats, loaded }) {
                 <span className="sx-price"><bdi>{pk.price.toLocaleString('en-US')}</bdi> ريال {pk.note}</span>
               </div>
               <div className="sx-seats" aria-live="polite">
-                {!loaded ? <span className="sx-muted">جارٍ تحميل المقاعد…</span>
-                  : s ? (s.remaining > 0
-                    ? <span>المقاعد المتبقية <strong><bdi>{s.remaining}</bdi></strong> من <bdi>{s.seats}</bdi></span>
-                    : <span>اكتملت المقاعد لهذه الدفعة.</span>)
-                    : <span className="sx-muted">تعذّر عرض المقاعد الآن</span>}
+                {/* the server's own sentence, the same one the package cards show; on failure the space stays empty */}
+                {!loaded ? <span className="sx-muted">جارٍ تحميل المقاعد…</span> : (s && s.text_ar) || ""}
               </div>
               <Button href="/#packages">شوف الباقات</Button>
             </div>

@@ -320,7 +320,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                 <span className="co-skel" aria-busy="true" aria-label="جاري تحميل السعر" />
               )}
             </div>
-            {sold ? <p className="co-seat">المقعد محجوز هالفترة</p> : seat && seat.show && seat.text_ar ? <p className="co-seat">{seat.text_ar}</p> : null}
+            {sold ? <p className="co-seat">المقعد محجوز هالفترة</p> : seat && seat.show && seat.text_ar ? <p className="co-seat">{seat.text_ar}</p> : !testKey && !offer && meta.kind === 'group' ? <p className="co-seat" aria-hidden="true">{"\u00a0"}</p> : null}
 
             <button type="button" className="co-bar" aria-expanded={sumOpen} aria-controls="co-det" onClick={() => setSumOpen((v) => !v)}>
               <span className="co-bar-l">

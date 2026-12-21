@@ -13,9 +13,10 @@ import { useEffect, useRef } from "react";
 import "./il.css";
 import { headerHtml, footerHtml } from "./shell.js";
 import * as C from "./components.js";
-import { packageCards } from "./packages.js";
+import { packageCards, packageCompare } from "./packages.js";
 import { enhanceHeader } from "./menu.js";
 import { enhanceNav } from "./nav.js";
+import { enhanceSeats } from "./seats.js";
 import { LIGHT_THEME_COLOR } from "./routes.js";
 import { trackClick, trackView, onceHalfVisible } from "../lib/track.js";
 
@@ -69,8 +70,10 @@ export function LightPage({ path, lang = "ar", chunk, nav, children, className =
     el.addEventListener("toggle", onToggle, true);
     const pk = el.querySelector(".il-packages");
     const offPk = pk ? onceHalfVisible(pk, () => trackView("view_packages", { page_path: window.location.pathname }, { id: "fluentia_packages", name: "Packages section" })) : null;
+    const offSeats = enhanceSeats(el);
     return () => {
       off();
+      offSeats();
       if (typeof offPk === "function") offPk();
       el.removeEventListener("click", onClick);
       el.removeEventListener("toggle", onToggle, true);
@@ -242,8 +245,10 @@ export const Lat = ({ children }) => <bdi className="il-lat" dir="ltr">{children
 
 /* ── data components: the shared HTML builders ────────────────────────── */
 
-/** Package cards. Props: only (["asas","tamayuz","fardi","intensive"]), src (checkout ?src=), who, fit, level, more. */
+/** Package cards. Props: only (["asas","tamayuz","intensive","fardi"]), first ("private" puts that track on top), src (checkout ?src=), who, fit, level, more. */
 export const PackageCards = (props) => <Html html={packageCards(props)} />;
+/** المكثّف against التدريب الفردي, the flagship column first. */
+export const PackageCompare = () => <Html html={packageCompare()} />;
 export const LogoStrip = (props) => <Html html={C.logoStrip(props)} />;
 export const Crumbs = ({ items, lang, sep }) => <Html html={C.crumbs(items, { lang, sep })} />;
 export const Updated = ({ iso, lang }) => <Html html={C.updated(iso, { lang })} />;

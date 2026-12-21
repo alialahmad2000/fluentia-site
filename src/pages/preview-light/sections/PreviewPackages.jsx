@@ -3,6 +3,7 @@ import Giant from "../../next/Giant";
 import { StudentLine } from "../../../components/pricing/TopTiers";
 import { checkoutPath } from "../../../lib/siteCheckout";
 import { trackView, trackClick, onceHalfVisible } from "../../../lib/track";
+import { enhanceSeats } from "../../../inner-light/seats.js";
 import PackagesAnchor from "../../../components/PackagesAnchor";
 import { COPY, TRACKS, CARDS, COMPARE, FIT, MALAK, PICKER, fmtPrice, recommend } from "../../../content/packagesSection.js";
 
@@ -14,13 +15,14 @@ const PRICING_TITLE = [
 
 /**
  * Packages section (big update, Phase 2): the two-track layout of the spec. All copy, card data, tables and the picker
- * rules live in src/content/packagesSection.js (also rendered, as static HTML, on /prices by scripts/guide/packages-html.mjs).
+ * rules live in src/content/packagesSection.js; every other page renders the same cards with src/inner-light/packages.js.
+ * A change to the card belongs in both (this file has its own CSS, sections.css "Packages", because `/` does not load il.css).
  *
- *   chooser → track 1 «القروب الصغير» (أساس, تميّز) → track 2 «التدريب الفردي» (التدريب الفردي, المكثّف) → private comparison
+ *   chooser → track 1 «القروب الصغير» (أساس, تميّز) → track 2 «التدريب الفردي» (المكثّف, التدريب الفردي) → private comparison
  *   → Malak → «وش الباقة اللي تناسبك؟» → «ساعدني أختار» → two paths.
  *
  * Card: name → short line → price → numbers strip → «لمين هذي الباقة؟» → «داخل الباقة» → duration → CTA → availability.
- * The التدريب الفردي card is the one navy card; no card is «recommended». Seat numbers: src/content/seats.js (0 hides the line).
+ * المكثّف is the flagship (N4): the one navy card, wider, first in its row. The seat line is live (src/inner-light/seats.js).
  */
 const PRICE_LINES = Object.fromEntries(Object.values(CARDS).map((c) => [c.id, `${c.short}`]));
 
@@ -41,6 +43,20 @@ function Tick() {
   );
 }
 
+/** The month at a glance: one mark per meeting (solid = private class, ring = practice session), then what one costs. */
+function Month({ c }) {
+  const [classes, practice] = c.sessions;
+  return (
+    <div className="rp-month">
+      <p className="rp-value"><b>{c.valueLine[0]}</b> <span>{c.valueLine[1]}</span></p>
+      <span className="rp-marks" aria-hidden="true">
+        {Array.from({ length: classes + practice }, (_, i) => <i key={i} className={i < classes ? undefined : "is-o"} />)}
+      </span>
+      <p className="rp-nums-note"><span><i aria-hidden="true" />{c.numsParts[0]}</span> <span><i className="is-o" aria-hidden="true" />{c.numsParts[1]}</span></p>
+    </div>
+  );
+}
+
 function Card({ c, qs }) {
   const [open, setOpen] = useState(false);
   const collapsible = c.inside.length > COLLAPSE_AFTER + 1;
@@ -49,9 +65,10 @@ function Card({ c, qs }) {
   return (
     <article
       id={`rp-${c.id}`}
-      className={`rp-card rp-card--${c.id}${c.highlight ? " is-navy" : ""}${c.group ? " is-group" : ""}${open ? " is-open" : ""}`}
+      className={`rp-card rp-card--${c.id}${c.highlight ? " is-navy is-top" : ""}${c.group ? " is-group" : " is-private"}${open ? " is-open" : ""}`}
       aria-labelledby={nameId}
     >
+      {c.label ? <p className="rp-label">{c.label}</p> : null}
       <h4 id={nameId} className="rp-name">{c.name}</h4>
       <p className="rp-desc">{c.desc}</p>
 
@@ -67,7 +84,7 @@ function Card({ c, qs }) {
           <li key={label}><b>{n}</b><span>{label}</span></li>
         ))}
       </ul>
-      {c.numsNote ? <p className="rp-nums-note">{c.numsNote}</p> : null}
+      {c.sessions ? <Month c={c} /> : null}
 
       <div className="rp-who">
         <h5>{COPY.who}</h5>
@@ -88,10 +105,11 @@ function Card({ c, qs }) {
 
       <div className="rp-dur">{c.durLines.map((l) => <p key={l}>{l}</p>)}</div>
 
+      {c.result ? <p className="rp-result-past">{c.result}</p> : null}
       <a href={`${checkoutPath(c.slug)}?src=pricing`} className="rp-buy" data-cta={`buy_${c.slug}`} data-pkg={c.slug} data-pkg-name={c.short}>{c.cta}</a>
       <p className="rp-buy-price">{c.priceUnder}</p>
-      {c.seatLine ? <p className="rp-seats">{c.seatLine}</p> : null}
       <p className="rp-start">{c.availLine}</p>
+      {c.group ? <p className="rp-seats" data-seats={c.slug} /> : null}
       {!c.group ? (
         <a href={privateHref(c.pkg, qs)} className="rp-more" data-cta={`pricing_private_${c.id}`}>
           اكتشف التجربة كاملة <span aria-hidden="true">←</span>
@@ -152,6 +170,7 @@ export default function PreviewPackages() {
   // view_packages: once per page view, when the section is >= 50% visible (or fills half the screen)
   const secRef = useRef(null);
   useEffect(() => onceHalfVisible(secRef.current, () => trackView("view_packages", { page_path: window.location.pathname }, { id: "fluentia_packages", name: "Packages section" })), []);
+  useEffect(() => enhanceSeats(secRef.current), []);
   return (
     <section id="fx-pricing" ref={secRef} className="fx-block fx-block--pricing rp">
       <PackagesAnchor />
@@ -182,7 +201,7 @@ export default function PreviewPackages() {
         {TRACKS.map((t) => (
           <div key={t.id} className="rp-track" id={t.anchor}>
             <h3 className="rp-track-h">{t.name}</h3>
-            <div className="rp-grid">
+            <div className={`rp-grid rp-grid--${t.id}`}>
               {t.cards.map((id) => <Card key={id} c={CARDS[id]} qs={qs} />)}
             </div>
             {t.id === "private" ? (
@@ -192,13 +211,13 @@ export default function PreviewPackages() {
                   <div className="rp-table-wrap" tabIndex={0} role="region" aria-label={COPY.compareHeading}>
                     <table>
                       <thead>
-                        <tr>{COMPARE.head.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr>
+                        <tr>{COMPARE.head.map((h, i) => <th key={i} scope="col" className={i === COMPARE.top ? "is-top" : undefined}>{h}</th>)}</tr>
                       </thead>
                       <tbody>
                         {COMPARE.rows.map((r) => (
                           <tr key={r[0]}>
                             <th scope="row">{r[0]}</th>
-                            {r.slice(1).map((v) => <td key={v}>{v}</td>)}
+                            {r.slice(1).map((v, i) => <td key={v} className={i + 1 === COMPARE.top ? "is-top" : undefined}>{v}</td>)}
                           </tr>
                         ))}
                       </tbody>

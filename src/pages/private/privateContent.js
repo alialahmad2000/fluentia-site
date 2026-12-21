@@ -220,4 +220,4 @@ export const FINAL = {
   sub: "اشترك مباشرة، أو ابدأ بلقاء مبدئي رسومه 53 ريال تُخصم من أول شهر.",
 };
 
-export const STICKY = { title: "التدريب الفردي", sub: "اشتراك شهري" };
+export const STICKY = { title: "التدريب الفردي المكثّف", sub: "اشتراك شهري" };

@@ -2,11 +2,14 @@
  * The packages section as `/` (React: src/pages/preview-light/sections/PreviewPackages.jsx) and `/prices`
  * (static HTML: scripts/guide/packages-html.mjs) show it. ONE source for the copy, the card data, the two tables and the
  * picker rules, so the two pages cannot drift. Big update, Phase 2. Plain data and pure functions, no JSX (Node reads it at build time).
- * Names + one-liners come from homePackages.js, prices from prices.js, seats from seats.js. Never a start date.
+ * Names + one-liners come from homePackages.js, prices from prices.js. Never a start date, never a seat number: seats are live
+ * (src/inner-light/seats.js reads them from the server; the HTML only carries an empty, height-reserved line).
+ *
+ * Hierarchy (Round 2, N4): المكثّف is the flagship of the private track. It is `highlight: true` (the one navy card), comes first
+ * in its track and in the private comparison, and is the only card with `label` and `result`. Group cards stay as they were.
  */
 import { HOME_PACKAGES as HP } from "./homePackages.js";
 import { PRICES } from "./prices.js";
-import { groupSeatsLine } from "./seats.js";
 
 export const fmtPrice = (n) => Number(n).toLocaleString("en-US");
 
@@ -35,10 +38,11 @@ export const COPY = {
 
 export const TRACKS = [
   { id: "group", anchor: "rp-track-group", name: "القروب الصغير", priceLine: `من ${fmtPrice(PRICES.asas)} ريال شهرياً`, blurb: "تتعلم مباشرة مع مجموعة بحد أقصى 7 طلاب.", cards: ["asas", "tamayuz"] },
-  { id: "private", anchor: "rp-track-private", name: "التدريب الفردي", priceLine: `من ${fmtPrice(PRICES.fardi)} ريال شهرياً`, blurb: "مدرب خاص ومنهج على هدفك وجدولك.", cards: ["fardi", "intensive"] },
+  { id: "private", anchor: "rp-track-private", name: "التدريب الفردي", priceLine: `من ${fmtPrice(PRICES.fardi)} ريال شهرياً`, blurb: "مدرب خاص ومنهج على هدفك وجدولك.", cards: ["intensive", "fardi"] },
 ];
 
-/** id → card. `pkg` = the key in prices.js / seats.js, `slug` = the checkout slug, `cta` = the button label. */
+/** id → card. `pkg` = the key in prices.js, `slug` = the checkout slug (and the seat counter's key), `cta` = the button label.
+ *  `sessions` (private only) = [classes, practice sessions] a month; the value line is computed from it and the price below. */
 export const CARDS = {
   asas: {
     id: "asas", slug: "asas", pkg: "asas", name: HP.asas.name, short: HP.asas.short, desc: HP.asas.desc, price: PRICES.asas, group: true,
@@ -56,14 +60,18 @@ export const CARDS = {
     inside: HP.tamayuz.inside,
   },
   fardi: {
-    id: "fardi", slug: "private", pkg: "fardi", name: HP.fardi.name, short: HP.fardi.short, desc: HP.fardi.desc, price: PRICES.fardi, highlight: true,
+    id: "fardi", slug: "private", pkg: "fardi", name: HP.fardi.name, short: HP.fardi.short, desc: HP.fardi.desc, price: PRICES.fardi, sessions: [8, 4],
     cta: "ابدأ التدريب الفردي",
     nums: [["2", "حصة فردية بالأسبوع"], ["1", "جلسة ممارسة بالأسبوع"]],
+    numsNote: "8 حصص فردية و4 جلسات ممارسة بالشهر",
     who: ["للموظف اللي يبي يقوّي إنجليزيه للشغل والمحادثة بجدول ثابت.", "للي يحضّر للآيلتس ويبي مدرب خاص.", "للي جدوله ما يسمح بأكثر من حصتين بالأسبوع."],
     inside: HP.fardi.inside,
   },
   intensive: {
-    id: "intensive", slug: "intensive", pkg: "fardi_intensive", name: HP.intensive.name, short: HP.intensive.short, desc: HP.intensive.desc, price: PRICES.fardi_intensive,
+    id: "intensive", slug: "intensive", pkg: "fardi_intensive", name: HP.intensive.name, short: HP.intensive.short, desc: HP.intensive.desc, price: PRICES.fardi_intensive, highlight: true, sessions: [12, 8],
+    label: "البرنامج الأقوى",
+    // past students' experience, never a promise (no «نضمن», no number)
+    result: "من تجربة طلابنا السابقين: أثر المكثّف يبان من أول شهر.",
     cta: "ابدأ التدريب الفردي المكثّف",
     nums: [["3", "حصص فردية بالأسبوع"], ["2", "جلسة ممارسة بالأسبوع"]],
     numsNote: "12 حصة فردية و8 جلسات ممارسة بالشهر",
@@ -74,18 +82,27 @@ export const CARDS = {
 for (const c of Object.values(CARDS)) {
   c.priceUnder = `${fmtPrice(c.price)} ${COPY.perMonth}`;
   c.durLines = c.group ? [COPY.liveDur] : [COPY.liveDur, COPY.practiceDur];
-  // availability: group = seats (from src/content/seats.js; null when 0) + the start line; private = no counter
-  c.seatLine = c.group ? groupSeatsLine(c.pkg) : null;
+  // the value line: every live meeting of the month (classes + practice) and what one costs. Rounded down, hence «حوالي».
+  if (c.sessions) {
+    const total = c.sessions[0] + c.sessions[1];
+    const at = c.numsNote.indexOf(` و${c.sessions[1]} `); // «12 حصة فردية» | «و8 جلسات ممارسة بالشهر»: the legend of the marks
+    if (at < 0) throw new Error(`packagesSection: ${c.id}: numsNote does not match sessions`);
+    c.numsParts = [c.numsNote.slice(0, at), c.numsNote.slice(at + 1)];
+    c.value = { total, each: Math.floor(c.price / total) };
+    c.valueLine = [`${total} جلسة مباشرة بالشهر`, `حوالي ${fmtPrice(c.value.each)} ريال للجلسة`];
+  }
+  // availability: group = the live seat line (never in this file) + the start line; private = no counter
   c.availLine = c.group ? COPY.groupStart : COPY.privateAvail;
 }
 
 export const COMPARE = {
-  head: ["", "التدريب الفردي", "التدريب الفردي المكثّف"],
+  head: ["", "التدريب الفردي المكثّف", "التدريب الفردي"],
+  top: 1, // the flagship column, highlighted in every rendering
   rows: [
-    ["الحصص الفردية بالشهر", "8", "12"],
-    ["جلسات الممارسة بالشهر", "4", "8"],
-    ["المنهج", "مخصص على هدفك", "مصمم لمجالك ويبدأ بجلسة تشخيص"],
-    ["المتابعة", "شخصية", "يومية"],
+    ["الحصص الفردية بالشهر", "12", "8"],
+    ["جلسات الممارسة بالشهر", "8", "4"],
+    ["المنهج", "مصمم لمجالك ويبدأ بجلسة تشخيص", "مخصص على هدفك"],
+    ["المتابعة", "يومية", "شخصية"],
   ],
 };
 

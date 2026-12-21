@@ -78,7 +78,7 @@ export function lightHead(headHtml, { cssHref }) {
 }
 
 /** The home / private CTA of the dark template (ctaBox), same words and links, light design. */
-export function lightCta({ en, lead, buyHref, bookHref, regAttrs, levelHref, studentReg, isPrivate }) {
+export function lightCta({ en, lead, buyHref, buyLabel, second, bookHref, regAttrs, levelHref, studentReg, isPrivate }) {
   if (en) {
     return `<section class="il-cta il-navy" aria-labelledby="cta-h">
   <h2 class="il-h2" id="cta-h">Subscribe now</h2>
@@ -89,7 +89,7 @@ export function lightCta({ en, lead, buyHref, bookHref, regAttrs, levelHref, stu
   return `<section class="il-cta il-navy" aria-labelledby="cta-h">
   <h2 class="il-h2" id="cta-h">الخطوة الأولى: اشترك الحين</h2>
   <p>${lead}</p>
-  <div class="il-actions"><a class="il-btn il-btn--primary" href="${esc(buyHref)}" data-cta="buy_guide"><span>اشترك الحين</span></a><a class="il-btn il-btn--secondary" href="${esc(bookHref)}"><span>شوف الباقات</span></a><a class="il-btn il-btn--secondary"${regAttrs} data-cta="guide_register"><span>سجّل اهتمامك</span></a></div>
+  <div class="il-actions"><a class="il-btn il-btn--primary" href="${esc(buyHref)}" data-cta="buy_guide"><span>${esc(buyLabel)}</span></a>${second ? `<a class="il-btn il-btn--secondary" href="${esc(second.href)}" data-cta="buy_guide_private"><span>${esc(second.label)}</span></a>` : ""}<a class="il-btn il-btn--secondary" href="${esc(bookHref)}"><span>شوف الباقات</span></a><a class="il-btn il-btn--secondary"${regAttrs} data-cta="guide_register"><span>سجّل اهتمامك</span></a></div>
   <p class="il-cta-sub"><a href="${esc(levelHref)}">أو البدء باختبار تحديد المستوى المجاني — نحو 10 دقائق</a></p>${isPrivate ? `
   <p class="il-cta-sub"><a${studentReg} data-cta="student_budget">طالب وميزانيتك محدودة؟ سجّل اهتمامك</a></p>` : ""}
 </section>`;

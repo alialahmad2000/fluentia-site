@@ -38,7 +38,7 @@ export function chartRows(name) {
 export function extraSlotHtml(name) {
   if (name === "cta_ielts" || name === "cta_work") {
     const src = name === "cta_ielts" ? "guide_ielts_prep" : "guide_work_english";
-    return `<div class="cta-row slot-cta"><a class="btn" href="/checkout/private?src=${src}" data-cta="buy_private">ابدأ التدريب الفردي</a><a class="btn" href="/checkout/intensive?src=${src}" data-cta="buy_intensive">ابدأ التدريب الفردي المكثّف</a></div>`;
+    return `<div class="cta-row slot-cta"><a class="btn" href="/checkout/intensive?src=${src}" data-cta="buy_intensive">ابدأ التدريب الفردي المكثّف</a><a class="btn btn--ghost" href="/checkout/private?src=${src}" data-cta="buy_private">ابدأ التدريب الفردي</a></div>`;
   }
   if (name === "mistakes_pdf") {
     return `<p class="pdf-dl"><a class="btn btn--ghost" href="${MISTAKES_PDF}" download>تحميل الملخص بصيغة PDF (صفحتان)</a></p>`;
@@ -50,7 +50,7 @@ export function extraSlotHtml(name) {
 }
 
 export function extraSlotMd(name) {
-  if (name === "cta_ielts" || name === "cta_work") return `- ابدأ التدريب الفردي: https://fluentia.academy/checkout/private\n- ابدأ التدريب الفردي المكثّف: https://fluentia.academy/checkout/intensive`;
+  if (name === "cta_ielts" || name === "cta_work") return `- ابدأ التدريب الفردي المكثّف: https://fluentia.academy/checkout/intensive\n- ابدأ التدريب الفردي: https://fluentia.academy/checkout/private`;
   if (name === "mistakes_pdf") return `ملخص PDF: https://fluentia.academy${MISTAKES_PDF}`;
   return chartRows(name).map((r) => `- ${r.label}: ${r.text}`).join("\n");
 }

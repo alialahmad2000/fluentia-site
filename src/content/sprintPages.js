@@ -3,7 +3,7 @@ import { PRICES, fmt } from "./prices.js";
  * Copy + helpers for /waves (القروب القادم، بلا تاريخ بداية ثابت) and /executive (برنامج التنفيذيين) — Sprint 100K P5, 2026-12-09.
  * Rules: facts only (no testimonials, no urgency, no refund talk), Western numerals, brand «طلاقة».
  * P9 (Ali 2026-12-10): there is NO fixed start date. The group starts as soon as it is full and has a trainer.
- * Seats come live from the sprint-public edge function (sprint_config.waves, one undated bucket);
+ * The seat sentence comes live from the sprint-public edge function (text_ar, from the same seat_counters row as every other page);
  * FALLBACK_WAVES is only shown, without seat numbers, if that call fails.
  */
 export const SPRINT_ENDPOINT =
@@ -38,7 +38,7 @@ export async function sprintPost(body) {
 export const WAVES_FAQ = [
   { q: 'متى يبدأ القروب؟', a: 'القروب يبدأ أول ما يكتمل ويكون فيه مدرب. الحصص بعد الساعة 8 مساءً، وجدول قروبك نرسله لك بعد قبول مقعدك.' },
   { q: 'من أين أعرف مستواي قبل الاشتراك؟', a: 'اختبار المستوى مجاني وقصير، ونتيجته تحدد القروب الأنسب لك. تجده في صفحة اختبار المستوى.' },
-  { q: 'هل أرى عدد المقاعد الحقيقي؟', a: 'نعم. الرقم في الصفحة يُقرأ مباشرة من نظام الحجز عند فتحها، ويحسب المقاعد المحجوزة والمدفوعة.' },
+  { q: 'هل أرى عدد المقاعد الحقيقي؟', a: 'نعم. الرقم يُقرأ مباشرة من نظامنا عند فتح الصفحة، وينقص مع كل اشتراك مدفوع، وهو نفس الرقم في صفحة الباقات وصفحة الدفع.' },
   { q: 'ما الفرق بين أساس وتميّز؟', a: `أساس ${PRICES.asas} ريال شهرياً، وتميّز ${fmt(PRICES.tamayuz)} ريال شهرياً. التفاصيل الكاملة للباقتين في صفحة الباقات، ونشرحها لك أيضاً بعد الاشتراك.` },
 ];
 

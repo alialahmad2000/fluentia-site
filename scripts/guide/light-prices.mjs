@@ -11,8 +11,8 @@
  */
 import * as IL from "../../src/inner-light/components.js";
 import { ICON, esc } from "../../src/inner-light/shell.js";
-import { packageCards } from "../../src/inner-light/packages.js";
-import { COPY, TRACKS, CARDS, COMPARE, FIT, MALAK, PICKER, fmtPrice } from "../../src/content/packagesSection.js";
+import { packageCards, packageCompare } from "../../src/inner-light/packages.js";
+import { COPY, TRACKS, CARDS, FIT, MALAK, PICKER, fmtPrice } from "../../src/content/packagesSection.js";
 import { script as pickerScript } from "./packages-html.mjs";
 
 const H2_COUNT = 12;
@@ -75,7 +75,7 @@ export function pricesMain({ page, crumbHtml, eyebrow, updatedHtml, lead, rest, 
   const trackHtml = (t) => {
     const cards = packageCards({ only: t.cards, src, level: 4, registerLink: "prices_card_secondary" }).replace(/<article id="ilpk-(\w+)"/g, '<span class="il-pr-anchor" id="rp-$1"></span><article id="ilpk-$1"');
     const extra = t.id === "private"
-      ? `<div class="il-pr-compare"><h4 class="il-pr-h4">${esc(COPY.compareHeading)}</h4>${IL.table({ head: COMPARE.head, rows: COMPARE.rows.map((r) => r.map(esc)), label: COPY.compareHeading, stack: true })}</div>
+      ? `<div class="il-pr-compare"><h4 class="il-pr-h4">${esc(COPY.compareHeading)}</h4>${packageCompare()}</div>
 <aside class="il-pr-story" aria-label="قصة طالبة في التدريب الفردي"><blockquote><p class="il-pr-sq">«${esc(MALAK.quote)}»</p><p>${esc(MALAK.line)}</p></blockquote><p class="il-pr-sw">${esc(MALAK.who)}</p><a class="il-link" href="${MALAK.href}" data-cta="packages_malak">${esc(MALAK.linkLabel)} ←</a></aside>`
       : "";
     return `<div class="il-pr-track" id="${t.anchor}"><div class="il-pr-track-h"><h3 class="il-h3">${esc(t.name)}</h3><p>${esc(t.blurb)}</p></div>${cards}${extra}</div>`;
@@ -96,8 +96,9 @@ ${paths}
   const tb = S("table").blocks.find((b) => b.type === "table");
   const order = ["أساس", "تميّز", "التدريب الفردي", "التدريب الفردي المكثّف"];
   const rows = order.map((n) => tb.rows.find((r) => plain(r[0]) === n));
+  const cls = (i) => (order[i] === CARDS.intensive.name ? "is-p is-top" : i < 2 ? "is-g" : "is-p"); // the flagship is the one highlighted column
   if (rows.some((r) => !r)) throw new Error("prices: the comparison table lost a package row");
-  const cmpHtml = `<div class="il-pr-cmp" tabindex="0" role="region" aria-label="مقارنة الباقات"><table><thead><tr><th scope="col" class="il-pr-corner">${inline(tb.head[0])}</th>${rows.map((r, i) => `<th scope="col" class="${i < 2 ? "is-g" : "is-p"}">${inline(r[0])}</th>`).join("")}</tr></thead><tbody>${tb.head.slice(1).map((h, ci) => `<tr><th scope="row">${inline(h)}</th>${rows.map((r, i) => `<td data-label="${esc(plain(r[0]))}" class="${i < 2 ? "is-g" : "is-p"}${ci === 0 ? " is-price" : ""}">${inline(r[ci + 1])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const cmpHtml = `<div class="il-pr-cmp" tabindex="0" role="region" aria-label="مقارنة الباقات"><table><thead><tr><th scope="col" class="il-pr-corner">${inline(tb.head[0])}</th>${rows.map((r, i) => `<th scope="col" class="${cls(i)}">${inline(r[0])}</th>`).join("")}</tr></thead><tbody>${tb.head.slice(1).map((h, ci) => `<tr><th scope="row">${inline(h)}</th>${rows.map((r, i) => `<td data-label="${esc(plain(r[0]))}" class="${cls(i)}${ci === 0 ? " is-price" : ""}">${inline(r[ci + 1])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   const tPs = S("table").blocks.filter((b) => b.type === "p");
   const secTable = `<section class="il-section" aria-labelledby="s1"><div class="il-wrap">
 <div class="il-sec-head">${h2("table")}</div>
@@ -107,7 +108,7 @@ ${cmpHtml}
 
   // ── what each package includes: four cards ──
   const detail = (k) => `<article class="il-pr-detail il-prose">${gen([S(k).h2, ...S(k).blocks]).replace("<h2 ", '<h2 class="il-h3" ')}</article>`;
-  const secDetail = `<section class="il-section il-surface il-pr-details"><div class="il-wrap"><div class="il-pr-dgrid">${["asas", "tamayuz", "fardi", "intensive"].map(detail).join("")}</div></div></section>`;
+  const secDetail = `<section class="il-section il-surface il-pr-details"><div class="il-wrap"><div class="il-pr-dgrid">${["asas", "tamayuz", "intensive", "fardi"].map(detail).join("")}</div></div></section>`;
 
   // ── start + terms ──
   const secTerms = `<section class="il-section"><div class="il-wrap il-wrap--read"><div class="il-prose">${gen([S("start").h2, ...S("start").blocks, S("terms").h2, ...S("terms").blocks])}</div></div></section>`;

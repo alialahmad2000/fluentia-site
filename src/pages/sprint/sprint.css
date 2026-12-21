@@ -95,8 +95,8 @@
 .sx .sx-pk-row { display: grid; gap: 8px; padding: 16px 18px; background: var(--il-sunken); border-radius: var(--il-r); }
 .sx .sx-pk-row strong { font-size: 19px; margin-inline-end: 10px; }
 .sx .sx-price { color: var(--il-ink-2); }
-.sx .sx-seats { font-size: 16px; }
-.sx .sx-seats strong { margin-inline: 4px; font-size: 22px; font-variant-numeric: tabular-nums; }
+.sx .sx-seats { min-height: 3.4em; font-size: 15px; line-height: 1.7; font-weight: 600; }
+@media (max-width: 360px) { .sx .sx-seats { min-height: 5.1em; } }
 .sx .sx-muted { color: var(--il-ink-3); }
 .sx .sx-pk-row .il-btn { width: 100%; }
 

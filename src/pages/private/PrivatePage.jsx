@@ -84,6 +84,13 @@ const JOIN_LABEL = "ابدأ التدريب الفردي";
 const JOIN_LABEL_INT = "ابدأ التدريب الفردي المكثّف";
 const MEETING_LINE = "تبي تتكلم معنا قبل؟ احجز لقاء مبدئي بـ 53 ريال تنخصم من أول شهر.";
 const joinHref = (pkg) => `/checkout/${pkg === "fardi_intensive" ? "intensive" : "private"}?src=private`;
+/** The page's two doors, always in this order: المكثّف is the main button, التدريب الفردي the second choice (N4). */
+const JoinPair = () => (
+  <>
+    <a href={joinHref("fardi_intensive")} className="il-btn il-btn--primary">{JOIN_LABEL_INT} <span aria-hidden="true">←</span></a>
+    <a href={joinHref()} className="il-btn il-btn--secondary">{JOIN_LABEL} <span aria-hidden="true">←</span></a>
+  </>
+);
 const COOKIE_DIALOG = '[aria-labelledby="fluentia-cookie-title"]';
 const TEAM_ICONS = { teacher: UserRound, mentor: Compass, platform: LayoutGrid };
 const ROTATE_MS = 5200;
@@ -91,8 +98,9 @@ const ROTATE_MS = 5200;
 /** The two plans of the comparison: this page's data (PACKAGES/COMPARE) joined to the homepage card (CARDS). */
 const [INT_PKG, FARDI_PKG] = PACKAGES;
 const PLANS = [
-  { key: "vip", pkg: FARDI_PKG, card: CARDS.fardi, badge: "مرن", navy: true },
-  { key: "int", pkg: INT_PKG, card: CARDS.intensive, badge: "مكثّف", navy: false },
+  // N4: المكثّف first (the right column) and navy. `short` labels its values on phones, mid-scroll.
+  { key: "int", pkg: INT_PKG, card: CARDS.intensive, badge: CARDS.intensive.label, short: "المكثّف", navy: true },
+  { key: "vip", pkg: FARDI_PKG, card: CARDS.fardi, badge: "مرن", short: "الفردي", navy: false },
 ];
 const [PRICE_ROW, ...SPEC_ROWS] = COMPARE.rows;
 /** Rows the homepage cards state for both plans, in the cards' own words. */
@@ -301,7 +309,7 @@ function FieldSpecimen() {
           </div>
 
           <div className="pv-field-cta">
-            <a href={joinHref()} className="il-btn il-btn--primary">{JOIN_LABEL} <span aria-hidden="true">←</span></a>
+            <a href={joinHref("fardi_intensive")} className="il-btn il-btn--primary">{JOIN_LABEL_INT} <span aria-hidden="true">←</span></a>
           </div>
         </div>
       </div>
@@ -334,6 +342,9 @@ function PlanCompare() {
                   <span className="il-sr">{PRICE_ROW.label}: </span>
                   <b>{p.pkg.price.toLocaleString("en-US")}</b>{"\u00a0"}<span className="pv-plan-cur">ر.س</span>{" "}<span className="pv-plan-per">/{"\u00a0"}شهرياً</span>
                 </span>
+                <span className="pv-plan-value"><b>{p.card.valueLine[0]}</b> <span>{p.card.valueLine[1]}</span></span>
+                <span className="pv-plan-marks" aria-hidden="true">{p.card.sessions.map((n, k) => Array.from({ length: n }, (_, i) => <i key={`${k}-${i}`} className={k ? "is-o" : undefined} />))}</span>
+                {p.card.result ? <span className="pv-plan-result">{p.card.result}</span> : null}
                 <BuyButton slug={p.card.slug} src="private_compare" />
                 <a {...registerAttrObj({ pkg: p.pkg.id === "fardi_intensive" ? "intensive" : "private", from: "private_card_secondary" })} className="pv-plan-reg">محتار؟ سجّل اهتمامك ونتواصل معك</a>
               </th>
@@ -344,7 +355,7 @@ function PlanCompare() {
           <tr className="pv-cmp-who">
             <th scope="row">{PK.who}</th>
             {PLANS.map((p) => (
-              <td key={p.key} className={p.navy ? "is-navy" : undefined} data-plan={p.badge}>
+              <td key={p.key} className={p.navy ? "is-navy" : undefined} data-plan={p.short}>
                 <ul>{p.card.who.map((w) => <li key={w}>{w}</li>)}</ul>
               </td>
             ))}
@@ -353,7 +364,7 @@ function PlanCompare() {
             <tr key={r.label}>
               <th scope="row">{r.label}</th>
               {PLANS.map((p) => (
-                <td key={p.key} className={p.navy ? "is-navy" : undefined} data-plan={p.badge}>
+                <td key={p.key} className={p.navy ? "is-navy" : undefined} data-plan={p.short}>
                   <Cell v={r.both !== undefined ? r.both : r[p.key]} />
                 </td>
               ))}
@@ -366,7 +377,7 @@ function PlanCompare() {
             {PLANS.map((p) => (
               <td key={p.key} className={p.navy ? "is-navy" : undefined}>
                 <a href={joinHref(p.pkg.id)} className="pv-plan-start">
-                  {p.navy ? JOIN_LABEL : JOIN_LABEL_INT}
+                  {p.key === "int" ? JOIN_LABEL_INT : JOIN_LABEL}
                 </a>
               </td>
             ))}
@@ -477,8 +488,7 @@ export default function PrivatePage() {
               <p className="pv-line">{HERO.line}</p>
               <p className="il-lead pv-sub">{HERO.sub}</p>
               <div className="pv-ctas">
-                <a href={joinHref()} className="il-btn il-btn--primary">{JOIN_LABEL} <span aria-hidden="true">←</span></a>
-                <a href={joinHref("fardi_intensive")} className="il-btn pv-btn-navy">{JOIN_LABEL_INT} <span aria-hidden="true">←</span></a>
+                <JoinPair />
               </div>
               <p className="pv-hero-links">
                 <a href="/meeting?src=private" className="pv-tlink">{MEETING_LINE}</a>
@@ -662,8 +672,7 @@ export default function PrivatePage() {
                 التدريب الفردي تشترك فيه مباشرة، وبعدها تكمّل بياناتك وهدفك ونرتّب معك أول حصة. وإذا تفضّل تبدأ بلقاء مبدئي مع <span className="il-nw">د. علي</span>، رسومه 53 ريال وتُخصم من أول شهر.
               </p>
               <div className="pv-ctas pv-ctas--center">
-                <a href={joinHref()} className="il-btn il-btn--primary">{JOIN_LABEL} <span aria-hidden="true">←</span></a>
-                <a href={joinHref("fardi_intensive")} className="il-btn pv-btn-navy">{JOIN_LABEL_INT} <span aria-hidden="true">←</span></a>
+                <JoinPair />
               </div>
               <p className="pv-hero-links pv-hero-links--center">
                 <a href="/meeting?src=private" className="pv-tlink">{MEETING_LINE}</a>
@@ -682,7 +691,7 @@ export default function PrivatePage() {
               <p className="pv-eyebrow">{FINAL.eyebrow}</p>
               <h2 id="pv-final-h" className="il-h2">{FINAL.headline}</h2>
               <p className="pv-final-sub">{FINAL.sub}</p>
-              <a href={joinHref()} className="il-btn il-btn--primary pv-final-btn">{JOIN_LABEL}<span aria-hidden="true">←</span></a>
+              <div className="pv-ctas pv-ctas--center pv-final-ctas"><JoinPair /></div>
             </div>
           </div>
         </section>
@@ -692,7 +701,7 @@ export default function PrivatePage() {
             <b>{STICKY.title}</b>
             <span>{STICKY.sub}</span>
           </div>
-          <a href={joinHref()} className="il-btn il-btn--primary il-btn--sm" tabIndex={stickyOn ? undefined : -1}>{JOIN_LABEL}</a>
+          <a href={joinHref("fardi_intensive")} className="il-btn il-btn--primary il-btn--sm" tabIndex={stickyOn ? undefined : -1}>ابدأ المكثّف</a>
         </div>
       </LightPage>
     </StoriesProvider>

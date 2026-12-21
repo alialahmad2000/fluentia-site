@@ -685,8 +685,9 @@ body:has(.theme-light) .st-sound:focus-visible { outline-color: #FAF8F4; }
 .theme-light .rp-card.is-navy .rp-buy:focus-visible,
 .theme-light .rp-card.is-navy .rp-more:focus-visible,
 .theme-light .rp-card.is-navy .rp-expand:focus-visible { outline-color: var(--text-inverse); }
-.theme-light .rp-seats { margin: 10px 0 0; text-align: center; font-size: 14px; font-weight: 600; color: var(--text-secondary); }
-.theme-light .rp-card.is-navy .rp-seats { color: #E3E8EF; }
+/* live, filled by src/inner-light/seats.js; two lines are reserved (the longest sentence, at 0 seats) */
+.theme-light .rp-seats { min-height: 3.4em; margin: 4px 0 0; text-align: center; font-size: 14px; line-height: 1.7; font-weight: 600; color: var(--text-secondary); text-wrap: balance; }
+@media (max-width: 360px) { .theme-light .rp-seats { min-height: 5.1em; } }
 .theme-light .rp-start { margin: 4px 0 0; text-align: center; font-size: 13px; color: var(--text-muted); }
 .theme-light .rp-more {
   display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; margin-top: 2px;
@@ -727,13 +728,38 @@ body:has(.theme-light) .st-sound:focus-visible { outline-color: #FAF8F4; }
 .theme-light .rp-price-note { margin: 12px 0 0; padding: 10px 14px; background: var(--bg-sunken); border-radius: 10px; font-size: 14.5px; line-height: 1.75; font-weight: 600; color: var(--text-primary); text-wrap: pretty; }
 .theme-light .rp-grid { margin-top: 20px; }
 @media (min-width: 760px) { .theme-light .rp-grid { margin-top: 24px; } }
-/* the المكثّف card: calmer than the navy one, premium through a flat gold rule and its numbers */
-.theme-light .rp-card--intensive { border-top: 4px solid var(--gold-cta); }
+/* المكثّف, the flagship (N4): navy, wider, first, the only card with a label. Same rules as il.css "package cards". */
+@media (min-width: 760px) {
+  .theme-light .rp-grid--private { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .theme-light .rp-grid--private > .rp-card:not(.is-top) { margin-top: 32px; }
+  .theme-light .rp-card.is-top { padding: 36px 36px 28px; }
+}
+.theme-light .rp-label { align-self: flex-start; margin: 0 0 14px; padding: 3px 14px; border-radius: 10px; background: var(--gold-cta); color: var(--text-primary); font-size: 15px; line-height: 1.8; font-weight: 700; }
+.theme-light .rp-card.is-top .rp-name { font-family: Kufam, Alexandria, Tajawal, system-ui, sans-serif; font-size: clamp(28px, 3vw, 35px); line-height: 1.35; }
+.theme-light .rp-card.is-top .rp-amount { font-size: clamp(52px, 5.4vw, 64px); }
+.theme-light .rp-month { margin-top: 18px; }
+.theme-light .rp-value { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin: 0; font-size: 14.5px; line-height: 1.7; color: var(--text-secondary); }
+.theme-light .rp-value b { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+.theme-light .rp-marks { display: grid; grid-template-columns: repeat(10, 14px); gap: 8px; margin-top: 10px; }
+.theme-light :is(.rp-marks, .rp-nums-note) i { display: inline-block; box-sizing: border-box; width: 14px; height: 14px; border: 2px solid var(--rp-mk, var(--text-primary)); border-radius: 50%; background: var(--rp-mk, var(--text-primary)); }
+.theme-light .rp-nums-note i { width: 10px; height: 10px; margin-inline-end: 6px; }
+.theme-light :is(.rp-marks, .rp-nums-note) i.is-o { background: none; }
+.theme-light .rp-month .rp-nums-note { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 10px; font-size: 13.5px; line-height: 1.7; }
+.theme-light .rp-result-past { margin: 16px 0 0; font-size: 16px; line-height: 1.75; font-weight: 700; text-wrap: pretty; }
+.theme-light .rp-card.is-navy { --rp-mk: var(--gold-cta); }
+.theme-light .rp-card.is-navy .rp-value { color: #C3CCD8; }
+.theme-light .rp-card.is-navy .rp-value b { font-size: 19px; color: var(--text-inverse); }
+.theme-light .rp-card.is-top .rp-buy { min-height: 58px; font-size: 18px; }
+@media (max-width: 759px) { .theme-light .rp-card .rp-buy { padding-inline: 8px; font-size: 16.5px; } }
+@media (min-width: 760px) { .theme-light .rp-card.is-top .rp-marks { grid-template-columns: repeat(10, 18px); gap: 10px; } .theme-light .rp-card.is-top .rp-marks i { width: 18px; height: 18px; } }
+.theme-light .rp-card.is-private:not(.is-top) .rp-buy { background: none; border-color: var(--text-primary); }
+@media (hover: hover) { .theme-light .rp-card.is-private:not(.is-top) .rp-buy:hover { background: var(--bg-sunken); } }
 .theme-light .rp-dur { margin: 16px 0 0; }
 .theme-light .rp-dur p { margin: 0; }
 .theme-light .rp-dur p + p { margin-top: 2px; }
 .theme-light .rp-buy-price { margin: 8px 0 0; text-align: center; font-size: 14px; font-weight: 600; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 .theme-light .rp-card.is-navy .rp-buy-price { color: #E3E8EF; }
+.theme-light .rp-card.is-navy .rp-start { color: #C3CCD8; }
 .theme-light .rp-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-card); }
 .theme-light .rp-table-wrap:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }
 .theme-light .rp-table-wrap table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.7; }
@@ -744,7 +770,8 @@ body:has(.theme-light) .st-sound:focus-visible { outline-color: #FAF8F4; }
 .theme-light .rp-table-wrap tr:last-child th,
 .theme-light .rp-table-wrap tr:last-child td { border-bottom: 0; }
 .theme-light .rp-compare { max-width: 1000px; margin: 28px auto 0; }
-.theme-light .rp-compare td:nth-child(2), .theme-light .rp-compare thead th:nth-child(2) { background: var(--bg-sunken); }
+.theme-light .rp-compare td.is-top { background: #FBEED1; font-weight: 600; }
+.theme-light .rp-compare thead th.is-top { background: var(--bg-inverse); color: var(--text-inverse); }
 .theme-light .rp-malak { max-width: 1000px; margin: 20px auto 0; padding: 18px 20px; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-card); border-inline-start: 4px solid var(--text-primary); }
 .theme-light .rp-malak blockquote { margin: 0; }
 .theme-light .rp-malak-q { margin: 0; font-size: 19px; line-height: 1.6; font-weight: 800; color: var(--text-primary); }

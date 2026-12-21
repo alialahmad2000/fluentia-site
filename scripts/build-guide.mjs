@@ -49,7 +49,7 @@ import { lightAssets, lightCta, lightPage, lightRelated, standardMain, landingMa
 import { lightBtn, faqLight, hubLight, emailHubLight, emailCtaLight, introCtaLight } from "./guide/light-slots.mjs";
 import { packageCards } from "../src/inner-light/packages.js";
 import * as IL from "../src/inner-light/components.js";
-import { COPY as PK_COPY } from "../src/content/packagesSection.js";
+import { CARDS as PKG, COPY as PK_COPY } from "../src/content/packagesSection.js";
 import { GUIDE_CORE } from "../src/content/guideCore.js";
 
 import { toPortal } from "../src/lib/portal.js";
@@ -396,7 +396,7 @@ function pressSlot(name, lang, slug, light = false) {
   if (name === "shots") {
     return `<div class="press-shots">${PRESS_SHOTS.map((s) => `<figure class="press-shot"><img src="/next/${s.file}.webp" width="1170" height="2532" alt="${esc(en ? `Fluentia platform: ${s.en}` : `منصّة طلاقة: ${s.ar}`)}" loading="lazy" decoding="async"><figcaption><span>${esc(en ? s.en : s.ar)}</span><span class="dl"><a href="/next/${s.file}.webp" download>WEBP</a></span></figcaption></figure>`).join("")}</div>`;
   }
-  if (name === "packages") return packagesHtml();
+  if (name === "packages") fail("{{packages}} belongs to layout: prices (scripts/guide/light-prices.mjs)");
   if (name === "email_hub") return emailHubHtml(EMAIL_PAGES);
   if (isIntroSlot(name)) return introHelperHtml();
   if (isFaqSlot(name)) return faqHtml(name);
@@ -442,11 +442,17 @@ const splitLead = (text) => {
  * side under the row's title (--pair); other tables of ≤ 4 columns read as rows of label + value (--stack); wider ones scroll
  * with the first column pinned (--tight when every cell is short, so more columns show before the swipe).
  */
+/** The flagship package (N4) stands out in every price table: its row, or its column when packages are the columns. */
+const isTopPkg = (c) => plain(c || "").replace(/\s*\(.*\)$/, "").trim() === PKG.intensive.name;
 const NUM_CELL = /^\d[\d,.]*\s*(ر\.س|ريال|٪|%|SAR)?$/; // a cell that is only a number or a price reads heavier
 // an all-English cell is one LTR run, or its «?» and «.» jump to the wrong end
 const cellInline = (c) => (/[A-Za-z]/.test(c) && !/[\u0600-\u06FF]/.test(c) ? `<bdi dir="ltr">${inline(c)}</bdi>` : inline(c));
 // two-column tables whose second header says nothing the row doesn't: on phones the label isn't repeated on every row
 const PLAIN_HEAD = new Set(["المعنى", "الشرح", "المعلومة", "ماذا يعني", "Fact", "What it is"]);
+const cellCls = (c, head) => {
+  const k = [NUM_CELL.test(plain(c)) && "is-num", isTopPkg(head) && "is-us"].filter(Boolean).join(" ");
+  return k ? ` class="${k}"` : "";
+};
 function lightTable(b) {
   const cells = [b.head, ...b.rows].map((r) => r.map((c) => plainLen(c)));
   const n = b.head.length;
@@ -455,8 +461,8 @@ function lightTable(b) {
   const fit = (n <= 3 && total <= (n === 2 ? 46 : 38) && widest.every((w) => w <= 24)) || (n === 4 && total <= 44 && widest.every((w) => w <= 14));
   const stack = !fit && n <= 4;
   const pair = stack && n === 3 && widest[1] <= 46 && widest[2] <= 46;
-  return `<div class="il-table${fit ? ` il-table--fit${n === 4 ? " il-table--four" : ""}` : stack ? " il-table--stack" : widest.every((w) => w <= 14) ? " il-table--tight" : ""}${pair ? " il-table--pair" : ""}${stack && n === 2 && PLAIN_HEAD.has(plain(b.head[1]).trim()) ? " il-table--plain" : ""}" tabindex="0" role="region" aria-label="جدول"><table><thead><tr>${b.head.map((c) => `<th scope="col" dir="auto">${inline(c)}</th>`).join("")}</tr></thead><tbody>${b.rows
-    .map((r) => `<tr>${r.map((c, ci) => (ci === 0 ? `<th scope="row" dir="auto">${inline(c)}</th>` : `<td dir="auto"${NUM_CELL.test(plain(c)) ? ' class="is-num"' : ""}${stack ? ` data-label="${esc(plain(b.head[ci] ?? ""))}"` : ""}>${cellInline(c)}</td>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return `<div class="il-table${fit ? ` il-table--fit${n === 4 ? " il-table--four" : ""}` : stack ? " il-table--stack" : widest.every((w) => w <= 14) ? " il-table--tight" : ""}${pair ? " il-table--pair" : ""}${stack && n === 2 && PLAIN_HEAD.has(plain(b.head[1]).trim()) ? " il-table--plain" : ""}" tabindex="0" role="region" aria-label="جدول"><table><thead><tr>${b.head.map((c) => `<th scope="col" dir="auto"${isTopPkg(c) ? ' class="is-us"' : ""}>${inline(c)}</th>`).join("")}</tr></thead><tbody>${b.rows
+    .map((r) => `<tr${isTopPkg(r[0]) ? ' class="is-top"' : ""}>${r.map((c, ci) => (ci === 0 ? `<th scope="row" dir="auto">${inline(c)}</th>` : `<td dir="auto"${cellCls(c, b.head[ci])}${stack ? ` data-label="${esc(plain(b.head[ci] ?? ""))}"` : ""}>${cellInline(c)}</td>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 
 const plainLen = (s) => plain(s).length;
@@ -629,7 +635,7 @@ function midCtas(page, sections) {
   const { buyHref, bookHref, levelHref } = ctaParts(page);
   const own = isEmail(page) || page.cta === "intro"; // their page-end CTA carries ?src=<slug>, not guide_<slug>
   const level = { text: "تبغى تعرف من وين تبدأ؟ اختبار تحديد المستوى مجاني ويأخذ نحو 10 دقائق.", actionsHtml: IL.button({ href: own ? `/level-test?src=${s}` : levelHref, label: "اختبر مستواك مجاناً", cta: "guide_mid_level" }) + (own ? "" : IL.button({ href: bookHref, label: "شوف الباقات", variant: "secondary", cta: "guide_mid_packages" })) };
-  const priv = { text: "التدريب الفردي تشترك فيه مباشرة، أو تعرف مستواك أول باختبار مجاني.", actionsHtml: IL.button({ href: buyHref, label: "اشترك الحين", cta: "guide_mid_buy" }) + IL.button({ href: levelHref, label: "اختبر مستواك مجاناً", variant: "secondary", cta: "guide_mid_level" }) };
+  const priv = { text: "التدريب الفردي تشترك فيه مباشرة، أو تعرف مستواك أول باختبار مجاني.", actionsHtml: IL.button({ href: buyHref, label: PKG.intensive.cta, cta: "guide_mid_buy" }) + IL.button({ href: levelHref, label: "اختبر مستواك مجاناً", variant: "secondary", cta: "guide_mid_level" }) };
   return Object.fromEntries(at.map((k) => [k, IL.midCta(page.cta === "private" ? priv : level)]));
 }
 
@@ -669,8 +675,12 @@ function ctaParts(page) {
       ? `التدريب الفردي تشترك فيه مباشرة، أو تبدأ بلقاء مبدئي مع د. علي، رسومه ${PRICES.meeting} ريال تُدفع بالبطاقة أو Apple Pay أو بتحويل بنكي وتُخصم من أول شهر. والسعر ثابت: ${fmt(PRICES.fardi_intensive)} ر.س شهرياً للمكثّف، و${fmt(PRICES.fardi)} ر.س للتدريب الفردي.`
       : `تختار باقتك وتدفع مباشرة، والمجموعة تبدأ عند اكتمالها، بلا تاريخ بدء ثابت. والتدريب الفردي تقدر تبدأه باشتراك مباشر، أو بلقاء مبدئي رسومه ${PRICES.meeting} ريال تُخصم من أول شهر.`;
   // 2026-12-10 direct checkout: static link, price and seat line live on the checkout page (server-driven).
-  const buyHref = `/checkout/${page.cta === "private" ? "private" : "asas"}?src=guide_${campaign0(page)}`;
-  return { en, lead, bookHref, regAttrs, levelHref, buyHref, studentReg: STUDENT_REG, isPrivate: page.cta === "private" };
+  // N4: on pages that sell private training the main button is المكثّف, named; التدريب الفردي is the second button.
+  const src = `guide_${campaign0(page)}`;
+  const buyHref = `/checkout/${page.cta === "private" ? "intensive" : "asas"}?src=${src}`;
+  const second = page.cta === "private" ? { href: `/checkout/private?src=${src}`, label: PKG.fardi.cta } : null;
+  const buyLabel = page.cta === "private" ? PKG.intensive.cta : "اشترك الحين";
+  return { en, lead, bookHref, regAttrs, levelHref, buyHref, buyLabel, second, studentReg: STUDENT_REG, isPrivate: page.cta === "private" };
 }
 
 function jsonLd(page, faq, howto, pages) {
@@ -922,7 +932,7 @@ function renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, p
   const ctaHtml = page.slug === "index" ? lightCta(ctaParts(page)) : isEmail(page) ? emailCtaLight(page) : page.cta === "intro" ? introCtaLight(page) : page.cta === "tools" ? toolsCtaHtml(campaign0(page)) : lightCta(ctaParts(page));
   const src = `guide_${campaign0(page)}`;
   const packagesBand = (innerAfter = "") => IL.section(
-    IL.sectionHead({ id: "packages", title: PK_COPY.heading, level: 2, leadHtml: `${esc(PK_COPY.renew)} <a href="${PK_COPY.policyHref}">${esc(PK_COPY.policyLabel)}</a>` }) + packageCards({ src }) + innerAfter,
+    IL.sectionHead({ id: "packages", title: PK_COPY.heading, level: 2, leadHtml: `${esc(PK_COPY.renew)} <a href="${PK_COPY.policyHref}">${esc(PK_COPY.policyLabel)}</a>` }) + packageCards({ src, first: page.cta === "private" ? "private" : undefined }) + innerAfter,
     { tone: "sunken", labelledby: "packages" });
   const pkgIdx = rest.findIndex((b) => b.type === "table" && /^الباقة/.test(plain(b.head[0] || "")));
   const showPk = page.layout === "landing" || (pkgIdx >= 0 && page.lang === "ar" && page.kind !== "press" && !["ai", "index"].includes(page.slug));

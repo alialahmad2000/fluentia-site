@@ -4,12 +4,13 @@
  * this module only fetches and caches them. Never throws: a failure is { ok:false, error }.
  */
 import { getAttribution } from './attribution';
-import { timedFetch } from './timedFetch';
+import { checkoutCall, fetchCheckoutConfig } from './checkoutConfig';
 import { PRICES, fmt } from '../content/prices.js';
 import { registerAttrObj } from '../register/attrs';
 export { loadMoyasar } from './guestCheckout';
 
-export const SITE_CHECKOUT_ENDPOINT = 'https://nmjexpuycmqcxuxljier.supabase.co/functions/v1/site-checkout';
+/* the endpoint, the call and the cached config live in checkoutConfig.js (also bundled into the static pages) */
+export { SITE_CHECKOUT_ENDPOINT, CONFIG_TIMEOUT_MS, checkoutCall, cachedCheckoutConfig, fetchCheckoutConfig } from './checkoutConfig';
 
 /** checkout slug → what the page needs before the server answers (labels only, never a price). */
 export const CHECKOUT_PACKAGES = {
@@ -88,59 +89,6 @@ export const checkoutRegisterProps = (slug, from = 'checkout_fallback') => {
   const ctx = known.includes(slug) ? { pkg: slug, from } : { pkg: 'unsure', from, plan: slug };
   return registerAttrObj(ctx);
 };
-/** How long the first config call may take before the page switches to the fallback. */
-export const CONFIG_TIMEOUT_MS = 6000;
-
-export async function checkoutCall(body, { timeout = 20000 } = {}) {
-  try {
-    const res = await timedFetch(SITE_CHECKOUT_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    }, timeout);
-    return await res.json();
-  } catch {
-    return { ok: false, error: 'network' };
-  }
-}
-
-/* ── config: one round trip (key, consent text, prices, seat lines), cached 60 s in memory + sessionStorage ── */
-const CFG_KEY = 'dc_cfg_v1';
-const CFG_TTL = 60_000;
-let mem = null; // { t, data }
-let inflight = null;
-
-function readStored() {
-  if (mem && Date.now() - mem.t < CFG_TTL) return mem;
-  try {
-    const s = JSON.parse(sessionStorage.getItem(CFG_KEY) || 'null');
-    if (s && s.data && Date.now() - s.t < CFG_TTL) { mem = s; return s; }
-  } catch { /* none */ }
-  return null;
-}
-
-/** Cached config if fresh, else null (sync — lets the first paint already carry the price when the visitor came from a card). */
-export function cachedCheckoutConfig() {
-  const s = readStored();
-  return s ? s.data : null;
-}
-
-/** → the config, or null when the server failed / did not answer within `timeout` ms (failures are never cached). */
-export function fetchCheckoutConfig({ timeout = CONFIG_TIMEOUT_MS } = {}) {
-  const s = readStored();
-  if (s) return Promise.resolve(s.data);
-  if (inflight) return inflight;
-  inflight = checkoutCall({ action: 'config' }, { timeout }).then((r) => {
-    inflight = null;
-    if (r && r.ok) {
-      mem = { t: Date.now(), data: r };
-      try { sessionStorage.setItem(CFG_KEY, JSON.stringify(mem)); } catch { /* none */ }
-      return r;
-    }
-    return null;
-  });
-  return inflight;
-}
 
 /** Warm the cache from a card (idle, never blocks). */
 export function prefetchCheckoutConfig() {
