@@ -421,7 +421,7 @@ function pressSlotMd(name, lang, slug) {
 
 /** The light versions of the slots (scripts/guide/light-slots.mjs). Markup that scripts hook on keeps its class names. */
 function lightSlot(name, lang, slug) {
-  if (name === "packages") fail("inner-light: {{packages}} (the /prices page) is not a light slot yet — P4");
+  if (name === "packages") fail("{{packages}} belongs to layout: prices (scripts/guide/light-prices.mjs)");
   if (name === "logos" || name === "shots") return pressSlot(name, lang, slug, false);
   if (isCtaBoxSlot(name)) return lightBtn(ctaBoxHtml(slug, name.slice(4)));
   if (name === "email_hub") return emailHubLight(EMAIL_PAGES);

@@ -38,7 +38,7 @@ Sessions B, C and D start after this one and build on its components, so everyth
 | P1 | **SEATS backend + LMS admin** (DB, functions, both admins) | DONE 2026-12-21 (LMS `7923c2fd`) |
 | P2 | **N13 foundation:** fresh SEO baseline, type scale, reading components, section headings, hero standard, in both page systems | DONE 2026-12-21 (`aae7070`) |
 | P3 | **N15 navigation kit** wired into guide / article / journal / emails / glossary / interview pages + interview hero fix | DONE 2026-12-21 |
-| P4 | **N4 + SEATS on the site:** one PackageCards / PackageCompare everywhere, live seat line everywhere | TODO |
+| P4 | **N4 + SEATS on the site:** one PackageCards / PackageCompare everywhere, live seat line everywhere | DONE 2026-12-21 (`9f2461d`) |
 | P5 | **N13 applied** to `/`, `/prices`, `/about` | TODO |
 | P6 | **QA on production + `A-REPORT.md`** | TODO |
 
@@ -217,5 +217,51 @@ Before splitting: check Search Console for the queries each section already wins
 - The last commit (`97989de`, spacing only) had its spacing measured on the preview, not a second full selfcheck.
 - `/work-english/*` can still shift a little on a slow connection. Not every page was looked at by eye.
 - No analytics check that the new `data-cta` names (`guide_mid_*`, `article_mid_*`) arrive.
+
+**Blockers:** none.
+
+### P4 · N4 flagship cards + SEATS on the site · DONE 2026-12-21
+**Commits on main:** `9f2461d` (the work + `baseline-p4`), `3b9dd6f` (old `/v2` page), plus the commit that adds this entry. Live on fluentia.academy.
+**The package files are free again:** `packages.js`, `packagesSection.js`, `light-prices.mjs`, `light-template.mjs`, `build-guide.mjs`, `il.css`. How to use the cards: SYSTEM.md, "Packages and seats".
+
+**What was built**
+- **Hierarchy.** المكثّف is the only navy card, wider, first in the private row, label «البرنامج الأقوى», gold button «ابدأ التدريب الفردي المكثّف». التدريب الفردي sits beside it, white, outlined button. Group row first, as before.
+- **Value line,** computed from `prices.js`: «20 جلسة مباشرة بالشهر، حوالي 155 ريال للجلسة» against «12 جلسة …، حوالي 172 ريال», with one mark per meeting (solid = class, ring = practice). The numbers are rounded down, so «حوالي».
+- **Result line** (المكثّف only): «من تجربة طلابنا السابقين: أثر المكثّف يبان من أول شهر.»
+- **Phones, inner pages:** two swipe rows with the next card visible at the edge, two jump links on top. Each row opens on its first card, so المكثّف is the first private card. **`/`** still stacks its cards in one column, as it did before: أساس, تميّز, المكثّف, التدريب الفردي.
+- **Same order and tint in every comparison:** `/`, `/prices`, `/private`, and markdown tables that name المكثّف (`tr.is-top` / `.is-us`, added by the build).
+- **`/private`:** المكثّف first in the plan table; hero, start card, ending and sticky bar lead with it, التدريب الفردي second. Guide pages with `cta: private` lead with المكثّف the same way.
+- **Seats:** `src/inner-light/seats.js` + `src/lib/checkoutConfig.js`; `src/content/seats.js` is deleted. Same sentence on `/`, `/prices`, guides, `/business`, `/adults`, checkout and `/waves` (no more «3 من 3»). Height reserved everywhere; two lines on phones, three at 360px and below.
+
+**Files:** `src/content/packagesSection.js`, `src/inner-light/{packages.js,index.jsx,menu-static.js,seats.js,il.css}`, `src/lib/{checkoutConfig,siteCheckout}.js`, `scripts/build-guide.mjs`, `scripts/guide/{light-template,light-prices,extra-slots,packages-html}.mjs`, `src/pages/preview-light/{sections/PreviewPackages.jsx,sections.css}`, `src/pages/private/{PrivatePage.jsx,private.css,privateContent.js}`, `src/pages/checkout/{CheckoutPage.jsx,co.css}`, `src/pages/sprint/{WavesPage.jsx,sprint.css}`, `src/content/sprintPages.js`, `src/pages/landing-v2/content.js`, `src/App.jsx`.
+
+**Other seat numbers found**
+- `/v2` (old, noindex, still reachable) showed invented numbers (10, 6 and 3 seats): removed. `/legacy` had a hardcoded badge in code nobody can open (it redirects to `/`): removed.
+- `/waves` FAQ said the number counts reserved seats: corrected, in the page and its FAQ schema. This is the one JSON-LD change of the phase.
+- Clean: `seo.js`, llms.txt, all guides, `JoinHome`, `JoinApply.legacy`. The checkout og images carry a price, no seats (asas and intensive opened, the other two share the template, which has no seat text). `en-press.md` says "seats are limited", which is general.
+
+**Decisions**
+- `/` keeps its own small renderer of the same data: `il.css` is not loaded there, and its anchors and query-string handling differ.
+- The checkout has **no package chooser** (each URL is one package). The places where a buyer chooses are the cards, `/private`, the private slot on guides and the package chips in the registration sheet. The chips keep price order: that is a form, not a sales surface.
+- `recommend()` in the homepage picker is unchanged. Consider: private + highest budget + a goal other than work still recommends التدريب الفردي, not المكثّف. **Ali's call.**
+- The comparison JSON-LD, prices, checkout links, `?src=` and tracking are unchanged. One new data-cta name, for the new second button on private guides: `buy_guide_private`.
+
+**Parity**
+- Before the work, production against `baseline/`: 127 of 131 URLs differed, all explained by the SEO table or by P3. One mismatch in the table itself: P1 lists an "llms entry" change for `/guide/ielts-test-fee-saudi`, but llms.txt had not changed at that time. It is harmless.
+- `baseline-p4/`: production at `d6aa2b4`, 134 URLs with the three `/tools` pages, taken before P4 shipped.
+- After P4, against `baseline-p4/`: production has 134 URLs, 102 clean, 32 "FAILED", identical to the preview's list, and every one is an intended P4 change. The differences: old seat sentences gone, button labels and order, the `/private` plan order, the `/waves` FAQ sentence. P5 and P6: expect exactly these.
+
+**Verified**
+- **Production, Chromium and WebKit, 320 / 390 / 768 / 1024 / 1440:** `/`, `/prices`, `/adults`, `/business`, `/private`, `/waves`, `/checkout/asas`, `/checkout/intensive`, two guides and a tools page (55 checks per engine): right number of cards, cards once, same seat sentence, `#root` rendered, no page error, no sideways scroll, `form_location` links present on `/prices` (4) and `/private` (2). One miss per engine, both explained by a slow answer while this Mac's network was unstable: `/business` was then loaded 12 times and `/waves` 6 times, and the line filled every time (0.4 to 5 s).
+- **Seats 0, 1, 2, 3, 11, failed and never answering,** mocked in the browser: Chromium and WebKit at 320 and 390 (248 checks, 0 bad after two fixes), Chromium at 1440 before the last fix. Not mocked: 768, 1024, WebKit desktop.
+- **Moyasar form on production** for the four packages, both engines, 390 and 1440, with `start` mocked: mounts with the right amount (16 of 16), nothing posted to Moyasar, no seat line on private packages.
+- **`/` outside the packages section:** Chromium, production before against the preview: pixel-identical at the five widths. WebKit, production before and after: same page heights; identical at 390; elsewhere only the rotating hero and the moving logo strip differ.
+- Duplicates: 66 static pages have no cards, 14 have them once, `/prices` has two rows of different cards.
+- Preview selfcheck: 135 pages, 2,124 checks, 0 failed. Contrast at least 4.5:1. No JS: cards and checkout links are all there, the seat line is empty.
+
+**Not verified**
+- No real iPhone, no real payment, no real sale moving the counter. The live server was only seen at 3; the other values were mocked in the browser.
+- Not checked that `package_cta_click` arrives in analytics (hosts are blocked in QA). The markup the tracker reads is unchanged.
+- Nothing yet shows that buyers choose المكثّف more often. Compare `package_cta_click` by package before and after 21 Dec.
 
 **Blockers:** none.

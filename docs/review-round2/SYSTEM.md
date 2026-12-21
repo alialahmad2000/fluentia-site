@@ -1,7 +1,7 @@
 # SYSTEM.md: the reading system (round 2)
 
 For anyone restructuring a page. You can use everything here without reading the source.
-Built in P2 (reading). P3 adds navigation and P4 adds packages to this same file.
+Built in P2 (reading). P3 added navigation, P4 the packages and the seat line.
 
 **The problem it solves:** pages read as dumped text. People skim. A visitor should get the point of any screen in
 5 seconds, and enjoy reading the rest.
@@ -269,6 +269,47 @@ there is nothing to place by hand.
   `scroll-behavior` rule: a page opened at `#s5` would glide and miss its section.
 - Do not put a `scroll-margin-top` number on a heading; use `var(--il-anchor)`.
 
+## Packages and seats (N4, SEATS)
+
+One set of cards everywhere. The names, prices, lines and the hierarchy live in `src/content/packagesSection.js`; the markup in
+`src/inner-light/packages.js` (every page except `/`, which draws the same data in `PreviewPackages.jsx`; a change of look goes
+in both, plus `il.css` and `sections.css`). Prices come from `prices.js` (generated); the per-session numbers are computed from it.
+
+**The hierarchy, the same on every surface:** المكثّف is the flagship. It is the only navy card, the only one with a label
+(«البرنامج الأقوى»), wider, first in its row, with the gold button. التدريب الفردي sits beside it with an outlined button. The group
+row comes first (cheapest first), except on pages that sell private training. On phones each row swipes sideways and opens on
+its first card, and two links at the top jump to «القروب الصغير» or «التدريب الفردي». `/` stacks its cards instead, in the same order.
+
+### Markdown
+Nothing to place. An Arabic page with a table whose first head cell starts with «الباقة» gets the cards under its text, once.
+`cta: private` in the front matter puts the private row first and makes المكثّف the main button of the closing box (`lightCta`:
+`buyLabel` + `second`, data-cta `buy_guide_private`). `layout: landing` puts the cards in place of the section that holds the table.
+In any markdown table, the row or the column named التدريب الفردي المكثّف is tinted by the build (`tr.is-top`, `.is-us`).
+`{{packages}}` belongs to `/prices`; on any other page the build stops.
+
+### React
+```jsx
+import { PackageCards, PackageCompare } from "../inner-light/index.jsx";
+<PackageCards src="about" />                                    {/* all four */}
+<PackageCards src="ielts" first="private" />                    {/* the private row on top */}
+<PackageCards src="x" only={["intensive", "fardi"]} />          {/* asas, tamayuz, intensive, fardi */}
+<PackageCompare />                                              {/* المكثّف against التدريب الفردي */}
+```
+- `src` becomes `?src=` on every link: use the page's existing value, never a new one on an old page.
+- `registerLink="prices_card_secondary"` adds «محتار؟ سجّل اهتمامك ونتواصل معك» under each button. Only `/prices` uses it.
+  `/private` has the same link in its own markup (`private_card_secondary`). Do not add it anywhere else.
+- **Once per page.** If a page already gets the automatic cards, do not place them by hand.
+- `label` and `result` are set for المكثّف only. The result line is past students' experience: no promise, no number.
+- `/elite` and its two checkouts are sold by direct link only: never beside the cards.
+
+### The seat line
+`<p data-seats="asas"></p>` or `"tamayuz"`: empty in the HTML, height reserved, filled by `src/inner-light/seats.js` on static pages,
+in `<LightPage>` and on `/`. The cards already contain it. It prints the server's sentence (`text_ar`) as it comes: the server
+writes 0, 1, 2, 3–10 and 11+ correctly. No answer means no line.
+- Never write a seat number, or «باقي … مقاعد», in a page, a FAQ, a description or an image.
+- Private packages have no seat line. The number is edited in the LMS admin, card «مقاعد القروب الجاي».
+- Checkout prints the same sentence in `.co-seat`; `/waves` reads it from `sprint-public`.
+
 ## The hero standard
 
 H1 (2 lines on desktop, up to 4 short ones on a phone) → «آخر تحديث» if the page has one → one short intro → one primary
@@ -316,6 +357,6 @@ and `layout: business` pages (`/business`). The first thing in a page must still
 
 ## Check your page before shipping
 
-1. `node tools/inner-light/parity.mjs compare docs/review-round2/baseline <preview url>`: added is fine, removed is a failure.
+1. `node tools/inner-light/parity.mjs compare docs/review-round2/baseline-p4 <preview url>`: added is fine, removed is a failure. `baseline-p4/` is production just before P4 (134 URLs); `baseline/` is the one before the SEO bundle, kept for the final check.
    The per-page `.md` mirrors and `llms-full.txt` are not in the baseline, so read the diff of those yourself.
 2. Screenshot at 390 and 1440, open the images, scroll at reading speed. Can you say what each screen is about?
