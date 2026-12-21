@@ -31,7 +31,7 @@
   .we .we-doc > .il-toc-host { grid-row: 1; margin-top: clamp(28px, 4vw, 48px); }
 }
 .we .we-doc-s { padding-top: 0; }
-.we .we-sec > .il-next { margin-top: 18px; border-top: 0; }
+.we .we-sec > .il-html-host > .il-next { margin-top: 18px; border-top: 0; }
 
 /* ---- sections ---- */
 .we .we-sec { padding-block: clamp(28px, 4vw, 48px) 0; scroll-margin-top: calc(var(--il-anchor) - 24px); }

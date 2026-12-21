@@ -857,7 +857,7 @@ html.il-html .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
 
 /* the end of a section */
 .il-next { display: flex; align-items: center; justify-content: space-between; gap: 0 20px; border-top: 1px solid var(--il-line); font-size: 15px; line-height: 1.6; }
-.il-prose > .il-next { margin-top: 30px; padding-top: 4px; font-size: 15px; line-height: 1.6; }
+.il-prose > .il-next, .il-prose > .il-html-host > .il-next { margin-top: 30px; padding-top: 4px; font-size: 15px; line-height: 1.6; }
 .il-next a, .il-prose .il-next a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--il-ink); text-decoration: none; }
 .il-next .il-next-go { min-width: 0; font-weight: 700; }
 .il-next .il-next-go > span { font-weight: 500; color: var(--il-ink-3); }
