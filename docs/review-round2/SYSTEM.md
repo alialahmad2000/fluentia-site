@@ -226,5 +226,5 @@ and `layout: business` pages (`/business`). The first thing in a page must still
 ## Check your page before shipping
 
 1. `node tools/inner-light/parity.mjs compare docs/review-round2/baseline <preview url>`: added is fine, removed is a failure.
-   Only the `.md` mirror and `llms-full.txt` hashes may change for a page whose markdown you edited.
+   The per-page `.md` mirrors and `llms-full.txt` are not in the baseline, so read the diff of those yourself.
 2. Screenshot at 390 and 1440, open the images, scroll at reading speed. Can you say what each screen is about?

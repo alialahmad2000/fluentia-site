@@ -35,7 +35,7 @@ Sessions B, C and D start after this one and build on its components, so everyth
 | # | Phase | Status |
 |---|---|---|
 | P1 | **SEATS backend + LMS admin** (DB, functions, both admins) | DONE 2026-12-21 (LMS `7923c2fd`) |
-| P2 | **N13 foundation:** fresh SEO baseline, type scale, reading components, section headings, hero standard, in both page systems | TODO |
+| P2 | **N13 foundation:** fresh SEO baseline, type scale, reading components, section headings, hero standard, in both page systems | DONE 2026-12-21 (`aae7070`) |
 | P3 | **N15 navigation kit** wired into guide / article / journal / emails / glossary / interview pages + interview hero fix | TODO |
 | P4 | **N4 + SEATS on the site:** one PackageCards / PackageCompare everywhere, live seat line everywhere | TODO |
 | P5 | **N13 applied** to `/`, `/prices`, `/about` | TODO |
@@ -110,5 +110,50 @@ Not counted: renewals, later installments, current students, card saves, 53 SAR 
 - No real full-admin sign-in was used, so nobody has saved a number through the live screen yet (the same RPC passed as a full admin in the rolled-back test).
 - No real sale has moved the counter yet.
 - `npm run security` still ends with its older repo-wide findings (they fail its baseline); none names a seat object.
+
+**Blockers:** none.
+
+### P2 · N13 foundation · DONE 2026-12-21
+**Commits on main:** `9bce9fb` (parity baseline), `aae7070` (the work), plus the commit that adds this entry. Live on fluentia.academy.
+**Read `docs/review-round2/SYSTEM.md` first**: every component with a React and a markdown example, when not to use it, tokens, build errors.
+
+**What was built**
+- Fresh production baseline in `docs/review-round2/baseline/` (131 URLs, 14 redirects). Compare with `node tools/inner-light/parity.mjs compare docs/review-round2/baseline <url>`.
+- One type scale and spacing set as tokens in `il.css`. H1s are smaller (max 42px, landing 47px), including /verbs, /level-test, /private, /careers, /stories, /work-english, /about.
+- Components in both systems: Lead, Callout (باختصار / مهم / نصيحة), KeyPoint, Steps, StatStrip (= Facts), SectionHeading (= SectionHead), PullQuote, Compare, Aside; `PageHead` / `pageHead` take `facts`, `visual`, `land`.
+- Markdown blocks `:::lead summary important tip key steps stats quote compare aside`, with build errors for wrong use. The `.md` mirrors and llms-full.txt print them as plain markdown.
+- Automatic, on every static page: long paragraphs cut between sentences, answer box with a larger first sentence, two-line bilingual list items, short lists in columns, better phone layouts for tables, H2 bands, English questions isolated in RTL headings.
+- `content/guide/private-training.md` is the hand-made reference page for B and C. Its words, headings, FAQ and dates are unchanged.
+
+**Bugs found and fixed on the way**
+- Desktop articles with a contents list had about 1,000px of empty space after the FAQ (the rail spanned 40 grid rows with gaps).
+- /verbs numbers were gold on white (contrast 1.7). Prices no longer break over two lines in tables. V3 is now visible on phones in the irregular verbs table.
+
+**Files:** `src/inner-light/{il.css,components.js,index.jsx}`, `scripts/build-guide.mjs`, `scripts/guide/{light-template,light-business}.mjs`, `content/guide/{private-training,README}.md`, page CSS for about, articles, careers, level-test, private, sprint (/meeting), stories, verbs, work; docs `SYSTEM.md`, `docs/inner-light/COMPONENTS.md`.
+
+**Decisions**
+- No automatic bolding. No buttons in the hero of markdown articles (the call to action stays at the end); landing pages have them.
+- The series label moved from above the H1 to a quiet line under it, next to «آخر تحديث».
+- No coloured stripe down one side of a box: boxes are flat tints. Removed on work-english, verbs, /meeting too.
+- `/journal/*` and `/elite` keep their own identity (the journal still has its gold side rule). `/business` has its own template, so no `:::` blocks there.
+- Two-column tables whose second header is only «المعنى / الشرح / المعلومة» drop that label on phones.
+
+**For the next phases**
+- P3: the article grid (`.il-doc`) has a 690px reading column and a free rail; use `--il-head-h` and `--il-anchor`, never a number. H2 ids are still `s1, s2…`. On phones the contents list is a long card right after the answer: P3 should replace it. Breadcrumbs with a long last item wrap to 2 lines on phones. The interview guide was deliberately not restructured.
+- P4: package cards were not touched. P5: `/about` still has a grid of fact cards, a long intro paragraph and a numbered list that is not a sequence. `/prices` got the global rhythm only.
+- `/partners`, `/careers` and the headline of `/verbs` keep small labels above the title, and /partners and /careers colour one phrase of the H1. Worth a look in session C.
+
+**Verified**
+- Parity on preview AND production: 131 URLs, 0 failed, 0 warnings (only additions). Selfcheck on the preview: 135 pages, 0 fails.
+- `/` full page at 390 and 1440: 0 pixels different from production before the change, on preview and after shipping; it loads no inner-light file.
+- Production serves the new HTML and CSS; `#root` renders on /, /about, /private, /verbs, /terms, /checkout/asas with no page errors.
+- Text contrast computed on 24 rendered pages at 390: nothing left under 4.5:1 except a decorative word mark on /private. Re-run on production for /verbs, /meeting, /ai, /prices and /work-english/accounting: clean.
+- Every markdown example in SYSTEM.md was built and looked at (390 and 1440); the main React components were rendered to HTML.
+- Several rounds of screenshots at 390 and 1440 were opened, about 30 pages.
+
+**Not verified**
+- No real iPhone; Chromium only. Not every one of the 131 pages was looked at by eye.
+- React `PageHead` with `facts` + `visual` together, and `PullQuote` with a real quote, are not used on a live page yet.
+- The selfcheck was not repeated on production (parity and the pixel check were).
 
 **Blockers:** none.
