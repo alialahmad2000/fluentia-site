@@ -449,8 +449,11 @@ const NUM_CELL = /^\d[\d,.]*\s*(ر\.س|ريال|٪|%|SAR)?$/; // a cell that is 
 const cellInline = (c) => (/[A-Za-z]/.test(c) && !/[\u0600-\u06FF]/.test(c) ? `<bdi dir="ltr">${inline(c)}</bdi>` : inline(c));
 // two-column tables whose second header says nothing the row doesn't: on phones the label isn't repeated on every row
 const PLAIN_HEAD = new Set(["المعنى", "الشرح", "المعلومة", "ماذا يعني", "Fact", "What it is"]);
-const cellCls = (c, head) => {
-  const k = [NUM_CELL.test(plain(c)) && "is-num", isTopPkg(head) && "is-us"].filter(Boolean).join(" ");
+const hasAr = (c) => /[\u0600-\u06FF]/.test(plain(c || ""));
+// a cell with Arabic in it reads right to left even when its first word is Latin («IELTS لا يقل عن 5.5»)
+const cellDir = (c) => (hasAr(c) ? "rtl" : "auto");
+const cellCls = (c, head, rs) => {
+  const k = [NUM_CELL.test(plain(c)) && "is-num", isTopPkg(head) && "is-us", rs && !hasAr(c) && "is-rs"].filter(Boolean).join(" ");
   return k ? ` class="${k}"` : "";
 };
 function lightTable(b) {
@@ -461,8 +464,10 @@ function lightTable(b) {
   const fit = (n <= 3 && total <= (n === 2 ? 46 : 38) && widest.every((w) => w <= 24)) || (n === 4 && total <= 44 && widest.every((w) => w <= 14));
   const stack = !fit && n <= 4;
   const pair = stack && n === 3 && widest[1] <= 46 && widest[2] <= 46;
-  return `<div class="il-table${fit ? ` il-table--fit${n === 4 ? " il-table--four" : ""}` : stack ? " il-table--stack" : widest.every((w) => w <= 14) ? " il-table--tight" : ""}${pair ? " il-table--pair" : ""}${stack && n === 2 && PLAIN_HEAD.has(plain(b.head[1]).trim()) ? " il-table--plain" : ""}" tabindex="0" role="region" aria-label="جدول"><table><thead><tr>${b.head.map((c) => `<th scope="col" dir="auto"${isTopPkg(c) ? ' class="is-us"' : ""}>${inline(c)}</th>`).join("")}</tr></thead><tbody>${b.rows
-    .map((r) => `<tr${isTopPkg(r[0]) ? ' class="is-top"' : ""}>${r.map((c, ci) => (ci === 0 ? `<th scope="row" dir="auto">${inline(c)}</th>` : `<td dir="auto"${cellCls(c, b.head[ci])}${stack ? ` data-label="${esc(plain(b.head[ci] ?? ""))}"` : ""}>${cellInline(c)}</td>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
+  // numbers, codes and names («94%», «A1», «Preply») sit under their right-aligned header; a column of English sentences stays left
+  const rs = b.head.map((_, i) => b.rows.every((r) => plainLen(r[i] ?? "") <= 14) || b.rows.some((r) => hasAr(r[i])));
+  return `<div class="il-table${fit ? ` il-table--fit${n === 4 ? " il-table--four" : ""}` : stack ? " il-table--stack" : widest.every((w) => w <= 14) ? " il-table--tight" : ""}${pair ? " il-table--pair" : ""}${stack && n === 2 && PLAIN_HEAD.has(plain(b.head[1]).trim()) ? " il-table--plain" : ""}" tabindex="0" role="region" aria-label="جدول"><table><thead><tr>${b.head.map((c, ci) => `<th scope="col" dir="${cellDir(c)}"${cellCls("", c, rs[ci] && !hasAr(c))}>${inline(c)}</th>`).join("")}</tr></thead><tbody>${b.rows
+    .map((r) => `<tr${isTopPkg(r[0]) ? ' class="is-top"' : ""}>${r.map((c, ci) => (ci === 0 ? `<th scope="row" dir="${cellDir(c)}"${rs[0] && !hasAr(c) ? ' class="is-rs"' : ""}>${inline(c)}</th>` : `<td dir="${cellDir(c)}"${cellCls(c, b.head[ci], rs[ci])}${stack ? ` data-label="${esc(plain(b.head[ci] ?? ""))}"` : ""}>${cellInline(c)}</td>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 
 const plainLen = (s) => plain(s).length;

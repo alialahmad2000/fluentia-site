@@ -314,6 +314,7 @@ html.il-html ::selection { background: #F2B544; color: #0F1B2D; }
 .il-table td strong { color: var(--il-ink); }
 /* a cell that is only a number or a price */
 .il-table td.is-num { white-space: nowrap; font-size: 1.08em; font-weight: 700; color: var(--il-ink); }
+html[dir="rtl"] .il-table :is(.is-rs, td.is-num) { text-align: right; } /* numbers and Latin names under an Arabic header */
 .il-table .is-us { background: var(--il-tint); color: var(--il-ink); font-weight: 600; }
 .il-table thead .is-us { background: var(--il-navy); color: var(--il-cream); }
 .il-table tr.is-top > * { background: var(--il-tint); color: var(--il-ink); }
