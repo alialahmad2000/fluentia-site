@@ -45,7 +45,7 @@ Started 2026-12-20. An orchestrator runs ONE fresh subagent per phase, in order.
 | P7 | `/level-test` (3e), visual layer only, one full live run | sonnet | DONE |
 | P8 | Sweep A: `/work-english*`, `/articles*`, `/journal*`, `/verbs`, `/meeting`, `/executive`, `/partners*`, `/waves` | sonnet | DONE |
 | P9 | Sweep B: `/careers` (ar/en + pledge/invite), legal pages, 404, `/elite`, `/i/:code`, `/m/:token`, booking pages, static pages in `public/` such as support, `/checkout/*` + welcome (visual layer only; payment logic untouched), plus anything else ROUTES.md marks dark | opus | DONE |
-| P10 | Full production QA of every URL (spec Self-check), independent design critique, fixes, final re-check → `REPORT.md` | sonnet | TODO |
+| P10 | Full production QA of every URL (spec Self-check), independent design critique, fixes, final re-check → `REPORT.md` | sonnet | DONE (see P10 log, REPORT.md) |
 
 Out of scope: `/` itself, noindex archives (`/home-dark /home-v1 /join-v1 /classic /v1 /v2 /v4 /v5 /cine* /journey /ascent /aurora /legacy /preview* /start-v1 /level-test-v1 /join-classic`), `/tour`, app.fluentia.academy.
 
@@ -166,4 +166,13 @@ Live `/adults` at 1440 (scroll 0 and 700):
 - **Not verified with live data (Supabase paused):** checkout config → pages show the existing `co-down` WhatsApp fallback, so the Moyasar container `[data-testid=moyasar-holder]` could not be rendered; static amounts (780, 1,555 …) unchanged per parity. Also /checkout/welcome sessions, /i/:code, /m/:token, /join/meeting/:token, careers apply/pledge/invite, booking notes: error/empty states only.
 - **QA:** parity --expect-light on 12 converted baseline paths 0 FAIL (branch + production); full 130-URL sweep 0 FAIL (branch + production); `/` HTML byte-identical to the P8 production deploy (asset hashes aside). Shots: `~/worktrees/_inner-light-shots/p9-b1`, `p9-b2`, `p9-r2` (2 review rounds).
 - **For P10:** `_shared/LegalLayout.jsx` + `legalText.jsx` now unused by policy pages (check other importers before removing); remove `/il-gallery`; mobile hero top spacing at 390 (shared); `/careers` 1440 the «English» chip sits alone above the grid (fine, could join the hero row); after Supabase restore re-check every data-driven page above, especially the Moyasar form on /checkout/asas.
+
+### P10 log (2026-12-21) — QA, critique, fixes, REPORT — DONE
+- **Commits:** 3ef79b3 (fixes + tools), 9035caf (selfcheck covers /mac/), + this REPORT/HANDOFF commit. Main fast-forwarded; production deploy 8f535459 serves `inner-light-Cp8aQqf9.css` (contains `--il-top-air`), `/il-gallery` = 404.
+- **Fixes:** shared hero top air `--il-top-air` on `.il-main`; header nowrap + 44 px icon menu below 360 px; `/il-gallery` removed (route, Gallery.jsx, CLIENT_ONLY_ROUTES, _headers, LIGHT_ROUTES); journal masthead crop + plate 2:1/max 520 px; level-test teaser chip in-flow; `/meeting` facts box border; `/careers` desktop hero; `/work-english` grid remainder spans; stacked tables keep RTL for `td[dir=auto]` (/business 390); `/partners/submitted` → light shell (was dark first paint, found by the new self-check); MeetingCheckout comment.
+- **Root cause of the "eyebrow clipped at 390" reports:** `html.il-html{scroll-behavior:smooth}` made shot.mjs viewport shots land mid-scroll; at real scrollY 0 nothing was clipped. shot.mjs now forces instant scroll.
+- **Tools:** `tools/inner-light/selfcheck.mjs` (spec Self-check, raw + render + homepage pixel pass, pending-Supabase list), `top.mjs` (scrollY-0 shots + header gap, `--el`), `lib.mjs`.
+- **Results:** preview 0e325d58: 2,106 checks 0 FAIL, parity 130 URLs 0 FAILED. Production: 3,366 checks (390 + 1440) 0 FAIL, parity 0 FAILED (18 "moved to footer" warnings), `/` 0 px vs pre-P10 production at 390 and 1440.
+- **Critique:** premium-ui-critic on 11 pages; 3 real issues fixed, 4 claims rejected after checking, rest judged taste/frozen copy. Details in REPORT.md §7.
+- **Still open (needs Ali / Supabase restore):** every data-driven check in REPORT.md §5 (Moyasar form on /checkout/*, level-test result + teaser chip, forms, token pages). Legacy unused files left in place (REPORT.md §4).
 
