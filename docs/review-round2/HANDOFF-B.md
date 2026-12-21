@@ -38,7 +38,7 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 | # | Phase | Status |
 |---|---|---|
 | P1 | **N6** stories library (first, because N8 and N3 read from it) | DONE (2026-12-22) |
-| P2 | **N2** `/executive` form, then **N1** `/business` | TODO |
+| P2 | **N2** `/executive` form, then **N1** `/business` | DONE (2026-12-22) |
 | P3 | **N8** `/adults` full redesign | TODO |
 | P4 | **N3** `/private` polish | TODO |
 | P5 | **N16 backend + admin** (LMS: DB, edge function, both admins) | TODO |
@@ -95,4 +95,21 @@ import { ALL_STORIES, STORIES, storiesFor, storyPath } from "../../data/stories"
 import { StoryCardLight } from "../stories/StoryList"; // light card linking to storyPath(s); its CSS is stories-page.css scoped under `.sp`
 ```
 Long fields (needed, weak_points, progress, body…): `import BODIES from "../../data/storyBodies.generated.js"` → `BODIES[slug]` (keep out of pages that don't need it). The dark `StoriesProvider` + `StoryCard`/`StoriesFeature` take video stories only. Quotes without a story: `preview-light/sections/testimonials.js`. Always handle an empty list (hide the section).
+
+### P2 (N2, N1) · DONE · 2026-12-22 · commits 5ec8394, ee88c4a (N2), 13e101a (N1), all on main
+**Live:** https://fluentia.academy/executive?kind=teams#contact · https://fluentia.academy/business
+
+**N2 root cause.** «Never switches» did NOT reproduce after hydration, neither on production nor on the reviewed build. What did reproduce on production: (a) the prerendered HTML hard-coded «لي شخصياً» and only JS could repaint it, so on a slow phone taps did nothing and `?kind=teams` showed the wrong choice; (b) `role=radio` buttons had no arrow keys; (c) no radio indicator. Fix: native radios styled from `:checked`, a small inline preselect script, team fields always in the HTML, CSS show/hide, and the pick is applied after hydration as a normal update (hydration does not patch mismatched attributes).
+**Checked** (production, Chromium + WebKit): default, preselect lands on the form, taps, 4 arrows, pre-JS tap survives hydration, the `/business` link, intercepted payload `kind` = teams / executive. No real lead sent.
+**N2 files:** `src/pages/sprint/{ExecutiveForm.jsx,sprint.css}`, `src/pages/executive/ExecutivePage.jsx`.
+
+**N1 done:** hero = one value line + 4 points + price line, report mockup kept, the long answer paragraph moved (verbatim) above the registration steps as «باختصار». New «ليش طلاقة لتدريب موظفيكم؟» (8 cells). Order: why, HR, report, learn, schedule, measure, price, steps, quote, FAQ. Icon tiles and the gold side stripe removed; two-column page list on phones. `dateModified` 2026-12-22 (the only parity differences are that date). Certificate claim taken from the published FAQ (`src/content/faq.js` id 26); FACTS.md has no certificate row.
+**N1 files:** `content/guide/business.md`, `scripts/guide/light-business.mjs`, `src/inner-light/il.css` (`il-bz-*` only).
+
+**For later phases**
+- `/business` anchors are now fixed by name in `light-business.mjs` (`ANCHOR`): old `#s1`–`#s9` unchanged, the new section is `#s10`.
+- To preview a guide page locally without `vite build`: `cp -cR public/. dist/`, copy `src/inner-light/il.css` to `dist/assets/inner-light-local.css`, `node scripts/build-guide.mjs`, serve `dist`, then delete `dist`.
+- Wait for the preview deployment to leave «Active» before testing; a building sha URL returns 404.
+
+**Needs Ali / P5 (LMS, not changed here):** the live `executive_lead_intake` RPC (migration `20261209170000_sprint100k_site_forms.sql`) rejects a team with headcount under 3 («يرجى مراجعة حقل «عدد الموظفين»»), while the form accepts 1+ since «من 3 موظفين» was removed on 2026-12-10. A team of 1–2 cannot send the request. Fix in the DB if teams of 1–2 are wanted.
 
