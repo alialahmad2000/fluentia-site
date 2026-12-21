@@ -45,14 +45,20 @@ export function unlockScroll() {
  * restoration paused, or it would jump the page back to where the entry was
  * pushed, fighting whatever the close is doing (a smooth scroll to a section).
  * `then` runs once the pop has landed.
+ *
+ * Without a `then` (or with `keep: true`) the reader stays where they were. Going back onto an entry whose URL
+ * carries a #section makes Chromium and WebKit scroll to that section a moment after popstate, even with
+ * restoration paused: a reader who had once tapped a contents link was thrown back there on every close. For a
+ * short moment after the pop, any such move is undone; the reader's own touch, wheel or key ends the watch.
  */
-export function popOverlayEntry(key, then) {
+export function popOverlayEntry(key, then, { keep = !then } = {}) {
   if (typeof window === "undefined") return;
   if (!window.history.state || !window.history.state[key]) {
     then?.();
     return;
   }
   const h = window.history;
+  const y = window.scrollY;
   const prev = "scrollRestoration" in h ? h.scrollRestoration : null;
   if (prev) h.scrollRestoration = "manual";
   let done = false;
@@ -63,12 +69,33 @@ export function popOverlayEntry(key, then) {
     // The browser restores scroll AFTER dispatching popstate, reading the
     // setting at that moment: put «auto» back only once that has passed, or
     // its restore lands on top of `then`'s smooth scroll and cancels it.
+    if (keep) holdPosition(y);
     requestAnimationFrame(() => then?.());
     if (prev) window.setTimeout(() => (h.scrollRestoration = prev), 1000);
   };
   window.addEventListener("popstate", land);
   window.setTimeout(land, 400); // a browser that never fires popstate here
   h.back();
+}
+
+/** Keep the page at `y` for 900 ms: undo a scroll the browser starts on its own (see popOverlayEntry). */
+function holdPosition(y) {
+  const html = document.documentElement;
+  const back = () => {
+    if (Math.abs(window.scrollY - y) < 2) return;
+    const b = html.style.scrollBehavior;
+    html.style.scrollBehavior = "auto";
+    window.scrollTo(0, y);
+    html.style.scrollBehavior = b;
+  };
+  const stop = () => {
+    window.clearTimeout(timer);
+    window.removeEventListener("scroll", back);
+    ["touchstart", "wheel", "keydown", "pointerdown"].forEach((e) => window.removeEventListener(e, stop, true));
+  };
+  const timer = window.setTimeout(stop, 900);
+  window.addEventListener("scroll", back, { passive: true });
+  ["touchstart", "wheel", "keydown", "pointerdown"].forEach((e) => window.addEventListener(e, stop, { capture: true, passive: true }));
 }
 
 /**

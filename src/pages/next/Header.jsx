@@ -142,7 +142,7 @@ export default function Header({ page = "home", solidAt = 80 }) {
       popOverlayEntry(KEY, () => {
         if (focusToggle) toggleRef.current?.focus({ preventScroll: true });
         then?.();
-      });
+      }, { keep: !then });
     },
     [finish],
   );
