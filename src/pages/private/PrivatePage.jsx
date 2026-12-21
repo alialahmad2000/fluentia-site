@@ -1,62 +1,52 @@
 /**
  * /private — the 1:1 programmes, lived before the call (indexable; paid ads land here).
  *
- * Built from the homepage's own system, like /join: v1/v5 tokens, chapter
- * dividers, Reveal, card surfaces, the gold VIP accent. Homepage components are
- * reused where one fits (header, «لكل مهنة إنجليزيتها الخاصة», fit/not-fit,
- * FAQ, final CTA, footer), rendered under a CtaContext so every primary button
- * reads «اشترك الحين» and goes straight to checkout
- * (/checkout/<pkg>?src=private). Only the hero orbit, team cards, week strip,
- * comparison and the closing note are this page's own.
+ * Inner-light P5 (2026-12-21): the premium page of the light system. Built on <LightPage>
+ * (src/inner-light) like every converted page: the shared light header and footer, the
+ * homepage tokens, flat solid colours only. The page's own pieces live in private.css
+ * (`pv-` classes, scoped under `.pv`): the «أنت» diagram, the plan comparison, the field
+ * specimen, the week strip and the closing band.
  *
- * The on-page PrivateLeadForm is no longer rendered (file kept): private
- * training starts with the same application as everything else.
+ * Packages appear ONCE, in the comparison (#compare): the two plans side by side, built on the
+ * homepage card data (src/content/packagesSection.js CARDS: names, «لمين هذي الباقة؟», durations,
+ * the IELTS line) plus this page's own comparison rows (privateContent.js COMPARE).
+ *
+ * Kept exactly as before: every heading, text, link, `?src=`, the JSON-LD (built from the same
+ * strings), TikTok PageView on mount, the story viewer, trial_band_* events, faq_open (from
+ * <LightPage>, same question_id), the FAQ #hash deep link, the sticky bar's rules.
+ * The on-page PrivateLeadForm is still not rendered (file kept): 1:1 training starts at checkout.
  * Facts: PRICING + Ali's package spec only — see privateContent.js.
- *
- * Both stylesheets are inlined (?inline → <style>) because the route is
- * prerendered and a lazy chunk's CSS only arrives with its JS. The root carries
- * `join-page` so /join's form, steps and converted-door rules apply as they are.
  */
-import BuyButton from "../checkout/BuyButton";
-import TopTiers, { SHOW_TOP_TIERS, StudentLine } from "../../components/pricing/TopTiers";
-import RecommendBadge from "../../components/pricing/RecommendBadge";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { MotionConfig, AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { UserRound, Compass, LayoutGrid, Check, Minus } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import Seo from "../../components/Seo";
-import BrandMark from "../../components/BrandMark";
-import "../../styles/v1-tokens.css";
-import "../../styles/v5-tokens.css";
-import joinCss from "../join/join.css?inline";
-import privateCss from "./private.css?inline";
-import V1Header from "../v1/V1Header";
-import { DawnArc, Chapter } from "../v5/V5Chapters";
-import V1TrialBand from "../v1/V1TrialBand";
-import { V1WhoFor } from "../v1/V1Worth";
-import { V1FAQ, V1FinalCTA, V1Footer } from "../v1/V1Closing";
-import { SpotlightController } from "../v1/V1Interactive";
-import { Reveal, staggerParent, staggerItem } from "../v1/motion";
-import { CtaContext } from "../v1/ctaContext";
+import { LightPage } from "../../inner-light";
+import BuyButton from "../checkout/BuyButton";
+import { StudentLine } from "../../components/pricing/TopTiers";
 import StoriesProvider from "../../components/stories/StoriesProvider";
 import StoriesFeature from "../../components/stories/StoriesFeature";
-import storiesCss from "../../components/stories/stories.css?inline";
+import "../../components/stories/stories.css";
 import { storiesFor } from "../../data/stories";
-
-// Stories from 1:1 students — beside «منهج مبني على مجالك».
-const PRIVATE_STORIES = storiesFor("private");
+import { track } from "../../lib/track";
+import { SPECIMENS } from "../v1/trialSpecimens";
+import { CARDS, COPY as PK } from "../../content/packagesSection.js";
 import {
   PACKAGES, HERO, ORBIT, TEAM, CURRICULUM, WEEK, COMPARE,
   FIT, FAQ_PRIVATE, FINAL, STICKY, ANSWER, QUICK,
 } from "./privateContent";
 import { faqLd } from "../../content/faq.js";
+import "./private.css";
 
-// JSON-LD (SEO/GEO phase 3 B). The FAQPage is built from the very strings V1FAQ shows,
+// Stories from 1:1 students — beside «منهج مبني على مجالك».
+const PRIVATE_STORIES = storiesFor("private");
+
+// JSON-LD (SEO/GEO phase 3 B). The FAQPage is built from the very strings the FAQ shows,
 // so schema and visible text can never drift. The Service lists the two real monthly
 // prices from PRICING (no «from» price, no rating). Provider = the one Organization node.
 const SITE = "https://fluentia.academy";
 const ORG = { "@id": `${SITE}/#organization` };
-const FAQ_LD = faqLd("private"); // the same Q&As V1FAQ shows (src/content/faq.js)
+const FAQ_LD = faqLd("private");
 const SERVICE_LD = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -95,6 +85,25 @@ const MEETING_LINE = "تبي تتكلم معنا قبل؟ احجز لقاء مب
 const joinHref = (pkg) => `/checkout/${pkg === "fardi_intensive" ? "intensive" : "private"}?src=private`;
 const COOKIE_DIALOG = '[aria-labelledby="fluentia-cookie-title"]';
 const TEAM_ICONS = { teacher: UserRound, mentor: Compass, platform: LayoutGrid };
+const ROTATE_MS = 5200;
+
+/** The two plans of the comparison: this page's data (PACKAGES/COMPARE) joined to the homepage card (CARDS). */
+const [INT_PKG, FARDI_PKG] = PACKAGES;
+const PLANS = [
+  { key: "vip", pkg: FARDI_PKG, card: CARDS.fardi, badge: "مرن", navy: true },
+  { key: "int", pkg: INT_PKG, card: CARDS.intensive, badge: "مكثّف", navy: false },
+];
+const [PRICE_ROW, ...SPEC_ROWS] = COMPARE.rows;
+/** Rows the homepage cards state for both plans, in the cards' own words. */
+const split = (s) => { const i = s.indexOf(": "); return [s.slice(0, i), s.slice(i + 2)]; };
+const IELTS_LINE = "تحضير الآيلتس داخل الباقة بنفس السعر";
+const EXTRA_ROWS = [
+  { label: split(PK.liveDur)[0], both: split(PK.liveDur)[1] },
+  { label: split(PK.practiceDur)[0], both: split(PK.practiceDur)[1] },
+  { label: "تحضير الآيلتس", both: "داخل الباقة بنفس السعر" },
+];
+// guard: the IELTS row repeats the card line verbatim, so it must still be on both cards
+const IELTS_ON_BOTH = CARDS.fardi.inside.includes(IELTS_LINE) && CARDS.intensive.inside.includes(IELTS_LINE);
 
 /** «(Fluentia Academy)» inside Arabic text: one unbroken, isolated run so the brackets never flip. */
 function AnswerText({ text }) {
@@ -104,7 +113,7 @@ function AnswerText({ text }) {
   return (
     <>
       {text.slice(0, i)}
-      <span style={{ whiteSpace: "nowrap" }}>(<bdi>Fluentia Academy</bdi>)</span>
+      <span className="il-nw">(<bdi>Fluentia Academy</bdi>)</span>
       {text.slice(i + BRAND.length)}
     </>
   );
@@ -123,78 +132,301 @@ function useCookieBannerOpen() {
   return open;
 }
 
-/* ─── Hero signature: «فريقك» — four nodes around «أنت», hairlines drawn in once ─── */
-function TeamOrbit() {
-  const R = 38; // % of the box, centre to node
+const reducedMotion = () => typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** «01 فريقك» — the chapter marker above a section (number + label, one hairline). */
+function Chapter({ num, label }) {
   return (
-    <figure className="p-orbit" aria-label="فريقك: معلمك الخاص، مرشدك الأكاديمي، منهجك المصمم، والمنصّة — حولك أنت">
-      <svg className="p-orbit-svg" viewBox="0 0 100 100" aria-hidden="true">
-        <circle className="p-orbit-ring" cx="50" cy="50" r={R} pathLength="1" />
+    <p className="pv-chap">
+      <span className="pv-chap-n">{String(num).padStart(2, "0")}</span>
+      <span className="pv-chap-l">{label}</span>
+    </p>
+  );
+}
+
+/* ─── Hero figure: «أنت» with the four around it. Flat: solid hairlines drawn in once (CSS only). ─── */
+function TeamFigure() {
+  const R = 36; // % of the box, centre to node
+  const at = (deg) => {
+    const a = (deg * Math.PI) / 180;
+    return { x: 50 + R * Math.sin(a), y: 50 - R * Math.cos(a) };
+  };
+  return (
+    <figure className="pv-fig" aria-label="فريقك: معلمك الخاص، مرشدك الأكاديمي، منهجك المصمم، والمنصّة — حولك أنت">
+      <div className="pv-fig-box">
+        <svg className="pv-fig-svg" viewBox="0 0 100 100" aria-hidden="true">
+          <circle className="pv-fig-ring" cx="50" cy="50" r={R} />
+          <circle className="pv-fig-ring pv-fig-ring--in" cx="50" cy="50" r="22" />
+          {ORBIT.map((n, i) => {
+            const p = at(n.angle);
+            return (
+              <line
+                key={n.id}
+                className="pv-fig-line"
+                x1="50" y1="50" x2={p.x.toFixed(2)} y2={p.y.toFixed(2)}
+                pathLength="1"
+                style={{ animationDelay: `${150 + i * 110}ms` }}
+              />
+            );
+          })}
+          {ORBIT.map((n) => {
+            const p = at(n.angle);
+            return <circle key={n.id} className={`pv-fig-dot is-${n.tone}`} cx={p.x.toFixed(2)} cy={p.y.toFixed(2)} r="1.1" />;
+          })}
+        </svg>
+        <div className="pv-fig-core"><span>أنت</span></div>
         {ORBIT.map((n, i) => {
-          const a = (n.angle * Math.PI) / 180;
-          const x = 50 + R * Math.sin(a);
-          const y = 50 - R * Math.cos(a);
+          const p = at(n.angle);
           return (
-            <line
+            <div
               key={n.id}
-              className={`p-orbit-line is-${n.tone}`}
-              x1="50" y1="50" x2={x.toFixed(2)} y2={y.toFixed(2)}
-              pathLength="1"
-              style={{ animationDelay: `${120 + i * 90}ms` }}
-            />
+              className={`pv-fig-node is-${n.tone} ${p.y < 50 ? "is-up" : "is-down"}`}
+              style={{ left: `${p.x.toFixed(2)}%`, top: `${p.y.toFixed(2)}%`, animationDelay: `${450 + i * 110}ms` }}
+            >
+              {n.label}
+            </div>
           );
         })}
-      </svg>
-      <div className="p-orbit-core"><span>أنت</span></div>
-      {ORBIT.map((n, i) => {
-        const a = (n.angle * Math.PI) / 180;
-        return (
-          <div
-            key={n.id}
-            className={`p-orbit-node is-${n.tone}`}
-            style={{
-              left: `${(50 + R * Math.sin(a)).toFixed(2)}%`,
-              top: `${(50 - R * Math.cos(a)).toFixed(2)}%`,
-              animationDelay: `${520 + i * 110}ms`,
-            }}
-          >
-            {n.label}
-          </div>
-        );
-      })}
+      </div>
     </figure>
   );
 }
 
+/** `**word**` → the taught term, marked. */
+function MarkedLine({ text }) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith("**") && part.endsWith("**")
+      ? <mark key={i} className="pv-mark">{part.slice(2, -2)}</mark>
+      : <span key={i}>{part}</span>,
+  );
+}
+
+/* ─── «لكل مهنة إنجليزيتها الخاصة.» — a real lesson specimen per field (same data and events as V1TrialBand) ─── */
+function FieldSpecimen() {
+  const [i, setI] = useState(0);
+  const [touched, setTouched] = useState(false);
+  const timer = useRef(null);
+  const sectionRef = useRef(null);
+
+  // Rotates on its own until the visitor takes over; never under reduced motion.
+  useEffect(() => {
+    if (touched || reducedMotion()) return undefined;
+    timer.current = setInterval(() => setI((n) => (n + 1) % SPECIMENS.length), ROTATE_MS);
+    return () => clearInterval(timer.current);
+  }, [touched]);
+  const pick = (n) => { setTouched(true); clearInterval(timer.current); setI(n); };
+
+  // trial_band_view: a third of the band on screen, once per session (as on every page with the band).
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return undefined;
+    try { if (sessionStorage.getItem("flu_trial_band_seen")) return undefined; } catch { /* count it */ }
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      try { sessionStorage.setItem("flu_trial_band_seen", "1"); } catch { /* ignore */ }
+      track("trial_band_view", { page_path: window.location.pathname });
+    }, { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const onPickClick = (n) => {
+    pick(n);
+    track("trial_band_select", { field: SPECIMENS[n].slug });
+  };
+
+  const s = SPECIMENS[i];
+  return (
+    <section id="trial" className="il-section pv-sec pv-field" ref={sectionRef} aria-labelledby="pv-field-h">
+      <div className="il-wrap">
+        <div className="pv-field-grid">
+          <div className="pv-field-say">
+            <p className="pv-eyebrow">قبل أن تقرّر</p>
+            <h2 id="pv-field-h" className="il-h2">لكل مهنة إنجليزيتها الخاصة.</h2>
+            <p className="il-lead">
+              لا شيء منها في كتاب عام، ولا في معهد يعطي الجميع نفس الملف.
+              اختر مجالاً وانظر بنفسك.
+            </p>
+            <p className="pv-pickhead" aria-hidden="true">اختر مجالاً</p>
+            <div className="pv-chips" role="group" aria-label="اختر مجالاً">
+              {SPECIMENS.map((sp, n) => (
+                <button
+                  key={sp.slug}
+                  type="button"
+                  className="pv-chip"
+                  aria-pressed={n === i}
+                  onClick={() => onPickClick(n)}
+                  onMouseEnter={() => pick(n)}
+                >
+                  {sp.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="pv-field-show">
+            <article className="pv-spec" key={s.slug} aria-live="polite">
+              <div className="pv-spec-cover">
+                <img src={`/worlds/${s.slug}.jpg`} alt="" loading="lazy" decoding="async" width="640" height="300" />
+              </div>
+              <div className="pv-spec-head">
+                <span className="pv-spec-no">01</span>
+                <div>
+                  <p className="pv-spec-unit">{s.unitAr}</p>
+                  <p className="pv-spec-unit-en" dir="ltr">{s.unitEn}</p>
+                </div>
+              </div>
+              <p className="pv-spec-line" dir="ltr" lang="en"><MarkedLine text={s.line} /></p>
+              <dl className="pv-spec-terms">
+                {s.terms.map(([en, ar]) => (
+                  <div className="pv-spec-term" key={en}>
+                    <dt dir="ltr" lang="en">{en}</dt><dd>{ar}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="pv-spec-ask">
+                <p className="pv-spec-ask-l">سؤال من الدرس</p>
+                <p className="pv-spec-ask-q" dir="ltr" lang="en">{s.q}</p>
+                <p className="pv-spec-ask-ar">{s.qAr}</p>
+              </div>
+            </article>
+          </div>
+
+          <div className="pv-field-cta">
+            <a href={joinHref()} className="il-btn il-btn--primary">{JOIN_LABEL} ←</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Cell({ v }) {
-  if (v === true) return <span className="p-cmp-yes"><Check size={18} aria-hidden="true" /><span className="p-sr">مشمول</span></span>;
-  if (v === false) return <span className="p-cmp-no"><Minus size={18} aria-hidden="true" /><span className="p-sr">غير مشمول</span></span>;
-  return <span className="v1-num">{v}</span>;
+  if (v === true) return <span className="pv-yes"><Check size={18} strokeWidth={2.2} aria-hidden="true" /><span className="il-sr">مشمول</span></span>;
+  if (v === false) return <span className="pv-no"><Minus size={18} aria-hidden="true" /><span className="il-sr">غير مشمول</span></span>;
+  return <span>{v}</span>;
+}
+
+/* ─── The two plans, side by side: the only place packages appear on this page ─── */
+function PlanCompare() {
+  const rows = [...SPEC_ROWS.slice(0, 2), ...EXTRA_ROWS.slice(0, 2), ...SPEC_ROWS.slice(2), ...(IELTS_ON_BOTH ? EXTRA_ROWS.slice(2) : [])];
+  return (
+    <div className="pv-cmp-wrap">
+      <table className="pv-cmp">
+        <caption className="il-sr">مقارنة بين {INT_PKG.name} و{FARDI_PKG.name}</caption>
+        <thead>
+          <tr>
+            <td className="pv-cmp-corner" />
+            {PLANS.map((p) => (
+              <th key={p.key} scope="col" className={`pv-plan${p.navy ? " is-navy" : ""}`}>
+                <span className="pv-plan-badge">{p.badge}</span>
+                <span className="pv-plan-name">{p.pkg.name}</span>
+                <span className="pv-plan-desc">{p.card.desc}</span>
+                <span className="pv-plan-price">
+                  <span className="il-sr">{PRICE_ROW.label}: </span>
+                  <b>{p.pkg.price.toLocaleString("en-US")}</b>{"\u00a0"}<span className="pv-plan-cur">ر.س</span>{" "}<span className="pv-plan-per">/{"\u00a0"}شهرياً</span>
+                </span>
+                <BuyButton slug={p.card.slug} src="private_compare" />
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          <tr className="pv-cmp-who">
+            <th scope="row">{PK.who}</th>
+            {PLANS.map((p) => (
+              <td key={p.key} className={p.navy ? "is-navy" : undefined} data-plan={p.badge}>
+                <ul>{p.card.who.map((w) => <li key={w}>{w}</li>)}</ul>
+              </td>
+            ))}
+          </tr>
+          {rows.map((r) => (
+            <tr key={r.label}>
+              <th scope="row">{r.label}</th>
+              {PLANS.map((p) => (
+                <td key={p.key} className={p.navy ? "is-navy" : undefined} data-plan={p.badge}>
+                  <Cell v={r.both !== undefined ? r.both : r[p.key]} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td className="pv-cmp-corner" />
+            {PLANS.map((p) => (
+              <td key={p.key} className={p.navy ? "is-navy" : undefined}>
+                <a href={joinHref(p.pkg.id)} className="pv-plan-start">
+                  {p.navy ? JOIN_LABEL : JOIN_LABEL_INT}
+                </a>
+              </td>
+            ))}
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  );
+}
+
+/** The FAQ: native <details> (works with no JS), the shared light look; a #faq-… hash opens and shows its question. */
+function PrivateFaq() {
+  useEffect(() => {
+    const k = decodeURIComponent(window.location.hash.slice(1));
+    if (!k || !FAQ_PRIVATE.items.some((it) => it.anchor === k)) return;
+    const d = document.getElementById(k);
+    if (d && d.tagName === "DETAILS") {
+      d.open = true;
+      requestAnimationFrame(() => d.scrollIntoView({ block: "start" }));
+    }
+  }, []);
+  const onToggle = (e, anchor) => {
+    if (e.currentTarget.open && anchor) window.history.replaceState(null, "", `#${anchor}`);
+  };
+  return (
+    <section id="faq" className="il-section pv-sec" aria-labelledby="pv-faq-h">
+      <div className="il-wrap pv-faq-wrap">
+        <div className="pv-sec-head">
+          <p className="pv-eyebrow">{FAQ_PRIVATE.eyebrow}</p>
+          <h2 id="pv-faq-h" className="il-h2">{FAQ_PRIVATE.headline}</h2>
+        </div>
+        <div className="pv-faq">
+          {FAQ_PRIVATE.items.map((it) => (
+            <details key={it.q} className="pv-faq-item faq-item" id={it.anchor || undefined} onToggle={(e) => onToggle(e, it.anchor)}>
+              <summary>
+                <span className="pv-faq-q">{it.q}</span>
+                <span className="pv-faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div className="pv-faq-a">
+                <p>{it.a}</p>
+                {it.more ? <p><a href={it.more.href} className="il-link">{it.more.label}</a></p> : null}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default function PrivatePage() {
   const [formInView, setFormInView] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const formRef = useRef(null);
   const cookieOpen = useCookieBannerOpen();
-  const cta = useMemo(() => ({ label: JOIN_LABEL }), []);
-  const [intensive, vip] = PACKAGES;
 
   useEffect(() => {
     // Parity with /join: TikTok PageView for a paid landing.
     if (window.ttq) { try { window.ttq.page(); } catch (e) { /* pixel is best-effort */ } }
   }, []);
 
-  // Sticky bar: only past the hero (its own buttons are the CTA there), never while any of the form is on screen.
+  // Sticky bar: only past the hero (its own buttons are the CTA there), never while the start card is on screen.
   useEffect(() => {
     const el = formRef.current;
     if (!el || !("IntersectionObserver" in window)) return undefined;
-    const io = new IntersectionObserver(([entry]) => {
-      setFormInView(entry.isIntersecting);
-    });
+    const io = new IntersectionObserver(([entry]) => setFormInView(entry.isIntersecting));
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  const [pastHero, setPastHero] = useState(false);
   useEffect(() => {
     const on = () => setPastHero(window.scrollY > window.innerHeight * 0.8);
     on();
@@ -202,8 +434,7 @@ export default function PrivatePage() {
     return () => window.removeEventListener("scroll", on);
   }, []);
 
-  // Buttons owned by the shared homepage sections (header, trial band, final
-  // CTA) still carry `[data-open-form]`; here they all go to the application.
+  // Any `[data-open-form]` trigger (shared pieces) still goes straight to checkout, as before.
   useEffect(() => {
     const onClick = (e) => {
       const trigger = e.target.closest?.("[data-open-form]");
@@ -219,312 +450,242 @@ export default function PrivatePage() {
   const stickyOn = pastHero && !formInView && !cookieOpen;
 
   return (
-    <MotionConfig reducedMotion="user">
-      <CtaContext.Provider value={cta}>
-       <StoriesProvider stories={PRIVATE_STORIES}>
-        <div className="v1-scope v5-scope join-page private-page" dir="rtl" lang="ar">
-          <Seo path="/private" />
-          <Helmet>
-            <script type="application/ld+json">{JSON.stringify(SERVICE_LD)}</script>
-            <script type="application/ld+json">{JSON.stringify(FAQ_LD)}</script>
-            <script type="application/ld+json">{JSON.stringify(CRUMB_LD)}</script>
-          </Helmet>
-          <style dangerouslySetInnerHTML={{ __html: joinCss }} />
-          <style dangerouslySetInnerHTML={{ __html: privateCss }} />
-          {PRIVATE_STORIES.length ? <style dangerouslySetInnerHTML={{ __html: storiesCss }} /> : null}
-          <DawnArc />
-          <div style={{ position: "relative", zIndex: 1 }}>
-            <V1Header />
-            <main>
-              {/* ── Hero ── */}
-              <section id="top" className="p-hero">
-                <div className="v1-container p-hero-grid">
-                  <div className="p-hero-copy">
-                    <div className="p-hero-rise">
-                      <span className="p-badge">{HERO.badge}</span>
-                      <h1 className="p-h1">{HERO.h1}</h1>
-                      <p className="p-h1-line">{HERO.line}</p>
-                      <p className="p-sub">{HERO.sub}</p>
-                      <div className="p-hero-ctas">
-                        <a href={joinHref()} className="v1-cta v1-cta-primary">
-                          {JOIN_LABEL} <span aria-hidden>←</span>
-                        </a>
-                        <a href={joinHref("fardi_intensive")} className="v1-cta v1-cta-ghost p-ghost-gold">
-                          {JOIN_LABEL_INT} <span aria-hidden>←</span>
-                        </a>
-                      </div>
-                      <p className="p-hero-links">
-                        <a href="/meeting?src=private" className="p-textlink">{MEETING_LINE}</a>
-                        {" "}
-                        <a href="#compare" className="p-textlink">{HERO.secondary}</a>
-                      </p>
-                    </div>
-                  </div>
-                  <TeamOrbit />
-                </div>
-                {/* Answer-first facts (phase 3 B): the first text block after the hero. Kept out of the copy column
-                    so the font swap re-wrapping this long paragraph cannot shift the first screen (CLS). */}
-                <div className="v1-container">
-                  <p className="p-hero-answer">
-                    <AnswerText text={ANSWER.text} /> {ANSWER.waitlist}{" "}
-                    <span style={{ whiteSpace: "nowrap" }}>آخر تحديث: <time dateTime={ANSWER.updated.iso}>{ANSWER.updated.ar}</time>.</span>
-                  </p>
-                  <section className="p-quick" aria-labelledby="p-quick-h">
-                    <h2 id="p-quick-h" className="p-quick-h">{QUICK.h2}</h2>
-                    <dl className="p-quick-list">
-                      {QUICK.items.map((it) => (
-                        <div key={it.q} className="p-quick-row">
-                          <dt>{it.q}</dt>
-                          <dd>{it.a}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </section>
-                </div>
-              </section>
+    <StoriesProvider stories={PRIVATE_STORIES}>
+      <LightPage path="/private" chunk="PrivatePage" className="pv">
+        <Seo path="/private" />
+        <Helmet>
+          <script type="application/ld+json">{JSON.stringify(SERVICE_LD)}</script>
+          <script type="application/ld+json">{JSON.stringify(FAQ_LD)}</script>
+          <script type="application/ld+json">{JSON.stringify(CRUMB_LD)}</script>
+        </Helmet>
 
-              {/* ── 01 Team ── */}
-              <Chapter num={1} label={TEAM.label} />
-              <section className="v1-section p-sec" aria-labelledby="p-team-h">
-                <div className="v1-container">
-                  <Reveal>
-                    <h2 id="p-team-h" className="v1-headline">{TEAM.h2}</h2>
-                    <p className="v1-intro">{TEAM.intro}</p>
-                  </Reveal>
-                  <motion.ul
-                    className="p-team"
-                    variants={staggerParent}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true, margin: "-8% 0px" }}
-                  >
-                    {TEAM.items.map((t) => {
-                      const Icon = TEAM_ICONS[t.icon];
-                      return (
-                        <motion.li key={t.title} variants={staggerItem} className="v1-card p-team-card">
-                          <div className="p-team-top">
-                            <span className={`p-team-icon is-${t.icon}`}><Icon size={22} strokeWidth={1.7} aria-hidden="true" /></span>
-                            {t.tag ? <span className="p-tag">{t.tag}</span> : null}
-                          </div>
-                          <h3 className="p-team-t">{t.title}</h3>
-                          <p className="p-team-b">{t.body}</p>
-                          {t.note ? <p className="p-team-note">{t.note}</p> : null}
-                        </motion.li>
-                      );
-                    })}
-                  </motion.ul>
-                </div>
-              </section>
-
-              {/* ── 02 Curriculum ── */}
-              <Chapter num={2} label={CURRICULUM.label} />
-              <section className="v1-section p-sec" aria-labelledby="p-cur-h">
-                <div className="v1-container">
-                  <Reveal>
-                    <h2 id="p-cur-h" className="v1-headline">{CURRICULUM.h2}</h2>
-                    <p className="v1-intro">{CURRICULUM.intro}</p>
-                  </Reveal>
-                  <motion.ol
-                    className="j-steps p-steps"
-                    variants={staggerParent}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true, margin: "-8% 0px" }}
-                  >
-                    {CURRICULUM.steps.map((s, i) => (
-                      <motion.li key={s.title} variants={staggerItem} className="v1-card j-step">
-                        <span className="j-step-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                        <h3 className="j-step-t">{s.title}</h3>
-                        <p className="j-step-b">{s.body}</p>
-                      </motion.li>
-                    ))}
-                  </motion.ol>
-                </div>
-              </section>
-              {/* A 1:1 student, in her own words, right after the curriculum promise. */}
-              {PRIVATE_STORIES.length ? (
-                <section className="p-stories st-scope" aria-labelledby="p-stories-h">
-                  <div className="st-head">
-                    <span className="p-stories-eyebrow">من طلاب التدريب الفردي</span>
-                    <h2 id="p-stories-h" className="p-stories-title">منهج على مقاس مجالك، بكلام من جرّبه</h2>
-                  </div>
-                  <StoriesFeature stories={PRIVATE_STORIES} allHref={null} />
-                  <p className="st-all"><a href="/stories">شوف كل قصص طلابنا <span aria-hidden="true">←</span></a></p>
-                </section>
-              ) : null}
-              <V1TrialBand />
-
-              {/* ── 03 Week ── */}
-              <Chapter num={3} label={WEEK.label} />
-              <section className="v1-section p-sec" aria-labelledby="p-week-h">
-                <div className="v1-container">
-                  <Reveal>
-                    <h2 id="p-week-h" className="v1-headline">{WEEK.h2}</h2>
-                    <p className="v1-intro">{WEEK.intro}</p>
-                  </Reveal>
-                  <Reveal delay={0.05}>
-                    <ol className="p-week" tabIndex={0} aria-label="أسبوع توضيحي في التدريب الفردي المكثّف">
-                      {WEEK.days.map((d) => {
-                        const c = WEEK.chips[d.kind];
-                        return (
-                          <li key={d.day} className={`p-day is-${d.kind}`}>
-                            <span className="p-day-name">{d.day}</span>
-                            <span className="p-day-chip">
-                              <b>{c.title}</b>
-                              <span>{c.who}</span>
-                            </span>
-                          </li>
-                        );
-                      })}
-                    </ol>
-                    <p className="p-week-line">{WEEK.line}</p>
-                    <p className="p-week-note">{WEEK.note}</p>
-                  </Reveal>
-                  <motion.dl
-                    className="p-stats"
-                    variants={staggerParent}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true, margin: "-8% 0px" }}
-                  >
-                    {WEEK.stats.map((s) => (
-                      <motion.div key={s.label} variants={staggerItem} className="p-stat">
-                        <dt className="p-stat-v v1-num">{s.value}</dt>
-                        <dd className="p-stat-l">{s.label}</dd>
-                      </motion.div>
-                    ))}
-                  </motion.dl>
-                </div>
-              </section>
-
-              {/* ── 04 Compare ── */}
-              <Chapter num={4} label={COMPARE.label} />
-              <section className="v1-section p-sec" id="compare" aria-labelledby="p-cmp-h">
-                <div className="v1-container">
-                  <Reveal>
-                    <h2 id="p-cmp-h" className="v1-headline">{COMPARE.h2}</h2>
-                    <p className="v1-intro">{COMPARE.intro}</p>
-                  </Reveal>
-                  {/* the price ladder starts with the two top tiers, then المكثّف and فردي below */}
-                  {SHOW_TOP_TIERS && (
-                    <div style={{ marginTop: "clamp(32px, 4vw, 48px)" }}>
-                      <TopTiers src="private_top" />
-                    </div>
-                  )}
-                  <Reveal delay={0.05}>
-                    <table className="p-cmp">
-                      <caption className="p-sr">مقارنة بين {intensive.name} و{vip.name}</caption>
-                      <thead>
-                        <tr>
-                          <td className="p-cmp-corner" />
-                          <th scope="col" className="is-int">
-                            <span className="p-cmp-badge">مكثّف</span>
-                            {intensive.name}
-                            <RecommendBadge style={{ display: "table", margin: "8px auto 0" }} />
-                          </th>
-                          <th scope="col" className="is-vip">
-                            <span className="p-cmp-badge">مرن</span>
-                            {vip.name}
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {COMPARE.rows.map((r) => (
-                          <tr key={r.label} className={r.strong ? "is-strong" : undefined}>
-                            <th scope="row">{r.label}</th>
-                            <td className="is-int"><Cell v={r.int} /></td>
-                            <td className="is-vip"><Cell v={r.vip} /></td>
-                          </tr>
-                        ))}
-                      </tbody>
-                      <tfoot>
-                        <tr>
-                          <td className="p-cmp-corner" />
-                          <td className="is-int">
-                            <BuyButton slug="intensive" src="private_compare" />
-                            <a href={joinHref("fardi_intensive")} className="v1-cta v1-cta-gold p-cmp-cta">
-                              {JOIN_LABEL_INT}
-                            </a>
-                          </td>
-                          <td className="is-vip">
-                            <BuyButton slug="private" src="private_compare" />
-                            <a href={joinHref(vip.id)} className="v1-cta v1-cta-ghost p-ghost-gold p-cmp-cta">
-                              {JOIN_LABEL}
-                            </a>
-                          </td>
-                        </tr>
-                      </tfoot>
-                    </table>
-                    <p className="p-cmp-note">{vip.name}: {COMPARE.vipNote}</p>
-                    <StudentLine />
-                  </Reveal>
-                </div>
-              </section>
-
-              <V1WhoFor
-                data={FIT}
-                after={
-                  <Reveal>
-                    <p className="p-fit-alt">
-                      تدور على مجموعة صغيرة بسعر أقل؟{" "}
-                      <a href={FIT.groupLink.href} className="p-textlink">{FIT.groupLink.label} ←</a>
-                    </p>
-                  </Reveal>
-                }
-              />
-
-              {/* ── Start: direct checkout ── */}
-              <section className="v1-section p-sec p-form-sec" aria-label={JOIN_LABEL}>
-                <div className="v1-container">
-                  <div className="v1-card j-card p-form-card" id="private-form" ref={formRef} style={{ textAlign: "center" }}>
-                    <p className="p-sub" style={{ margin: "0 auto 20px" }}>
-                      التدريب الفردي تشترك فيه مباشرة، وبعدها تكمّل بياناتك وهدفك ونرتّب معك أول حصة. وإذا تفضّل تبدأ بلقاء مبدئي مع د. علي، رسومه 53 ريال وتُخصم من أول شهر.
-                    </p>
-                    <div className="p-hero-ctas" style={{ justifyContent: "center", marginTop: 0 }}>
-                      <a href={joinHref()} className="v1-cta v1-cta-primary">
-                        {JOIN_LABEL} <span aria-hidden>←</span>
-                      </a>
-                      <a href={joinHref("fardi_intensive")} className="v1-cta v1-cta-ghost p-ghost-gold">
-                        {JOIN_LABEL_INT} <span aria-hidden>←</span>
-                      </a>
-                    </div>
-                    <p className="p-hero-links" style={{ textAlign: "center" }}>
-                      <a href="/meeting?src=private" className="p-textlink">{MEETING_LINE}</a>
-                    </p>
-                  </div>
-                </div>
-              </section>
-
-              <V1FAQ data={FAQ_PRIVATE} closed />
-              <V1FinalCTA data={FINAL} />
-            </main>
-            <V1Footer siteLinks />
+        {/* ── Hero ── */}
+        <section id="top" className="pv-hero" aria-labelledby="pv-h1">
+          <div className="il-wrap pv-hero-grid">
+            <div className="pv-hero-copy">
+              <p className="pv-badge">{HERO.badge}</p>
+              <h1 id="pv-h1" className="il-h1 pv-h1">{HERO.h1}</h1>
+              <p className="pv-line">{HERO.line}</p>
+              <p className="il-lead pv-sub">{HERO.sub}</p>
+              <div className="pv-ctas">
+                <a href={joinHref()} className="il-btn il-btn--primary">{JOIN_LABEL} <span aria-hidden="true">←</span></a>
+                <a href={joinHref("fardi_intensive")} className="il-btn pv-btn-navy">{JOIN_LABEL_INT} <span aria-hidden="true">←</span></a>
+              </div>
+              <p className="pv-hero-links">
+                <a href="/meeting?src=private" className="pv-tlink">{MEETING_LINE}</a>
+                {" "}
+                <a href="#compare" className="pv-tlink pv-tlink--strong">{HERO.secondary}</a>
+              </p>
+            </div>
+            <TeamFigure />
           </div>
-          <SpotlightController />
+        </section>
 
-          <AnimatePresence>
-            {stickyOn && (
-              <motion.div
-                className="v1-ctabar"
-                initial={{ y: 80 }}
-                animate={{ y: 0 }}
-                exit={{ y: 90 }}
-                transition={{ type: "spring", stiffness: 300, damping: 32 }}
-              >
-                <BrandMark size={26} />
-                <div className="j-sticky-copy">
-                  <div className="j-sticky-title">{STICKY.title}</div>
-                  <div className="j-sticky-sub">{STICKY.sub}</div>
+        {/* ── Answer-first facts + «باختصار» ── */}
+        <section className="pv-brief" aria-labelledby="pv-quick-h">
+          <div className="il-wrap">
+            <p className="pv-answer">
+              <AnswerText text={ANSWER.text} /> {ANSWER.waitlist}{" "}
+              <span className="il-nw pv-updated">آخر تحديث: <time dateTime={ANSWER.updated.iso}>{ANSWER.updated.ar}</time>.</span>
+            </p>
+            <div className="pv-quick">
+              <h2 id="pv-quick-h" className="pv-quick-h">{QUICK.h2}</h2>
+              <dl className="pv-quick-list">
+                {QUICK.items.map((it) => (
+                  <div key={it.q} className="pv-quick-row">
+                    <dt>{it.q}</dt>
+                    <dd>{it.a}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        {/* ── 01 Team ── */}
+        <section className="il-section pv-sec" aria-labelledby="pv-team-h">
+          <div className="il-wrap">
+            <Chapter num={1} label={TEAM.label} />
+            <div className="pv-sec-head">
+              <h2 id="pv-team-h" className="il-h2">{TEAM.h2}</h2>
+              <p className="il-lead">{TEAM.intro}</p>
+            </div>
+            <ul className="pv-team">
+              {TEAM.items.map((t) => {
+                const Icon = TEAM_ICONS[t.icon];
+                return (
+                  <li key={t.title} className="pv-team-card pv-rv">
+                    <div className="pv-team-top">
+                      <span className="pv-team-icon"><Icon size={22} strokeWidth={1.6} aria-hidden="true" /></span>
+                      {t.tag ? <span className="pv-tag">{t.tag}</span> : null}
+                    </div>
+                    <h3 className="pv-team-t">{t.title}</h3>
+                    <p className="pv-team-b">{t.body}</p>
+                    {t.note ? <p className="pv-team-note">{t.note}</p> : null}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+
+        {/* ── 02 Curriculum ── */}
+        <section className="il-section pv-sec pv-sec--top0" aria-labelledby="pv-cur-h">
+          <div className="il-wrap">
+            <Chapter num={2} label={CURRICULUM.label} />
+            <div className="pv-sec-head">
+              <h2 id="pv-cur-h" className="il-h2">{CURRICULUM.h2}</h2>
+              <p className="il-lead">{CURRICULUM.intro}</p>
+            </div>
+            <ol className="pv-steps">
+              {CURRICULUM.steps.map((s, i) => (
+                <li key={s.title} className="pv-step pv-rv">
+                  <span className="pv-step-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="pv-step-t">{s.title}</h3>
+                  <p className="pv-step-b">{s.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* A 1:1 student, in her own words, right after the curriculum promise. */}
+        {PRIVATE_STORIES.length ? (
+          <section className="il-section pv-sec pv-stories st-scope" aria-labelledby="pv-stories-h">
+            <div className="st-head">
+              <p className="pv-eyebrow">من طلاب التدريب الفردي</p>
+              <h2 id="pv-stories-h" className="il-h2">منهج على مقاس مجالك، بكلام من جرّبه</h2>
+            </div>
+            <StoriesFeature stories={PRIVATE_STORIES} allHref={null} />
+            <p className="st-all"><a href="/stories">شوف كل قصص طلابنا <span aria-hidden="true">←</span></a></p>
+          </section>
+        ) : null}
+
+        <FieldSpecimen />
+
+        {/* ── 03 Week ── */}
+        <section className="il-section pv-sec" aria-labelledby="pv-week-h">
+          <div className="il-wrap">
+            <Chapter num={3} label={WEEK.label} />
+            <div className="pv-sec-head">
+              <h2 id="pv-week-h" className="il-h2">{WEEK.h2}</h2>
+              <p className="il-lead">{WEEK.intro}</p>
+            </div>
+            <ol className="pv-week" aria-label="أسبوع توضيحي في التدريب الفردي المكثّف">
+              {WEEK.days.map((d) => {
+                const c = WEEK.chips[d.kind];
+                return (
+                  <li key={d.day} className={`pv-day is-${d.kind}`}>
+                    <span className="pv-day-name">{d.day}</span>
+                    <span className="pv-day-chip">
+                      <b>{c.title}</b>
+                      <span>{c.who}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+            <p className="pv-week-line">{WEEK.line}</p>
+            <p className="pv-week-note">{WEEK.note}</p>
+            <dl className="pv-stats">
+              {WEEK.stats.map((s) => (
+                <div key={s.label} className="pv-stat">
+                  <dt className="pv-stat-v">{s.value}</dt>
+                  <dd className="pv-stat-l">{s.label}</dd>
                 </div>
-                <a href={joinHref()} className="v1-cta v1-cta-primary j-sticky-btn">
-                  {JOIN_LABEL}
-                </a>
-              </motion.div>
-            )}
-          </AnimatePresence>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* ── 04 Compare: the two plans ── */}
+        <section className="il-section pv-sec pv-compare" id="compare" aria-labelledby="pv-cmp-h">
+          <div className="il-wrap">
+            <Chapter num={4} label={COMPARE.label} />
+            <div className="pv-sec-head">
+              <h2 id="pv-cmp-h" className="il-h2">{COMPARE.h2}</h2>
+              <p className="il-lead">{COMPARE.intro}</p>
+            </div>
+            <PlanCompare />
+            <p className="pv-cmp-note">{FARDI_PKG.name}: {COMPARE.vipNote}</p>
+            <StudentLine className="pv-student" />
+          </div>
+        </section>
+
+        {/* ── Who it is for ── */}
+        <section id="whofor" className="il-section pv-sec pv-sec--top0" aria-labelledby="pv-fit-h">
+          <div className="il-wrap">
+            <div className="pv-sec-head">
+              <p className="pv-eyebrow">{FIT.eyebrow}</p>
+              <h2 id="pv-fit-h" className="il-h2">{FIT.headline}</h2>
+              <p className="il-lead">{FIT.intro}</p>
+            </div>
+            <div className="pv-fit">
+              <div className="pv-fit-col is-yes pv-rv">
+                <h3 className="pv-fit-h">{FIT.forYou.title}</h3>
+                <ul>
+                  {FIT.forYou.items.map((x) => (
+                    <li key={x}><span className="pv-fit-ic" aria-hidden="true"><Check size={16} strokeWidth={2.4} /></span>{x}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="pv-fit-col is-no pv-rv">
+                <h3 className="pv-fit-h">{FIT.notForYou.title}</h3>
+                <ul>
+                  {FIT.notForYou.items.map((x) => (
+                    <li key={x}><span className="pv-fit-ic" aria-hidden="true"><Minus size={16} strokeWidth={2.4} /></span>{x}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <p className="pv-fit-alt">
+              تدور على مجموعة صغيرة بسعر أقل؟{" "}
+              <a href={FIT.groupLink.href} className="pv-tlink pv-tlink--strong">{FIT.groupLink.label} ←</a>
+            </p>
+          </div>
+        </section>
+
+        {/* ── Start: direct checkout ── */}
+        <section className="il-section pv-sec pv-sec--top0" aria-label={JOIN_LABEL}>
+          <div className="il-wrap">
+            <div className="pv-start" id="private-form" ref={formRef}>
+              <p className="pv-start-t">
+                التدريب الفردي تشترك فيه مباشرة، وبعدها تكمّل بياناتك وهدفك ونرتّب معك أول حصة. وإذا تفضّل تبدأ بلقاء مبدئي مع د. علي، رسومه 53 ريال وتُخصم من أول شهر.
+              </p>
+              <div className="pv-ctas pv-ctas--center">
+                <a href={joinHref()} className="il-btn il-btn--primary">{JOIN_LABEL} <span aria-hidden="true">←</span></a>
+                <a href={joinHref("fardi_intensive")} className="il-btn pv-btn-navy">{JOIN_LABEL_INT} <span aria-hidden="true">←</span></a>
+              </div>
+              <p className="pv-hero-links pv-hero-links--center">
+                <a href="/meeting?src=private" className="pv-tlink">{MEETING_LINE}</a>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <PrivateFaq />
+
+        {/* ── Closing ── */}
+        <section id="final-cta" className="il-section pv-sec pv-sec--top0" aria-labelledby="pv-final-h">
+          <div className="il-wrap">
+            <div className="pv-final">
+              <span className="pv-final-mark" aria-hidden="true">طلاقة</span>
+              <p className="pv-eyebrow">{FINAL.eyebrow}</p>
+              <h2 id="pv-final-h" className="il-h2">{FINAL.headline}</h2>
+              <p className="pv-final-sub">{FINAL.sub}</p>
+              <a href={joinHref()} className="il-btn il-btn--primary pv-final-btn">{JOIN_LABEL}<span aria-hidden="true">←</span></a>
+            </div>
+          </div>
+        </section>
+
+        <div className={`pv-sticky${stickyOn ? " is-on" : ""}`} aria-hidden={stickyOn ? undefined : "true"}>
+          <div className="pv-sticky-copy">
+            <b>{STICKY.title}</b>
+            <span>{STICKY.sub}</span>
+          </div>
+          <a href={joinHref()} className="il-btn il-btn--primary il-btn--sm" tabIndex={stickyOn ? undefined : -1}>{JOIN_LABEL}</a>
         </div>
-       </StoriesProvider>
-      </CtaContext.Provider>
-    </MotionConfig>
+      </LightPage>
+    </StoriesProvider>
   );
 }

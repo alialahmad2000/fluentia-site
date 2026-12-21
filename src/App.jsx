@@ -1373,7 +1373,7 @@ function AppRoutes(){
       {/* v1.4 P8 — a personal invite link (fluentia.academy/i/<code>). With the iPhone app installed iOS opens
           the app (public/.well-known/apple-app-site-association); everyone else lands here. noindex. */}
       <Route path="/i/:code" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#0b1024'}} />}><InvitePage /></Suspense>} />
-      <Route path="/private" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#060e1c'}} />}><PrivatePage /></Suspense>} />
+      <Route path="/private" element={<Suspense fallback={LightFallback}><PrivatePage /></Suspense>} />
       {/* 2026-12-10 top tiers: «الطلاقة الكاملة» + «برنامج النخبة» (prerendered, indexable, never advertised). */}
       <Route path="/elite" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#0d1f1a'}} />}><ElitePage /></Suspense>} />
       {/* «قصص طلابنا» — every story (src/data/stories.js); ?s=<id> opens the viewer. */}

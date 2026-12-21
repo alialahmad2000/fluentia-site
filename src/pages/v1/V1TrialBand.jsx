@@ -6,6 +6,7 @@ import { getAttribution } from "../../lib/attribution";
 import { track } from "../../lib/track";
 import { useTrialHref } from "../../lib/trialLink";
 import { useCta } from "./ctaContext";
+import { SPECIMENS } from "./trialSpecimens";
 
 /**
  * V1TrialBand — the invitation to «درسك الأول» (app.fluentia.academy/try).
@@ -73,101 +74,6 @@ function funnel(event, slug) {
   } catch { /* measurement must never break the band */ }
 }
 
-/* Verbatim from the seeded lessons in `trial_lesson_cache`. `**term**` marks a
-   word that is genuinely taught in that lesson's glossary — the highlight is a
-   claim, so it has to be true. */
-const SPECIMENS = [
-  {
-    slug: "nurse",
-    q: "Why was Mr. Al-Otaibi admitted?",
-    qAr: "ليش أُدخِل المريض المستشفى؟",
-    label: "تمريض",
-    hue: 188,
-    unitAr: "تسليم المناوبة",
-    unitEn: "The Handover",
-    line: "Overnight his oxygen **saturation** dropped to 89 percent, so we increased the flow to 4 litres. Please monitor his **output** closely and **escalate** if there is no improvement by midday.",
-    terms: [
-      ["saturation", "تشبّع الأكسجين"],
-      ["escalate", "رفع الحالة لمستوى أعلى"],
-      ["the round", "جولة الطبيب"],
-    ],
-  },
-  {
-    slug: "accountant",
-    q: "What is the size of the variance?",
-    qAr: "كم مقدار الفرق؟",
-    label: "محاسبة",
-    hue: 42,
-    unitAr: "إقفال آخر الشهر",
-    unitEn: "Month-End Close",
-    line: "The bank **reconciliation** still shows a **variance** of 12,400 SAR. I think it is a timing difference — two cheques cleared after the **cut-off date**.",
-    terms: [
-      ["reconciliation", "التسوية / المطابقة"],
-      ["variance", "فرق — لا «تنوّع»"],
-      ["accruals", "المستحقّات"],
-    ],
-  },
-  {
-    slug: "engineer",
-    q: "What is the cause of the delay?",
-    qAr: "وش سبب التأخير؟",
-    label: "هندسة",
-    hue: 28,
-    unitAr: "تقرير الموقع",
-    unitEn: "The Site Report",
-    line: "We are two weeks **behind schedule** on the steel package. I have raised an **RFI** on the connection detail at grid line C, and we cannot proceed until the consultant responds.",
-    terms: [
-      ["behind schedule", "متأخّر عن الجدول"],
-      ["RFI", "طلب توضيح رسمي"],
-      ["signed off", "اعتُمد رسمياً"],
-    ],
-  },
-  {
-    slug: "it",
-    q: "What has been ruled out?",
-    qAr: "وش الاحتمال اللي استُبعد؟",
-    label: "تقنية معلومات",
-    hue: 210,
-    unitAr: "بلاغ العطل",
-    unitEn: "The Incident Ticket",
-    line: "Initial investigation points to the authentication service, which is timing out **intermittently**. We have **ruled out** the network, as other applications are responding normally.",
-    terms: [
-      ["intermittently", "بشكل متقطّع"],
-      ["ruled out", "استُبعد هذا الاحتمال"],
-      ["workaround", "حلّ مؤقّت لا إصلاح"],
-    ],
-  },
-  {
-    slug: "marketing",
-    q: "What did the campaign do well?",
-    qAr: "وش الشي اللي نجحت فيه الحملة؟",
-    label: "تسويق",
-    hue: 280,
-    unitAr: "مراجعة الحملة",
-    unitEn: "The Campaign Review",
-    line: "The creative with the customer testimonial **outperformed** the product-only creative by a wide margin — **click-through rate** was almost double.",
-    terms: [
-      ["conversions", "التحويلات"],
-      ["cost per acquisition", "تكلفة الاكتساب"],
-      ["outperformed", "تفوّقت بوضوح"],
-    ],
-  },
-  {
-    slug: "teacher",
-    q: "What has improved?",
-    qAr: "وش الشي اللي تحسّن؟",
-    label: "تعليم",
-    hue: 150,
-    unitAr: "اجتماع أولياء الأمور",
-    unitEn: "The Parent Meeting",
-    line: "Her reading has improved a lot — she has moved up two reading levels since September. Her writing is still **behind**: she **struggles with** full sentences.",
-    terms: [
-      ["behind", "متأخّرة عن المستوى"],
-      ["struggles with", "تتعثّر في"],
-      ["term", "الفصل الدراسي"],
-    ],
-  },
-];
 
 /** `**word**` → a marked span, rendered as the product's taught-term treatment
  *  rather than a generic highlighter. */
