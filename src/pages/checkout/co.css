@@ -279,4 +279,4 @@ html:has(.ja.co) .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
 /* inner-light P11: with live prices the long one-time unit on /checkout/full-fluency squeezed the bar label onto two
    lines at 390. The label keeps its line; the total takes the rest and wraps only when it must. */
 .co-bar-l { flex: none; white-space: nowrap; }
-.co-bar-t { min-width: 0; white-space: normal; text-align: end; }
+.co-bar-t { min-width: 0; padding-block: 8px; line-height: 1.5; white-space: normal; text-wrap: balance; text-align: end; }
