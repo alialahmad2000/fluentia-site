@@ -1,0 +1,81 @@
+# Round 2 · Session B (sales pages): HANDOFF
+
+**Spec (source of truth, read in full first):** `docs/review-round2/B-SPEC.md` (copy of `~/Downloads/fluentia-r2-B-sales-pages.md`).
+Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order. Each phase updates this file.
+Where this file and the spec differ, this file wins (it carries Ali's standing rules).
+
+## Where to work
+- **Site:** worktree `~/projects/fluentia-site-B`, branch `round2-B` (cut from origin/main b5172cb). `node_modules` is a private clone. Never work in `~/projects/fluentia-site`.
+- **LMS (P5 only):** make your own worktree `~/worktrees/r2-b-lms`, branch `feat/r2-b-general-application`, from origin/main. Never work in `~/projects/fluentia-lms`.
+- **Sessions C (content tools) and D (LMS, level names) may push to the same mains at any time.** Edit only the files your notes need. Fetch and rebase before every push; on a conflict keep BOTH sides' intent. Don't touch their worktrees.
+- Session A shipped. Its shared components (`src/inner-light/*`, `PackageCards`, seat line, nav kit) are used as they are. A new shared component goes in a new file. If a shared file has a real bug that blocks you, make the smallest fix and record it here.
+
+## Read before touching code
+`CLAUDE.md`, `README.md` (routing: a new route fails the build until classified in `scripts/cloudflare-routing.mjs`), `docs/review-round2/SYSTEM.md` (components, how to use them), `docs/review-round2/A-REPORT.md` §8, `docs/seo/FACTS.md` (§000 first: a fact that is not there, or already published on the site, is not publishable). The log below, for what earlier phases built.
+
+## Rules for every phase
+- **Never run `vite build` / `npm run build` locally.** The Vite DEV server and single node scripts (`node scripts/build-guide.mjs` etc., if they work without a build) are fine.
+- **Prove on a Cloudflare branch preview, then ship to main:** commit → `git push origin round2-B` → wait for the preview with YOUR sha (`npx wrangler pages deployment list --project-name fluentia-site`; alias `https://round2-b.fluentia-site.pages.dev`; this Mac reaches pages.dev only through `tools/inner-light/pages-dev-route.mjs`) → screenshots + parity → `git fetch origin && git rebase origin/main` → `git push origin HEAD:main` (fast-forward, NEVER force; the branch itself may need `--force-with-lease` after a rebase) → confirm production serves the new CONTENT and `#root` renders (HTTP 200 proves nothing).
+- **Stage precise paths. Never `git add -A` / `.` / `-u`** (overrides the spec). Commit message `Round 2 B: <what> (<IDs>)`, ending with any attribution line your own instructions give.
+- **Don't delete content.** Titles, meta, canonicals, JSON-LD, H1/H2/H3 text, FAQ wording, body text, internal links, `?src=`, checkout URLs, pixels, sitemap, `llms.txt` stay. Reorder, split, reformat, add. "Cut visible text" means move it lower on the page, never remove it. `#sN` anchors follow H2 order: search for links to `#sN` before moving sections.
+- **Parity:** take a snapshot of production for the URLs you will touch BEFORE your first ship, compare after (`tools/inner-light/parity.mjs`). Added is fine, removed is a failure. List intended differences in the log.
+- **Design:** the bar is "looks as designed as the homepage". Flat solid colours only: no gradients, glows, blurs, blobs, shadows as decoration, coloured side stripes. No generic AI look (eyebrow over every heading, icon in a tinted square in a 3-card grid, decorative numbering where there is no sequence, pill badges everywhere). References: Stripe, Linear, Apple, Notion for teams, GOV.UK. Vary the layout from section to section on purpose. A mockup must show things the product really has.
+- **Copy:** natural Saudi Arabic, Western numerals, Gregorian dates. No accreditation, guarantees, free trial class, volume discounts, refund wording, start dates, payment fees, VAT, Telegram, WhatsApp links or number, «VIP», native-speaker claims; never 208/260/312. Always «د. علي», never «علي» alone. «مرشدين أكاديميين», never «مدربين», for practice sessions. Brand = طلاقة. No invented numbers, quotes, students or clients.
+- **Packages:** the shared `PackageCards`, once per page. Never hand-write a price, a card or a seat number. Private packages now say «ابدأ الحين» (b5172cb).
+- **RTL:** logical properties (inline-start is the RIGHT); isolate Latin runs. iPhone Safari first: 390px, 44px targets, safe areas, no regex lookbehind, `prefers-reduced-motion`. Everything readable with no JS. No horizontal scroll. Contrast ≥ 4.5:1.
+- **SEE your work:** screenshot 1440 and 390 (WebKit for the phone), open the PNGs, criticise honestly against the homepage, fix, at least 2 rounds. QA browsers must BLOCK analytics hosts. Never submit real leads, forms or payments: intercept the request and check its payload. Screenshots stay out of git, in `~/worktrees/_r2-b-shots/`.
+- **Speed:** split slow checks into independent parts and run them at the same time in one tool call (up to about 3 browsers at once, this Mac has little memory). Your own check scripts should finish in about a minute. Never skip a check to save time.
+- Kill your dev servers and browsers when done. Put complex shell into a script file. **Disk is very tight (about 5 GB free): check `df -h ~` first, keep screenshots small.** Don't delete things you didn't create.
+- Don't launch subagents. At the end update this file (phase DONE, what was done, files, commits, blockers, decisions, what later phases need) and push it with your work.
+
+## What we know
+- `/adults` and `/business` are markdown + static generator: `content/guide/adults.md` (`layout: landing`), `content/guide/business.md` + `scripts/guide/light-business.mjs`; template `scripts/guide/light-template.mjs`. `/executive`, `/private`, `/stories`, `/careers` are React (`src/pages/...`).
+- `/executive` form = `src/pages/sprint/ExecutiveForm.jsx` in `src/pages/executive/ExecutivePage.jsx`. The markup already has role=radio and aria-checked and `setKind`, so the bug may be the CSS selected state (`.sx-kind .is-on`), the parent state, or hydration. Find the real cause by clicking it on production first. It posts `action: executive_lead` with `kind` to the edge function `sprint-public`; read that function (LMS repo, read-only) to confirm `kind` is stored.
+- Stories: one list, `src/data/stories.js`, with ONE student (ملاك: private, marketing team lead, 58 s video, verbatim headline and excerpt). Read by the homepage, `/stories`, `/private`, the viewer (`src/components/stories/*`). Homepage quotes: `src/pages/preview-light/sections/testimonials.js`.
+- Careers: site `src/pages/careers/*` (AR `/careers`, EN `/en/careers`, `careersPreview.js` mocks the edge for `?preview=1` and must mirror its wording). Edge `hiring-interview` (LMS, 2,940 lines, contract `docs/hiring-bot/API.md`), tables `hr_applications` and others whose CHECK constraints allow only `sales` / `trainer`. Admin UI `src/features/hr/*`, shared by the old and the new admin.
+
+## Phases
+| # | Phase | Status |
+|---|---|---|
+| P1 | **N6** stories library (first, because N8 and N3 read from it) | TODO |
+| P2 | **N2** `/executive` form, then **N1** `/business` | TODO |
+| P3 | **N8** `/adults` full redesign | TODO |
+| P4 | **N3** `/private` polish | TODO |
+| P5 | **N16 backend + admin** (LMS: DB, edge function, both admins) | TODO |
+| P6 | **N16 site**: general application on `/careers` and `/en/careers` | TODO |
+| P7 | **QA on production + `B-REPORT.md`** | TODO |
+
+### P1 detail (N6)
+- One content file per story (e.g. `content/stories/<slug>.md` or `.json`). The existing consumers of `src/data/stories.js` must keep working from the same source: no second list.
+- A field that is empty in the file is not shown. Never write «غير محدد» and never invent a value. Seed only what the site already publishes about each student (for ملاك, her video words are already public; the captions in the video may be transcribed verbatim, nothing beyond them). A testimonial with no story behind it stays a quote and does not become a thin page.
+- With few stories the filters must not look broken or empty: decide what shows when there is one story, and test with temporary fake files locally (never committed) at 1, 3 and 12 stories.
+- `/stories/<slug>`: prerendered HTML, routing classified, Article + BreadcrumbList JSON-LD, canonical, OG, sitemap, CTA, `llms.txt` if stories are listed there. A build check that fails with a clear message on a missing required field or a surname-like / forbidden word is welcome.
+- `docs/stories/HOW-TO-ADD.md` in simple words, with a template file to copy, including the student's consent as a step.
+
+### P2 detail (N2, N1)
+- N2: prove the bug on production before fixing. Arrow keys must move the selection (radio pattern), `?kind=teams#contact` must preselect and land on the form, both with a fresh load and through the link on `/business`. Test in Chromium and WebKit.
+- N1: keep the HR report mockup. `/business` takes no `:::` blocks (`layout: business`). «ليش طلاقة لتدريب موظفيكم؟» uses the facts listed in the spec, each checked against FACTS.md; if FACTS.md contradicts one, FACTS wins and you record it.
+
+### P3 detail (N8)
+- Section order is fixed by the spec. H1 text stays. Build what the generator lacks as a dedicated layout for this page in a new file (like `light-business.mjs`), not as hacks in the shared template. One FAQ, whose text equals its schema.
+- It is the main entry from the homepage hero, so also check its load weight and layout shift.
+
+### P4 detail (N3)
+- Hero stays exactly as is. Quotes only from students already on the site. The week shown must match the real package numbers (FACTS.md / `packagesSection.js`).
+
+### P5 detail (N16 backend)
+- Follow the LMS `CLAUDE.md`. Role value `general` + a `field` (marketing_content, design, video, programming, sales, customer_service, operations, other + free text). Extend the CHECK constraints that need it, and map EVERY place that branches on role (`role === 'sales' ? … : …` treats anything else as a trainer, so a general applicant would silently be interviewed and graded as a trainer): prompts, criteria, voice tasks, knock-outs, CV rules, pledge, outcome, booking, email, digest, funnel, calibration, invites.
+- Questions, voice task and grading criteria tailored per field, in Arabic and English, same mechanism as today. Also "why you're exceptional", links, optional CV. For «أخرى» the questions adapt to the free text (treat it as untrusted input in prompts).
+- Existing sales and trainer behaviour must not change: prove it (same prompts and criteria before and after for both roles).
+- Nobody self-books Ali: follow what the current flow does after the verdict. Never promise a job, a salary or a reply date.
+- Admin: role tab / filter for general + a field filter + the field, links and "why" on the card, in both admins (shared `HrSection`). Check who can see hiring today and keep it that way.
+- Edge deploy: read the live `verify_jwt` first and keep it; download the live source and assert it equals origin/main before deploying; keep a copy for rollback. New `security definer` functions follow `~/.claude/CLAUDE.md`.
+- Test end to end with personas named «اختبار كلود —» and phones 5000009xx; afterwards soft-delete them and remove their uploads. No emails to test or fluentia.academy addresses. Update `docs/hiring-bot/API.md` with the exact contract for P6.
+
+### P6 detail (N16 site)
+- Third card on `/careers` and `/en/careers`, the 2 roles unchanged. Resume from localStorage, `?preview=1` mocks and tracking must also work for general. One real end-to-end run on production with a test persona, then clean it up.
+
+### P7 detail (QA)
+- Independent pass on PRODUCTION of every bullet in the spec, not from the logs below. Fix what fails. Parity for every touched URL. Then `docs/review-round2/B-REPORT.md` in English: table of N1, N2, N3, N8, N6, N16 with status and live link, bullets that are partial or blocked with the reason, not verified, needs Ali; short Arabic summary at the end.
+
+## Phase log
