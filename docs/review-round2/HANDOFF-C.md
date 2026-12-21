@@ -36,7 +36,7 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 | # | Phase | Status |
 |---|---|---|
 | P1 | **N9a:** baseline, then the email tool on the 16 template pages | DONE (2026-12-22) |
-| P2 | **N9b:** `/emails` index (hero, search + filters) and a full N9 check in both engines | TODO |
+| P2 | **N9b:** `/emails` index (hero, search + filters) and a full N9 check in both engines | DONE (2026-12-22) |
 | P3 | **N12a:** 11 pre-built branded PDFs, reliable download, print stylesheet | TODO |
 | P4 | **N12b-pages:** field pages: hero, sticky section bar, term search + category chips | TODO |
 | P5 | **N12b + N12c:** `/work-english` index: sectors, hero, order | TODO |
@@ -87,6 +87,8 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 | `email_template_switch` | situation switcher | slug, variant, page_path | new |
 | `email_fill_start` | first typed value per page view | slug, variant, page_path | new |
 | `email_data_clear` | «مسح بياناتي» | slug, variant, page_path | new |
+| `email_search` | first search on `/emails`, once per page view | page_path only | new |
+| `email_filter` | situation chip on `/emails` | group, page_path | new |
 
 No event carries a typed value (checked in both engines).
 
@@ -94,6 +96,7 @@ No event carries a typed value (checked in both engines).
 | URL | What | Why |
 |---|---|---|
 | 16 × `/emails/<slug>` | Added: hero links «انتقل للنماذج الجاهزة» / «العبارات المفيدة», `#tN` switcher links, short contents-list labels (طريقة الاستخدام · النماذج · العبارات · الأخطاء · ملاحظات العمل السعودي). Nothing removed; H1/H2/H3 and «التالي» wording unchanged | N9 hero, switcher, N15 nav |
+| `/emails` | Added: hero actions, facts strip, a decorative sample email (aria-hidden), situation chips (`#eg-*`, `#s1`), `#tN` deep links inside the cards. The two intro paragraphs after the lead now follow the grid. Gone: the «باختصار» label (the answer paragraph itself stays, now the hero intro) and the old empty-search sentence «لا يوجد نموذج بهذا الاسم. جرّب كلمة أخرى.» (replaced by a fuller empty state). H1/H2/H3, anchors, related pages and FAQ unchanged | N9 index, N13 hero |
 | `/elite` | parity `--expect-light` reports dark theme-color | expected: `/elite` stays dark, not touched |
 | `/llms.txt`, `/stories` | differ from baseline-c (`/stories/malak`) | Session B's stories library, shipped between baseline and P1 |
 
@@ -108,3 +111,13 @@ No event carries a typed value (checked in both engines).
 **Not verified:** real iPhone and keyboard, TikTok/Instagram in-app browser, a mail app actually opening from the mailto, events arriving in GA4/TikTok (hosts blocked in QA).
 **Blockers:** none.
 **For P2 / later:** `/emails` index was not touched. `emails.mjs` `emailScript` also holds the hub filter. QA against pages.dev in WebKit: route requests through node `fetch` after importing `tools/inner-light/pages-dev-route.mjs`. Local preview without a build: throwaway `dist/` with `dist/assets/inner-light-TEST.css` and a stub `sitemap.xml`, then `node scripts/build-guide.mjs`; delete after.
+
+### P2 (N9b) · DONE 2026-12-22
+**Live:** `/emails`: N13 hero (H1, date, intro, «انتقل للنماذج الجاهزة», count strip, a drawn sample email on wide screens), 16 cards grouped by situation, search tolerant of أ/ا, ة/ه, ى/ي, diacritics, «ايميل»/«نموذج» filler and a leading «ال», matching templates listed inside their card as `#tN` links, situation chips with counts, an empty state that offers a way out. Chip state is in the hash only (`#eg-<key>`, via replaceState); the query is never in the URL, stored or sent. Without JS: every card shows, chips are plain anchors, no search box.
+**Template pages, second look (fixes):** section headings and «التالي» now share the width of the tool and the phrase/mistake cards (they were narrower on desktop); the translation toggle had no visible control, it now says «إظهار» / «إخفاء»; in the mistake cards the correct sentence now reads stronger than the wrong one; a blank in the phone one-line preview no longer breaks across lines.
+**Commits (on main):** `9971fba` index, `9569aae` template fixes, `2407e71` related pages.
+**Files:** `scripts/guide/email-hub.mjs` (new), `scripts/build-guide.mjs` (hook for kind `emailhub`), `scripts/guide/emails.mjs` (old filter script removed), `scripts/guide/email-page.mjs`. `emailHubLight` in `light-slots.mjs` is no longer imported (left as it is: A's file).
+**Verified:** Chromium + WebKit, all 16 pages / 65 templates at 390: every switcher tab, all fields filled with `& # ? % < " ` and Arabic, copy and subject read back, «تم النسخ» / «تم نسخ الموضوع», mailto URL built in BOTH engines equals the copied text with CRLF (longest 1917 chars with that test input), translation toggle, no h-scroll, no typed value in events; reload / other page / clear / localStorage blocked / JS off. Index: search cases, chips, reload, deep link, JS off (on production in Chromium), screenshots 1440 + 390 in both engines, overflow 0 at 360–1440. Parity 134 URLs on the preview: only `/emails` (table above) and `/llms.txt` (Session B).
+**Not verified:** real iPhone and keyboard, in-app browsers, a mail app actually opening, events arriving in GA4/TikTok.
+**Blockers:** none.
+**For later phases:** the desktop contents-rail links are 37px tall (Session A's shared style, not touched; fine with a mouse).
