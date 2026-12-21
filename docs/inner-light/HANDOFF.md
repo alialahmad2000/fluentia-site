@@ -139,3 +139,9 @@ Live `/adults` at 1440 (scroll 0 and 700):
 - Live run on production (analytics blocked): questions + all 4 audio clips loaded; flow STOPS at the teaser, which REQUIRES a phone number before the result. Not entered (no fake data). Result screen verified only on preview with a seeded run (Supabase blocked). Real result CTAs/links not exercised on production.
 - DB side effect: the run called `level-test-submit` (per-answer calls) with a throwaway first name «اختبار»; no attempt id captured in localStorage (att=null). Nothing deleted.
 - Note for P10: shared hero spacing not touched.
+
+### Orchestrator note after P7 (2026-12-21)
+- **Supabase org "Fluentia Academy" is PAUSED for non-payment since 2026-12-17** (invoice AHYRWM-00014, $14.45; all 3 projects INACTIVE, `nmjexpuycmqcxuxljier.supabase.co` does not resolve). Ali already emailed Supabase support. NOT ours to fix (money = Ali).
+- Consequence: P7's live run created **no DB rows** (submit calls never reached a server). The level-test result step, lead capture and anything data-driven (careers apply, /i/:code, /m/:token, booking, checkout session creation) cannot be exercised on production until the org is restored. Phases verify the visual layer + static links only; P10 lists the data-driven checks as "pending Supabase restore" instead of failing them.
+- P10 also: check the P7 teaser chip overlap at 390 (chip «نتيجتك جاهزة» over the blurred level title).
+- /about 1440 + /stories 390 viewed after P6: clean (cookie banner overlaps as on `/`, expected).
