@@ -255,6 +255,8 @@
 .ja-copy:last-child { border-block-end: 0; }
 .ja-copy-label { grid-area: l; font-size: 13.5px; color: var(--ja-muted); }
 .ja-copy-value { grid-area: v; font-weight: 600; word-break: break-all; font-family: system-ui, sans-serif; text-align: end; }
+/* P11: Arabic values (no dir) sat at the far left beside «نسخ», away from their label; LTR values already sit under it */
+.ja-copy-value:not([dir]) { text-align: start; }
 .ja-copy .ja-btn { grid-area: b; }
 .ja-upload { position: relative; cursor: pointer; }
 .ja-finish { margin-top: 28px; padding-top: 24px; border-block-start: 1px solid var(--ja-line); }

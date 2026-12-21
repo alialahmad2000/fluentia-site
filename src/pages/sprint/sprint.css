@@ -99,3 +99,20 @@
 .sx .sx-seats strong { margin-inline: 4px; font-size: 22px; font-variant-numeric: tabular-nums; }
 .sx .sx-muted { color: var(--il-ink-3); }
 .sx .sx-pk-row .il-btn { width: 100%; }
+
+/* inner-light P11: the Moyasar form on /meeting came up in the provider's own skin (periwinkle pay button, near-invisible
+   placeholders, 14px inputs that make iOS zoom). Same quiet look as /checkout/*; Moyasar's texts and logic untouched. */
+.sx .sx-moy { max-width: 560px; margin-block: 8px 16px; }
+.sx .sx-moy div#mysr > div { max-width: none !important; min-width: 0 !important; margin: 0 !important; color: var(--il-ink) !important; }
+.sx .sx-moy div#mysr apple-pay-button { --apple-pay-button-width: 100% !important; --apple-pay-button-height: 52px !important; --apple-pay-button-border-radius: 8px !important; --apple-pay-button-padding: 0 !important; --apple-pay-button-box-sizing: border-box !important; display: block !important; width: 100% !important; }
+.sx .sx-moy div#mysr [role="main"] span { color: var(--il-ink-2) !important; font-size: 14px !important; }
+.sx .sx-moy div#mysr label, .sx .sx-moy div#mysr legend { font-size: 15px !important; font-weight: 500 !important; color: var(--il-ink) !important; }
+.sx .sx-moy div#mysr input { height: 48px !important; padding: 12px 16px !important; border: 1px solid var(--il-line-2) !important; background: #fff !important; box-shadow: none !important; color: var(--il-ink) !important; font-size: 16px !important; }
+.sx .sx-moy div#mysr #mysr-cc-exp, .sx .sx-moy div#mysr #mysr-cc-csc { margin-block-start: -1px !important; }
+.sx .sx-moy div#mysr #mysr-cc-csc { margin-inline-start: -1px !important; }
+.sx .sx-moy div#mysr input::placeholder { color: var(--il-ink-3) !important; }
+.sx .sx-moy div#mysr input:focus { outline: 2px solid var(--il-ink) !important; outline-offset: -1px; }
+.sx .sx-moy div#mysr input[aria-invalid="true"], .sx .sx-moy div#mysr .shadow-input-error { border-color: var(--il-bad) !important; }
+.sx .sx-moy div#mysr p.text-error, .sx .sx-moy div#mysr p.text-error span { font-size: 14px !important; color: var(--il-bad) !important; }
+.sx .sx-moy div#mysr button[type="submit"] { height: 52px !important; border-radius: 8px !important; background: var(--il-ink) !important; color: #fff !important; font-size: 16px !important; font-weight: 700 !important; filter: none !important; }
+.sx .sx-moy div#mysr button[type="submit"].bg-error { background: var(--il-bad) !important; }

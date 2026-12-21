@@ -275,3 +275,8 @@ html:has(.ja.co) .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
 /* inner-light P9: a heading that only receives programmatic focus (tabIndex -1, for screen readers) drew a boxed ring
    over the title on /checkout/welcome; the generic ring above out-ranked `.dc-h1:focus`. Keyboard targets keep theirs. */
 .ja.co h1[tabindex="-1"]:focus, .ja.co h1[tabindex="-1"]:focus-visible { outline: none; }
+
+/* inner-light P11: with live prices the long one-time unit on /checkout/full-fluency squeezed the bar label onto two
+   lines at 390. The label keeps its line; the total takes the rest and wraps only when it must. */
+.co-bar-l { flex: none; white-space: nowrap; }
+.co-bar-t { min-width: 0; white-space: normal; text-align: end; }

@@ -89,7 +89,6 @@ export default function PartnersLanding() {
 
       <Section tight id="faq" labelledby="pt-faq-h" className="sx-sec">
         <p className="il-eyebrow">أسئلة شائعة</p>
-        <p className="il-eyebrow">أسئلة شائعة</p>
         <h2 className="sx-h2" id="pt-faq-h">الأسئلة الشائعة</h2>
         <p className="il-lead" style={{ marginBottom: 16 }}>إجابات على أكثر الأسئلة تكراراً</p>
         <div className="sx-faq">

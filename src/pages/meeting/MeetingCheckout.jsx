@@ -161,7 +161,7 @@ export default function MeetingCheckout() {
         <div style={{ width: '100%' }}>
           <p>المبلغ: <strong>{co.amount_halalas / 100}</strong> ريال.</p>
           {err && <p className="sx-warn" role="alert">{err}</p>}
-          <div ref={holder} dir="ltr" lang="ar" style={{ background: '#fff', borderRadius: 12, padding: 12 }} />
+          <div ref={holder} className="sx-moy" dir="ltr" lang="ar" />
           <PayTerms />
         </div>
       )}
