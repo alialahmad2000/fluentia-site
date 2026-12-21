@@ -307,7 +307,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
       <main className="co-main" id="main">
         <div className="co-grid">
           <aside className={`co-sum${top ? ' co-sum--dark' : ''}`} aria-label="ملخص الطلب">
-            <p className="co-kicker">{sold ? 'المقعد محجوز' : offer ? (hello ? `أهلاً ${hello}، هذا رابط الدفع الخاص فيك` : 'رابط الدفع الخاص فيك') : 'احجز مقعدك'}</p>
+            <p className="co-kicker">{sold ? 'المقعد محجوز' : offer ? (hello ? `أهلاً ${hello}، هذا رابط الدفع الخاص فيك` : 'رابط الدفع الخاص فيك') : (slug === 'private' || slug === 'intensive') ? 'ابدأ الحين' : 'احجز مقعدك'}</p>
             <h1 className="co-h1" id="co-h1">{label}</h1>
 
             <div className={`co-price${shown ? ' co-price--ok' : ''}`} aria-live="polite">

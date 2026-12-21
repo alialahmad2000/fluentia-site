@@ -20,9 +20,13 @@ export function useCheckoutConfig() {
 }
 
 export const BUY_LABEL = 'احجز مقعدك الحين';
+/** 2026-12-22 (Ali): the private packages have no seat counter, so their button never says «احجز مقعدك». */
+export const START_LABEL = 'ابدأ الحين';
+const PRIVATE_SLUGS = new Set(['private', 'intensive']);
 export const SOLD_LABEL = 'المقعد محجوز';
 
-export default function BuyButton({ slug, price = false, className = '', src, label = BUY_LABEL }) {
+export default function BuyButton({ slug, price = false, className = '', src, label: labelProp }) {
+  const label = labelProp || (PRIVATE_SLUGS.has(slug) ? START_LABEL : BUY_LABEL);
   const cfg = useCheckoutConfig();
   const meta = CHECKOUT_PACKAGES[slug];
   if (!meta) return null;

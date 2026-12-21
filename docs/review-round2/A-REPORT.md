@@ -81,12 +81,16 @@ Taste-level items, listed and not changed:
 - The article breadcrumb wraps at 390 with a trailing slash. Article summaries have a tan box but no «باختصار» label.
 - English sentence columns stay left-aligned under Arabic headers. This is deliberate: they are English sentences.
 
-## 5. Needs Ali
-1. **Homepage picker `recommend()`**: private + highest budget + a goal other than work still recommends التدريب الفردي, not المكثّف.
-2. **«احجز مقعدك» wording on private packages** (see the taste list).
-3. **Hub plus sub-pages** for `/guide/english-for-job-interviews` (strongest case) and `/guide/self-introduction-interview` as its first sub-page; maybe `/guide/workplace-english-phrases`. Check Search Console first. The full recommendation is in HANDOFF-A.md, P3.
-4. **Seat counter in real life:** a refund does not give a seat back, and a payment typed by hand into `payments` does not take one. Both are corrected by hand in the admin card. Nobody has saved through that card yet. The first real sale should be watched once (`seat_ledger` gets one row, the number drops by 1 everywhere within about a minute).
-5. The legal no-refund line on checkout is pre-existing; it was left as it is.
+## 5. Needs Ali: answered 2026-12-22
+
+| # | Question | Ali's decision | Done |
+|---|---|---|---|
+| 1 | Homepage picker `recommend()` | Private + budget 3,100 or more → التدريب الفردي المكثّف for every goal, IELTS included. Private + 2,000–3,099 → التدريب الفردي, with one line that المكثّف is the fastest (20 sessions a month instead of 12, computed from the cards). Group logic unchanged. The budget question now has 4 options: أقل من 1,000 · 1,000 إلى 1,999 · 2,000 إلى 3,099 · 3,100 أو أكثر. The picker lives on `/prices` only. | Live (see the follow-up commit) |
+| 2 | «احجز مقعدك» on the private packages | Removed everywhere: the shared buy button says «ابدأ الحين» for `private` / `intensive`, the checkout kicker says «ابدأ الحين», and the `/checkout/private` and `/checkout/intensive` titles say «ابدأ …» (noindex pages). Group packages keep «احجز مقعدك». Top tiers unchanged. | Live |
+| 3 | Hub plus sub-pages for the interview guide | **Not now.** Keep one page with the topic cards. **Revisit after 2 weeks of Search Console data (around 2027-01-05):** queries, average position and clicks per section of `/guide/english-for-job-interviews` and `/guide/self-introduction-interview`. | Note only |
+| 4 | Seat corrections on refunds or hand-typed payments | Understood: corrected by hand in the admin card, nothing to build. The first real sale should still be watched once (`seat_ledger` gets one row, the number drops by 1 everywhere within about a minute). | Nothing to build |
+
+The legal no-refund line on checkout is pre-existing; it was left as it is.
 
 ## 6. SEO parity
 

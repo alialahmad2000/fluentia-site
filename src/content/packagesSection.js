@@ -126,12 +126,13 @@ export const PICKER = {
   questions: [
     { id: "goal", label: "هدفك", options: [["work", "الشغل"], ["talk", "المحادثة"], ["study", "الدراسة أو الآيلتس"]] },
     { id: "mode", label: "تفضّل قروب ولا فردي؟", options: [["group", "قروب"], ["private", "فردي"]] },
-    { id: "budget", label: "ميزانيتك الشهرية", options: [["low", "أقل من 1,000"], ["mid", "1,000–2,000"], ["high", "أكثر من 2,000"]] },
+    { id: "budget", label: "ميزانيتك الشهرية", options: [["low", "أقل من 1,000"], ["mid", "1,000 إلى 1,999"], ["high", "2,000 إلى 3,099"], ["top", "3,100 أو أكثر"]] },
   ],
   result: (name) => `حسب إجاباتك، نرشّح لك باقة ${name}`,
   notes: {
     over: `التدريب الفردي يبدأ من ${fmtPrice(PRICES.fardi)} ريال شهرياً، فالأقرب لميزانيتك أساس.`,
     ielts: "تحضير الآيلتس داخل باقتي التدريب الفردي فقط.",
+    fast: `وإذا تبي الأسرع، التدريب الفردي المكثّف فيه ${CARDS.intensive.sessions[0] + CARDS.intensive.sessions[1]} جلسة بالشهر بدل ${CARDS.fardi.sessions[0] + CARDS.fardi.sessions[1]}.`,
   },
 };
 
@@ -139,13 +140,15 @@ export const PICKER = {
  * answers {goal, mode, budget} → { id, note? }. Pure and self-contained: scripts/guide/packages-html.mjs inlines this
  * function (Function.prototype.toString) into /prices, so it must not reference anything outside itself.
  * Rules: mode picks the track; budget picks the card inside it (a private pick with under 1,000 falls back to أساس, with a note);
- * goal «الشغل» + private + over 2,000 → المكثّف; goal «الدراسة أو الآيلتس» + group → note that IELTS prep is in the private packages.
+ * Ali 2026-12-22: private + 3,100 or more → المكثّف for every goal (IELTS included); private + 2,000–3,099 → التدريب الفردي with a
+ * one-line note that المكثّف is the fastest. Group logic unchanged; goal «الدراسة أو الآيلتس» + group → IELTS note.
  */
 export function recommend(a) {
   if (a.mode === "group") {
     return { id: a.budget === "low" ? "asas" : "tamayuz", note: a.goal === "study" ? "ielts" : "" };
   }
   if (a.budget === "low") return { id: "asas", note: "over" };
-  if (a.budget === "high" && a.goal === "work") return { id: "intensive", note: "" };
+  if (a.budget === "top") return { id: "intensive", note: "" };
+  if (a.budget === "high") return { id: "fardi", note: "fast" };
   return { id: "fardi", note: "" };
 }
