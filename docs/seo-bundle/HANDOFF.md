@@ -9,7 +9,7 @@ Started 2026-12-21. An orchestrator runs ONE fresh subagent per phase, in order.
 | P0 | Spec PART 0: outage backup verify + replay, Resend key check, secondary register link on package cards | DONE (C shipped in 0314081; A partly, B none usable: see log) |
 | P1 | Spec PART 1: IELTS fee page retarget, /guide/ielts, alternateName, /about line, lead tracking audit | DONE |
 | P2 | Spec PART 2: /tools hub, /tools/step-to-ielts, /tools/ielts-band-calculator, internal links | DONE (commit = the one titled «free score tools», see git log) |
-| P3 | Final: independent production QA, fix what fails, IndexNow once for all URLs, `docs/seo-bundle/REPORT.md` | TODO |
+| P3 | Final: independent production QA, fix what fails, IndexNow once for all URLs, `docs/seo-bundle/REPORT.md` | DONE (fix commit 7fe3112, IndexNow HTTP 200 for 14 URLs, see REPORT.md) |
 
 ## Where to work
 - Private worktree `~/worktrees/seo-bundle`, branch `feat/seo-bundle` (cut from origin/main db8317d). `node_modules` is a private copy; `.env.local` is there (never commit or print it).
@@ -70,6 +70,9 @@ Every phase adds a row for each title, meta description, H1/H2, canonical, JSON-
 | P2 | /guide/ielts-test-fee-saudi | one added sentence + link to the calculator after «أين يُقدَّم…»; new front matter `tocAfter: 1`: the contents box now sits after section 1 (title/H1/description unchanged) | fee table at y≈1518 (390 px) | y≈1120 |
 | P2 | every light page (footer) | footer heading «أدوات مجانية» became a link to `/tools` | plain text | `<a href="/tools">` (no other change; verified by diffing a live guide page against the build: only this and the asset hashes) |
 | P2 | llms.txt / llms-full.txt, sitemap-pages.xml | new section «Free score tools (Arabic)», 3 URLs added | none | 3 lines, 3 urls |
+| P3 | /tools/step-to-ielts | H1 + meta description + scope/FAQ wording | H1 `تحويل درجة ستيب إلى آيلتس وتوفل حسب كل جامعة`; meta without «رسمية» | H1 `تحويل درجة ستيب إلى آيلتس وتوفل: جداول الجامعات السعودية الرسمية`; meta mentions official tables from KSU and KAU and «أداة مجانية» (`<title>` unchanged) |
+| P3 | /tools/ielts-band-calculator | rounding rule + FAQ «6.25 تصير…» | 3 BC examples only | adds the ielts.org .25/.75 rule with its link |
+| P3 | /guide/ielts-test-fee-saudi | intro sentence before the fee table | long 4-line intro | shorter, same facts; table y 1120 → 1087 at 390 px |
 
 ## Agreed with Round 2 A (21 Dec)
 - P4 will carry the P0 C link into the shared PackageCards. P4 rewrites `src/inner-light/packages.js`: keep our change there small. If P4 is already on main with the link when we get there, do not add it twice.
@@ -120,3 +123,4 @@ On a phone the contents box («في هذه الصفحة») pushes the fee table 
 - **Fee table now at y≈1120 at 390 px** (was ≈1518); the contents box is below section 1. Tool pages: calculator first, contents box after it (y≈1650–1810).
 - **Words (main text):** /tools 361, /tools/step-to-ielts 2,297, /tools/ielts-band-calculator 1,275.
 - **Not proven / left:** the `/level-test` result screen has no static next-steps area, so no link added; the «.25/.75» rule (see 1); IndexNow not run (P3); production verification result is in the final reply.
+- **P3 DONE (21 Dec):** commit 7fe3112 `fix(seo): score tools and IELTS pages final QA`; production QA in WebKit 390/1440 passed; IndexNow HTTP 200, 14 URLs; details in `docs/seo-bundle/REPORT.md`.
