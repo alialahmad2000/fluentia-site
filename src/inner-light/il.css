@@ -19,7 +19,7 @@
 
 /* ---- document (opted-in pages only) ---- */
 html.il-html, html.il-html body { margin: 0; padding: 0; background: #FAF8F4; color: #0F1B2D; }
-html.il-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: light; }
+html.il-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: auto; color-scheme: light; }
 /* set by menu.js once the page has loaded: a page opened at #id must land there at once (a gliding first jump misses its target when fonts arrive) */
 html.il-html[data-il-smooth] { scroll-behavior: smooth; }
 html.il-html body { min-height: 100vh; overflow-x: hidden; overflow-x: clip; }
