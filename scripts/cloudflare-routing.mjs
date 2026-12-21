@@ -38,6 +38,7 @@ import { PRERENDER_ROUTES } from "../src/content/seo.js";
 import { RETIRED_ARTICLES } from "../src/content/articles.js";
 import { WORK_HUB_PATH } from "../src/content/workEnglish.js";
 import { HOME_PREVIEW_ROUTES } from "../src/pages/landing-preview/routes.js";
+import { isLightShell } from "../src/inner-light/routes.js";
 import { prerenderedPaths } from "./sync-vercel-rewrites.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -199,8 +200,9 @@ export function cloudflareRedirectsFile() {
     "# to a REWRITE target too — so `/w /app-shell.html 200` answered 308 Location:",
     "# /app-shell and the router then saw /app-shell instead of /w. Extension-less",
     "# resolves to app-shell.html and serves it at the original URL with 200.",
-    ...CLIENT_ONLY_ROUTES.map((p) => `${p}  /app-shell  200`),
-    ...CLIENT_ONLY_PARAM_ROUTES.map((p) => `${p}  /app-shell  200`),
+    // inner-light P9: client-only routes on the light system get the light shell (LIGHT_SHELL_ROUTES).
+    ...CLIENT_ONLY_ROUTES.map((p) => `${p}  ${isLightShell(p) ? "/app-shell-light" : "/app-shell"}  200`),
+    ...CLIENT_ONLY_PARAM_ROUTES.map((p) => `${p}  ${isLightShell(p) ? "/app-shell-light" : "/app-shell"}  200`),
     "",
   ];
   return `${lines.join("\n")}\n`;

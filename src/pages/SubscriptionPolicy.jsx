@@ -1,7 +1,11 @@
 import React from 'react';
 import Seo from '../components/Seo';
-import LegalLayout from './_shared/LegalLayout';
-import { H1, H2, P, Ul, LINK, Dates, EnglishVersion, LegalIdentity } from './_shared/legalText';
+// inner-light P9: same text, headings, ids and links as before; only the frame and the styling changed.
+import { LegalPage, Dates, LegalIdentity, EnglishVersion } from '../inner-light/legal';
+
+const H2 = (props) => <h2 {...props} />;
+const P = (props) => <p {...props} />;
+const Ul = (props) => <ul {...props} />;
 import { LEGAL, LEGAL_DATES } from '../content/legal';
 
 /**
@@ -16,16 +20,13 @@ import { LEGAL, LEGAL_DATES } from '../content/legal';
 export default function SubscriptionPolicy() {
   const updated = LEGAL_DATES.subscriptionUpdated;
   return (
-    <LegalLayout>
+    <LegalPage path="/subscription-policy" chunk="SubscriptionPolicy" title="سياسة الاشتراك والإلغاء والاسترداد" dates={<Dates updated={updated} />}>
       <Seo path="/subscription-policy" />
-
-      <H1>سياسة الاشتراك والإلغاء والاسترداد</H1>
-      <Dates updated={updated} />
 
       <P>
         هذي السياسة توضّح لك كيف يشتغل اشتراكك في {LEGAL.brandAr}: متى تدفع، كيف يتجدد، وكيف تلغيه. هي جزء من{' '}
-        <a href="/terms" style={LINK}>الشروط والأحكام</a>، وإتمام الدفع يعني موافقتك عليها وعلى الشروط و
-        <a href="/privacy" style={LINK}>سياسة الخصوصية</a>.
+        <a href="/terms">الشروط والأحكام</a>، وإتمام الدفع يعني موافقتك عليها وعلى الشروط و
+        <a href="/privacy">سياسة الخصوصية</a>.
       </P>
 
       <H2>باختصار</H2>
@@ -74,10 +75,10 @@ export default function SubscriptionPolicy() {
       <Ul>
         <li>
           تقدر تلغي التجديد <strong>بأي وقت</strong> من حسابك في منصة طلاقة على الويب: صفحة{' '}
-          <a href="https://app.fluentia.academy/student/billing" style={LINK}>«الاشتراك والدفع»</a> ثم زر «إلغاء التجديد
+          <a href="https://app.fluentia.academy/student/billing">«الاشتراك والدفع»</a> ثم زر «إلغاء التجديد
           التلقائي». أو برسالة على{' '}
-          <a href={LEGAL.waLink} target="_blank" rel="noopener noreferrer" style={LINK}>واتساب</a> أو{' '}
-          <a href={`mailto:${LEGAL.email}`} style={LINK}>البريد الإلكتروني</a>، ونلغيه لك.
+          <a href={LEGAL.waLink} target="_blank" rel="noopener noreferrer">واتساب</a> أو{' '}
+          <a href={`mailto:${LEGAL.email}`}>البريد الإلكتروني</a>، ونلغيه لك.
         </li>
         <li>الإلغاء يوقف التجديد القادم، ويستمر وصولك لين نهاية الفترة اللي دفعتها. وتقدر ترجّع التجديد قبل نهايتها.</li>
         <li>الإلغاء ما يرجّع مبلغ الفترة المدفوعة.</li>
@@ -94,7 +95,7 @@ export default function SubscriptionPolicy() {
         <li><strong>الخصم المكرر أو الخاطئ:</strong> أي مبلغ خُصم مرتين أو بسبب خطأ تقني يُعاد كاملاً إلى وسيلة الدفع نفسها.</li>
         <li>
           <strong>الإنهاء الإداري:</strong> إذا أنهت الأكاديمية اشتراكك إدارياً (كما في المادة «إنهاء الخدمة» في{' '}
-          <a href="/terms" style={LINK}>الشروط والأحكام</a>)، يُعاد لك المبلغ النسبي عن الفترة غير المستخدمة.
+          <a href="/terms">الشروط والأحكام</a>)، يُعاد لك المبلغ النسبي عن الفترة غير المستخدمة.
         </li>
       </Ul>
       <P>
@@ -119,12 +120,12 @@ export default function SubscriptionPolicy() {
       <H2>9. التواصل</H2>
       <P>
         لأي سؤال عن اشتراكك أو الدفع:{' '}
-        <a href={`mailto:${LEGAL.email}`} style={LINK}>{LEGAL.email}</a>
+        <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>
         {' · '}
-        <a href={LEGAL.waLink} target="_blank" rel="noopener noreferrer" style={LINK}>
+        <a href={LEGAL.waLink} target="_blank" rel="noopener noreferrer">
           واتساب <span dir="ltr">{LEGAL.whatsapp}</span>
         </a>
-        . وإذا عندك شكوى أو اقتراح، شوف <a href="/complaints" style={LINK}>سياسة الشكاوى والمقترحات</a>.
+        . وإذا عندك شكوى أو اقتراح، شوف <a href="/complaints">سياسة الشكاوى والمقترحات</a>.
       </P>
 
       <H2>10. بيانات المنشأة</H2>
@@ -134,8 +135,8 @@ export default function SubscriptionPolicy() {
         <p><strong>Last updated:</strong> <time dateTime={updated.iso}>{updated.en}</time></p>
         <p>
           This policy explains how your Fluentia Academy subscription works: when you pay, how it renews and how to cancel.
-          It forms part of our <a href="/terms" style={LINK}>Terms &amp; Conditions</a>; completing a payment means you
-          agree to it, to the Terms and to the <a href="/privacy" style={LINK}>Privacy Policy</a>.
+          It forms part of our <a href="/terms">Terms &amp; Conditions</a>; completing a payment means you
+          agree to it, to the Terms and to the <a href="/privacy">Privacy Policy</a>.
         </p>
         <p><strong>In short:</strong> payments are non-refundable. Monthly subscriptions renew automatically every month
           for the same amount, on your card saved securely with Moyasar. You can cancel renewal at any time from the
@@ -172,10 +173,10 @@ export default function SubscriptionPolicy() {
         <p><strong>8. Payment methods.</strong> mada, Visa, Mastercard and Apple Pay, processed by {LEGAL.processorEn}. Some
           payment pages also offer a bank transfer for the same amount.</p>
         <p><strong>9. Contact.</strong>{' '}
-          <a href={`mailto:${LEGAL.email}`} style={LINK}>{LEGAL.email}</a> · WhatsApp {LEGAL.whatsapp} · complaints and
-          suggestions: <a href="/complaints" style={LINK}>/complaints</a>.</p>
+          <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> · WhatsApp {LEGAL.whatsapp} · complaints and
+          suggestions: <a href="/complaints">/complaints</a>.</p>
         <LegalIdentity en />
       </EnglishVersion>
-    </LegalLayout>
+    </LegalPage>
   );
 }

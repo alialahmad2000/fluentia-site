@@ -221,6 +221,22 @@ const ROOT_EMPTY_SHELL = '<div id="root"></div>';
 // The empty shell for every route that isn't prerendered (explicit rewrites).
 await writeFile(shellPath, shell, "utf8");
 
+// inner-light P9: the same empty shell with the light first paint, for the client-only routes that render on the
+// light system (scripts/cloudflare-routing.mjs sends them to /app-shell-light; LIGHT_SHELL in src/inner-light/routes.js)
+// and for 404.html. Same three changes the prerendered light pages get: <html class="il-html">, theme-color #FAF8F4,
+// the light ground before any CSS file arrives (+ the Kufam preload). Nothing else differs from app-shell.html.
+function lightShell(html) {
+  const themeRe = /<meta name="theme-color" content="[^"]*"\s*\/?>/;
+  const htmlRe = /<html lang="(ar|en)" dir="(rtl|ltr)"/;
+  if (!themeRe.test(html) || !htmlRe.test(html) || !html.includes("</head>")) throw new Error("inner-light: app shell head changed — update lightShell() in prerender-meta.mjs");
+  return html
+    .replace(themeRe, '<meta name="theme-color" content="#FAF8F4" />')
+    .replace(htmlRe, '<html class="il-html" lang="$1" dir="$2"')
+    .replace("</head>", '    <style>html.il-html,html.il-html body{background:#FAF8F4;color:#0F1B2D}</style>\n    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/kufam-800-arabic.woff2">\n  </head>');
+}
+const shellLight = lightShell(shell);
+await writeFile(join(DIST, "app-shell-light.html"), shellLight, "utf8");
+
 // ── Cloudflare Pages ────────────────────────────────────────────────────────
 // 404.html is the same empty shell. Its presence is what turns OFF Pages'
 // automatic single-page-app fallback, and that is the point: the fallback
@@ -233,17 +249,18 @@ await writeFile(shellPath, shell, "utf8");
 // useful links in the raw HTML; browsers running JS never show it, so /w and the other client-only
 // routes (which share the shell, not this file) are unaffected.
 const NOT_FOUND_STATIC = `<noscript>
-      <main style="max-width:36rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.8;text-align:center;color:#e8edf5">
+      <main style="max-width:36rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.8;text-align:center;color:#0F1B2D">
         <h1>الصفحة غير موجودة | أكاديمية طلاقة Fluentia Academy</h1>
         <p>الرابط اللي فتحته غير موجود أو انتقل لمكان ثاني. هذي أهم صفحات أكاديمية طلاقة:</p>
-        <p><a href="/guide/" style="color:#7dd3fc">دليل طلاقة: شروحات وأسعار وأسئلة شائعة</a></p>
-        <p><a href="/level-test" style="color:#7dd3fc">اختبار تحديد مستوى الإنجليزي المجاني</a></p>
-        <p><a href="/#fx-pricing" style="color:#7dd3fc">الباقات والاشتراك</a></p>
-        <p><a href="/" style="color:#7dd3fc">الصفحة الرئيسية</a></p>
+        <p><a href="/guide/" style="color:#0F1B2D">دليل طلاقة: شروحات وأسعار وأسئلة شائعة</a></p>
+        <p><a href="/level-test" style="color:#0F1B2D">اختبار تحديد مستوى الإنجليزي المجاني</a></p>
+        <p><a href="/#fx-pricing" style="color:#0F1B2D">الباقات والاشتراك</a></p>
+        <p><a href="/" style="color:#0F1B2D">الصفحة الرئيسية</a></p>
       </main>
     </noscript>`;
-if (!shell.includes(ROOT_EMPTY_SHELL)) throw new Error("app shell has no empty #root to attach the 404 noscript block to");
-await writeFile(join(DIST, "404.html"), shell.replace(ROOT_EMPTY_SHELL, `${ROOT_EMPTY_SHELL}\n    ${NOT_FOUND_STATIC}`), "utf8");
+if (!shellLight.includes(ROOT_EMPTY_SHELL)) throw new Error("app shell has no empty #root to attach the 404 noscript block to");
+// inner-light P9: the 404 page (NotFound.jsx) is on the light system, so its shell paints light too.
+await writeFile(join(DIST, "404.html"), shellLight.replace(ROOT_EMPTY_SHELL, `${ROOT_EMPTY_SHELL}\n    ${NOT_FOUND_STATIC}`), "utf8");
 
 // One explicit rule per client-only route; no catch-all, because Cloudflare
 // follows a redirect rule even when a real asset matches. The generator fails

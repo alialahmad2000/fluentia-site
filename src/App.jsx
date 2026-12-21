@@ -1411,9 +1411,9 @@ function AppRoutes(){
       <Route path="/verbs" element={<Suspense fallback={LightFallback}><VerbsPage /></Suspense>} />
       <Route path="/privacy" element={<Suspense fallback={LightFallback}><PrivacyPolicy /></Suspense>} />
       <Route path="/il-gallery" element={<Suspense fallback={LightFallback}><InnerLightGallery /></Suspense>} />
-      <Route path="/terms" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#060e1c'}} />}><TermsOfService /></Suspense>} />
-      <Route path="/subscription-policy" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#060e1c'}} />}><SubscriptionPolicy /></Suspense>} />
-      <Route path="/complaints" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#060e1c'}} />}><ComplaintsPolicy /></Suspense>} />
+      <Route path="/terms" element={<Suspense fallback={LightFallback}><TermsOfService /></Suspense>} />
+      <Route path="/subscription-policy" element={<Suspense fallback={LightFallback}><SubscriptionPolicy /></Suspense>} />
+      <Route path="/complaints" element={<Suspense fallback={LightFallback}><ComplaintsPolicy /></Suspense>} />
       <Route path="/w" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#0a1225'}} />}><WhatsAppRedirect /></Suspense>} />
       <Route path="/v1" element={<Suspense fallback={VFallback}><V1Landing /></Suspense>} />
       {/* /v4 = same page, fresh path — /v1 was 308-redirected to / for months and
@@ -1424,7 +1424,7 @@ function AppRoutes(){
       {/* /cine2 — the film owns the frame (the Higgsfield composition). */}
       <Route path="/cine2" element={<Suspense fallback={VFallback}><V5Landing cinematic="film" /></Suspense>} />
       {/* Unknown URLs rendered a blank page under the homepage's canonical. */}
-      <Route path="*" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#060e1c'}} />}><NotFound /></Suspense>} />
+      <Route path="*" element={<Suspense fallback={LightFallback}><NotFound /></Suspense>} />
     </Routes>
   );
 }

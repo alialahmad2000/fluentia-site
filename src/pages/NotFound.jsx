@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { Container } from "../components/landing";
-import SiteHeader from "../components/SiteHeader";
+import { LightPage, Section } from "../inner-light";
 
 /**
  * NotFound — the catch-all route.
@@ -11,38 +10,31 @@ import SiteHeader from "../components/SiteHeader";
  * like a duplicate homepage to Google. Vercel's SPA rewrite still answers 200
  * (a real 404 status needs a per-route rewrite list), so the page says
  * noindex and gives the visitor the three places they most likely wanted.
+ *
+ * inner-light P9: on the light system (header, footer, tokens). Same words, links and head tags as before.
  */
 export default function NotFound() {
   return (
-    <div className="lp-scope" style={{ minHeight: "100vh" }}>
+    <LightPage path="/404" chunk="NotFound" className="il-404">
       <Helmet>
         <title>الصفحة غير موجودة | أكاديمية طلاقة</title>
         <meta name="robots" content="noindex, follow" />
       </Helmet>
-      <SiteHeader src="404" />
-      <Container style={{ paddingBlock: "var(--lp-space-3xl)", textAlign: "center" }}>
-        <h1 style={{ fontSize: "var(--lp-h1)", color: "var(--lp-text-strong)", margin: 0 }}>
-          ما لقينا هذي الصفحة
-        </h1>
-        <p style={{ color: "var(--lp-text-muted)", marginTop: "var(--lp-space-md)", lineHeight: 1.9 }}>
-          ربما تغيّر الرابط أو انكتب بشكل مختلف. لكن الطريق للبداية مفتوح:
-        </p>
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--lp-space-sm)", marginTop: "var(--lp-space-xl)" }}>
-          <a
-            href="/#fx-pricing"
-            style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 52, padding: "0 32px", borderRadius: 999, background: "#38bdf8", color: "#03101e", fontWeight: 700, textDecoration: "none" }}
-          >
-            اشترك الحين
-          </a>
-          <Link to="/level-test" style={{ display: "inline-flex", alignItems: "center", minHeight: 44, color: "var(--lp-amber-bright)", textDecoration: "none", fontWeight: 600 }}>
-            أو اختبر مستواك مجاناً
-          </Link>
+      <Section width="read" className="il-404-sec">
+        <div className="il-404-card">
+          <p className="il-404-code" aria-hidden="true"><bdi dir="ltr">404</bdi></p>
+          <h1 className="il-h1">ما لقينا هذي الصفحة</h1>
+          <p className="il-lead">ربما تغيّر الرابط أو انكتب بشكل مختلف. لكن الطريق للبداية مفتوح:</p>
+          <div className="il-actions il-404-actions">
+            <a className="il-btn il-btn--primary" href="/#fx-pricing"><span>اشترك الحين</span></a>
+            <Link className="il-btn il-btn--secondary" to="/level-test"><span>أو اختبر مستواك مجاناً</span></Link>
+          </div>
+          <p className="il-404-more">
+            <Link className="il-link" to="/">الصفحة الرئيسية</Link>
+            <Link className="il-link" to="/articles">المقالات</Link>
+          </p>
         </div>
-        <p style={{ marginTop: "var(--lp-space-md)", display: "flex", gap: "var(--lp-space-lg)", justifyContent: "center", flexWrap: "wrap" }}>
-          <Link to="/" style={{ display: "inline-flex", alignItems: "center", minHeight: 44, color: "var(--lp-text-muted)" }}>الصفحة الرئيسية</Link>
-          <Link to="/articles" style={{ display: "inline-flex", alignItems: "center", minHeight: 44, color: "var(--lp-text-muted)" }}>المقالات</Link>
-        </p>
-      </Container>
-    </div>
+      </Section>
+    </LightPage>
   );
 }

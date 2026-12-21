@@ -1,73 +1,21 @@
 import React from 'react';
 import { buildWhatsAppUrl, WA_MESSAGES } from '../lib/whatsapp';
 import Seo from "../components/Seo";
-import LegalLayout from './_shared/LegalLayout';
-import { Dates, LegalIdentity } from './_shared/legalText';
+// inner-light P9: same text, headings, ids and links as before; only the frame and the styling changed.
+import { LegalPage, Dates, LegalIdentity, EnglishVersion } from '../inner-light/legal';
 import { LEGAL, LEGAL_DATES } from '../content/legal';
 
-const H1 = (props) => (
-  <h1
-    style={{
-      fontFamily: "'Playfair Display', Georgia, serif",
-      fontSize: 'clamp(1.75rem, 4vw, 2.5rem)',
-      fontWeight: 900,
-      color: '#f8fafc',
-      margin: '0 0 0.5rem',
-      lineHeight: 1.2,
-    }}
-    {...props}
-  />
-);
-
-const H2 = (props) => (
-  <h2
-    style={{
-      fontSize: '1.375rem',
-      fontWeight: 800,
-      color: '#38bdf8',
-      marginTop: '2.25rem',
-      marginBottom: '0.75rem',
-    }}
-    {...props}
-  />
-);
-
-const P = (props) => (
-  <p
-    style={{
-      fontSize: '1.0625rem',
-      lineHeight: 1.9,
-      color: '#cbd5e1',
-      margin: '0 0 1rem',
-    }}
-    {...props}
-  />
-);
-
-const Ul = (props) => (
-  <ul
-    style={{
-      fontSize: '1.0625rem',
-      lineHeight: 1.9,
-      color: '#cbd5e1',
-      paddingInlineStart: '1.5rem',
-      margin: '0 0 1rem',
-    }}
-    {...props}
-  />
-);
-
-const A = (props) => <a style={{ color: '#38bdf8', textDecoration: 'none' }} {...props} />;
+const H2 = (props) => <h2 {...props} />;
+const P = (props) => <p {...props} />;
+const Ul = (props) => <ul {...props} />;
+const A = (props) => <a {...props} />;
 
 export default function TermsOfService() {
   const effective = LEGAL_DATES.termsEffective;
   const updated = LEGAL_DATES.termsUpdated;
   return (
-    <LegalLayout>
+    <LegalPage path="/terms" chunk="TermsOfService" title="الشروط والأحكام" dates={<Dates effective={effective} updated={updated} />}>
       <Seo path="/terms" />
-
-      <H1>الشروط والأحكام</H1>
-      <Dates effective={effective} updated={updated} />
 
       <P>
         تُقدَّم خدمات {LEGAL.brandAr} ({LEGAL.brandEn}) من {LEGAL.nameAr} ({LEGAL.nameEn})، {LEGAL.crLabelAr}{' '}
@@ -175,11 +123,11 @@ export default function TermsOfService() {
       <H2>11. التواصل</H2>
       <P>
         لأي استفسار بخصوص هذه الشروط:{' '}
-        <a href={`mailto:${LEGAL.email}`} style={{ color: '#38bdf8', textDecoration: 'none' }}>
+        <a href={`mailto:${LEGAL.email}`}>
           {LEGAL.email}
         </a>{' '}
         ·{' '}
-        <a href={buildWhatsAppUrl(WA_MESSAGES.general)} target="_blank" rel="noopener noreferrer" style={{ color: '#38bdf8', textDecoration: 'none' }}>
+        <a href={buildWhatsAppUrl(WA_MESSAGES.general)} target="_blank" rel="noopener noreferrer">
           واتساب: +966 55 866 9974
         </a>
         . وللشكاوى والمقترحات: <A href="/complaints">سياسة الشكاوى والمقترحات</A>.
@@ -197,29 +145,7 @@ export default function TermsOfService() {
       <LegalIdentity />
 
       {/* English section */}
-      <details
-        style={{
-          marginTop: '2.5rem',
-          padding: '1rem 1.25rem',
-          background: 'rgba(255,255,255,0.025)',
-          border: '1px solid rgba(255,255,255,0.06)',
-          borderRadius: '0.75rem',
-        }}
-      >
-        <summary style={{ cursor: 'pointer', fontWeight: 700, color: '#38bdf8', fontSize: '1rem' }}>
-          English version
-        </summary>
-        <div
-          dir="ltr"
-          style={{
-            marginTop: '1rem',
-            fontSize: '1rem',
-            lineHeight: 1.8,
-            color: '#cbd5e1',
-            fontFamily: "'Segoe UI', -apple-system, sans-serif",
-          }}
-        >
-          <h3 style={{ color: '#f8fafc', fontSize: '1.25rem' }}>Terms &amp; Conditions — Fluentia Academy</h3>
+      <EnglishVersion title="Terms & Conditions — Fluentia Academy">
           <p>
             <strong>Effective:</strong> {effective.en} · <strong>Last updated:</strong> {updated.en}
           </p>
@@ -241,7 +167,7 @@ export default function TermsOfService() {
             erroneous charges, administrative termination). Payments are processed by {LEGAL.processorEn} (mada, Visa,
             Mastercard, Apple Pay); we do not store card details. No long-term commitment: cancel renewal at any time from
             the «Subscription &amp; payment» page in your account and keep access until the end of the paid period. Renewal, failed payments, cancellation and refunds are set out in
-            the <a href="/subscription-policy" style={{ color: '#38bdf8' }}>Subscription, Cancellation &amp; Refund Policy</a>.
+            the <a href="/subscription-policy">Subscription, Cancellation &amp; Refund Policy</a>.
           </p>
           <p>
             <strong>Conduct:</strong> respect trainers and peers, attend on time, do not record or
@@ -271,15 +197,14 @@ export default function TermsOfService() {
           </p>
           <p>
             Contact:{' '}
-            <a href={`mailto:${LEGAL.email}`} style={{ color: '#38bdf8' }}>
+            <a href={`mailto:${LEGAL.email}`}>
               {LEGAL.email}
             </a>{' '}
             · WhatsApp {LEGAL.whatsapp} · complaints and suggestions:{' '}
-            <a href="/complaints" style={{ color: '#38bdf8' }}>/complaints</a>
+            <a href="/complaints">/complaints</a>
           </p>
           <LegalIdentity en />
-        </div>
-      </details>
-    </LegalLayout>
+      </EnglishVersion>
+    </LegalPage>
   );
 }

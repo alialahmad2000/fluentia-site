@@ -10,12 +10,23 @@ export const LIGHT_ROUTES = [
   // P8 (Sweep A)
   "/work-english", "/articles", "/journal", "/verbs", "/meeting", "/executive", "/waves",
   "/partners", "/partners/terms", "/partners/submitted",
+  // P9 (Sweep B)
+  "/terms", "/subscription-policy", "/complaints",
 ];
 
 /** Whole families (every dynamic slug under the prefix): /articles/<slug>, /journal/<slug>, /work-english/<slug>. */
 export const LIGHT_PREFIXES = ["/articles/", "/journal/", "/work-english/"];
 
 export const LIGHT_THEME_COLOR = "#FAF8F4";
+
+/**
+ * P9: client-only routes (no prerendered .html, see scripts/cloudflare-routing.mjs) whose page is on the light
+ * system. Cloudflare serves them /app-shell-light (the empty shell with the light first paint, written by
+ * prerender-meta.mjs) instead of /app-shell, so the browser never flashes the dark shell first. Entries are the
+ * exact strings used in CLIENT_ONLY_ROUTES / CLIENT_ONLY_PARAM_ROUTES. 404.html is always the light shell.
+ */
+export const LIGHT_SHELL_ROUTES = [];
+export const isLightShell = (rule) => LIGHT_SHELL_ROUTES.includes(rule);
 export const isLightRoute = (path) => {
   const p = String(path || "").replace(/(.)\/+$/, "$1");
   return LIGHT_ROUTES.includes(p) || LIGHT_PREFIXES.some((x) => p.startsWith(x));
