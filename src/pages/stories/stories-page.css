@@ -155,3 +155,5 @@ html.sp-html .st-icon-btn:focus-visible, html.sp-html .st-viewer-cta:focus-visib
 .sp .sp-story-main .il-prose > h2 { background: none; padding: 0; margin: 32px 0 8px; font-size: 21px; line-height: 1.6; border: 0; }
 .sp .sp-story-main .il-prose > h2:first-child { margin-top: 0; }
 .sp .sp-story-main .il-prose > h2::before, .sp .sp-story-main .il-prose > h2::after { content: none; }
+/* phone: the headline and name sit right under the player, so the poster does not repeat them */
+@media (max-width: 859px) { .sp .sp-feature .sp-player-cap { display: none; } }
