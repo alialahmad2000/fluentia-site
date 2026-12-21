@@ -2,14 +2,17 @@
  * The sun meter — the one memorable thing on the page. The six levels sit on
  * a rising path out of the horizon (read right to left, like the page); the
  * sun stands on the learner's level.
- * FLAT ONLY: the sun is one solid amber disc with a thin solid ring. No
+ * FLAT ONLY (light system): the sun is one solid gold disc with a thin solid navy ring. No
  * gradients, no halo, no sky light (Ali's standing design rule).
  * `lvl` null = no level yet (the sun waits below the horizon).
  */
 import React, { useId } from 'react';
 
 const CEFR = ['Pre-A1', 'A1', 'A2', 'B1', 'B2', 'C1'];
-const AMBER = '#ffb547';
+const AMBER = '#F2B544'; // homepage gold (fills)
+const GOLD_TEXT = '#9A5B0B'; // gold as text on light
+const INK = '#0F1B2D';
+const RULE = '#D4CEC2';
 export function sunPoint(i, w = 320, h = 200) {
   const t = i / 5;
   const x = w * 0.86 - w * 0.7 * t;
@@ -28,25 +31,25 @@ export default function SunMeter({ lvl = null, title, compact = false }) {
       <defs>
         <clipPath id={`above${uid}`}><rect x="0" y="0" width={W} height={horizon} /></clipPath>
       </defs>
-      <path d={path} fill="none" stroke="rgba(186,230,253,.22)" strokeWidth="1.5" strokeDasharray="2 5" strokeLinecap="round" />
+      <path d={path} fill="none" stroke={RULE} strokeWidth="1.5" strokeDasharray="2 5" strokeLinecap="round" />
       {CEFR.map((c, i) => {
         const [x, y] = sunPoint(i, W, H);
         const on = has && i <= lvl;
         return (
           <g key={c}>
-            <circle cx={x} cy={y} r={on ? 3.6 : 3} fill={on ? AMBER : 'rgba(186,230,253,.35)'} />
+            <circle cx={x} cy={y} r={on ? 3.6 : 3} fill={on ? AMBER : RULE} />
             {!compact && (
-              <text x={x} y={has && i === lvl ? y + 30 : y - 10} textAnchor="middle" direction="ltr" fontFamily="'Barlow Condensed','Barlow Fallback',sans-serif" fontWeight="800" fontSize={has && i === lvl ? 15 : 12.5} fill={has && i === lvl ? AMBER : 'rgba(246,241,232,.55)'}>{c}</text>
+              <text x={x} y={has && i === lvl ? y + 30 : y - 10} textAnchor="middle" direction="ltr" fontFamily="'Barlow Condensed','Barlow Fallback',sans-serif" fontWeight="800" fontSize={has && i === lvl ? 15 : 12.5} fill={has && i === lvl ? GOLD_TEXT : '#5F6B7E'}>{c}</text>
             )}
           </g>
         );
       })}
       <g clipPath={`url(#above${uid})`}>
-        <circle cx={sx} cy={sy} r="12" fill="#111834" stroke={AMBER} strokeWidth="1.75" />
+        <circle cx={sx} cy={sy} r="12" fill="#FFFFFF" stroke={INK} strokeWidth="1.75" />
         <circle cx={sx} cy={sy} r="7.5" fill={AMBER} />
       </g>
-      <line x1="0" x2={W} y1={horizon} y2={horizon} stroke="rgba(255,181,71,.55)" strokeWidth="1.5" />
-      <rect x="0" y={horizon} width={W} height={H - horizon} fill="#060914" opacity=".55" />
+      <line x1="0" x2={W} y1={horizon} y2={horizon} stroke={RULE} strokeWidth="1.5" />
+      <rect x="0" y={horizon} width={W} height={H - horizon} fill="#F3F0EA" />
     </svg>
   );
 }

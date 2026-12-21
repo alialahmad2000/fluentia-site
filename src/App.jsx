@@ -1385,7 +1385,7 @@ function AppRoutes(){
       {/* «رحلة صوتك» landing preview (noindex, unlinked, not in the sitemap). / is unchanged. */}
       <Route path="/journey" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#050b16'}} />}><JourneyLanding /></Suspense>} />
       {/* Adaptive CEFR placement exam. /test is the short alias for ads and bios. */}
-      <Route path="/level-test" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#060914'}} />}>{LEVEL_TEST_VERSION === "v2" ? <LevelTestV2 /> : <LevelTestPage />}</Suspense>} />
+      <Route path="/level-test" element={<Suspense fallback={LEVEL_TEST_VERSION === "v2" ? LightFallback : <div style={{minHeight:'100vh',background:'#060914'}} />}>{LEVEL_TEST_VERSION === "v2" ? <LevelTestV2 /> : <LevelTestPage />}</Suspense>} />
       <Route path="/level-test-v1" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#04070e'}} />}><LevelTestPage seoPath="/level-test-v1" /></Suspense>} />
       <Route path="/test" element={<Navigate to="/level-test" replace />} />
       <Route path="/partners" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#060e1c'}} />}><PartnersLanding /></Suspense>} />

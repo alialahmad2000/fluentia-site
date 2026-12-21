@@ -7,14 +7,12 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Seo from '../../components/Seo';
-import BrandMark from '../../components/BrandMark';
+import { LightPage } from '../../inner-light';
 import SunMeter from './SunMeter';
 import { FAQ, HOW_IT_WORKS, LEVEL_DESCRIPTORS } from './content';
 import { ltEvent } from './events';
 import { readRun } from './run';
-import '../../styles/dawn-tokens.css';
 import './lt2.css';
-import LegalFooter from "../../components/LegalFooter";
 
 const TestApp = lazy(() => import('./TestApp'));
 
@@ -57,6 +55,16 @@ const MOCK_BARS = [
   { ar: 'الاستماع', rel: 36, v: 'تحتاج شغل' },
 ];
 
+/** The test screens: the same light system, with only the test's own minimal progress header (no site header/footer). */
+function TestShell({ children }) {
+  useEffect(() => {
+    const html = document.documentElement;
+    html.classList.add('il-html');
+    return () => html.classList.remove('il-html');
+  }, []);
+  return <div className="il lt2 lt2-testroot" dir="rtl" lang="ar" data-route-chunk="LevelTestV2">{children}</div>;
+}
+
 export default function LevelTestV2() {
   const [mode, setMode] = useState('landing'); // landing | test
   const [resume, setResume] = useState(null);
@@ -77,17 +85,17 @@ export default function LevelTestV2() {
 
   if (mode !== 'landing') {
     return (
-      <div className="lt2 fx-dawn" dir="rtl" lang="ar">
+      <TestShell>
         <Seo path="/level-test" />
         <Suspense fallback={<div style={{ minHeight: '100dvh' }} aria-busy="true" />}>
           <TestApp fresh={mode === 'test-new'} onExit={() => { setMode('landing'); setResume(readRun()); }} />
         </Suspense>
-      </div>
+      </TestShell>
     );
   }
 
   return (
-    <div className="lt2 fx-dawn" dir="rtl" lang="ar">
+    <LightPage path="/level-test" chunk="LevelTestV2" className="lt2">
       <Seo path="/level-test" />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
@@ -95,18 +103,11 @@ export default function LevelTestV2() {
         <script type="application/ld+json">{JSON.stringify(quizLd)}</script>
       </Helmet>
 
-      <header className="lt2-wrap lt2-wide lt2-bar">
-        <a className="lt2-brand" href="/" aria-label="طلاقة: الصفحة الرئيسية">
-          <BrandMark size={30} />
-          <span>طلاقة</span>
-        </a>
-        <span className="lt2-bar-note">مجاني، بدون تسجيل</span>
-      </header>
-
-      <main>
+      <div className="lt2-landing">
         <section className="lt2-wrap lt2-wide lt2-hero" aria-labelledby="lt2-h1">
           <div className="lt2-hero-grid">
             <div>
+              <p className="lt2-eyebrow">مجاني، بدون تسجيل</p>
               <h1 id="lt2-h1" className="lt2-h1">اختبار تحديد مستوى اللغة الإنجليزية مجاناً</h1>
               <p className="lt2-lede">أسئلة تتكيّف مع إجاباتك، ومقاطع استماع بأصوات حقيقية، ونتيجة على مقياس CEFR توضّح نقطة البداية.</p>
               {resume ? (
@@ -127,7 +128,7 @@ export default function LevelTestV2() {
               </ul>
             </div>
 
-            <figure className="lt2-card" style={{ margin: 0 }} aria-label="مثال على شكل النتيجة">
+            <figure className="lt2-card lt2-mock" aria-label="مثال على شكل النتيجة">
               <span className="lt2-mock-tag">مثال على النتيجة</span>
               <SunMeter lvl={3} title="مثال: مستوى B1 على مقياس من ما قبل A1 إلى C1" />
               <div className="lt2-level">
@@ -186,15 +187,7 @@ export default function LevelTestV2() {
           <p className="lt2-h2" style={{ marginBottom: 18 }}>عشر دقائق، ونقطة بداية واضحة.</p>
           <button type="button" className="lt2-cta" onClick={() => begin(!resume)}>{resume ? 'نكمل من حيث توقفنا' : 'نبدأ الاختبار'}</button>
         </section>
-      </main>
-
-      <footer className="lt2-wrap lt2-wide lt2-foot">
-        <span>طلاقة · </span>
-        <a href="/">الصفحة الرئيسية</a>
-        <span> · </span>
-        <a href="/privacy">الخصوصية</a>
-        <LegalFooter siteLinks style={{ width: '100%', flexBasis: '100%', marginTop: 18 }} />
-      </footer>
-    </div>
+      </div>
+    </LightPage>
   );
 }
