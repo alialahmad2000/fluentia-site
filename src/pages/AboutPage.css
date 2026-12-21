@@ -1,0 +1,104 @@
+/* ============================================================
+ * /about — inner-light P6. Scoped under `.ab` (LightPage root = `il ab`), classes `ab-…`.
+ * Homepage tokens only (il.css `--il-*`), flat solid colours, no gradient/glow/blur/shadow.
+ * Reveal motion is CSS-only, under prefers-reduced-motion: no-preference, with an opacity floor
+ * so nothing is ever hidden.
+ * ============================================================ */
+.ab .ab-nb { white-space: nowrap; }
+
+/* ---- hero ---- */
+.ab .ab-hero { padding-block: 0 clamp(48px, 6vw, 88px); }
+.ab .ab-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: clamp(28px, 5vw, 72px) clamp(36px, 5vw, 64px); align-items: end; }
+@media (min-width: 960px) { .ab .ab-hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(48px, 6vw, 96px); } }
+.ab .ab-hero-t > * + * { margin-top: 14px; }
+.ab .ab-h1 { font-size: clamp(34px, 4.6vw, 62px); line-height: 1.3; max-width: 13em; margin-top: 16px; }
+/* Latin inside the display heading: the homepage's sans (Readex), never a serif, never Kufam's fallback */
+.ab .il-lat { font-family: var(--il-font); }
+.ab .ab-h1 .il-lat { font-weight: 700; font-size: .86em; letter-spacing: -.005em; }
+.ab .ab-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 22px; }
+.ab .ab-intro { font-size: clamp(16.5px, 1.4vw, 18.5px); line-height: 1.95; max-width: 34em; color: var(--il-ink-2); }
+.ab .ab-intro .il-lat { font-size: .94em; }
+
+/* ---- facts ---- */
+.ab .ab-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 760px) { .ab .ab-facts { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; } }
+.ab .ab-fact { grid-column: span 1; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 10px; min-height: 132px; padding: 20px 18px; background: var(--il-surface); border: 1px solid var(--il-line); border-radius: var(--il-r-l); min-width: 0; }
+.ab .ab-fact.is-wide { grid-column: 1 / -1; min-height: 0; }
+@media (min-width: 760px) {
+  .ab .ab-fact { grid-column: span 3; min-height: 168px; padding: 26px 26px; }
+  .ab .ab-fact:nth-child(n+5) { grid-column: span 4; }
+}
+.ab .ab-fact dt { font-size: 14.5px; line-height: 1.6; color: var(--il-ink-2); text-wrap: pretty; }
+.ab .ab-fact dd { font-family: var(--il-display); font-weight: var(--il-display-w); font-size: clamp(23px, 2.4vw, 34px); line-height: 1.3; color: var(--il-ink); }
+.ab .ab-fact dd small { font-family: var(--il-font); font-size: 15px; font-weight: 600; color: var(--il-ink-2); margin-inline-start: .5em; }
+.ab .ab-fact.is-num dd { font-size: clamp(38px, 4.2vw, 58px); line-height: 1.1; }
+.ab .ab-fact.is-wide { background: var(--il-navy); border-color: var(--il-navy); }
+.ab .ab-fact.is-wide dd { color: var(--il-gold); }
+.ab .ab-fact.is-wide dt { color: var(--il-on-navy); }
+@media (min-width: 760px) { .ab .ab-fact.is-wide { grid-column: span 4; min-height: 168px; } }
+
+/* ---- two-column editorial rows (heading start, text end) ---- */
+.ab .ab-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+@media (min-width: 960px) { .ab .ab-split { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(40px, 6vw, 96px); } .ab .ab-split-h { position: sticky; top: calc(var(--il-head-h) + 28px); align-self: start; } }
+.ab .ab-split-h .il-h2 { font-size: clamp(26px, 2.8vw, 38px); line-height: 1.4; max-width: 11em; }
+.ab .ab-split-b { max-width: 760px; min-width: 0; }
+.ab .ab-p { color: var(--il-ink-2); text-wrap: pretty; }
+.ab .ab-p + .ab-p { margin-top: 16px; }
+.ab .ab-p .il-link { color: var(--il-ink); }
+
+/* ---- «طلاقة باختصار» ---- */
+.ab .ab-list { list-style: none; margin: 0; padding: 0; counter-reset: ab; }
+.ab .ab-list li { counter-increment: ab; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px; padding-block: 18px; border-top: 1px solid var(--il-line-2); color: var(--il-ink); line-height: 1.85; text-wrap: pretty; }
+.ab .ab-list li:first-child { border-top: 0; padding-top: 0; }
+.ab .ab-list li::before { content: counter(ab); font-family: var(--il-display); font-weight: 800; font-size: 15px; line-height: 1.9; color: var(--il-gold-ink); font-variant-numeric: tabular-nums; }
+.ab .ab-tablewrap { margin-top: clamp(32px, 4vw, 48px); background: var(--il-surface); border: 1px solid var(--il-line); border-radius: var(--il-r-l); overflow: hidden; }
+.ab .ab-table { width: 100%; border-collapse: collapse; }
+.ab .ab-table tr + tr { border-top: 1px solid var(--il-line); }
+.ab .ab-table th, .ab .ab-table td { display: block; text-align: start; padding: 0 20px; }
+.ab .ab-table th { padding-top: 14px; font-size: 14px; line-height: 1.6; font-weight: 500; color: var(--il-ink-3); }
+.ab .ab-table td { padding-bottom: 14px; color: var(--il-ink); line-height: 1.75; overflow-wrap: anywhere; }
+@media (min-width: 700px) {
+  .ab .ab-table tr { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; padding-inline: 26px; }
+  .ab .ab-table th, .ab .ab-table td { padding: 16px 0; }
+}
+
+/* ---- timeline ---- */
+.ab .ab-timeline { list-style: none; margin: 0 0 28px; padding: 0; }
+.ab .ab-timeline li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 18px; padding-block: 18px; border-top: 1px solid var(--il-line-2); }
+.ab .ab-timeline li:first-child { padding-top: 0; border-top: 0; }
+.ab .ab-timeline time, .ab .ab-timeline b { font-family: var(--il-display); font-weight: 800; font-size: 22px; line-height: 1.5; color: var(--il-gold-ink); }
+.ab .ab-timeline span { color: var(--il-ink); line-height: 1.9; text-wrap: pretty; }
+
+/* ---- pillars ---- */
+.ab .ab-pillars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 700px) { .ab .ab-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } }
+@media (min-width: 1100px) { .ab .ab-pillars { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ab .ab-pillar { padding: 24px 22px 26px; background: var(--il-surface); border: 1px solid var(--il-line); border-radius: var(--il-r-l); }
+.ab .ab-pillar-n { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--il-sunken); color: var(--il-ink); font-family: var(--il-display); font-weight: 800; font-size: 17px; }
+.ab .ab-pillar h3 { margin-top: 18px; font-family: var(--il-display); font-weight: 800; font-size: 19px; line-height: 1.5; color: var(--il-ink); }
+.ab .ab-pillar p { margin-top: 8px; font-size: 15.5px; line-height: 1.85; color: var(--il-ink-2); text-wrap: pretty; }
+
+/* ---- English version ---- */
+.ab .ab-en-sec { padding-block: 0 clamp(56px, 7vw, 96px); }
+.ab .ab-en { max-width: 760px; margin-inline: auto; }
+.ab .ab-en-body { padding: 0 20px 22px; color: var(--il-ink-2); font-family: var(--il-font); }
+@media (min-width: 760px) { .ab .ab-en-body { padding: 0 26px 26px; } }
+.ab .ab-en-body h3 { font-weight: 700; font-size: 20px; line-height: 1.4; color: var(--il-ink); margin-bottom: 8px; }
+.ab .ab-en-body p + p { margin-top: 12px; }
+.ab .ab-en-body a { display: inline-flex; align-items: center; min-height: 44px; color: var(--il-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* ---- contact band ---- */
+.ab .ab-contact { padding-block: clamp(56px, 8vw, 104px); }
+.ab .ab-contact-in { max-width: 760px; }
+.ab .ab-contact-in > * + * { margin-top: 14px; }
+.ab .ab-contact .il-h2 { font-size: clamp(30px, 4vw, 52px); line-height: 1.3; }
+.ab .ab-contact p { color: var(--il-on-navy); }
+.ab .ab-contact .il-actions { margin-top: 26px; }
+
+/* ---- motion: a short rise on scroll, never hides content ---- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ab .ab-fact, .ab .ab-pillar { animation: ab-rise both linear; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    @keyframes ab-rise { from { opacity: .6; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  }
+}
