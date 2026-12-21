@@ -34,8 +34,8 @@ export function sectionHead({ id, eyebrow, title, titleHtml, lead, leadHtml, lev
 }
 
 /** Breadcrumb. items: [{ href, label }]; the last item is the current page (no href needed). */
-export function crumbs(items, { lang = "ar" } = {}) {
-  const sep = `<span aria-hidden="true">${lang === "en" ? "›" : "‹"}</span>`;
+export function crumbs(items, { lang = "ar", sep: sepChar } = {}) {
+  const sep = `<span aria-hidden="true">${sepChar || (lang === "en" ? "›" : "‹")}</span>`;
   const parts = items.map((it, i) =>
     i === items.length - 1 ? `<span aria-current="page">${esc(it.label)}</span>` : `<a href="${esc(it.href)}">${esc(it.label)}</a>`,
   );

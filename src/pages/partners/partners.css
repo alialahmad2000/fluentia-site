@@ -52,3 +52,7 @@
 .pt .pt-done-mark { width: 72px; height: 72px; border-radius: 50%; background: var(--il-surface); border: 2px solid var(--il-ok); display: grid; place-items: center; color: var(--il-ok); }
 .pt .pt-done-mark svg { width: 34px; height: 34px; }
 .pt .pt-done p { color: var(--il-ink-2); }
+
+.pt .pt-stepk { display: block; font-size: 12px; font-weight: 600; color: var(--il-gold-ink); }
+.pt .sx-step .sx-num { grid-row: span 3; }
+.pt .pt-stepk { grid-column: 2; }

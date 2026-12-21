@@ -27,7 +27,7 @@ export default function ArticlesIndex() {
       </Helmet>
 
       <Section tight className="ar-hub-head">
-        <Crumbs items={[{ href: "/", label: "الرئيسية" }, { label: "المقالات" }]} />
+        <Crumbs sep="/" items={[{ href: "/", label: "الرئيسية" }, { label: "المقالات" }]} />
         <div className="ar-hub-t">
           <p className="il-eyebrow">المقالات</p>
           <h1 className="il-h1">مقالات طلاقة</h1>

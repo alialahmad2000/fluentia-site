@@ -197,7 +197,7 @@ export const Lat = ({ children }) => <bdi className="il-lat" dir="ltr">{children
 /** Package cards. Props: only (["asas","tamayuz","fardi","intensive"]), src (checkout ?src=), who, fit, level, more. */
 export const PackageCards = (props) => <Html html={packageCards(props)} />;
 export const LogoStrip = (props) => <Html html={C.logoStrip(props)} />;
-export const Crumbs = ({ items, lang }) => <Html html={C.crumbs(items, { lang })} />;
+export const Crumbs = ({ items, lang, sep }) => <Html html={C.crumbs(items, { lang, sep })} />;
 export const Updated = ({ iso, lang }) => <Html html={C.updated(iso, { lang })} />;
 export const LinkCards = ({ items, label }) => <Html html={C.linkCards(items, { label })} />;
 export const Steps = ({ items, row, level }) => <Html html={C.steps(items, { row, level })} />;

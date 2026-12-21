@@ -58,3 +58,7 @@
 .ar .ar-end-link a { display: inline-flex; align-items: center; min-height: 44px; color: var(--il-cream); font-weight: 600; text-decoration: underline; text-decoration-color: var(--il-rule-navy-2); text-underline-offset: 5px; }
 .ar .ar-nf { margin-top: 16px; }
 .ar .ar-nf a { text-decoration: underline; }
+
+.ar .il-backrow { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 20px 0; }
+.ar .il-backrow a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--il-line-2); border-radius: var(--il-pill); color: var(--il-ink-2); font-size: 14px; text-decoration: none; background: var(--il-surface); }
+@media (hover: hover) { .ar .il-backrow a:hover { border-color: var(--il-navy); color: var(--il-navy); } }

@@ -64,7 +64,7 @@ export default function WorkEnglishHub() {
       </Helmet>
 
       <Section tight className="we-hero">
-        <Crumbs items={[{ href: "/", label: "الرئيسية" }, { label: "الإنجليزي للعمل" }]} />
+        <Crumbs sep="/" items={[{ href: "/", label: "الرئيسية" }, { label: "الإنجليزي للعمل" }]} />
         <div className="we-hero-grid">
           <div>
             <p className="il-eyebrow">قوائم مجانية قابلة للطباعة</p>

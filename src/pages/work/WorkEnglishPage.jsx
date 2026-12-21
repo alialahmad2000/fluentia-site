@@ -121,7 +121,7 @@ export default function WorkEnglishPage() {
       </Helmet>
 
       <Section tight className="we-hero">
-        <Crumbs items={[{ href: "/", label: "الرئيسية" }, { href: WORK_HUB_PATH, label: "الإنجليزي للعمل" }, { label: page.field }]} />
+        <Crumbs sep="/" items={[{ href: "/", label: "الرئيسية" }, { href: WORK_HUB_PATH, label: "الإنجليزي للعمل" }, { label: page.field }]} />
         <div className="we-hero-grid">
           <div>
             <p className="il-eyebrow">الإنجليزي للعمل</p>
@@ -288,6 +288,7 @@ export default function WorkEnglishPage() {
         </section>
 
         <p className="we-foot">أكاديمية طلاقة · آخر تحديث {page.dateModified}</p>
+        <nav className="il-backrow" aria-label="العودة"><a href="/">طلاقة</a><a href={WORK_HUB_PATH}>الإنجليزي للعمل ←</a></nav>
       </Section>
     </LightPage>
   );

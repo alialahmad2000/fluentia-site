@@ -159,7 +159,7 @@ export default function ArticlePage() {
       </Helmet>
 
       <Section width="read" tight className="ar-art">
-        <Crumbs items={[{ href: "/", label: "الرئيسية" }, { href: "/articles", label: "المقالات" }, { label: article.seoTitle || article.title }]} />
+        <Crumbs sep="/" items={[{ href: "/", label: "الرئيسية" }, { href: "/articles", label: "المقالات" }, { label: article.seoTitle || article.title }]} />
         <header className="ar-head">
           <p className="il-eyebrow">{article.eyebrow}</p>
           <h1 className="il-h1 ar-h1">{article.title}</h1>
@@ -232,6 +232,7 @@ export default function ArticlePage() {
           </div>
           <p className="ar-end-link"><a href="/level-test">أو البدء باختبار تحديد المستوى المجاني — نحو 10 دقائق ←</a></p>
           {article.guide ? <p className="ar-end-link"><a href={article.guide.href}>{article.guide.label} ←</a></p> : null}
+          <nav className="il-backrow" aria-label="العودة"><a href="/"><bdi>Fluentia</bdi></a><a href="/articles">المقالات ←</a></nav>
         </div>
       </Section>
     </LightPage>

@@ -61,6 +61,7 @@ export default function PartnersLanding() {
           {steps.map((s) => (
             <li key={s.num} className="sx-step">
               <span className="sx-num" aria-hidden="true">{s.num}</span>
+              <small className="pt-stepk">الخطوة {s.num}</small>
               <strong>{s.title}</strong>
               <span>{s.desc}</span>
             </li>

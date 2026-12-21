@@ -121,3 +121,7 @@
   .we-term, .we-phrase, .we-mistake, .we-line { break-inside: avoid; }
   .we-sec { padding-top: 18px; }
 }
+
+.we .il-backrow { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 20px 0; }
+.we .il-backrow a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--il-line-2); border-radius: var(--il-pill); color: var(--il-ink-2); font-size: 14px; text-decoration: none; background: var(--il-surface); }
+@media (hover: hover) { .we .il-backrow a:hover { border-color: var(--il-navy); color: var(--il-navy); } }
