@@ -46,6 +46,7 @@ Started 2026-12-20. An orchestrator runs ONE fresh subagent per phase, in order.
 | P8 | Sweep A: `/work-english*`, `/articles*`, `/journal*`, `/verbs`, `/meeting`, `/executive`, `/partners*`, `/waves` | sonnet | DONE |
 | P9 | Sweep B: `/careers` (ar/en + pledge/invite), legal pages, 404, `/elite`, `/i/:code`, `/m/:token`, booking pages, static pages in `public/` such as support, `/checkout/*` + welcome (visual layer only; payment logic untouched), plus anything else ROUTES.md marks dark | opus | DONE |
 | P10 | Full production QA of every URL (spec Self-check), independent design critique, fixes, final re-check → `REPORT.md` | sonnet | DONE (see P10 log, REPORT.md) |
+| P11 | Supabase restored: re-verify every REPORT.md §5 item on production with live data, fix visual defects | opus | DONE (see P11 log, REPORT.md §5) |
 
 Out of scope: `/` itself, noindex archives (`/home-dark /home-v1 /join-v1 /classic /v1 /v2 /v4 /v5 /cine* /journey /ascent /aurora /legacy /preview* /start-v1 /level-test-v1 /join-classic`), `/tour`, app.fluentia.academy.
 
@@ -176,3 +177,14 @@ Live `/adults` at 1440 (scroll 0 and 700):
 - **Critique:** premium-ui-critic on 11 pages; 3 real issues fixed, 4 claims rejected after checking, rest judged taste/frozen copy. Details in REPORT.md §7.
 - **Still open (needs Ali / Supabase restore):** every data-driven check in REPORT.md §5 (Moyasar form on /checkout/*, level-test result + teaser chip, forms, token pages). Legacy unused files left in place (REPORT.md §4).
 
+### P11 log (2026-12-21) — live-data re-check after the Supabase restore — DONE
+- **Commits:** a363b0a + 8df6b8a (visual fixes), + this REPORT/HANDOFF commit. No foreign commits on main during the phase.
+- **Fixes:** `.sx-moy` skin in sprint.css for the Moyasar form on `/meeting` (class replaces three inline styles on the holder, logic untouched); `.ja-copy-value:not([dir])` aligned under its label (bank panel on checkout, `/join/meeting`, apply outcome); `.co-bar-l` / `.co-bar-t` for the long full-fluency total at 390; duplicate FAQ eyebrow on `/partners` (came from 2a84142).
+- **Verified / not exercised:** table in REPORT.md §5.
+- **Rows created by the one real level-test run** (QA phone, name «اختبار», nothing deleted): `level_test_results` ebd7b493-aeb6-45e5-b303-8d5b0dfd019a; `meeting_requests` 86e73772-d429-4d28-86dd-b8b8f1522fba (pending_review); `crm_events` 5e61bbdf-3977-4088-b08a-60573b704876; `notifications` df1ce4d6-3437-4317-b04b-bce66fc9e1dd; `email_log` 2376 (sent) and 2375 (suppressed). It attached to the existing QA lead 9f4cb21b-2fe2-4275-884d-a3f6716722e7 (still soft-deleted and do-not-contact); no new lead.
+- **Messages:** the run sent ONE email to the academy's own admin inbox and one admin bell, both marked «اختبار». No customer message: the crm, join and sales outboxes stayed empty.
+- **Invalid-token checks** on pledge and invite each wrote a rate-limit row only.
+- **Analytics:** all third-party pixels were blocked. Cloudflare's own first-party beacon (`/cdn-cgi/rum`) was not blocked in the checkout and level-test runs, nor by shot/selfcheck/top, so a few anonymous page views may have been counted.
+- **Results:** self-check 134 pages, 3,364 checks at 390 and 1440, 0 FAIL; parity 130 URLs, 0 FAILED, 112 clean, 18 known "moved to header/footer" warnings.
+- **Not ours, reported:** `/waves` (12 of 12 left) and checkout («باقي 3 مقاعد») disagree on seats for the same next group; two live sources, see REPORT.md §5.
+- **Still open:** a real payment end to end (`/checkout/*` → `/checkout/welcome`, `/meeting` paid verify) needs Ali's go because it spends money. The pending test meeting request above can be closed by an admin.

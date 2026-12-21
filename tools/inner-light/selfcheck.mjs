@@ -248,6 +248,6 @@ writeFileSync(join(outDir, "selfcheck.json"), JSON.stringify({ baseUrl, at: new 
 console.log(`\nselfcheck ${baseUrl}  pages ${pagesChecked}  checks ${results.length}  FAIL ${fails.length}\n`);
 for (const [k, v] of Object.entries(byCheck)) console.log(`${v.fail ? "FAIL" : " ok "}  ${k.padEnd(52)} ${v.pass} pass${v.fail ? ", " + v.fail + " fail" : ""}`);
 if (fails.length) { console.log("\nFailures:"); for (const f of fails.slice(0, 60)) console.log(`  ${f.path}  [${f.pass}] ${f.check}: ${f.detail}`); }
-console.log("\nPending Supabase restore (not counted):"); for (const s of PENDING_SUPABASE) console.log("  - " + s);
+console.log("\nLive-data steps, checked by hand (last: P11, REPORT.md section 5), not counted:"); for (const s of PENDING_SUPABASE) console.log("  - " + s);
 console.log(`\nreport: ${join(outDir, "selfcheck.json")}`);
 process.exitCode = fails.length ? 1 : 0;
