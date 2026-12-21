@@ -1,5 +1,4 @@
-import { PRICES, fmt } from '../content/prices.js';
-const WA_NUMBER = "966558669974";
+import { whatsappUrl } from "./contact.js";
 const REF_COOKIE_NAME = "flu_ref";
 const COOKIE_DAYS = 60; // same window as affiliateTracking.js
 
@@ -37,19 +36,9 @@ export function getRefCode() {
   return null;
 }
 
+/** wa.me link with the referral code, or null while CONTACT.whatsapp is null (nothing may render then). */
 export function buildWhatsAppUrl(baseMessage) {
   const ref = getRefCode();
   const message = ref ? `${baseMessage}\n\n(رمز الإحالة: ${ref})` : baseMessage;
-  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+  return whatsappUrl(message);
 }
-
-export const WA_MESSAGES = {
-  general: "مرحباً، أبي أستفسر عن أكاديمية طلاقة 🌸",
-  subscribe: "مرحباً، أبي أشترك في أكاديمية طلاقة 🌸",
-  placement: "مرحباً، خلّصت اختبار تحديد المستوى وأبي أعرف خطوتي الجاية 🌸",
-  packageAsas: `مرحباً، أبي أشترك في باقة الأساس (${fmt(PRICES.asas)} ريال) 🌸`,
-  packageTalaqa: "مرحباً، أبي أشترك في باقة الطلاقة (1200 ريال) 🌸",
-  packageTamayuz: `مرحباً، أبي أشترك في باقة التميّز (${fmt(PRICES.tamayuz)} ريال) 🌸`,
-  packageVip: `مرحباً، أبي أشترك في باقة التدريب الفردي (${fmt(PRICES.fardi)} ريال شهرياً) 🌸`,
-  packageIntensive: `مرحباً، أبي أشترك في باقة التدريب الفردي المكثّف (${fmt(PRICES.fardi_intensive)} ريال) 🌸`,
-};

@@ -145,6 +145,7 @@ function onCtaClick(a, href, e) {
 function prepareHold(a, href, e) {
   try {
     if (!e || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
+    if (a.hasAttribute("data-register")) return null; // opens the sheet in place: nothing to hold, and a held tap would swallow the opener
     if (!href || href.startsWith("#") || (a.target && a.target !== "_self") || a.hasAttribute("download")) return null;
     if (window.__previewNoTrack) return null;
     const tt = window.ttq;

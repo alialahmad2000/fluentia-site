@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ROOMS, neighbours, roomPath } from "../rooms";
-import { buildWhatsAppUrl } from "../../lib/whatsapp";
+import { registerAttrObj } from "../../register/attrs";
 
 /**
  * The tour's own chrome, shared by every room: a slim bar on top, an intro
@@ -12,10 +12,9 @@ import { buildWhatsAppUrl } from "../../lib/whatsapp";
  * html/body type and colour) never restyle it, and it never restyles them.
  */
 
-const WA_TOUR = "مرحباً، شفت جولة منصة طلاقة وأبي أبدأ معكم 🌸\n(من صفحة جولة المنصة)";
-
-export function whatsappHref() {
-  return buildWhatsAppUrl(WA_TOUR);
+/** Props for every tour CTA: «سجّل اهتمامك» (the registration sheet; /register is the no-JS link). */
+export function tourRegister() {
+  return registerAttrObj({ pkg: "unsure", goal: "other", from: "tour" });
 }
 
 function Mark({ size = 26 }) {
@@ -56,8 +55,8 @@ export function TourBar({ slug }) {
               <span aria-hidden>←</span>
             </Link>
           )}
-          <a className="tour-btn tour-btn-solid tour-bar-cta" data-cta={`tour_bar_${slug}`} href={whatsappHref()} target="_blank" rel="noopener noreferrer">
-            ابدأ بمحادثة
+          <a className="tour-btn tour-btn-solid tour-bar-cta" data-cta={`tour_bar_${slug}`} {...tourRegister()}>
+            سجّل اهتمامك
           </a>
         </div>
       </div>
@@ -89,14 +88,14 @@ export function TourEnd({ slug }) {
       <div className="tour-end-in">
         <p className="tour-end-lead">ما جرّبته هنا جزء من المنهج. داخل المنصة تجد المنهج كاملاً، ومدرّباً يتابع كل ما تنجزه.</p>
         <div className="tour-end-actions">
-          <a className="tour-btn tour-btn-solid" data-cta={`tour_end_${slug}`} href={whatsappHref()} target="_blank" rel="noopener noreferrer">
-            ابدأ بمحادثة
+          <a className="tour-btn tour-btn-solid" data-cta={`tour_end_${slug}`} {...tourRegister()}>
+            سجّل اهتمامك
           </a>
           <a className="tour-btn tour-btn-ghost" data-cta={`tour_end_${slug}_level_test`} href="/level-test">
             اختبر مستواك مجاناً
           </a>
         </div>
-        <p className="tour-end-note">محادثة أولى مجانية، بدون التزام.</p>
+        <p className="tour-end-note">نتواصل معك شخصيًا خلال 24 ساعة.</p>
 
         {next ? (
           <Link to={roomPath(next.slug)} className="tour-end-next">

@@ -6,7 +6,8 @@
  * only trusted, already-escaped markup (our own content, never user input).
  * Usage + examples: docs/inner-light/COMPONENTS.md
  */
-import { esc, ICON, waLink } from "./shell.js";
+import { esc, ICON } from "./shell.js";
+import { registerAttrs } from "../register/attrs.js";
 
 const attrs = (o = {}) =>
   Object.entries(o)
@@ -48,18 +49,20 @@ export function updated(iso, { lang = "ar", label } = {}) {
   return `<p class="il-updated">${esc(l)} <time datetime="${esc(iso)}">${dateText(iso, lang)}</time></p>`;
 }
 
-/** A button or a link styled as one. variant: primary | secondary | quiet | wa. */
+/** A button or a link styled as one. variant: primary | secondary | quiet. */
 export function button({ href, label, labelHtml, variant = "primary", size, block = false, cta, external = false, arrow = false, attrs: extra = {} } = {}) {
   const cls = ["il-btn", `il-btn--${variant}`, size === "sm" && "il-btn--sm", block && "il-btn--block"].filter(Boolean).join(" ");
-  const inner = `${variant === "wa" ? ICON.wa(20) : ""}<span>${labelHtml ?? esc(label)}</span>${arrow ? ICON.arrow(18) : ""}`;
+  const inner = `<span>${labelHtml ?? esc(label)}</span>${arrow ? ICON.arrow(18) : ""}`;
   const ext = external ? { target: "_blank", rel: "noopener noreferrer" } : {};
   if (!href) return `<button type="button" class="${cls}"${attrs({ "data-cta": cta, ...extra })}>${inner}</button>`;
   return `<a class="${cls}" href="${esc(href)}"${attrs({ "data-cta": cta, ...ext, ...extra })}>${inner}</a>`;
 }
 
-/** The WhatsApp button: white, bordered, green mark. `text` = the prefilled message (verbatim from the page). */
-export function waButton({ text, label = "تواصل معنا واتساب", labelHtml, cta, size, block } = {}) {
-  return button({ href: waLink(text), label, labelHtml, variant: "wa", cta, size, block, external: true });
+/** «سجّل اهتمامك»: a real link to /register?… that opens the registration sheet in place (src/register/attrs.js).
+ *  `ctx` = { pkg, goal, from, level, detail, kind, plan }, the pre-fill. */
+export function registerButton({ ctx = {}, label = "سجّل اهتمامك", labelHtml, cta, variant = "primary", size, block } = {}) {
+  const cls = ["il-btn", `il-btn--${variant}`, size === "sm" && "il-btn--sm", block && "il-btn--block"].filter(Boolean).join(" ");
+  return `<a class="${cls}"${registerAttrs(ctx)}${cta ? ` data-cta="${esc(cta)}"` : ""}><span>${labelHtml ?? esc(label)}</span></a>`;
 }
 
 /** A row of buttons. */

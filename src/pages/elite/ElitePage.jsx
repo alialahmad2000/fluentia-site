@@ -20,14 +20,14 @@ import Seo from "../../components/Seo";
 import { PRICES, fmt } from "../../content/prices";
 import { ELITE_AFTER, ELITE_HERO, ELITE_TIERS, FOUNDER_SIGN, TOP_EXPERIENCE } from "../../content/eliteContent";
 import { MARK_BOX, MARK_PATHS } from "../../lib/brandMark";
-import { buildWhatsAppUrl } from "../../lib/whatsapp";
+import { registerAttrObj } from "../../register/attrs";
 import { checkoutPath, fetchCheckoutConfig, soldOut } from "../../lib/siteCheckout";
 import { SOLD_LABEL } from "../checkout/BuyButton";
 import PriorityForm from "../checkout/PriorityForm";
 import "../apply/apply.css"; // .ja-input / .ja-btn used by PriorityForm (tokens re-set on .el-prio)
 import eliteCss from "./elite.css?inline";
 
-const WA_STATIC = `https://wa.me/966558669974?text=${encodeURIComponent(ELITE_AFTER.waText)}`;
+const ELITE_REG = registerAttrObj({ pkg: "unsure", goal: "other", from: "elite_ask", detail: "سؤال عن برنامج النخبة والطلاقة الكاملة" });
 
 /** Live config after mount only: the first client render equals the prerendered HTML (no hydration mismatch). */
 function useLiveConfig() {
@@ -153,8 +153,6 @@ function Tier({ tier, cfg, index }) {
 
 export default function ElitePage() {
   const cfg = useLiveConfig();
-  const [wa, setWa] = useState(WA_STATIC);
-  useEffect(() => { setWa(buildWhatsAppUrl(ELITE_AFTER.waText)); }, []);
   const afterRef = useReveal();
   const expRef = useReveal();
 
@@ -224,7 +222,7 @@ export default function ElitePage() {
           <div className="el-wrap el-after-grid">
             <h2 className="el-after-h" id="el-after-h">{ELITE_AFTER.title}</h2>
             <p className="el-after-text">{ELITE_AFTER.text}</p>
-            <p className="el-ask">{ELITE_AFTER.ask} <a href={wa} target="_blank" rel="noopener noreferrer">{ELITE_AFTER.askLink}</a></p>
+            <p className="el-ask">{ELITE_AFTER.ask} <a {...ELITE_REG}>{ELITE_AFTER.askLink}</a></p>
           </div>
         </section>
       </main>

@@ -3,7 +3,7 @@ import CheckoutMark from './CheckoutMark';
 /**
  * Checkout header (P5 redesign): small logo + a quiet «رجوع». No site nav, no footer links.
  * «رجوع» goes back in history when the visitor came from this site, else to the packages on the homepage.
- * `end` replaces «رجوع» (the welcome page shows the WhatsApp help link instead).
+ * `end` replaces «رجوع» (the welcome page shows the call help link instead).
  */
 export default function CoHeader({ end = null }) {
   const back = (e) => {

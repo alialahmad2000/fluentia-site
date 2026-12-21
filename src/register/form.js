@@ -6,11 +6,12 @@ import { clearDraft, loadDraft, saveDraft } from "./draft";
 import { trackSuccess } from "./tracking";
 import { getAttribution } from "../lib/attribution";
 import { getStoredRef, getVisitorId } from "../utils/affiliateTracking";
-import { CONTACT } from "../lib/contact";
+import { CONTACT, whatsappUrl } from "../lib/contact";
 
 const PKG_SET = new Set(PACKAGES.map((p) => p[0]));
 const GOAL_SET = new Set(GOALS.map((p) => p[0]));
 const EXTRA_KEYS = ["company", "team_size", "level", "from", "plan", "note"];
+const TEAM_SIZES = [["1-5", "1 إلى 5"], ["6-20", "6 إلى 20"], ["21-50", "21 إلى 50"], ["51-200", "51 إلى 200"], ["200+", "أكثر من 200"]];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 let uid = 0;
 
@@ -26,12 +27,15 @@ export function cleanLocation(s, fallback) {
 export function createForm({ ctx = {}, onClose } = {}) {
   const id = "rg" + ++uid;
   const draft = loadDraft();
+  const biz = ctx.kind === "business"; // /business: a company asks, so it gives the company and the team size
   const v = {
     name: ctx.name ?? draft.name ?? "",
     phone: ctx.phone ?? draft.phone ?? "",
     email: draft.email ?? "",
-    pkg: PKG_SET.has(ctx.pkg) ? ctx.pkg : PKG_SET.has(draft.pkg) ? draft.pkg : "",
-    goal: GOAL_SET.has(ctx.goal) ? ctx.goal : GOAL_SET.has(draft.goal) ? draft.goal : "",
+    pkg: biz ? "unsure" : PKG_SET.has(ctx.pkg) ? ctx.pkg : PKG_SET.has(draft.pkg) ? draft.pkg : "",
+    goal: biz ? "work" : GOAL_SET.has(ctx.goal) ? ctx.goal : GOAL_SET.has(draft.goal) ? draft.goal : "",
+    company: ctx.extra?.company ?? (biz ? draft.company : "") ?? "",
+    teamSize: ctx.extra?.team_size ?? (biz ? draft.teamSize : "") ?? "",
     goalDetail: ctx.goalDetail ?? draft.goalDetail ?? "",
     time: draft.time || "",
     pref: draft.pref || "call",
@@ -72,7 +76,7 @@ export function createForm({ ctx = {}, onClose } = {}) {
     refs[key + "Inputs"] = [];
     for (const [val, text] of options) {
       const input = h("input", { type: "radio", name: `${id}-${key}`, value: val, class: "rg-chip-in" });
-      if (v[key === "time" ? "time" : key === "pref" ? "pref" : key] === val) input.checked = true;
+      if (v[key] === val) input.checked = true;
       let was = input.checked;
       input.addEventListener("pointerdown", () => { was = input.checked; });
       input.addEventListener("keydown", (e) => { if (e.key === " ") was = input.checked; });
@@ -117,6 +121,10 @@ export function createForm({ ctx = {}, onClose } = {}) {
   const detailIn = h("input", { type: "text", id: `${id}-detail`, class: "rg-input", name: "goal_detail", maxlength: "200", enterkeyhint: "next", value: v.goalDetail, autocomplete: "off" });
   detailIn.addEventListener("input", () => { v.goalDetail = detailIn.value; persist(); });
 
+  const companyIn = h("input", { type: "text", id: `${id}-company`, class: "rg-input", name: "organization", autocomplete: "organization", enterkeyhint: "next", maxlength: "80", required: "true", "aria-required": "true", value: v.company });
+  companyIn.addEventListener("input", () => { v.company = companyIn.value; persist(); if (touched.company) validateField("company"); });
+  companyIn.addEventListener("blur", () => { touched.company = true; validateField("company"); });
+
   const hp = h("input", { type: "text", name: "fx_hp", tabindex: "-1", autocomplete: "off", "aria-hidden": "true" });
   const hpWrap = h("div", { class: "rg-hp", "aria-hidden": "true" }, hp);
 
@@ -125,6 +133,8 @@ export function createForm({ ctx = {}, onClose } = {}) {
   const pkgF = chips("pkg", "الباقة اللي تهمّك", PACKAGES, { required: true });
   const goalF = chips("goal", "هدفك من الإنجليزي", GOALS, { required: true });
   const detailF = h("div", { class: "rg-field rg-detail", hidden: "true" }, h("label", { class: "rg-label", for: detailIn.id }, "وش هدفك بالتحديد؟", h("span", { class: "rg-opt", text: "اختياري" })), detailIn);
+  const companyF = biz ? field("company", "اسم الشركة", companyIn) : null;
+  const teamF = biz ? chips("teamSize", "عدد الفريق", TEAM_SIZES, { optional: true, deselect: true }) : null;
   const timeF = chips("time", "أنسب وقت للتواصل", TIMES, { optional: true, deselect: true });
   const prefF = chips("pref", "طريقة التواصل", PREFS, {});
   const emailF = field("email", "الإيميل", emailIn, { optional: true });
@@ -144,6 +154,7 @@ export function createForm({ ctx = {}, onClose } = {}) {
     let msg = "";
     if (key === "name") { if (v.name.trim().length < 2) msg = COPY.errName; }
     else if (key === "phone") { if (!normalizePhone(v.phone).ok) msg = COPY.errPhone; }
+    else if (key === "company") { if (v.company.trim().length < 2) msg = "اكتب اسم الشركة."; }
     else if (key === "pkg") { if (!v.pkg) msg = COPY.errPackage; }
     else if (key === "goal") { if (!v.goal) msg = COPY.errGoal; }
     else if (key === "email") {
@@ -153,14 +164,14 @@ export function createForm({ ctx = {}, onClose } = {}) {
     }
     const err = refs[key + "Err"];
     if (err) err.textContent = msg;
-    const inp = { name: nameIn, phone: phoneIn, email: emailIn }[key];
+    const inp = { name: nameIn, phone: phoneIn, email: emailIn, company: companyIn }[key];
     if (inp) inp.setAttribute("aria-invalid", msg ? "true" : "false");
     if (refs[key + "Inputs"]) refs[key + "Inputs"].forEach((i) => i.setAttribute("aria-invalid", msg ? "true" : "false"));
     return !msg;
   }
 
   function validateAll() {
-    const order = ["name", "phone", "pkg", "goal", "email"];
+    const order = biz ? ["name", "phone", "company", "email"] : ["name", "phone", "pkg", "goal", "email"];
     let first = null;
     for (const k of order) {
       touched[k] = true;
@@ -169,7 +180,7 @@ export function createForm({ ctx = {}, onClose } = {}) {
     return first;
   }
   function focusKey(k) {
-    const el = { name: nameIn, phone: phoneIn, email: emailIn }[k] || (refs[k + "Inputs"] && (refs[k + "Inputs"].find((i) => i.checked) || refs[k + "Inputs"][0]));
+    const el = { name: nameIn, phone: phoneIn, email: emailIn, company: companyIn }[k] || (refs[k + "Inputs"] && (refs[k + "Inputs"].find((i) => i.checked) || refs[k + "Inputs"][0]));
     if (el) { el.focus({ preventScroll: false }); try { el.scrollIntoView({ block: "center", behavior: "auto" }); } catch { /* ignore */ } }
   }
 
@@ -201,6 +212,7 @@ export function createForm({ ctx = {}, onClose } = {}) {
     const loc = ctx.formLocation || "sheet";
     const extra = {};
     if (ctx.extra && typeof ctx.extra === "object") for (const k of EXTRA_KEYS) if (ctx.extra[k]) extra[k] = String(ctx.extra[k]).slice(0, 200);
+    if (biz) { extra.company = v.company.trim().slice(0, 80); if (v.teamSize) extra.team_size = v.teamSize; }
     if (ctx.level) extra.level = String(ctx.level).slice(0, 60);
     if (ctx.from) extra.from = String(ctx.from).slice(0, 60);
     const p = {
@@ -284,10 +296,16 @@ export function createForm({ ctx = {}, onClose } = {}) {
     try { box.scrollIntoView({ block: "start" }); } catch { /* ignore */ }
   }
 
+  /* The ONLY WhatsApp mention on the form: a small secondary line, and only once CONTACT.whatsapp is set. */
+  function waLine() {
+    const url = whatsappUrl("السلام عليكم، سجّلت اهتمامي من موقع طلاقة وأبي أكمل معكم.");
+    return url ? h("a", { class: "rg-wa", href: url, target: "_blank", rel: "noopener noreferrer", "data-cta": "register_wa_secondary", text: "أو راسلنا واتساب" }) : null;
+  }
+
   /* ---------- assemble ---------- */
   const form = h("form", { class: "rg-form", novalidate: "true", autocomplete: "on", "aria-label": COPY.title, onsubmit: onSubmit },
-    nameF, phoneF, pkgF, goalF, detailF, timeF, prefF, emailF, hpWrap, alertBox,
-    h("div", { class: "rg-foot" }, submitBtn),
+    nameF, phoneF, ...(biz ? [companyF, teamF] : [pkgF, goalF, detailF]), timeF, prefF, emailF, hpWrap, alertBox,
+    h("div", { class: "rg-foot" }, submitBtn, waLine()),
   );
   root.append(form);
   syncGoalDetail();

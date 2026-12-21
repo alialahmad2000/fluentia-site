@@ -4,7 +4,6 @@ import { Helmet } from "react-helmet-async";
 import { SUPABASE_URL, SUPABASE_ANON } from "../../utils/tracking";
 import { rememberInviteRef } from "../../utils/affiliateTracking";
 import { fireLeadTracking, stripPhone, toLocalPhone, toAsciiDigits } from "../../lib/leads/submitLead";
-import { buildWhatsAppUrl } from "../../lib/whatsapp";
 import "./invite.css";
 // inner-light P9: on the light system (site header + footer, light tokens in invite.css). Words, calls, tracking unchanged.
 import { LightPage } from "../../inner-light";
@@ -47,17 +46,15 @@ function copyFor(en, info) {
   if (en) {
     return {
       title: name ? <><bdi>{name}</bdi> invited you to Fluentia</> : "You're invited to Fluentia",
-      sub: "Fluentia is an online English academy for adults: live classes with trainers, and a platform that keeps track of your progress. Leave your name and number and our team will message you on WhatsApp.",
+      sub: "Fluentia is an online English academy for adults: live classes with trainers, and a platform that keeps track of your progress. Leave your name and number and our team will contact you personally within 24 hours.",
       formTitle: "Send your details",
       name: "Your name", phone: "Mobile number", send: "Send", sending: "Sending…",
       nameErr: "Write your name.", phoneErr: "A Saudi mobile number, starting with 5.",
-      consent: "By sending, you agree that the Fluentia team contacts you on WhatsApp.",
+      consent: "By sending, you agree that the Fluentia team contacts you by phone or email.",
       offline: "No connection. Check the internet and try again.",
       error: "Could not send. Try again.",
       doneTitle: (n) => `Thanks, ${n}`,
-      doneSub: "The Fluentia team will message you on WhatsApp soon. Want to start the chat now?",
-      wa: "Open WhatsApp",
-      waMsg: (n, p) => `Hello, I came through an invite link and would like to know the subscription details\nName: ${n}\nMobile: ${p}`,
+      doneSub: "The Fluentia team will contact you personally within 24 hours.",
       appTitle: "The Fluentia app",
       appSub: "Classes, homework and your progress, on your iPhone.",
       app: "Download on the App Store",
@@ -68,17 +65,15 @@ function copyFor(en, info) {
   }
   return {
     title: name ? <><bdi>{name}</bdi> {female ? "تدعوك" : "يدعوك"} إلى طلاقة</> : "دعوة خاصة إلى طلاقة",
-    sub: "أكاديمية طلاقة لتعلّم الإنجليزية أونلاين للكبار: حصص مباشرة مع مدرّبين، ومنصّة تتابع تقدّمك. اترك اسمك ورقمك ونتواصل معك على واتساب.",
+    sub: "أكاديمية طلاقة لتعلّم الإنجليزية أونلاين للكبار: حصص مباشرة مع مدرّبين، ومنصّة تتابع تقدّمك. اترك اسمك ورقمك ونتواصل معك شخصيًا خلال 24 ساعة.",
     formTitle: "سجّل بياناتك",
     name: "الاسم", phone: "رقم الجوال", send: "إرسال", sending: "يُرسَل…",
     nameErr: "اكتب اسمك.", phoneErr: "رقم جوال سعودي يبدأ بـ 5.",
-    consent: "بالإرسال توافق على تواصل فريق طلاقة معك على واتساب.",
+    consent: "بالإرسال توافق على تواصل فريق طلاقة معك عبر الجوال أو البريد.",
     offline: "ما فيه اتصال. تأكد من الإنترنت وأعد المحاولة.",
     error: "تعذّر الإرسال. أعد المحاولة.",
     doneTitle: (n) => `وصلنا طلبك يا ${n}`,
-    doneSub: "فريق طلاقة يتواصل معك على واتساب قريبًا. تبي تبدأ المحادثة الحين؟",
-    wa: "افتح واتساب",
-    waMsg: (n, p) => `السلام عليكم، جيت عن طريق رابط دعوة وأبي أعرف تفاصيل الاشتراك\nالاسم: ${n}\nالجوال: ${p}`,
+    doneSub: "فريق طلاقة يتواصل معك شخصيًا خلال 24 ساعة.",
     appTitle: "تطبيق طلاقة",
     appSub: "حصصك وواجباتك وتقدّمك، على جوالك.",
     app: "حمّل التطبيق من App Store",
@@ -146,7 +141,7 @@ export default function InvitePage() {
         hp,
         defaultSource: "referral",
       });
-      setDone({ first: cleanName.split(/\s+/)[0], wa: buildWhatsAppUrl(t.waMsg(cleanName, phoneLocal)) });
+      setDone({ first: cleanName.split(/\s+/)[0] });
       setStatus("done");
     } catch {
       busy.current = false;
@@ -187,7 +182,6 @@ export default function InvitePage() {
             <div className="inv-done">
               <h2 className="inv-h2">{t.doneTitle(done.first)}</h2>
               <p className="inv-muted">{t.doneSub}</p>
-              <a className="inv-btn inv-btn--primary" href={done.wa} target="_blank" rel="noopener noreferrer">{t.wa}</a>
             </div>
           ) : (
             <form onSubmit={onSubmit} noValidate>

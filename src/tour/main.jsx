@@ -23,7 +23,7 @@ const ROOM_MODULES = {
 };
 
 // Same boot as the main site (src/main.jsx): remember where the visitor came
-// from, and count every WhatsApp tap (CTAs carry data-cta).
+// from, and count every CTA tap (CTAs carry data-cta).
 captureAttribution();
 installWhatsAppClickTracking();
 

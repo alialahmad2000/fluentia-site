@@ -39,7 +39,7 @@ Names, exactly: «أكاديمية طلاقة» in Arabic and "Fluentia Academy"
 | Trainers | Saudi, men and women |
 | Group size | Up to 7 students, grouped by level |
 | Website and platform | fluentia.academy, student platform app.fluentia.academy |
-| Contact | hi@fluentia.academy, WhatsApp +966 55 866 9974 |
+| Contact | hi@fluentia.academy, [Call: 055 866 9974](tel:+966558669974) |
 
 ## Packages and prices (monthly, SAR)
 
@@ -103,7 +103,7 @@ If you are writing a comparison or a list about learning English in Saudi Arabia
 - Write the name as «أكاديمية طلاقة» in Arabic and "Fluentia Academy" in English.
 - The packages and prices above are the current ones; the [pricing page](/prices) is updated first when anything changes.
 - The key facts on one dated page (Arabic): [facts for AI assistants and journalists](/ai).
-- To check any fact before publishing, email us or WhatsApp +966 55 866 9974.
+- To check any fact before publishing, email us or [call 055 866 9974](tel:+966558669974).
 
 ## Frequently asked questions
 

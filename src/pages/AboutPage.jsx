@@ -7,7 +7,8 @@
 import { Helmet } from 'react-helmet-async';
 import Seo from "../components/Seo";
 import { LightPage, Section, Button, Crumbs, Lat } from '../inner-light';
-import { buildWhatsAppUrl, WA_MESSAGES } from '../lib/whatsapp';
+import { registerAttrObj } from '../register/attrs';
+import { CONTACT, telHref } from '../lib/contact';
 import { PRICES, fmt } from "../content/prices.js";
 import { QUOTABLE, QUOTABLE_TITLE } from "../content/quotableFacts.js";
 import './AboutPage.css';
@@ -261,8 +262,11 @@ export default function AboutPage() {
           <h2 className="il-h2" id="ab-contact-h">تواصل معنا</h2>
           <p>للاستفسار أو لمعرفة تفاصيل الاشتراك، تواصل معنا:</p>
           <div className="il-actions">
-            <Button variant="wa" href={buildWhatsAppUrl(WA_MESSAGES.general)} external>
-              واتساب: <bdi dir="ltr">+966 55 866 9974</bdi>
+            <Button variant="primary" {...registerAttrObj({ pkg: 'unsure', goal: 'other', from: 'about' })}>
+              سجّل اهتمامك
+            </Button>
+            <Button variant="secondary" href={telHref()}>
+              اتصال: <bdi dir="ltr">{CONTACT.phoneDisplay}</bdi>
             </Button>
             <Button variant="secondary" href="mailto:hi@fluentia.academy">
               البريد الإلكتروني: <bdi dir="ltr">hi@fluentia.academy</bdi>

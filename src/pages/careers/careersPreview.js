@@ -8,7 +8,6 @@
  * writes them from the applicant's answers).
  */
 
-const ACADEMY_WA = "966558669974";
 const G = (g, m, f) => (g === "f" ? f : m);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -136,11 +135,9 @@ function sampleBooking(name, iso) {
   const end = new Date(new Date(start).getTime() + 15 * 60_000);
   const z = (d) => new Date(d).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const first = String(name || "").trim().split(/\s+/)[0] || "";
-  const wa = `السلام عليكم، معك ${first} — حجزت مقابلة توظيف مع أكاديمية طلاقة (${when}) وأحتاج أغيّر الموعد.`;
   return {
     when_ar: when, start, end: end.toISOString(), meet_link: "https://meet.google.com/",
     gcal: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("مقابلة توظيف — أكاديمية طلاقة")}&dates=${z(start)}/${z(end)}`,
-    wa_link: `https://wa.me/${ACADEMY_WA}?text=${encodeURIComponent(wa)}`,
   };
 }
 
@@ -150,7 +147,7 @@ export function previewOutcome(kind, gender, name) {
   if (kind === "booked") {
     const booking = sampleBooking(name);
     return { kind: "booked", title_ar: "تم حجز موعدك", booking,
-      body_ar: `موعد مكالمتك مع الفريق: ${booking.when_ar} بتوقيت الرياض (15 دقيقة). ${G(g, "بنرسل لك التفاصيل، وإذا احتجت تغيّر الموعد راسلنا على واتساب.", "بنرسل لك التفاصيل، وإذا احتجتي تغيّرين الموعد راسلينا على واتساب.")}` };
+      body_ar: `موعد مكالمتك مع الفريق: ${booking.when_ar} بتوقيت الرياض (15 دقيقة). ${G(g, "بنرسل لك التفاصيل، وإذا احتجت تغيّر الموعد اتصل بنا.", "بنرسل لك التفاصيل، وإذا احتجتي تغيّرين الموعد اتصلي بنا.")}` };
   }
   if (kind === "received" || kind === "received_noemail" || kind === "thanks") return receivedOutcome(g, kind === "received_noemail");
   if (kind === "withdrew") { const c = JP_CLOSE(g); return { kind: "withdrew", title_ar: c.title, body_ar: c.body }; }
@@ -164,7 +161,7 @@ function receivedOutcome(g, noEmail) {
   return { kind: "received", title_ar: "تم استلام طلبك بنجاح", need_email: !!noEmail, email_hint: noEmail ? "" : "pr•••••@example.com",
     body_ar: G(g, "شكرًا لك! نراجع الطلبات بعناية.", "شكرًا لكِ! نراجع الطلبات بعناية."),
     points: [G(g, "إذا تم ترشيحك للمقابلة بيوصلك إيميل فيه الدعوة والموعد.", "إذا تم ترشيحكِ للمقابلة بيوصلكِ إيميل فيه الدعوة والموعد."),
-      G(g, "لا داعي ترسل لنا على الواتساب للاستفسار عن الطلب.", "لا داعي ترسلين لنا على الواتساب للاستفسار عن الطلب.")] };
+      G(g, "لا داعي ترسل لنا للاستفسار عن الطلب.", "لا داعي ترسلين لنا للاستفسار عن الطلب.")] };
 }
 
 /* ── v5 (2026-11-22): the honest job preview + seriousness + strengths, and the formal pledge last.

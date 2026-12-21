@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from "react-router-dom";
 import { getStoredRef, getVisitorId } from './utils/affiliateTracking';
-import { buildWhatsAppUrl, WA_MESSAGES } from './lib/whatsapp';
+import { openRegister, registerHref } from './register/open';
 import { fireTikTokLeadEvents, fireTikTokViewContent } from './lib/tiktokPixel';
 import { trackOpenAILead, trackOpenAIPageView } from './lib/openaiPixel';
 import CookieBanner from './components/CookieBanner';
@@ -141,19 +141,6 @@ const VFallback = (
 
 /* ─── UTM Source ─── shared with every other lead form (AI assistants, «دليل طلاقة», organic search) */
 
-/* ─── WhatsApp ─── */
-const buildWA = (data) => buildWhatsAppUrl(
-  `السلام عليكم، أبي أعرف تفاصيل الاشتراك\n` +
-  `الاسم: ${data.name || "—"}\n` +
-  `العمر: ${data.age || "—"}\n` +
-  `المسار: ${data.path || "—"}\n` +
-  `الباقة: ${data.pkg || "—"}\n` +
-  `الهدف: ${data.goal || "—"}\n` +
-  (data.startDate ? `موعد البداية: ${data.startDate}\n` : "") +
-  (data.ieltsTarget ? `الدرجة المستهدفة IELTS: ${data.ieltsTarget}\n` : "") +
-  (data.level ? `مستوى تقريبي: ${data.level}\n` : "") +
-  `المصدر: ${getSource()}`
-);
 const TT = "https://www.tiktok.com/@fluentia_";
 const IG = "https://www.instagram.com/fluentia__";
 
@@ -235,7 +222,7 @@ const pkgs = [
   ], cta:"ابدأ الآن", note:"بدون التزام · دفع شهري"},
 ];
 const fqs = [
-  {q:"وش يصير بعد ما أسجّل بياناتي؟",a:"فريقنا يتواصل معك على واتساب — نفهم مستواك وأهدافك ووقتك، ونرشّح لك المسار والباقة المناسبة. بدون التزام."},
+  {q:"وش يصير بعد ما أسجّل بياناتي؟",a:"فريقنا يتواصل معك خلال 24 ساعة — نفهم مستواك وأهدافك ووقتك، ونرشّح لك المسار والباقة المناسبة. بدون التزام."},
   {q:"متى تبدأ الدورات؟",a:"نعتمد الأشهر الميلادية — الكورسات تبدأ مع بداية كل شهر. ومع ذلك تقدر تنضم بأي وقت والمدرب يعوّضك."},
   {q:"هل أقدر أدخل IELTS مباشرة؟",a:"دورة IELTS مصممة لمن عنده أساس متين. إذا مستواك مبتدئ ننصحك تبدأ بالتأسيس أو التطوير أولاً — وبعدها تنتقل لـ IELTS بجاهزية كاملة."},
   {q:"كم عدد الطلاب بالكلاس؟",a:"حد أقصى 7 طلاب فقط. مو 20 أو 30 مثل المعاهد الثانية."},
@@ -381,22 +368,8 @@ function Quiz({ onClose }) {
   const estimatedTotal = 8;
   const progressPct = Math.min(100, Math.round(((history.length + 1) / estimatedTotal) * 100));
 
-  const buildResultWA = () => {
-    if (!result) return "";
-    const f = result.fluentia;
-    const strengthsText = result.strengths.length > 0 ? result.strengths.join(" · ") : "متوازن";
-    const weaknessesText = result.weaknesses.length > 0 ? result.weaknesses.join(" · ") : "—";
-    const msg =
-      `السلام عليكم، سويت اختبار تحديد المستوى في موقعكم\n\n` +
-      `النتيجة:\n` +
-      `• المستوى الأنسب: ${f.cefr} · ${f.level} (${f.name})\n` +
-      `• المستوى البديل: ${f.altLevel} (${f.altName})\n` +
-      `• المسار: ${f.track}\n` +
-      `• نقاط القوة: ${strengthsText}\n` +
-      `• يحتاج تحسين في: ${weaknessesText}\n\n` +
-      `أبي أعرف تفاصيل الاشتراك`;
-    return buildWhatsAppUrl(msg);
-  };
+  // register-first: the result opens «سجّل اهتمامك» with the level already filled in
+  const resultReg = () => (result ? { level: result.fluentia.cefr, from: "app_level_test" } : { from: "app_level_test" });
 
   return (
     <div style={{position:"fixed",inset:0,zIndex:2000,background:"rgba(6,14,28,0.95)",backdropFilter:"blur(20px)",display:"flex",alignItems:"center",justifyContent:"center",padding:"20px"}} onClick={onClose}>
@@ -449,7 +422,7 @@ function Quiz({ onClose }) {
               <p style={{fontSize:"0.875rem",color:"#aab",lineHeight:1.8,margin:0}}>هذا تقييم مبدئي بناءً على {result.totalQuestions} أسئلة. فريقنا يراجع نتيجتك ويتواصل معك قريب إن شاء الله لتحديد مستواك بدقة أكبر ورسم خطة واضحة.</p>
             </div>
 
-            <a href={buildResultWA()} target="_blank" rel="noopener noreferrer" onClick={()=>{if(window.gtag)window.gtag('event','conversion',{'send_to':'AW-9314838750','value':1.0,'currency':'SAR'})}} style={{display:"inline-block",background:SKY,color:"#060e1c",padding:"14px 32px",borderRadius:"60px",fontSize:"1.0625rem",fontWeight:800,fontFamily:"'Tajawal',sans-serif"}}>ابدأ الآن ←</a>
+            <a href={registerHref(resultReg())} data-register data-register-level={result.fluentia.cefr} data-register-from="app_level_test" style={{display:"inline-block",background:SKY,color:"#060e1c",padding:"14px 32px",borderRadius:"60px",fontSize:"1.0625rem",fontWeight:800,fontFamily:"'Tajawal',sans-serif"}}>سجّل اهتمامك ←</a>
           </div>
         )}
       </div>
@@ -462,33 +435,10 @@ function RegForm({pkg:initPkg,path:initPath,onClose}){
   const[step,setStep]=useState(initPath&&initPkg?3:initPath?2:initPkg?2:1);
   const[form,setForm]=useState({name:"",age:"",goal:"",ieltsTarget:"",path:initPath||"",pkg:initPkg||"",level:"",startDate:""});
   const u=(k,v)=>setForm({...form,[k]:v});
-  // Save to Google Sheets + open WhatsApp
-  const send=async()=>{if(!form.name){alert("اكتب اسمك");return}
-    const utmRaw=new URLSearchParams(window.location.search).get("utm_source")||sessionStorage.getItem("utm_source")||"";
-    // Auto-save to Google Sheets (silent)
-    try{const sheetData={...form,utm:utmRaw,date:new Date().toLocaleString("ar-SA")};
-    fetch("https://script.google.com/macros/s/YOUR_SHEET_ID/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(sheetData)}).catch(()=>{})}catch(e){}
-    // TikTok Pixel — unified helper (SHA-256 hashing + identify-before-track).
-    // Note: main RegForm does not collect phone/email — the helper will simply
-    // fire events without user_data in that case. All /start submissions do
-    // carry phone and get full EMQ via fireLeadTracking in utils/tracking.js.
-    const eventId=`lead_${Date.now()}_${Math.random().toString(36).substring(2,9)}`;
-    await fireTikTokLeadEvents({
-      value:PRICES.asas,
-      currency:'SAR',
-      contentName:'Fluentia Registration',
-      contentCategory:form.path||'general',
-      contentId:'fluentia_lead_form',
-      eventIdBase:eventId,
-    });
-    // TikTok Events API (server-side, non-blocking)
-    try{['Lead','CompleteRegistration'].forEach(ev=>fetch('https://nmjexpuycmqcxuxljier.supabase.co/functions/v1/tiktok-events-api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_name:ev,event_id:eventId,external_id:form.name||'',url:window.location.href,user_agent:navigator.userAgent,value:PRICES.asas,currency:'SAR'})}).then(r=>r.json()).then(r=>console.log('[TikTok Events API]',ev,r)).catch(()=>{}))}catch(e){}
-    // Google Analytics + Ads conversion
-    if(window.gtag){window.gtag('event','generate_lead',{event_category:'registration',event_label:form.path||'general',value:1});window.gtag('event','conversion',{'send_to':'AW-9314838750','value':1.0,'currency':'SAR'})}
-    // Save lead to Supabase (with affiliate attribution, non-blocking)
-    saveLead({name:form.name,phone:null,email:null,path:form.path,pkg:form.pkg,goal:form.goal,source:utmRaw||'regform'});
-    trackOpenAILead();
-    window.open(buildWA(form),"_blank");onClose()};
+  // register-first: the old modal hands the picked path / package to the registration sheet (WhatsApp is gone)
+  const send=()=>{if(!form.name){alert("اكتب اسمك");return}
+    openRegister({pkg:"unsure",goal:"other",from:"app_regform",detail:[form.path&&`المسار: ${form.path}`,form.pkg&&`الباقة: ${form.pkg}`,form.goal&&`الهدف: ${form.goal}`,form.level&&`المستوى: ${form.level}`].filter(Boolean).join(" · "),name:form.name});
+    onClose()};
   const pickPath=(p)=>{u("path",p);setStep(2)};
   const pickPkg=(p)=>{u("pkg",p);setStep(3)};
   const paths=[
@@ -572,7 +522,7 @@ function RegForm({pkg:initPkg,path:initPath,onClose}){
             <div style={{fontSize:"0.875rem",color:"#4ade80",fontWeight:700}}>✓ مستواك التقريبي: {form.level}</div>
           </div>)}
 
-          <button onClick={send} style={{width:"100%",padding:"14px",borderRadius:"14px",background:SKY,color:"#060e1c",fontSize:"1.0625rem",fontWeight:800,border:"none",cursor:"pointer",marginTop:"6px",fontFamily:"'Tajawal',sans-serif"}}>أرسل عبر واتساب ←</button>
+          <button onClick={send} style={{width:"100%",padding:"14px",borderRadius:"14px",background:SKY,color:"#060e1c",fontSize:"1.0625rem",fontWeight:800,border:"none",cursor:"pointer",marginTop:"6px",fontFamily:"'Tajawal',sans-serif"}}>سجّل اهتمامك ←</button>
           <button onClick={()=>setStep(2)} style={{display:"block",margin:"10px auto 0",background:"none",border:"none",color:"var(--t3)",fontSize:"0.875rem",cursor:"pointer",fontFamily:"'Tajawal',sans-serif"}}>→ رجوع</button>
         </div>)}
       </div>
@@ -996,7 +946,7 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
   <Reveal><div style={{textAlign:"center",marginBottom:"40px"}}><span style={{fontFamily:"'Playfair Display',serif",fontSize:"clamp(1.75rem,4vw,2.5rem)",fontWeight:900,color:"var(--t1)"}}>رحلتك <span style={{color:GREEN}}>معنا</span></span></div></Reveal>
   <div style={{position:"relative",paddingRight:"36px"}}>
     <div style={{position:"absolute",right:"14px",top:0,bottom:0,width:"2px",background:`linear-gradient(180deg,${SKY},transparent)`}}/>
-    {[{s:"اليوم",t:"نتواصل معك",d:"فريقنا يتواصل معك على واتساب، يعرف هدفك ومستواك ووقتك، ويرشّح لك المسار والباقة المناسبة.",i:"🤝",c:SKY},{s:"أسبوع 1",t:"تنضم لقروبك",d:"7 طلاب مختارين بعناية.",i:"🚀",c:SKY_L},{s:"شهر 1",t:"تحس بالفرق",d:"القرامر يتوضح. تبدأ تكوّن جمل.",i:"💡",c:"#a78bfa"},{s:"شهر 3",t:"تتكلم بثقة",d:"محادثات حقيقية وقراءة وكتابة.",i:"💪",c:GOLD},{s:"شهر 6+",t:"طلاقة حقيقية",d:"جاهز لـ IELTS أو الوظيفة.",i:"🎯",c:GREEN}].map((item,i)=>(
+    {[{s:"اليوم",t:"نتواصل معك",d:"فريقنا يتواصل معك خلال 24 ساعة، يعرف هدفك ومستواك ووقتك، ويرشّح لك المسار والباقة المناسبة.",i:"🤝",c:SKY},{s:"أسبوع 1",t:"تنضم لقروبك",d:"7 طلاب مختارين بعناية.",i:"🚀",c:SKY_L},{s:"شهر 1",t:"تحس بالفرق",d:"القرامر يتوضح. تبدأ تكوّن جمل.",i:"💡",c:"#a78bfa"},{s:"شهر 3",t:"تتكلم بثقة",d:"محادثات حقيقية وقراءة وكتابة.",i:"💪",c:GOLD},{s:"شهر 6+",t:"طلاقة حقيقية",d:"جاهز لـ IELTS أو الوظيفة.",i:"🎯",c:GREEN}].map((item,i)=>(
       <Reveal key={i} d={i*0.08}><div style={{position:"relative",marginBottom:"28px",paddingRight:"28px"}}>
         <div style={{position:"absolute",right:"-36px",top:"2px",width:"26px",height:"26px",borderRadius:"50%",background:"var(--bg)",border:"2px solid "+item.c,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"0.875rem",zIndex:1}}>{item.i}</div>
         <div style={{fontSize:"0.75rem",color:item.c,fontWeight:700}}>{item.s}</div>
@@ -1208,7 +1158,7 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
       <div>
         <div style={{fontSize:"0.875rem",fontWeight:800,color:"var(--t2)",marginBottom:"10px",fontFamily:"'Tajawal',sans-serif"}}>تواصل</div>
         <ul style={{listStyle:"none",padding:0,margin:0,display:"flex",flexDirection:"column",gap:"8px"}}>
-          <li><a href={buildWhatsAppUrl(WA_MESSAGES.general)} target="_blank" rel="noopener noreferrer" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>WhatsApp</a></li>
+          <li><a href={registerHref({from:"app_footer"})} data-register style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>سجّل اهتمامك</a></li>
           <li><a href="mailto:hi@fluentia.academy" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>hi@fluentia.academy</a></li>
           <li><a href={TT} target="_blank" rel="noopener noreferrer" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none"}}>TikTok</a></li>
           <li><a href={IG} target="_blank" rel="noopener noreferrer" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none"}}>Instagram</a></li>
@@ -1242,16 +1192,6 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
     {navSections.map(s=>(<button key={s.id} onClick={()=>{const el=document.getElementById(s.id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});setShowSections(false)}} style={{background:activeSection===s.id?"var(--sky-bg)":"transparent",border:"none",borderRadius:"10px",padding:"10px 16px",fontSize:"1rem",fontWeight:activeSection===s.id?700:500,color:activeSection===s.id?SKY:"var(--t2)",cursor:"pointer",fontFamily:"'Tajawal',sans-serif",textAlign:"right",whiteSpace:"nowrap",transition:"all 0.2s"}}>{s.label}</button>))}
   </div>}
 </>}
-
-{/* MINI CHAT */}
-<div style={{position:"fixed",bottom:"80px",left:"22px",zIndex:999,display:"flex",alignItems:"center",gap:"8px",opacity:scrollY>400?1:0,transform:scrollY>400?"translateX(0)":"translateX(-20px)",transition:"all 0.4s",pointerEvents:scrollY>400?"auto":"none"}}>
-  <a href={buildWhatsAppUrl(WA_MESSAGES.general)} target="_blank" rel="noopener noreferrer" style={{background:"var(--glass)",backdropFilter:"var(--glass-blur)",border:"1px solid var(--glass-b)",borderRadius:"100px",padding:"8px 16px",fontSize:"0.875rem",color:"var(--t1)",fontWeight:600,boxShadow:"0 4px 15px var(--shadow)",display:"flex",alignItems:"center",gap:"6px",fontFamily:"'Tajawal',sans-serif"}}>
-    <span style={{fontSize:"1rem"}}>💬</span> محتاج مساعدة؟
-  </a>
-</div>
-
-{/* FLOATING WA */}
-<a href={buildWhatsAppUrl(WA_MESSAGES.general)} target="_blank" rel="noopener noreferrer" style={{position:"fixed",bottom:"22px",left:"22px",zIndex:999,width:"52px",height:"52px",borderRadius:"50%",background:"linear-gradient(135deg,#25D366,#128C7E)",display:"flex",alignItems:"center",justifyContent:"center",color:"#fff",fontSize:"1.375rem",animation:"pulse2 2s infinite"}}>💬</a>
 
 </div>{/* end theme container */}
 </div>)}

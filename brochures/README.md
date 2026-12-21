@@ -1,6 +1,6 @@
 # Package brochures (no prices)
 
-Four A4 PDF brochures, one per package. They go to prospective students on WhatsApp.
+Four A4 PDF brochures, one per package. They are sent to prospective students (WhatsApp is not used for registration; see src/lib/contact.js).
 
 | Package | File | Public URL |
 |---|---|---|

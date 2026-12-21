@@ -1,7 +1,7 @@
 /**
  * Old booking-style URLs (/book, /booking, /meeting, /interview, /schedule …) — 2026-11-25 (Ali, «لا حجز ذاتي»).
  * Nobody books a time with us by themselves any more, so these never show a slot list or a 404:
- * just the neutral note, and a way to leave info (the /join waiting-list application) or reach us on WhatsApp. noindex.
+ * just the neutral note, and a way to leave info (the /join waiting-list application) or call us. noindex.
  */
 import { Helmet } from "react-helmet-async";
 // inner-light P9: on the light system (site header + footer, light tokens). Words, links, calls and states unchanged.

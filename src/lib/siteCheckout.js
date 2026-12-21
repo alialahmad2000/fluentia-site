@@ -6,7 +6,7 @@
 import { getAttribution } from './attribution';
 import { timedFetch } from './timedFetch';
 import { PRICES, fmt } from '../content/prices.js';
-import { buildWhatsAppUrl } from './whatsapp';
+import { registerAttrObj } from '../register/attrs';
 export { loadMoyasar } from './guestCheckout';
 
 export const SITE_CHECKOUT_ENDPOINT = 'https://nmjexpuycmqcxuxljier.supabase.co/functions/v1/site-checkout';
@@ -37,7 +37,7 @@ export const CHECKOUT_PACKAGES = {
       'حصة فردية كل يوم، 5 أيام في الأسبوع، وعلى وقتك حتى في الويكند',
       'د. علي يصمم خطتك ويتابعك بنفسه كل يوم',
       'منهج مفصّل على شغلك أنت: اجتماعاتك، عروضك، إيميلاتك، مقابلاتك',
-      'تقرير تقدّم كل أسبوع، ورد على الواتساب في نفس اليوم',
+      'تقرير تقدّم كل أسبوع، ورد شخصي في نفس اليوم',
     ],
   },
   'full-fluency': {
@@ -70,7 +70,7 @@ export const soldOut = (slug, cfg) => {
 export const CHECKOUT_SLUGS = Object.keys(CHECKOUT_PACKAGES);
 export const checkoutPath = (slug) => `/checkout/${slug}`;
 
-/* ── backend down (2026-12-17): the price + WhatsApp fallback. Prices are the SAME constants /prices is built from
+/* ── backend down (2026-12-17): the price + «سجّل اهتمامك» fallback. Prices are the SAME constants /prices is built from
  * (src/content/prices.js, synced from the DB price table) — never a second list. ── */
 const STATIC_PRICE_KEY = { asas: 'asas', tamayuz: 'tamayuz', private: 'fardi', intensive: 'fardi_intensive', elite: 'elite', 'full-fluency': 'full_fluency' };
 /** Official gross SAR for a checkout slug from the /prices constants, or null. */
@@ -81,8 +81,13 @@ export const staticPriceSar = (slug) => {
 export const fmtSar = (n) => fmt(n);
 /** «أساس · القروب الصغير» → «أساس» (the package name a person would say). */
 export const packageName = (label) => String(label || '').split(' · ')[0].trim();
-/** wa.me link for «كمّل اشتراكك على واتساب» (keeps a stored referral code, like every site WhatsApp button). */
-export const checkoutWhatsAppUrl = (label) => buildWhatsAppUrl(`السلام عليكم، أبي أشترك في ${packageName(label)}. أرسلوا لي رابط الدفع.`);
+/** The «سجّل اهتمامك» fallback (replaces the old WhatsApp one): the registration sheet with the package being bought already chosen.
+ *  `slug` is the checkout slug; a tier the sheet has no chip for (elite, full-fluency) goes in as `plan`. Spread on an <a>. */
+export const checkoutRegisterProps = (slug, from = 'checkout_fallback') => {
+  const known = ['asas', 'tamayuz', 'private', 'intensive'];
+  const ctx = known.includes(slug) ? { pkg: slug, from } : { pkg: 'unsure', from, plan: slug };
+  return registerAttrObj(ctx);
+};
 /** How long the first config call may take before the page switches to the fallback. */
 export const CONFIG_TIMEOUT_MS = 6000;
 

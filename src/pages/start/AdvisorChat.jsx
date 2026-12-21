@@ -10,7 +10,7 @@ import { trackOpenAILead } from '../../lib/openaiPixel';
 import Orb from '../next/Orb';
 import Starfield from '../next/Starfield';
 import { detectTier, tierConfig } from '../next/perf';
-import { buildWhatsAppUrl, WA_MESSAGES } from '../../lib/whatsapp';
+import { telHref, CONTACT } from '../../lib/contact';
 import './advisor.css';
 import { LegalLine } from "../../components/LegalFooter";
 
@@ -95,14 +95,6 @@ function staticSky() {
   } catch { return true; }
 }
 
-/* «تفضّل واتساب؟» — the wa.me link carries the ref code, which only exists in the browser, so the
-   prerendered / hydrating render uses the plain link and the full one replaces it after mount. */
-function useWaHref() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => { setMounted(true); }, []);
-  return mounted ? buildWhatsAppUrl(WA_MESSAGES.general) : `https://wa.me/966558669974?text=${encodeURIComponent(WA_MESSAGES.general)}`;
-}
-
 /* ── pieces ───────────────────────────────────────────────────────────────── */
 const TONES = ['#7dd3fc', '#38bdf8', '#0ea5e9', '#0369a1'];
 function Mark({ size = 22 }) {
@@ -138,7 +130,7 @@ function ContactCard({ busy, onSubmit, error }) {
         <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" maxLength={60} placeholder="اسمك الأول" enterKeyHint="next" />
       </label>
       <label className="adv-field">
-        <span>رقم الواتساب</span>
+        <span>رقم الجوال</span>
         <input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" inputMode="tel" autoComplete="tel" dir="ltr" maxLength={20} placeholder="05xxxxxxxx" enterKeyHint="send" aria-invalid={!!error} />
       </label>
       <input className="adv-hp" tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} aria-hidden="true" name="company" />
@@ -173,7 +165,6 @@ export default function AdvisorChat({ seoPath = "/start" }) {
   const [text, setText] = useState('');
   const [phoneErr, setPhoneErr] = useState(false);
   const [retry, setRetry] = useState(null);       // the request to resend after a failure
-  const waHref = useWaHref();
   const logRef = useRef(null);
   const inputRef = useRef(null);
   const seq = useRef(0);
@@ -296,9 +287,8 @@ export default function AdvisorChat({ seoPath = "/start" }) {
         <ul className="adv-trust" aria-label="عن طلاقة">
           <li>مدرب مباشر</li><li>أونلاين</li><li>منهج على هدفك</li>
         </ul>
-        <a className="adv-wa" href={waHref} target="_blank" rel="noopener noreferrer" data-cta="start_wa_fallback">
-          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" /></svg>
-          تفضّل واتساب؟ تواصل معنا مباشرة
+        <a className="adv-wa" href={telHref()} data-cta="start_call_fallback">
+          تفضّل الاتصال؟ <bdi dir="ltr">{CONTACT.phoneDisplay}</bdi>
         </a>
 
         <section className="adv-log" ref={logRef} aria-live="polite" aria-label="المحادثة" aria-busy={typing}>

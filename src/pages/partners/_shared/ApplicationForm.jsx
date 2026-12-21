@@ -11,7 +11,7 @@ const HEARD_FROM_OPTIONS = [
   { value: 'انستقرام', label: 'انستقرام' },
   { value: 'تيك توك', label: 'تيك توك' },
   { value: 'سناب شات', label: 'سناب شات' },
-  { value: 'واتساب', label: 'واتساب / مجموعات' },
+  { value: 'واتساب', label: 'مجموعات المراسلة' },
   { value: 'صديق', label: 'صديق / زميل' },
   { value: 'بحث جوجل', label: 'بحث جوجل' },
   { value: 'غير ذلك', label: 'مصدر آخر' },
@@ -124,7 +124,7 @@ export default function ApplicationForm({ theme: _theme }) {
         console.error('[affiliate] email check error:', emailCheckError);
       }
       if (existingEmail) {
-        setSubmitError('يوجد طلب سابق بهذا الإيميل، راسلنا على الواتساب للمتابعة');
+        setSubmitError('يوجد طلب سابق بهذا الإيميل، راسلنا على البريد للمتابعة');
         setSubmitting(false);
         return;
       }
@@ -140,7 +140,7 @@ export default function ApplicationForm({ theme: _theme }) {
         console.error('[affiliate] phone check error:', phoneCheckError);
       }
       if (existingPhone) {
-        setSubmitError('يوجد طلب سابق بهذا الرقم، راسلنا على الواتساب للمتابعة');
+        setSubmitError('يوجد طلب سابق بهذا الرقم، راسلنا على البريد للمتابعة');
         setSubmitting(false);
         return;
       }
@@ -185,7 +185,7 @@ export default function ApplicationForm({ theme: _theme }) {
         if (insertError.code === '23505') {
           setSubmitError('الكود أو الإيميل أو الرقم مستخدم مسبقاً');
         } else if (insertError.code === '42501' || msg.includes('rls') || msg.includes('policy') || msg.includes('permission')) {
-          setSubmitError('خطأ في صلاحيات النظام، راسلنا على الواتساب');
+          setSubmitError('خطأ في صلاحيات النظام، راسلنا على البريد');
         } else if (insertError.code === '23502') {
           setSubmitError(`حقل مطلوب ناقص: ${insertError.details || insertError.message}`);
         } else if (insertError.code === '23514') {
@@ -201,7 +201,7 @@ export default function ApplicationForm({ theme: _theme }) {
       window.location.href = `/partners/submitted?name=${encodeURIComponent(form.full_name.trim())}`;
     } catch (unexpected) {
       console.error('[affiliate] UNEXPECTED ERROR:', unexpected);
-      setSubmitError(`خطأ غير متوقع: ${unexpected?.message || 'راسلنا على الواتساب'}`);
+      setSubmitError(`خطأ غير متوقع: ${unexpected?.message || 'راسلنا على البريد'}`);
       setSubmitting(false);
     }
   };

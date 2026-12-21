@@ -8,6 +8,7 @@
  * with its JS — the page would paint unstyled first. Everything stateful
  * (localStorage, Turnstile, the mic) runs in effects/handlers, never in render.
  */
+import { CONTACT, telHref } from "../../lib/contact";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import Seo from "../../components/Seo";
@@ -102,7 +103,7 @@ const STEPS = ["بياناتك", "المحادثة", "التسجيل", "النت
 const STEPS_EN = ["Your details", "Chat", "Recording", "Result"];
 // PDPL consent (2026-11-15). Bump the version whenever the wording below changes.
 const CONSENT_VERSION = "careers-2026-11";
-const ACADEMY_WA_DISPLAY = "+966 55 866 9974";
+const ACADEMY_WA_DISPLAY = CONTACT.phoneDisplay;
 const MIN_BIRTH = 1956;
 // up to 15 years back: the under-18 rule is the server's (it answers politely), the form only blocks typos
 const maxBirthYear = () => new Date().getFullYear() - 15;
@@ -276,7 +277,7 @@ function ApplyForm({ role, saved, onSubmit, busy, error, fieldError, preview }) 
     const x = {};
     if (en) {
       if (f.name.trim().length < 3) x.name = "Please enter your full name";
-      if (!phoneLooksValid(f.phone)) x.phone = "The WhatsApp number looks incomplete. Include the country code, e.g. +44 7xxx xxxxxx";
+      if (!phoneLooksValid(f.phone)) x.phone = "The phone number looks incomplete. Include the country code, e.g. +44 7xxx xxxxxx";
       if (!f.city.trim()) x.city = "City is required";
       if (!f.country.trim()) x.country = "Country is required";
       if (!f.nationality.trim()) x.nationality = "Nationality is required";
@@ -289,7 +290,7 @@ function ApplyForm({ role, saved, onSubmit, busy, error, fieldError, preview }) 
       if (TURNSTILE_SITEKEY && !token) x.captcha = "Please confirm you're not a robot";
     } else {
     if (f.name.trim().length < 3) x.name = g(gd, "اكتب/ي اسمك الكامل", "اكتب اسمك الكامل", "اكتبي اسمك الكامل");
-    if (!phoneLooksValid(f.phone)) x.phone = "رقم الواتساب غير مكتمل. مثال: 05xxxxxxxx أو +9665xxxxxxxx";
+    if (!phoneLooksValid(f.phone)) x.phone = "رقم الجوال غير مكتمل. مثال: 05xxxxxxxx أو +9665xxxxxxxx";
     if (!f.city.trim()) x.city = "المدينة مطلوبة";
     if (!f.country.trim()) x.country = "الدولة مطلوبة";
     if (!f.nationality.trim()) x.nationality = "الجنسية مطلوبة";
@@ -350,7 +351,7 @@ function ApplyForm({ role, saved, onSubmit, busy, error, fieldError, preview }) 
       </div>
 
       {field("name", en ? "Full name" : "الاسم الكامل", { autoComplete: "name", enterKeyHint: "next" })}
-      {field("phone", en ? "WhatsApp number (with country code)" : "رقم الواتساب", { type: "tel", inputMode: "tel", autoComplete: "tel", dir: "ltr", placeholder: en ? "+966 5x xxx xxxx" : "05xxxxxxxx", enterKeyHint: "next" })}
+      {field("phone", en ? "Phone number (with country code)" : "رقم الجوال", { type: "tel", inputMode: "tel", autoComplete: "tel", dir: "ltr", placeholder: en ? "+966 5x xxx xxxx" : "05xxxxxxxx", enterKeyHint: "next" })}
       <div className="cr-row">
         {field("city", en ? "City" : "المدينة", { autoComplete: "address-level2", enterKeyHint: "next" })}
         {field("country", en ? "Country" : "الدولة", { autoComplete: "country-name", enterKeyHint: "next" })}
@@ -414,12 +415,12 @@ function ApplyForm({ role, saved, onSubmit, busy, error, fieldError, preview }) 
           {en ? (
           <span>
             I agree that AI may analyse my written and spoken answers to sort applications, that <b>the final decision is made by a person on the hiring team</b>,
-            and that my data is kept for 12 months and then deleted. I can ask for it to be deleted sooner at any time on WhatsApp <bdi dir="ltr">{ACADEMY_WA_DISPLAY}</bdi>.
+            and that my data is kept for 12 months and then deleted. I can ask for it to be deleted sooner at any time by calling <bdi dir="ltr">{ACADEMY_WA_DISPLAY}</bdi>.
           </span>
           ) : (
           <span>
             أوافق على أن يحلّل الذكاء الاصطناعي إجاباتي المكتوبة والصوتية لترتيب الطلبات، وأن <b>القرار النهائي يتخذه شخص من فريق التوظيف</b>،
-            وأن تُحفظ بياناتي 12 شهرًا ثم تُحذف. أقدر أطلب حذفها قبل ذلك في أي وقت عبر واتساب <bdi dir="ltr">{ACADEMY_WA_DISPLAY}</bdi>.
+            وأن تُحفظ بياناتي 12 شهرًا ثم تُحذف. أقدر أطلب حذفها قبل ذلك في أي وقت عبر الاتصال على <bdi dir="ltr">{ACADEMY_WA_DISPLAY}</bdi>.
           </span>
           )}
         </label>
@@ -613,7 +614,7 @@ function WhatNext({ kind, gender }) {
         <ul>
           {kind === "booked" ? <li>In the short interview we get to know you and explain how the work is organised.</li> : null}
           <li>The assistant only sorts applications — <b>the final decision is made by a person on the hiring team</b>.</li>
-          <li>Your data is kept for 12 months and then deleted. To have it deleted sooner, message us on WhatsApp <bdi dir="ltr">{ACADEMY_WA_DISPLAY}</bdi>.</li>
+          <li>Your data is kept for 12 months and then deleted. To have it deleted sooner, call us on <bdi dir="ltr">{ACADEMY_WA_DISPLAY}</bdi>.</li>
         </ul>
       </section>
     );
@@ -624,7 +625,7 @@ function WhatNext({ kind, gender }) {
       <ul>
         {kind === "booked" ? <li>في المقابلة القصيرة {g(gender, "نتعرّف عليك", "نتعرّف عليك", "نتعرّف عليكِ")} ونشرح تفاصيل العمل.</li> : null}
         <li>المساعد الآلي يرتّب الطلبات فقط — <b>القرار النهائي يتخذه شخص من فريق التوظيف</b>.</li>
-        <li>بياناتك محفوظة 12 شهرًا ثم تُحذف. لطلب حذفها قبل ذلك راسلنا على واتساب <bdi dir="ltr">{ACADEMY_WA_DISPLAY}</bdi>.</li>
+        <li>بياناتك محفوظة 12 شهرًا ثم تُحذف. لطلب حذفها قبل ذلك اتصل بنا على <bdi dir="ltr">{ACADEMY_WA_DISPLAY}</bdi>.</li>
       </ul>
     </section>
   );
@@ -893,7 +894,7 @@ function BookedCard({ booking, title, body }) {
       <div className="cr-actions">
         {booking.gcal ? <a className="cr-btn cr-btn-primary" href={booking.gcal} target="_blank" rel="noopener noreferrer">{en ? "Add to calendar" : "أضف للتقويم"} <Arrow /></a> : null}
         {booking.meet_link ? <a className="cr-btn cr-btn-ghost" href={booking.meet_link} target="_blank" rel="noopener noreferrer">{en ? "Meeting link (Google Meet)" : "رابط اللقاء (Google Meet)"}</a> : null}
-        {booking.wa_link ? <a className="cr-btn cr-btn-ghost" href={booking.wa_link} target="_blank" rel="noopener noreferrer">{en ? "Change the time on WhatsApp" : "تغيير الموعد عبر واتساب"}</a> : null}
+        <a className="cr-btn cr-btn-ghost" href={telHref()}>{en ? "Change the time: call us" : "تغيير الموعد: اتصل بنا"}</a>
       </div>
     </div>
   );
@@ -1058,8 +1059,8 @@ export default function CareersPage({ lang = "ar" }) {
     } catch (x) {
       if (x.code === "ALREADY_APPLIED") {
         setOutcome(en
-          ? { kind: "thanks", title_ar: "We already have your application — thank you", body_ar: x.messageAr || "Your application for this role reached us before, and we have it. If we need anything, we'll contact you on WhatsApp." }
-          : { kind: "thanks", title_ar: "وصلنا طلبك، شكرًا لك", body_ar: x.messageAr || "طلبك على هذه الوظيفة وصلنا من قبل، وهو عندنا. إذا احتجنا شيئًا نتواصل معك على واتساب." });
+          ? { kind: "thanks", title_ar: "We already have your application — thank you", body_ar: x.messageAr || "Your application for this role reached us before, and we have it. If we need anything, we'll contact you by phone or email." }
+          : { kind: "thanks", title_ar: "وصلنا طلبك، شكرًا لك", body_ar: x.messageAr || "طلبك على هذه الوظيفة وصلنا من قبل، وهو عندنا. إذا احتجنا شيئًا نتواصل معك عبر الجوال أو البريد." });
         setStage("outcome");
       } else if (x.code === "AUTH") { clearSaved(role); setError(en ? "Something went wrong while continuing. Please try again." : "حصل خلل بسيط في المتابعة. نرجو المحاولة مرة ثانية."); }
       else { setError(x.messageAr || (en ? "Something went wrong. Please try again." : "صار خلل. نرجو المحاولة مرة ثانية.")); if (x.code === "BAD_INPUT" && x.field) setFieldError(x.field); }
@@ -1100,8 +1101,8 @@ export default function CareersPage({ lang = "ar" }) {
     } catch (x) {
       if (x.code === "ALREADY_APPLIED") {
         setOutcome(en
-          ? { kind: "thanks", title_ar: "We already have your application — thank you", body_ar: "Your application reached us and we have it. If we need anything, we'll contact you on WhatsApp." }
-          : { kind: "thanks", title_ar: "وصلنا طلبك، شكرًا لك", body_ar: "طلبك وصلنا وهو عندنا. إذا احتجنا شيئًا نتواصل معك على واتساب." });
+          ? { kind: "thanks", title_ar: "We already have your application — thank you", body_ar: "Your application reached us and we have it. If we need anything, we'll contact you by phone or email." }
+          : { kind: "thanks", title_ar: "وصلنا طلبك، شكرًا لك", body_ar: "طلبك وصلنا وهو عندنا. إذا احتجنا شيئًا نتواصل معك عبر الجوال أو البريد." });
         setStage("outcome");
       } else if (x.code === "AUTH") {
         setNotice(en ? "This link no longer works. Enter your details with the same phone number and you'll continue where you left off."
@@ -1293,7 +1294,7 @@ export default function CareersPage({ lang = "ar" }) {
           <section className="cr-how" aria-labelledby="cr-how-h">
             <h2 className="cr-sec-h" id="cr-how-h">How it works</h2>
             <ol>
-              <li><b>Share your details</b><span>Your name, WhatsApp number and city — plus your CV for trainer roles.</span></li>
+              <li><b>Share your details</b><span>Your name, phone number and city — plus your CV for trainer roles.</span></li>
               <li><b>Chat with our hiring assistant</b><span>A few written questions about your experience, then a short voice recording.</span></li>
               <li><b>We review every application</b><span>If you are shortlisted, you receive an email inviting you to a short interview.</span></li>
             </ol>
@@ -1343,7 +1344,7 @@ export default function CareersPage({ lang = "ar" }) {
           <section className="cr-how" aria-labelledby="cr-how-h">
             <h2 className="cr-sec-h" id="cr-how-h">كيف يتم التقديم</h2>
             <ol>
-              <li><b>اختيار الوظيفة والبيانات</b><span>الاسم ورقم الواتساب والمدينة، والسيرة الذاتية للمدرّبين.</span></li>
+              <li><b>اختيار الوظيفة والبيانات</b><span>الاسم ورقم الجوال والمدينة، والسيرة الذاتية للمدرّبين.</span></li>
               <li><b>محادثة قصيرة</b><span>أسئلة عن خبرتك مع مساعد التوظيف، بالكتابة.</span></li>
               <li><b>تسجيل صوتي</b><span>تسجيلات قصيرة بصوتك، نسمع فيها طريقة كلامك. لمستشاري القبول: تعريف بنفسك ومكالمتين تمثيليتين قصيرتين.</span></li>
               <li><b>المراجعة</b><span>الفريق يراجع كل طلب بعناية، واللي يترشّح للمقابلة يوصله إيميل فيه الدعوة.</span></li>

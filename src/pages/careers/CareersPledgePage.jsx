@@ -76,7 +76,7 @@ export default function CareersPledgePage({ lang = "ar" }) {
         ) : state !== "ready" ? (
           <div className="cr-card cr-done" role="alert">
             <h2>{state === "missing" ? (en ? "This link doesn't work" : "الرابط ما يشتغل") : (en ? "Something went wrong" : "صار خلل")}</h2>
-            <p className="cr-lead">{error || (en ? "Please check the link you received, or message us on WhatsApp." : "تأكّد من الرابط اللي وصلك، أو راسلنا على واتساب.")}</p>
+            <p className="cr-lead">{error || (en ? "Please check the link you received, or email us." : "تأكّد من الرابط اللي وصلك، أو راسلنا على البريد.")}</p>
           </div>
         ) : (
           <>

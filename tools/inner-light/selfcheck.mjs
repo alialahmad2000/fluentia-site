@@ -11,12 +11,12 @@
  *    status 200 · theme-color #FAF8F4 (EXCEPT /elite, a deliberate bespoke identity, and the .txt/.md files) ·
  *    <html class="il-html"> on converted pages (NOT_IL lists the pages on their own light systems: `/` the untouched
  *    homepage, /checkout/*, /status, /support/) · <html dir="rtl"> (dir="ltr" on /en/*) · every FAQPage JSON-LD answer is
- *    also in the visible HTML · every wa.me link is +966 55 866 9974 · every /checkout/* link answers 200 ·
+ *    also in the visible HTML · no wa.me link anywhere · every /checkout/* link answers 200 ·
  *    every link that carried ?src= in the baseline still carries the same ?src= (the full link set is parity.mjs's job).
  * 2. RENDERED (Playwright, analytics hosts blocked, reduced motion, cookie consent preset; default width 390)
  *    page ground #FAF8F4 · site header + footer present (.il-header/.il-footer, or the page's own header/footer on NOT_IL) ·
  *    no gradient / box-shadow blur / text-shadow / filter or backdrop-filter blur in any computed style · no serif
- *    heading · dir=rtl · no horizontal scroll · rendered wa.me links on the right number · rendered ?src= links intact.
+ *    heading · dir=rtl · no horizontal scroll · no rendered wa.me link · rendered ?src= links intact.
  * 3. --home-ref <url>: `/` pixel compare (?h=a pinned, reduced motion, full page, 390 + 1440) of <baseUrl> against
  *    <url>, two reference shots to measure the reference's own noise (the 1440 hero has an alternating band).
  *
@@ -34,7 +34,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const BASE_DIR = join(ROOT, "docs/inner-light/baseline");
 const UA = "inner-light-selfcheck/1.0 (+QA; no forms are submitted)";
 const LIGHT = "#faf8f4";
-const WA = "966558669974";
+// WhatsApp is off site-wide (register-first, phase 3): no wa.me link may exist on any page.
 
 /** Light routes that are not in the sitemaps, so not in the baseline. */
 const EXTRA_PATHS = ["/partners/submitted", "/mac/", "/register"];
@@ -118,8 +118,7 @@ await pool(paths, 8, async (p) => {
   // links
   const hrefs = [...body.matchAll(/<a\b[^>]*>/gi)].map((m) => attr(m[0], "href")).filter(Boolean);
   const wa = hrefs.filter((x) => /wa\.me\//.test(x));
-  const waBad = wa.filter((x) => !x.includes(`wa.me/${WA}`));
-  if (wa.length) rec(p, "raw", `wa.me → +966 55 866 9974 (${wa.length})`, waBad.length === 0, waBad.slice(0, 3).join(" "));
+  rec(p, "raw", `no wa.me / WhatsApp link (found ${wa.length})`, wa.length === 0, wa.slice(0, 3).join(" "));
   for (const x of hrefs) { const q = pathOf(x); if (/^\/checkout\//.test(q) && /^(\/|https:\/\/(www\.)?fluentia\.academy\/)/.test(x)) checkoutLinks.add(q); }
   // ?src= kept: every (path, src) pair from the baseline links is still there
   const base = loadBase(p);
@@ -196,7 +195,7 @@ if (!noRender) {
           rec(p, "render", `no serif heading ${tag}`, a.serif.length === 0, a.serif.slice(0, 3).join(" | "));
           rec(p, "render", `dir ${p.startsWith("/en/") ? "ltr" : "rtl"} ${tag}`, a.dir === (p.startsWith("/en/") ? "ltr" : "rtl"), a.dir);
           rec(p, "render", `no horizontal scroll ${tag}`, !a.overflow, a.overflow ? `scrollWidth ${a.overflow}` : "");
-          if (a.wa.length) rec(p, "render", `wa.me number ${tag}`, a.wa.every((x) => x.includes(`wa.me/${WA}`)), a.wa.filter((x) => !x.includes(WA)).slice(0, 2).join(" "));
+          rec(p, "render", `no wa.me link ${tag}`, a.wa.length === 0, a.wa.slice(0, 2).join(" "));
           if (a.src.length) rec(p, "render", `?src= links ${tag}`, a.src.every((x) => /[?&]src=[A-Za-z0-9_-]+/.test(x)), "");
         } catch (e) { rec(p, "render", "render", false, e.message.slice(0, 120)); }
         await page.close();

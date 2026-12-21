@@ -142,10 +142,10 @@ export const Summary = ({ title, children, id }) => (
   </div>
 );
 
-/** variant: primary | secondary | quiet | wa. `href` makes it a link. */
+/** variant: primary | secondary | quiet. `href` makes it a link. For «سجّل اهتمامك» spread registerAttrObj({…}) (src/register/attrs.js). */
 export function Button({ href, variant = "primary", size, block, cta, external, children, ...rest }) {
   const cls = ["il-btn", `il-btn--${variant}`, size === "sm" && "il-btn--sm", block && "il-btn--block"].filter(Boolean).join(" ");
-  const icon = variant === "wa" ? <span className="il-html-host" aria-hidden="true" dangerouslySetInnerHTML={{ __html: WA_SVG }} /> : null;
+  const icon = null;
   if (!href) return <button type="button" className={cls} data-cta={cta} {...rest}>{icon}<span>{children}</span></button>;
   return (
     <a className={cls} href={href} data-cta={cta} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} {...rest}>
@@ -153,7 +153,6 @@ export function Button({ href, variant = "primary", size, block, cta, external, 
     </a>
   );
 }
-const WA_SVG = C.waButton({ text: "" }).match(/<svg[\s\S]*?<\/svg>/)[0];
 
 /** FAQ with JSX answers. items: [{ id, q, a }] — `a` is a node; `id` keeps the anchor (faq-<id>) and the faq_open event. */
 export function Faq({ items, level, label }) {

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import V5SectionFilm from "../v5/V5SectionFilm";
 import { motion } from "framer-motion";
 import { PRICING } from "../landing-v2/content";
-import { buildWhatsAppUrl } from "../../lib/whatsapp";
+import { registerAttrObj } from "../../register/attrs";
 import { track } from "../../lib/track";
 import { Reveal, staggerParent, staggerItem } from "./motion";
 import { useCta } from "./ctaContext";
@@ -278,7 +278,7 @@ export default function V1Pricing({ embedded = false, tops = true } = {}) {
             {cta ? (
               <button type="button" data-open-form className="v1p-foot-cta">{cta.label} ←</button>
             ) : (
-            <a href={buildWhatsAppUrl("السلام عليكم، عندي استفسار عن الباقة المناسبة لي")} target="_blank" rel="noopener noreferrer">
+            <a {...registerAttrObj({ pkg: "unsure", goal: "other", from: "v1_pricing" })}>
               {PRICING.footer.waLabel} ↖
             </a>
             )}

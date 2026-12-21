@@ -3,6 +3,7 @@
  * Ali edits this file when iterating on copy without touching component logic.
  */
 import { LEGAL } from "../../content/legal.js";
+import { CONTACT } from "../../lib/contact.js";
 import { SITE_FOOTER_LINKS } from "../../content/siteNav.js";
 import { PRICES, fmt } from "../../content/prices.js";
 
@@ -19,7 +20,7 @@ export const HERO = {
   secondaryCTA: "جرّب درساً عن شغلك",
   trustRow: [
     "منذ 2021",
-    "نتواصل معك على واتساب",
+    "نتواصل معك خلال 24 ساعة",
     "إلغاء بأي وقت",
     "بدون التزام طويل",
   ],
@@ -126,7 +127,7 @@ export const SOLUTION = {
       tagline: "مدرّبون مدرّبون على منهج طلاقة خصيصاً.",
       points: [
         "حد أقصى 7 طلاب في الكلاس",
-        "متابعة شخصية عبر WhatsApp والمنصة",
+        "متابعة شخصية عبر المنصة",
       ],
     },
     {
@@ -391,8 +392,8 @@ export const PRICING = {
   },
 
   footer: {
-    line: "تساؤل عن الباقة المناسبة؟ تكلّم مع د. علي مباشرة.",
-    waLabel: "تواصل عبر WhatsApp",
+    line: "تساؤل عن الباقة المناسبة؟ سجّل اهتمامك ونتواصل معك خلال 24 ساعة.",
+    waLabel: "سجّل اهتمامك",
   },
 };
 
@@ -464,13 +465,13 @@ export const FOUNDER = {
 export const FINAL_CTA = {
   eyebrow: "الخطوة التالية",
   headline: "ابدأ الآن. قرّر بعدها.",
-  sub: "فريقنا يتواصل معك على واتساب · بدون التزام · وبعدها تقرر إن كانت طلاقة تناسبك أو لا.",
+  sub: "فريقنا يتواصل معك خلال 24 ساعة · بدون التزام · وبعدها تقرر إن كانت طلاقة تناسبك أو لا.",
   primaryCTA: "ابدأ الآن",
 };
 
 export const FORM = {
   title: "سجّل بياناتك",
-  sub: "أكمل النموذج · سننتقل بك إلى محادثة WhatsApp مع فريقنا · بدون التزام.",
+  sub: "أكمل النموذج · وفريقنا يتواصل معك خلال 24 ساعة · بدون التزام.",
   fields: {
     name: { label: "اسمك", placeholder: "مثال: علي الأحمد" },
     phone: { label: "جوّالك", placeholder: "5XXXXXXXX", prefix: "+966" },
@@ -486,7 +487,7 @@ export const FORM = {
     { value: "fardi_intensive", label: `التدريب الفردي المكثّف · ${fmt(PRICES.fardi_intensive)} ر.س / شهر`, price: PRICES.fardi_intensive },
     { value: "unsure", label: "غير متأكد — ساعدوني أختار", price: 0 },
   ],
-  submitLabel: "أرسل وانتقل إلى WhatsApp ←",
+  submitLabel: "أرسل طلبي ←",
   privacy: "نستخدم بياناتك للتواصل معك بخصوص طلبك فقط، ولا نبيعها لأحد.",
   errors: {
     nameRequired: "الاسم مطلوب",
@@ -498,9 +499,9 @@ export const FORM = {
 export const FOOTER = {
   tagline: "أكاديمية إنجليزي للكبار في السعودية، مبنية على منهج علمي ومنصة تعلّم متكاملة.",
   contact: {
-    whatsapp: "+966 55 866 9974",
-    waLink: "https://wa.me/966558669974",
-    email: "hi@fluentia.academy",
+    phone: CONTACT.phone,
+    phoneDisplay: CONTACT.phoneDisplay,
+    email: CONTACT.email,
   },
   social: [
     { label: "TikTok", href: "https://www.tiktok.com/@fluentia_" },

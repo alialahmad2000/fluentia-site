@@ -20,7 +20,7 @@ below.
 |---|---|
 | `il.css` | Tokens and every component style, scoped under `.il` / `html.il-html`, with its own reset, so it cannot leak into `/`, the archives or the checkout. Declares the same font files `/` uses (Readex Pro, Kufam 800 from `/fonts`). |
 | `shell.js` | `headerHtml({path, lang})`, `footerHtml({lang})`: the homepage nav (src/content/siteNav.js), the mobile menu, «اشترك الحين», and the footer with the legal line, policy links, payment marks, guide links and free tools. Also `esc`, `ICON`, `waLink`, `WA_NUMBER`, `WA_DISPLAY`. |
-| `components.js` | HTML builders: section, sectionHead, crumbs, updated, button, waButton, actions, pageHead, summaryCard, card, linkCards, steps, facts, ticks, rows, quote, note, table, faq, toc, ctaBand, field, logoStrip. |
+| `components.js` | HTML builders: section, sectionHead, crumbs, updated, button, registerButton, actions, pageHead, summaryCard, card, linkCards, steps, facts, ticks, rows, quote, note, table, faq, toc, ctaBand, field, logoStrip. |
 | `packages.js` | `packageCards(opts)`: the homepage package cards (same data: src/content/packagesSection.js ← homePackages.js + prices.js + seats.js). |
 | `menu.js` | The header enhancer (solid-on-scroll, menu open/close animation, scroll lock, Esc, focus trap, back button closes). `menu-static.js` is its entry for the static pages. |
 | `routes.js` | `LIGHT_ROUTES` (React routes that are light), `LIGHT_THEME_COLOR` `#FAF8F4`. |
@@ -53,7 +53,7 @@ export default function Business() {
           title="…H1 unchanged…"
           lead="…"
           actions={<><Button href="/checkout/asas?src=business" cta="buy_business">اشترك الحين</Button>
-                     <Button variant="wa" href={waLink("…existing prefilled text…")}>تواصل معنا واتساب</Button></>}
+                     <Button variant="secondary" {...registerAttrObj({ pkg: "unsure", from: "page" })}>سجّل اهتمامك</Button></>}
         />
       </Section>
       <Section tone="sunken">
@@ -93,7 +93,7 @@ import { packageCards } from "../../src/inner-light/packages.js";
 const body = `${headerHtml({ path: "/business" })}
 <main id="il-main" class="il-main">
   ${C.section(C.pageHead({ crumbsHtml: C.crumbs([{ href: "/", label: "الرئيسية" }, { label: "للشركات" }]), eyebrow: "…", h1: "…", lead: "…",
-      actionsHtml: C.button({ href: "/checkout/asas?src=business", label: "اشترك الحين", cta: "buy_business" }) + C.waButton({ text: "…" }) }), { flush: true })}
+      actionsHtml: C.button({ href: "/checkout/asas?src=business", label: "اشترك الحين", cta: "buy_business" }) + C.registerButton({ ctx: { kind: "business", from: "business_page" }, label: "سجّل اهتمام جهتك" }) }), { flush: true })}
   ${C.section(C.sectionHead({ title: "الباقات" }) + packageCards({ src: "business" }), { tone: "sunken" })}
 </main>
 ${footerHtml()}`;
@@ -117,7 +117,7 @@ React pages get the same events (`view_packages`, `package_cta_click`, `faq_open
 | Page head | `<PageHead crumbs eyebrow title updated lead actions center lang>` | `C.pageHead({crumbsHtml,eyebrow,h1,lead,updatedHtml,actionsHtml,center})` | One H1 |
 | Breadcrumb | `<Crumbs items lang>` | `C.crumbs([{href,label},{label}], {lang})` | Last item = current page |
 | Last updated | `<Updated iso lang>` | `C.updated("2026-12-18", {lang})` | «آخر تحديث: 18 ديسمبر 2026», Gregorian, Western numerals |
-| Buttons | `<Button href variant="primary\|secondary\|quiet\|wa" size="sm" block cta external>` | `C.button({href,label,variant,size,block,cta,external,arrow})`, `C.waButton({text,label,cta})`, `C.actions(html)` | 48px (sm 44px) touch targets; `cta` → `data-cta` |
+| Buttons | `<Button href variant="primary\|secondary\|quiet" size="sm" block cta external>` | `C.button({href,label,variant,size,block,cta,external,arrow})`, `C.registerButton({ctx,label,cta,variant,size,block})`, `C.actions(html)` | 48px (sm 44px) touch targets; `cta` → `data-cta` |
 | Card | `<Card tone="navy\|sunken">` | `C.card({html,tone})` | Thin border, 16px radius, no shadow |
 | Summary card | `<Summary title>` | `C.summaryCard({title,html})` | «الخلاصة» box at the top of an article |
 | Link cards | `<LinkCards items=[{href,title,text,current}]>` | `C.linkCards(items)` | Related pages, hubs |

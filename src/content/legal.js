@@ -7,6 +7,8 @@
  * /subscription-policy and /complaints. Change a fact here, never inline.
  * Not VAT-registered: there is deliberately no VAT number.
  */
+import { CONTACT } from "../lib/contact.js";
+
 export const LEGAL = {
   brandAr: "أكاديمية طلاقة",
   brandEn: "Fluentia Academy",
@@ -24,8 +26,9 @@ export const LEGAL = {
     "Building 3649, Essa Ibn Muhanna St, Additional No. 8085, Al Mabuth Dist., Madinah 42362, Saudi Arabia",
   shortAddress: "DMPC3649",
   email: "hi@fluentia.academy",
-  whatsapp: "+966 55 866 9974",
-  waLink: "https://wa.me/966558669974",
+  // The phone is a call line only (WhatsApp number banned 2026-12-21; see src/lib/contact.js).
+  phone: CONTACT.phone,
+  phoneDisplay: CONTACT.phoneDisplay,
   processorAr: "مُيسر (شركة مُيسر المالية)، المرخّصة من البنك المركزي السعودي",
   processorEn: "Moyasar, licensed by the Saudi Central Bank (SAMA)",
 };

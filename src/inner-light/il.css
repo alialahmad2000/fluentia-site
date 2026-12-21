@@ -142,20 +142,18 @@ html.il-html ::selection { background: #F2B544; color: #0F1B2D; }
 .il-btn:active { transform: scale(.98); }
 .il .il-btn:focus-visible { border-radius: var(--il-pill); }
 .il-btn--primary { background: var(--il-gold); border-color: var(--il-gold); color: var(--il-ink); }
-.il-btn--secondary, .il-btn--wa { background: var(--il-surface); border-color: var(--il-line-2); color: var(--il-ink); }
-.il-btn--secondary, .il-btn--wa, .il-btn--quiet { font-family: var(--il-font); font-weight: 600; font-size: 16px; }
-.il-btn--wa svg { color: var(--il-ok); flex: none; }
+.il-btn--secondary { background: var(--il-surface); border-color: var(--il-line-2); color: var(--il-ink); }
+.il-btn--secondary, .il-btn--quiet { font-family: var(--il-font); font-weight: 600; font-size: 16px; }
 .il-btn--quiet { padding-inline: 6px; color: var(--il-ink); text-decoration: underline; text-decoration-color: var(--il-line-2); text-decoration-thickness: 1px; text-underline-offset: 6px; }
-.il-navy .il-btn--secondary, .il-navy .il-btn--wa { background: transparent; border-color: var(--il-rule-navy-2); color: var(--il-cream); }
-.il-navy .il-btn--wa svg { color: #4ADE80; }
+.il-navy .il-btn--secondary { background: transparent; border-color: var(--il-rule-navy-2); color: var(--il-cream); }
 .il-navy .il-btn--quiet { color: var(--il-cream); text-decoration-color: #4F5F78; }
 .il-btn--sm { min-height: 44px; padding: 8px 18px; font-size: 15px; }
 .il-btn--block { width: 100%; }
 .il-btn[disabled], .il-btn[aria-disabled="true"] { background: var(--il-sunken); border-color: var(--il-line); color: var(--il-ink-3); cursor: not-allowed; }
 @media (hover: hover) {
   .il-btn--primary:hover { background: var(--il-gold-hover); border-color: var(--il-gold-hover); }
-  .il-btn--secondary:hover, .il-btn--wa:hover { border-color: var(--il-ink); }
-  .il-navy .il-btn--secondary:hover, .il-navy .il-btn--wa:hover { border-color: var(--il-cream); }
+  .il-btn--secondary:hover { border-color: var(--il-ink); }
+  .il-navy .il-btn--secondary:hover { border-color: var(--il-cream); }
   .il-btn--quiet:hover { text-decoration-color: currentColor; }
 }
 @media (max-width: 520px) { .il-actions > .il-btn:not(.il-btn--quiet):not(.il-btn--sm) { width: 100%; } .il-actions > .il-btn--quiet { width: 100%; min-height: 44px; } }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { telHref } from '../../lib/contact';
 import { call, putSigned } from './api';
 import PayTerms from '../../components/PayTerms';
 
@@ -8,7 +9,6 @@ import { portalResumeHref, withTouch } from '../../lib/portal';
  * view.status (CONTRACT §1/§2). Every amount comes from the view the edge
  * function returns (price_sar / payment.amount_sar); nothing here knows a price.
  */
-const WA = '966558669974';
 const TZ = 'Asia/Riyadh';
 const LOCALE = 'ar-SA-u-ca-gregory-nu-latn';
 const WINDOWS = { morning: 'فترة الصباح', afternoon: 'فترة العصر', evening: 'فترة المساء', night: 'فترة الليل', flexible: 'أي وقت يناسبك' };
@@ -111,7 +111,7 @@ function PayBox({ view, token, onView, amount, female, afterPaid }) {
     setBusy(true); setErr('');
     const p = await openPayment();
     if (p && p.pay_url) { window.location.assign(p.pay_url); return; }
-    if (p && !p.pay_url) setErr(`رابط الدفع ما جهز. ${x('جرّب بعد دقيقة، أو كلمنا', 'جرّبي بعد دقيقة، أو كلمينا')} على واتساب.`);
+    if (p && !p.pay_url) setErr(`رابط الدفع ما جهز. ${x('جرّب بعد دقيقة، أو اتصل بنا', 'جرّبي بعد دقيقة، أو اتصلي بنا')}.`);
     setBusy(false);
   };
 
@@ -131,7 +131,7 @@ function PayBox({ view, token, onView, amount, female, afterPaid }) {
       const ok = await putSigned(u.upload_url, file, file.type);
       if (!ok) { setErr(`ما اكتمل رفع الملف. ${x('تأكد من الاتصال وجرّب', 'تأكدي من الاتصال وجرّبي')} مرة ثانية.`); return; }
       const d = await call('receipt_done', { token, path: u.path });
-      if (!d.ok) { setErr(d.message_ar || `رفعنا الملف لكن ما تأكد الاستلام. ${x('كلمنا', 'كلمينا')} على واتساب ونرتبها.`); return; }
+      if (!d.ok) { setErr(d.message_ar || `رفعنا الملف لكن ما تأكد الاستلام. ${x('كلمنا', 'كلمينا')} بالاتصال أو على البريد ونرتبها.`); return; }
       if (d.view) onView(d.view);
       if (afterPaid) afterPaid();
     } finally {
@@ -217,7 +217,6 @@ function Referral({ link, female, queued, gained = 0 }) {
 }
 
 function Finish({ view, female, onNew }) {
-  const msg = `مرحباً، عندي سؤال عن طلب الانضمام رقم ${view.ref || ''}`;
   return (
     <div className="ja-finish">
       <div className="ja-finish-ref">
@@ -232,8 +231,8 @@ function Finish({ view, female, onNew }) {
         gained={Number(view.waitlist && view.waitlist.referral_bonus) || 0}
       />
       <div className="ja-finish-links">
-        <a className="ja-btn ja-btn--ghost" href={`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`} target="_blank" rel="noopener noreferrer">
-          {female ? 'تحتاجين مساعدة؟ كلمينا على واتساب' : 'تحتاج مساعدة؟ كلمنا على واتساب'}
+        <a className="ja-btn ja-btn--ghost" href={telHref()}>
+          {female ? 'تحتاجين مساعدة؟ كلمينا بالاتصال أو على البريد' : 'تحتاج مساعدة؟ كلمنا بالاتصال أو على البريد'}
         </a>
         <button type="button" className="ja-link" onClick={onNew}>{female ? 'قدّمي' : 'قدّم'} طلب لشخص ثاني</button>
       </div>
@@ -316,7 +315,7 @@ export default function Outcome({ view, token, onView, onNew }) {
           ]} />
           <h3 className="ja-h3">وش يصير بعدين؟</h3>
           <ol className="ja-steps">
-            <li>أول ما ينفتح مقعد في قروب يناسبك، يوصلك منّا واتساب فيه رابط طلبك.</li>
+            <li>أول ما ينفتح مقعد في قروب يناسبك، نتواصل معك برابط طلبك.</li>
             <li>عندك 48 ساعة {x('تأكد المقعد وتدفع', 'تأكدين المقعد وتدفعين')}. وإذا ما تأكد، يروح للي بعدك.</li>
             <li>الترتيب حقيقي وبالدور: الطلب الأقدم أولاً، والشي الوحيد اللي يقدّمك هو رابط الدعوة تحت.</li>
           </ol>
@@ -326,7 +325,7 @@ export default function Outcome({ view, token, onView, onNew }) {
     }
     case 'claim_expired':
       title = 'انتهت مهلة المقعد';
-      lead = `مرّت الـ 48 ساعة وراح المقعد للي بعدك. طلبك محفوظ، وإذا ${x('تبي ترجع', 'تبين ترجعين')} للقائمة ${talk} على واتساب ونرتبها.`;
+      lead = `مرّت الـ 48 ساعة وراح المقعد للي بعدك. طلبك محفوظ، وإذا ${x('تبي ترجع', 'تبين ترجعين')} للقائمة ${talk} بالاتصال أو على البريد ونرتبها.`;
       break;
     case 'fee_pending': {
       tone = 'go';
@@ -342,45 +341,45 @@ export default function Outcome({ view, token, onView, onNew }) {
     }
     case 'not_serious':
       title = 'طلبك محفوظ';
-      lead = `ما اكتمل دفع رسوم اللقاء، فوقّفنا الطلب مؤقتاً. متى ما ناسبك ${x('تكمل', 'تكملين')}، ${talk} على واتساب ونكمل من نفس المكان.`;
+      lead = `ما اكتمل دفع رسوم اللقاء، فوقّفنا الطلب مؤقتاً. متى ما ناسبك ${x('تكمل', 'تكملين')}، ${talk} ونكمل من نفس المكان.`;
       break;
     case 'payment_review':
       title = 'وصلنا الإيصال';
-      lead = 'نراجع التحويل ونأكده لك على واتساب، عادةً في نفس اليوم خلال ساعات العمل.';
+      lead = 'نراجع التحويل ونأكده لك، عادةً في نفس اليوم خلال ساعات العمل.';
       body = <Facts rows={[['المبلغ', money(amount)], ['المستوى', level], ['بداية القروب', !isP && fmtDate(g.start_date)]]} />;
       break;
     case 'paid':
       tone = 'go';
       title = 'تم الدفع، شكراً لك';
       lead = isP
-        ? 'وصلنا، نحدد لك موعد اللقاء المبدئي ونرسله لك على الإيميل والواتساب.'
-        : 'مقعدك مؤكد. قبل بداية القروب يوصلك واتساب فيه بيانات الدخول للمنصة.';
+        ? 'وصلنا، نحدد لك موعد اللقاء المبدئي ونرسله لك على الإيميل.'
+        : 'مقعدك مؤكد. قبل بداية القروب تصلك بيانات الدخول على إيميلك للمنصة.';
       body = !isP ? <Facts rows={[['بداية القروب', fmtDate(g.start_date)], ['الوقت', g.schedule || windowLabel(g.time_window)], ['المدرب', g.trainer_first_name]]} /> : null;
       break;
     case 'meeting_pending':
       title = 'وصلنا، بنتواصل معك لتحديد الموعد';
-      lead = 'نحدد لك موعد اللقاء المبدئي ونرسله لك على الإيميل والواتساب.';
+      lead = 'نحدد لك موعد اللقاء المبدئي ونرسله لك على الإيميل.';
       break;
     case 'meeting_scheduled':
       tone = 'go';
       title = 'موعد لقائك المبدئي';
       lead = view.meeting && view.meeting.at
-        ? `${fmtDate(view.meeting.at, true)} بتوقيت الرياض. يوصلك رابط اللقاء على واتساب قبلها.`
-        : 'حددنا الموعد، وتفاصيله وصلتك على واتساب.';
+        ? `${fmtDate(view.meeting.at, true)} بتوقيت الرياض. يوصلك رابط اللقاء على إيميلك قبلها.`
+        : 'حددنا الموعد، وتفاصيله وصلتك على إيميلك.';
       break;
     case 'enrolled':
       tone = 'go';
       title = `${hi}أهلاً فيك في طلاقة`;
-      lead = `حسابك جاهز. بيانات الدخول وصلتك على واتساب، وإذا ما وصلت ${talk}.`;
+      lead = `حسابك جاهز. بيانات الدخول وصلتك على إيميلك، وإذا ما وصلت ${talk}.`;
       break;
     case 'not_fit': {
       title = 'شكراً لك على وقتك';
       const purpose = String((view.answers && view.answers.purpose) || '').toLowerCase();
       lead = /step/.test(purpose)
-        ? `لاختبار STEP عندنا دورة مستقلة، منفصلة عن باقات المجموعات والتدريب الفردي. تفاصيلها وسعرها نرسلها لك لما ${x('تتواصل', 'تتواصلين')} معنا على واتساب.`
+        ? `لاختبار STEP عندنا دورة مستقلة، منفصلة عن باقات المجموعات والتدريب الفردي. تفاصيلها وسعرها نرسلها لك لما ${x('تتواصل', 'تتواصلين')} معنا.`
         : /toefl/.test(purpose)
         ? `حالياً ما نقدّم تحضير اختبار TOEFL، فما نبي ناخذ وقتك ومالك في شي ما نتقنه. إذا صار هدفك المحادثة أو IELTS أو الإنجليزي للشغل، ${x('ارجع', 'ارجعي')} لنا ويسعدنا نخدمك.`
-        : `البرامج اللي عندنا الحين ما تناسب طلبك، وما نبي ناخذ وقتك في شي ما يخدمك. طلبك محفوظ عندنا، وإذا تغيّر شي ${talk} على واتساب.`;
+        : `البرامج اللي عندنا الحين ما تناسب طلبك، وما نبي ناخذ وقتك في شي ما يخدمك. طلبك محفوظ عندنا، وإذا تغيّر شي ${talk}.`;
       break;
     }
     case 'cancelled':
@@ -389,7 +388,7 @@ export default function Outcome({ view, token, onView, onNew }) {
       break;
     default:
       title = 'وصلنا طلبك';
-      lead = 'نراجعه ونرجع لك على واتساب.';
+      lead = 'نراجعه ونرجع لك.';
   }
 
   return (

@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { registerAttrObj } from '../../register/attrs';
+import { telHref } from '../../lib/contact';
 import { guestCall, loadMoyasar } from '../../lib/guestCheckout';
 import { MEETING_FEE_SAR } from '../../content/paidMeeting';
 import PayTerms from '../../components/PayTerms';
@@ -9,7 +11,7 @@ import PayTerms from '../../components/PayTerms';
  * After the payment Moyasar returns to /meeting?cid=…&id=…&status=… and this component verifies it server-side.
  * Flat: light-system il-* classes only (no gradients, glows or shadows).
  * Backend down (2026-12-17): `meeting_start` failing (network / no answer in 15 s) keeps everything typed and adds a primary
- * WhatsApp button that carries it. A verify that cannot reach the server says «ما قدرنا نتأكد», never «ما تمت» or «وصلتنا».
+ * «سجّل اهتمامك» button that carries it. A verify that cannot reach the server says «ما قدرنا نتأكد», never «ما تمت» or «وصلتنا».
  */
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i;
 const toWestern = (s) => String(s || '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x0660)).replace(/[۰-۹]/g, (c) => String(c.charCodeAt(0) - 0x06f0));
@@ -19,10 +21,9 @@ const ERR = {
   bad_email: 'اكتب إيميل صحيح، عليه نرسل لك الإيصال وموعد اللقاء.',
   times_required: 'اكتب الأوقات اللي تناسبك للقاء.',
   too_many: 'حاولت أكثر من مرة. انتظر دقائق وجرّب من جديد.',
-  card_unavailable: 'الدفع بالبطاقة غير متاح الآن. راسلنا على واتساب ونرتبها.',
+  card_unavailable: 'الدفع بالبطاقة غير متاح الآن. اتصل بنا أو راسلنا على البريد ونرتبها.',
   network: 'الاتصال انقطع. تأكد من النت وجرّب مرة ثانية.',
 };
-const WA = '966558669974';
 
 export default function MeetingCheckout() {
   const [name, setName] = useState('');
@@ -35,7 +36,7 @@ export default function MeetingCheckout() {
   const [bad, setBad] = useState({});
   const [co, setCo] = useState(null);
   const [result, setResult] = useState(null); // null | 'checking' | { paid, unknown?, message }
-  const [down, setDown] = useState(false); // meeting_start could not reach the server → WhatsApp button
+  const [down, setDown] = useState(false); // meeting_start could not reach the server → register button
   const holder = useRef(null);
 
   // Back from Moyasar: verify on the server (never trust the URL).
@@ -99,23 +100,17 @@ export default function MeetingCheckout() {
     setBusy(false);
     if (!r || !r.ok) {
       const e2 = r && r.error;
-      // server unreachable / unknown failure: the WhatsApp way forward, with what was typed
+      // server unreachable / unknown failure: the «سجّل اهتمامك» way forward, with what was typed
       if (!e2 || e2 === 'network' || !ERR[e2] || e2 === 'card_unavailable') setDown(true);
-      setErr(e2 === 'network' || !e2 ? 'الدفع من الصفحة متوقف مؤقتاً. راسلنا ونرسل لك رابط الدفع مباشرة.' : ERR[e2] || 'ما قدرنا نبدأ الدفع. جرّب مرة ثانية أو راسلنا على واتساب.');
+      setErr(e2 === 'network' || !e2 ? 'الدفع من الصفحة متوقف مؤقتاً. راسلنا ونرسل لك رابط الدفع مباشرة.' : ERR[e2] || 'ما قدرنا نبدأ الدفع. جرّب مرة ثانية أو اتصل بنا أو راسلنا على البريد.');
       return;
     }
     setDown(false);
     setCo(r);
   };
 
-  const wa = `https://wa.me/${WA}?text=${encodeURIComponent('مرحباً، واجهت مشكلة في دفع رسوم اللقاء المبدئي')}`;
-  const waBook = `https://wa.me/${WA}?text=${encodeURIComponent([
-    `السلام عليكم، أبي أحجز اللقاء المبدئي (${MEETING_FEE_SAR} ريال). أرسلوا لي رابط الدفع.`,
-    name.trim() && `الاسم: ${name.trim()}`,
-    email.trim() && `الإيميل: ${email.trim()}`,
-    times.trim() && `الأوقات اللي تناسبني: ${times.trim()}`,
-  ].filter(Boolean).join('\n'))}`;
-  const waCheck = `https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم، دفعت رسوم اللقاء المبدئي وأبي أتأكد إن الدفعة وصلت.')}`;
+  const regBook = registerAttrObj({ pkg: 'unsure', goal: 'other', from: 'meeting_fallback', detail: [name.trim() && `الاسم: ${name.trim()}`, times.trim() && `الأوقات: ${times.trim()}`].filter(Boolean).join(' | ').slice(0, 280) });
+  const telProps = { href: telHref() };
   if (result === 'checking') {
     return <section className="sx-box sx-box--white" id="pay" aria-live="polite"><h2 className="sx-h2">نتأكد من دفعتك</h2><p>لحظات…</p></section>;
   }
@@ -123,7 +118,7 @@ export default function MeetingCheckout() {
     return (
       <section className="sx-box sx-box--white" id="pay" data-testid="meeting-paid">
         <h2 className="sx-h2">وصلتنا دفعتك، شكراً لك</h2>
-        <p>أرسلنا لك الإيصال على إيميلك. نراجع الأوقات اللي كتبتها، ونرسل لك موعد اللقاء مع د. علي على الإيميل والواتساب قريباً.</p>
+        <p>أرسلنا لك الإيصال على إيميلك. نراجع الأوقات اللي كتبتها، ونرسل لك موعد اللقاء مع د. علي على الإيميل قريباً.</p>
         <p>تُخصم رسوم اللقاء المبدئي من أول شهر عند اشتراكك.</p>
       </section>
     );
@@ -132,17 +127,17 @@ export default function MeetingCheckout() {
     <section className="sx-box sx-box--white" id="pay" aria-labelledby="jx-pay-h">
       <h2 className="sx-h2" id="jx-pay-h">اطلب لقاءك المبدئي</h2>
       {result && result.unknown && (
-        <p className="sx-warn" role="alert">ما قدرنا نتأكد من دفعتك الحين. <a href={waCheck} target="_blank" rel="noopener noreferrer">راسلنا على واتساب</a> ونتأكد لك منها.</p>
+        <p className="sx-warn" role="alert">ما قدرنا نتأكد من دفعتك الحين. <a {...telProps}>اتصل بنا أو راسلنا على البريد</a> ونتأكد لك منها.</p>
       )}
       {result && !result.paid && !result.unknown && (
-        <p className="sx-warn" role="alert">{result.message ? `ما تمت عملية الدفع: ${result.message}` : 'ما تمت عملية الدفع، وما انسحب منك أي مبلغ.'} <a href={wa} target="_blank" rel="noopener noreferrer">راسلنا على واتساب</a> إذا تحتاج مساعدة.</p>
+        <p className="sx-warn" role="alert">{result.message ? `ما تمت عملية الدفع: ${result.message}` : 'ما تمت عملية الدفع، وما انسحب منك أي مبلغ.'} <a {...telProps}>اتصل بنا أو راسلنا على البريد</a> إذا تحتاج مساعدة.</p>
       )}
       {!co ? (
         <form className="sx-form" onSubmit={submit} noValidate style={{ width: '100%' }}>
           <p>اكتب بياناتك ثم ادفع رسوم اللقاء بمدى أو Apple Pay أو البطاقة. بعد الدفع نراجع طلبك ويرسل لك د. علي الموعد.</p>
           <label className="sx-label sx-label--bare" htmlFor="mc-name">الاسم</label>
           <input id="mc-name" className="sx-input" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={bad.name ? 'true' : undefined} />
-          <label className="sx-label sx-label--bare" htmlFor="mc-phone">جوال الواتساب</label>
+          <label className="sx-label sx-label--bare" htmlFor="mc-phone">رقم الجوال</label>
           <input id="mc-phone" className="sx-input" dir="ltr" inputMode="tel" autoComplete="tel" placeholder="05XXXXXXXX" value={phone} onChange={(e) => setPhone(e.target.value)} aria-invalid={bad.phone ? 'true' : undefined} />
           <label className="sx-label sx-label--bare" htmlFor="mc-email">الإيميل</label>
           <input id="mc-email" className="sx-input" dir="ltr" type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={bad.email ? 'true' : undefined} />
@@ -151,7 +146,7 @@ export default function MeetingCheckout() {
           <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)} style={{ position: 'absolute', insetInlineStart: '-9999px', width: 1, height: 1, opacity: 0 }} />
           {err && <p className="sx-warn" role="alert">{err}</p>}
           {down && (
-            <a className="il-btn il-btn--primary" href={waBook} target="_blank" rel="noopener noreferrer" data-testid="meeting-wa">كمّل حجزك على واتساب</a>
+            <a className="il-btn il-btn--primary" {...regBook} data-testid="meeting-register">سجّل اهتمامك</a>
           )}
           <button type="submit" className={`il-btn il-btn--${down ? 'secondary' : 'primary'}`} disabled={busy}>{busy ? 'لحظات…' : down ? 'إعادة المحاولة' : `ادفع ${MEETING_FEE_SAR} ريال`}</button>
           <PayTerms />

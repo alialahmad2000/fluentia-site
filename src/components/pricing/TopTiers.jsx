@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { ELITE_TIERS, FOUNDER_SIGN, TOP_EXPERIENCE, TOP_INVITE } from "../../content/eliteContent";
 import { PRICES, fmt } from "../../content/prices.js";
 import { checkoutPath, fetchCheckoutConfig, soldOut } from "../../lib/siteCheckout";
-import { buildWhatsAppUrl } from "../../lib/whatsapp";
+import { registerAttrObj } from "../../register/attrs";
 import TT_CSS from "./topTiers.css?inline";
 
 /**
@@ -167,24 +167,19 @@ export default function TopTiers({ src = "pricing", className = "", bleed = fals
   );
 }
 
-/* ── «طالب وميزانيتك محدودة؟ كلّمنا»: one line under the prices, opens WhatsApp with a short message ── */
-const STUDENT_MSG = "السلام عليكم، أدرس حالياً وميزانيتي محدودة. وش الخيار اللي يناسبني؟";
-const STUDENT_WA_STATIC = `https://wa.me/966558669974?text=${encodeURIComponent(STUDENT_MSG)}`;
+/* ── «طالب وميزانيتك محدودة؟ سجّل اهتمامك»: one line under the prices, opens the registration sheet with the student note pre-filled ── */
+const STUDENT_REG = registerAttrObj({ pkg: "unsure", goal: "other", from: "student_budget", detail: "طالب وميزانيتي محدودة" });
 
 export function StudentLine({ className = "", style }) {
-  const [href, setHref] = useState(STUDENT_WA_STATIC);
-  useEffect(() => { setHref(buildWhatsAppUrl(STUDENT_MSG)); }, []);
   return (
     <p className={`tt-student ${className}`.trim()} style={{ margin: "18px auto 0", textAlign: "center", fontSize: 16, lineHeight: 1.7, ...style }}>
       <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
+        {...STUDENT_REG}
         data-cta="student_budget"
         style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 44, color: "inherit", textDecoration: "none" }}
       >
         <span>طالب وميزانيتك محدودة؟</span>
-        <span style={{ fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 4 }}>كلّمنا</span>
+        <span style={{ fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 4 }}>سجّل اهتمامك</span>
       </a>
     </p>
   );

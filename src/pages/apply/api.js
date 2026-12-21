@@ -78,7 +78,7 @@ export async function call(action, body = {}) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action, ...body }),
-    }, 15000); // no answer in 15 s = 'network' (the page then offers WhatsApp)
+    }, 15000); // no answer in 15 s = 'network' (the page then offers a call link)
     const j = await res.json().catch(() => null);
     if (!j || typeof j !== 'object') return { ok: false, error: res.ok ? 'bad_response' : `http_${res.status}` };
     return j;

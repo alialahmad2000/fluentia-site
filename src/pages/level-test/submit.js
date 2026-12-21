@@ -2,10 +2,9 @@
  * Level Test — delivery layer.
  * Three destinations, deliberately independent so one failing never costs the
  * lead:  (1) Supabase via the public edge function, (2) an email to Ali fired
- * by that same function, (3) the WhatsApp hand-off the student taps.
+ * by that same function, (3) the registration hand-off the student taps (the sheet pre-filled with the level).
  * ========================================================================== */
 
-import { buildWhatsAppUrl } from '../../lib/whatsapp';
 import { SUPABASE_URL } from '../../utils/tracking';
 import { getStoredRef, getVisitorId } from '../../utils/affiliateTracking';
 import { fireTikTokLeadEvents, normalizePhoneE164 } from '../../lib/tiktokPixel';
@@ -135,7 +134,7 @@ export function fireTracking(lead, report) {
   return eventId;
 }
 
-/* ─── WhatsApp hand-off ─────────────────────────────────────────────────── */
+/* ─── Result text (kept for the lead note) ──────────────────────────────── */
 
 const GENDER_AR = { male: 'ذكر', female: 'أنثى' };
 
@@ -180,8 +179,4 @@ export function buildResultMessage(lead, report) {
 
   lines.push('', 'أبي أعرف خطوتي الجاية 🌸');
   return lines.join('\n');
-}
-
-export function resultWhatsAppUrl(lead, report) {
-  return buildWhatsAppUrl(buildResultMessage(lead, report));
 }

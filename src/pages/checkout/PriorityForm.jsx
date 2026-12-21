@@ -5,7 +5,7 @@ import './checkout.css';
 /**
  * «احجز أولويتك للفترة الجاية» — shown when a top tier's seat is taken (admin set seats to 0).
  * Posts edge `site-checkout` action `priority` → CRM lead with package_interest = the package code + a high-priority alert to Ali.
- * Name, WhatsApp, one line about the goal. Honeypot `hp`. Rate-limited on the server.
+ * Name, phone, one line about the goal. Honeypot `hp`. Rate-limited on the server.
  */
 const ERR = {
   bad_name: 'اكتب اسمك.',
@@ -39,14 +39,14 @@ export default function PriorityForm({ slug, label, src, id }) {
     setBusy(false);
     if (r && r.ok) { setDone(true); return; }
     if (r && r.error === 'too_many') { setDone(true); return; }
-    setErr(ERR[r && r.error] || 'ما وصل طلبك. جرّب مرة ثانية أو راسلنا على واتساب.');
+    setErr(ERR[r && r.error] || 'ما وصل طلبك. جرّب مرة ثانية أو سجّل اهتمامك من الباقات.');
   };
 
   if (done) {
     return (
       <div className="dcp dcp--done" id={fid} role="status" aria-live="polite">
         <p className="dcp-h">وصلنا طلبك</p>
-        <p className="dcp-p">أول ما يفضى مقعد في {label} نتواصل معك على واتساب قبل أي أحد.</p>
+        <p className="dcp-p">أول ما يفضى مقعد في {label} نتواصل معك قبل أي أحد.</p>
       </div>
     );
   }
@@ -58,7 +58,7 @@ export default function PriorityForm({ slug, label, src, id }) {
       <label className="dc-label" htmlFor={`${fid}-name`}>الاسم</label>
       <input id={`${fid}-name`} className="ja-input" autoComplete="name" maxLength={120} value={name}
         onChange={(e) => { setName(e.target.value); setErr(''); }} />
-      <label className="dc-label" htmlFor={`${fid}-phone`}>رقم الواتساب</label>
+      <label className="dc-label" htmlFor={`${fid}-phone`}>رقم الجوال</label>
       <input id={`${fid}-phone`} className="ja-input" dir="ltr" type="tel" inputMode="tel" autoComplete="tel-national" placeholder="05XXXXXXXX"
         value={phone} onChange={(e) => { setPhone(e.target.value.slice(0, 18)); setErr(''); }} />
       <label className="dc-label" htmlFor={`${fid}-goal`}>وش هدفك؟ <span className="dc-opt">(سطر واحد، اختياري)</span></label>

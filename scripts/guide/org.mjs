@@ -14,8 +14,10 @@ import { HOME_PACKAGES } from "../../src/content/homePackages.js";
 
 export const SITE = "https://fluentia.academy";
 export const ORG_ID = `${SITE}/#organization`;
-export const WA_NUMBER = "966558669974";
-export const WA_DISPLAY = "+966 55 866 9974";
+// the phone is a CALL line only (CONTACT in src/lib/contact.js); WhatsApp is off site-wide (register-first, phase 3)
+import { CONTACT } from "../../src/lib/contact.js";
+export const PHONE_E164 = CONTACT.phone;
+export const PHONE_DISPLAY = CONTACT.phoneDisplay;
 export const EMAIL = "hi@fluentia.academy";
 export const PROFILES = [
   { label: "TikTok", handle: "@fluentia_", url: "https://www.tiktok.com/@fluentia_" },
@@ -62,7 +64,7 @@ export const ORG_LD = {
     `أكاديمية طلاقة (Fluentia Academy): أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين — حصص مباشرة في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، متابعة يومية، ومنصّة تعلّم من Pre-A1 إلى C1. باقات الحصص المباشرة من ${PRICES.asas} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً، والاشتراك بالدفع مباشرة.`,
   disambiguatingDescription: ORG_DISAMBIGUATION_AR,
   email: EMAIL,
-  telephone: `+${WA_NUMBER}`,
+  telephone: PHONE_E164,
   foundingDate: "2021",
   identifier: {
     "@type": "PropertyValue",
@@ -92,9 +94,9 @@ export const ORG_LD = {
   sameAs: SAME_AS, // 2026-12-15: no App Store link (no app claim on the site)
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: `+${WA_NUMBER}`,
+    telephone: PHONE_E164,
     contactType: "customer service",
-    url: `https://wa.me/${WA_NUMBER}`,
+    url: "https://fluentia.academy/register",
     email: EMAIL,
     availableLanguage: ["Arabic", "English"],
     areaServed: "SA",

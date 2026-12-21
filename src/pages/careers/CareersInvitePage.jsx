@@ -5,6 +5,7 @@
  * A GET never books: the applicant presses «تأكيد الموعد». The token is single-use, expires, and only accepts the
  * offered times (edge hiring-interview: invite_view / invite_confirm / invite_none → _hr_invite_* in the DB). noindex.
  */
+import { telHref } from "../../lib/contact";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -13,7 +14,6 @@ import { LightPage } from "../../inner-light";
 import css from "./careers.css?inline";
 import { call, setApiLang } from "./careersApi";
 
-const ACADEMY_WA = "966558669974";
 const g = (gender, m, f) => (gender === "f" ? f : m);
 const localTimeOf = (iso) => {
   try {
@@ -79,9 +79,7 @@ export default function CareersInvitePage({ lang = "ar" }) {
   const direct = inv?.kind === "direct";
   const roleL = inv ? (en ? (inv.role === "sales" ? "Admissions Advisor" : "English Trainer")
     : inv.role === "sales" ? g(gd, "مستشار قبول", "مستشارة قبول") : g(gd, "مدرّب لغة إنجليزية", "مدرّبة لغة إنجليزية")) : "";
-  const wa = `https://wa.me/${ACADEMY_WA}?text=${encodeURIComponent(en
-    ? `Hello, this is ${inv?.first_name || ""} — about my interview invitation with Fluentia Academy.`
-    : `السلام عليكم، معك ${inv?.first_name || ""} — بخصوص دعوة المقابلة مع أكاديمية طلاقة.`)}`;
+  const callHref = telHref();
 
   return (
     <LightPage path={en ? "/en/careers" : "/careers"} lang={en ? "en" : "ar"} chunk="CareersInvitePage">
@@ -109,7 +107,7 @@ export default function CareersInvitePage({ lang = "ar" }) {
             <div className="cr-actions">
               {inv.booking.meet_link ? <a className="cr-btn cr-btn-primary" href={inv.booking.meet_link} target="_blank" rel="noopener noreferrer">{en ? "Meeting link (Google Meet)" : "رابط المقابلة (Google Meet)"}</a> : null}
               {inv.booking.gcal ? <a className="cr-btn cr-btn-ghost" href={inv.booking.gcal} target="_blank" rel="noopener noreferrer">{en ? "Add to Google Calendar" : g(gd, "أضف الموعد للتقويم", "أضيفي الموعد للتقويم")}</a> : null}
-              <a className="cr-btn cr-btn-ghost" href={wa} target="_blank" rel="noopener noreferrer">{en ? "Need to change it? WhatsApp us" : g(gd, "تحتاج تغيّر الموعد؟ راسلنا واتساب", "تحتاجين تغيّرين الموعد؟ راسلينا واتساب")}</a>
+              <a className="cr-btn cr-btn-ghost" href={callHref}>{en ? "Need to change it? Call us" : g(gd, "تحتاج تغيّر الموعد؟ اتصل بنا", "تحتاجين تغيّرين الموعد؟ اتصلي بنا")}</a>
             </div>
           </div>
         ) : !open ? (

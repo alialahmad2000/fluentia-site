@@ -4,12 +4,11 @@ import {
   fireLeadTracking,
   stripPhone,
   toLocalPhone,
-  buildWAMessage,
   toAsciiDigits,
 } from "../../lib/leads/submitLead";
 import { getSource } from "../../utils/tracking";
 import { getAttribution } from "../../lib/attribution";
-import { buildWhatsAppUrl } from "../../lib/whatsapp";
+import { registerAttrObj } from "../../register/attrs";
 import { PACKAGES, FORM, CTA, fmt } from "./privateContent";
 
 /**
@@ -29,10 +28,6 @@ function readUtm() {
     medium: p.get("utm_medium") || a.utm_medium || "",
     campaign: p.get("utm_campaign") || a.utm_campaign || "",
   };
-}
-
-function fallbackWaUrl() {
-  return buildWhatsAppUrl(`السلام عليكم، أبي أعرف تفاصيل التدريب الفردي\nالمصدر: ${getSource()}`);
 }
 
 export default function PrivateLeadForm({ pkgId, setPkgId, nameRef, onDone }) {
@@ -90,17 +85,7 @@ export default function PrivateLeadForm({ pkgId, setPkgId, nameRef, onDone }) {
         defaultSource: "private_page",
       });
 
-      const msg = buildWAMessage({
-        name: cleanName,
-        phoneLocal,
-        path: goalChip?.path || "غير محدد",
-        pkgName: pkg.name,
-        pkgPrice: pkg.price,
-        goal,
-        utm,
-      });
-      // No window.open: in-app browsers block it after an await. The visitor taps a real link.
-      setSuccess({ firstName: cleanName.split(/\s+/)[0], waUrl: buildWhatsAppUrl(msg) });
+      setSuccess({ firstName: cleanName.split(/\s+/)[0] });
       setStatus("done");
       onDone?.();
     } catch (err) {
@@ -118,10 +103,7 @@ export default function PrivateLeadForm({ pkgId, setPkgId, nameRef, onDone }) {
     return (
       <div className="j-form-inner j-success" aria-live="polite">
         <h2 className="j-form-title">وصلنا طلبك يا {success.firstName}</h2>
-        <p className="j-form-sub">بنتواصل معك على واتساب خلال ساعات. تبي تبدأ المحادثة الحين؟</p>
-        <a className="v1-cta v1-cta-primary j-btn" href={success.waUrl} target="_blank" rel="noopener">
-          افتح واتساب
-        </a>
+        <p className="j-form-sub">بنتواصل معك شخصياً خلال 24 ساعة.</p>
         <button type="button" className="j-textlink" onClick={backToPage}>
           رجوع للصفحة
         </button>
@@ -179,7 +161,7 @@ export default function PrivateLeadForm({ pkgId, setPkgId, nameRef, onDone }) {
       </div>
 
       <div className="j-field">
-        <label htmlFor="private-phone" className="j-label">رقم الجوال (واتساب)</label>
+        <label htmlFor="private-phone" className="j-label">رقم الجوال</label>
         <div className={`j-phone${showPhoneErr ? " is-invalid" : ""}`} dir="ltr">
           <span className="j-phone-prefix" aria-hidden="true">+966</span>
           <input
@@ -259,12 +241,12 @@ export default function PrivateLeadForm({ pkgId, setPkgId, nameRef, onDone }) {
         {status === "error" ? (
           <p className="j-err j-err-net">
             ما قدرنا نرسل طلبك. تأكد من الاتصال وجرّب مرة ثانية، أو{" "}
-            <a href={fallbackWaUrl()} target="_blank" rel="noopener" className="j-link">كلّمنا على واتساب مباشرة</a>.
+            <a {...registerAttrObj({ pkg: "private", from: "private_form_error" })} className="j-link">سجّل اهتمامك من هنا</a>.
           </p>
         ) : null}
       </div>
 
-      <p className="j-consent">بالضغط على الزر، توافق إننا نتواصل معك عبر واتساب.</p>
+      <p className="j-consent">بالضغط على الزر، توافق إننا نتواصل معك عبر الجوال.</p>
     </form>
   );
 }

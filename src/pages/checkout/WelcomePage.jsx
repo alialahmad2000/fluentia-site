@@ -1,3 +1,4 @@
+import { telHref, CONTACT } from '../../lib/contact';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { fireTikTokCompletePayment } from '../../lib/tiktokPixel';
@@ -16,7 +17,6 @@ import './co.css';
  * CompletePayment fires here only, once per payment (localStorage guard), only for a server-verified paid checkout.
  */
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i;
-const WA = '966558669974';
 const GOALS = [
   { id: 'work', ar: 'شغل', server: 'professional', lt: 'work' },
   { id: 'study', ar: 'دراسة', server: 'academic', lt: 'study' },
@@ -35,7 +35,6 @@ const ERR = {
   network: 'الاتصال انقطع. تأكد من النت وجرّب مرة ثانية.',
 };
 
-const waLink = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 const stripDigits = (s) => toWestern(s).replace(/[^\d]/g, '');
 
 /** Level-test prefill: same-origin localStorage, never in the URL. TestApp's freshRun() reads it (3 days). */
@@ -119,7 +118,7 @@ export default function WelcomePage() {
         <title>تم الدفع | أكاديمية طلاقة</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
-      <CoHeader end={<a className="co-top-help" href={waLink('مرحباً، عندي سؤال عن دفعتي في أكاديمية طلاقة')} target="_blank" rel="noopener noreferrer">مساعدة على واتساب</a>} />
+      <CoHeader end={<a className="co-top-help" href={telHref()}>اتصال: <bdi dir="ltr">{CONTACT.phoneDisplay}</bdi></a>} />
       <main className="dc-main" id="main">
         <section className="dc-card" aria-labelledby="dc-wh">
           {state.phase === 'checking' && (
@@ -131,19 +130,19 @@ export default function WelcomePage() {
           {state.phase === 'retry' && (
             <div role="alert">
               <h1 className="dc-h1" id="dc-wh" ref={heading} tabIndex={-1}>ما قدرنا نؤكد دفعتك الحين</h1>
-              <p className="ja-p">إذا انسحب المبلغ، ما راح يضيع. جرّب مرة ثانية، وإذا استمرت المشكلة راسلنا على واتساب ونأكدها لك.</p>
+              <p className="ja-p">إذا انسحب المبلغ، ما راح يضيع. جرّب مرة ثانية، وإذا استمرت المشكلة اتصل بنا أو راسلنا على hi@fluentia.academy ونأكدها لك.</p>
               <div className="dc-actions">
                 <button type="button" className="ja-btn ja-btn--primary" onClick={load}>جرّب مرة ثانية</button>
-                <a className="ja-btn" href={waLink('مرحباً، دفعت ولم تظهر لي صفحة التأكيد')} target="_blank" rel="noopener noreferrer">راسلنا على واتساب</a>
+                <a className="ja-btn" href={telHref()}>اتصال: <bdi dir="ltr">{CONTACT.phoneDisplay}</bdi></a>
               </div>
             </div>
           )}
           {state.phase === 'bad' && (
             <div role="alert">
               <h1 className="dc-h1" id="dc-wh" ref={heading} tabIndex={-1}>الرابط ما انفتح</h1>
-              <p className="ja-p">ما لقينا دفعة مرتبطة بهذا الرابط. إذا دفعت فعلاً، راسلنا على واتساب ونتأكد لك.</p>
+              <p className="ja-p">ما لقينا دفعة مرتبطة بهذا الرابط. إذا دفعت فعلاً، اتصل بنا أو راسلنا على hi@fluentia.academy ونتأكد لك.</p>
               <div className="dc-actions">
-                <a className="ja-btn ja-btn--primary" href={waLink('مرحباً، دفعت ولم يفتح لي رابط التسجيل')} target="_blank" rel="noopener noreferrer">راسلنا على واتساب</a>
+                <a className="ja-btn ja-btn--primary" href={telHref()}>اتصال: <bdi dir="ltr">{CONTACT.phoneDisplay}</bdi></a>
                 <a className="ja-btn" href="/">الصفحة الرئيسية</a>
               </div>
             </div>
@@ -255,7 +254,7 @@ function Success({ info, heading }) {
       <h1 className="dc-h1" id="dc-wh" ref={heading} tabIndex={-1}>وصلنا طلبك{info.label_ar && !/^custom_/.test(info.package || '') ? `، وباقة ${info.label_ar} لك` : ''}</h1>
       {group ? (
         <>
-          <p className="dc-next">القروب يبدأ أول ما يكتمل، ونتواصل معك قبلها على واتساب.</p>
+          <p className="dc-next">القروب يبدأ أول ما يكتمل، ونتواصل معك قبلها.</p>
           <p className="ja-p">وفي الأثناء، خذ اختبار تحديد المستوى المجاني (نحو 10 دقائق) عشان نحطك في القروب المناسب.</p>
           <div className="dc-actions">
             <button type="button" className="ja-btn ja-btn--primary ja-btn--big" onClick={goLevelTest}>ابدأ اختبار تحديد المستوى</button>
@@ -267,9 +266,9 @@ function Success({ info, heading }) {
           {/* top tiers: the server's line («د. علي بيتواصل معك بنفسه خلال ساعات عشان نبني خطتك») + the one-time note */}
           <p className="dc-next">{info.success_ar || 'بنتواصل معك خلال ساعات عشان نرتب أوقات حصصك.'}</p>
           {info.one_time ? <p className="ja-p">دفعتك مرة وحدة وتغطي البرنامج كامل، وما فيه تجديد تلقائي.</p> : null}
-          <p className="ja-p">أرسلنا لك التفاصيل على إيميلك. إذا عندك أي سؤال، راسلنا على واتساب.</p>
+          <p className="ja-p">أرسلنا لك التفاصيل على إيميلك. إذا عندك أي سؤال، اتصل بنا أو راسلنا على hi@fluentia.academy.</p>
           <div className="dc-actions">
-            <a className="ja-btn ja-btn--primary" href={waLink('مرحباً، أنا اشتركت للتو في أكاديمية طلاقة')} target="_blank" rel="noopener noreferrer">راسلنا على واتساب</a>
+            <a className="ja-btn ja-btn--primary" href={telHref()}>اتصال: <bdi dir="ltr">{CONTACT.phoneDisplay}</bdi></a>
             <a className="ja-btn" href="/">الصفحة الرئيسية</a>
           </div>
         </>

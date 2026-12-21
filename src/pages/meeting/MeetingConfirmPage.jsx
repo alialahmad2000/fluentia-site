@@ -3,8 +3,9 @@
  * Nobody picks a time here: the page shows the proposed time only, with «أكد الموعد» / «ما يناسبني».
  * A GET never confirms anything; the person presses a button. The token is single-use and expires.
  * The Meet link appears only after confirming. Edge meeting-confirm → mr_public_view / mr_public_respond. noindex.
- * ?a=no opens «ما يناسبني» directly (the second link in the WhatsApp/email message).
+ * ?a=no opens «ما يناسبني» directly (the second link in the email message).
  */
+import { telHref } from '../../lib/contact';
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -15,7 +16,6 @@ import { SUPABASE_URL, SUPABASE_ANON } from "../../utils/tracking";
 import { trackOpenAIAppointment } from "../../lib/openaiPixel";
 
 const ENDPOINT = `${SUPABASE_URL}/functions/v1/meeting-confirm`;
-const ACADEMY_WA = "966558669974";
 const fem = (g) => g === "female" || g === "f";
 const g = (gender, m, f) => (fem(gender) ? f : m);
 
@@ -78,7 +78,7 @@ export default function MeetingConfirmPage() {
 
   const gd = v?.gender;
   const hi = v?.first_name ? `أهلًا ${v.first_name}` : "أهلًا";
-  const wa = `https://wa.me/${ACADEMY_WA}?text=${encodeURIComponent(`السلام عليكم${v?.first_name ? `، معك ${v.first_name}` : ""} — بخصوص الموعد اللي وصلني من أكاديمية طلاقة.`)}`;
+  const callHref = telHref();
 
   return (
     <LightPage path="/m" chunk="MeetingConfirmPage">
@@ -103,7 +103,7 @@ export default function MeetingConfirmPage() {
             <div className="cr-actions">
               {v.meet_link ? <a className="cr-btn cr-btn-primary" href={v.meet_link} target="_blank" rel="noopener noreferrer">رابط اللقاء (Google Meet)</a> : null}
               {v.gcal ? <a className="cr-btn cr-btn-ghost" href={v.gcal} target="_blank" rel="noopener noreferrer">{g(gd, "أضف الموعد للتقويم", "أضيفي الموعد للتقويم")}</a> : null}
-              <a className="cr-btn cr-btn-ghost" href={wa} target="_blank" rel="noopener noreferrer">{g(gd, "تحتاج تغيّر الموعد؟ راسلنا واتساب", "تحتاجين تغيّرين الموعد؟ راسلينا واتساب")}</a>
+              <a className="cr-btn cr-btn-ghost" href={callHref}>{g(gd, "تحتاج تغيّر الموعد؟ اتصل بنا", "تحتاجين تغيّرين الموعد؟ اتصلي بنا")}</a>
             </div>
           </div>
         ) : v.status === "declined" ? (

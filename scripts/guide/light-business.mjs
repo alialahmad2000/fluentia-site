@@ -5,6 +5,8 @@
  */
 import * as IL from "../../src/inner-light/components.js";
 import { ICON, esc } from "../../src/inner-light/shell.js";
+import { registerAttrs } from "../../src/register/attrs.js";
+import { CONTACT, telHref } from "../../src/lib/contact.js";
 
 const IDX = { steps: 0, hr: 1, price: 2, learn: 3, report: 4, sched: 5, measure: 6, quote: 7, faq: 8 };
 
@@ -39,11 +41,11 @@ export function businessMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, 
 
   // the quote section carries the two real links (form + the prefilled WhatsApp message)
   const quoteMd = S("quote").blocks.filter((b) => b.type === "p").map((b) => b.text).join(" ");
-  const formHref = (quoteMd.match(/\]\((\/executive\?kind=teams#contact)\)/) || [])[1];
-  const waHref = (quoteMd.match(/\]\((https:\/\/wa\.me\/[^)\s]+)\)/) || [])[1];
-  if (!formHref || !waHref) throw new Error("business: the quote section lost its form or WhatsApp link");
-  const waBtn = (cta, variant = "secondary") => `<a class="il-btn il-btn--${variant === "primary" ? "primary" : "wa"}" href="${esc(waHref)}" target="_blank" rel="noopener noreferrer" data-cta="${cta}">${ICON.wa(20)}<span>تواصل معنا واتساب</span></a>`;
-  const formBtn = (cta, extra = "") => `<a class="il-btn il-btn--primary${extra}" href="${formHref}" data-cta="${cta}"><span>اطلب عرض سعر لجهتك</span></a>`;
+  // register-first (phase 3): the quote request is the registration sheet in its business form (company + team size);
+  // the second button is the call line (the number is never a WhatsApp link).
+  if (!/\]\(\/register\?kind=business/.test(quoteMd)) throw new Error("business: the quote section lost its register link");
+  const waBtn = (cta) => `<a class="il-btn il-btn--secondary" href="${telHref()}" data-cta="${cta}"><span>اتصال: <bdi dir="ltr">${CONTACT.phoneDisplay}</bdi></span></a>`;
+  const formBtn = (cta, extra = "") => `<a class="il-btn il-btn--primary${extra}"${registerAttrs({ kind: "business", from: "business_page" })} data-cta="${cta}"><span>سجّل اهتمام جهتك</span></a>`;
 
   // ── report sample (also feeds the hero mockup) ──
   const repTable = S("report").blocks.find((b) => b.type === "table");

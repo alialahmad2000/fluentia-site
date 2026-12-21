@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import BrandMark from "../../components/BrandMark";
 import { bookingHref } from "../../lib/booking";
-import { buildWhatsAppUrl } from "../../lib/whatsapp";
+import { registerAttrObj } from "../../register/attrs";
 import {
   HERO,
   PROBLEM,
@@ -336,7 +336,7 @@ export function Pricing({ title }) {
         <p className="pv-pricing-foot pv-rv">
           {linkCancel(PRICING.trust)}
           <span aria-hidden="true"> · </span>
-          <a href={buildWhatsAppUrl("السلام عليكم، عندي استفسار عن الباقة المناسبة لي")} target="_blank" rel="noopener noreferrer" className="pv-link">
+          <a {...registerAttrObj({ pkg: "unsure", goal: "other", from: "preview_pricing" })} className="pv-link">
             {PRICING.footer.waLabel}
           </a>
         </p>
@@ -447,8 +447,8 @@ export function Footer({ mark = "mark" }) {
             ))}
           </nav>
           <div className="pv-foot-contact">
-            <a href={FOOTER.contact.waLink} target="_blank" rel="noopener noreferrer" dir="ltr">
-              {FOOTER.contact.whatsapp}
+            <a href={`tel:${FOOTER.contact.phone}`}>
+              اتصال: <bdi dir="ltr">{FOOTER.contact.phoneDisplay}</bdi>
             </a>
             <a href={`mailto:${FOOTER.contact.email}`}>{FOOTER.contact.email}</a>
             <span>

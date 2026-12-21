@@ -1,4 +1,5 @@
 import { Container, EyebrowLabel, Reveal, PrimaryCTA, SecondaryCTA } from "../../components/landing";
+import { registerAttrObj } from "../../register/attrs";
 import { PRICING, REGISTRATION, getRegistrationStatus } from "./content";
 import { linkCancel, AutoRenewNote } from "../../components/CancelLink";
 
@@ -175,9 +176,7 @@ export default function PricingSection() {
           >
             {PRICING.footer.line}{" "}
             <a
-              href="https://wa.me/966558669974"
-              target="_blank"
-              rel="noopener noreferrer"
+              {...registerAttrObj({ pkg: "unsure", goal: "other", from: "landing_pricing" })}
               style={{
                 color: "var(--lp-amber-bright)",
                 textDecoration: "none",

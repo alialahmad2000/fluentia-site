@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { PRICING, FAQ as SITE_FAQ } from "../landing-v2/content";
 import { TICKER, TRY, LEVELS, FIT, PACKAGES, APP, FAQ, FOOTER_V2, CTA, DEF } from "./copy";
-import { buildWhatsAppUrl } from "../../lib/whatsapp";
+import { telHref } from "../../lib/contact";
 import { Mark } from "./Footage";
 import LegalFooter from "../../components/LegalFooter";
 import { linkCancel, AutoRenewNote } from "../../components/CancelLink";
@@ -568,7 +568,7 @@ export function FooterV2() {
           <p className="cv-foot-h">{FOOTER_V2.contact.title}</p>
           <ul>
             <li>
-              <a href={buildWhatsAppUrl()} target="_blank" rel="noopener" data-cta="cv_footer_wa" dir="ltr">
+              <a href={telHref()} data-cta="cv_footer_call" dir="ltr">
                 {FOOTER_V2.contact.wa}
               </a>
             </li>

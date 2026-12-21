@@ -18,7 +18,7 @@ export default function PartnersSubmitted() {
           <p className="il-lead">استلمنا طلبك بنجاح</p>
           <div className="sx-box">
             <p>بنراجع طلبك خلال 48 ساعة ونراسلك على الإيميل بالرد.</p>
-            <p>إذا عندك أي استفسار، تواصل معنا عبر الواتساب.</p>
+            <p>إذا عندك أي استفسار، تواصل معنا عبر البريد.</p>
           </div>
           <Button href="/" variant="secondary">العودة للرئيسية</Button>
         </div>

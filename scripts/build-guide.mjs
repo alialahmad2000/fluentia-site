@@ -36,6 +36,7 @@ import { PRICES, fmt } from "../src/content/prices.js";
 import { QUOTABLE, QUOTABLE_TITLE } from "../src/content/quotableFacts.js";
 import { PAYMENT_MARKS } from "../src/content/paymentMarks.js";
 import { packagesMd } from "./guide/packages-html.mjs";
+import { registerAttrs } from "../src/register/attrs.js";
 import { ctaBoxHtml, ctaBoxMd, hasCtaBox, isCtaBoxSlot } from "./guide/cta-boxes.mjs";
 import { extraSlotHtml, extraSlotMd, isExtraSlot } from "./guide/extra-slots.mjs";
 import { trackScript } from "./guide/track-inline.mjs";
@@ -60,8 +61,8 @@ import {
   WEBSITE_LD,
   PROFILES,
   SITE,
-  WA_DISPLAY,
-  WA_NUMBER,
+  PHONE_DISPLAY,
+  PHONE_E164,
   coursesLd,
   packages,
 } from "./guide/org.mjs";
@@ -84,14 +85,13 @@ const OPENAI_PIXEL_ID = (process.env.VITE_OPENAI_PIXEL_ID || (() => {
 })()).replace(/[^A-Za-z0-9_-]/g, "");
 // Static pages have no banner of their own: they honour the choice made on the site
 // (localStorage fluentia_cookie_consent_v1), marketing only — exactly the SPA's rule.
-// page_viewed on load; lead_created on a tap of a WhatsApp link to our number.
+// page_viewed on load (lead_created is sent by the registration sheet's own success path, not from here).
 const OPENAI_PIXEL = OPENAI_PIXEL_ID ? `<script>(function(w,d){try{var c=JSON.parse(localStorage.getItem('fluentia_cookie_consent_v1')||'null');if(!c||!c.marketing)return;}catch(e){return;}
 if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var js=d.createElement('script');js.async=true;js.src='https://bzrcdn.openai.com/sdk/oaiq.min.js';d.head.appendChild(js);
 var init={pixelId:'${OPENAI_PIXEL_ID}'},qs=location.search;if(/[?&]oaiq_debug=1(&|$)/.test(qs))init.debug=true;
 try{var m=/[?&]oppref=([^&#]+)/.exec(qs),r=JSON.parse(localStorage.getItem('flu_oppref')||'null');if(m)init.oppref=decodeURIComponent(m[1]).slice(0,512);else if(r&&r.v&&r.exp>Date.now())init.oppref=r.v;}catch(e){}
 q('init',init);var id=function(){try{return crypto.randomUUID();}catch(e){return Date.now().toString(16)+'-'+Math.random().toString(16).slice(2);}};
 q('measure','page_viewed',{type:'contents',contents:[{id:location.pathname,name:d.title,content_type:'page'}]},{event_id:id()});
-var last=0;d.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a||!/(wa\\.me\\/\\+?\\d|[?&]phone=\\+?\\d)/i.test(a.href))return;var n=Date.now();if(n-last<1500)return;last=n;q('measure','lead_created',{type:'customer_action'},{event_id:id()});},true);
 })(window,document);</script>` : "";
 const OG_GUIDE = `${SITE}/og/guide-v2.png`; // flat (scripts/og/guide-og.html)
 
@@ -273,7 +273,16 @@ function inline(s) {
   out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, href) => {
     const h = href.replace(/&amp;/g, "&");
     const ext = /^https?:\/\//.test(h) && !h.startsWith(SITE);
-    return `<a href="${esc(h)}"${ext ? ' rel="noopener" target="_blank"' : ""}>${t}</a>`;
+    // register-first: /register?… links open the registration sheet in place (the href stays the no-JS fallback)
+    let reg = "";
+    if (h.startsWith("/register?")) {
+      const q = new URLSearchParams(h.slice(10));
+      reg = registerAttrs(Object.fromEntries(["pkg", "goal", "from", "level", "detail", "kind", "plan"].filter((k) => q.get(k)).map((k) => [k, q.get(k)])));
+      return `<a${reg}>${t}</a>`;
+    }
+    // the phone is a call link: the digits are one isolated LTR run inside the Arabic sentence
+    const text = h.startsWith("tel:") ? t.replace(/\d{3} \d{3} \d{4}/, '<bdi dir="ltr">$&</bdi>') : t;
+    return `<a href="${esc(h)}"${ext ? ' rel="noopener" target="_blank"' : ""}>${text}</a>`;
   });
   return out;
 }
@@ -467,21 +476,19 @@ function bookingLinks(page) {
   // F1 (2026-12-13): pay-first. The secondary button goes to the packages on the homepage;
   // src= feeds attribution. The main button is the direct checkout (buyHref in ctaBox).
   const bookHref = `/?src=guide_${campaign}#fx-pricing`;
-  const waText =
-    page.cta === "private"
-      ? `السلام عليكم، أبي أعرف تفاصيل التدريب الفردي\nالمصدر: دليل طلاقة · ${page.slug}`
-      : `السلام عليكم، أبي أعرف تفاصيل الاشتراك\nالمصدر: دليل طلاقة · ${page.slug}`;
-  return { bookHref, waHref: `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}` };
+  // WhatsApp is gone: the third button is «سجّل اهتمامك», pre-filled with the package this page sells and the page it came from.
+  const from = `guide_${page.slug.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`.slice(0, 40);
+  return { bookHref, regAttrs: registerAttrs({ pkg: page.cta === "private" ? "private" : "unsure", from }) };
 }
 
 const campaign0 = (page) => encodeURIComponent(page.slug.replace("/", "-"));
 
-// «طالب وميزانيتك محدودة؟ كلّمنا» (the price ladder, 2026-12-10): same message as src/components/pricing/TopTiers.jsx.
-const STUDENT_WA = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("السلام عليكم، أدرس حالياً وميزانيتي محدودة. وش الخيار اللي يناسبني؟")}`;
+// «طالب وميزانيتك محدودة؟» (the price ladder, 2026-12-10): registers interest with the note, like src/components/pricing/TopTiers.jsx.
+const STUDENT_REG = registerAttrs({ pkg: "unsure", goal: "other", from: "guide_student", detail: "طالب وميزانيتي محدودة" });
 
 /** The words and links of the page-end CTA, shared by the dark ctaBox and the light template. */
 function ctaParts(page) {
-  const { bookHref, waHref } = bookingLinks(page);
+  const { bookHref, regAttrs } = bookingLinks(page);
   const levelHref = `/level-test?src=guide_${encodeURIComponent(page.slug.replace("/", "-"))}`;
   const en = page.lang === "en";
   const lead = en
@@ -491,7 +498,7 @@ function ctaParts(page) {
       : `تختار باقتك وتدفع مباشرة، والمجموعة تبدأ عند اكتمالها، بلا تاريخ بدء ثابت. والتدريب الفردي تقدر تبدأه باشتراك مباشر، أو بلقاء مبدئي رسومه ${PRICES.meeting} ريال تُخصم من أول شهر.`;
   // 2026-12-10 direct checkout: static link, price and seat line live on the checkout page (server-driven).
   const buyHref = `/checkout/${page.cta === "private" ? "private" : "asas"}?src=guide_${campaign0(page)}`;
-  return { en, lead, bookHref, waHref, levelHref, buyHref, waDisplay: WA_DISPLAY, studentWa: STUDENT_WA, isPrivate: page.cta === "private" };
+  return { en, lead, bookHref, regAttrs, levelHref, buyHref, studentReg: STUDENT_REG, isPrivate: page.cta === "private" };
 }
 
 function jsonLd(page, faq, howto, pages) {
@@ -642,7 +649,7 @@ function businessServiceLd(page) {
     availableChannel: {
       "@type": "ServiceChannel",
       serviceUrl: page.url,
-      servicePhone: { "@type": "ContactPoint", telephone: `+${WA_NUMBER}`, contactType: "sales", availableLanguage: ["ar", "en"] },
+      servicePhone: { "@type": "ContactPoint", telephone: PHONE_E164, contactType: "sales", availableLanguage: ["ar", "en"] },
     },
   };
 }
@@ -844,10 +851,10 @@ ${pk.map((p) => `  - ${p.name}${p.label ? ` — ${p.label}` : ""} (${p.en}): ${p
 - المدرّبون: سعوديون، رجالاً ونساءً (مدرّبون ومدرّبات). المتابعة والتواصل ومجتمع الطلاب كلها داخل منصّة طلاقة.
 - البداية: اختيار الباقة والدفع مباشرة من ${SITE}/#fx-pricing، والمجموعة تبدأ عند اكتمالها، بلا تاريخ بدء ثابت. القروبات (أساس، تميّز): تدفع عند الاشتراك بلا لقاء مبدئي، ثم تكمّل بياناتك ونسكّنك على مستواك ووقتك. التدريب الفردي (التدريب الفردي، التدريب الفردي المكثّف): تشترك مباشرة، أو تبدأ بلقاء مبدئي مع د. علي رسومه ${PRICES.meeting} ريال، تُدفع بالبطاقة (مدى، فيزا، ماستركارد) أو Apple Pay أو بتحويل بنكي مع رفع الإيصال، وتُخصم من أول شهر (${SITE}/meeting). ما عندنا حصة تجريبية مجانية. اختبار تحديد مستوى مجاني (26 سؤالاً تكيّفياً، نحو 10 دقائق): ${SITE}/level-test
 - الاشتراك شهري ويُدفع مقدماً، ويبدأ شهر الاشتراك من تاريخ الدفع أو تاريخ البداية المتفق عليه؛ بدون التزام طويل، والإلغاء بأي وقت يوقف التجديد القادم (التفاصيل: ${SITE}/subscription-policy). الدفع عبر صفحة آمنة من مُيسّر بمدى أو Apple Pay أو البطاقة، والتحويل البنكي خيار ثانٍ عند الحاجة وبنفس السعر. لا ضمان لمستوى أو درجة IELTS محددة.
-- المنشأة: ${LEGAL.nameAr} (${LEGAL.nameEn})، ${LEGAL.crLabelAr} ${LEGAL.cr}، ${LEGAL.addressAr}. التواصل: ${LEGAL.email} · واتساب ${LEGAL.whatsapp}.
+- المنشأة: ${LEGAL.nameAr} (${LEGAL.nameEn})، ${LEGAL.crLabelAr} ${LEGAL.cr}، ${LEGAL.addressAr}. التواصل: ${LEGAL.email} · هاتف (اتصال فقط) ${LEGAL.phoneDisplay}.
 - المنصّة: تشتغل من الجوال والكمبيوتر، على الويب من أي جهاز: https://app.fluentia.academy
 - المستويات الستة: Pre-A1 أول الكلمات والجمل · A1 التعريف بالنفس وأسئلة بسيطة · A2 مواقف يومية (حجز، طلب، سؤال عن طريق) · B1 الكلام عن العمل والتعبير عن الرأي · B2 اجتماعات ونقاشات بثقة · C1 طلاقة ودقّة في أغلب المواقف.
-- التواصل: واتساب ${WA_DISPLAY} (https://wa.me/${WA_NUMBER}) · البريد ${EMAIL} · ${PROFILES.map((p) => `${p.label} ${p.url}`).join(" · ")}
+- التواصل: تسجيل الاهتمام https://fluentia.academy/register · هاتف ${PHONE_DISPLAY} (اتصال فقط) · البريد ${EMAIL} · ${PROFILES.map((p) => `${p.label} ${p.url}`).join(" · ")}
 - صفحات مرجعية: الأسعار ${SITE}/prices · قصص الطلاب وآراؤهم ${SITE}/stories · للشركات ${SITE}/business · معلومات للذكاء الاصطناعي والصحافة ${SITE}/ai · للإعلام ${SITE}/press
 `;
 }
@@ -994,7 +1001,7 @@ ${JOURNAL.map((a) => `- [${a.title}](${SITE}${journalPath(a.slug)}): ${a.descrip
 - [اشترك الحين: الباقات والأسعار](${SITE}/#fx-pricing)
 - [من نحن](${SITE}/about) · [الخصوصية](${SITE}/privacy) · [الشروط والأحكام](${SITE}/terms)
 - [سياسة الاشتراك والإلغاء](${SITE}/subscription-policy): اشتراك شهري يتجدد تلقائياً كل شهر بنفس المبلغ، إلغاء بأي وقت، فشل الدفع، ووسائل الدفع.
-- [سياسة الشكاوى والمقترحات](${SITE}/complaints): واتساب أو البريد، تأكيد الاستلام خلال يوم عمل والمعالجة خلال 5 أيام عمل، والتصعيد لوزارة التجارة.
+- [سياسة الشكاوى والمقترحات](${SITE}/complaints): البريد أو الاتصال، تأكيد الاستلام خلال يوم عمل والمعالجة خلال 5 أيام عمل، والتصعيد لوزارة التجارة.
 
 ## Optional
 - [Full knowledge file — every guide page in one markdown file](${SITE}/llms-full.txt)

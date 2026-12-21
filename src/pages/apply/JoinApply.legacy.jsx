@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { telHref, CONTACT } from '../../lib/contact';
 import Seo from '../../components/Seo';
 import { LegalLine, LegalLinks, LegalStyles } from '../../components/LegalFooter';
 import { MARK_BOX, MARK_PATHS } from '../../lib/brandMark';
@@ -27,7 +28,6 @@ const Voice = lazy(() => import('./Voice'));
 
 const TS_KEY = (import.meta.env && (import.meta.env.VITE_TURNSTILE_SITE_KEY || import.meta.env.VITE_TURNSTILE_SITEKEY)) || '';
 const TS_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-const WA = '966558669974';
 const FEMALE = /^(f|female|أنثى|انثى|بنت|girl)$/i;
 
 const ERRORS = {
@@ -130,7 +130,7 @@ function Field({ q, initial, female, busy, onAnswer, onSkip }) {
     if (q.kind === 'phone') {
       const p = normalizePhone(v);
       if (!p) { setErr(x('الرقم ما يبدو صحيح. اكتبه مثل 05XXXXXXXX', 'الرقم ما يبدو صحيح. اكتبيه مثل 05XXXXXXXX')); return; }
-      if (!consent) { setErr('نحتاج موافقتك على التواصل بالواتساب عشان نرسل لك نتيجة طلبك.'); return; }
+      if (!consent) { setErr('نحتاج موافقتك على التواصل معك عشان نرسل لك نتيجة طلبك.'); return; }
       onAnswer(p, { consent: true });
       return;
     }
@@ -229,7 +229,7 @@ function Field({ q, initial, female, busy, onAnswer, onSkip }) {
       {q.kind === 'phone' && (
         <label className="ja-consent">
           <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} disabled={busy} />
-          <span>أوافق إن أكاديمية طلاقة تتواصل معي على واتساب بخصوص طلبي فقط.</span>
+          <span>أوافق إن أكاديمية طلاقة تتواصل معي بخصوص طلبي فقط.</span>
         </label>
       )}
       {errEl}
@@ -258,7 +258,7 @@ function AskBox({ token, female }) {
     setText('');
     setThread((t) => [...t, { who: 'me', text: q }]);
     const r = await call('ask', { token, question: q.slice(0, 400) });
-    setThread((t) => [...t, { who: 'us', text: r.ok ? (r.answer || 'ما عندي جواب أكيد على هذا. كلمنا على واتساب ونرد عليك.') : errText(r) }]);
+    setThread((t) => [...t, { who: 'us', text: r.ok ? (r.answer || 'ما عندي جواب أكيد على هذا. اتصل بنا أو راسلنا على البريد ونرد عليك.') : errText(r) }]);
     setBusy(false);
     track('join_ask', {});
   };
@@ -455,7 +455,7 @@ export default function JoinApply({ seoPath = '/join' }) {
 
   const pct = progress.total ? Math.min(100, Math.round(((progress.index - 1) / progress.total) * 100)) : 0;
   const initial = q ? (answers[q.key] ?? prefill[q.key] ?? (q.key === 'full_name' ? prefill.name : undefined)) : undefined;
-  const waHelp = `https://wa.me/${WA}?text=${encodeURIComponent(ref ? `مرحباً، عندي سؤال عن طلب الانضمام رقم ${ref}` : 'مرحباً، عندي سؤال قبل ما أقدّم على قائمة الانتظار')}`;
+  const waHelp = telHref();
 
   return (
     <div className="ja" dir="rtl" lang="ar" data-route-chunk="JoinApply">
@@ -467,7 +467,7 @@ export default function JoinApply({ seoPath = '/join' }) {
             <Mark size={24} />
             <span>طلاقة</span>
           </a>
-          <a className="ja-top-help" href={waHelp} target="_blank" rel="noopener noreferrer">مساعدة على واتساب</a>
+          <a className="ja-top-help" href={waHelp}>اتصال: <bdi dir="ltr">{CONTACT.phoneDisplay}</bdi></a>
         </div>
       </header>
 
@@ -520,7 +520,7 @@ export default function JoinApply({ seoPath = '/join' }) {
               </button>
               <div className="ja-or">
                 <p>عندك سؤال بس وما تبي تقدّم الحين؟</p>
-                <a className="ja-btn ja-btn--ghost ja-btn--wide" href={waHelp} target="_blank" rel="noopener noreferrer">كلّمنا على واتساب مباشرة</a>
+                <a className="ja-btn ja-btn--ghost ja-btn--wide" href={waHelp}>اتصل بنا مباشرة</a>
               </div>
               {err && <p className="ja-err" role="alert">{err}</p>}
             </section>
@@ -591,9 +591,9 @@ export default function JoinApply({ seoPath = '/join' }) {
               <ul className="ja-side-list">
                 <li>القروب 7 طلاب كحد أقصى، والحصص مباشرة على Google Meet.</li>
                 <li>الترتيب في القائمة بالدور، والشي الوحيد اللي يقدّمك فيها رابط الدعوة.</li>
-                <li>لما ينفتح مقعد يوصلك واتساب، وعندك 48 ساعة تأكد فيها مقعدك.</li>
+                <li>لما ينفتح مقعد نتواصل معك، وعندك 48 ساعة تأكد فيها مقعدك.</li>
               </ul>
-              <a className="ja-link" href={waHelp} target="_blank" rel="noopener noreferrer">عندك سؤال قبل تبدأ؟ كلمنا على واتساب</a>
+              <a className="ja-link" href={waHelp} target="_blank" rel="noopener noreferrer">عندك سؤال قبل تبدأ؟ كلمنا بالاتصال أو على البريد</a>
             </div>
           )}
         </aside>

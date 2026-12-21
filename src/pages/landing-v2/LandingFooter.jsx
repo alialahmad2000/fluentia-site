@@ -100,14 +100,12 @@ export default function LandingFooter() {
             <ul style={footerList}>
               <li>
                 <a
-                  href={FOOTER.contact.waLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`tel:${FOOTER.contact.phone}`}
                   style={footerLink}
                   onMouseEnter={(e) => (e.currentTarget.style.color = "var(--lp-text-strong)")}
                   onMouseLeave={(e) => (e.currentTarget.style.color = "var(--lp-text-muted)")}
                 >
-                  💬 {FOOTER.contact.whatsapp}
+                  اتصال: <bdi dir="ltr">{FOOTER.contact.phoneDisplay}</bdi>
                 </a>
               </li>
               <li>

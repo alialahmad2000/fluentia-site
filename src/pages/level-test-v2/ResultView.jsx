@@ -9,7 +9,7 @@ import { CARD_LINE, CONF_AR, CONF_NOTE, LEVEL_COPY, goalAr, levelName, planFor }
 import { requestReview, resultFields, submitContact } from './api';
 import { ltEvent, trackBookClick } from './events';
 import { drawShareCard } from './shareCard';
-import { buildWhatsAppUrl } from '../../lib/whatsapp';
+import { openRegister } from '../../register/open';
 
 const VERDICT = { strong: 'أقوى عندك', weak: 'تحتاج شغل', even: 'متوازنة' };
 const GENDER_AR = { male: 'ذكر', female: 'أنثى' };
@@ -69,7 +69,8 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const waUrl = buildWhatsAppUrl(resultMessage(run));
+  // register-first: «سجّل اهتمامك» opens with the level (and the name / phone the visitor already gave) filled in
+  const register = () => openRegister({ pkg: 'unsure', goal: 'conversation', from: 'level_test', level: r.level.cefr, detail: `نتيجة اختبار المستوى: ${r.level.code} · ${r.level.cefr}`, name: run.name || undefined, phone: run.phone || undefined });
 
   const share = async () => {
     setShareMsg('');
@@ -152,16 +153,16 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake }) {
           <>
             <h2 className="lt2-h3" id="lt2-next">الخطوة الجاية</h2>
             {run.contactPending && (
-              <p className="lt2-border" role="status" data-testid="lt2-unsaved">{female ? 'ما قدرنا نحفظ نتيجتك عندنا الحين. أرسليها لنا على واتساب ونتواصل معك.' : 'ما قدرنا نحفظ نتيجتك عندنا الحين. أرسلها لنا على واتساب ونتواصل معك.'}</p>
+              <p className="lt2-border" role="status" data-testid="lt2-unsaved">{female ? 'ما قدرنا نحفظ نتيجتك عندنا الحين. سجّلي اهتمامك ونتواصل معك.' : 'ما قدرنا نحفظ نتيجتك عندنا الحين. سجّل اهتمامك ونتواصل معك.'}</p>
             )}
-            <p style={{ margin: '0 0 14px', color: 'var(--text-2)' }}>{female ? 'اشتركي الحين، ونحدد لك القروب أو البرنامج المناسب لمستواك. أو أرسلي نتيجتك على واتساب ونتواصل معك.' : 'اشترك الحين، ونحدد لك القروب أو البرنامج المناسب لمستواك. أو أرسل نتيجتك على واتساب ونتواصل معك.'}</p>
+            <p style={{ margin: '0 0 14px', color: 'var(--text-2)' }}>{female ? 'اشتركي الحين، ونحدد لك القروب أو البرنامج المناسب لمستواك. أو سجّلي اهتمامك مع نتيجتك ونتواصل معك خلال 24 ساعة.' : 'اشترك الحين، ونحدد لك القروب أو البرنامج المناسب لمستواك. أو سجّل اهتمامك مع نتيجتك ونتواصل معك خلال 24 ساعة.'}</p>
             {/* Join system (2026-12-04): F1 (2026-12-13): pay-first, the primary action is the packages page. */}
             <a className="lt2-cta is-block" href="/prices?src=level_test" onClick={() => trackBookClick({ attempt: attId, via: 'join' })}>
               اشترك الحين
             </a>
-            <a className="lt2-ghost" style={{ marginTop: 10, width: '100%' }} href={waUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackBookClick({ attempt: attId, via: 'whatsapp' })}>
-              {female ? 'أرسلي نتيجتك على واتساب' : 'أرسل نتيجتك على واتساب'}
-            </a>
+            <button type="button" className="lt2-ghost" style={{ marginTop: 10, width: '100%' }} data-cta="level_test_register" onClick={() => { trackBookClick({ attempt: attId, via: 'register' }); register(); }}>
+              سجّل اهتمامك
+            </button>
           </>
         )}
       </section>

@@ -37,7 +37,7 @@ export default function SubscriptionPolicy() {
           مُيسر (Moyasar).
         </li>
         <li>
-          تقدر <strong>تلغي التجديد بأي وقت</strong> من صفحة «الاشتراك والدفع» في حسابك، أو برسالة واتساب أو بريد، ويستمر
+          تقدر <strong>تلغي التجديد بأي وقت</strong> من صفحة «الاشتراك والدفع» في حسابك، أو برسالة بريد أو اتصال، ويستمر
           وصولك لين نهاية الفترة المدفوعة.
         </li>
       </Ul>
@@ -77,8 +77,8 @@ export default function SubscriptionPolicy() {
           تقدر تلغي التجديد <strong>بأي وقت</strong> من حسابك في منصة طلاقة على الويب: صفحة{' '}
           <a href="https://app.fluentia.academy/student/billing">«الاشتراك والدفع»</a> ثم زر «إلغاء التجديد
           التلقائي». أو برسالة على{' '}
-          <a href={LEGAL.waLink} target="_blank" rel="noopener noreferrer">واتساب</a> أو{' '}
-          <a href={`mailto:${LEGAL.email}`}>البريد الإلكتروني</a>، ونلغيه لك.
+          <a href={`mailto:${LEGAL.email}`}>البريد الإلكتروني</a> أو اتصال على{' '}
+          <a href={`tel:${LEGAL.phone}`}><bdi dir="ltr">{LEGAL.phoneDisplay}</bdi></a>، ونلغيه لك.
         </li>
         <li>الإلغاء يوقف التجديد القادم، ويستمر وصولك لين نهاية الفترة اللي دفعتها. وتقدر ترجّع التجديد قبل نهايتها.</li>
         <li>الإلغاء ما يرجّع مبلغ الفترة المدفوعة.</li>
@@ -122,8 +122,8 @@ export default function SubscriptionPolicy() {
         لأي سؤال عن اشتراكك أو الدفع:{' '}
         <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>
         {' · '}
-        <a href={LEGAL.waLink} target="_blank" rel="noopener noreferrer">
-          واتساب <span dir="ltr">{LEGAL.whatsapp}</span>
+        <a href={`tel:${LEGAL.phone}`}>
+          اتصال: <span dir="ltr">{LEGAL.phoneDisplay}</span>
         </a>
         . وإذا عندك شكوى أو اقتراح، شوف <a href="/complaints">سياسة الشكاوى والمقترحات</a>.
       </P>
@@ -140,7 +140,7 @@ export default function SubscriptionPolicy() {
         </p>
         <p><strong>In short:</strong> payments are non-refundable. Monthly subscriptions renew automatically every month
           for the same amount, on your card saved securely with Moyasar. You can cancel renewal at any time from the
-          «Subscription &amp; payment» page in your account, or by WhatsApp or email; access continues until the end of
+          «Subscription &amp; payment» page in your account, or by email or phone; access continues until the end of
           the paid period.</p>
         <p><strong>1. The subscription.</strong> Subscriptions are monthly and paid in advance in Saudi Riyals (SAR). The
           subscription month starts on the payment date, or on the start date we agree with you. Some packages are paid
@@ -157,7 +157,7 @@ export default function SubscriptionPolicy() {
           then 5 days, and notify you each time so you can update your card. If every retry fails, the account is paused
           until payment is completed; nothing is lost, and access returns as soon as the payment succeeds.</p>
         <p><strong>4. Cancellation.</strong> You can cancel renewal at any time from your account on the Fluentia web
-          platform (app.fluentia.academy → «Subscription &amp; payment» → «Cancel auto-renewal»), or by WhatsApp or email.
+          platform (app.fluentia.academy → «Subscription &amp; payment» → «Cancel auto-renewal»), or by email or phone.
           Cancelling stops the next renewal; your access continues until the end of the period you have already paid for,
           and you can turn renewal back on before then. Cancelling does not refund the paid period. There are no
           cancellation fees and no long-term commitment.</p>
@@ -173,7 +173,7 @@ export default function SubscriptionPolicy() {
         <p><strong>8. Payment methods.</strong> mada, Visa, Mastercard and Apple Pay, processed by {LEGAL.processorEn}. Some
           payment pages also offer a bank transfer for the same amount.</p>
         <p><strong>9. Contact.</strong>{' '}
-          <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> · WhatsApp {LEGAL.whatsapp} · complaints and
+          <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> · phone <span dir="ltr">{LEGAL.phoneDisplay}</span> · complaints and
           suggestions: <a href="/complaints">/complaints</a>.</p>
         <LegalIdentity en />
       </EnglishVersion>

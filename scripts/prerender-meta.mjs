@@ -344,9 +344,9 @@ function chunkHead(html, path) {
  *  need (the prerendered markup is the page), but fetching them from the head shares the
  *  connection with the CSS and the LCP image and, in Lighthouse's simulation, pulls FCP/LCP
  *  back by ~0.7 s. The loader below runs the same module graph on `load` (or on the first touch /
- *  key / scroll, or after 8 s at the latest). Until it has run, a tap on a WhatsApp link is held,
- *  the entry is loaded at once, and the tap is replayed (once a placeholder href="#" has been filled in by hydration, waiting up to 10 s) so installWhatsAppClickTracking
- *  (src/lib/track.js) still sees it and no conversion event is lost. */
+ *  key / scroll, or after 8 s at the latest). Until it has run, a tap on a CTA link is held,
+ *  the entry is loaded at once, and the tap is replayed (once a placeholder href="#" has been filled in by hydration, waiting up to 10 s) so the registration opener and the click tracking
+ *  (src/lib/track.js) still see it and no conversion event is lost. */
 // `/` plus the inner pages converted to the light system (src/inner-light/routes.js, docs/inner-light/COMPONENTS.md).
 const LIGHT_THEME_ROUTES = { has: (p) => p === "/" || isLightRoute(p) || isLightThemeOnly(p) };
 const LIGHT_INNER_ROUTES = { has: (p) => isLightRoute(p) };
@@ -360,14 +360,13 @@ function deferMain(html, path) {
   const pre = [...html.matchAll(/<link rel="modulepreload" crossorigin href="([^"]+)">/g)].map((m) => m[1]);
   const loader =
     `(function(){var M=${JSON.stringify(main[1])},P=${JSON.stringify(pre)},d=document,st=0,held=null,` +
-    `W=/^(https?:\\/\\/(wa\\.me|api\\.whatsapp\\.com|chat\\.whatsapp\\.com)\\/|whatsapp:\\/\\/)/i,` +
     `T=/^\\/(level-test|meeting|checkout|private)(\\/|\\?|$)/;` +
     `try{var r=d.referrer,ex=r&&r.indexOf(location.host)<0;if(location.search||ex)localStorage.setItem("flu_attr_raw",JSON.stringify({s:location.search,r:r,p:location.pathname,at:Date.now()}))}catch(e){}` +
     `function replay(a){var n=0;(function rep(){if(a.getAttribute("href")==="#"&&n++<200)return setTimeout(rep,50);a.__fxr=1;a.click()})()}` +
     `function done(){window.__fxMain=1;if(held){var a=held;held=null;replay(a)}}` +
     `function go(){if(st)return;st=1;for(var i=0;i<P.length;i++){var l=d.createElement("link");l.rel="modulepreload";l.crossOrigin="";l.href=P[i];d.head.appendChild(l)}` +
     `var s=d.createElement("script");s.type="module";s.crossOrigin="";s.src=M;s.onload=s.onerror=done;d.head.appendChild(s)}` +
-    `function early(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a||a.__fxr)return;var h=a.getAttribute("href")||"";if(window.__fxMain&&h!=="#")return;if(!(W.test(h)||T.test(h)||a.closest("[data-cta]")))return;` +
+    `function early(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a||a.__fxr)return;var h=a.getAttribute("href")||"";if(window.__fxMain&&h!=="#")return;if(!(T.test(h)||a.closest("[data-cta]")))return;` +
     `e.preventDefault();e.stopImmediatePropagation();if(window.__fxMain)replay(a);else{held=a;go()}}` +
     `d.addEventListener("click",early,true);` +
     `["pointerdown","touchstart","keydown","scroll"].forEach(function(t){addEventListener(t,go,{once:true,passive:true})});` +

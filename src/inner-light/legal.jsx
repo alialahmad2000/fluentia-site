@@ -65,7 +65,7 @@ export function LegalIdentity({ en = false, id = en ? "legal-identity-en" : "leg
             <Row k="Contact">
               <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>
               {" · "}
-              <a href={LEGAL.waLink} target="_blank" rel="noopener noreferrer">WhatsApp {LEGAL.whatsapp}</a>
+              <a href={`tel:${LEGAL.phone}`}>Call <span dir="ltr">{LEGAL.phoneDisplay}</span></a>
             </Row>
           </>
         ) : (
@@ -77,8 +77,8 @@ export function LegalIdentity({ en = false, id = en ? "legal-identity-en" : "leg
             <Row k="التواصل">
               <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>
               {" · "}
-              <a href={LEGAL.waLink} target="_blank" rel="noopener noreferrer">
-                واتساب <span dir="ltr">{LEGAL.whatsapp}</span>
+              <a href={`tel:${LEGAL.phone}`}>
+                اتصال: <span dir="ltr">{LEGAL.phoneDisplay}</span>
               </a>
             </Row>
           </>

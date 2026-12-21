@@ -195,7 +195,7 @@ export const FIT = {
 
 export const FORM = {
   title: "اطلب التفاصيل",
-  sub: "نراجع طلبك ونتواصل معك على واتساب خلال ساعات.",
+  sub: "نراجع طلبك ونتواصل معك خلال 24 ساعة.",
   fieldPlaceholder: "مثال: تمريض، هندسة مدنية، مبيعات",
   goals: [
     { id: "work", label: "شغلي", path: "" },

@@ -1,5 +1,4 @@
 import React from 'react';
-import { buildWhatsAppUrl, WA_MESSAGES } from '../lib/whatsapp';
 import Seo from "../components/Seo";
 // inner-light P9: same text, headings, ids and links as before; only the frame and the styling changed.
 import { LegalPage, Dates, LegalIdentity, EnglishVersion } from '../inner-light/legal';
@@ -127,8 +126,8 @@ export default function TermsOfService() {
           {LEGAL.email}
         </a>{' '}
         ·{' '}
-        <a href={buildWhatsAppUrl(WA_MESSAGES.general)} target="_blank" rel="noopener noreferrer">
-          واتساب: +966 55 866 9974
+        <a href={`tel:${LEGAL.phone}`}>
+          اتصال: <bdi dir="ltr">{LEGAL.phoneDisplay}</bdi>
         </a>
         . وللشكاوى والمقترحات: <A href="/complaints">سياسة الشكاوى والمقترحات</A>.
       </P>
@@ -200,7 +199,7 @@ export default function TermsOfService() {
             <a href={`mailto:${LEGAL.email}`}>
               {LEGAL.email}
             </a>{' '}
-            · WhatsApp {LEGAL.whatsapp} · complaints and suggestions:{' '}
+            · phone <span dir="ltr">{LEGAL.phoneDisplay}</span> · complaints and suggestions:{' '}
             <a href="/complaints">/complaints</a>
           </p>
           <LegalIdentity en />

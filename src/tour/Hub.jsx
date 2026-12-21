@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ROOMS, roomPath } from "./rooms";
-import { whatsappHref } from "./shell/TourChrome";
+import { tourRegister } from "./shell/TourChrome";
 import "./hub.css";
 
 /**
@@ -20,8 +20,8 @@ export default function Hub() {
           <img src="/brand/fluentia-mark.svg" alt="" width="28" height="28" />
           <span>طلاقة</span>
         </a>
-        <a className="tour-btn tour-btn-ghost tour-hub-top-cta" data-cta="tour_hub_top" href={whatsappHref()} target="_blank" rel="noopener noreferrer">
-          ابدأ بمحادثة
+        <a className="tour-btn tour-btn-ghost tour-hub-top-cta" data-cta="tour_hub_top" {...tourRegister()}>
+          سجّل اهتمامك
         </a>
       </header>
 
@@ -68,10 +68,10 @@ export default function Hub() {
       </ol>
 
       <section className="tour-hub-close">
-        <p>عندك سؤال قبل أن تبدأ؟ محادثة أولى مجانية، بدون التزام.</p>
+        <p>عندك سؤال قبل أن تبدأ؟ سجّل اهتمامك ونتواصل معك شخصيًا خلال 24 ساعة.</p>
         <div className="tour-end-actions">
-          <a className="tour-btn tour-btn-solid" data-cta="tour_hub_close" href={whatsappHref()} target="_blank" rel="noopener noreferrer">
-            ابدأ بمحادثة
+          <a className="tour-btn tour-btn-solid" data-cta="tour_hub_close" {...tourRegister()}>
+            سجّل اهتمامك
           </a>
           <a className="tour-btn tour-btn-ghost" data-cta="tour_hub_close_level_test" href="/level-test">
             اختبر مستواك مجاناً

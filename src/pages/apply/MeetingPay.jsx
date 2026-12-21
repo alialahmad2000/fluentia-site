@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { telHref, CONTACT } from '../../lib/contact';
 import Seo from '../../components/Seo';
 import { MARK_BOX, MARK_PATHS } from '../../lib/brandMark';
 import { call, putSigned, validToken } from './api';
@@ -12,7 +13,6 @@ import './apply.css';
  * No slot picker, ever: the applicant writes the times that suit them, a human sets the meeting.
  * Every amount comes from the view (meeting.fee_sar / payment.amount_sar). noindex.
  */
-const WA = '966558669974';
 const RECEIPT_MAX = 10 * 1024 * 1024;
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i;
 
@@ -115,7 +115,7 @@ function PayForm({ view, token, onView, x }) {
       const ok = await putSigned(u.upload_url, file, file.type);
       if (!ok) { setErr(`ما اكتمل رفع الملف. ${x('تأكد من الاتصال وجرّب', 'تأكدي من الاتصال وجرّبي')} مرة ثانية.`); return; }
       const d = await call('meeting_submit', { token, path: u.path, email: email.trim(), phone: phone.trim(), name: name.trim(), note: note.trim() });
-      if (!d.ok) { if (d.view) onView(d.view); setErr(errText(d, `رفعنا الإيصال لكن ما تأكد الاستلام. ${x('كلمنا', 'كلمينا')} على واتساب ونرتبها.`)); return; }
+      if (!d.ok) { if (d.view) onView(d.view); setErr(errText(d, `رفعنا الإيصال لكن ما تأكد الاستلام. ${x('كلمنا', 'كلمينا')} بالاتصال أو على البريد ونرتبها.`)); return; }
       if (d.view) onView(d.view);
     } finally {
       setBusy(false);
@@ -128,7 +128,7 @@ function PayForm({ view, token, onView, x }) {
       <ol className="jm-steps" aria-label="الخطوات">
         <li><strong>1</strong><span>{x('ادفع', 'ادفعي')} {fee} ريال بمدى أو Apple Pay أو البطاقة، أو {x('حوّل', 'حوّلي')} على الحساب.</span></li>
         <li><strong>2</strong><span>{x('ارفع', 'ارفعي')} الإيصال {x('واكتب', 'واكتبي')} إيميلك.</span></li>
-        <li><strong>3</strong><span>نراجع طلبك، ويرسل لك د. علي موعد اللقاء على الإيميل والواتساب.</span></li>
+        <li><strong>3</strong><span>نراجع طلبك، ويرسل لك د. علي موعد اللقاء على الإيميل.</span></li>
       </ol>
 
       <h2 className="jm-h2">بيانات التحويل البنكي</h2>
@@ -156,7 +156,7 @@ function PayForm({ view, token, onView, x }) {
       <input id="jm-email" className="ja-input" type="email" inputMode="email" autoComplete="email" dir="ltr" value={email}
         onChange={(e) => setEmail(e.target.value)} maxLength={200} aria-invalid={bad.email ? 'true' : undefined} required />
 
-      <label className="jm-label" htmlFor="jm-phone">جوال الواتساب</label>
+      <label className="jm-label" htmlFor="jm-phone">رقم الجوال</label>
       <input id="jm-phone" className="ja-input" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" value={phone}
         onChange={(e) => setPhone(e.target.value)} maxLength={20} />
 
@@ -197,7 +197,7 @@ function Scheduled({ view, token, onView, x }) {
     setBusy(false);
     if (r.view) onView(r.view);
     if (!r.ok) { setErr(errText(r, 'ما وصلنا ردك. جرّب مرة ثانية.')); return false; }
-    setMsg(kind === 'confirm' ? 'تم، أكدنا حضورك.' : 'وصلنا طلبك، ونرسل لك وقت جديد على الإيميل والواتساب.');
+    setMsg(kind === 'confirm' ? 'تم، أكدنا حضورك.' : 'وصلنا طلبك، ونرسل لك وقت جديد على الإيميل.');
     setMode('');
     return true;
   }, [token, onView]);
@@ -303,7 +303,7 @@ export default function MeetingPay({ token }) {
         break;
       case 'payment_review':
         title = 'وصلنا إيصالك';
-        lead = 'بنراجعه ونرسل لك موعد اللقاء على الإيميل والواتساب.';
+        lead = 'بنراجعه ونرسل لك موعد اللقاء على الإيميل.';
         body = (
           <dl className="ja-facts">
             <div className="ja-fact"><dt>المبلغ</dt><dd>{fee} ريال</dd></div>
@@ -315,7 +315,7 @@ export default function MeetingPay({ token }) {
       case 'paid':
       case 'meeting_pending':
         title = 'تأكد الدفع';
-        lead = `شكراً ${first}. نحدد لك موعد اللقاء ونرسله لك على الإيميل والواتساب.`;
+        lead = `شكراً ${first}. نحدد لك موعد اللقاء ونرسله لك على الإيميل.`;
         break;
       case 'meeting_scheduled':
         title = `${hi}موعد لقائك المبدئي`;
@@ -324,11 +324,11 @@ export default function MeetingPay({ token }) {
         break;
       case 'enrolled':
         title = `${hi}أهلاً فيك في طلاقة`;
-        lead = `حسابك جاهز، وبيانات الدخول وصلتك على واتساب. وإذا ما وصلت ${x('كلمنا', 'كلمينا')}.`;
+        lead = `حسابك جاهز، وبيانات الدخول وصلتك على إيميلك. وإذا ما وصلت ${x('كلمنا', 'كلمينا')}.`;
         break;
       default:
         title = 'طلبك عندنا';
-        lead = `هذا الطلب ما يحتاج دفع الحين. إذا عندك سؤال ${x('كلمنا', 'كلمينا')} على واتساب.`;
+        lead = `هذا الطلب ما يحتاج دفع الحين. إذا عندك سؤال ${x('اتصل بنا', 'اتصلي بنا')}.`;
     }
   }
 
@@ -338,7 +338,7 @@ export default function MeetingPay({ token }) {
       <header className="ja-top">
         <div className="ja-wrap ja-top-in">
           <a href="/" className="ja-brand" aria-label="أكاديمية طلاقة، الصفحة الرئيسية"><Mark size={24} /><span>طلاقة</span></a>
-          <a className="ja-top-help" href={`https://wa.me/${WA}`} target="_blank" rel="noopener noreferrer">مساعدة على واتساب</a>
+          <a className="ja-top-help" href={telHref()}>اتصال: <bdi dir="ltr">{CONTACT.phoneDisplay}</bdi></a>
         </div>
       </header>
       <main className="ja-wrap ja-main" id="main">
@@ -352,10 +352,9 @@ export default function MeetingPay({ token }) {
           {(state === 'missing' || state === 'network') && (
             <section className="ja-card">
               <h1 className="ja-h1">{state === 'network' ? 'ما قدرنا نفتح الصفحة الحين' : 'الرابط ما اشتغل'}</h1>
-              <p className="ja-lead">{state === 'network' ? 'الصفحة متوقفة مؤقتاً. راسلنا على واتساب ونرسل لك رابط الدفع مباشرة، أو حدّث الصفحة بعد شوي.' : 'تأكد إنك فتحت الرابط كامل كما وصلك، أو كلمنا على واتساب ونرسله لك من جديد.'}</p>
-              <a className="ja-btn ja-btn--primary" target="_blank" rel="noopener noreferrer"
-                href={`https://wa.me/${WA}${state === 'network' ? `?text=${encodeURIComponent('السلام عليكم، أبي أكمل حجز اللقاء المبدئي ورابط الصفحة ما اشتغل. أرسلوا لي رابط الدفع.')}` : ''}`}>
-                {state === 'network' ? 'كمّل حجزك على واتساب' : 'واتساب طلاقة'}
+              <p className="ja-lead">{state === 'network' ? 'الصفحة متوقفة مؤقتاً. اتصل بنا أو راسلنا على البريد ونرسل لك رابط الدفع مباشرة، أو حدّث الصفحة بعد شوي.' : 'تأكد إنك فتحت الرابط كامل كما وصلك، أو اتصل بنا ونرسله لك من جديد.'}</p>
+              <a className="ja-btn ja-btn--primary" href={telHref()}>
+                اتصال: <bdi dir="ltr">{CONTACT.phoneDisplay}</bdi>
               </a>
             </section>
           )}

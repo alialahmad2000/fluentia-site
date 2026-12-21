@@ -2,8 +2,8 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import Seo from "../components/Seo";
 import { getSource } from '../utils/tracking';
-import { fireLeadTracking, stripPhone, toLocalPhone, getUTM, buildWAMessage } from '../lib/leads/submitLead';
-import { buildWhatsAppUrl } from '../lib/whatsapp';
+import { fireLeadTracking, stripPhone, toLocalPhone, getUTM } from '../lib/leads/submitLead';
+import { telHref, CONTACT } from '../lib/contact';
 import { trackOpenAILead } from '../lib/openaiPixel';
 import BuyButton from './checkout/BuyButton';
 import TopTiers, { SHOW_TOP_TIERS, StudentLine } from '../components/pricing/TopTiers';
@@ -170,7 +170,7 @@ const TESTIMONIALS = [
 
 const FAQS = [
   { q: 'وش يصير بعد ما أسجّل بياناتي؟',
-    a: 'فريقنا يتواصل معك على واتساب — نفهم مستواك وأهدافك ووقتك، ونرشّح لك المسار والباقة المناسبة. بدون التزام.' },
+    a: 'فريقنا يتواصل معك خلال 24 ساعة — نفهم مستواك وأهدافك ووقتك، ونرشّح لك المسار والباقة المناسبة. بدون التزام.' },
   { q: 'كم عدد الطلاب بالكلاس؟',
     a: 'حد أقصى 7 طلاب فقط. مو 20 أو 30 مثل المعاهد الثانية.' },
   { q: 'هل أقدر أغير الباقة لاحقاً؟',
@@ -195,7 +195,7 @@ export default function StartPage() {
   const [path, setPath]     = useState('');
   const [pkgId, setPkgId]   = useState('fardi_intensive'); // default: the recommended one (the retired recommend badge)
   const [goal, setGoal]     = useState('');
-  const [consent, setConsent] = useState(false); // WhatsApp-contact consent — optional
+  const [consent, setConsent] = useState(false); // contact consent — optional
   const [hp, setHp]         = useState('');      // honeypot — humans never see it
   const [touched, setTouched] = useState({});
   const [submitting, setSubmitting] = useState(false);
@@ -241,7 +241,7 @@ export default function StartPage() {
     return () => clearInterval(id);
   }, []);
 
-  /* ── Hero form visibility observer (for floating WA button) ── */
+  /* ── Hero form visibility observer (for the floating register button) ── */
   useEffect(() => {
     const el = formRef.current;
     if (!el || !('IntersectionObserver' in window)) return;
@@ -284,18 +284,6 @@ export default function StartPage() {
         hp,
       });
 
-      // Open WhatsApp with UTM-tagged message
-      const msg = buildWAMessage({
-        name,
-        phoneLocal,
-        path,
-        pkgName: pkg.name,
-        pkgPrice: pkg.price,
-        goal,
-        utm,
-      });
-      window.open(buildWhatsAppUrl(msg), '_blank');
-
       setSubmitted(true);
     } catch (err) {
       console.error('[StartPage] submit error:', err);
@@ -304,15 +292,10 @@ export default function StartPage() {
     }
   }
 
-  /* ── Floating WA click ── */
+  /* ── Floating / secondary «سجّل اهتمامك»: this page IS the registration form, so the buttons take the visitor to it ── */
   const handleFloatingWA = () => {
-    if (typeof window !== 'undefined' && window.gtag) {
-      try { window.gtag('event', 'conversion', { send_to: 'AW-9314838750', value: 1.0, currency: 'SAR' }); } catch (e) {}
-    }
-    const src = getSource();
-    const msg = `السلام عليكم، أبي أعرف تفاصيل الاشتراك\nالمصدر: ${src}`;
-    trackOpenAILead(); // OpenAI Ads «Website Lead» — a WhatsApp tap that is a button, not a link
-    window.open(buildWhatsAppUrl(msg), '_blank');
+    if (formRef.current) jumpToForm(pkgId);
+    else window.location.assign('/register?from=start');
   };
 
   /* ═══════════════════════════════════════════════════════════
@@ -531,7 +514,7 @@ export default function StartPage() {
               }}
             >
               {submitted ? (
-                <SuccessCard onWA={handleFloatingWA} />
+                <SuccessCard />
               ) : (
                 <>
                   <h2 style={{ fontSize: 18, fontWeight: 900, color: T.white, marginTop: 0, marginBottom: 6, textAlign: 'center' }}>
@@ -661,7 +644,7 @@ export default function StartPage() {
                     </label>
                   </div>
 
-                  {/* WhatsApp consent — optional, unchecked by default */}
+                  {/* contact consent — optional, unchecked by default */}
                   <label
                     htmlFor="start-consent"
                     style={{
@@ -694,7 +677,7 @@ export default function StartPage() {
                         accentColor: T.sky,
                       }}
                     />
-                    <span>أوافق على التواصل معي عبر واتساب</span>
+                    <span>أوافق على التواصل معي عبر الجوال</span>
                   </label>
 
                   {/* Submit */}
@@ -736,13 +719,9 @@ export default function StartPage() {
                   </button>
 
                   <p style={{ textAlign: 'center', fontSize: 12, color: T.muted, marginTop: 14, marginBottom: 6 }}>
-                    أو اضغط لـ{' '}
-                    <a
-                      href="#wa"
-                      onClick={(e) => { e.preventDefault(); handleFloatingWA(); }}
-                      style={{ color: T.skyLt, textDecoration: 'underline' }}
-                    >
-                      محادثة واتساب مباشرة
+                    أو{' '}
+                    <a href={telHref()} style={{ color: T.skyLt, textDecoration: 'underline' }}>
+                      اتصال: <bdi dir="ltr">{CONTACT.phoneDisplay}</bdi>
                     </a>
                   </p>
                   <p style={{ textAlign: 'center', fontSize: 11, color: T.dim, margin: 0 }}>
@@ -989,16 +968,16 @@ export default function StartPage() {
             style={{
               padding: '16px 30px',
               borderRadius: 14,
-              border: '1px solid #25D366',
+              border: `1px solid ${T.sky}`,
               background: 'transparent',
-              color: '#25D366',
+              color: T.skyLt,
               fontSize: 15,
               fontWeight: 700,
               fontFamily: FONTS.ar,
               cursor: 'pointer',
             }}
           >
-            💬 واتساب مباشر
+            سجّل اهتمامك ←
           </button>
         </div>
       </section>
@@ -1022,38 +1001,38 @@ export default function StartPage() {
         <div style={{ display: 'flex', justifyContent: 'center', gap: 14, fontSize: 12 }}>
           <a href="https://www.tiktok.com/@fluentia_"    target="_blank" rel="noreferrer" style={footerLinkStyle}>تيك توك</a>
           <a href="https://www.instagram.com/fluentia__" target="_blank" rel="noreferrer" style={footerLinkStyle}>انستجرام</a>
-          <a href="#wa" onClick={(e) => { e.preventDefault(); handleFloatingWA(); }} style={footerLinkStyle}>واتساب</a>
+          <a href={telHref()} style={footerLinkStyle}>اتصال: <bdi dir="ltr">{CONTACT.phoneDisplay}</bdi></a>
         </div>
         <LegalFooter style={{ marginTop: 16, color: T.muted }} />
       </footer>
 
-      {/* FLOATING WA BUTTON — hidden when hero form in viewport */}
+      {/* FLOATING «سجّل اهتمامك» — hidden when hero form in viewport (flat, no glow) */}
       <button
         type="button"
         onClick={handleFloatingWA}
-        aria-label="واتساب مباشر"
+        aria-label="سجّل اهتمامك"
         style={{
           position: 'fixed',
           bottom: 22,
           left: 22,  // RTL: visual = left edge of screen
-          width: 60,
-          height: 60,
-          borderRadius: '50%',
+          minHeight: 48,
+          padding: '0 20px',
+          borderRadius: 999,
           border: 'none',
           cursor: 'pointer',
-          background: 'linear-gradient(135deg, #25D366, #128C7E)',
-          color: '#fff',
-          fontSize: 28,
-          boxShadow: '0 4px 20px rgba(37,211,102,0.35)',
+          background: T.sky,
+          color: '#0a1225',
+          fontSize: 15,
+          fontWeight: 800,
+          fontFamily: FONTS.ar,
           zIndex: 999,
           opacity: heroVisible ? 0 : 1,
           pointerEvents: heroVisible ? 'none' : 'auto',
           transform: heroVisible ? 'scale(0.8)' : 'scale(1)',
           transition: 'opacity .35s, transform .35s',
-          animation: heroVisible ? 'none' : 'waPulse 2.4s ease-in-out infinite',
         }}
       >
-        💬
+        سجّل اهتمامك
       </button>
     </div>
   );
@@ -1302,7 +1281,7 @@ function getTierStyles(pkg) {
   }
 }
 
-function SuccessCard({ onWA }) {
+function SuccessCard() {
   return (
     <div style={{ textAlign: 'center', padding: '18px 8px' }}>
       <div style={{ fontSize: 48, marginBottom: 10 }}>✅</div>
@@ -1310,24 +1289,8 @@ function SuccessCard({ onWA }) {
         تم الإرسال
       </h3>
       <p style={{ fontSize: 14, color: T.text, lineHeight: 1.8, margin: '0 0 18px' }}>
-        راح نتواصل معك خلال ساعات قليلة إن شاء الله.
+        راح نتواصل معك شخصياً خلال 24 ساعة إن شاء الله.
       </p>
-      <button
-        onClick={onWA}
-        style={{
-          padding: '12px 24px',
-          borderRadius: 12,
-          border: '1px solid #25D366',
-          background: 'rgba(37,211,102,0.1)',
-          color: '#25D366',
-          fontSize: 13,
-          fontWeight: 700,
-          fontFamily: FONTS.ar,
-          cursor: 'pointer',
-        }}
-      >
-        💬 افتح واتساب
-      </button>
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>
   );

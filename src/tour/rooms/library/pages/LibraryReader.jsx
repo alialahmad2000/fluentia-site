@@ -28,7 +28,7 @@ import SentenceReveal, { renderEN } from '../components/SentenceReveal'
 import ChapterQuestions from '../components/ChapterQuestions'
 import BookCover from '../components/BookCover'
 import { shareQuote } from '../lib/quoteCard'
-import { whatsappHref } from '../../../shell/TourChrome'
+import { tourRegister } from '../../../shell/TourChrome'
 import snapshot from '../data/snapshot.json'
 
 const PAPERS = ['ivory', 'cream', 'linen', 'parchment', 'sepia', 'night']
@@ -290,7 +290,7 @@ function PartEnd({ book, chapter, otherBooks, mode, onReplay, onCinema }) {
         </div>
       </div>
       <div className="lib-tour-end-actions">
-        <a className="lib-start" data-cta="tour_library_reader_end" href={whatsappHref()} target="_blank" rel="noopener noreferrer">ابدأ بمحادثة</a>
+        <a className="lib-start" data-cta="tour_library_reader_end" {...tourRegister()}>سجّل اهتمامك</a>
         {mode === 'cinema'
           ? <button className="lib-tour-end-ghost" onClick={onReplay}><RotateCcw size={15} aria-hidden /> استمع من البداية</button>
           : <button className="lib-tour-end-ghost" onClick={onCinema}><Clapperboard size={15} aria-hidden /> شاهده في وضع السينما</button>}

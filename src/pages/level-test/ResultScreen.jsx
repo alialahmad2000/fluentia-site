@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { resultWhatsAppUrl, goalAr } from './submit';
+import { goalAr } from './submit';
+import { openRegister } from '../../register/open';
 import { track } from '../../lib/track';
 
 /* The share link carries its own source, so a friend who arrives through it and
@@ -62,7 +63,7 @@ export default function ResultScreen({ lead, report, saving }) {
   const meaning = MEANING[report.lvlIndex][g];
   const filled = (report.lvlIndex + 1) / 6;
 
-  const waUrl = resultWhatsAppUrl(lead, report);
+  const register = () => openRegister({ pkg: 'unsure', goal: 'conversation', from: 'level_test', level: L.cefr, detail: `نتيجة اختبار المستوى: ${L.code} · ${L.cefr}`, name: lead.name, phone: lead.phone });
 
   const [shared, setShared] = useState(false);
   const share = async () => {
@@ -77,8 +78,9 @@ export default function ResultScreen({ lead, report, saving }) {
     } catch (e) {
       if (e?.name === 'AbortError') return; // closed the share sheet — not a share
     }
-    window.open(`https://wa.me/?text=${encodeURIComponent(`${text}\n${SHARE_URL}`)}`, '_blank', 'noopener');
-    track('share', { method: 'whatsapp', content_type: 'level_test', item_id: report.level.cefr });
+    // no share sheet on this device: copy the text and the link so the visitor can paste it anywhere
+    try { await navigator.clipboard.writeText(`${text}\n${SHARE_URL}`); } catch (e) { /* clipboard blocked: the button still reads «تم» only if copied */ return; }
+    track('share', { method: 'copy', content_type: 'level_test', item_id: report.level.cefr });
     setShared(true);
   };
 
@@ -177,7 +179,7 @@ export default function ResultScreen({ lead, report, saving }) {
         <h2 className="lt-h2">خطوتك الجاية</h2>
         <p className="lt-lead" style={{ margin: '12px 0 4px', fontSize: '0.95rem' }}>
           مستواك يوديك لـ<b style={{ color: 'var(--lt-azure)' }}> مسار {L.track}</b>.
-          أرسل نتيجتك لنا في واتساب، ونرد عليك بخطة واضحة: من وين تبدأ بالضبط، وكم تحتاج للمستوى اللي بعده.
+          سجّل اهتمامك مع نتيجتك، ونتواصل معك خلال 24 ساعة بخطة واضحة: من وين تبدأ بالضبط، وكم تحتاج للمستوى اللي بعده.
         </p>
 
         {saving && (
@@ -185,15 +187,9 @@ export default function ResultScreen({ lead, report, saving }) {
         )}
 
         <div className="lt-cta-block">
-          <a
-            className="lt-btn lt-btn-wa"
-            data-cta="level_test_result"
-            href={waUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            أرسل نتيجتي في واتساب ←
-          </a>
+          <button type="button" className="lt-btn lt-btn-wa" data-cta="level_test_result" onClick={register}>
+            سجّل اهتمامك ←
+          </button>
           <p className="lt-cta-note">
             نتيجتك محفوظة عندنا باسم {lead.name} — لو ما ضغطت الزر، بنتواصل معك على {lead.phone}.
           </p>

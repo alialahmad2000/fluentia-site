@@ -12,12 +12,12 @@
  *  - No prices, no refunds, no guarantees, no Telegram, no invented numbers or quotes.
  *  - Feature claims are taken from the live platform copy (next/showcase.js,
  *    landing-v2/content.js); nothing here describes a feature that does not exist.
- *  - The one action is «ابدأ الآن» (send your details; the team replies on WhatsApp). WhatsApp is the quiet alternative.
+ *  - The one action is «ابدأ الآن» (send your details; the team replies personally). The secondary link opens the registration sheet.
  */
 
 export const CTA = "ابدأ الآن";
 export const CTA_SHORT = "ابدأ الآن";
-export const WA_LABEL = "أو كلّمنا على واتساب";
+export const WA_LABEL = "أو سجّل اهتمامك";
 
 export const HERO = {
   eyebrow: "أكاديمية طلاقة · أونلاين من السعودية",
@@ -124,7 +124,7 @@ export const STEPS = {
   title: "كيف تبدأ؟",
   items: [
     { n: "1", title: "ابدأ الآن", body: "محادثة قصيرة مع «مستشار طلاقة»، تعطينا فيها هدفك وبياناتك." },
-    { n: "2", title: "نتواصل معك", body: "فريقنا يتواصل معك على واتساب، يعرف هدفك ومستواك ووقتك، ويرشّح لك المسار والباقة المناسبة." },
+    { n: "2", title: "نتواصل معك", body: "فريقنا يتواصل معك شخصيًا، يعرف هدفك ومستواك ووقتك، ويرشّح لك المسار والباقة المناسبة." },
     { n: "3", title: "قرّر براحتك", body: "بدون أي التزام. وإذا ناسبتك طلاقة، تبدأ بخطة على مقاسك." },
   ],
 };
@@ -343,7 +343,7 @@ export const FOOTER_V2 = {
   disamb: "موقعنا fluentia.academy، وما لنا علاقة بأي جهة ثانية اسمها Fluentia.",
   contact: {
     title: "تواصل",
-    wa: "+966 55 866 9974",
+    wa: "اتصال: 055 866 9974",
     email: "hi@fluentia.academy",
     social: [
       { href: "https://www.instagram.com/fluentia__", label: "Instagram" },

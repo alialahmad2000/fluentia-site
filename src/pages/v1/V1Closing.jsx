@@ -345,9 +345,9 @@ export function V1Footer({ siteLinks = false }) {
           </div>
 
           {cta ? (
-            <a href={FOOTER.contact.waLink} target="_blank" rel="noopener noreferrer" className="v1-num v1-flink" dir="ltr" style={{ color: "var(--v1-t-mute)", textDecoration: "none", fontSize: "0.95rem", padding: "12px 0" }}>
-              {FOOTER.contact.whatsapp}
-            </a>
+            <a href={`tel:${FOOTER.contact.phone}`} className="v1-num v1-flink" style={{ color: "var(--v1-t-mute)", textDecoration: "none", fontSize: "0.9rem" }}>
+                  اتصال: <bdi dir="ltr">{FOOTER.contact.phoneDisplay}</bdi>
+                </a>
           ) : (
           <>
           <div>
@@ -369,8 +369,8 @@ export function V1Footer({ siteLinks = false }) {
             <div style={{ fontSize: "0.8rem", letterSpacing: "0.14em", color: "var(--v1-t-faint)", fontFamily: "var(--v1-display)", fontWeight: 600, marginBottom: 18 }}>تواصل</div>
             <ul className="v1-flist" style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 12 }}>
               <li>
-                <a href={FOOTER.contact.waLink} target="_blank" rel="noopener noreferrer" className="v1-num v1-flink" dir="ltr" style={{ color: "var(--v1-t-mute)", textDecoration: "none", fontSize: "0.9rem" }}>
-                  {FOOTER.contact.whatsapp}
+                <a href={`tel:${FOOTER.contact.phone}`} className="v1-num v1-flink" style={{ color: "var(--v1-t-mute)", textDecoration: "none", fontSize: "0.9rem" }}>
+                  اتصال: <bdi dir="ltr">{FOOTER.contact.phoneDisplay}</bdi>
                 </a>
               </li>
               <li>

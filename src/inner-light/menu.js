@@ -10,8 +10,6 @@
  * loaded with `defer`; it enhances every [data-il-header] on the page.
  */
 import { lockScroll, unlockScroll, popOverlayEntry } from "../lib/scrollLock.js";
-import { buildWhatsAppUrl } from "../lib/whatsapp.js";
-import { MENU_WA_TEXT } from "./shell.js";
 
 const KEY = "ilmenu";
 const DUR = 200;
@@ -44,8 +42,6 @@ export function enhanceHeader(header) {
     locked = true;
     header.classList.add("is-open");
     lockScroll();
-    const wa = menu.querySelector('a[data-cta="menu_whatsapp"]');
-    if (wa) wa.href = buildWhatsAppUrl(MENU_WA_TEXT);
     window.history.pushState({ ...(window.history.state || {}), [KEY]: 1 }, "");
   };
   const released = () => {
@@ -109,8 +105,13 @@ export function enhanceHeader(header) {
   // a link in the sheet: close first, navigate once the history entry is gone (as the homepage does)
   on(menu, "click", (e) => {
     const a = e.target.closest && e.target.closest(".il-sheet a[href]");
-    if (!a || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!a || a.__regGo || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
+    if (a.hasAttribute("data-register")) {
+      // «سجّل اهتمامك»: close the menu, then let the page's registration opener take the same tap (the sheet opens in place)
+      close({ focus: false, then: () => { a.__regGo = true; a.click(); a.__regGo = false; } });
+      return;
+    }
     const href = a.href;
     close({ focus: false, then: () => window.location.assign(href) });
   });

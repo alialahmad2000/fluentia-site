@@ -13,17 +13,16 @@ import { FOOTER, NAV } from "../pages/landing-v2/content.js";
 import { LEGAL_LINE_AR, LEGAL_LINE_EN, LEGAL_LINKS } from "../content/legal.js";
 import { PAYMENT_MARKS } from "../content/paymentMarks.js";
 import { GUIDE_CORE } from "../content/guideCore.js";
+import { registerAttrs } from "../register/attrs.js";
+import { CONTACT, telHref } from "../lib/contact.js";
 
 export const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** «اشترك الحين» goes to the packages on the homepage from every inner page (as Header.jsx does off `/`). */
 export const SUBSCRIBE = { href: "/#fx-pricing", ar: "اشترك الحين", en: "Subscribe now" };
-/** The phone menu's WhatsApp row: the homepage's own message (src/lib/whatsapp.js WA_MESSAGES.general), verbatim.
- *  menu.js adds the visitor's referral code at open time, exactly like the homepage. */
-export const MENU_WA_TEXT = "مرحباً، أبي أستفسر عن أكاديمية طلاقة 🌸";
-export const WA_NUMBER = "966558669974";
-export const WA_DISPLAY = "+966 55 866 9974";
-export const waLink = (text) => `https://wa.me/${WA_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+/** The phone menu's second row: «سجّل اهتمامك» (opens the registration sheet; /register is the no-JS link). WhatsApp is gone from
+ *  the site while CONTACT.whatsapp is null (src/lib/contact.js). */
+const MENU_REGISTER = registerAttrs({ from: "menu" });
 
 /** The same disambiguation note the static guide footer prints (scripts/guide/org.mjs). */
 export const DISAMBIGUATION_AR =
@@ -83,7 +82,7 @@ export function headerHtml({ path = "", lang = "ar" } = {}) {
           <nav class="il-sheet-nav" aria-labelledby="il-sheet-h"><h2 class="il-sheet-h" id="il-sheet-h">${en ? "Browse Fluentia Academy" : "تصفّح أكاديمية طلاقة"}</h2><ul>${rows}</ul></nav>
           <div class="il-sheet-foot">
             <a class="il-btn il-btn--primary il-btn--block" href="${SUBSCRIBE.href}">${esc(sub)}</a>
-            <div class="il-sheet-minor"><a href="${esc(waLink(MENU_WA_TEXT))}" target="_blank" rel="noopener noreferrer" data-cta="menu_whatsapp">${ICON.wa(16)}${en ? "WhatsApp us" : "تواصل معنا واتساب"}</a><span aria-hidden="true">·</span><a href="${STUDENT_LOGIN.href}" target="_blank" rel="noopener noreferrer">${esc(login)}</a></div>
+            <div class="il-sheet-minor"><a${MENU_REGISTER} data-cta="menu_register">${en ? "Register your interest" : "سجّل اهتمامك"}</a><span aria-hidden="true">·</span><a href="${STUDENT_LOGIN.href}" target="_blank" rel="noopener noreferrer">${esc(login)}</a></div>
           </div>
         </div>
       </details>
@@ -110,7 +109,8 @@ function legalBlock(en) {
 export function footerHtml({ lang = "ar" } = {}) {
   const en = lang === "en";
   const contact = `<ul class="il-foot-list">
-        <li><a href="${FOOTER.contact.waLink}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(FOOTER.contact.whatsapp)}</a></li>
+        <li><a href="${telHref()}" data-cta="footer_call">${en ? "Call" : "اتصال"}: <bdi dir="ltr">${esc(CONTACT.phoneDisplay)}</bdi></a></li>
+        <li><a${registerAttrs({ from: "footer" })} data-cta="footer_register">${en ? "Register your interest" : "سجّل اهتمامك"}</a></li>
         <li><a href="mailto:${FOOTER.contact.email}" dir="ltr">${esc(FOOTER.contact.email)}</a></li>
         ${FOOTER.social.map((s) => `<li><a href="${s.href}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↖</a></li>`).join("")}
       </ul>`;

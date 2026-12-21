@@ -12,12 +12,10 @@ const Ul = (props) => <ul {...props} />;
 /**
  * /complaints — سياسة الشكاوى والمقترحات (Ministry of Commerce criterion).
  * The form has no backend on purpose: it composes the message and opens
- * WhatsApp or the mail app with it, so every complaint lands in a channel
+ * the mail app with it, so every complaint lands in a channel
  * the team already answers. Nothing is stored on this site.
  */
 
-const WA_NUMBER = LEGAL.waLink.replace('https://wa.me/', '');
-const WA_DEFAULT = 'مرحباً، عندي شكوى / اقتراح بخصوص أكاديمية طلاقة:';
 const MAIL_SUBJECT = 'شكوى / اقتراح — أكاديمية طلاقة';
 
 function composeMessage(f) {
@@ -39,7 +37,7 @@ function ComplaintForm() {
   const [error, setError] = useState('');
   const set = (k) => (e) => setF((s) => ({ ...s, [k]: e.target.value }));
 
-  const send = (via) => (e) => {
+  const send = () => (e) => {
     e.preventDefault();
     if (f.message.trim().length < 5) {
       setError('اكتب تفاصيل رسالتك أولاً.');
@@ -47,17 +45,12 @@ function ComplaintForm() {
     }
     setError('');
     const body = composeMessage(f);
-    const url =
-      via === 'wa'
-        ? `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(body)}`
-        : `mailto:${LEGAL.email}?subject=${encodeURIComponent(MAIL_SUBJECT)}&body=${encodeURIComponent(body)}`;
-    if (via === 'wa') window.open(url, '_blank', 'noopener,noreferrer');
-    else window.location.href = url;
+    window.location.href = `mailto:${LEGAL.email}?subject=${encodeURIComponent(MAIL_SUBJECT)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
     <form
-      onSubmit={send('wa')}
+      onSubmit={send()}
       aria-label="نموذج الشكاوى والمقترحات"
       className="il-card il-cp-form"
     >
@@ -103,14 +96,11 @@ function ComplaintForm() {
 
       <div className="il-actions">
         <button type="submit" className="il-btn il-btn--primary">
-          إرسال عبر واتساب
-        </button>
-        <button type="button" onClick={send('mail')} className="il-btn il-btn--secondary">
           إرسال عبر البريد
         </button>
       </div>
       <p className="il-hint">
-        الزر يفتح واتساب أو تطبيق البريد ورسالتك جاهزة فيه، وما نحفظ شيء في هذي الصفحة.
+        الزر يفتح تطبيق البريد ورسالتك جاهزة فيه، وما نحفظ شيء في هذي الصفحة.
       </p>
     </form>
   );
@@ -118,7 +108,6 @@ function ComplaintForm() {
 
 export default function ComplaintsPolicy() {
   const updated = LEGAL_DATES.complaintsUpdated;
-  const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_DEFAULT)}`;
   const mailHref = `mailto:${LEGAL.email}?subject=${encodeURIComponent(MAIL_SUBJECT)}`;
   return (
     <LegalPage path="/complaints" chunk="ComplaintsPolicy" title="سياسة الشكاوى والمقترحات" dates={<Dates updated={updated} />}>
@@ -132,16 +121,16 @@ export default function ComplaintsPolicy() {
       <H2>1. كيف ترسل شكوى أو اقتراح</H2>
       <Ul>
         <li>
-          <strong>واتساب:</strong>{' '}
-          <a href={waHref} target="_blank" rel="noopener noreferrer">
-            <span dir="ltr">{LEGAL.whatsapp}</span>
+          <strong>اتصال:</strong>{' '}
+          <a href={`tel:${LEGAL.phone}`}>
+            <span dir="ltr">{LEGAL.phoneDisplay}</span>
           </a>
         </li>
         <li>
           <strong>البريد الإلكتروني:</strong>{' '}
           <a href={mailHref}>{LEGAL.email}</a>
         </li>
-        <li><strong>النموذج التالي:</strong> يجهّز رسالتك ويفتحها في واتساب أو البريد.</li>
+        <li><strong>النموذج التالي:</strong> يجهّز رسالتك ويفتحها في تطبيق البريد.</li>
       </Ul>
 
       <ComplaintForm />
@@ -185,10 +174,10 @@ export default function ComplaintsPolicy() {
         <p><strong>Last updated:</strong> <time dateTime={updated.iso}>{updated.en}</time></p>
         <p>We want to hear from you — whether something went wrong with a class, a payment or how you were treated, or
           you have an idea that would make Fluentia better.</p>
-        <p><strong>1. How to reach us.</strong> WhatsApp{' '}
-          <a href={waHref} target="_blank" rel="noopener noreferrer">{LEGAL.whatsapp}</a>, email{' '}
+        <p><strong>1. How to reach us.</strong> Phone{' '}
+          <a href={`tel:${LEGAL.phone}`}><span dir="ltr">{LEGAL.phoneDisplay}</span></a>, email{' '}
           <a href={mailHref}>{LEGAL.email}</a>, or the form above, which prepares your message and opens it in
-          WhatsApp or your mail app (nothing is stored on this page).</p>
+          your mail app (nothing is stored on this page).</p>
         <p><strong>2. What to include.</strong> Your name and the phone number registered with us; whether it is a
           complaint or a suggestion; a clear description of what happened and when (with the transaction or receipt
           number for payment issues); any screenshots or documents; and the outcome you expect.</p>

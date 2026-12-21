@@ -5,11 +5,14 @@
 const PKGS = ["asas", "tamayuz", "private", "intensive", "ielts", "unsure"];
 const GOALS = ["work", "ielts", "step", "conversation", "other"];
 
-export function registerHref({ pkg, goal, from } = {}) {
+export function registerHref({ pkg, goal, from, kind, level, plan } = {}) {
   const q = new URLSearchParams();
   if (pkg) q.set("pkg", pkg);
   if (goal) q.set("goal", goal);
   if (from) q.set("from", from);
+  if (kind) q.set("kind", kind);
+  if (level) q.set("level", level);
+  if (plan) q.set("plan", plan);
   const s = q.toString();
   return "/register" + (s ? "?" + s : "");
 }
@@ -23,6 +26,7 @@ export function inferContext(pathname = "") {
   else if (p === "/private") c.pkg = "private";
   else if (p === "/intensive") c.pkg = "intensive";
   else if (p === "/executive") c.goal = "work";
+  else if (p === "/business") c.kind = "business";
   return c;
 }
 
@@ -32,6 +36,9 @@ export function contextFromQuery(search = "") {
   if (PKGS.includes(q.get("pkg"))) c.pkg = q.get("pkg");
   if (GOALS.includes(q.get("goal"))) c.goal = q.get("goal");
   if (q.get("from")) c.from = q.get("from");
+  if (q.get("kind") === "business") c.kind = "business";
+  if (q.get("level")) c.level = q.get("level").slice(0, 60);
+  if (q.get("plan")) c.extra = { plan: q.get("plan").slice(0, 60) };
   return c;
 }
 
@@ -43,6 +50,8 @@ export function contextFromElement(el) {
   if (d.registerFrom) c.from = d.registerFrom;
   if (d.registerLevel) c.level = d.registerLevel;
   if (d.registerDetail) c.goalDetail = d.registerDetail;
+  if (d.registerKind === "business") c.kind = "business";
+  if (d.registerPlan) c.extra = { plan: d.registerPlan };
   return c;
 }
 

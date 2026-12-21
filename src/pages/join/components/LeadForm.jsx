@@ -4,12 +4,11 @@ import {
   fireLeadTracking,
   stripPhone,
   toLocalPhone,
-  buildWAMessage,
   toAsciiDigits,
 } from "../../../lib/leads/submitLead";
 import { getSource } from "../../../utils/tracking";
 import { getAttribution } from "../../../lib/attribution";
-import { buildWhatsAppUrl } from "../../../lib/whatsapp";
+import { telHref, CONTACT } from "../../../lib/contact";
 import { TIERS, GOALS, CTA, formatPrice } from "../joinContent";
 
 const UNDECIDED_LABEL = "ساعدوني أختار";
@@ -25,9 +24,6 @@ function readUtm() {
   };
 }
 
-function fallbackWaUrl() {
-  return buildWhatsAppUrl(`السلام عليكم، أبي أعرف تفاصيل الاشتراك\nالمصدر: ${getSource()}`);
-}
 
 export default function LeadForm({ pkgId, setPkgId, nameRef, onDone, onBack, idPrefix = "join", tierIds = null, sub = null }) {
   const [name, setName] = useState("");
@@ -80,18 +76,9 @@ export default function LeadForm({ pkgId, setPkgId, nameRef, onDone, onBack, idP
         defaultSource: "join_page",
       });
 
-      const msg = buildWAMessage({
-        name: cleanName,
-        phoneLocal,
-        path: goal?.path || "غير محدد",
-        pkgName: tier ? tier.name : UNDECIDED_LABEL,
-        pkgPrice: tier ? tier.price : 0,
-        goal: goal?.label || "",
-        utm,
-      });
       // No window.open: TikTok's in-app browser blocks it after an await, and
       // leaving the page can cut the tracking requests. The visitor taps a real link.
-      setSuccess({ firstName: cleanName.split(/\s+/)[0], waUrl: buildWhatsAppUrl(msg) });
+      setSuccess({ firstName: cleanName.split(/\s+/)[0] });
       setStatus("done");
       onDone?.();
     } catch (err) {
@@ -110,10 +97,7 @@ export default function LeadForm({ pkgId, setPkgId, nameRef, onDone, onBack, idP
     return (
       <div className="j-form-inner j-success" aria-live="polite">
         <h2 className="j-form-title">وصلنا طلبك يا {success.firstName}</h2>
-        <p className="j-form-sub">بنتواصل معك على واتساب خلال ساعات. تبي تبدأ المحادثة الحين؟</p>
-        <a className="v1-cta v1-cta-primary j-btn" href={success.waUrl} target="_blank" rel="noopener">
-          افتح واتساب
-        </a>
+        <p className="j-form-sub">بنتواصل معك شخصيًا خلال 24 ساعة.</p>
         <button type="button" className="j-textlink" onClick={backToPage}>
           رجوع للصفحة
         </button>
@@ -126,7 +110,7 @@ export default function LeadForm({ pkgId, setPkgId, nameRef, onDone, onBack, idP
   return (
     <form className="j-form-inner" onSubmit={onSubmit} noValidate>
       <h2 className="j-form-title">سجّل بياناتك</h2>
-      <p className="j-form-sub">{sub || "30 ثانية، ونتواصل معك على واتساب خلال ساعات."}</p>
+      <p className="j-form-sub">{sub || "30 ثانية، ونتواصل معك شخصيًا خلال 24 ساعة."}</p>
 
       <div className="j-field">
         <label htmlFor={`${idPrefix}-name`} className="j-label">الاسم</label>
@@ -149,7 +133,7 @@ export default function LeadForm({ pkgId, setPkgId, nameRef, onDone, onBack, idP
       </div>
 
       <div className="j-field">
-        <label htmlFor={`${idPrefix}-phone`} className="j-label">رقم الجوال (واتساب)</label>
+        <label htmlFor={`${idPrefix}-phone`} className="j-label">رقم الجوال</label>
         <div className={`j-phone${showPhoneErr ? " is-invalid" : ""}`} dir="ltr">
           <span className="j-phone-prefix" aria-hidden="true">+966</span>
           <input
@@ -229,12 +213,12 @@ export default function LeadForm({ pkgId, setPkgId, nameRef, onDone, onBack, idP
         {status === "error" ? (
           <p className="j-err j-err-net">
             ما قدرنا نرسل طلبك. تأكد من الاتصال وجرّب مرة ثانية، أو{" "}
-            <a href={fallbackWaUrl()} target="_blank" rel="noopener" className="j-link">كلّمنا على واتساب مباشرة</a>.
+            <a href={telHref()} className="j-link">اتصل بنا مباشرة: <bdi dir="ltr">{CONTACT.phoneDisplay}</bdi></a>.
           </p>
         ) : null}
       </div>
 
-      <p className="j-consent">بالضغط على الزر، توافق إننا نتواصل معك عبر واتساب.</p>
+      <p className="j-consent">بالضغط على الزر، توافق إننا نتواصل معك عبر الجوال أو البريد.</p>
     </form>
   );
 }

@@ -117,7 +117,7 @@ There is no free trial class: the subscription is monthly, so the first month is
 
 | Channel | Address |
 |---|---|
-| WhatsApp / phone | +966 55 866 9974 |
+| Phone | [Call: 055 866 9974](tel:+966558669974) |
 | Email | hi@fluentia.academy |
 | TikTok | tiktok.com/@fluentia_ |
 | Instagram | instagram.com/fluentia__ |

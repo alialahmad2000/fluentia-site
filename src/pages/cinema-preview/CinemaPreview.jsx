@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import Seo from "../../components/Seo";
 import { HOME_BOOKING, isModifiedClick } from "../../lib/booking";
-import { buildWhatsAppUrl, WA_MESSAGES } from "../../lib/whatsapp";
+import { registerAttrObj } from "../../register/attrs";
 import { TRUSTED_LOGOS } from "../landing-v2/content";
 import { STORIES } from "../../data/stories";
 import { Footage, Mark } from "./Footage";
@@ -34,8 +34,8 @@ import "./cinema.css";
  * Tracking is the homepage's, through the same global paths:
  *  - every «ابدأ الآن» CTA is `<a data-open-form href=HOME_BOOKING>` → /start?src=site_home,
  *    exactly where a plain click on `/` lands (NextLanding's capture listener, mirrored below);
- *  - every WhatsApp link is a wa.me URL from buildWhatsAppUrl(WA_MESSAGES.general), so the
- *    global listener (installWhatsAppClickTracking) sends GA4 whatsapp_click + TikTok Contact,
+ *  - every secondary link opens the registration sheet (src/register), so the
+ *    register opener sends register_open,
  *    with cta_id from the nearest [data-cta];
  *  - GA4 / Ads / TikTok PageView and consent come from index.html, unchanged.
  * App.jsx skips TikTok ViewContent on /preview* (preview traffic must not train the ads);
@@ -53,7 +53,7 @@ const LOGO_FIT = {
   kau: { h: 50, r: 0.817 },
 };
 
-const WA_FALLBACK = `https://wa.me/966558669974?text=${encodeURIComponent(WA_MESSAGES.general)}`;
+const CV_REG = registerAttrObj({ pkg: "unsure", goal: "other", from: "preview_cinema" });
 
 function Book({ id, children = CTA, className = "cv-btn" }) {
   return (
@@ -72,7 +72,7 @@ function Kicker({ n, children }) {
   );
 }
 
-function Header({ wa }) {
+function Header() {
   return (
     <header className="cv-head">
       <a className="cv-brand" href="/" aria-label="طلاقة — الرئيسية">
@@ -85,8 +85,8 @@ function Header({ wa }) {
             {n.label}
           </a>
         ))}
-        <a href={wa} data-cta="cv_header_wa" className="cv-nav-wa" target="_blank" rel="noopener">
-          واتساب
+        <a {...CV_REG} data-cta="cv_header_wa" className="cv-nav-wa">
+          سجّل اهتمامك
         </a>
       </nav>
       <a className="cv-login" href="https://app.fluentia.academy" rel="noopener" data-cta="cv_header_login">
@@ -100,7 +100,7 @@ function Header({ wa }) {
   );
 }
 
-function Hero({ wa }) {
+function Hero() {
   const m = MEDIA.hero;
   return (
     <section className={`cv-hero ${m?.l ? "has-l" : ""}`} aria-labelledby="cv-h1" data-section="hero">
@@ -120,7 +120,7 @@ function Hero({ wa }) {
         <p className="cv-hero-sub">{HERO.sub}</p>
         <div className="cv-actions">
           <Book id="cv_hero" />
-          <a className="cv-link" href={wa} data-cta="cv_hero_wa" target="_blank" rel="noopener">
+          <a className="cv-link" {...CV_REG} data-cta="cv_hero_wa">
             {WA_LABEL}
           </a>
         </div>
@@ -378,7 +378,7 @@ function Steps() {
   );
 }
 
-function Final({ wa }) {
+function Final() {
   const m = MEDIA.final;
   return (
     <section className={`cv-final ${m ? "has-media" : ""}`} aria-labelledby="cv-final-t" data-section="final_cta">
@@ -401,7 +401,7 @@ function Final({ wa }) {
         <p className="cv-hero-sub">{FINAL.sub}</p>
         <div className="cv-actions">
           <Book id="cv_final" />
-          <a className="cv-btn cv-btn-ghost" href={wa} data-cta="cv_final_wa" target="_blank" rel="noopener">
+          <a className="cv-btn cv-btn-ghost" {...CV_REG} data-cta="cv_final_wa">
             {WA_LABEL}
           </a>
         </div>
@@ -412,9 +412,7 @@ function Final({ wa }) {
 
 /** seoPath: "/preview" (noindex candidate) or "/" once it is the homepage (docs/higgsfield-rebuild/SWAP.md). */
 export default function CinemaPreview({ seoPath = "/preview" }) {
-  // Same as the homepage: the ref code (cookie / ?ref=) joins the WhatsApp text on the client.
-  const [wa, setWa] = useState(WA_FALLBACK);
-  useEffect(() => setWa(buildWhatsAppUrl(WA_MESSAGES.general)), []);
+  // Same as the homepage: the ref code (cookie / ?ref=) joins the registration on the client.
 
   // Same as `/` (NextLanding): a plain click on a booking CTA goes to HOME_BOOKING;
   // cmd/ctrl/middle-click keeps the browser's own new tab.
@@ -458,9 +456,9 @@ export default function CinemaPreview({ seoPath = "/preview" }) {
           {hero.l && <link rel="preload" as="image" type="image/avif" href={`${hero.l}.avif`} media="(orientation: landscape)" />}
         </Helmet>
       )}
-      <Header wa={wa} />
+      <Header />
       <main>
-        <Hero wa={wa} />
+        <Hero />
         <Ticker />
         <Def />
         <BeforeAfter />
@@ -475,7 +473,7 @@ export default function CinemaPreview({ seoPath = "/preview" }) {
         <App />
         <Faq />
         <Steps />
-        <Final wa={wa} />
+        <Final />
       </main>
       <FooterV2 />
     </div>
