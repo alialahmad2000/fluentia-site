@@ -436,8 +436,9 @@ for (const seo of targets) {
     page = page
       .replace(/<html lang="(ar|en)" dir="(rtl|ltr)"/, '<html class="il-html" lang="$1" dir="$2"')
       .replace("</head>", `    <style>html.il-html,html.il-html body{background:${LIGHT_THEME_COLOR};color:#0F1B2D}</style>\n    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/kufam-800-arabic.woff2">\n  </head>`);
-    // long reading pages: the text font too. Its late arrival re-wrapped the page and moved the section a #link had opened.
-    if (/^\/(articles|work-english|journal)\/./.test(seo.path)) page = page.replace("</head>", `    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/readex-pro-v27-arabic.woff2">\n  </head>`);
+    // long reading pages: the same four fonts as the static guides (the Latin files hold the spaces and digits). Their late
+    // arrival re-wrapped the page and moved the section a #link had opened.
+    if (/^\/(articles|work-english|journal)\/./.test(seo.path)) page = page.replace("</head>", `${["readex-pro-v27-arabic", "readex-pro-v27-latin", "kufam-800-latin"].map((f) => `    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/${f}.woff2">\n`).join("")}  </head>`);
   }
   await writeFile(file, page, "utf8");
   written += 1;

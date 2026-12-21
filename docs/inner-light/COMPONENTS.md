@@ -133,7 +133,7 @@ React pages get the same events (`view_packages`, `package_cta_click`, `faq_open
 | Note | `<aside className="il-note">` | `C.note(html)` | Callout |
 | Table | `<Table head rows label stack us>` | `C.table({head,rows,label,stack,us})` | Scrolls with a sticky first column on phones; `stack` turns rows into cards under 700px; `us` = highlighted column index |
 | FAQ | `<Faq items=[{id,q,a:<p/>}] level>` | `C.faq([{id,q,a\|aHtml}],{level})` | Native `<details>`, answers in the HTML, `id="faq-<id>"` |
-| Contents | `<Toc items=[{id,text}]>` | `C.toc(items)` | Sticky beside the text ≥1080px inside `.il-doc` |
+| In-page navigation | `<InPageNav items=[{id,text,label}]>`, `<NextSection next>`, `<HashLink id>`, `<SectionsLink count>`, `<Brief text>`, `<TopicCards items>` | `C.toc(items)`, `C.nextSection`, `C.hashLink`, `C.sectionsLink`, `C.brief`, `C.topicCards`, `C.midCta` | Rail ≥1080px, list + bar + sheet below it (`nav.js`). See `docs/review-round2/SYSTEM.md`, "In-page navigation" |
 | CTA band | `<CtaBand title text actions sub>` | `C.ctaBand({title,text,actionsHtml,subHtml})` | Navy, flat |
 | Form field | `<div className="il-field">` markup | `C.field({id,label,type,hint,error,required,options})` | Visible label, hint/error wired with aria-describedby |
 | Package cards | `<PackageCards src only who fit more label>` | `packageCards({src,only,who,fit,more,label})` | See below |

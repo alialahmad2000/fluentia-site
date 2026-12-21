@@ -262,6 +262,8 @@ there is nothing to place by hand.
 - Main content is never folded. Accordions are for the FAQ and for extra examples.
 - Nothing scrolls by itself. Every jump is an ordinary `#link`, so it works without JavaScript.
 - One contents list per page. New fixed bars must not sit at `top: var(--il-head-h)`; the navigation bar lives there (z 55).
+- Smooth scrolling starts only after the page has loaded (`html[data-il-smooth]`, set by `menu.js`). Do not add another
+  `scroll-behavior` rule: a page opened at `#s5` would glide and miss its section.
 - Do not put a `scroll-margin-top` number on a heading; use `var(--il-anchor)`.
 
 ## The hero standard

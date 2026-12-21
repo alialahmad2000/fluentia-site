@@ -9,6 +9,7 @@ Sessions B, C and D start after this one and build on its components, so everyth
 - **Site:** private worktree `~/worktrees/r2-a-site`, branch `feat/r2-a` (cut from origin/main 2a89218). `node_modules` is a private copy, `.env.local` is there (never commit it).
 - **LMS (P1 only):** make your own worktree `~/worktrees/r2-a-lms`, branch `feat/r2-a-seats` from origin/main. Never work in `~/projects/fluentia-lms` or `~/projects/fluentia-site` (shared trees, other sessions' WIP).
 - Session «register-first» (`~/worktrees/register-site`, `~/worktrees/register-lms`) is finishing its last phase and may still push small fixes to both mains. Fetch and rebase before every push; when files overlap keep BOTH sides' intent, never revert theirs.
+- **Also live tonight:** session «Fluentia SEO bundle» (`~/worktrees/seo-bundle`, branch `feat/seo-bundle`) ships to the same main. Don't touch its worktree. It adds small hooks to `scripts/build-guide.mjs` for new pages `/tools`, `/tools/step-to-ielts`, `/tools/ielts-band-calculator`; a small link under the package cards on `/prices` and `/private`; and edits `content/guide/ielts-test-fee-saudi.md`, `content/guide/ielts.md`, the first paragraph of `/about`, the Organization `alternateName` (`index.html`, `scripts/guide/org.mjs`), a footer link to `/tools`, and one link line in some IELTS / STEP / CEFR guides. Fetch and rebase right before every push and keep both sides. Parity differences that match this list are intended: list them separately, and confirm each one against its `docs/seo-bundle/HANDOFF.md` (table "Intended SEO changes") or its commits.
 
 ## Read before touching code
 `CLAUDE.md`, `README.md` (routing), `docs/inner-light/HANDOFF.md` (rules + previews), `docs/inner-light/COMPONENTS.md`, `docs/inner-light/DESIGN-SYSTEM.md`, `docs/inner-light/REPORT.md`.
@@ -36,7 +37,7 @@ Sessions B, C and D start after this one and build on its components, so everyth
 |---|---|---|
 | P1 | **SEATS backend + LMS admin** (DB, functions, both admins) | DONE 2026-12-21 (LMS `7923c2fd`) |
 | P2 | **N13 foundation:** fresh SEO baseline, type scale, reading components, section headings, hero standard, in both page systems | DONE 2026-12-21 (`aae7070`) |
-| P3 | **N15 navigation kit** wired into guide / article / journal / emails / glossary / interview pages + interview hero fix | TODO |
+| P3 | **N15 navigation kit** wired into guide / article / journal / emails / glossary / interview pages + interview hero fix | DONE 2026-12-21 |
 | P4 | **N4 + SEATS on the site:** one PackageCards / PackageCompare everywhere, live seat line everywhere | TODO |
 | P5 | **N13 applied** to `/`, `/prices`, `/about` | TODO |
 | P6 | **QA on production + `A-REPORT.md`** | TODO |
@@ -58,6 +59,7 @@ Sessions B, C and D start after this one and build on its components, so everyth
 - `InPageNav`, `SectionProgress`, `TopicCards`, `NextSection`, `ReadingProgress` as reusable pieces for both systems, tiny vanilla JS, no scroll-jacking, no layout shift. All N15 bullets of the spec apply. Existing `#sN` anchors must keep working.
 ### P4 detail
 - N4 and SEATS sections of the spec in full. Remove `src/content/seats.js` numbers. The seat line is live: never bake a number that can go stale into the HTML; reserve its space; if the fetch fails show no number. Checkout chooser and `/waves` included. The picker's `recommend()` rules stay (flag it in the report if you think they should change).
+- Carry the «محتار؟ سجّل اهتمامك ونتواصل معك» link into the shared PackageCards on `/prices` and `/private` (register form, that card's package pre-filled, `form_location` "prices_card_secondary"). If it is not on main yet, build it from `~/worktrees/seo-bundle/docs/seo-bundle/SPEC.md`. How it is wired today: commit `0314081` on `feat/seo-bundle` and that session's HANDOFF.md.
 ### P5 / P6 detail
 - See spec «Apply the new system to the main pages now», «QA», «Report».
 

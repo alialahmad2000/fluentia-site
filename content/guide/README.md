@@ -47,6 +47,8 @@ Supported markdown: `##`/`###` headings, paragraphs, `-` and `1.` lists, tables
 No raw HTML. **Reading blocks** (`:::summary`, `:::important`, `:::tip`, `:::key`, `:::lead`, `:::aside`, `:::quote`,
 `:::stats`, `:::steps`, `:::compare`, each closed with `:::`): syntax, when to use each and when not to are in
 `docs/review-round2/SYSTEM.md`; the page to copy from is `private-training.md`. Not allowed inside «أسئلة شائعة».
+**Navigation:** `## heading {nav: short name}`, `### heading {card: short name | English line}` and `:::brief` directly under a
+heading («باختصار: …», written by hand); same file, "In-page navigation".
 Long paragraphs are split between sentences by the template, and an item written `English — عربي` prints as two lines.
 The page template adds: «آخر تحديث», breadcrumb, related links,
 and the booking box — do not write those by hand.
