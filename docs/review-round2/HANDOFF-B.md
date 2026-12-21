@@ -72,10 +72,13 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 - Edge deploy: read the live `verify_jwt` first and keep it; download the live source and assert it equals origin/main before deploying; keep a copy for rollback. New `security definer` functions follow `~/.claude/CLAUDE.md`.
 - Test end to end with personas named «اختبار كلود —» and phones 5000009xx; afterwards soft-delete them and remove their uploads. No emails to test or fluentia.academy addresses. Update `docs/hiring-bot/API.md` with the exact contract for P6.
 
+- **Also in P5 (from N2, small):** the database function behind `executive_lead` (first version in migration `20261209170000_sprint100k_site_forms.sql`, line ~103: `v_head < 3` → invalid) still rejects a team of 1 or 2, while the form accepts 1+ and Ali removed the published minimum on 2026-12-10 (FACTS.md §000 #10). Those leads get an error and are lost. Start from the LIVE function definition, change the minimum to 1 and nothing else, prove it in a rolled-back transaction, and leave no test lead behind.
+
 ### P6 detail (N16 site)
 - Third card on `/careers` and `/en/careers`, the 2 roles unchanged. Resume from localStorage, `?preview=1` mocks and tracking must also work for general. One real end-to-end run on production with a test persona, then clean it up.
 
 ### P7 detail (QA)
+- `/business` at 390 is about 19,800px long, with the package cards followed by the per-employee table as stacked cards. Check it does not read as the packages twice; tighten the phone layout if it does, without removing text.
 - Independent pass on PRODUCTION of every bullet in the spec, not from the logs below. Fix what fails. Parity for every touched URL. Then `docs/review-round2/B-REPORT.md` in English: table of N1, N2, N3, N8, N6, N16 with status and live link, bullets that are partial or blocked with the reason, not verified, needs Ali; short Arabic summary at the end.
 
 ## Phase log
