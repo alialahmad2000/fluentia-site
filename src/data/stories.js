@@ -1,36 +1,60 @@
 /**
- * «قصص طلابنا» — the one list every story surface reads (the homepage section,
- * /stories, the card on /private, the full-screen viewer).
+ * «قصص طلابنا» — what every story surface reads (the homepage section, /stories,
+ * /stories/<slug>, the card on /private, the full-screen viewer, SEO, sitemap, llms.txt).
  *
- * To add a student:
- *   1. Drop three files in public/stories/<id>/:
- *        <id>_site.mp4     full video, 720×1280 H.264, captions burned in, ≤ 8 MB
- *        <id>_preview.mp4  4 s MUTED loop, 480×854, no audio track, ≤ 600 KB
- *        <id>_poster.webp  one sharp frame, 720×1280
- *      (~/fluentia-video-studio/scripts/malak/site.sh makes all three.)
- *   2. Add one entry below. Newest first.
+ * The content is NOT here: one file per story in content/stories/<slug>.md, turned into
+ * ./stories.generated.js by scripts/sync-stories.mjs. How to add one: docs/stories/HOW-TO-ADD.md.
+ * Do not add a second list anywhere.
  *
- * `track`: "private" also shows the card on /private; anything else shows on
- * the homepage and /stories only.
- * `headline` and `excerpt` are the student's OWN words, verbatim from the
- * video — never a paraphrase. `duration` is in seconds.
- * No company names, no surnames.
+ *   ALL_STORIES  every story (featured first, then newest)
+ *   STORIES      only the stories with a video (what the video cards and the viewer need)
  */
-export const STORIES = [
-  {
-    id: "malak",
-    name: "ملاك",
-    role: "قائدة فريق تسويق بإحدى الشركات\u00A0—\u00A0تدريب\u00A0فردي", // NBSPs: «الشركات — تدريب فردي» never splits
-    headline: "سووا لي منهج خاص بمجالي",
-    excerpt: "حتى الكلمات اللي أتعلمها هي نفسها اللي أحتاجها بشغلي.",
-    track: "private",
-    video: "/stories/malak/malak_site.mp4",
-    preview: "/stories/malak/malak_preview.mp4",
-    poster: "/stories/malak/malak_poster.webp",
-    duration: 58,
-    uploaded: "2026-11-03", // ISO date the video went live on the site (git fd739c3); VideoObject.uploadDate
-  },
-];
+import RAW from "./stories.generated.js";
+
+const PACKAGE_LABELS = {
+  asas: "باقة أساس",
+  tamayuz: "باقة تميّز",
+  private: "تدريب فردي", // private, package not stated
+  fardi: "التدريب الفردي",
+  intensive: "التدريب الفردي المكثّف",
+  step: "دورة STEP",
+};
+/** The «الباقة» filter: the two ways of writing «private» are one choice. */
+const PACKAGE_FILTER = { ...PACKAGE_LABELS, fardi: "تدريب فردي", asas: "أساس", tamayuz: "تميّز" };
+const PRIVATE = new Set(["private", "fardi", "intensive"]);
+
+export const KIND_FILTER = { employee: "موظف", student: "طالب جامعي" };
+
+export const storyPath = (s) => `/stories/${s.slug}`;
+
+function shape(s) {
+  const f = s.gender === "f";
+  const kindLabel = s.kind === "student" ? (f ? "طالبة جامعية" : "طالب جامعي") : f ? "موظفة" : "موظف";
+  const packageLabel = PACKAGE_LABELS[s.package];
+  return {
+    ...s,
+    id: s.slug,
+    kindLabel,
+    packageLabel,
+    packageFilter: PACKAGE_FILTER[s.package],
+    track: PRIVATE.has(s.package) ? "private" : "group",
+    // NBSPs: «الشركات — تدريب فردي» never splits
+    role: `${s.job || kindLabel}\u00A0—\u00A0${packageLabel.replace(/ /g, "\u00A0")}`,
+    excerpt: s.excerpt || "",
+    ...(s.seconds
+      ? {
+          video: `/stories/${s.slug}/${s.slug}_site.mp4`,
+          preview: `/stories/${s.slug}/${s.slug}_preview.mp4`,
+          poster: `/stories/${s.slug}/${s.slug}_poster.webp`,
+          duration: s.seconds,
+          uploaded: s.videoDate,
+        }
+      : {}),
+  };
+}
+
+export const ALL_STORIES = RAW.map(shape);
+export const STORIES = ALL_STORIES.filter((s) => s.video);
 
 export const storiesFor = (track) => (track ? STORIES.filter((s) => s.track === track) : STORIES);
 

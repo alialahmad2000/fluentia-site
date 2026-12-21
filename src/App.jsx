@@ -32,6 +32,7 @@ const InvitePage = lazy(() => import('./pages/invite/InvitePage'));
 const PrivatePage = lazy(() => import('./pages/private/PrivatePage'));
 const ElitePage = lazy(() => import('./pages/elite/ElitePage'));
 const StoriesPage = lazy(() => import('./pages/stories/StoriesPage'));
+const StoryPage = lazy(() => import('./pages/stories/StoryPage'));
 const JournalIndex = lazy(() => import('./pages/journal/JournalIndex'));
 const JournalArticle = lazy(() => import('./pages/journal/JournalArticle'));
 const HomePreviewChooser = lazy(() => import('./pages/landing-preview/Chooser'));
@@ -1318,6 +1319,7 @@ function AppRoutes(){
       <Route path="/elite" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#0d1f1a'}} />}><ElitePage /></Suspense>} />
       {/* «قصص طلابنا» — every story (src/data/stories.js); ?s=<id> opens the viewer. */}
       <Route path="/stories" element={<Suspense fallback={LightFallback}><StoriesPage /></Suspense>} />
+      <Route path="/stories/:slug" element={<Suspense fallback={LightFallback}><StoryPage /></Suspense>} />
       {/* /next → / (301 at the edge, scripts/cloudflare-routing.mjs; this covers in-app links). */}
       <Route path="/next" element={<NextToHome />} />
       {/* «الصعود» — scroll-driven mountain ascent preview (noindex, unlinked, not in the sitemap). / is unchanged. */}

@@ -31,7 +31,7 @@ const map = {
   "/join": ["src/pages/apply/JoinApply.legacy.jsx", "src/content/paidMeeting.js"],
   "/private": ["src/pages/private"],
   "/meeting": ["src/pages/meeting", "src/content/paidMeeting.js"],
-  "/stories": ["src/pages/stories"],
+  "/stories": ["src/pages/stories", "content/stories"],
   "/level-test": ["src/pages/level-test-v2"],
   "/partners": ["src/pages/partners"],
   "/partners/terms": ["src/pages/partners"],

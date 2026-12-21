@@ -51,7 +51,10 @@
   Content-Type: text/plain; charset=utf-8
 
 # Student story media (public/stories/<id>/). Not hashed: a week, then revalidate.
-/stories/*
+# By extension, never /stories/*: /stories/<slug> are HTML pages and must not be cached for a week.
+/stories/*.mp4
+  Cache-Control: public, max-age=604800
+/stories/*.webp
   Cache-Control: public, max-age=604800
 
 # Apple universal links (v1.4 P8): iOS fetches this file with no extension and needs JSON.

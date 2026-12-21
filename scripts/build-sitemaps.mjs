@@ -19,6 +19,7 @@ import { fileURLToPath } from "node:url";
 import { PAGE_SEO } from "../src/content/seo.js";
 import { RETIRED_ARTICLES } from "../src/content/articles.js";
 import { JOURNAL } from "../src/content/journal/index.js";
+import { ALL_STORIES, storyPath } from "../src/data/stories.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -44,6 +45,13 @@ for (const m of flat.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
     changefreq: b.match(/<changefreq>([^<]+)</)?.[1],
     priority: b.match(/<priority>([^<]+)</)?.[1],
   });
+}
+
+// Student stories are listed from their files, so adding a story never means editing public/sitemap.xml.
+for (const s of ALL_STORIES) {
+  const path = storyPath(s);
+  if (entries.some((e) => e.path === path)) continue;
+  entries.push({ loc: `${SITE}${path}`, path, lastmod: s.updated || s.published, changefreq: "monthly", priority: "0.6" });
 }
 
 const group = (e) => (e.path.startsWith("/journal") ? "journal" : e.path.startsWith("/guide") || e.path === "/en/about" ? "guide" : "pages");

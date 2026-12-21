@@ -33,7 +33,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { ARTICLES } from "../src/content/articles.js";
-import { PRERENDER_ROUTES, SITE, articleSeo, journalSeo, resolveSeo, workPageSeo } from "../src/content/seo.js";
+import { PRERENDER_ROUTES, SITE, articleSeo, journalSeo, resolveSeo, storySeo, workPageSeo } from "../src/content/seo.js";
+import { ALL_STORIES } from "../src/data/stories.js";
 import { JOURNAL } from "../src/content/journal/index.js";
 import { WORK_PAGES } from "../src/content/workEnglish.js";
 import { assertRouterClassified, cloudflareRedirectsFile } from "./cloudflare-routing.mjs";
@@ -417,6 +418,7 @@ const targets = [
   ...ARTICLES.map((article) => articleSeo(article)),
   ...WORK_PAGES.map((page) => workPageSeo(page)),
   ...JOURNAL.map((article) => journalSeo(article)),
+  ...ALL_STORIES.map((story) => storySeo(story)),
 ];
 
 let written = 0;
@@ -438,7 +440,7 @@ for (const seo of targets) {
       .replace("</head>", `    <style>html.il-html,html.il-html body{background:${LIGHT_THEME_COLOR};color:#0F1B2D}</style>\n    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/kufam-800-arabic.woff2">\n  </head>`);
     // long reading pages: the same four fonts as the static guides (the Latin files hold the spaces and digits). Their late
     // arrival re-wrapped the page and moved the section a #link had opened.
-    if (/^\/((articles|work-english|journal)\/.|about$)/.test(seo.path)) page = page.replace("</head>", `${["readex-pro-v27-arabic", "readex-pro-v27-latin", "kufam-800-latin"].map((f) => `    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/${f}.woff2">\n`).join("")}  </head>`);
+    if (/^\/((articles|work-english|journal|stories)\/.|about$)/.test(seo.path)) page = page.replace("</head>", `${["readex-pro-v27-arabic", "readex-pro-v27-latin", "kufam-800-latin"].map((f) => `    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/${f}.woff2">\n`).join("")}  </head>`);
   }
   await writeFile(file, page, "utf8");
   written += 1;

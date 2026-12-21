@@ -49,6 +49,8 @@ export function expectedRewrites() {
       source: encodePath(path),
       destination: `${path}.html`,
     })),
+    // /stories/<slug>: one pattern, so adding a story file never touches vercel.json.
+    { source: "/stories/:slug", destination: "/stories/:slug.html" },
     // /tour is a separate page entry (tour.html) with its own client router.
     { source: "/tour", destination: "/tour.html" },
     { source: "/tour/:path*", destination: "/tour.html" },

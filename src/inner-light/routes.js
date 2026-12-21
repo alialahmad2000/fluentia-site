@@ -14,8 +14,8 @@ export const LIGHT_ROUTES = [
   "/terms", "/subscription-policy", "/complaints", "/careers", "/en/careers",
 ];
 
-/** Whole families (every dynamic slug under the prefix): /articles/<slug>, /journal/<slug>, /work-english/<slug>. */
-export const LIGHT_PREFIXES = ["/articles/", "/journal/", "/work-english/"];
+/** Whole families (every dynamic slug under the prefix): /articles/<slug>, /journal/<slug>, /work-english/<slug>, /stories/<slug>. */
+export const LIGHT_PREFIXES = ["/articles/", "/journal/", "/work-english/", "/stories/"];
 
 export const LIGHT_THEME_COLOR = "#FAF8F4";
 

@@ -29,6 +29,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { JOURNAL, JOURNAL_MANIFESTO, journalPath } from "../src/content/journal/index.js";
+import { ALL_STORIES, storyPath } from "../src/data/stories.js";
 import { LEGAL, LEGAL_LINE_AR, LEGAL_LINE_EN, LEGAL_LINKS } from "../src/content/legal.js";
 import { brandTitle } from "../src/content/seo.js";
 import { SITE_FOOTER_LINKS, STUDENT_LOGIN } from "../src/content/siteNav.js";
@@ -1192,6 +1193,7 @@ ${JOURNAL.map((a) => `- [${a.title}](${SITE}${journalPath(a.slug)}): ${a.descrip
 - [الصفحة الرئيسية والباقات](${SITE}/)
 - [التدريب الفردي — /private](${SITE}/private)
 - [قصص طلابنا — فيديو ملاك وآراء طلاب كتبوها بأنفسهم](${SITE}/stories)
+${ALL_STORIES.map((s) => `- [قصة ${s.name}، ${s.job || s.kindLabel}: ${s.headline}](${SITE}${storyPath(s)})`).join("\n")}
 - [اختبار تحديد المستوى المجاني](${SITE}/level-test)
 - [جدول الأفعال الشاذة (${"191"} فعلاً، مع النطق)](${SITE}/verbs)
 - [الإنجليزي للعمل — مصطلحات 11 مجالاً](${SITE}/work-english)

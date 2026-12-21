@@ -1,16 +1,15 @@
-import { useEffect } from "react";
 import { Play } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import Seo from "../../components/Seo";
-import { LightPage, Section, Button, Crumbs } from "../../inner-light";
+import { LightPage, Section, Crumbs } from "../../inner-light";
 import { TITLES, STORIES_SUB } from "../next/copy";
 import StoriesProvider, { useStories } from "../../components/stories/StoriesProvider";
-import StoryCard from "../../components/stories/StoryCard";
 import "../../components/stories/stories.css";
 import "./stories-page.css";
-import { formatDuration, durationLabel } from "../../data/stories";
-import { STORIES } from "../../data/stories";
+import { ALL_STORIES, STORIES, formatDuration, storyPath } from "../../data/stories";
 import { TESTIMONIALS } from "../preview-light/sections/testimonials";
+import { Player, StoriesCta, useFlatViewer } from "./parts";
+import StoryList from "./StoryList";
 
 const SITE = "https://fluentia.academy";
 const ORG = { "@id": `${SITE}/#organization` };
@@ -30,13 +29,11 @@ const VIDEO_LD = STORIES.filter((s) => s.video && s.uploaded).map((s) => ({
 }));
 
 /**
- * /stories — inner-light P6 (2026-12-21): the light page of the student stories.
- * The video story is a featured player card (poster, play button, duration) that opens the existing
- * full-screen viewer (StoriesProvider: ONE persistent <video playsInline preload="none" poster>, sound only
- * after a tap, a deep link /stories?s=<id> opens it muted). The quotes are a testimonial grid.
- * Content comes only from src/data/stories.js and preview-light/sections/testimonials.js; nothing is edited.
- * The homepage and /private keep using the dark StoryCard/StoriesFeature untouched: this page only adds
- * its own `sp-` pieces and flattens the viewer while it is mounted (html.sp-html).
+ * /stories — the stories library (Round 2 B, N6). Featured video on top (opens the full-screen viewer:
+ * StoriesProvider, ONE persistent <video>, a deep link /stories?s=<id> opens it muted), then — from the second
+ * story on — filterable cards linking to /stories/<slug>, then the short quotes and the CTA.
+ * Stories: content/stories/*.md through src/data/stories.js (docs/stories/HOW-TO-ADD.md). Quotes without a story
+ * behind them stay quotes (preview-light/sections/testimonials.js).
  */
 const H1_TEXT = TITLES.stories.map((l) => l.text).join(" ");
 
@@ -45,20 +42,7 @@ function Featured({ story }) {
   return (
     <div className="sp-feature">
       <div className="sp-feature-media">
-        <button type="button" className="sp-player" onClick={() => open(story.id)} aria-haspopup="dialog" aria-label={`شاهد قصة ${story.name} (${durationLabel(story.duration)})`}>
-          <img src={story.poster} alt="" width="720" height="1280" loading="eager" decoding="async" />
-          <span className="sp-player-chip"><span className="sp-live" aria-hidden="true" />قصة حقيقية</span>
-          <span className="sp-player-dur"><bdi>{formatDuration(story.duration)}</bdi></span>
-          <span className="sp-player-play" aria-hidden="true"><Play size={30} fill="currentColor" /></span>
-          <span className="sp-player-cap">
-            <span className="sp-player-title">«{story.headline}»</span>
-            <span className="sp-player-who">
-              <span className="sp-avatar" aria-hidden="true">{story.name.slice(0, 1)}</span>
-              <span className="sp-player-name">{story.name}</span>
-              <span className="sp-player-role">{story.role}</span>
-            </span>
-          </span>
-        </button>
+        <Player story={story} />
       </div>
       <figure className="sp-feature-text">
         <blockquote className="sp-feature-quote">
@@ -74,18 +58,17 @@ function Featured({ story }) {
           <span>شاهد القصة كاملة</span>
           <span className="sp-watch-num">{formatDuration(story.duration)}</span>
         </button>
+        <a className="sp-read" href={storyPath(story)}>اقرأ القصة مكتوبة</a>
       </figure>
     </div>
   );
 }
 
 export default function StoriesPage() {
-  // The viewer is portalled to <body>: flatten it (no blur/gradient/glow) only while this page is open.
-  useEffect(() => {
-    document.documentElement.classList.add("sp-html");
-    return () => document.documentElement.classList.remove("sp-html");
-  }, []);
-  const [first, ...rest] = STORIES;
+  useFlatViewer();
+  const first = STORIES[0];
+  // with one video story the featured panel IS the list; a second card for it would only repeat it
+  const showList = ALL_STORIES.length > 1 || (ALL_STORIES.length === 1 && !first);
   return (
     <StoriesProvider stories={STORIES}>
       <LightPage path="/stories" chunk="StoriesPage" className="sp">
@@ -105,13 +88,10 @@ export default function StoriesPage() {
           {first ? <Featured story={first} /> : null}
         </Section>
 
-        {rest.length ? (
-          <Section tight className="sp-more" label="القصص">
-            <ul className="sp-more-grid">
-              {rest.map((s) => (
-                <li key={s.id}><StoryCard story={s} /></li>
-              ))}
-            </ul>
+        {showList ? (
+          <Section tight className="sp-list" labelledby="st-list-h">
+            <h2 id="st-list-h" className="il-h2 sp-testi-h">قصص من طلابنا</h2>
+            <StoryList stories={ALL_STORIES} />
           </Section>
         ) : null}
 
@@ -133,16 +113,7 @@ export default function StoriesPage() {
           </Section>
         ) : null}
 
-        <Section tone="navy" className="sp-cta" label="ابدأ">
-          <div className="sp-cta-in">
-            <p className="sp-cta-title">{TITLES.final.map((l) => l.text).join(" ")}</p>
-            <div className="il-actions">
-              <Button href="/#fx-pricing" cta="stories_subscribe">اشترك الحين</Button>
-              <Button href="/level-test" variant="secondary" cta="stories_level_test">اختبار تحديد المستوى المجاني</Button>
-            </div>
-            <p className="sp-cta-sub">اشتراك شهري بدون التزام</p>
-          </div>
-        </Section>
+        <StoriesCta />
       </LightPage>
     </StoriesProvider>
   );

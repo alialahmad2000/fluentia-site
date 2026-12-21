@@ -460,6 +460,19 @@ export function workPageSeo(page) {
   });
 }
 
+/** One student story, /stories/<slug> (content/stories/<slug>.md). */
+export function storySeo(story) {
+  const who = story.job || story.kindLabel;
+  return normalizeSeo({
+    path: `/stories/${story.slug}`,
+    title: `قصة ${story.name}: ${story.headline} | أكاديمية طلاقة`,
+    brand: "short",
+    description: `قصة ${story.name}، ${who}، مع أكاديمية طلاقة: ${story.headline}.${story.excerpt ? ` ${story.excerpt}` : ""}`,
+    ogType: "article",
+    ogTitle: `قصة ${story.name}: ${story.headline}`,
+  });
+}
+
 /** Build a normalized entry for an article (data lives in content/articles.js). */
 export function articleSeo(article) {
   return normalizeSeo({

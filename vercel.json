@@ -283,6 +283,10 @@
       "destination": "/journal/adults-learn-differently.html"
     },
     {
+      "source": "/stories/:slug",
+      "destination": "/stories/:slug.html"
+    },
+    {
       "source": "/tour",
       "destination": "/tour.html"
     },
