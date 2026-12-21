@@ -1,12 +1,15 @@
 /**
- * /about — «من نحن». Inner-light P6 (2026-12-21): a light editorial page on <LightPage> (the shared
- * header and footer, homepage tokens, flat colours). Every sentence, fact, heading and link of the old
- * page is kept; the intro box and «طلاقة باختصار» became a designed facts section, the rest was re-laid out.
+ * /about — «من نحن» on <LightPage> (shared header and footer, homepage tokens, flat colours).
+ * Round 2 P5 (N13): the same sentences, facts, headings and links in a new layout. Hero = who we are + the idea
+ * behind the academy; one facts board; how classes run with the real platform screen; story and د. علي side by side;
+ * «طلاقة باختصار» beside the identity card; the price sentence set as a price board.
+ * The first paragraph is one <p> on purpose (search engines and AI answers quote it): only its type size changes inside.
  * Own styles: AboutPage.css (`ab-` classes, scoped under `.ab`).
  */
 import { Helmet } from 'react-helmet-async';
 import Seo from "../components/Seo";
-import { LightPage, Section, Button, Crumbs, Lat } from '../inner-light';
+import { LightPage, Section, Button, Crumbs, Lat, Html } from '../inner-light';
+import { ICON } from '../inner-light/shell.js';
 import { registerAttrObj } from '../register/attrs';
 import { CONTACT, telHref } from '../lib/contact';
 import { PRICES, fmt } from "../content/prices.js";
@@ -16,15 +19,36 @@ import './AboutPage.css';
 /** «د. علي» never breaks across lines. */
 const Dr = () => <span className="ab-nb">د. علي</span>;
 
+/** The board under the hero: three numbers, then the four facts that are words. */
 const FACTS = [
   { v: '2021', l: 'تأسست عام', num: true },
-  { v: 'سعوديون', l: 'كل مدربيها ومدرباتها' },
   { v: '7', u: 'طلاب', l: 'حد أقصى في المجموعة، بمستوى واحد', num: true },
   { v: '6', u: 'مستويات', l: 'منصّة تعلّم من ستة مستويات', num: true },
+  { v: 'سعوديون', l: 'كل مدربيها ومدرباتها' },
   { v: 'المدينة المنورة', l: 'مقرها' },
   { v: 'كل المملكة', l: 'أكاديمية سعودية أونلاين، نخدم الرياض وكل المملكة' },
-  { v: 'بالإنجليزي بس', l: 'جلسات الممارسة مع المرشد الأكاديمي', wide: true },
+  { v: 'بالإنجليزي بس', l: 'جلسات الممارسة مع المرشد الأكاديمي' },
 ];
+
+/** The words each «طلاقة باختصار» sentence is about, in bold. The sentences themselves live in quotableFacts.js;
+ *  a phrase that is no longer in its sentence simply stays regular. */
+const KEY = [
+  ['بحصص مباشرة أونلاين'],
+  ['يشرح بالعربي', 'بالإنجليزي فقط'],
+  ['التدريب الفردي للموظفين'],
+  ['القروب الصغير حتى 7 متعلّمين'],
+  ['فردي فقط'],
+  ['معهد الطلاقة والمعرفة', 'أونلاين بالكامل'],
+];
+const bold = (text, phrases = []) =>
+  phrases.reduce(
+    (parts, ph) =>
+      parts.flatMap((x) => {
+        const i = typeof x === 'string' ? x.indexOf(ph) : -1;
+        return i < 0 ? [x] : [x.slice(0, i), <strong key={ph}>{ph}</strong>, x.slice(i + ph.length)];
+      }),
+    [text],
+  );
 
 const ID_ROWS = [
   ['الاسم', 'أكاديمية طلاقة — Fluentia Academy'],
@@ -39,11 +63,21 @@ const ID_ROWS = [
 ];
 
 const PILLARS = [
-  ['حصص مباشرة أونلاين', 'كل الحصص مباشرة على Google Meet مع مدرب أو مدربة من السعوديين، وتقدر تدرس من أي مدينة.'],
-  ['مجموعات صغيرة بمستوى واحد', 'حد أقصى 7 طلاب في المجموعة، ومستواك يُحدَّد باختبار تحديد المستوى المجاني قبل ما تنضم.'],
-  ['حصص فردية لمن يحتاجها', 'باقة تميّز فيها 4 حصص فردية شهرياً، وبرنامجا التدريب الفردي مبنيان على مجالك وهدفك.'],
-  ['منصّة طلاقة', '6 مستويات من Pre-A1 إلى C1، و72 وحدة، وتمارين ومساعد ذكاء اصطناعي للنطق والمحادثة خارج الحصة.'],
+  ['حصص مباشرة أونلاين', 'كل الحصص مباشرة على Google Meet مع مدرب أو مدربة من السعوديين، وتقدر تدرس من أي مدينة.', ['مباشرة على Google Meet']],
+  ['مجموعات صغيرة بمستوى واحد', 'حد أقصى 7 طلاب في المجموعة، ومستواك يُحدَّد باختبار تحديد المستوى المجاني قبل ما تنضم.', ['حد أقصى 7 طلاب']],
+  ['حصص فردية لمن يحتاجها', 'باقة تميّز فيها 4 حصص فردية شهرياً، وبرنامجا التدريب الفردي مبنيان على مجالك وهدفك.', ['4 حصص فردية شهرياً']],
+  ['منصّة طلاقة', '6 مستويات من Pre-A1 إلى C1، و72 وحدة، وتمارين ومساعد ذكاء اصطناعي للنطق والمحادثة خارج الحصة.', ['6 مستويات من Pre-A1 إلى C1']],
 ];
+
+const PLANS = [
+  { id: 'asas', name: 'أساس', price: PRICES.asas },
+  { id: 'tamayuz', pre: '، و', name: 'تميّز', price: fmt(PRICES.tamayuz) },
+  { id: 'fardi', pre: '، و', name: 'التدريب الفردي', price: fmt(PRICES.fardi) },
+  { id: 'intensive', pre: '، و', name: 'التدريب الفردي المكثّف', price: fmt(PRICES.fardi_intensive), top: true },
+];
+
+/** Punctuation that belongs to the sentence but not to the board: read aloud and copied, not drawn. */
+const Sr = ({ children }) => <span className="il-sr">{children}</span>;
 
 export default function AboutPage() {
   return (
@@ -67,33 +101,54 @@ export default function AboutPage() {
         `}</script>
       </Helmet>
 
-      {/* ── hero ── */}
+      {/* ── hero: who we are, and the idea behind it ── */}
       <Section className="ab-hero" tight>
         <Crumbs items={[{ href: '/', label: 'الرئيسية' }, { label: 'من نحن' }]} />
-        <header className="ab-hero-grid">
-          <div className="ab-hero-t">
-            <p className="il-eyebrow">أكاديمية طلاقة</p>
-            <h1 className="il-h1 ab-h1">
+        <div className="ab-hero-grid">
+          <header className="ab-hero-t">
+            <h1 className="il-h1 il-h1--land ab-h1">
               من نحن — أكاديمية طلاقة (<Lat>Fluentia Academy</Lat>)
             </h1>
+            <p className="ab-intro">
+              <span className="ab-intro-1">
+                أكاديمية طلاقة (<Lat>Fluentia Academy</Lat>) أكاديمية سعودية أونلاين <strong>لتعليم الإنجليزي للموظفين والكبار</strong>،
+                تأسست عام 2021، وكل مدربيها ومدرباتها سعوديون.
+              </span>{' '}
+              <span className="ab-intro-2">
+                الحصص مباشرة على <Lat>Google Meet</Lat>،
+                في مجموعات صغيرة <strong>لا تتجاوز 7 طلاب بمستوى واحد</strong> أو بحصص فردية، ومعها منصّة تعلّم من ستة مستويات،
+                ولهذا يسمّينا بعض الطلاب «منصة طلاقة» بسبب منصّة التدريب اللي يمارسون عليها بين الحصص.
+              </span>{' '}
+              <span className="ab-intro-2">
+                مقرها المدينة المنورة، وموقعها الرسمي <Lat>fluentia.academy</Lat>. أكاديمية سعودية أونلاين، نخدم الرياض
+                وكل المملكة. <strong>المدرب يشرح لك بالعربي</strong> وقت ما تحتاج، وجلسات الممارسة مع المرشد الأكاديمي بالإنجليزي بس.
+              </span>
+            </p>
+            <div className="il-actions">
+              <Button variant="primary" href="/prices" cta="about_hero_packages">شوف الباقات</Button>
+              <Button variant="secondary" href="/level-test?src=about" cta="about_hero_level">اختبر مستواك مجاناً</Button>
+            </div>
             <p className="il-updated ab-meta">
               <span>تأسست عام <time dateTime="2021">2021</time></span>
               <span aria-hidden="true">·</span>
               <span>آخر تحديث: <time dateTime="2026-12-17">17 ديسمبر 2026</time></span>
             </p>
+          </header>
+          <div className="ab-idea il-navy">
+            <p className="ab-idea-a">فكرة الأكاديمية بسيطة:</p>
+            <p className="ab-idea-b">
+              الكبير يتعلّم الإنجليزي لما يتكلّم ويتابعه مدرّب يعرفه، لا لما يتفرّج على
+              فيديوهات مسجّلة وحده.
+            </p>
+            <p className="ab-idea-c">
+              لذلك الحصص مباشرة، والمجموعة صغيرة بمستوى واحد، والمتابعة داخل المنصّة،
+              وتشتغل من الجوال والكمبيوتر.
+            </p>
           </div>
-          <p className="il-lead ab-intro">
-            أكاديمية طلاقة (<Lat>Fluentia Academy</Lat>) أكاديمية سعودية أونلاين لتعليم الإنجليزي للموظفين والكبار،
-            تأسست عام 2021، وكل مدربيها ومدرباتها سعوديون. الحصص مباشرة على <Lat>Google Meet</Lat>،
-            في مجموعات صغيرة لا تتجاوز 7 طلاب بمستوى واحد أو بحصص فردية، ومعها منصّة تعلّم من ستة مستويات،
-            ولهذا يسمّينا بعض الطلاب «منصة طلاقة» بسبب منصّة التدريب اللي يمارسون عليها بين الحصص.
-            مقرها المدينة المنورة، وموقعها الرسمي <Lat>fluentia.academy</Lat>. أكاديمية سعودية أونلاين، نخدم الرياض
-            وكل المملكة. المدرب يشرح لك بالعربي وقت ما تحتاج، وجلسات الممارسة مع المرشد الأكاديمي بالإنجليزي بس.
-          </p>
-        </header>
+        </div>
         <dl className="ab-facts" aria-label="طلاقة بالأرقام">
           {FACTS.map((f) => (
-            <div key={f.v} className={`ab-fact${f.wide ? ' is-wide' : ''}${f.num ? ' is-num' : ''}`}>
+            <div key={f.v} className={`ab-fact${f.num ? ' is-num' : ''}`}>
               <dt>{f.l}</dt>
               <dd>{f.v}{f.u ? <small>{f.u}</small> : null}</dd>
             </div>
@@ -101,39 +156,36 @@ export default function AboutPage() {
         </dl>
       </Section>
 
-      {/* ── طلاقة باختصار + identity ── */}
-      <Section tone="sunken" className="ab-brief" labelledby="ab-brief-h">
-        <div className="ab-split">
-          <div className="ab-split-h">
-            <h2 className="il-h2" id="ab-brief-h">{QUOTABLE_TITLE}</h2>
-          </div>
-          <div className="ab-split-b">
-            <ul className="ab-list">
-              {QUOTABLE.map((t) => <li key={t}>{t}</li>)}
-            </ul>
-            <div className="ab-tablewrap">
-              <table className="ab-table">
-                <tbody>
-                  {ID_ROWS.map(([k, v]) => (
-                    <tr key={k}>
-                      <th scope="row">{k}</th>
-                      <td>{v}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+      {/* ── how classes run ── */}
+      <Section tone="sunken" labelledby="ab-how-h">
+        <div className="il-sec-head">
+          <h2 className="il-h2" id="ab-how-h">كيف تُقدَّم الحصص؟</h2>
         </div>
+        <ul className="ab-how">
+          {PILLARS.map(([t, d, b], i) => (
+            <li key={t} className={i === PILLARS.length - 1 ? 'is-platform' : undefined}>
+              <div className="ab-how-t">
+                <h3 className="il-h3">{t}</h3>
+                <p>{bold(d, b)}</p>
+              </div>
+              {i === PILLARS.length - 1 ? (
+                <div className="ab-shot">
+                  <img
+                    src="/preview/shots/speak-480.webp" width="480" height="1039" loading="lazy" decoding="async"
+                    alt="شاشة المحادثة الصوتية بالإنجليزي داخل منصّة طلاقة، فيها مواضيع على مستوى الطالب"
+                  />
+                </div>
+              ) : null}
+            </li>
+          ))}
+        </ul>
       </Section>
 
-      {/* ── story ── */}
-      <Section labelledby="ab-start-h">
-        <div className="ab-split">
-          <div className="ab-split-h">
+      {/* ── story + who teaches ── */}
+      <Section tone="surface" labelledby="ab-start-h">
+        <div className="ab-duo">
+          <div className="ab-story">
             <h2 className="il-h2" id="ab-start-h">كيف بدأت أكاديمية طلاقة؟</h2>
-          </div>
-          <div className="ab-split-b">
             <ol className="ab-timeline">
               <li>
                 <time dateTime="2021">2021</time>
@@ -144,24 +196,14 @@ export default function AboutPage() {
                 <span>حصص مباشرة في مجموعات صغيرة أو فردية، ومنصّة طلاقة اللي تشتغل من الجوال والكمبيوتر.</span>
               </li>
             </ol>
-            <p className="ab-p">
-              فكرة الأكاديمية بسيطة: الكبير يتعلّم الإنجليزي لما يتكلّم ويتابعه مدرّب يعرفه، لا لما يتفرّج على
-              فيديوهات مسجّلة وحده. لذلك الحصص مباشرة، والمجموعة صغيرة بمستوى واحد، والمتابعة داخل المنصّة،
-              وتشتغل من الجوال والكمبيوتر.
-            </p>
           </div>
-        </div>
-      </Section>
-
-      <Section tone="surface" labelledby="ali">
-        <div className="ab-split">
-          <div className="ab-split-h">
+          <div className="ab-ali">
             <h2 className="il-h2" id="ali"><Dr /> والتدريس في الأكاديمية</h2>
-          </div>
-          <div className="ab-split-b">
-            <p className="ab-p">
-              <Dr /> يدرّس في أكاديمية طلاقة بنفسه، ويكتب عن تعلّم
+            <p>
+              <strong><Dr /> يدرّس في أكاديمية طلاقة بنفسه</strong>، ويكتب عن تعلّم
               الإنجليزي للموظفين والكبار في <a className="il-link" href="/journal">مجلة طلاقة</a>.
+            </p>
+            <p>
               ويلتقي بالراغبين في التدريب الفردي في{' '}
               <a className="il-link" href="/meeting">لقاء مبدئي</a> قبل أي اشتراك.
             </p>
@@ -169,64 +211,92 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      {/* ── how classes run ── */}
-      <Section labelledby="ab-how-h">
-        <div className="il-sec-head">
-          <h2 className="il-h2" id="ab-how-h">كيف تُقدَّم الحصص؟</h2>
-        </div>
-        <ol className="ab-pillars">
-          {PILLARS.map(([t, d], i) => (
-            <li key={t} className="ab-pillar">
-              <span className="ab-pillar-n" aria-hidden="true">{i + 1}</span>
-              <h3>{t}</h3>
-              <p>{d}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      {/* ── prices + disambiguation ── */}
-      <Section tone="sunken" labelledby="ab-prices-h">
-        <div className="ab-split">
-          <div className="ab-split-h">
-            <h2 className="il-h2" id="ab-prices-h">الباقات والأسعار</h2>
+      {/* ── طلاقة باختصار + the identity card ── */}
+      <Section labelledby="ab-brief-h">
+        <div className="ab-brief">
+          <div className="ab-brief-t">
+            <h2 className="il-h2" id="ab-brief-h">{QUOTABLE_TITLE}</h2>
+            <ul className="ab-list">
+              {QUOTABLE.map((t, i) => <li key={t}>{bold(t, KEY[i])}</li>)}
+            </ul>
           </div>
-          <div className="ab-split-b">
-            <p className="ab-p">
-              الحصص المباشرة من {PRICES.asas} إلى {fmt(PRICES.fardi_intensive)} ريال شهرياً: أساس {PRICES.asas}، وتميّز {fmt(PRICES.tamayuz)}، والتدريب الفردي {fmt(PRICES.fardi)}،
-              والتدريب الفردي المكثّف {fmt(PRICES.fardi_intensive)}. الاشتراك شهري
-              ويُدفع مقدماً، ويبدأ شهر الاشتراك من تاريخ الدفع أو تاريخ البداية المتفق عليه، وتقدر تلغي التجديد
-              بأي وقت. والبداية بالاشتراك من{' '}
-              <a className="il-link" href="/prices">صفحة الباقات</a>: تختار باقتك وتدفع مباشرة،
-              والمجموعة تبدأ عند اكتمالها، بلا تاريخ بدء ثابت. والتدريب الفردي تقدر تشترك فيه مباشرة، أو تبدأ
-              بلقاء مبدئي رسومه 53 ريال تُخصم من أول شهر. التفاصيل
-              الكاملة في{' '}
-              <a className="il-link" href="/prices">أسعار أكاديمية طلاقة</a>
-              ، ومن أين تبدأ في <a className="il-link" href="/guide/how-it-works">كيف تبدأ الدراسة</a>.
-              ويمكنك البدء باختبار <a className="il-link" href="/level-test">تحديد المستوى المجاني</a>.
+          <div className="ab-id">
+            <p className="ab-id-h">
+              <img src="/brand/fluentia-mark.svg" width="30" height="38" alt="" loading="lazy" decoding="async" />
+              <span>أكاديمية طلاقة</span>
             </p>
+            <table className="ab-table">
+              <tbody>
+                {ID_ROWS.map(([k, v]) => (
+                  <tr key={k}>
+                    <th scope="row">{k}</th>
+                    <td>{v}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </Section>
 
+      {/* ── prices: the sentence itself is the board ── */}
+      <Section tone="sunken" labelledby="ab-prices-h">
+        <div className="ab-pr-head">
+          <h2 className="il-h2" id="ab-prices-h">الباقات والأسعار</h2>
+          <p className="il-lead">الحصص المباشرة <strong>من {PRICES.asas} إلى {fmt(PRICES.fardi_intensive)} ريال شهرياً</strong>:</p>
+        </div>
+        <div className="ab-board">
+          {PLANS.map((p) => (
+            <a key={p.id} href={`/prices#rp-${p.id}`} data-cta={`about_prices_${p.id}`} className={p.top ? 'is-top' : undefined}>
+              {p.pre ? <Sr>{p.pre}</Sr> : null}
+              <span className="ab-board-n">{p.name}</span>{' '}
+              <bdi className="ab-board-p">{p.price}</bdi>
+              {p.top ? <Sr>.</Sr> : null}
+              <Html as="span" className="ab-board-i" html={ICON.chev(16)} />
+            </a>
+          ))}
+        </div>
+        <ul className="ab-rules">
+          <li>
+            <strong>الاشتراك شهري ويُدفع مقدماً</strong>، ويبدأ شهر الاشتراك من تاريخ الدفع أو تاريخ البداية المتفق عليه، وتقدر تلغي التجديد
+            بأي وقت.
+          </li>
+          <li>
+            <strong>والبداية بالاشتراك</strong> من{' '}
+            <a className="il-link" href="/prices">صفحة الباقات</a>: تختار باقتك وتدفع مباشرة،
+            والمجموعة تبدأ عند اكتمالها، بلا تاريخ بدء ثابت.
+          </li>
+          <li>
+            <strong>والتدريب الفردي</strong> تقدر تشترك فيه مباشرة، أو تبدأ
+            بلقاء مبدئي رسومه 53 ريال تُخصم من أول شهر.
+          </li>
+        </ul>
+        <p className="ab-more">
+          التفاصيل الكاملة في{' '}
+          <a className="il-link" href="/prices">أسعار أكاديمية طلاقة</a>
+          ، ومن أين تبدأ في <a className="il-link" href="/guide/how-it-works">كيف تبدأ الدراسة</a>.
+          ويمكنك البدء باختبار <a className="il-link" href="/level-test">تحديد المستوى المجاني</a>.
+        </p>
+      </Section>
+
+      {/* ── the question about the similar name, then the English version ── */}
       <Section labelledby="ab-us-h">
-        <div className="ab-split">
-          <div className="ab-split-h">
-            <h2 className="il-h2" id="ab-us-h">هل لأكاديمية طلاقة علاقة بـ <Lat>fluentia.us</Lat>؟</h2>
-          </div>
-          <div className="ab-split-b">
-            <p className="ab-p">
-              لا. أكاديمية طلاقة موقعها الرسمي <Lat>fluentia.academy</Lat>، وليست تابعة لأي جهة أخرى تحمل اسماً مشابهاً،
-              ومنها <Lat>fluentia.us</Lat> و<Lat>fluentiaacademy.com</Lat> (أكاديمية في نيو دلهي بالهند). وأي معلومة عن الأكاديمية مصدرها هذا الموقع وقنوات التواصل المذكورة هنا.
+        <div className="ab-q">
+          <h2 className="il-h2" id="ab-us-h">هل لأكاديمية طلاقة علاقة بـ <Lat>fluentia.us</Lat>؟</h2>
+          <div className="ab-q-a">
+            <p>
+              <strong className="ab-no">لا.</strong>{' '}
+              <span>
+                أكاديمية طلاقة <strong>موقعها الرسمي <Lat>fluentia.academy</Lat></strong>، وليست تابعة لأي جهة أخرى تحمل اسماً مشابهاً،
+                ومنها <Lat>fluentia.us</Lat> و<Lat>fluentiaacademy.com</Lat> (أكاديمية في نيو دلهي بالهند). وأي معلومة عن الأكاديمية مصدرها هذا الموقع وقنوات التواصل المذكورة هنا.
+              </span>
+            </p>
+            <p>
               وللتحقق قبل الاشتراك اقرأ{' '}
               <a className="il-link" href="/guide/is-fluentia-legit">هل أكاديمية طلاقة موثوقة؟</a>
             </p>
           </div>
         </div>
-      </Section>
-
-      {/* ── English version ── */}
-      <Section tight className="ab-en-sec">
         <details className="il-faq-item ab-en">
           <summary><span>English version</span></summary>
           <div dir="ltr" lang="en" className="ab-en-body">

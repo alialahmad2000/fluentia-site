@@ -897,3 +897,28 @@ body:has(.theme-light) .st-sound:focus-visible { outline-color: #FAF8F4; }
 .theme-light .fx-final-test { text-wrap: balance; }
 /* R4: the four feature titles sit on one line (rows were stretched to the tallest card) */
 .theme-light .pp-feat { align-content: start; }
+
+/* ---- Round 2 P5 (N13): spacing and type only. Same sections, order, copy and images. ----
+   1 · «وش طريقة التعلّم…» touched the chapter title above it (its .95 line box ends above the descenders). */
+.theme-light .rp-head { padding-top: clamp(14px, 1.7vw, 24px); }
+/* 2 · the line under «قروب أو فردي» sat closer to its title than the same line in the other chapters */
+.theme-light.fx-home #fx-lanes .jh-lede { padding-top: clamp(6px, .9vw, 12px); }
+/* 3 · the fit section and the FAQ were the only blocks set in Alexandria / Inter Light: one text face for the page */
+.theme-light.v1-scope #whofor :is(.v1-eyebrow, .v1-card h3, .v1-card li, .v1-card li *),
+.theme-light.v1-scope #faq :is(button, .v1-acc-body, .v1-acc-body *) { font-family: "Readex Pro Variable", "Readex Pro", Tajawal, system-ui, sans-serif !important; }
+.theme-light.v1-scope #whofor .v1-eyebrow { font-size: 14px; }
+.theme-light.v1-scope #whofor .v1-intro { font-size: 17px; font-weight: 400; }
+.theme-light.v1-scope #whofor .v1-card li,
+.theme-light.v1-scope #whofor .v1-card li * { font-weight: 400 !important; }
+.theme-light.v1-scope #whofor .v1-card li { text-wrap: pretty; }
+.theme-light.v1-scope #whofor .v1-whofor-grid { margin-top: clamp(28px, 3vw, 44px) !important; }
+/* 4 · «أسئلة صريحة» stood ~130px above its first question; the other chapters stand ~55–65px above theirs */
+.theme-light.v1-scope.fx-home .fx-block--faq #faq { padding-top: 0 !important; }
+/* 5 · «وش الباقة اللي تناسبك؟»: the need and its answer share one line */
+.theme-light .rp-fit :is(th, td) { vertical-align: middle; padding-block: 6px; }
+/* 6 · the picker closed on 36px under the last question and opened on 20 */
+.theme-light .rp-picker { padding: clamp(20px, 2.2vw, 28px); }
+.theme-light .rp-q:last-of-type { margin-bottom: 0; }
+.theme-light .rp-result:not(:empty) { margin-top: 18px; }
+/* 7 · the smallest reading line on the page: the note under the hero logos */
+.theme-light .dh--r2 .dh-logo-note { font-size: 13.5px; }
