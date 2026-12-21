@@ -56,3 +56,6 @@
 .pt .pt-stepk { display: block; font-size: 12px; font-weight: 600; color: var(--il-gold-ink); }
 .pt .sx-step .sx-num { grid-row: span 3; }
 .pt .pt-stepk { grid-column: 2; }
+.pt .sx-step > .pt-steph { margin: 0; font-weight: 700; font-size: 17.5px; line-height: 1.6; grid-column: 2; }
+.pt legend h3 { margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit; font-family: inherit; }
+.pt .pt-hero-h1-2 { display: block; }

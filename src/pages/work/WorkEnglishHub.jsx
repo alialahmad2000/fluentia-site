@@ -153,6 +153,7 @@ export default function WorkEnglishHub() {
         </section>
 
         <p className="we-foot">أكاديمية طلاقة · آخر تحديث {HUB_UPDATED}</p>
+        <nav className="il-backrow" aria-label="العودة"><a href="/">طلاقة</a><a href={WORK_HUB_PATH} aria-current="page">الإنجليزي للعمل ←</a></nav>
       </Section>
     </LightPage>
   );

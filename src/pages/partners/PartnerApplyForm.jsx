@@ -100,7 +100,7 @@ export default function PartnerApplyForm() {
       <input type="text" name="honeypot" value={form.honeypot} onChange={set('honeypot')} tabIndex={-1} autoComplete="off" aria-hidden="true" className="sx-hp" />
 
       <fieldset className="pt-fs">
-        <legend>معلوماتك الشخصية</legend>
+        <legend><h3>معلوماتك الشخصية</h3></legend>
         <p>كيف نتواصل معك</p>
         <Field id="pa-name" label="الاسم الكامل" required error={errors.full_name}><input {...inp('full_name', 'pa-name', { placeholder: 'محمد عبدالله الأحمد', autoComplete: 'name' })} /></Field>
         <Field id="pa-phone" label="رقم الجوال" required error={errors.phone} hint="يبدأ بـ 05"><input {...inp('phone', 'pa-phone', { placeholder: '05xxxxxxxx', type: 'tel', inputMode: 'numeric', autoComplete: 'tel', dir: 'ltr' })} /></Field>
@@ -109,13 +109,13 @@ export default function PartnerApplyForm() {
       </fieldset>
 
       <fieldset className="pt-fs">
-        <legend>بياناتك التسويقية</legend>
+        <legend><h3>بياناتك التسويقية</h3></legend>
         <p>معلومات عن جمهورك</p>
         <Field id="pa-aud" label="تقريباً كم متابع لديك إجمالاً؟" error={errors.audience_size} hint="اختياري — رقم فقط"><input {...inp('audience_size', 'pa-aud', { placeholder: '5000', type: 'number', inputMode: 'numeric', dir: 'ltr' })} /></Field>
       </fieldset>
 
       <fieldset className="pt-fs">
-        <legend>حساباتك على السوشال</legend>
+        <legend><h3>حساباتك على السوشال</h3></legend>
         <p>اختياري — ساعدنا نفهم قنواتك</p>
         <Field id="pa-tw" label="تويتر / X"><input {...inp('twitter', 'pa-tw', { placeholder: '@handle', dir: 'ltr' })} /></Field>
         <Field id="pa-ig" label="انستغرام"><input {...inp('instagram', 'pa-ig', { placeholder: '@handle', dir: 'ltr' })} /></Field>
@@ -124,7 +124,7 @@ export default function PartnerApplyForm() {
       </fieldset>
 
       <fieldset className="pt-fs">
-        <legend>طلبك للانضمام</legend>
+        <legend><h3>طلبك للانضمام</h3></legend>
         <p>آخر خطوتين وانتهينا</p>
         <Field id="pa-why" label="لماذا تريد الانضمام لبرنامج الشركاء؟" required error={errors.why_join}>
           <textarea {...inp('why_join', 'pa-why', { rows: 5, placeholder: 'احكي لنا عن جمهورك وكيف تخطط لتسويق طلاقة' })} className="sx-input sx-textarea" />

@@ -45,7 +45,7 @@ export default function PartnersLanding() {
 
       <Section tight className="sx-hero pt-hero" labelledby="pt-h1">
         <p><span className="pt-badge">برنامج الشركاء مفتوح الآن</span></p>
-        <h1 className="il-h1" id="pt-h1">كن شريكاً في <span className="pt-hero-h1-2">أكاديمية طلاقة</span></h1>
+        <h1 className="il-h1" id="pt-h1">كن شريكاً في<span className="pt-hero-h1-2">أكاديمية طلاقة</span></h1>
         <p className="il-lead pt-lead">اربح <strong>100 ريال</strong> عن كل طالب ينضم عبر رابطك الخاص. دفع شهري. شفافية كاملة.</p>
         <p className="sx-actions">
           <Button href="#apply">قدّم الآن</Button>
@@ -62,7 +62,7 @@ export default function PartnersLanding() {
             <li key={s.num} className="sx-step">
               <span className="sx-num" aria-hidden="true">{s.num}</span>
               <small className="pt-stepk">الخطوة {s.num}</small>
-              <strong>{s.title}</strong>
+              <h3 className="pt-steph">{s.title}</h3>
               <span>{s.desc}</span>
             </li>
           ))}
@@ -89,7 +89,9 @@ export default function PartnersLanding() {
 
       <Section tight id="faq" labelledby="pt-faq-h" className="sx-sec">
         <p className="il-eyebrow">أسئلة شائعة</p>
+        <p className="il-eyebrow">أسئلة شائعة</p>
         <h2 className="sx-h2" id="pt-faq-h">الأسئلة الشائعة</h2>
+        <p className="il-lead" style={{ marginBottom: 16 }}>إجابات على أكثر الأسئلة تكراراً</p>
         <div className="sx-faq">
           <Faq items={faqData.map((f) => ({ q: f.q, a: f.a }))} />
         </div>
