@@ -545,13 +545,8 @@ export const REGISTRATION = {
     shortLabel: "الفترة القادمة",
   },
 
-  tiers: {
-    asas:    { available: 10, total: 10, label: "أساس" },
-    talaqa:  { available: 10, total: 10, label: "طلاقة" },
-    tamayuz: { available: 6,  total: 6,  label: "تميّز" },
-    fardi:   { available: 3,  total: 3,  label: "التدريب الفردي" },
-    fardi_intensive: { available: 3, total: 3, label: "التدريب الفردي المكثّف" },
-  },
+  // No seat numbers here (Round 2, SEATS): the only real number is the live one (src/inner-light/seats.js).
+  tiers: {},
 
   history: [],
 
@@ -561,11 +556,6 @@ export const REGISTRATION = {
 export function getRegistrationStatus() {
   // Rolling enrollment — registration is always open (no fixed cohort window).
   return "open";
-}
-
-export function getTotalAvailable() {
-  const t = REGISTRATION.tiers;
-  return t.asas.available + t.talaqa.available + t.tamayuz.available + t.fardi.available + t.fardi_intensive.available;
 }
 
 export const TRUSTED_BY = {
