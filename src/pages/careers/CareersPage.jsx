@@ -22,7 +22,9 @@ import {
 } from "./careersApi";
 import { previewOutcome, previewSample, previewTag } from "./careersPreview";
 import PledgeCard from "./PledgeCard";
-import LegalFooter from "../../components/LegalFooter";
+// inner-light P9: on the light system (site header + footer, light tokens). Words, links, events, the bot, the
+// recording and every call are unchanged; the old LegalFooter's links are in the site footer.
+import { LightPage } from "../../inner-light";
 
 const ROLES = {
   sales: {
@@ -1219,16 +1221,13 @@ export default function CareersPage({ lang = "ar" }) {
 
   return (
     <LangCtx.Provider value={en ? "en" : "ar"}>
+    <LightPage path={en ? "/en/careers" : "/careers"} lang={en ? "en" : "ar"} chunk="CareersPage">
     <div className="cr-root" dir={en ? "ltr" : "rtl"} lang={en ? "en" : "ar"} style={{ "--rise": RISE_OF[stage] ?? 0 }}>
       <style>{css}</style>
       <Seo path={en ? "/en/careers" : "/careers"} />
       {en ? <Helmet htmlAttributes={{ lang: "en", dir: "ltr" }} /> : null}
-      <div className="cr-sky" aria-hidden="true" />
 
       <header className={`cr-top${inFlow ? "" : " wide"}`}>
-        <a href="/" className="cr-brand" aria-label={en ? "Fluentia Academy" : "أكاديمية طلاقة"}>
-          <BrandMark size={26} /><span>{en ? "Fluentia" : "طلاقة"}</span>
-        </a>
         <div className="cr-top-end">
           {inFlow && r ? <span className="cr-top-role">{r.title}</span> : null}
           {!inFlow ? (
@@ -1253,7 +1252,7 @@ export default function CareersPage({ lang = "ar" }) {
       {inFlow ? <Steps stage={stage} keyVoice={role === "sales"} /> : null}
 
       {!inFlow && en && (
-        <main className="cr-land">
+        <div className="cr-land">
           <section className="cr-hero">
             <p className="cr-eyebrow">Careers at Fluentia Academy</p>
             <h1>Join the <span className="cr-grad">Fluentia</span> team</h1>
@@ -1300,11 +1299,11 @@ export default function CareersPage({ lang = "ar" }) {
             </ol>
             <p className="cr-how-total">It all takes about 10 minutes, and your details stay confidential.</p>
           </section>
-        </main>
+        </div>
       )}
 
       {!inFlow && !en && (
-        <main className="cr-land">
+        <div className="cr-land">
           <section className="cr-hero">
             <p className="cr-eyebrow">وظائف في أكاديمية طلاقة</p>
             <h1>انضم لفريق <span className="cr-grad">طلاقة</span></h1>
@@ -1351,11 +1350,11 @@ export default function CareersPage({ lang = "ar" }) {
             </ol>
             <p className="cr-how-total">كل الخطوات تاخذ حوالي 10 دقائق، وبياناتك تبقى سرّية.</p>
           </section>
-        </main>
+        </div>
       )}
 
       {inFlow && (
-        <main className={`cr-flow cr-flow-${stage}`}>
+        <div className={`cr-flow cr-flow-${stage}`}>
           {(stage === "chat" || stage === "pay") && (
             <>
               {needsCv && stage === "chat" ? <CvCard app={app} gender={gender} required={cvRequired} onDone={() => setNeedsCv(false)} /> : null}
@@ -1432,10 +1431,10 @@ export default function CareersPage({ lang = "ar" }) {
             ) : null}
             </div>
           )}
-        </main>
+        </div>
       )}
-      <footer style={{ position: 'relative', zIndex: 1, padding: '28px 20px 36px', marginTop: 32, borderTop: '1px solid var(--line)', color: 'var(--ink-3)' }}><LegalFooter en={en} /></footer>
     </div>
+    </LightPage>
     </LangCtx.Provider>
   );
 }

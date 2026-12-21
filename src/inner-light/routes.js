@@ -11,7 +11,7 @@ export const LIGHT_ROUTES = [
   "/work-english", "/articles", "/journal", "/verbs", "/meeting", "/executive", "/waves",
   "/partners", "/partners/terms", "/partners/submitted",
   // P9 (Sweep B)
-  "/terms", "/subscription-policy", "/complaints",
+  "/terms", "/subscription-policy", "/complaints", "/careers", "/en/careers",
 ];
 
 /** Whole families (every dynamic slug under the prefix): /articles/<slug>, /journal/<slug>, /work-english/<slug>. */
@@ -25,7 +25,12 @@ export const LIGHT_THEME_COLOR = "#FAF8F4";
  * prerender-meta.mjs) instead of /app-shell, so the browser never flashes the dark shell first. Entries are the
  * exact strings used in CLIENT_ONLY_ROUTES / CLIENT_ONLY_PARAM_ROUTES. 404.html is always the light shell.
  */
-export const LIGHT_SHELL_ROUTES = [];
+export const LIGHT_SHELL_ROUTES = [
+  // careers family + the meeting/booking notes (careers.css inside <LightPage>)
+  "/careers/pledge/*", "/en/careers/pledge/*", "/careers/invite/*", "/en/careers/invite/*", "/m/*",
+  "/book", "/booking", "/meetings", "/interview", "/schedule", "/appointment",
+  "/book/*", "/booking/*", "/meeting/*", "/interview/*", "/schedule/*",
+];
 export const isLightShell = (rule) => LIGHT_SHELL_ROUTES.includes(rule);
 export const isLightRoute = (path) => {
   const p = String(path || "").replace(/(.)\/+$/, "$1");

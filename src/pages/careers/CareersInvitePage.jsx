@@ -8,7 +8,8 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import BrandMark from "../../components/BrandMark";
+// inner-light P9: on the light system (site header + footer, light tokens). Words, links, calls and states unchanged.
+import { LightPage } from "../../inner-light";
 import css from "./careers.css?inline";
 import { call, setApiLang } from "./careersApi";
 
@@ -83,18 +84,14 @@ export default function CareersInvitePage({ lang = "ar" }) {
     : `السلام عليكم، معك ${inv?.first_name || ""} — بخصوص دعوة المقابلة مع أكاديمية طلاقة.`)}`;
 
   return (
+    <LightPage path={en ? "/en/careers" : "/careers"} lang={en ? "en" : "ar"} chunk="CareersInvitePage">
     <div className="cr-root pl-page" dir={en ? "ltr" : "rtl"} lang={en ? "en" : "ar"} style={{ "--rise": 0.6 }}>
       <style>{css}</style>
       <Helmet htmlAttributes={{ lang: en ? "en" : "ar", dir: en ? "ltr" : "rtl" }}>
         <title>{en ? "Interview invitation — Fluentia Academy" : "دعوة لمقابلة — أكاديمية طلاقة"}</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
-      <header className="cr-top">
-        <a href={en ? "/en/careers" : "/careers"} className="cr-brand" aria-label={en ? "Fluentia Academy" : "أكاديمية طلاقة"}>
-          <BrandMark size={26} /><span>{en ? "Fluentia" : "طلاقة"}</span>
-        </a>
-      </header>
-      <main className="cr-flow pl-wrap">
+      <div className="cr-flow pl-wrap">
         {state === "loading" ? (
           <div className="cr-card cr-wait" role="status" aria-live="polite"><div className="cr-spinner" aria-hidden="true" /><h2>{en ? "Opening your invitation…" : "نفتح الدعوة…"}</h2></div>
         ) : state !== "ready" ? (
@@ -157,7 +154,8 @@ export default function CareersInvitePage({ lang = "ar" }) {
             {inv.expires_at ? <p className="cr-hint">{en ? `This invitation is personal and works once. Valid until ${inv.expires_when || ""} (Riyadh time).` : "الدعوة خاصة فيك، وتُستخدم مرة واحدة."}</p> : null}
           </div>
         )}
-      </main>
+      </div>
     </div>
+    </LightPage>
   );
 }

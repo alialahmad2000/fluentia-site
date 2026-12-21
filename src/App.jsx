@@ -1340,36 +1340,36 @@ function AppRoutes(){
       <Route path="/join/meeting/:token" element={<Suspense fallback={APPLY_FALLBACK}><MeetingPayRoute /></Suspense>} />
       <Route path="/join-v1" element={<Suspense fallback={NEXT_FALLBACK}><NextLanding campaign seoPath="/join-v1" /></Suspense>} />
       <Route path="/join-classic" element={<Suspense fallback={JOIN_CLASSIC_FALLBACK}><JoinPage /></Suspense>} />
-      <Route path="/careers" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#060914'}} />}><CareersPage /></Suspense>} />
-      <Route path="/en/careers" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#060914'}} />}><CareersPage lang="en" /></Suspense>} />
+      <Route path="/careers" element={<Suspense fallback={LightFallback}><CareersPage /></Suspense>} />
+      <Route path="/en/careers" element={<Suspense fallback={LightFallback}><CareersPage lang="en" /></Suspense>} />
       {/* «تعهّد الالتزام بالفترة التجريبية» behind a link (2026-11-22): sign it, or the applicant's read-only copy. noindex. */}
-      <Route path="/careers/pledge/:token" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><CareersPledgePage /></Suspense>} />
-      <Route path="/en/careers/pledge/:token" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><CareersPledgePage lang="en" /></Suspense>} />
+      <Route path="/careers/pledge/:token" element={<Suspense fallback={LightFallback}><CareersPledgePage /></Suspense>} />
+      <Route path="/en/careers/pledge/:token" element={<Suspense fallback={LightFallback}><CareersPledgePage lang="en" /></Suspense>} />
       {/* Ali's interview invitation (2026-11-25): applicants never book themselves — they confirm the ONE time Ali set. noindex. */}
-      <Route path="/careers/invite/:token" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><CareersInvitePage /></Suspense>} />
-      <Route path="/en/careers/invite/:token" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><CareersInvitePage lang="en" /></Suspense>} />
+      <Route path="/careers/invite/:token" element={<Suspense fallback={LightFallback}><CareersInvitePage /></Suspense>} />
+      <Route path="/en/careers/invite/:token" element={<Suspense fallback={LightFallback}><CareersInvitePage lang="en" /></Suspense>} />
       {/* 2026-11-25 «لا حجز ذاتي»: confirm the ONE time Ali proposed (single-use token). noindex. */}
       {/* 2026-12-10 direct «احجز مقعدك»: one-screen card checkout + the post-payment registration. noindex, client-only. */}
       <Route path="/checkout/welcome" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#060914'}} />}><WelcomePage /></Suspense>} />
       <Route path="/checkout/:pkg" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#060914'}} />}><CheckoutPage /></Suspense>} />
-      <Route path="/m/:token" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><MeetingConfirmPage /></Suspense>} />
+      <Route path="/m/:token" element={<Suspense fallback={LightFallback}><MeetingConfirmPage /></Suspense>} />
       {/* Old booking-style URLs never show slots or a 404 — just the neutral note. */}
-      <Route path="/book" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />
-      <Route path="/book/:rest" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />
-      <Route path="/booking" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />
-      <Route path="/booking/:rest" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />
+      <Route path="/book" element={<Suspense fallback={LightFallback}><RequestReceivedPage /></Suspense>} />
+      <Route path="/book/:rest" element={<Suspense fallback={LightFallback}><RequestReceivedPage /></Suspense>} />
+      <Route path="/booking" element={<Suspense fallback={LightFallback}><RequestReceivedPage /></Suspense>} />
+      <Route path="/booking/:rest" element={<Suspense fallback={LightFallback}><RequestReceivedPage /></Suspense>} />
       {/* 2026-12-06: /meeting explains the private lane's initial meeting (prerendered, indexable). /meeting/* and /meetings keep the note. */}
       {/* 2026-12-09 (Sprint 100K P5): December waves with live seats, and the executive/Teams program + contact form. Prerendered, indexable. */}
       <Route path="/waves" element={<Suspense fallback={LightFallback}><WavesPage /></Suspense>} />
       <Route path="/executive" element={<Suspense fallback={LightFallback}><ExecutivePage /></Suspense>} />
       <Route path="/meeting" element={<Suspense fallback={LightFallback}><MeetingExplainer /></Suspense>} />
-      <Route path="/meeting/:rest" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />
-      <Route path="/meetings" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />
-      <Route path="/interview" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />
-      <Route path="/interview/:rest" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />
-      <Route path="/schedule" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />
-      <Route path="/schedule/:rest" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />
-      <Route path="/appointment" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#fbf6ee'}} />}><RequestReceivedPage /></Suspense>} />
+      <Route path="/meeting/:rest" element={<Suspense fallback={LightFallback}><RequestReceivedPage /></Suspense>} />
+      <Route path="/meetings" element={<Suspense fallback={LightFallback}><RequestReceivedPage /></Suspense>} />
+      <Route path="/interview" element={<Suspense fallback={LightFallback}><RequestReceivedPage /></Suspense>} />
+      <Route path="/interview/:rest" element={<Suspense fallback={LightFallback}><RequestReceivedPage /></Suspense>} />
+      <Route path="/schedule" element={<Suspense fallback={LightFallback}><RequestReceivedPage /></Suspense>} />
+      <Route path="/schedule/:rest" element={<Suspense fallback={LightFallback}><RequestReceivedPage /></Suspense>} />
+      <Route path="/appointment" element={<Suspense fallback={LightFallback}><RequestReceivedPage /></Suspense>} />
       {/* v1.4 P8 — a personal invite link (fluentia.academy/i/<code>). With the iPhone app installed iOS opens
           the app (public/.well-known/apple-app-site-association); everyone else lands here. noindex. */}
       <Route path="/i/:code" element={<Suspense fallback={<div style={{minHeight:'100dvh',background:'#0b1024'}} />}><InvitePage /></Suspense>} />

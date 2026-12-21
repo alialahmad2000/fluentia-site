@@ -8,7 +8,8 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import BrandMark from "../../components/BrandMark";
+// inner-light P9: on the light system (site header + footer, light tokens). Words, links, calls and states unchanged.
+import { LightPage } from "../../inner-light";
 import css from "../careers/careers.css?inline";
 import { SUPABASE_URL, SUPABASE_ANON } from "../../utils/tracking";
 import { trackOpenAIAppointment } from "../../lib/openaiPixel";
@@ -80,16 +81,14 @@ export default function MeetingConfirmPage() {
   const wa = `https://wa.me/${ACADEMY_WA}?text=${encodeURIComponent(`السلام عليكم${v?.first_name ? `، معك ${v.first_name}` : ""} — بخصوص الموعد اللي وصلني من أكاديمية طلاقة.`)}`;
 
   return (
+    <LightPage path="/m" chunk="MeetingConfirmPage">
     <div className="cr-root pl-page" dir="rtl" lang="ar" style={{ "--rise": 0.6 }}>
       <style>{css}</style>
       <Helmet htmlAttributes={{ lang: "ar", dir: "rtl" }}>
         <title>تأكيد الموعد — أكاديمية طلاقة</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
-      <header className="cr-top">
-        <a href="/" className="cr-brand" aria-label="أكاديمية طلاقة"><BrandMark size={26} /><span>طلاقة</span></a>
-      </header>
-      <main className="cr-flow pl-wrap">
+      <div className="cr-flow pl-wrap">
         {state === "loading" ? (
           <div className="cr-card cr-wait" role="status" aria-live="polite"><div className="cr-spinner" aria-hidden="true" /><h2>لحظات…</h2></div>
         ) : state === "failed" ? (
@@ -139,7 +138,8 @@ export default function MeetingConfirmPage() {
             <p className="cr-hint">الرابط خاص فيك، ويُستخدم مرة واحدة. رابط اللقاء يظهر بعد التأكيد.</p>
           </div>
         )}
-      </main>
+      </div>
     </div>
+    </LightPage>
   );
 }

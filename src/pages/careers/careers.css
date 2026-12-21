@@ -49,7 +49,7 @@
 }
 .cr-root *,.cr-root *::before,.cr-root *::after{box-sizing:border-box}
 .cr-root h1,.cr-root h2,.cr-root h3,.cr-root p,.cr-root ul,.cr-root ol{margin:0}
-.cr-root main{position:relative;z-index:1;max-width:760px;margin-inline:auto}
+.cr-root main,.cr-root .cr-land,.cr-root .cr-flow{position:relative;z-index:1;max-width:760px;margin-inline:auto}
 .cr-root :focus-visible{outline:2px solid var(--sky);outline-offset:3px}
 
 /* ─── the sky: stars up top, a dawn at the bottom that rises with --rise ─── */
@@ -299,10 +299,10 @@
 
 /* desktop: copy on the right, the four steps as a card on the left, same row */
 @media(min-width:1024px){
-  .cr-root main.cr-land{max-width:1080px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:64px;align-items:end}
-  .cr-root main.cr-land>*{grid-column:1/-1}
-  .cr-root main.cr-land>.cr-hero{grid-column:1;grid-row:1}
-  .cr-root main.cr-land>.cr-how{grid-column:2;grid-row:1;margin:0;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px 26px 20px}
+  .cr-root .cr-land{max-width:1080px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:64px;align-items:end}
+  .cr-root .cr-land>*{grid-column:1/-1}
+  .cr-root .cr-land>.cr-hero{grid-column:1;grid-row:1}
+  .cr-root .cr-land>.cr-how{grid-column:2;grid-row:1;margin:0;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px 26px 20px}
   .cr-root .cr-land .cr-how ol{grid-template-columns:1fr;gap:0}
   .cr-root .cr-land .cr-how li{grid-template-columns:40px 1fr;border-block-start:0;border-block-end:1px solid var(--line);padding-block:13px}
   .cr-root .cr-land .cr-how li:last-child{border-block-end:0}
@@ -417,3 +417,25 @@
   .pl-card{border:1px solid #000;border-block-start:6px solid #000;box-shadow:none}
   @page{size:A4;margin:16mm}
 }
+
+/* ─── inner-light P9 (2026-12-21): the careers family sits inside <LightPage> now (site header + footer) and uses the
+   light system's tokens. Flat: no sky, no glow, no gradient text, no shadows. Same layout, words and states. ─── */
+.cr-root{
+  --bg:#FAF8F4;--panel:#FFFFFF;--field:#FFFFFF;--me:#FBF1DC;
+  --ink:#0F1B2D;--ink-2:#4A5568;--ink-3:#5F6B7E;
+  --sky:#0F1B2D;
+  --dawn-400:#F2B544;--dawn-300:#E9A933;--dawn-500:#F2B544;--ember:#B91C1C;--accent-text:#9A5B0B;
+  --line:#E6E1D8;--line-2:#D4CEC2;
+  --shadow:none;
+  --ok:#15803D;--err:#B91C1C;
+  min-height:0;padding-block-end:clamp(32px,6vw,72px);
+}
+.cr-sky,.cr-horizon{display:none}
+.cr-grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--accent-text);-webkit-text-fill-color:currentColor}
+.cr-root .dsun-bloom{display:none}
+.cr-root .dsun-mark{filter:none}
+.cr-msg.bot .cr-bubble,.cr-opt{box-shadow:none}
+@media(hover:hover){.cr-btn-primary:not(:disabled):hover{background:var(--dawn-300);box-shadow:none}}
+.cr-composer{background:var(--bg)}
+.cr-hero{padding-block-start:clamp(8px,3vw,40px)}
+.cr-root .cr-top{justify-content:flex-end;min-height:56px}
