@@ -66,7 +66,7 @@ Can-do lines are in the spec, verbatim. Format «المتوسط · B1»; test re
 | P1 | **N7 data layer** (LMS): backup, `curriculum_levels`, SQL functions, shared modules, certificates, emails, edge functions | DONE (22 Dec 2026) |
 | P2 | **N7 LMS screens**: every role, old + new admin, join app | DONE |
 | P3 | **N7 site**: levels module, level test, share card, schema, guides, `llms.txt` | DONE |
-| P4 | **N10 foundation + `/try`**, every step and field | TODO |
+| P4 | **N10 foundation + `/try`**, every step and field | DONE (22 Dec 2026) |
 | P5 | **N10**: login family, `/test`, `/verify`, `/testimonials`, `/unsubscribe`, `/preview/verbs-*` | TODO |
 | P6 | **N10**: `/join/*`, `/enroll/*`, join.fluentia.academy, shared reports, `/parent`, partner public pages | TODO |
 | P7 | **QA on production + `D-REPORT.md`** | TODO |
@@ -225,3 +225,33 @@ Can-do lines are in the spec, verbatim. Format «المتوسط · B1»; test re
 **Not verified**
 - The v1 result (`/level-test-v1`, noindex) was parse-checked only, not walked. No eslint config in this repo.
 
+### P4 · N10 foundation + `/try` · DONE 22 Dec 2026 (LMS `67064d84`, live)
+
+**Done**
+- New light guest kit in the LMS (guide below). `/try` redesigned on it, step by step: intro, field, goal, name/form of address, preparing, lesson (passage, terms, questions), writing, result + feedback, «what next» + phone, success, and the start / grade / send errors.
+- Logic, payloads, storage key, `?vid=` / `?job=` / utm, funnel events, pixel, title, description, canonical, OG: unchanged. Field glyph icons removed. The h1 is «درسك الأول من مجالك أنت.» (as the code had it), one colour.
+- Display: the lesson level prints «المتوسط · B1» via `levelLabel()`. Fix: a failed start returned the visitor to step 3 while the error was only drawn on step 1; step 3 now shows it.
+- Files: `src/features/guest/*` (new), `src/pages/public/trial/{TrialLesson.jsx,trial.css}`, `src/App.jsx`, `src/design-system/components/AuroraBackground.jsx`, `index.html`, LMS changelog.
+
+**Verified**
+- eslint, check-imports, the pre-push gate. Vite dev + Cloudflare preview with the edge function mocked: every step and error state at 390 and 1440 (WebKit for phone on dev; preview in Chromium), three rounds of screenshots, no overflow, no page errors.
+- No leak: `/login` keeps the app theme (dark ground, AuroraBackground, its theme-color) before and after a client-side visit to `/try`; `/try` paints cream before the JS loads.
+- Production (content of the served `TrialLesson` chunk) + real runs: تمريض (via `?job=nurse`, 390 WebKit), محاسبة (390 WebKit, with a written line), هندسة (1440): `start` and `grade` real, all 200. **The last request (`lead`) was intercepted** and its payload checked (`{action, session_id, name, phone}`): a real lead writes `leads`, and a trigger opens a `crm_leads` row that feeds the sales queue and agents. So lead creation and the OpenAI pixel were not exercised.
+- Clean-up: 3 `trial_sessions` + 12 `trial_funnel_events` rows of visitors `v-claudetest122200{1,2,3}`. These tables have no `deleted_at`, so they are marked `utm_source='qa_test_removed'`, `utm_campaign='claude_p4'` (3/3 and 12/12 confirmed), not deleted. No `leads` or `crm_leads` row exists.
+- Shots: `~/worktrees/_r2-d-shots/p4/` (`r1`, `r2` dev; `pv` preview; `live-*` production).
+
+**Not verified**
+- A real iPhone and the TikTok in-app browser (keyboard over the sticky button, safe areas). A typed (custom) field and a never-seen field (the slow path and its 12s note) were not run for real.
+
+**Ideas / found, not changed**
+- `data?.error === 'rate_limited'` can never match (`supabase.functions.invoke` gives `data: null` on a 429), so a rate-limited visitor sees the generic start error.
+- Score reads «من خمسة» only when `total` is 5; a skipped writing line gives «3 من 4» (old behaviour).
+- Intro could list the fields so one tap starts the lesson. The gate copy says «مدرّب» for the AI voice practice; worth a copy pass against the «مرشدين أكاديميين» rule.
+
+**Kit guide (P5, P6)** · LMS `src/features/guest/`
+- `GuestShell.jsx` (default export `GuestPage`): `<GuestPage links footer="full|line|none" motif>`; renders header, `<main>`, footer, loads Kufam + Readex Pro and `guest.css`, sets the cream page + theme-color while mounted. `links={false}` mid-flow (brand is then not a link).
+- Page body: `<section className="gx-col">` (640px) or `gx-col gx-col--read` (720px). Wide pages use `gx-wrap`.
+- `parts.jsx`: `Button` (`variant="primary|secondary|quiet"`, `block`, `busy`, `href`, `type="submit"`), `Field` (`label`, `hideLabel`, `hint`; put `<input className="gx-input">` inside), `Choice` (`selected`, `mark`, `ltr`), `Progress` (`step`, `total`), `Notice` (`kind="info|tip|bad|ok"`), `ActionBar` (`note`; sticky on phones with safe area, inline on wide), `Icon` (`tick cross dash plus minus back`), `cx`.
+- Classes: `gx-h1 gx-h2 gx-h3 gx-lead gx-sub gx-fine gx-kicker`, `gx-card` (`--navy`), `gx-rows` (ruled list), `gx-choices` (`--grid`), `gx-en` (isolated LTR run), `gx-sr`. Tokens `--gx-*` on `.gx` (copied from the site's `il.css`).
+- **A page opts in:** wrap it in `GuestPage`; add its path to `GUEST_LIGHT` in `guestPaths.js` **and** to the same regex in `index.html` (pre-paint; also hides AuroraBackground); give its route `<Suspense fallback={<GuestFallback />}>` in `App.jsx`. Page-only CSS goes in its own file, every rule under `.gx`. `AuthMark` (the mark that lights leaf by leaf) is reusable: see `try-mark` in `trial.css`.
+- Login family: `src/features/auth/` already has its own light design (21 Dec); P5 decides whether to leave it or align header/buttons.
