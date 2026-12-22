@@ -124,6 +124,20 @@ export const CURRICULUM = {
   ],
 };
 
+/** «في هذه الصفحة»: the old chapter labels (فريقك، أسبوعك، المنهج، قارن، أسئلة) live on here. */
+export const JUMP = {
+  label: "في هذه الصفحة",
+  items: [
+    { href: "#whofor", text: "لمين" },
+    { href: "#team", text: "فريقك" },
+    { href: "#week", text: "أسبوعك" },
+    { href: "#curriculum", text: "المنهج" },
+    { href: "#compare", text: "قارن" },
+    { href: "#after", text: "بعد الاشتراك" },
+    { href: "#faq", text: "أسئلة" },
+  ],
+};
+
 export const WEEK = {
   label: "أسبوعك",
   h2: "شكل أسبوعك",
@@ -139,6 +153,11 @@ export const WEEK = {
     class: { title: "حصة فردية", who: "معلمك" },
     practice: { title: "جلسة ممارسة", who: "مرشدك" },
   },
+  // FACTS: التدريب الفردي = 2 classes + 1 practice session a week (days illustrative, like the intensive's).
+  fardiDays: ["class", null, "practice", null, "class"],
+  lead: "التدريب الفردي فيه 3 لقاءات كل أسبوع، والمكثّف 5.",
+  perWeek: { int: "5 لقاءات", vip: "3 لقاءات" },
+  free: "بدون لقاء",
   line: "5 لقاءات كل أسبوع — تتكلم إنجليزي تقريباً كل يوم.",
   note: "الأيام توضيحية، والمواعيد نتفق عليها معك.",
   stats: [
@@ -154,6 +173,20 @@ export const WEEK = {
  * the academic mentor (lighter mentor involvement than the intensive) — Ali, 2026-11-17.
  * Dropped (not stated for the 2,000 plan anywhere): «المنصّة التعليمية كاملة» as a row.
  */
+/** The goals the academy asks about (same list as FORM.goals). */
+export const GOALS_LINE = "وهدفك يحدد وش نركّز عليه:";
+
+/** After checkout. Facts: the start-card paragraph, FAQ 7, packagesSection (renew line, «ننسّق مواعيدك»), FACTS §000 (payment methods). */
+export const AFTER = {
+  h2: "وش يصير بعد ما تشترك؟",
+  steps: [
+    { title: "تشترك مباشرة", body: "تختار باقتك وتدفع بمدى أو Apple\u00a0Pay أو البطاقة عبر صفحة آمنة من مُيسّر، والتحويل البنكي خيار ثاني." },
+    { title: "تكمّل بياناتك وهدفك", body: "تعرّفنا على مجالك وش تحتاج الإنجليزي فيه." },
+    { title: "نرتّب معك أول حصة", body: "ننسّق مواعيدك حسب وقتك وجدول دوامك." },
+    { title: "تبدأ برنامجك", body: "حصصك مع معلمك، وجلسات الممارسة مع مرشدك اللي يعدّل الخطة على نقاط ضعفك." },
+  ],
+};
+
 export const COMPARE = {
   label: "قارن",
   h2: "قارن الباقتين",

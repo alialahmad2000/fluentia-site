@@ -18,7 +18,7 @@
  * Facts: PRICING + Ali's package spec only — see privateContent.js.
  */
 import { useEffect, useRef, useState } from "react";
-import { UserRound, Compass, LayoutGrid, Check, Minus } from "lucide-react";
+import { Check, Minus } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import Seo from "../../components/Seo";
 import { LightPage } from "../../inner-light";
@@ -28,13 +28,13 @@ import { StudentLine } from "../../components/pricing/TopTiers";
 import StoriesProvider from "../../components/stories/StoriesProvider";
 import StoriesFeature from "../../components/stories/StoriesFeature";
 import "../../components/stories/stories.css";
-import { storiesFor } from "../../data/stories";
+import { storiesFor, storyPath } from "../../data/stories";
 import { track } from "../../lib/track";
 import { SPECIMENS } from "../v1/trialSpecimens";
 import { CARDS, COPY as PK } from "../../content/packagesSection.js";
 import {
   PACKAGES, HERO, ORBIT, TEAM, CURRICULUM, WEEK, COMPARE,
-  FIT, FAQ_PRIVATE, FINAL, STICKY, ANSWER, QUICK,
+  FIT, FAQ_PRIVATE, FINAL, STICKY, ANSWER, QUICK, FORM, JUMP, AFTER, GOALS_LINE,
 } from "./privateContent";
 import { faqLd } from "../../content/faq.js";
 import "./private.css";
@@ -92,7 +92,6 @@ const JoinPair = () => (
   </>
 );
 const COOKIE_DIALOG = '[aria-labelledby="fluentia-cookie-title"]';
-const TEAM_ICONS = { teacher: UserRound, mentor: Compass, platform: LayoutGrid };
 const ROTATE_MS = 5200;
 
 /** The two plans of the comparison: this page's data (PACKAGES/COMPARE) joined to the homepage card (CARDS). */
@@ -149,16 +148,6 @@ function useCookieBannerOpen() {
 }
 
 const reducedMotion = () => typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/** «01 فريقك» — the chapter marker above a section (number + label, one hairline). */
-function Chapter({ num, label }) {
-  return (
-    <p className="pv-chap">
-      <span className="pv-chap-n">{String(num).padStart(2, "0")}</span>
-      <span className="pv-chap-l">{label}</span>
-    </p>
-  );
-}
 
 /* ─── Hero figure: «أنت» with the four around it. Flat: solid hairlines drawn in once (CSS only). ─── */
 function TeamFigure() {
@@ -352,16 +341,8 @@ function PlanCompare() {
           </tr>
         </thead>
         <tbody>
-          <tr className="pv-cmp-who">
-            <th scope="row">{PK.who}</th>
-            {PLANS.map((p) => (
-              <td key={p.key} className={p.navy ? "is-navy" : undefined} data-plan={p.short}>
-                <ul>{p.card.who.map((w) => <li key={w}>{w}</li>)}</ul>
-              </td>
-            ))}
-          </tr>
           {rows.map((r) => (
-            <tr key={r.label}>
+            <tr key={r.label} className={r.both !== undefined ? "pv-cmp-both" : undefined}>
               <th scope="row">{r.label}</th>
               {PLANS.map((p) => (
                 <td key={p.key} className={p.navy ? "is-navy" : undefined} data-plan={p.short}>
@@ -406,7 +387,6 @@ function PrivateFaq() {
     <section id="faq" className="il-section pv-sec" aria-labelledby="pv-faq-h">
       <div className="il-wrap pv-faq-wrap">
         <div className="pv-sec-head">
-          <p className="pv-eyebrow">{FAQ_PRIVATE.eyebrow}</p>
           <h2 id="pv-faq-h" className="il-h2">{FAQ_PRIVATE.headline}</h2>
         </div>
         <div className="pv-faq">
@@ -425,6 +405,92 @@ function PrivateFaq() {
         </div>
       </div>
     </section>
+  );
+}
+
+/* ─── «لمن هذا البرنامج»: each package's people, then who it suits and who it does not ─── */
+function WhoFor() {
+  return (
+    <section id="whofor" className="il-section pv-sec pv-who-sec" aria-labelledby="pv-fit-h">
+      <div className="il-wrap">
+        <div className="pv-sec-head">
+          <p className="pv-eyebrow">{FIT.eyebrow}</p>
+          <h2 id="pv-fit-h" className="il-h2">{FIT.headline}</h2>
+        </div>
+        <div className="pv-who">
+          {PLANS.map((p) => (
+            <div key={p.key} className={`pv-who-col${p.navy ? " is-top" : ""}`}>
+              <h3 className="pv-who-name">{p.pkg.name}</h3>
+              <p className="pv-who-nums">{p.card.desc}</p>
+              <p className="pv-who-q">{PK.who}</p>
+              <ul>{p.card.who.map((w) => <li key={w}>{w}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="pv-fit">
+          <p className="pv-fit-intro">{FIT.intro}</p>
+          <div className="pv-fit-col is-yes">
+            <h3 className="pv-fit-h">{FIT.forYou.title}</h3>
+            <ul>
+              {FIT.forYou.items.map((x) => (
+                <li key={x}><span className="pv-fit-ic" aria-hidden="true"><Check size={14} strokeWidth={2.6} /></span>{x}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="pv-fit-col is-no">
+            <h3 className="pv-fit-h">{FIT.notForYou.title}</h3>
+            <ul>
+              {FIT.notForYou.items.map((x) => (
+                <li key={x}><span className="pv-fit-ic" aria-hidden="true"><Minus size={14} strokeWidth={2.6} /></span>{x}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p className="pv-fit-alt">
+          تدور على مجموعة صغيرة بسعر أقل؟{" "}
+          <a href={FIT.groupLink.href} className="pv-tlink pv-tlink--strong pv-tap">{FIT.groupLink.label} ←</a>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* ─── The week: both plans on the same five days (the days are an example) ─── */
+function WeekCalendar() {
+  const plans = [
+    { key: "int", name: PLANS[0].short, caption: WEEK.perWeek.int, kinds: WEEK.days.map((d) => d.kind) },
+    { key: "vip", name: PLANS[1].short, caption: WEEK.perWeek.vip, kinds: WEEK.fardiDays },
+  ];
+  return (
+    <div className="pv-cal" role="table" aria-label="أسبوع توضيحي في التدريب الفردي المكثّف والتدريب الفردي">
+      <div className="pv-cal-row is-head" role="row">
+        <span className="pv-cal-corner" role="columnheader"><span className="il-sr">اليوم</span></span>
+        {plans.map((p) => (
+          <span key={p.key} className="pv-cal-plan" role="columnheader">
+            <b>{p.name}</b>
+            <span>{p.caption}</span>
+          </span>
+        ))}
+      </div>
+      {WEEK.days.map((d, i) => (
+        <div key={d.day} className="pv-cal-row" role="row">
+          <span className="pv-cal-day" role="rowheader">{d.day}</span>
+          {plans.map((p) => {
+            const kind = p.kinds[i];
+            const c = kind ? WEEK.chips[kind] : null;
+            return c ? (
+              <span key={p.key} className={`pv-cal-cell is-${kind}`} role="cell">
+                <b>{c.title}</b>
+                <span>{c.who}</span>
+              </span>
+            ) : (
+              <span key={p.key} className="pv-cal-cell is-free" role="cell"><span aria-hidden="true">—</span><span className="il-sr">{WEEK.free}</span></span>
+            );
+          })}
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -500,58 +566,69 @@ export default function PrivatePage() {
           </div>
         </section>
 
-        {/* ── Answer-first facts + «باختصار» ── */}
-        <section className="pv-brief" aria-labelledby="pv-quick-h">
+        {/* ── In this page ── */}
+        <nav className="pv-jump" aria-label={JUMP.label}>
           <div className="il-wrap">
-            <p className="pv-answer">
-              <AnswerText text={ANSWER.text} /> <KeepDr text={ANSWER.waitlist} />{" "}
-              <span className="il-nw pv-updated">آخر تحديث: <time dateTime={ANSWER.updated.iso}>{ANSWER.updated.ar}</time>.</span>
-            </p>
-            <div className="pv-quick">
-              <h2 id="pv-quick-h" className="pv-quick-h">{QUICK.h2}</h2>
-              <dl className="pv-quick-list">
-                {QUICK.items.map((it) => (
-                  <div key={it.q} className="pv-quick-row">
-                    <dt>{it.q}</dt>
-                    <dd><KeepDr text={it.a} /></dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <ul>
+              {JUMP.items.map((j) => <li key={j.href}><a href={j.href}>{j.text}</a></li>)}
+            </ul>
           </div>
-        </section>
+        </nav>
 
-        {/* ── 01 Team ── */}
-        <section className="il-section pv-sec" aria-labelledby="pv-team-h">
-          <div className="il-wrap">
-            <Chapter num={1} label={TEAM.label} />
+        <WhoFor />
+
+        {/* ── Team ── */}
+        <section id="team" className="il-section pv-sec pv-team-sec" aria-labelledby="pv-team-h">
+          <div className="il-wrap pv-split">
             <div className="pv-sec-head">
               <h2 id="pv-team-h" className="il-h2">{TEAM.h2}</h2>
               <p className="il-lead">{TEAM.intro}</p>
             </div>
             <ul className="pv-team">
-              {TEAM.items.map((t) => {
-                const Icon = TEAM_ICONS[t.icon];
-                return (
-                  <li key={t.title} className="pv-team-card pv-rv">
-                    <div className="pv-team-top">
-                      <span className="pv-team-icon"><Icon size={22} strokeWidth={1.6} aria-hidden="true" /></span>
-                      {t.tag ? <span className="pv-tag">{t.tag}</span> : null}
-                    </div>
-                    <h3 className="pv-team-t">{t.title}</h3>
-                    <p className="pv-team-b">{t.body}</p>
-                    {t.note ? <p className="pv-team-note">{t.note}</p> : null}
-                  </li>
-                );
-              })}
+              {TEAM.items.map((t) => (
+                <li key={t.title} className={`pv-role is-${t.icon}`}>
+                  <span className="pv-role-key" aria-hidden="true" />
+                  <div>
+                    <h3 className="pv-role-t">{t.title}</h3>
+                    {t.tag ? <p className="pv-tag">{t.tag}</p> : null}
+                    <p className="pv-role-b">{t.body}</p>
+                    {t.note ? <p className="pv-role-note">{t.note}</p> : null}
+                  </div>
+                </li>
+              ))}
             </ul>
           </div>
         </section>
 
-        {/* ── 02 Curriculum ── */}
-        <section className="il-section pv-sec pv-sec--top0" aria-labelledby="pv-cur-h">
+        {/* ── Week ── */}
+        <section id="week" className="il-section pv-sec pv-week-sec" aria-labelledby="pv-week-h">
           <div className="il-wrap">
-            <Chapter num={2} label={CURRICULUM.label} />
+            <div className="pv-sec-head">
+              <h2 id="pv-week-h" className="il-h2">{WEEK.h2}</h2>
+              <p className="il-lead">{WEEK.lead}</p>
+            </div>
+            <WeekCalendar />
+            <p className="pv-week-note">{WEEK.note} {PK.liveDur.replace("الحصص المباشرة", "الحصة")}، و{PK.practiceDur.replace("جلسات الممارسة", "جلسة الممارسة")}.</p>
+            <div className="pv-week-int">
+              <div>
+                <p className="pv-week-cap">{WEEK.intro}</p>
+                <p className="pv-week-line">{WEEK.line}</p>
+              </div>
+              <dl className="pv-stats">
+              {WEEK.stats.map((s) => (
+                <div key={s.label} className="pv-stat">
+                  <dt className="pv-stat-v">{s.value}</dt>
+                  <dd className="pv-stat-l">{s.label}</dd>
+                </div>
+              ))}
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Curriculum: built from the field and the goal ── */}
+        <section id="curriculum" className="il-section pv-sec" aria-labelledby="pv-cur-h">
+          <div className="il-wrap">
             <div className="pv-sec-head">
               <h2 id="pv-cur-h" className="il-h2">{CURRICULUM.h2}</h2>
               <p className="il-lead">{CURRICULUM.intro}</p>
@@ -565,8 +642,14 @@ export default function PrivatePage() {
                 </li>
               ))}
             </ol>
+            <div className="pv-goals">
+              <p>{GOALS_LINE}</p>
+              <ul>{FORM.goals.map((g) => <li key={g.id}>{g.label}</li>)}</ul>
+            </div>
           </div>
         </section>
+
+        <FieldSpecimen />
 
         {/* A 1:1 student, in her own words, right after the curriculum promise. */}
         {PRIVATE_STORIES.length ? (
@@ -576,51 +659,16 @@ export default function PrivatePage() {
               <h2 id="pv-stories-h" className="il-h2">منهج على مقاس مجالك، بكلام من جرّبه</h2>
             </div>
             <StoriesFeature stories={PRIVATE_STORIES} allHref={null} />
-            <p className="st-all"><a href="/stories">شوف كل قصص طلابنا <span aria-hidden="true">←</span></a></p>
+            <p className="st-all">
+              <a href={storyPath(PRIVATE_STORIES[0])}>اقرأ قصة {PRIVATE_STORIES[0].name} كاملة <span aria-hidden="true">←</span></a>
+              <a href="/stories">شوف كل قصص طلابنا <span aria-hidden="true">←</span></a>
+            </p>
           </section>
         ) : null}
-
-        <FieldSpecimen />
-
-        {/* ── 03 Week ── */}
-        <section className="il-section pv-sec" aria-labelledby="pv-week-h">
-          <div className="il-wrap">
-            <Chapter num={3} label={WEEK.label} />
-            <div className="pv-sec-head">
-              <h2 id="pv-week-h" className="il-h2">{WEEK.h2}</h2>
-              <p className="il-lead">{WEEK.intro}</p>
-            </div>
-            <ol className="pv-week" aria-label="أسبوع توضيحي في التدريب الفردي المكثّف">
-              {WEEK.days.map((d) => {
-                const c = WEEK.chips[d.kind];
-                return (
-                  <li key={d.day} className={`pv-day is-${d.kind}`}>
-                    <span className="pv-day-name">{d.day}</span>
-                    <span className="pv-day-chip">
-                      <b>{c.title}</b>
-                      <span>{c.who}</span>
-                    </span>
-                  </li>
-                );
-              })}
-            </ol>
-            <p className="pv-week-line">{WEEK.line}</p>
-            <p className="pv-week-note">{WEEK.note}</p>
-            <dl className="pv-stats">
-              {WEEK.stats.map((s) => (
-                <div key={s.label} className="pv-stat">
-                  <dt className="pv-stat-v">{s.value}</dt>
-                  <dd className="pv-stat-l">{s.label}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
 
         {/* ── 04 Compare: the two plans ── */}
         <section className="il-section pv-sec pv-compare" id="compare" aria-labelledby="pv-cmp-h">
           <div className="il-wrap">
-            <Chapter num={4} label={COMPARE.label} />
             <div className="pv-sec-head">
               <h2 id="pv-cmp-h" className="il-h2">{COMPARE.h2}</h2>
               <p className="il-lead">{COMPARE.intro}</p>
@@ -631,53 +679,57 @@ export default function PrivatePage() {
           </div>
         </section>
 
-        {/* ── Who it is for ── */}
-        <section id="whofor" className="il-section pv-sec" aria-labelledby="pv-fit-h">
-          <div className="il-wrap">
-            <div className="pv-sec-head">
-              <p className="pv-eyebrow">{FIT.eyebrow}</p>
-              <h2 id="pv-fit-h" className="il-h2">{FIT.headline}</h2>
-              <p className="il-lead">{FIT.intro}</p>
-            </div>
-            <div className="pv-fit">
-              <div className="pv-fit-col is-yes pv-rv">
-                <h3 className="pv-fit-h">{FIT.forYou.title}</h3>
-                <ul>
-                  {FIT.forYou.items.map((x) => (
-                    <li key={x}><span className="pv-fit-ic" aria-hidden="true"><Check size={16} strokeWidth={2.4} /></span>{x}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="pv-fit-col is-no pv-rv">
-                <h3 className="pv-fit-h">{FIT.notForYou.title}</h3>
-                <ul>
-                  {FIT.notForYou.items.map((x) => (
-                    <li key={x}><span className="pv-fit-ic" aria-hidden="true"><Minus size={16} strokeWidth={2.4} /></span>{x}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <p className="pv-fit-alt">
-              تدور على مجموعة صغيرة بسعر أقل؟{" "}
-              <a href={FIT.groupLink.href} className="pv-tlink pv-tlink--strong">{FIT.groupLink.label} ←</a>
-            </p>
-          </div>
-        </section>
-
-        {/* ── Start: direct checkout ── */}
-        <section className="il-section pv-sec pv-sec--top0" aria-label={JOIN_LABEL}>
-          <div className="il-wrap">
-            <div className="pv-start" id="private-form" ref={formRef}>
+        {/* ── After subscribing + the direct checkout ── */}
+        <section id="after" className="il-section pv-sec" aria-labelledby="pv-after-h">
+          <div className="il-wrap pv-split pv-after">
+            <div className="pv-after-head">
+              <h2 id="pv-after-h" className="il-h2">{AFTER.h2}</h2>
               <p className="pv-start-t">
                 التدريب الفردي تشترك فيه مباشرة، وبعدها تكمّل بياناتك وهدفك ونرتّب معك أول حصة. وإذا تفضّل تبدأ بلقاء مبدئي مع <span className="il-nw">د. علي</span>، رسومه 53 ريال وتُخصم من أول شهر.
               </p>
-              <div className="pv-ctas pv-ctas--center">
+            </div>
+            <div className="pv-after-flow">
+              <ol className="pv-after-steps">
+                {AFTER.steps.map((s) => (
+                  <li key={s.title}>
+                    <h3>{s.title}</h3>
+                    <p>{s.body}</p>
+                  </li>
+                ))}
+              </ol>
+              <p className="pv-after-renew">
+                {PK.renew} <a href={PK.policyHref} className="pv-tlink pv-tap">{PK.policyLabel}</a>
+              </p>
+            </div>
+            <div className="pv-start" id="private-form" ref={formRef}>
+              <div className="pv-ctas">
                 <JoinPair />
               </div>
-              <p className="pv-hero-links pv-hero-links--center">
+              <p className="pv-hero-links">
                 <a href="/meeting?src=private" className="pv-tlink">{MEETING_LINE}</a>
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* ── Answer-first facts + «باختصار»: the whole page in one place, before the questions ── */}
+        <section className="pv-brief" aria-labelledby="pv-quick-h">
+          <div className="il-wrap">
+            <h2 id="pv-quick-h" className="pv-quick-h">{QUICK.h2}</h2>
+            <div className="pv-quick">
+              <dl className="pv-quick-list">
+                {QUICK.items.map((it) => (
+                  <div key={it.q} className="pv-quick-row">
+                    <dt>{it.q}</dt>
+                    <dd><KeepDr text={it.a} /></dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <p className="pv-answer">
+              <AnswerText text={ANSWER.text} /> <KeepDr text={ANSWER.waitlist} />{" "}
+              <span className="il-nw pv-updated">آخر تحديث: <time dateTime={ANSWER.updated.iso}>{ANSWER.updated.ar}</time>.</span>
+            </p>
           </div>
         </section>
 
