@@ -445,3 +445,45 @@
   .cr-root .cr-top.wide{min-height:0;padding-block:clamp(16px,2vw,28px) 16px}
   .cr-root .cr-land{align-items:center}
 }
+
+/* ─── «تقديم عام» (N16): the open door under the two job cards, and its three extra form fields. Flat. ─── */
+.cr-open{display:grid;gap:22px;margin-block-start:26px;padding:26px 20px;border-radius:22px;background:var(--ink);color:#FAF8F4;border:2px solid var(--ink);min-width:0}
+.cr-open.on{border-color:var(--dawn-400)}
+.cr-open-copy,.cr-open-pick{min-width:0}
+.cr-root .cr-open h2{font-family:var(--display);font-weight:800;font-size:clamp(1.42rem,2.6vw,1.85rem);line-height:1.55;color:#FAF8F4;margin:0 0 10px}
+.cr-open h2 span{display:block}
+.cr-open h2 span+span{color:var(--dawn-400)}
+.cr-open-copy>p{color:#D7DCE5;font-size:.98rem;line-height:1.95;max-width:56ch}
+.cr-root .cr-open-meta{list-style:none;padding:14px 0 0;margin:16px 0 0;display:grid;gap:8px;border-block-start:1px solid #33415C;font-size:.9rem;color:#D7DCE5}
+.cr-open-meta li{display:flex;gap:10px;align-items:baseline}
+.cr-open-meta li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--dawn-400);transform:translateY(-2px)}
+.cr-root .cr-open-q{font-weight:700;font-size:1.05rem;margin:0 0 12px}
+.cr-open-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cr-open-fields button{min-height:48px;padding:8px 10px;border-radius:14px;border:1px solid #4A5876;background:transparent;color:#FAF8F4;font:inherit;font-size:.93rem;font-weight:600;line-height:1.5;cursor:pointer}
+.cr-open-fields button[aria-pressed=true]{background:#FAF8F4;border-color:#FAF8F4;color:var(--ink)}
+.cr-open-fields button:disabled{cursor:default}
+@media(hover:hover){.cr-open-fields button:not(:disabled):not([aria-pressed=true]):hover{border-color:var(--dawn-400)}}
+.cr-open-go{width:100%;margin-block-start:14px}
+.cr-open .cr-btn-primary:disabled{background:var(--dawn-400);border-color:transparent;color:var(--ink)}
+.cr-root .cr-open :focus-visible{outline-color:#FAF8F4}
+.cr-open-saved{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin-block-start:10px;font-size:.88rem;color:var(--dawn-400)}
+.cr-open-saved button{min-height:44px;background:none;border:0;padding:0;color:#FAF8F4;font:inherit;font-weight:600;font-size:.95rem;text-decoration:underline;text-decoration-color:var(--dawn-400);text-underline-offset:7px;cursor:pointer}
+.cr-open-saved button:disabled{opacity:.5;cursor:wait}
+@media(min-width:900px){.cr-open{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;padding:36px 36px;align-items:center}}
+
+.cr-gen-fields legend,.cr-gen-links legend{margin-block-end:8px}
+.cr-gen-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cr-field .cr-gen-grid label{min-height:52px;padding:6px 10px;text-align:center;line-height:1.5}
+.cr-field textarea{width:100%;min-height:140px;padding:12px 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--field);color:var(--ink);font:inherit;font-size:16px;line-height:1.8;resize:vertical}
+.cr-field textarea:focus{outline:none;border-color:var(--sky)}
+.cr-field textarea:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.cr-field textarea[aria-invalid=true]{border-color:var(--err)}
+.cr-gen-count{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.cr-gen-count bdi{flex:none;font-variant-numeric:tabular-nums}
+.cr-gen-link{display:flex;gap:8px;align-items:center;margin-block-end:8px}
+.cr-gen-link input{flex:1 1 auto;min-width:0}
+.cr-gen-x{flex:none;width:48px;height:48px;border-radius:14px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink);font-size:1.3rem;cursor:pointer}
+.cr-gen-add{align-self:flex-start;min-height:44px;padding:0;background:none;border:0;color:var(--ink);font:inherit;font-size:.93rem;font-weight:600;text-decoration:underline;text-decoration-color:var(--accent-text);text-underline-offset:6px;cursor:pointer}
+.cr-root .cr-gen-h{margin:6px 0 -4px;padding-block-start:18px;border-block-start:1px solid var(--line);font-family:var(--display);font-weight:800;font-size:1.12rem}
+.cr-form-gen .cr-file-hidden:focus-visible+.cr-hint{text-decoration:underline}
+.cr-applang{display:contents}

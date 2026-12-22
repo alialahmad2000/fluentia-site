@@ -42,7 +42,7 @@ export function isPreview() {
 
 export async function call(action, payload = {}) {
   if (isPreview()) {
-    try { return await mockCall(action, payload); } catch (x) { throw new ApiError(x.code || "SERVER", x.messageAr || (LANG === "en" ? EN.preview : "صار خلل في المعاينة.")); }
+    try { return await mockCall(action, { ...payload, lang: LANG }); } catch (x) { throw new ApiError(x.code || "SERVER", x.messageAr || (LANG === "en" ? EN.preview : "صار خلل في المعاينة."), x.field); }
   }
   let res;
   try {

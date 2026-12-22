@@ -23,6 +23,9 @@ import {
 } from "./careersApi";
 import { previewOutcome, previewSample, previewTag } from "./careersPreview";
 import PledgeCard from "./PledgeCard";
+import {
+  GENERAL, GENERAL_EN, GEN_ERR_KEYS, GeneralFields, GeneralPanel, genState, genErrors, genPayload, genKeep,
+} from "./general";
 // inner-light P9: on the light system (site header + footer, light tokens). Words, links, events, the bot, the
 // recording and every call are unchanged; the old LegalFooter's links are in the site footer.
 import { LightPage } from "../../inner-light";
@@ -70,6 +73,8 @@ const ROLES_EN = {
 const LangCtx = createContext("ar");
 const useEn = () => useContext(LangCtx) === "en";
 const rolesFor = (en) => (en ? ROLES_EN : ROLES);
+/** Any role id → its texts. «general» is not one of the job cards, so it lives outside ROLES. */
+const roleOf = (en, id) => (id === "general" ? (en ? GENERAL_EN : GENERAL) : rolesFor(en)[id] || null);
 const RIYADH_TZ = "Asia/Riyadh";
 /** The applicant's own time for a slot, only when their browser is not on Riyadh time. */
 function localTimeOf(iso) {
@@ -231,9 +236,13 @@ function Turnstile({ onToken, resetKey }) {
 }
 
 /* ───────────────────────── Basics form ───────────────────────── */
-function ApplyForm({ role, saved, onSubmit, busy, error, fieldError, preview }) {
+function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, preview }) {
   const en = useEn();
-  const r = rolesFor(en)[role];
+  const r = roleOf(en, role);
+  const isGen = role === "general";
+  const [gen, setGen] = useState(() => genState(saved, pick?.field));
+  // a field picked again on the card while the form is open
+  useEffect(() => { if (pick?.field) { setGen((p) => ({ ...p, field: pick.field })); setErrs((p) => ({ ...p, field: "" })); } }, [pick]);
   const [f, setF] = useState(() => ({
     name: saved?.basics?.name || "", phone: saved?.basics?.phone || "", city: saved?.basics?.city || "",
     country: saved?.basics?.country || (en ? "" : "السعودية"), nationality: saved?.basics?.nationality || "",
@@ -250,7 +259,13 @@ function ApplyForm({ role, saved, onSubmit, busy, error, fieldError, preview }) 
   const shownAt = useRef(0);
   useEffect(() => { shownAt.current = Date.now(); }, []);
   useEffect(() => { if (error) setResetKey((k) => k + 1); }, [error]);
-  useEffect(() => { if (fieldError) setErrs((e) => ({ ...e, [fieldError]: en ? "Please check this field" : "نرجو مراجعة هذا الحقل" })); }, [fieldError, en]);
+  useEffect(() => {
+    if (!fieldError) return;
+    // the general application's own fields show the server's sentence itself, right where the fix is
+    const own = isGen && GEN_ERR_KEYS.includes(fieldError);
+    setErrs((e) => ({ ...e, [fieldError]: own && error ? error : en ? "Please check this field" : "نرجو مراجعة هذا الحقل" }));
+    if (own) requestAnimationFrame(() => document.querySelector(".cr-form [aria-invalid='true']")?.focus());
+  }, [fieldError, en, isGen, error]);
 
   const set = (k) => (e) => { setF((p) => ({ ...p, [k]: e.target.value })); setErrs((p) => ({ ...p, [k]: "" })); };
   const gd = f.gender;
@@ -271,10 +286,11 @@ function ApplyForm({ role, saved, onSubmit, busy, error, fieldError, preview }) 
         basics: { name: f.name.trim() || "ضيف المعاينة", phone: toAscii(f.phone).trim() || "0500000000", city: f.city.trim() || "الرياض",
           country: f.country.trim() || "السعودية", nationality: f.nationality.trim() || "سعودي", gender: f.gender || "m", email: "" },
         birth_date: dobOf(dob), consent: { accepted: true, version: CONSENT_VERSION }, file, hp: "", elapsed_ms: 60000, turnstile_token: null,
+        ...(isGen ? { general: genPayload({ ...gen, field: gen.field || "design", why: gen.why.trim() || (en ? "A preview answer about my work." : "إجابة للمعاينة عن شغلي."), other: gen.other.trim() || (en ? "Accounting" : "المحاسبة") }) } : {}),
       });
       return;
     }
-    const x = {};
+    const x = isGen ? genErrors(gen, en, gd) : {};
     if (en) {
       if (f.name.trim().length < 3) x.name = "Please enter your full name";
       if (!phoneLooksValid(f.phone)) x.phone = "The phone number looks incomplete. Include the country code, e.g. +44 7xxx xxxxxx";
@@ -311,6 +327,7 @@ function ApplyForm({ role, saved, onSubmit, busy, error, fieldError, preview }) 
       basics: { ...f, name: f.name.trim(), phone: toAscii(f.phone).trim(), city: f.city.trim(), country: f.country.trim(), nationality: f.nationality.trim(), email: f.email.trim() },
       birth_date: dobOf(dob), consent: { accepted: true, version: CONSENT_VERSION },
       file, hp, elapsed_ms: Date.now() - shownAt.current, turnstile_token: TURNSTILE_SITEKEY ? token : null,
+      ...(isGen ? { general: genPayload(gen) } : {}),
     });
   };
 
@@ -325,11 +342,22 @@ function ApplyForm({ role, saved, onSubmit, busy, error, fieldError, preview }) 
     </div>
   );
 
+  const cvBlock = (
+    <div className="cr-field">
+      <span className="cr-lbl">{en ? `CV ${r.cvRequired ? "(required)" : "(optional)"}` : <>السيرة الذاتية {r.cvRequired ? "(مطلوبة)" : "(اختيارية)"}</>}</span>
+      <label className="cr-filepick" htmlFor="cr-cv"><span className="cr-btn cr-btn-ghost">{en ? (file ? "Change file" : "Choose a file") : file ? "تغيير الملف" : "اختيار ملف"}</span></label>
+      <input id="cr-cv" type="file" className="cr-file-hidden" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/*" onChange={pickFile}
+        aria-invalid={errs.cv ? "true" : "false"} aria-describedby="cr-cv-h" />
+      <p className="cr-hint" id="cr-cv-h">{file ? file.name : en ? "PDF, Word or an image, up to 10 MB." : "PDF أو Word أو صورة، حتى 10 ميجابايت."}</p>
+      {fileErr || errs.cv ? <p className="cr-err" role="alert">{fileErr || errs.cv}</p> : null}
+    </div>
+  );
+
   return (
-    <form className="cr-form cr-card" onSubmit={submit} noValidate aria-labelledby="cr-form-h">
+    <form className={`cr-form cr-card${isGen ? " cr-form-gen" : ""}`} onSubmit={submit} noValidate aria-labelledby="cr-form-h">
       <p className="cr-form-k">{en ? "Step 1 of 4" : "الخطوة الأولى من أربع"}</p>
       {preview ? <p className="cr-pv-note" role="note">معاينة: كل الحقول اختيارية هنا — تقدر تضغط «ابدأ المحادثة» مباشرة.</p> : null}
-      <h2 id="cr-form-h">{en ? `Apply: ${r.title}` : <>التقديم على وظيفة {r.title}</>}</h2>
+      <h2 id="cr-form-h">{isGen ? r.title : en ? `Apply: ${r.title}` : <>التقديم على وظيفة {r.title}</>}</h2>
       {en && r.note ? <p className="cr-role-note" role="note">{r.note}</p> : null}
       <div className="cr-plan" role="group" aria-labelledby="cr-plan-h">
         <p className="cr-plan-h" id="cr-plan-h">{en ? <>Steps and time <span>about 10 minutes</span></> : <>الخطوات والوقت المتوقع <span>حوالي 10 دقائق</span></>}</p>
@@ -349,6 +377,14 @@ function ApplyForm({ role, saved, onSubmit, busy, error, fieldError, preview }) 
         </ol>
         )}
       </div>
+
+      {isGen ? (
+        <>
+          <GeneralFields en={en} v={gen} setV={setGen} errs={errs} clearErr={(k) => setErrs((p) => ({ ...p, [k]: "" }))} saved={saved} />
+          {cvBlock}
+          <h3 className="cr-gen-h">{en ? "Your details" : "بياناتك"}</h3>
+        </>
+      ) : null}
 
       {field("name", en ? "Full name" : "الاسم الكامل", { autoComplete: "name", enterKeyHint: "next" })}
       {field("phone", en ? "Phone number (with country code)" : "رقم الجوال", { type: "tel", inputMode: "tel", autoComplete: "tel", dir: "ltr", placeholder: en ? "+966 5x xxx xxxx" : "05xxxxxxxx", enterKeyHint: "next" })}
@@ -394,14 +430,7 @@ function ApplyForm({ role, saved, onSubmit, busy, error, fieldError, preview }) 
 
       {field("email", en ? "Email — any reply about your application is sent here" : "البريد الإلكتروني — عليه يوصلك أي رد على طلبك", { type: "email", inputMode: "email", autoComplete: "email", dir: "ltr", enterKeyHint: "done", required: true })}
 
-      <div className="cr-field">
-        <span className="cr-lbl">{en ? `CV ${r.cvRequired ? "(required)" : "(optional)"}` : <>السيرة الذاتية {r.cvRequired ? "(مطلوبة)" : "(اختيارية)"}</>}</span>
-        <label className="cr-filepick" htmlFor="cr-cv"><span className="cr-btn cr-btn-ghost">{en ? (file ? "Change file" : "Choose a file") : file ? "تغيير الملف" : "اختيار ملف"}</span></label>
-        <input id="cr-cv" type="file" className="cr-file-hidden" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/*" onChange={pickFile}
-          aria-invalid={errs.cv ? "true" : "false"} aria-describedby="cr-cv-h" />
-        <p className="cr-hint" id="cr-cv-h">{file ? file.name : en ? "PDF, Word or an image, up to 10 MB." : "PDF أو Word أو صورة، حتى 10 ميجابايت."}</p>
-        {fileErr || errs.cv ? <p className="cr-err" role="alert">{fileErr || errs.cv}</p> : null}
-      </div>
+      {isGen ? null : cvBlock}
 
       {/* honeypot: real people never see or fill this */}
       <div className="cr-hp" aria-hidden="true">
@@ -429,7 +458,7 @@ function ApplyForm({ role, saved, onSubmit, busy, error, fieldError, preview }) 
 
       {preview ? null : <Turnstile onToken={setToken} resetKey={resetKey} />}
       {errs.captcha ? <p className="cr-err" role="alert">{errs.captcha}</p> : null}
-      {error ? <p className="cr-err cr-err-box" role="alert">{error}</p> : null}
+      {error && !(isGen && GEN_ERR_KEYS.includes(fieldError)) ? <p className="cr-err cr-err-box" role="alert">{error}</p> : null}
 
       <button type="submit" className="cr-btn cr-btn-primary" disabled={busy || (!preview && !!TURNSTILE_SITEKEY && !token)}>
         {busy ? (en ? "One moment…" : "لحظات…") : <>{en ? "Start the chat" : g(gd, "بدء المحادثة", "ابدأ المحادثة", "ابدئي المحادثة")} <Arrow /></>}
@@ -771,7 +800,8 @@ function VoiceCard({ task, app, gender, onTasks, onSkip }) {
     }
   };
 
-  const isEn = task.kind === "voice_en";
+  // the field task is asked in the application's language (the page wraps general cards in that language)
+  const isEn = task.kind === "voice_en" || (task.kind === "voice_task" && en);
   const startLabel = en ? (task.done ? "Record again" : tries > 0 && isRp ? "Record again" : "Start recording") : task.done
     ? g(gender, "أعد/ي التسجيل", "أعد التسجيل", "أعيدي التسجيل")
     : tries > 0 && isRp ? g(gender, "سجّل/ي مرة ثانية", "سجّل مرة ثانية", "سجّلي مرة ثانية")
@@ -945,7 +975,8 @@ export default function CareersPage({ lang = "ar" }) {
   const [suggestEn, setSuggestEn] = useState(false); // «Prefer English?» on /careers for non-Arabic browsers
   const [role, setRole] = useState(null);
   const [stage, setStage] = useState("landing"); // landing | chat | voice | pay | finishing | outcome
-  const [saved, setSaved] = useState({ sales: null, trainer: null });
+  const [saved, setSaved] = useState({ sales: null, trainer: null, general: null });
+  const [pick, setPick] = useState(null); // general application: the field tapped on the card
   const [app, setApp] = useState(null); // { id, token, role, basics }
   const [messages, setMessages] = useState([]);
   const [typing, setTyping] = useState(false);
@@ -968,12 +999,12 @@ export default function CareersPage({ lang = "ar" }) {
 
   useEffect(() => {
     setPreview(isPreview());
-    setSaved({ sales: loadSaved("sales"), trainer: loadSaved("trainer") });
+    setSaved({ sales: loadSaved("sales"), trainer: loadSaved("trainer"), general: loadSaved("general") });
     const params = new URLSearchParams(window.location.search);
     const rz = params.get("resume");
     if (rz && /^[0-9a-f-]{36}\.[0-9a-f]{20,}$/i.test(rz)) { params.delete("resume"); resumeLink(rz); }
     const want = params.get("role");
-    if (want && ROLES[want]) choose(want);
+    if (want && (ROLES[want] || want === "general")) choose(want);
     // the switch keeps every param (src, i, role, utm…); «lang» is the page's own choice, so it is not carried
     const carry = new URLSearchParams(params);
     carry.delete("lang");
@@ -1026,7 +1057,7 @@ export default function CareersPage({ lang = "ar" }) {
     return undefined;
   }, [showOutcome]);
 
-  const startFlow = useCallback(async ({ basics, birth_date, consent, file, hp, elapsed_ms, turnstile_token }) => {
+  const startFlow = useCallback(async ({ basics, birth_date, consent, file, hp, elapsed_ms, turnstile_token, general }) => {
     setBusy(true); setError(""); setFieldError(""); setNotice("");
     const prev = loadSaved(role);
     const att = (() => { try { return getAttribution(); } catch { return {}; } })();
@@ -1040,12 +1071,15 @@ export default function CareersPage({ lang = "ar" }) {
         src: qs.get("src") || "",
         landing: `${window.location.pathname}${window.location.search}`,
       },
+      ...(general || {}), // general application only: field, field_other, why, links (top level, per the API)
     };
     if (prev) body.resume = { application_id: prev.application_id, token: prev.token };
     try {
       const res = await call("start", body);
       const a = { id: res.application_id, token: res.token, role, basics };
-      saveApp(role, { application_id: a.id, token: a.token, basics, birth_date });
+      const keep = { application_id: a.id, token: a.token, basics, birth_date, ...genKeep(general) };
+      saveApp(role, keep);
+      if (role === "general") setSaved((s) => ({ ...s, general: keep }));
       setApp(a);
       let hasCv = res.has_cv;
       if (file && !hasCv) {
@@ -1059,8 +1093,12 @@ export default function CareersPage({ lang = "ar" }) {
     } catch (x) {
       if (x.code === "ALREADY_APPLIED") {
         setOutcome(en
-          ? { kind: "thanks", title_ar: "We already have your application — thank you", body_ar: x.messageAr || "Your application for this role reached us before, and we have it. If we need anything, we'll contact you by phone or email." }
-          : { kind: "thanks", title_ar: "وصلنا طلبك، شكرًا لك", body_ar: x.messageAr || "طلبك على هذه الوظيفة وصلنا من قبل، وهو عندنا. إذا احتجنا شيئًا نتواصل معك عبر الجوال أو البريد." });
+          ? { kind: "thanks", title_ar: "We already have your application — thank you", body_ar: x.messageAr || (role === "general"
+            ? "Your general application reached us before, and we have it. If we need anything, we'll contact you by phone or email."
+            : "Your application for this role reached us before, and we have it. If we need anything, we'll contact you by phone or email.") }
+          : { kind: "thanks", title_ar: "وصلنا طلبك، شكرًا لك", body_ar: x.messageAr || (role === "general"
+            ? "تقديمك العام وصلنا من قبل، وهو عندنا. إذا احتجنا شيئًا نتواصل معك عبر الجوال أو البريد."
+            : "طلبك على هذه الوظيفة وصلنا من قبل، وهو عندنا. إذا احتجنا شيئًا نتواصل معك عبر الجوال أو البريد.") });
         setStage("outcome");
       } else if (x.code === "AUTH") { clearSaved(role); setError(en ? "Something went wrong while continuing. Please try again." : "حصل خلل بسيط في المتابعة. نرجو المحاولة مرة ثانية."); }
       else { setError(x.messageAr || (en ? "Something went wrong. Please try again." : "صار خلل. نرجو المحاولة مرة ثانية.")); if (x.code === "BAD_INPUT" && x.field) setFieldError(x.field); }
@@ -1075,12 +1113,16 @@ export default function CareersPage({ lang = "ar" }) {
     try {
       const res = await call("start", { role, turnstile_token: null, hp: "", elapsed_ms: 60000, basics: s.basics, ...(s.birth_date ? { birth_date: s.birth_date } : s.birth_year ? { birth_year: s.birth_year } : {}), source: { landing: en ? "/en/careers" : "/careers" }, resume: { application_id: s.application_id, token: s.token } });
       const a = { id: res.application_id, token: res.token, role, basics: s.basics };
-      saveApp(role, { application_id: a.id, token: a.token, basics: s.basics, birth_date: s.birth_date, birth_year: s.birth_year });
+      saveApp(role, { application_id: a.id, token: a.token, basics: s.basics, birth_date: s.birth_date, birth_year: s.birth_year, ...genKeep(s) });
       setApp(a);
       await enter(res, a);
     } catch (x) {
       if (x.code === "AUTH") reset(role, en ? "Your session expired. We need your details again to continue." : "انتهت جلسة طلبك. نحتاج بياناتك من جديد للمتابعة.");
-      else setError(x.messageAr || "");
+      else if (role === "general" && x.code === "BAD_INPUT" && x.field === "field") {
+        // the stored draft is no longer there (or older than 30 days): open the form, filled with what this device has
+        setRole(role); setNotice(en ? "Please check your details and start again to continue." : "نرجو مراجعة بياناتك والبدء من جديد للمتابعة.");
+        requestAnimationFrame(() => formRef.current?.scrollIntoView({ behavior: "smooth" }));
+      } else setError(x.messageAr || "");
     } finally { setBusy(false); }
   }, [saved, enter, reset, en]);
 
@@ -1091,9 +1133,9 @@ export default function CareersPage({ lang = "ar" }) {
     setBusy(true); setError(""); setNotice("");
     try {
       const res = await call("resume", { application_id: id, resume_token: rt });
-      const r = ROLES[res.role] ? res.role : "sales";
+      const r = res.role === "general" || ROLES[res.role] ? res.role : "sales";
       const a = { id: res.application_id, token: res.token, role: r, basics: res.basics };
-      const keep = { application_id: a.id, token: a.token, basics: res.basics, ...(res.birth_date ? { birth_date: res.birth_date } : res.birth_year ? { birth_year: res.birth_year } : {}) };
+      const keep = { application_id: a.id, token: a.token, basics: res.basics, ...(res.birth_date ? { birth_date: res.birth_date } : res.birth_year ? { birth_year: res.birth_year } : {}), ...(r === "general" ? genKeep(res) : {}) };
       saveApp(r, keep);
       setSaved((s) => ({ ...s, [r]: keep }));
       setRole(r); setApp(a);
@@ -1150,7 +1192,10 @@ export default function CareersPage({ lang = "ar" }) {
     track(app, "view", typeof navigator !== "undefined" && /iPhone|iPad|iPod/.test(navigator.userAgent || "") ? "ios" : /Android/.test(navigator.userAgent || "") ? "android" : "desktop");
   }, [stage, app]);
   const keyNote = tasks.find((t) => t.note_ar)?.note_ar || "";
-  const cvRequired = R[role]?.cvRequired;
+  const cvRequired = roleOf(en, role)?.cvRequired;
+  // a general application's two recordings are asked in the application's own language, whichever page it was resumed on
+  const appLang = role === "general" && tasks.length ? (tasks.some((t) => t.kind === "voice_en") ? "en" : "ar") : null;
+  const applyGeneral = (fieldId) => { setPick(fieldId ? { field: fieldId } : null); choose("general"); };
 
   const finish = async () => {
     const from = stage;
@@ -1215,7 +1260,7 @@ export default function CareersPage({ lang = "ar" }) {
   };
 
   const inFlow = stage !== "landing";
-  const r = R[role] || null;
+  const r = roleOf(en, role);
   const otherHref = `${en ? "/careers" : "/en/careers"}${langQs}`;
   const pickLang = (l) => { try { window.localStorage.setItem("flu_careers_lang", l); } catch { /* private mode */ } };
   const tryTrainer = () => { reset(null); choose("trainer"); };
@@ -1284,18 +1329,21 @@ export default function CareersPage({ lang = "ar" }) {
             ))}
           </section>
 
+          <GeneralPanel en={true} on={role === "general"} picked={pick?.field || saved.general?.field || ""} saved={saved.general} busy={busy}
+            onApply={applyGeneral} onResume={() => { setRole("general"); resume("general"); }} arrow={<Arrow />} />
+
           {notice ? <p className="cr-notice" role="status">{notice}</p> : null}
           {error && !role ? <p className="cr-err cr-err-box" role="alert">{error}</p> : null}
 
           <div ref={formRef} className="cr-formwrap">
-            {role ? <ApplyForm key={role} role={role} saved={saved[role]} onSubmit={startFlow} busy={busy} error={error} fieldError={fieldError} preview={preview} /> : null}
+            {role ? <ApplyForm key={role} role={role} saved={saved[role]} pick={role === "general" ? pick : null} onSubmit={startFlow} busy={busy} error={error} fieldError={fieldError} preview={preview} /> : null}
           </div>
 
           <section className="cr-how" aria-labelledby="cr-how-h">
             <h2 className="cr-sec-h" id="cr-how-h">How it works</h2>
             <ol>
               <li><b>Share your details</b><span>Your name, phone number and city — plus your CV for trainer roles.</span></li>
-              <li><b>Chat with our hiring assistant</b><span>A few written questions about your experience, then a short voice recording.</span></li>
+              <li><b>Chat with our hiring assistant</b><span>A few written questions about your experience, then a short voice recording.{" "}A general application asks for two: an introduction and a short task from your field.</span></li>
               <li><b>We review every application</b><span>If you are shortlisted, you receive an email inviting you to a short interview.</span></li>
             </ol>
             <p className="cr-how-total">It all takes about 10 minutes, and your details stay confidential.</p>
@@ -1334,11 +1382,14 @@ export default function CareersPage({ lang = "ar" }) {
             ))}
           </section>
 
+          <GeneralPanel en={false} on={role === "general"} picked={pick?.field || saved.general?.field || ""} saved={saved.general} busy={busy}
+            onApply={applyGeneral} onResume={() => { setRole("general"); resume("general"); }} arrow={<Arrow />} />
+
           {notice ? <p className="cr-notice" role="status">{notice}</p> : null}
           {error && !role ? <p className="cr-err cr-err-box" role="alert">{error}</p> : null}
 
           <div ref={formRef} className="cr-formwrap">
-            {role ? <ApplyForm key={role} role={role} saved={saved[role]} onSubmit={startFlow} busy={busy} error={error} fieldError={fieldError} preview={preview} /> : null}
+            {role ? <ApplyForm key={role} role={role} saved={saved[role]} pick={role === "general" ? pick : null} onSubmit={startFlow} busy={busy} error={error} fieldError={fieldError} preview={preview} /> : null}
           </div>
 
           <section className="cr-how" aria-labelledby="cr-how-h">
@@ -1346,7 +1397,7 @@ export default function CareersPage({ lang = "ar" }) {
             <ol>
               <li><b>اختيار الوظيفة والبيانات</b><span>الاسم ورقم الجوال والمدينة، والسيرة الذاتية للمدرّبين.</span></li>
               <li><b>محادثة قصيرة</b><span>أسئلة عن خبرتك مع مساعد التوظيف، بالكتابة.</span></li>
-              <li><b>تسجيل صوتي</b><span>تسجيلات قصيرة بصوتك، نسمع فيها طريقة كلامك. لمستشاري القبول: تعريف بنفسك ومكالمتين تمثيليتين قصيرتين.</span></li>
+              <li><b>تسجيل صوتي</b><span>تسجيلات قصيرة بصوتك، نسمع فيها طريقة كلامك. لمستشاري القبول: تعريف بنفسك ومكالمتين تمثيليتين قصيرتين.{" "}وفي التقديم العام: تعريف بنفسك ومهمة قصيرة من مجالك.</span></li>
               <li><b>المراجعة</b><span>الفريق يراجع كل طلب بعناية، واللي يترشّح للمقابلة يوصله إيميل فيه الدعوة.</span></li>
             </ol>
             <p className="cr-how-total">كل الخطوات تاخذ حوالي 10 دقائق، وبياناتك تبقى سرّية.</p>
@@ -1375,7 +1426,11 @@ export default function CareersPage({ lang = "ar" }) {
                 : g(gender, "طلبك محفوظ: لو احتجت/ي توقف/ين، ارجع/ي لهالصفحة من نفس الجهاز وكمّل/ي من نفس النقطة — ولو كتبت/ي إيميلك نرسل لك رابط يرجّعك لها من أي جهاز.",
                   "طلبك محفوظ: لو احتجت توقف، ارجع لهالصفحة من نفس الجهاز وكمّل من نفس النقطة — ولو كتبت إيميلك نرسل لك رابط يرجّعك لها من أي جهاز.",
                   "طلبك محفوظ: لو احتجتي توقفين، ارجعي لهالصفحة من نفس الجهاز وكمّلي من نفس النقطة — ولو كتبتي إيميلك نرسل لك رابط يرجّعك لها من أي جهاز.")}</p>
-              {tasks.map((t) => <VoiceCard key={t.kind} task={t} app={app} gender={gender} onTasks={onTasks} onSkip={preview ? skipVoice : undefined} />)}
+              {tasks.map((t) => {
+                const card = <VoiceCard key={t.kind} task={t} app={app} gender={gender} onTasks={onTasks} onSkip={preview ? skipVoice : undefined} />;
+                if (!appLang || appLang === (en ? "en" : "ar")) return card;
+                return <LangCtx.Provider key={t.kind} value={appLang}><div className="cr-applang" lang={appLang} dir={appLang === "en" ? "ltr" : "rtl"}>{card}</div></LangCtx.Provider>;
+              })}
               {needsCv ? <CvCard app={app} gender={gender} required={cvRequired} onDone={() => setNeedsCv(false)} /> : null}
               {error ? <p className="cr-err cr-err-box" role="alert">{error}</p> : null}
               <button type="button" className="cr-btn cr-btn-primary cr-submit" disabled={!allDone || (cvRequired && needsCv)} onClick={finish}>{en ? "Submit application" : "إرسال الطلب"} <Arrow /></button>

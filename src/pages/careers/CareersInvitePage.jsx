@@ -77,7 +77,8 @@ export default function CareersInvitePage({ lang = "ar" }) {
   const status = inv?.status;
   const open = status === "pending" || status === "declined";
   const direct = inv?.kind === "direct";
-  const roleL = inv ? (en ? (inv.role === "sales" ? "Admissions Advisor" : "English Trainer")
+  const isGen = inv?.role === "general"; // an open application, never a job title
+  const roleL = inv ? (isGen ? (en ? "General application" : "تقديم عام") : en ? (inv.role === "sales" ? "Admissions Advisor" : "English Trainer")
     : inv.role === "sales" ? g(gd, "مستشار قبول", "مستشارة قبول") : g(gd, "مدرّب لغة إنجليزية", "مدرّبة لغة إنجليزية")) : "";
   const callHref = telHref();
 
@@ -120,7 +121,7 @@ export default function CareersInvitePage({ lang = "ar" }) {
         ) : (
           <div className="cr-card cr-done">
             <h2>{en ? `Hi ${inv.first_name}, you're invited to an interview` : `أهلًا ${inv.first_name}، ${g(gd, "ندعوك", "ندعوكِ")} لمقابلة`}</h2>
-            <p className="cr-lead">{en ? `For the ${roleL} role — ${inv.minutes} minutes online (Google Meet).` : `على وظيفة ${roleL} — ${inv.minutes} دقيقة أونلاين (Google Meet).`}</p>
+            <p className="cr-lead">{isGen ? (en ? `${roleL} — ${inv.minutes} minutes online (Google Meet).` : `${roleL} — ${inv.minutes} دقيقة أونلاين (Google Meet).`) : en ? `For the ${roleL} role — ${inv.minutes} minutes online (Google Meet).` : `على وظيفة ${roleL} — ${inv.minutes} دقيقة أونلاين (Google Meet).`}</p>
             {sentNone || status === "declined" ? (
               <p className="cr-notice" role="status">{en ? "Thank you — we've let the team know none of these times work. If a new time is arranged, you'll receive a new invitation by email." : `${g(gd, "شكرًا لك", "شكرًا لكِ")} — بلّغنا الفريق إن المواعيد ما تناسب. إذا تحدّد موعد جديد ${g(gd, "بيوصلك", "بيوصلكِ")} إيميل فيه دعوة جديدة.`}</p>
             ) : null}

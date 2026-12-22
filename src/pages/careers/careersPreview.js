@@ -8,6 +8,8 @@
  * writes them from the applicant's answers).
  */
 
+import { GEN_FIELDS } from "./general";
+
 const G = (g, m, f) => (g === "f" ? f : m);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -72,6 +74,7 @@ const RP3 = [
 
 function voiceTasks(s) {
   const { role, g, done, attempts } = s;
+  if (role === "general") return genVoiceTasks(s);
   if (role === "sales") {
     return [
       { kind: "voice_ar", title_ar: "تعريف بنفسك (تسجيل صوتي)", min_s: 30, max_s: 60, done: !!done.voice_ar, key: true, note_ar: VOICE_KEY_LINE(g),
@@ -96,7 +99,7 @@ function voiceTasks(s) {
   ];
 }
 
-const handoff = (s) => (s.role === "sales"
+const handoff = (s) => (s.role === "general" ? genText(s).handoff : s.role === "sales"
   ? `باقي الخطوة الأهم: ثلاث تسجيلات صوتية قصيرة — تعريف بنفسك، ومكالمتين تمثيليتين.\n\n${VOICE_KEY_LINE(s.g)}`
   : G(s.g, "باقي خطوة أخيرة: تسجيلين صوتيين قصيرين — دقيقة بالإنجليزي، و20 ثانية بالعربي تشرح فيها قاعدة بسيطة.",
     "باقي خطوة أخيرة: تسجيلين صوتيين قصيرين — دقيقة بالإنجليزي، و20 ثانية بالعربي تشرحين فيها قاعدة بسيطة."));
@@ -206,6 +209,13 @@ function pledgeText(role, g, name) {
 }
 const todayAr = () => new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn", { timeZone: "Asia/Riyadh", day: "numeric", month: "long", year: "numeric" }).format(new Date());
 function pledgeView(s) {
+  if (s.role === "general") {
+    const signed = s.pledge === "signed";
+    const en = s.lang === "en";
+    return { ref: "FL-P-0000", status: s.pledge || "pending", title: en ? "Trial-period commitment pledge" : "تعهّد الالتزام بالفترة التجريبية", text: genPledgeText(s),
+      name: s.name, applicant_code: "A-0000", date: en ? new Date().toISOString().slice(0, 10) : todayAr(), version: "v1", lang: s.lang, role: s.role, gender: s.g,
+      signed_name: signed ? s.signedName : null, signed_at: signed ? new Date().toISOString() : null, signed, declined: s.pledge === "declined" };
+  }
   const signed = s.pledge === "signed";
   return { ref: "FL-P-0000", status: s.pledge || "pending", title: "تعهّد الالتزام بالفترة التجريبية", text: pledgeText(s.role, s.g, s.name),
     name: s.name, applicant_code: "A-0000", date: todayAr(), version: "v1", lang: "ar", role: s.role, gender: s.g,
@@ -214,6 +224,112 @@ function pledgeView(s) {
 const normName = (x) => String(x || "").toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, "")
   .replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
   .replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
+
+/* ── «تقديم عام» (role general): same wording as hiring-interview general.ts, in the page's language ── */
+/** first question and field task, each as [masculine, feminine, English] */
+const GEN_CFG = {
+  marketing_content: { first: ["حدّثني عن خبرتك في التسويق أو كتابة المحتوى: وش اشتغلت عليه، ولمين، وكم سنة تقريبًا؟", "حدّثيني عن خبرتك في التسويق أو كتابة المحتوى: وش اشتغلتي عليه، ولمين، وكم سنة تقريبًا؟", "Tell me about your experience in marketing or content: what have you worked on, for whom, and for roughly how many years?"],
+    task: ["تخيّل إن عندك 15 ثانية فيديو تعرّف فيها بأكاديمية طلاقة لشخص يستحي يتكلم إنجليزي. قل لنا الفكرة: وش أول جملة، وليش بتوقف الشخص عندها؟", "تخيّلي إن عندك 15 ثانية فيديو تعرّفين فيها بأكاديمية طلاقة لشخص يستحي يتكلم إنجليزي. قولي لنا الفكرة: وش أول جملة، وليش بتوقف الشخص عندها؟", "Imagine you have a 15-second video to introduce Fluentia Academy to someone who is shy about speaking English. Tell us the idea: what is the first line, and why would it make them stop?"] },
+  design: { first: ["حدّثني عن خبرتك في التصميم: وش نوع التصاميم اللي تسويها، وبأي برامج، وكم سنة تقريبًا؟", "حدّثيني عن خبرتك في التصميم: وش نوع التصاميم اللي تسوينها، وبأي برامج، وكم سنة تقريبًا؟", "Tell me about your design experience: what kind of design do you do, with which tools, and for roughly how many years?"],
+    task: ["اختر تصميم سوّيته أنت، واشرحه لنا كأننا ما نشوفه: وش كان المطلوب، ووش أهم قرار أخذته فيه، وليش؟", "اختاري تصميم سوّيتيه أنتِ، واشرحيه لنا كأننا ما نشوفه: وش كان المطلوب، ووش أهم قرار أخذتيه فيه، وليش؟", "Pick one design you made yourself and explain it as if we can't see it: what was the brief, what was the most important decision you made, and why?"] },
+  video: { first: ["حدّثني عن خبرتك في المونتاج أو التصوير: وش نوع الفيديوهات اللي اشتغلت عليها، وبأي برامج، وكم سنة تقريبًا؟", "حدّثيني عن خبرتك في المونتاج أو التصوير: وش نوع الفيديوهات اللي اشتغلتي عليها، وبأي برامج، وكم سنة تقريبًا؟", "Tell me about your experience in video or editing: what kind of videos have you worked on, with which software, and for roughly how many years?"],
+    task: ["عندك تسجيل درس مدته عشر دقايق، والمطلوب مقطع 30 ثانية للجوال. قل لنا كيف تختار اللقطة، وكيف تبدأ المقطع، وكيف تقفله؟", "عندك تسجيل درس مدته عشر دقايق، والمطلوب مقطع 30 ثانية للجوال. قولي لنا كيف تختارين اللقطة، وكيف تبدئين المقطع، وكيف تقفلينه؟", "You have a ten-minute lesson recording and need a 30-second vertical clip. Tell us how you choose the moment, how you open the clip, and how you end it."] },
+  programming: { first: ["حدّثني عن خبرتك في البرمجة أو التقنية: وش المشاريع اللي اشتغلت عليها، وبأي لغات أو أدوات، وكم سنة تقريبًا؟", "حدّثيني عن خبرتك في البرمجة أو التقنية: وش المشاريع اللي اشتغلتي عليها، وبأي لغات أو أدوات، وكم سنة تقريبًا؟", "Tell me about your experience in programming or tech: what projects have you worked on, with which languages or tools, and for roughly how many years?"],
+    task: ["اشرح لشخص ما يعرف بالتقنية مشكلة تقنية حلّيتها بنفسك: وش كان الخلل، وكيف عرفت سببه، وكيف تأكدت إنه انحل؟", "اشرحي لشخص ما يعرف بالتقنية مشكلة تقنية حلّيتيها بنفسك: وش كان الخلل، وكيف عرفتي سببه، وكيف تأكدتي إنه انحل؟", "Explain to someone who isn't technical a technical problem you solved yourself: what was wrong, how did you find the cause, and how did you make sure it was fixed?"] },
+  sales: { first: ["حدّثني عن خبرتك في المبيعات: وش كنت تبيع، ولمين، وكيف (مكالمات، لقاءات، رسائل)، وكم سنة تقريبًا؟", "حدّثيني عن خبرتك في المبيعات: وش كنتي تبيعين، ولمين، وكيف (مكالمات، لقاءات، رسائل)، وكم سنة تقريبًا؟", "Tell me about your sales experience: what did you sell, to whom, how (calls, meetings, messages), and for roughly how many years?"],
+    task: ["تخيّل إنك تكلم شخص مهتم، وقال لك: «بفكّر وأرجع لك». رد عليه بصوتك الحين كأنك معه في المكالمة. ما تحتاج تذكر أسعار.", "تخيّلي إنك تكلمين شخص مهتم، وقال لك: «بفكّر وأرجع لك». ردّي عليه بصوتك الحين كأنك معه في المكالمة. ما تحتاجين تذكرين أسعار.", "Imagine you are talking to an interested customer and they say: \"I'll think about it and get back to you.\" Reply out loud as if you were on the call. No need to mention prices."] },
+  customer_service: { first: ["حدّثني عن خبرتك في خدمة العملاء: وين اشتغلت، وكيف كنت تتواصل معهم (مكالمات، محادثات، إيميل)، وكم سنة تقريبًا؟", "حدّثيني عن خبرتك في خدمة العملاء: وين اشتغلتي، وكيف كنتي تتواصلين معهم (مكالمات، محادثات، إيميل)، وكم سنة تقريبًا؟", "Tell me about your customer service experience: where did you work, how did you talk to customers (calls, chat, email), and for roughly how many years?"],
+    task: ["طالبة تقول لك وهي زعلانة: «حصتي تغيّر وقتها مرتين وما أحد قال لي». ردّ عليها بصوتك الحين كأنك تكلمها.", "طالبة تقول لك وهي زعلانة: «حصتي تغيّر وقتها مرتين وما أحد قال لي». ردّي عليها بصوتك الحين كأنك تكلمينها.", "An upset student tells you: \"My class time changed twice and nobody told me.\" Reply out loud as if you were talking to them."] },
+  operations: { first: ["حدّثني عن خبرتك في الإدارة أو العمليات: وش كنت مسؤول عنه، ومع كم شخص، وكم سنة تقريبًا؟", "حدّثيني عن خبرتك في الإدارة أو العمليات: وش كنتي مسؤولة عنه، ومع كم شخص، وكم سنة تقريبًا؟", "Tell me about your experience in management or operations: what were you responsible for, with how many people, and for roughly how many years?"],
+    task: ["صارت ثلاث أشياء في نفس الساعة: مدرّب اعتذر عن حصة قريبة، وطالب ما يقدر يدخل حسابه، ومديرك يبغى تقرير اليوم. قل لنا وش تسوي أول، وثاني، وثالث، وليش؟", "صارت ثلاث أشياء في نفس الساعة: مدرّب اعتذر عن حصة قريبة، وطالب ما يقدر يدخل حسابه، ومديرك يبغى تقرير اليوم. قولي لنا وش تسوين أول، وثاني، وثالث، وليش؟", "Three things happen in the same hour: a trainer cancels a class that starts soon, a student can't log in, and your manager wants a report today. Tell us what you do first, second and third, and why."] },
+  other: { first: ["حدّثني عن خبرتك في مجالك: وش اشتغلت عليه بالضبط، ووين، وكم سنة تقريبًا؟", "حدّثيني عن خبرتك في مجالك: وش اشتغلتي عليه بالضبط، ووين، وكم سنة تقريبًا؟", "Tell me about your experience in your field: what exactly have you worked on, where, and for roughly how many years?"],
+    task: ["اختر موقف حقيقي صعب من شغلك في مجالك، وقل لنا: وش صار، ووش سويت أنت بالضبط، ووش كانت النتيجة؟", "اختاري موقف حقيقي صعب من شغلك في مجالك، وقولي لنا: وش صار، ووش سويتي أنتِ بالضبط، ووش كانت النتيجة؟", "Pick a real, difficult situation from your work in your field and tell us: what happened, what exactly did you do, and what was the result?"] },
+};
+const pickL = (s, v) => (s.lang === "en" ? v[2] : G(s.g, v[0], v[1]));
+const genText = (s) => (s.lang === "en" ? {
+  hi: `Hi ${s.first}! I'm the hiring assistant at Fluentia Academy.`,
+  open: ["Before we start, let me be straight with you about this application:",
+    "• This is an open application, not a specific vacancy. We keep it on file, and we go back to it when we need someone in your field.",
+    "• Our team is small and works online, so each person owns their work and its deadlines.",
+    "• There's a trial period before any final offer, and if you reach it you need to complete all of it."].join("\n"),
+  q: "Would you like to go ahead?",
+  opts: [{ id: "yes", label: "I understand, and I'm serious about continuing" }, { id: "no", label: "No, it's not for me" }],
+  str: "What are your strengths that help you handle work pressure and keep to deadlines? Give examples from your life or your work.",
+  ack: "Thank you.", first: "First question: ",
+  chat: ["Can you give me one concrete example of work you're proud of, and your part in it?", "When could you start?"],
+  thanks: "Thank you for your time and your answers.",
+  handoff: "One last step: two short voice recordings — introduce yourself, then a short task from your field (30 to 60 seconds each).",
+} : {
+  hi: `أهلًا ${s.first}! أنا مساعد التوظيف في أكاديمية طلاقة.`,
+  open: [G(s.g, "قبل ما نبدأ، خلني أكون صريح معك عن هذا التقديم:", "قبل ما نبدأ، خليني أكون صريح معك عن هذا التقديم:"),
+    "• هذا تقديم مفتوح، مو على وظيفة محددة. نحتفظ بطلبك، ونرجع له لما نحتاج أحد في مجالك.",
+    "• فريقنا صغير وشغلنا أونلاين، فكل شخص مسؤول عن شغله ومواعيد تسليمه.",
+    G(s.g, "• فيه فترة تجريبية قبل القبول النهائي، ولازم تلتزم فيها كاملة إذا وصلت لها.", "• فيه فترة تجريبية قبل القبول النهائي، ولازم تلتزمين فيها كاملة إذا وصلتي لها.")].join("\n"),
+  q: "وش قرارك؟",
+  opts: [{ id: "yes", label: G(s.g, "فاهم طبيعة التقديم وجاد إني أكمل", "فاهمة طبيعة التقديم وجادة إني أكمل") }, { id: "no", label: "لا، مو مناسب لي" }],
+  str: G(s.g, "إيش نقاط قوتك اللي تخليك تتحمّل ضغط الشغل وتلتزم بمواعيده؟ اذكر أمثلة من حياتك أو شغلك.", "إيش نقاط قوتك اللي تخليك تتحمّلين ضغط الشغل وتلتزمين بمواعيده؟ اذكري أمثلة من حياتك أو شغلك."),
+  ack: G(s.g, "شكرًا لك.", "شكرًا لكِ."), first: "أول سؤال: ",
+  chat: [G(s.g, "اعطني مثال واحد على شغل تفتخر فيه، ووش كان دورك فيه؟", "اعطيني مثال واحد على شغل تفتخرين فيه، ووش كان دورك فيه؟"),
+    G(s.g, "متى تقدر تبدأ؟", "متى تقدرين تبدئين؟")],
+  thanks: G(s.g, "شكرًا لك على وقتك وإجاباتك.", "شكرًا لكِ على وقتك وإجاباتك."),
+  handoff: "باقي خطوة أخيرة: تسجيلين صوتيين قصيرين — تعرّف بنفسك، وبعدها مهمة قصيرة من مجالك (30 إلى 60 ثانية لكل وحدة).",
+});
+function genVoiceTasks(s) {
+  const en = s.lang === "en";
+  const intro = en ? "voice_en" : "voice_ar";
+  return [
+    { kind: intro, title_ar: en ? "Introduce yourself (voice note)" : "تعريف بنفسك (تسجيل صوتي)", min_s: 30, max_s: 60, done: !!s.done[intro],
+      prompt_ar: en ? "Introduce yourself in 30 to 60 seconds: what you do, and the piece of work that best shows your level."
+        : G(s.g, "عرّف بنفسك في 30 إلى 60 ثانية: وش مجالك، ووش أكثر شغل يبيّن مستواك؟", "عرّفي بنفسك في 30 إلى 60 ثانية: وش مجالك، ووش أكثر شغل يبيّن مستواك؟") },
+    { kind: "voice_task", title_ar: en ? "A short task from your field" : "مهمة قصيرة من مجالك", min_s: 30, max_s: 60, done: !!s.done.voice_task,
+      prompt_ar: pickL(s, GEN_CFG[s.field].task) },
+  ];
+}
+function genReceived(s) {
+  if (s.lang !== "en") return previewOutcome("received", s.g, s.name);
+  return { kind: "received", title_ar: "Your application has been received", need_email: false, email_hint: "pr•••••@example.com",
+    body_ar: "Thank you! We review every application carefully.",
+    points: ["If you're shortlisted for an interview, you'll receive an email with the invitation and the time.",
+      "There's no need to contact us about your application; we'll write to you by email."] };
+}
+function genPledgeText(s) {
+  const n = s.name;
+  const f = s.field === "other" ? "" : GEN_NAMES[s.field][s.lang === "en" ? 1 : 0];
+  if (s.lang === "en") return [
+    `I, ${n}, submitting a general application${f ? ` (${f})` : ""} to Fluentia Academy, confirm that I have read about the nature of this application and its requirements. If I am accepted for the trial period, I commit to the following:`,
+    "1. Completing the full trial period as set by the Academy, without withdrawing or excusing myself, except for a genuine emergency, in which case I will inform the Academy immediately.",
+    "2. Keeping to the agreed deadlines and meeting times.",
+    "3. Following the team's instructions and keeping all Academy and student data strictly confidential.",
+    "I understand that the Academy treats this pledge as a formal commitment, and that any breach of it will be recorded on my file."].join("\n");
+  return [`أنا ${n}، ${G(s.g, "المتقدّم", "المتقدّمة")} بتقديم عام${f ? ` في مجال «${f}»` : ""} لدى أكاديمية طلاقة، أقرّ بأني اطّلعت على طبيعة هذا التقديم ومتطلباته، وأتعهّد في حال قبولي للفترة التجريبية بما يلي:`,
+    "1. إكمال الفترة التجريبية كاملة حسب ما تحدده الأكاديمية، دون انسحاب أو اعتذار، إلا لظرف طارئ حقيقي مع إبلاغ الأكاديمية فورًا.",
+    "2. الالتزام بمواعيد التسليم والاجتماعات المتفق عليها.",
+    "3. الالتزام بتعليمات الفريق، والمحافظة على سرّية بيانات الأكاديمية وطلابها.",
+    "وأعلم أن هذا التعهّد يُعدّ التزامًا رسميًا لدى الأكاديمية، وأن الإخلال به يُسجَّل في ملفي."].join("\n");
+}
+/** message / finish / pledge for a general preview session. */
+function genStep(s, choice, text) {
+  const t = genText(s);
+  if (s.pending === "jp_ok") {
+    if (choice === "no" || /^(لا|no\b)/i.test(String(text || "").trim())) {
+      s.step = "done"; s.pending = null;
+      const c = s.lang === "en"
+        ? { title: "Thank you for being honest", body: "We've saved your details, and you're welcome to apply again later." }
+        : { title: "شكرًا على صراحتك", body: "حفظنا بياناتك، وإذا تغيّر وضعك مستقبلًا، حيّاك تقدّم من جديد." };
+      return { reply: c.body, step: "done", options: null, outcome: { kind: "withdrew", title_ar: c.title, body_ar: c.body } };
+    }
+    s.pending = "jp_str";
+    return { reply: t.str, step: "chat", options: null, multi: false };
+  }
+  if (s.pending === "jp_str") {
+    s.pending = null;
+    return { reply: `${t.ack}\n\n${t.first}${pickL(s, GEN_CFG[s.field].first)}`, step: "chat", options: null, multi: false };
+  }
+  const q = t.chat[s.turn];
+  s.turn += 1;
+  return q ? { reply: q, step: "chat", options: null } : toVoice(s, t.thanks);
+}
+const GEN_NAMES = Object.fromEntries(GEN_FIELDS.map(([id, ar, en]) => [id, [ar, en]]));
 
 /* ── the session (memory only; a reload starts over) ── */
 let S = null;
@@ -298,6 +414,11 @@ export function previewTag() {
 /** A believable answer for «تخطي هذا السؤال». */
 export function previewSample() {
   if (!S) return { text: "تمام" };
+  if (S.role === "general") {
+    const t = genText(S);
+    if (S.pending === "jp_ok") return { text: t.opts[0].label, choice: t.opts[0].id };
+    return { text: S.lang === "en" ? "I led a small project from the first idea to delivery and kept to the deadline." : "قدت مشروع صغير من الفكرة إلى التسليم والتزمت بالموعد." };
+  }
   if (S.pending === "slots") return { text: "العصر، المغرب والليل", choice: "afternoon,evening" };
   const opts = optionsFor(S);
   if (opts && S.pending !== "pp_q4") return { text: opts[0].label, choice: opts[0].id };
@@ -309,13 +430,18 @@ export function previewSample() {
 export async function mockCall(action, p = {}) {
   await wait(action === "finish" ? (S?.role === "sales" && !S.pulse?.done ? 400 : 2500) : action === "message" ? 700 : 350);
   if (action === "start") {
-    const role = p.role === "trainer" ? "trainer" : "sales";
+    const role = p.role === "trainer" ? "trainer" : p.role === "general" ? "general" : "sales";
     const g = p.basics?.gender === "f" ? "f" : "m";
-    S = { role, g, name: p.basics?.name || "", step: "chat", pending: "jp_ok", turn: 0, done: {}, attempts: {}, pulse: {}, pledge: null };
+    S = { role, g, lang: p.lang === "en" ? "en" : "ar", field: GEN_CFG[p.field] ? p.field : "other", name: p.basics?.name || "", step: "chat", pending: "jp_ok", turn: 0, done: {}, attempts: {}, pulse: {}, pledge: null };
     const base = { application_id: "preview", token: "preview", resumed: false, needs_cv: false, has_cv: false };
     const age = ageOf(p.birth_date);
     if (age !== null && age < 18) { S.step = "done"; return { ...base, step: "done", messages: [], voice_tasks: [], outcome: previewOutcome("under18", g) }; }
     const first = String(S.name).trim().split(/\s+/)[0] || "";
+    if (role === "general") {
+      S.first = first;
+      const t = genText(S);
+      return { ...base, step: "chat", messages: [{ role: "bot", content: `${t.hi}\n\n${t.open}\n\n${t.q}` }], options: t.opts, multi: false, voice_tasks: voiceTasks(S) };
+    }
     const hi = `أهلًا ${first}! أنا مساعد التوظيف في أكاديمية طلاقة.`.replace("أهلًا !", "أهلًا!");
     const open = `${hi}\n\n${previewText(role, g)}\n\nوش قرارك؟`;
     return { ...base, step: "chat", messages: [{ role: "bot", content: open }], options: optionsFor(S), multi: multiFor(S), voice_tasks: voiceTasks(S) };
@@ -323,6 +449,7 @@ export async function mockCall(action, p = {}) {
   if (!S) throw Object.assign(new Error("preview"), { code: "AUTH", messageAr: "ابدأ المعاينة من جديد." });
   switch (action) {
     case "message": {
+      if (S.role === "general") return genStep(S, p.choice, p.text);
       if (S.pending === "jp_ok" || S.pending === "jp_str") return previewStep(S, p.choice, p.text);
       if (S.role === "sales" && S.step === "pay") return pulse(S, p.choice, p.text);
       if (S.role === "sales" && S.pending) return screening(S, p.choice, p.text);
@@ -346,7 +473,7 @@ export async function mockCall(action, p = {}) {
         return { step: "pay", reply: `${PP_INTRO}\n\n${PP_Q1(S.g)}`, options: null, multi: false };
       }
       if (S.pledge !== "signed") return { step: "pledge", pledge: pledgeView(S) };
-      S.step = "done"; return { outcome: { ...previewOutcome("received", S.g, S.name), pledge: { ref: "FL-P-0000", copy_url: null } } };
+      S.step = "done"; return { outcome: { ...(S.role === "general" ? genReceived(S) : previewOutcome("received", S.g, S.name)), pledge: { ref: "FL-P-0000", copy_url: null } } };
     case "pledge_get": return { pledge: pledgeView(S), copy_url: null };
     case "pledge_sign": {
       if (normName(p.name) !== normName(S.name)) throw Object.assign(new Error("name"), { code: "NAME_MISMATCH", messageAr: "الاسم ما يطابق الاسم المكتوب في طلبك. نرجو كتابته مرة ثانية بنفس الشكل." });
