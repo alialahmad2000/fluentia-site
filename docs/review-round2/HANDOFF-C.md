@@ -47,7 +47,7 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 | P6 | **N15-interview** + kit check on every other long guide / article | DONE (2026-12-22) |
 | P7 | **N14a:** `/tools/cv` builder: form, helpers, templates, live preview, storage | DONE (2026-12-22) |
 | P8 | **N14b:** CV PDF + text output, funnel, SEO, links from `/tools` and the CV article, tracking | DONE |
-| P9 | **QA on production** (spec "QA") + fixes + `C-REPORT.md` | TODO |
+| P9 | **QA on production** (spec "QA") + fixes + `C-REPORT.md` | DONE (2026-12-22) |
 
 ### P1 detail (N9, template pages)
 - Files: `scripts/guide/emails.mjs` (cards, CSS, inline script), `content/emails/*.md` (16 pages, 4 to 5 templates each; 370 distinct placeholders across EN and AR). `/guide/self-introduction-interview` reuses `.em-card` and the copy script: it must keep working unchanged.
@@ -224,3 +224,12 @@ No event carries a typed value (checked in both engines).
 **Not verified:** real iPhone, real TikTok/Instagram browser, Word or an ATS opening the file, events arriving in GA4, a physical print.
 **Blockers:** none. IndexNow not called (the employee SEO session does it once).
 **For P9:** the modern template is two-column: check reading order with `pdftotext -raw` (the default layout mode groups the side labels). Fonts are rebuilt with `scripts/cv-fonts/build.py` (needs fonttools and the upstream OFL files).
+
+### P9 (QA on production + report) · DONE 2026-12-22
+**Did:** independent check of N9, N12, N12b, N12c, N15-interview and N14 on production (Playwright Chromium + WebKit, 390 + 1440): render sweep, email / field / CV flows, privacy, parity over 134 URLs, copy guardrails, Arabic and English read. Report: `docs/review-round2/C-REPORT.md`.
+**Fixed:** one copy bug (the CV in-app warning and FAQ said the opposite of what they meant).
+**Commits (on main):** `af81c4d` fix, plus the report and this entry.
+**Files:** `src/cv/export.js`, `content/guide/tools-cv.md`, `docs/review-round2/{C-REPORT,HANDOFF-C}.md`.
+**Blockers:** none.
+**Not verified:** real iPhone and real Safari, real in-app browsers, a mail app opening, events arriving in GA4/TikTok, a physical print.
+**Needs Ali:** see «Needs Ali» in the report.
