@@ -323,6 +323,12 @@ export const ANCHORS = [60, 65, 67, 70, 72, 75, 80, 83, 90, 100];
 
 /** One paragraph for a STEP score: every sentence comes from stepCards(), nothing is typed twice. */
 export function stepParagraph(s) {
+  const p = stepParts(s);
+  return [...p.tables, `${p.othersLead} ${p.others.join(" ")}`, p.note].join(" ");
+}
+
+/** The same paragraph in pieces (tables, the three single thresholds, the caveat), for a scannable layout. */
+export function stepParts(s) {
   const c = Object.fromEntries(stepCards(s).map((x) => [x.id, x]));
   const parts = [];
   // KSU
@@ -345,13 +351,12 @@ export function stepParagraph(s) {
   } else parts.push("والدرجة أقل من أدنى صف في جدول جامعة الملك عبدالعزيز.");
   // thresholds
   const yes = (need, a, b) => (s >= need ? a : b);
-  parts.push(
-    `أما بقية الجهات فالدرجة ${yes(UQU.step, "تحقق", "لا تحقق")} الحد الأدنى لجامعة أم القرى للدراسات العليا في التخصصات الطبية والعلمية والهندسية والحاسب (ستيب ${UQU.step})، `
-    + `و${yes(SEU.step, "تحقق", "لا تحقق")} شرط معادلة مقرر الإنجليزي في الجامعة السعودية الإلكترونية (ستيب ${SEU.step})، `
-    + `و${yes(KKU.step, "تحقق", "لا تحقق")} شرط ماجستير تدريس اللغة الإنجليزية في جامعة الملك خالد (ستيب ${KKU.step}).`,
-  );
-  parts.push("هذه جداول جهات مختلفة، وكل جهة تقرر ما تقبله، فارجع إلى شرط جهتك.");
-  return parts.join(" ");
+  const others = [
+    `${yes(UQU.step, "تحقق", "لا تحقق")} الحد الأدنى لجامعة أم القرى للدراسات العليا في التخصصات الطبية والعلمية والهندسية والحاسب (ستيب ${UQU.step})،`,
+    `و${yes(SEU.step, "تحقق", "لا تحقق")} شرط معادلة مقرر الإنجليزي في الجامعة السعودية الإلكترونية (ستيب ${SEU.step})،`,
+    `و${yes(KKU.step, "تحقق", "لا تحقق")} شرط ماجستير تدريس اللغة الإنجليزية في جامعة الملك خالد (ستيب ${KKU.step}).`,
+  ];
+  return { tables: parts, othersLead: "أما بقية الجهات فالدرجة", others, note: "هذه جداول جهات مختلفة، وكل جهة تقرر ما تقبله، فارجع إلى شرط جهتك." };
 }
 
 // ── facts for FAQ / llms (derived, never typed again) ────────────────────────

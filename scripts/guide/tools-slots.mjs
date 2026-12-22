@@ -11,7 +11,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   ANCHORS, FACTS, BC_EXAMPLES, BC_URL, IDP, KAU, KKU, KSU, RAW_KINDS, REVIEWED_AR, SEU, UQU,
-  fmtAvg, fmtBand, overallBand, stepParagraph,
+  fmtAvg, fmtBand, overallBand, stepParagraph, stepParts,
 } from "../../src/content/scoreTools.js";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -84,8 +84,15 @@ ${table(
   return `${ksu}\n${kau}\n${thr}`;
 }
 
+// bold the university and, in the single thresholds, the answer (تحقق / لا تحقق)
+const UNI = /(ل?جامعة الملك سعود|ل?جامعة الملك عبدالعزيز|ل?جامعة أم القرى|الجامعة السعودية الإلكترونية|جامعة الملك خالد)/;
+const mark = (text) => esc(text).replace(UNI, "<strong>$1</strong>").replace(/^(و?)(لا تحقق|تحقق)/, (_, w, a) => `${w}<strong class="${a === "تحقق" ? "st-yes" : "st-no"}">${a}</strong>`);
+
 function stepScores() {
-  return `<div class="st-scores">${ANCHORS.map((s) => `<section class="st-score" id="step-${s}" aria-labelledby="step-${s}-h"><h3 id="step-${s}-h">درجة ${s} في ستيب</h3><p>${esc(stepParagraph(s))}</p></section>`).join("")}</div>`;
+  return `<div class="st-scores">${ANCHORS.map((s) => {
+    const p = stepParts(s);
+    return `<section class="st-score" id="step-${s}" aria-labelledby="step-${s}-h"><h3 id="step-${s}-h">درجة ${s} في ستيب</h3><ul>${p.tables.map((t) => `<li>${mark(t)}</li>`).join("")}<li>${esc(p.othersLead)}<ul>${p.others.map((t) => `<li>${mark(t)}</li>`).join("")}</ul></li></ul><p class="st-score-note">${esc(p.note)}</p></section>`;
+  }).join("")}</div>`;
 }
 
 // ── IELTS ────────────────────────────────────────────────────────────────────

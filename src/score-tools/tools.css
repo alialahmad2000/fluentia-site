@@ -44,5 +44,9 @@
 .st-score { padding-block: 14px; border-top: 1px solid var(--il-line); scroll-margin-top: var(--il-anchor); }
 .st-score h3 { margin: 0 0 6px; }
 .st-score p { margin: 0; }
+.st-score ul ul { margin-block: 6px 0; }
+.st-score strong.st-yes { color: var(--il-ok); }
+.st-score strong.st-no { color: var(--il-bad); }
+.st-score .st-score-note { margin-block-start: 8px; font-size: 14px; color: var(--il-ink-3); line-height: 1.7; }
 .il-table small { color: var(--il-ink-3); }
 .il-prose h3[id^="tbl-"] { scroll-margin-top: var(--il-anchor); }
