@@ -3,20 +3,20 @@ theme: light
 slug: english-for-job-interviews
 order: 19
 section: learn
-title: أسئلة مقابلة العمل بالإنجليزي وأجوبتها (STAR)
-description: أسئلة مقابلة العمل بالإنجليزي وأجوبتها: 15 سؤالاً بإجابات نموذجية مترجمة وما يختبره كل سؤال، وطريقة STAR، وأسئلة مقابلات البنوك، وأخطاء متحدثي العربية.
-h1: أسئلة مقابلة العمل بالإنجليزي وأجوبتها: 15 سؤالاً بإجابات مترجمة وطريقة STAR
+title: أسئلة مقابلة عمل بالانجليزي مع الإجابة (مترجمة)
+description: أسئلة مقابلة عمل بالانجليزي مع إجابات جاهزة وترجمتها للعربي، وطريقة STAR، ومحادثة مقابلة كاملة بين شخصين مترجمة سطراً بسطر.
+h1: أسئلة مقابلة عمل بالانجليزي مع الإجابة: 15 سؤالاً مترجمة وطريقة STAR
 crumb: أسئلة مقابلة العمل بالإنجليزي
 summary: 15 سؤالاً من أسئلة مقابلات العمل بالإنجليزي بإجابات نموذجية مترجمة، وطريقة STAR للأسئلة السلوكية، وأسئلة مقابلات البنوك ومصطلحاتها، وأخطاء متكررة عند متحدثي العربية.
 datePublished: 2026-10-27
-dateModified: 2026-12-18
+dateModified: 2026-12-22
 related: workplace-english-phrases, english-for-employees, english-presentations, private-training, english-for-work-saudi
 cta: private
 topics: اضغط على سؤالك وتوصل لجوابه مباشرة
 howto: false
 lang: ar
 ---
-أسئلة مقابلة العمل بالإنجليزي محدودة ومتكررة: تبدأ غالباً بـ Tell me about yourself، وتمر بأسئلة الدافع ونقاط القوة، وتطلب قصصاً من خبرتك تُبنى بطريقة STAR ذات الخطوات الأربع. في دليل أكاديمية طلاقة (Fluentia Academy) 15 سؤالاً بإجابات نموذجية مترجمة، وما يختبره كل سؤال، وأسئلة مقابلات البنوك، وأخطاء متكررة عند متحدثي العربية.
+أكثر أسئلة مقابلة العمل بالانجليزي تكراراً: Tell me about yourself، وWhy should we hire you، ونقاط القوة والضعف، والراتب المتوقع؛ ولكل سؤال هنا إجابة بالإنجليزي وترجمتها للعربي. في دليل أكاديمية طلاقة (Fluentia Academy) 15 سؤالاً بإجابات نموذجية مترجمة، وما يختبره كل سؤال، وأسئلة مقابلات البنوك، وأخطاء متكررة عند متحدثي العربية.
 
 ## ما الأسئلة الأكثر تكراراً، وماذا تقيس فعلاً؟ {card: ماذا تقيس | الجدول الكامل}
 
@@ -345,6 +345,30 @@ lang: ar
 
 وأخطاء حروف الجر واختيار الكلمة من أكثر ما يتكرر فعلاً في كلام المتعلّمين وكتابتهم: رصدت منصّة طلاقة 1,531 خطأ عند 33 متعلّماً، والتفاصيل وحدود العيّنة في [بيانات أخطاء المتعلّمين في أكاديمية طلاقة](/guide/saudi-english-mistakes-data).
 
+## محادثة مقابلة عمل بالانجليزي بين شخصين (مترجمة) {id: interview-conversation} {nav: محادثة مترجمة}
+
+:::brief
+مقابلة قصيرة لوظيفة مكتبية في السعودية بين المُقابِل (Interviewer) والمتقدّم للوظيفة (Candidate)، وتحت كل سطر ترجمته. غيّر التفاصيل لتناسب خبرتك.
+:::
+
+- Interviewer: Good morning, and thank you for coming in. Please have a seat. — صباح الخير، وشكراً على حضورك. المقعد هنا لو سمحت.
+- Candidate: Good morning. Thank you for inviting me. — صباح النور. شكراً على دعوتي.
+- Interviewer: Could you tell me a little about yourself? — ممكن تعريف مختصر عن نفسك؟
+- Candidate: Sure. I have a business degree, and I've worked as an office coordinator in Riyadh for two years. — أكيد. عندي شهادة في إدارة الأعمال، واشتغلت في تنسيق المكتب بالرياض لمدة سنتين.
+- Interviewer: What do you do in your current job? — وش مهامك في وظيفتك الحالية؟
+- Candidate: I schedule meetings, prepare weekly reports, and follow up with suppliers. — أرتّب الاجتماعات، وأجهّز التقارير الأسبوعية، وأتابع مع المورّدين.
+- Interviewer: Why do you want to work with us? — ليش حاب تشتغل معنا؟
+- Candidate: Your company is growing, and this role lets me use my planning skills in a bigger team. — شركتكم تتوسّع، وهذي الوظيفة تخليني أستخدم مهاراتي في التخطيط ضمن فريق أكبر.
+- Interviewer: Can you give me an example of a problem you solved? — تقدر تعطيني مثال على مشكلة حلّيتها؟
+- Candidate: Our reports were often late, so I created a simple shared template. After that, we sent them on time. — كانت تقاريرنا تتأخر كثير، فسويت قالب مشترك بسيط. بعدها صرنا نرسلها في وقتها.
+- Interviewer: How do you handle a busy day? — كيف تتعامل مع يوم مزدحم؟
+- Candidate: I list the tasks, start with the most urgent one, and tell my manager early if something may be late. — أكتب المهام، وأبدأ بالأكثر استعجالاً، وأبلّغ مديري بدري إذا فيه شي ممكن يتأخر.
+- Interviewer: When can you start? — متى تقدر تبدأ؟
+- Candidate: I need to give one month's notice, so I can start next month. — لازم أعطي جهة عملي إشعار شهر، فأقدر أبدأ الشهر الجاي.
+- Interviewer: Do you have any questions for us? — عندك أي أسئلة لنا؟
+- Candidate: Yes. What would you expect from this role in the first three months? — نعم. وش تتوقعون من صاحب هذه الوظيفة في أول ثلاثة أشهر؟
+- Interviewer: That's a good question. Let me explain. — سؤال جيد. خلني أوضّح.
+
 ## كيف يكون التمرين قبل المقابلة؟ {card: التمرين | Practice}
 
 :::brief
@@ -382,6 +406,15 @@ lang: ar
 
 ### ما الرد على سؤال الراتب المتوقع بالإنجليزي؟
 نطاق مبني على بحث مسبق مع إبداء المرونة، مثل: Based on my research and experience, I'm looking for something in the range of ... but I'm open to discussing the full package. — بناءً على بحثي وخبرتي أتوقع نطاقاً بين ... ويسعدني مناقشة العرض كاملاً.
+
+### كيف أجهز لمقابلة عمل بالانجليزي؟
+اقرأ وصف الوظيفة، وجهّز تعريفك عن نفسك و3–4 قصص من خبرتك، ثم تدرّب عليها بصوت عالٍ. جملة تفتتح بها: Thank you for the opportunity. I've prepared a few examples from my experience. — شكراً على الفرصة، جهّزت أمثلة من خبرتي.
+
+### هل أقدر أجاوب بجمل بسيطة؟
+نعم، الجملة القصيرة الواضحة مع مثال حقيقي تكفي، والأهم أن يفهمك المُقابِل. مثال: I work in customer service. I solve problems and help people every day. — أشتغل في خدمة العملاء، وأحل المشاكل وأساعد الناس كل يوم.
+
+### وش أقول إذا ما فهمت السؤال؟
+اطلب إعادة صياغته بهدوء بدل ما تخمّن: Sorry, could you say that in a different way? — عذراً، ممكن تقولها بطريقة ثانية؟
 
 ### هل تشمل برامج أكاديمية طلاقة التدريب على مقابلات العمل؟
 نعم، برنامجا التدريب الفردي والتدريب الفردي المكثّف يشملان التدريب على مقابلات العمل والعروض التقديمية والتحدّث أمام الجمهور.

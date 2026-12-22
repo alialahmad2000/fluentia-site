@@ -224,14 +224,15 @@ const flat = (bl) => bl.flatMap((b) => (b.type !== "box" ? [b] : ["brief", "summ
  * Navigation notes at the end of a heading (N15), never part of its text:
  *   ## عنوان طويل {nav: اسم قصير}               the name in the contents list, the phone bar and «التالي»
  *   ### Question {card: اسم قصير | English line}  a topic card in the first screen (and an anchor, for an H3)
+ *   ## عنوان {id: english-anchor}                a fixed anchor for a section added later, so #s1, #s2… don't shift
  */
-const HEAD_NOTE = /\s*\{(nav|card):\s*([^{}]+?)\s*\}\s*$/;
+const HEAD_NOTE = /\s*\{(nav|card|id):\s*([^{}]+?)\s*\}\s*$/;
 function headNotes(raw) {
   let text = raw.trim();
   const out = {};
   let m;
   while ((m = text.match(HEAD_NOTE))) { out[m[1]] = m[2]; text = text.slice(0, m.index).trim(); }
-  if (/\{\w+:/.test(text)) fail(`heading «${raw}»: only {nav: …} and {card: …} are known`);
+  if (/\{\w+:/.test(text)) fail(`heading «${raw}»: only {nav: …}, {card: …} and {id: …} are known`);
   return { text, ...out };
 }
 const stripNotes = (md) => md.replace(/^(#{2,3}\s.*)$/gm, (l) => { let t = l; while (HEAD_NOTE.test(t)) t = t.replace(HEAD_NOTE, ""); return t; });
@@ -582,7 +583,7 @@ function renderBlocksLight(bl, toc, lang, slug, state, { landing = false, nav = 
   const end = () => {
     if (!nav || !seen) return;
     const n = h2s[seen];
-    out.push(IL.nextSection({ next: n && { id: `s${state.h2n + 1}`, text: n.nav || plain(n.text) }, lang }));
+    out.push(IL.nextSection({ next: n && { id: n.id || `s${state.h2n + 1}`, text: n.nav || plain(n.text) }, lang }));
     if (mid[seen]) out.push(mid[seen]);
   };
   const card = (b, id) => {
@@ -618,8 +619,7 @@ function renderBlocksLight(bl, toc, lang, slug, state, { landing = false, nav = 
     }
     end();
     seen += 1;
-    state.h2n += 1;
-    const id = `s${state.h2n}`;
+    const id = b.id || `s${(state.h2n += 1)}`;
     toc.push({ id, text: plain(b.text), label: b.nav || (b.card ? b.card.split("|")[0].trim() : undefined) || (emailTool ? emailNavLabel(plain(b.text)) : undefined) });
     if (b.card) card(b, id);
     out.push(`<h2 id="${id}">${headInline(b.text)}${nav ? IL.hashLink(id) : ""}</h2>`);
