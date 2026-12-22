@@ -4,7 +4,7 @@ Spec (approved, binding): `docs/hero-stage/SPEC.md`. Its appendix is the approve
 Worktree: `~/worktrees/hero-stage`, branch `feat/hero-stage` (this one belongs to this task alone). Site: fluentia.academy, Cloudflare Pages auto-deploys `main`.
 
 ## Phases
-- [ ] P1 TODO: Part A, hero (before screenshots and LCP/CLS baseline first). Push to `feat/hero-stage` only.
+- [x] P1 DONE (2026-12-22, `2956050`): Part A, hero. See Log.
 - [ ] P2 TODO: Part B, navy header on every light page. Push to `feat/hero-stage` only.
 - [ ] P3 TODO: Part C, chat panel and launcher look. Push to `feat/hero-stage` only.
 - [ ] P4 TODO: whole-spec check ("Check before shipping" 1-6) with fresh eyes, fix what is visible, ship A-C to `main` as one release, verify live by content, after screenshots to `~/Downloads/fluentia-hero-live/`.
@@ -39,3 +39,34 @@ Worktree: `~/worktrees/hero-stage`, branch `feat/hero-stage` (this one belongs t
 - Nothing in QA may message a real visitor or student. Never load-test production.
 
 ## Log
+
+### P1, hero (commit `2956050`, not on `main`)
+**Done:** new first screen on `/` (`HeroStage.jsx` + `hero-stage.css`), prerendered as finished scene 1; switch `HOME_HERO` in `src/content/heroView.js` (`README.md` here); A/B entry in `docs/homepage-swap/AB-TEST.md`.
+**Files:** those four (plus `README.md`), `PreviewLight.jsx`, `NextLanding.jsx` (`heroSlot`), `DawnHero.jsx` (two `export` words only), `src/chat/launcher.js` (`[data-chat-avoid]`).
+Class prefix is `hstg`: `hs-` collides with `dawn.css`.
+
+**Before shots and method:** `~/Downloads/fluentia-hero-live/before/` (`method/measure.mjs <url> 7`; `serve.mjs <dist> <port>`; `pw.mjs` borrows Playwright from `~/projects/fluentia-lms`). After shots: `~/Downloads/fluentia-hero-live/after-p1/` (8 sizes, Chromium + WebKit, 3 scenes, `?h=a|b`).
+
+**LCP / CLS**, local build, 7 runs, median, third parties blocked. Old and new measured the same morning; the machine was shared, so compare within a row only.
+| | LCP old -> new (ms) | CLS old -> new |
+|---|---|---|
+| phone 390, 4x CPU, 1.6 Mbps, A | 936 -> 880 | 0.0175 -> 0.0007 |
+| phone B | 932 -> 876 | 0.0181 -> 0.0007 |
+| desktop 1440, 10 Mbps, A | 276 -> 256 | 0.0080 -> 0.0107 |
+| desktop B | 268 -> 260 | 0.0081 -> 0.0056 |
+| phone A at 900 kbps (font arrives late) | - | 0.28 -> 0.052 |
+
+(The first baseline run, under heavier load, read phone LCP 1488: `before/lcp-cls-before.jsonl`.)
+
+**Checked:** no horizontal scroll at the 8 sizes; 1280x720 shows tabs and the whole gold card; B is one line at 390 and 1440; card height equal across scenes at 11 widths (320-1920); autoplay one round then stop, pauses (hover, focus, off screen, hidden tab), tap stops; reduced motion; keyboard; no console or hydration errors (only blocked third parties); text contrast AA (scene 1); `/home-dark`, `/home-v1`, `/join` pixel-identical to before; `HOME_HERO="phone"` pixel-identical to the old hero.
+
+**Open / not matching:**
+- **First visit on a phone or tablet, the cookie card covers the tabs or the gold card** until answered (390, 360: first screen; 768: after a small scroll). From 1024 up it is moved to the copy side. `CookieBanner.jsx` was not changed; P4 decides whether to make it slim on `/` below 1024. The chat launcher covers nothing.
+- Header is a stopgap (block at the top of `hero-stage.css`): smaller brand than the design, and at 400 px and below no wordmark and no gold CTA; menu button outlined. **P2 replaces it.** Launcher and chat panel look: P3.
+- The design was drawn at 1440 and phone width. At 1024-1200 the adults link wraps to a second row. The card is about 25 px taller than the design on phones (room for the two-line explanation of scene 3, so the height never jumps).
+- On phones the headline and paragraph reserve their final height (`min-height` near the top of the stage section) against the late-font jump. Re-check if either text changes.
+- Not tested on a real iPhone, nor on Safari older than 16.
+- `npm install` was needed once in this worktree (`jspdf` missing); lockfile unchanged.
+- `origin/main` is 5 commits ahead (none touches P1's files, but `vite.config.js` and `vite.ssr.config.js` changed): after P4's rebase, rebuild and re-look.
+- `AB-TEST.md` dates the layout change 2026-12-22; P4 corrects it if the release is later.
+
