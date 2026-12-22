@@ -7,7 +7,7 @@ Worktree: `~/worktrees/hero-stage`, branch `feat/hero-stage` (this one belongs t
 - [x] P1 DONE (2026-12-22, `2956050`): Part A, hero. See Log.
 - [x] P2 DONE (2026-12-22, `dbf4fea` + `64087a9`): Part B, navy header. See Log.
 - [x] P3 DONE (2026-12-22, `cadbe7c`): Part C, white chat panel over a navy dim, compact height, white launcher. Pushed to `feat/hero-stage`. See "P3" in the log.
-- [ ] P4 TODO: whole-spec check ("Check before shipping" 1-6) with fresh eyes, fix what is visible, ship A-C to `main` as one release, verify live by content, after screenshots to `~/Downloads/fluentia-hero-live/`.
+- [x] P4 DONE (2026-12-22, `1842cf7` on `main`): Parts A-C checked, fixed, shipped and verified live by content. See "P4" in the log.
 - [ ] P5 TODO: Part D, outage recovery (site + LMS/Supabase), ship and verify.
 
 ## Rules for every phase
@@ -101,3 +101,33 @@ Class prefix is `hstg`: `hs-` collides with `dawn.css`.
 - At 360x740 it can rest on 15% of one footer text link (the existing under-a-quarter rule for links).
 - Desktop page behind the dim still scrolls with the wheel (no scroll lock, to avoid layout shift).
 - P4: `origin/main` had no changes in `src/chat`, `scripts/guide`, `src/main.jsx` or `scrollLock.js` at P3's end.
+
+### P4, whole check and release (on `main`: `1842cf7`, 2026-12-22 19:10)
+**On main after the rebase** (the hashes above are pre-rebase): spec `79fa78c`, P1 `a365443`, P2 `bd40da9` + `489febc`, P3 `1bba41b`, P4 `1842cf7`. No file overlap with what `main` gained (up to `f0dde40`).
+**Fixed:**
+- First visit: the cookie card on `/` is a slim bar at the bottom edge (136px on phones, was 259 at 390 and 285 at 360; 116px from tablet up). CSS only, in `hero-stage.css`; `CookieBanner.jsx`, its words, choices and consent logic are unchanged.
+- The page behind the chat dim is held still (`panel.js` cancels wheel, touch and scroll keys with nothing to scroll in the panel). No scroll lock, so no jump and no layout shift.
+- The seam at the left edge of the F (real) is gone.
+- 1024-1239px: the three hero actions stay on one row.
+- Launcher: homepage footer links (`.fx-footer a`) are never covered; where the 52px button found no free spot it now tries the 48px one in the corner first (the guide page at 1440x740 had lost the launcher compared with production).
+
+**LCP / CLS on `/`,** same machine, `after/lcp-cls.jsonl` (7 runs, median; before = `main` at `f0dde40`):
+
+| | LCP ms | CLS |
+|---|---|---|
+| phone A | 916 -> 824 | 0.0176 -> 0.0009 |
+| phone B | 920 -> 824 | 0.0181 -> 0.0007 |
+| desktop A | 268 -> 260 | 0.0079 -> 0.0101 |
+| desktop B | 268 -> 256 | 0.0081 -> 0.0076 |
+
+**Checked before shipping** (local build, Chromium + WebKit): the 8 sizes, both headlines, three scenes, chat closed / new / returning / long (backend mocked, no send); header on `/prices`, `/private`, `/business`, `/stories`, `/about`, a guide page, an article at 1440 and 390, top and scrolled; text contrast AA on hero, header, cookie bar and launcher in three scenes; keyboard (rings, Enter on tabs); reduced motion; no console errors; no horizontal scroll; cookie "customise" view at 360x740 and 1280x720.
+**Live:** deployment of `1842cf7` succeeded; `/` is byte-identical to the local build, `/prices`, `/guide/how-it-works`, `/journal/first-ten-minutes` have the same size and asset names. Live screenshots at 1440x900 and 390x844, both engines, chat open (mocked) and closed: `~/Downloads/fluentia-hero-live/after/`. `after-p1/` deleted. `AB-TEST.md` date (2026-12-22) is right.
+**Rollback:** `src/content/heroView.js` `HOME_HERO = "phone"`, build, push (hero only; the header stays navy).
+
+**Left open, with the reason:**
+- Not tested on a real iPhone or Safari older than 16; the touch half of the chat page-hold was not exercised with real touch input. Dragging the page scrollbar still scrolls behind the dim (by design: no scroll lock).
+- First visit on a phone: until answered or scrolled, the slim bar still lies over the top of the stage (the tabs on the first screen at 390 and 360). At 1280x720 it covers the logo row. Smaller would mean changing the words or the choices.
+- Desktop A CLS 0.0079 -> 0.0101: web fonts swapping in (header links, a 4px move of the headline). Removing it means preloading more fonts ahead of the headline; not worth it at a tenth of the 0.1 limit.
+- The launcher may rest on less than a quarter of a large link card or a text link (on phones up to 22%: "Back to top" on `/en/business`, a footer text link on `/prices`). Existing rule, not changed. It never covered the gold card, tabs or a button in the sweeps.
+- It still hides at the top of the guide page at 1280x720 and of `/en/business` at 1440x900: production before this release did the same.
+- From P1-P3, unchanged: 4 topic chips (drawing has 3); launcher 48px on phones and screens under 740px tall; input and chip borders follow the design and are under 3:1; phone header is not in the design; `/private` at 360 shifts about 0.02 on late fonts.
