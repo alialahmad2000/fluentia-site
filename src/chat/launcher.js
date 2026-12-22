@@ -102,7 +102,8 @@ export function installChatLauncher(loadPanel) {
     if (lift > vh * 0.45) return -1;
     // 2) never sit on a button, a field or a last-line link
     const top = vh - gap - lift - h;
-    for (const x of [x0 - 2, x0 + w / 2, x0 + w + 2]) {
+    // dense enough that a small round button (44px) cannot sit between two probes
+    for (const x of [x0 - 2, x0 + w * 0.25, x0 + w * 0.5, x0 + w * 0.75, x0 + w + 2]) {
       for (const y of [top - 2, top + h / 2, top + h + 2]) {
         for (const el of under(x, Math.min(vh - 1, y))) {
           if (el.closest(AVOID) && visible(el)) return -1;
