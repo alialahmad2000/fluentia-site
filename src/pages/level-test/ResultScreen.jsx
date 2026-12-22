@@ -3,6 +3,7 @@ import { goalAr } from './submit';
 import { openRegister } from '../../register/open';
 import { track } from '../../lib/track';
 import { CEFR_NOTE, levelCanDo, levelResult } from '../../lib/levels.js';
+import { SaveFailed, SaveThanks } from '../../lib/leads/LevelTestSaveNotice';
 
 /* The share link carries its own source, so a friend who arrives through it and
  * later takes the test or leaves a number is counted as utm_source=share. */
@@ -49,7 +50,7 @@ const MEANING = [
 const RING_R = 44;
 const RING_C = 2 * Math.PI * RING_R;
 
-export default function ResultScreen({ lead, report, saving }) {
+export default function ResultScreen({ lead, report, saving, saveState }) {
   const [ringOn, setRingOn] = useState(false);
   const [barsOn, setBarsOn] = useState(false);
 
@@ -193,9 +194,13 @@ export default function ResultScreen({ lead, report, saving }) {
           <button type="button" className="lt-btn lt-btn-wa" data-cta="level_test_result" onClick={register}>
             سجّل اهتمامك ←
           </button>
-          <p className="lt-cta-note">
-            نتيجتك محفوظة عندنا باسم {lead.name} — لو ما ضغطت الزر، بنتواصل معك على {lead.phone}.
-          </p>
+          {saveState === 'saved' && (
+            <p className="lt-cta-note">
+              نتيجتك محفوظة عندنا باسم {lead.name} — لو ما ضغطت الزر، بنتواصل معك على {lead.phone}.
+            </p>
+          )}
+          {saveState === 'fallback' && <p className="lt-cta-note" role="status" data-testid="lt-fallback-sent"><SaveThanks name={lead.name} /></p>}
+          {saveState === 'failed' && <p className="lt-cta-note" role="alert" data-testid="lt-unsaved"><SaveFailed /></p>}
         </div>
       </div>
 

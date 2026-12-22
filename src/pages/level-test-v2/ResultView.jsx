@@ -8,7 +8,8 @@ import SunMeter from './SunMeter';
 import { CARD_LINE, CONF_AR, CONF_NOTE, LEVEL_COPY, goalAr, planFor } from './content';
 import { CEFR_NOTE, levelCanDo } from '../../lib/levels.js';
 import { requestReview, resultFields, submitContact } from './api';
-import { ltEvent, trackBookClick } from './events';
+import { ltEvent, trackBookClick, trackContact } from './events';
+import { SaveFailed, SaveThanks } from '../../lib/leads/LevelTestSaveNotice';
 import { drawShareCard } from './shareCard';
 import { openRegister } from '../../register/open';
 
@@ -58,7 +59,11 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake }) {
       // The contact save failed earlier (network): try once more, quietly.
       if (att && run.contactPending) {
         const res = await submitContact(att, { phone: run.phone, goal: run.goal || null, age: run.age || null, name: run.name, ...resultFields(r), answers: run.trail });
-        if (res?.ok && live) setRun((s) => ({ ...s, contacted: true, contactPending: false }));
+        if (res?.ok) {
+          // the first confirmed save counts the lead, unless the outage fallback already did
+          if (!run.leadTracked) trackContact({ attempt: att.id, phone: run.phone, result: r });
+          setRun((s) => ({ ...s, contacted: true, contactPending: false, leadTracked: true }));
+        }
       }
       if (!att) return;
       if (run.contacted || run.phone) {
@@ -146,7 +151,7 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake }) {
       </section>
 
       <section className="lt2-card" aria-labelledby="lt2-next">
-        {sent ? (
+        {sent && !run.contactPending ? (
           <div className="lt2-ok" role="status">
             <h2 className="lt2-h3" id="lt2-next" style={{ marginBottom: 4 }}>وصلتنا بياناتك 🌷</h2>
             <p style={{ margin: 0 }}>بنراجعها ونتواصل معك قريب إن شاء الله.</p>
@@ -154,8 +159,9 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake }) {
         ) : (
           <>
             <h2 className="lt2-h3" id="lt2-next">الخطوة الجاية</h2>
-            {run.contactPending && (
-              <p className="lt2-border" role="status" data-testid="lt2-unsaved">{female ? 'ما قدرنا نحفظ نتيجتك عندنا الحين. سجّلي اهتمامك ونتواصل معك.' : 'ما قدرنا نحفظ نتيجتك عندنا الحين. سجّل اهتمامك ونتواصل معك.'}</p>
+            {run.contactPending && (run.fallbackSent
+              ? <p className="lt2-ok" role="status" data-testid="lt2-fallback-sent" style={{ margin: '0 0 14px' }}><SaveThanks name={run.name} /></p>
+              : <p className="lt2-border" role="alert" data-testid="lt2-unsaved" style={{ marginBottom: 14 }}><SaveFailed /></p>
             )}
             <p style={{ margin: '0 0 14px', color: 'var(--text-2)' }}>{female ? 'اشتركي الحين، ونحدد لك القروب أو البرنامج المناسب لمستواك. أو سجّلي اهتمامك مع نتيجتك ونتواصل معك خلال 24 ساعة.' : 'اشترك الحين، ونحدد لك القروب أو البرنامج المناسب لمستواك. أو سجّل اهتمامك مع نتيجتك ونتواصل معك خلال 24 ساعة.'}</p>
             {/* Join system (2026-12-04): F1 (2026-12-13): pay-first, the primary action is the packages page. */}

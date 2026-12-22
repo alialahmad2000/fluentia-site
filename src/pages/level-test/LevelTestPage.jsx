@@ -11,6 +11,7 @@ import {
 import ResultScreen from './ResultScreen';
 import LevelTestExplainer from './LevelTestExplainer';
 import { startAttempt, finishAttempt, fireTracking, GOALS } from './submit';
+import { sendLevelTestFallback } from '../../lib/leads/levelTestFallback';
 import { track } from '../../lib/track';
 import './levelTest.css';
 
@@ -45,6 +46,7 @@ export default function LevelTestPage({ seoPath = "/level-test" }) {
   const [listeningDone, setListeningDone] = useState(false);
   const [report, setReport] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [saveState, setSaveState] = useState(''); // '' | saved | fallback | failed
 
   const voice = useEnglishVoice(); // undefined = detecting, null = unavailable
 
@@ -167,8 +169,12 @@ export default function LevelTestPage({ seoPath = "/level-test" }) {
     setLead(finalLead);
     setPhase('result');
     setSaving(true);
-    fireTracking(finalLead, report);
-    await finishAttempt({ attemptId, lead: finalLead, report });
+    setSaveState('');
+    // A lead is counted only once it is really saved: by finish, or else by the /register outage fallback.
+    const saved = (await finishAttempt({ attemptId, lead: finalLead, report }))?.ok === true;
+    const fallbackSent = !saved && await sendLevelTestFallback({ name: finalLead.name, phone: finalLead.phone, goal: finalLead.goal, cefr: report.level.cefr, code: report.level.code });
+    if (saved || fallbackSent) fireTracking(finalLead, report);
+    setSaveState(saved ? 'saved' : fallbackSent ? 'fallback' : 'failed');
     setSaving(false);
   }, [attemptId, report]);
 
@@ -254,7 +260,7 @@ export default function LevelTestPage({ seoPath = "/level-test" }) {
         )}
 
         {phase === 'result' && report && (
-          <ResultScreen lead={lead} report={report} saving={saving} />
+          <ResultScreen lead={lead} report={report} saving={saving} saveState={saveState} />
         )}
       </main>
     </div>
@@ -389,14 +395,17 @@ function GateTwo({ lead, onDone }) {
   const [goal, setGoal] = useState('');
   const [err, setErr] = useState({});
 
+  const done = useRef(false); // one submission per gate (double tap)
   const submit = (e) => {
     e.preventDefault();
+    if (done.current) return;
     const next = {};
     const p = normalizePhone(phone);
     if (!p) next.phone = 'اكتب رقم جوال سعودي صحيح — مثال: 0551234567';
     if (!goal) next.goal = 'اختر هدفك';
     setErr(next);
     if (Object.keys(next).length) return;
+    done.current = true;
     onDone({ ...lead, phone: p, goal });
   };
 

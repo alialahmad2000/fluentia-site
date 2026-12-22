@@ -9,6 +9,7 @@ import { SUPABASE_URL } from '../../utils/tracking';
 import { getStoredRef, getVisitorId } from '../../utils/affiliateTracking';
 import { fireTikTokLeadEvents, normalizePhoneE164 } from '../../lib/tiktokPixel';
 import { getAttribution } from '../../lib/attribution';
+import { timedFetch } from '../../lib/timedFetch';
 import { trackOpenAILead } from '../../lib/openaiPixel';
 
 const FN = `${SUPABASE_URL}/functions/v1/level-test-submit`;
@@ -61,7 +62,7 @@ export async function startAttempt(lead) {
 
 export async function finishAttempt({ attemptId, lead, report }) {
   try {
-    const res = await fetch(FN, {
+    const res = await timedFetch(FN, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -96,7 +97,7 @@ export async function finishAttempt({ attemptId, lead, report }) {
         visitor_id: getVisitorId(),
         ...utm(),
       }),
-    });
+    }, 15000);
     return await res.json().catch(() => ({}));
   } catch { return null; }
 }

@@ -15,6 +15,7 @@ import {
 import { GOALS, g } from './content';
 import { resultFields, saveProgress, startAttempt, submitContact, uploadVoice } from './api';
 import { ltEvent, trackContact } from './events';
+import { sendLevelTestFallback } from '../../lib/leads/levelTestFallback';
 import { addSeen, clearRun, hashStr, readRun, readSeen, writeRun } from './run';
 import SunMeter from './SunMeter';
 import ResultView from './ResultView';
@@ -284,9 +285,13 @@ export default function TestApp({ fresh, onExit }) {
       const res = att ? await submitContact(att, payload) : { error: 'network' };
       if (res?.status === 429) return { error: 'too_many' };
       if (res?.status === 400) return { error: 'phone' };
-      trackContact({ attempt: att?.id || 'local', phone, result: s.result });
+      // A lead is counted only once it is really saved: here, or else by the /register outage fallback.
+      const saved = !!res?.ok;
+      const fallbackSent = !saved && await sendLevelTestFallback({ name: s.name, phone, goal, cefr: s.result.level.cefr, code: s.result.level.code });
+      const leadTracked = saved || fallbackSent;
+      if (leadTracked) trackContact({ attempt: att?.id || 'local', phone, result: s.result });
       addSeen(s.responses.map((r) => r.id).concat((s.listen?.blocks || []).map((b) => b.clip)));
-      setRun((x) => ({ ...x, phone, goal, age, phase: 'result', contacted: !!res?.ok, contactPending: !res?.ok, done: true }));
+      setRun((x) => ({ ...x, phone, goal, age, phase: 'result', contacted: saved, contactPending: !saved, fallbackSent, leadTracked, done: true }));
       return { ok: true };
     }} />;
   } else if (run.phase === 'result') {
@@ -650,13 +655,17 @@ function Teaser({ run, onSubmit }) {
   const [age, setAge] = useState(run.age || '');
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
+  const sending = useRef(false); // a double tap arrives before `busy` re-renders
   const go = async (e) => {
     e.preventDefault();
+    if (sending.current) return;
     const p = localPhone(phone);
     if (!p) { setErr(female ? 'اكتبي رقم جوال سعودي يبدأ بـ 5 (9 أرقام).' : 'اكتب رقم جوال سعودي يبدأ بـ 5 (9 أرقام).'); return; }
     setBusy(true); setErr('');
     const a = Number(age) >= 10 && Number(age) <= 99 ? Number(age) : '';
+    sending.current = true;
     const r = await onSubmit({ phone: p, goal, age: a });
+    sending.current = false;
     setBusy(false);
     if (r?.error === 'too_many') setErr(female ? 'هذا الرقم أكمل الاختبار 3 مرات اليوم. جرّبي بكرة.' : 'هذا الرقم أكمل الاختبار 3 مرات اليوم. جرّب بكرة.');
     else if (r?.error === 'phone') setErr(female ? 'تأكدي من الرقم وحاولي مرة ثانية.' : 'تأكد من الرقم وحاول مرة ثانية.');
