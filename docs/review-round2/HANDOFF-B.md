@@ -42,7 +42,7 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 | P3 | **N8** `/adults` full redesign | DONE (2026-12-22) |
 | P4 | **N3** `/private` polish | DONE |
 | P5 | **N16 backend + admin** (LMS: DB, edge function, both admins) | DONE (2026-12-22); speech-to-text outage needs Ali, see log |
-| P6 | **N16 site**: general application on `/careers` and `/en/careers` | TODO |
+| P6 | **N16 site**: general application on `/careers` and `/en/careers` | DONE |
 | P7 | **QA on production + `B-REPORT.md`** | TODO |
 
 ### P1 detail (N6)
@@ -176,3 +176,12 @@ Long fields (needed, weak_points, progress, body…): `import BODIES from "../..
 4. GitHub Actions does not start (billing limit), so the CI "migrations" check shows red; the same checks pass locally.
 
 **Rollback:** in the LMS, deploy both functions from `f0985ad5` with `--no-verify-jwt`; `git revert fa2285f6 e26cf762`; re-run the old SQL definitions saved in `~/worktrees/_r2-b-rollback-p5/` (functions with their grants + the view). The new columns and wider checks can stay. Undoing only the small-team rule: `executive_lead_intake` from `20261209170000_sprint100k_site_forms.sql`.
+
+### P6 (N16 site) · DONE · 2026-12-22 · commits 8ef3dd7, 1f1bbc0 (on main, live)
+**Live:** https://fluentia.academy/careers and /en/careers: a third path under the two job cards (navy panel «ما لقيت وظيفتك؟ قدّم تقديم عام» / "Don't see your role?"), 8 fields, why, up to 5 links, optional CV, then the usual chat + 2 recordings (`voice_ar`/`voice_en` + `voice_task`) + pledge + outcome. Resume, `?role=general`, invite page and `?preview=1` mocks cover general.
+**Files:** `src/pages/careers/{general.jsx (new), CareersPage.jsx, CareersInvitePage.jsx, careersApi.js, careersPreview.js, careers.css}`, `scripts/seo-lastmod.json`.
+**Decisions:** hero, title, meta description, OG images and consent wording unchanged; no JobPosting (the page has none); general is a separate panel, not a third entry in the roles list; in the general form the field and work come first, then personal details (the two jobs keep their order).
+**Checked:** intercepted-request runs in Chromium and WebKit at 390/1440 (AR+EN form, client and server errors beside their fields, payloads, focus, resume, design / «أخرى» / English walk to the pledge; sales and trainer `start` keys unchanged): 0 failures (Chromium run preceded two small spacing/copy tweaks and the last label change; WebKit run preceded the label change). Parity against the pre-change snapshot passed on the branch preview. Production: page and form screenshots in `~/worktrees/_r2-b-shots/p6-final/`, no page errors, no sideways scroll, 2 job cards, no JobPosting. Live API: a bad field, empty `field_other`, short why and IP link each returned 400 `BAD_INPUT` with the right `field`; no record created.
+**Not verified:** a real end-to-end run (speech-to-text outage, see P5 «Needs Ali» 1). No test data was created, nothing to clean up.
+**For P7:** in desktop WebKit the date-of-birth selects render 25px high (older CSS, all three application forms); every page, home included, logs one console error there. Both predate P6.
+
