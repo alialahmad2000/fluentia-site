@@ -67,7 +67,7 @@ Can-do lines are in the spec, verbatim. Format «المتوسط · B1»; test re
 | P2 | **N7 LMS screens**: every role, old + new admin, join app | DONE |
 | P3 | **N7 site**: levels module, level test, share card, schema, guides, `llms.txt` | DONE |
 | P4 | **N10 foundation + `/try`**, every step and field | DONE (22 Dec 2026) |
-| P5 | **N10**: login family, `/test`, `/verify`, `/testimonials`, `/unsubscribe`, `/preview/verbs-*` | TODO |
+| P5 | **N10**: login family, `/test`, `/verify`, `/testimonials`, `/unsubscribe`, `/preview/verbs-*` | DONE (22 Dec 2026) |
 | P6 | **N10**: `/join/*`, `/enroll/*`, join.fluentia.academy, shared reports, `/parent`, partner public pages | TODO |
 | P7 | **QA on production + `D-REPORT.md`** | TODO |
 
@@ -255,3 +255,48 @@ Can-do lines are in the spec, verbatim. Format «المتوسط · B1»; test re
 - Classes: `gx-h1 gx-h2 gx-h3 gx-lead gx-sub gx-fine gx-kicker`, `gx-card` (`--navy`), `gx-rows` (ruled list), `gx-choices` (`--grid`), `gx-en` (isolated LTR run), `gx-sr`. Tokens `--gx-*` on `.gx` (copied from the site's `il.css`).
 - **A page opts in:** wrap it in `GuestPage`; add its path to `GUEST_LIGHT` in `guestPaths.js` **and** to the same regex in `index.html` (pre-paint; also hides AuroraBackground); give its route `<Suspense fallback={<GuestFallback />}>` in `App.jsx`. Page-only CSS goes in its own file, every rule under `.gx`. `AuthMark` (the mark that lights leaf by leaf) is reusable: see `try-mark` in `trial.css`.
 - Login family: `src/features/auth/` already has its own light design (21 Dec); P5 decides whether to leave it or align header/buttons.
+
+### P5 · N10 login family, `/test`, `/verify`, `/testimonials`, `/unsubscribe` · DONE 22 Dec 2026 (LMS `4345de10`, live)
+
+**Done**
+- `/test`, `/verify/:code`, `/testimonials`, `/unsubscribe` rebuilt on the guest kit. Logic, payloads, wording, quotes and certificate text kept. New: `features/guest/pages.css` (page pieces, all under `.gx`), `features/guest/GuestError.jsx` (light crash screen with the same texts and reload as `PageErrorFallback`, also used by forgot/reset), `GuestFallback` as their loading screen. `GUEST_LIGHT` (and `index.html`) = try, test, testimonials, unsubscribe, verify.
+- Login family: kept the 21 Dec design; only `.fa-btn` radius 12px to pill. No auth logic touched.
+- Fix: a signed-out visitor on `/verify`, `/unsubscribe`, `/partners*`, `/partner/login`, `/partner/set-password` was thrown to `/login` on tab refocus (`publicPaths` in `App.jsx`).
+- `/test` on a failed start now says so in Arabic and links to the site's level test (it printed the raw database error). Stories dates are Gregorian with Western digits; their two «test» buttons now point to the site's level test.
+- Files: `index.html`, `src/App.jsx`, `components/ResetPageButton.jsx`, `features/auth/auth.css`, `features/guest/{GuestError.jsx,pages.css,guestPaths.js}`, `pages/public/{PlacementTest,VerifyCertificate,Testimonials,Unsubscribe}.jsx`, LMS changelog.
+
+**Needs Dr. Ali (found, not changed)**
+1. `/test` is broken in production and always was for visitors: `adaptive-test` returns 500 (inserts `ability_estimates`, a column `test_sessions` does not have; public mode `placement_public` also breaks the type check and the student FK). `test_sessions` and `test_responses` have 0 rows; name and phone are stored nowhere, so it captures no lead. Choose: redirect `/test` to fluentia.academy/level-test (recommended, the site test works and takes leads), or repair the function.
+2. `/testimonials` shows made-up-looking built-in sample stories (the `testimonials` table has 0 rows) with figures nothing backs («200+», «4.9», «5+ دول»). Nothing links to it. Choose: hide/redirect the page, or give real stories.
+
+**Guest-route inventory**
+| Route | Verdict |
+|---|---|
+| `/login`, `/forgot-password`, `/reset-password` | already light (21 Dec), button radius aligned |
+| first login (`ForcePasswordChange`, signed-in gate) | same auth family, radius only |
+| `/partner/login`, `/partner/set-password` | already light (auth family) |
+| `/partner/suspended` | P6 (partner public pages): not looked at |
+| `/try` | moved (P4) |
+| `/test`, `/verify/:code`, `/testimonials`, `/unsubscribe` | moved (P5) |
+| `/preview/verbs-v1..3` | not a public page: owner's noindex preview of a signed-in design on snapshot data, linked nowhere; left |
+| `/join/group`, `/join/group/s/:token`, `/join/:token`, `/enroll/:token`, join.fluentia.academy | P6 |
+| `/r/:token`, `/report/:token`, `/parent`, `/partners`, `/partners/submitted`, `/partners/terms` | P6 |
+| `/offer/:token`, `/pay/thanks`, `/enroll-b/:token`, `/renew/:token` | P6: guest pages the plan did not name |
+| `/account/paused` | signed-in students, not a guest page |
+| `/download` | external redirect |
+| `/`, unknown paths | redirect (no not-found page); signed out, `/` shows the shared dark skeleton for a moment first: shared with signed-in users, left |
+
+**Verified**
+- eslint (`lint:ci`), check-imports, pre-push gate. Vite dev with the functions mocked, 390 WebKit and 1440, two rounds: test welcome / question / answer / analysing / result / share image / start error, certificate and not-found, stories, unsubscribe ask / done / error, login, forgot (request intercepted). No page errors; no overflow on guest pages.
+- `/test` payload: `{action:'start', test_type:'placement', test_mode:'public', student_name, student_phone, skills}` as before. No lead, email or unsubscribe happened.
+- The issued certificate shows the same wording («المستوى الثالث · B1», «شهادة إتمام مستوى»).
+- Sign-in through the form with teststudent: a wrong password went to the real server and showed the error; for the right one the password grant was answered with a real session made by the admin link API (no password on this Mac, no email). Then signed-in visits to the four guest pages and back: app theme, theme-color and background identical before and after, no `.gx` left behind. Sign-out returned to the light login with the token cleared.
+- Preview `4345de1` and production: all pages render `#root`, light where expected, and a tab refocus no longer leaves them. Shots in `~/worktrees/_r2-d-shots/p5/`.
+
+**Not verified**
+- A real password typed and accepted by the server. iOS / Android / Mac shells (safe areas, status bar, autofill, light-to-app hand-off) on a device. First-login screen and partner set-password were not opened. The answer-failed message on `/test` and `GuestError` were not triggered.
+- Seen once, not from this work: signed-in `/student` at 1440 is 182px wider than the window (before any guest page was visited). P7 should look.
+
+**For P6 and P7**
+- P6: rows marked P6 above. Recipe is in the kit guide; add each path to `GUEST_LIGHT` AND `index.html`, `GuestFallback` + `GuestError` on its route, and keep it in `publicPaths` in `App.jsx` (`/offer`, `/r/`, `/report` are not there yet: check them). `pages.css` has reusable rows (`gp-rows`), verdict marks, centre state (`gp-center`, `gp-mark`, `gp-spinner`).
+- P7: judge the items under «Needs Dr. Ali» and «Not verified»; take a real phone / app-shell pass on login.
