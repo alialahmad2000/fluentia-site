@@ -23,7 +23,7 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 ## Phases
 | # | Phase | Status |
 |---|---|---|
-| P1 | Spec Part A (interview page) + Part B (CV article) | TODO |
+| P1 | Spec Part A (interview page) + Part B (CV article) | DONE (00ad823, 2e869f7; live 2026-12-22) |
 | P2 | Spec Part C (meetings, work emails, new `/emails/email-to-manager`) | TODO |
 | P3 | Spec Part D (`/business` disclaimer + FAQ, new `/en/business`, hreflang) | TODO |
 | P4 | Spec Part E («إنجليزي العمل» related-links block) | TODO |
@@ -37,4 +37,24 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 
 ## Phase log
 
+### P1 (2026-12-22) DONE
+Commits on main: `00ad823` (A), `2e869f7` (B). Checked on the branch preview and on fluentia.academy (title, one H1, section anchors, no wa.me).
+
+**Old → new**
+- Interview title: «أسئلة مقابلة العمل بالإنجليزي وأجوبتها (STAR)» → «أسئلة مقابلة عمل بالانجليزي مع الإجابة (مترجمة)». H1: «أسئلة مقابلة العمل بالإنجليزي وأجوبتها: 15 سؤالاً بإجابات مترجمة وطريقة STAR» → «أسئلة مقابلة عمل بالانجليزي مع الإجابة: 15 سؤالاً مترجمة وطريقة STAR».
+- CV `seoTitle`: «سيرة ذاتية بالإنجليزي: أقسام وصيغ جاهزة» → «سيرة ذاتية بالانجليزي جاهزة وقصيرة: نماذج مترجمة». H1: «كتابة سيرة ذاتية بالإنجليزي للوظائف: أقسام وأفعال وصيغ جاهزة» → «سيرة ذاتية بالانجليزي جاهزة: نماذج قصيرة مترجمة للوظائف».
+
+**Done**
+- A: new description and direct answer; 17-line translated dialogue (`#interview-conversation`, before the practice section); 3 FAQ. All existing Q/A kept. «15» is the numbered questions; the page also has 4 unnumbered bank questions.
+- B: new description and direct answer; 3 samples with copy buttons (`#cv-samples`), skills (`#cv-skills`), experience with 4 before/after (`#cv-experience`); 3 FAQ (8 total, the old 5 kept).
+- Old `#s1…` anchors did not move: new headings carry their own id (`{id: …}` in `scripts/build-guide.mjs`; `id` on an h2 block in `ArticlePage.jsx`). Reusable for later phases. New article block type `sample` (name, text, note).
+
+**Files:** `content/guide/english-for-job-interviews.md`, `scripts/build-guide.mjs`, `scripts/seo-lastmod.json`, `src/content/articles.js`, `src/content/articleUpgrades.js`, `src/pages/articles/ArticlePage.jsx`, `src/pages/articles/articles.css`.
+
+**Not verified / limits**
+- Interview page at 390×844: the direct answer only starts at the bottom edge (its first line is partly under the «راسلنا» button), because this hub layout puts the topic buttons above the answer. Layout left as is (Round 2 C does layout on this page).
+- Copy button tested in Chromium only (not Safari/iPhone). No eslint in this worktree. `check-faq-jsonld` needs the prerendered build, so not run locally (`check-jsonld-all` and `check-founder-wording` passed; JSON-LD parsed in the browser on the preview).
+- Local static preview without vite build: fake `dist/` = `public/` + `index.html` + esbuild-minified `src/inner-light/il.css` as `dist/assets/inner-light-dev0.css`, then `node scripts/build-guide.mjs`.
+
 ## Questions for Ali
+- (P1) The CV article now has two close pairs of FAQ (the old «…الراتب أو الصورة…» and «…سطراً بسطر؟» plus the spec's «هل أكتب صورتي؟» and «…حرفياً؟»). Merge each pair into one?
