@@ -7,9 +7,13 @@ import { getWorkPage, termCount, workPath, WORK_HUB_PATH, WORK_PAGES } from "../
 import { workPageSeo, SITE } from "../../content/seo";
 import { useTrialHref } from "../../lib/trialLink";
 import { track } from "../../lib/track";
-import { LightPage, Section, Button, Crumbs, Faq, InPageNav, NextSection, HashLink, SectionsLink, readTime } from "../../inner-light";
+import { LightPage, Section, Button, Crumbs, Faq, NextSection, HashLink, Callout, readTime } from "../../inner-light";
 import PdfDownload from "./PdfDownload";
+import SectionBar from "./SectionBar";
+import TermsBrowser from "./TermsBrowser";
+import { GROUP_LABELS, splitTitle } from "./fieldLabels";
 import "./work.css";
+import "./field.css";
 
 /* ============================================================================
  * /work-english/:slug — one field's work-English glossary.
@@ -58,6 +62,20 @@ function SayButton({ can, say, text }) {
       <span aria-hidden>▶</span>
     </button>
   );
+}
+
+/** A line that mixes the two languages reads in the order of the one that carries it. */
+function Mixed({ text }) {
+  const ar = (text.match(/[\u0600-\u06FF]/g) || []).length;
+  if (!ar) return <span>{text}</span>;
+  if (ar > (text.match(/[A-Za-z]/g) || []).length) {
+    // an Arabic sentence with English words or /sounds/ in it: right to left, each Latin run isolated
+    const parts = text.split(/(\/[^/\u0600-\u06FF]+\/|[A-Za-z]+)/);
+    return <span dir="rtl">{parts.map((s, i) => (i % 2 ? <bdi key={i} dir="ltr">{s}</bdi> : s))}</span>;
+  }
+  const parts = text.split(/(\([^()]*[\u0600-\u06FF][^()]*\))/);
+  // a note in Arabic after the English sentence: its own line, not struck through with it
+  return <span>{parts.map((s, i) => (i % 2 ? <bdi key={i} className="note" dir="rtl">{s}</bdi> : s))}</span>;
 }
 
 /** Every word of the page's data, for the read time. */
@@ -115,7 +133,7 @@ export default function WorkEnglishPage() {
       }
     : null;
 
-  // in-page navigation (N15)
+  // «التالي» at the end of each section, and the bar under the header (N12)
   const sections = [
     ...page.groups.map((g, i) => ({ id: `g-${i}`, text: g.title })),
     { id: "phrases", text: "جمل جاهزة" },
@@ -124,9 +142,30 @@ export default function WorkEnglishPage() {
     ...(page.faq?.length ? [{ id: "faq", text: "أسئلة شائعة" }] : []),
   ];
   const next = (id) => <NextSection next={sections[sections.findIndex((s) => s.id === id) + 1]} />;
+  const bar = [
+    { id: "terms", label: "المصطلحات" },
+    { id: "phrases", label: "الجمل", rest: "الجاهزة" },
+    { id: "mistakes", label: "الأخطاء", rest: "الشائعة" },
+    ...(page.dialogue ? [{ id: "dialogue", label: "الحوار" }] : []),
+    { id: "sample", label: "نموذج", rest: "وحدة" },
+    ...(page.faq?.length ? [{ id: "faq", label: "أسئلة" }] : []),
+  ];
+  const [title, subtitle] = splitTitle(page.h1);
+  const renderTerm = (t) => (
+    <>
+      <div className="we-en"><SayButton can={can} say={say} text={t.en} /><b>{t.en}</b></div>
+      <div className="we-ar">{t.ar}</div>
+      {t.ex ? (
+        <div className="we-ex">
+          <span className="e">{t.ex}</span>
+          {t.exAr ? <span className="a">{t.exAr}</span> : null}
+        </div>
+      ) : null}
+    </>
+  );
 
   return (
-    <LightPage path="/work-english" chunk="WorkEnglishPage" className="we" nav>
+    <LightPage path="/work-english" chunk="WorkEnglishPage" className="we we-field">
       <Seo entry={workPageSeo(page)} />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>
@@ -137,65 +176,61 @@ export default function WorkEnglishPage() {
 
       <Section tight className="we-hero">
         <Crumbs sep="/" items={[{ href: "/", label: "الرئيسية" }, { href: WORK_HUB_PATH, label: "الإنجليزي للعمل" }, { label: page.field }]} />
-        <div className="we-hero-grid">
-          <div>
-            <p className="il-eyebrow">الإنجليزي للعمل</p>
-            <h1 className="il-h1 we-h1">{page.h1}</h1>
-            <p className="il-meta we-meta"><span>{readTime(wordsIn(page))}</span></p>
-            <SectionsLink count={sections.length} />
-            <p className="we-answer">
-              تقدّم أكاديمية طلاقة (<bdi dir="ltr">Fluentia Academy</bdi>) في هذه الصفحة {nTerms} مصطلحاً في {page.field} بالإنجليزي مع الترجمة العربية ومثال لكل مصطلح،
-              و{page.phrases.length} جملة جاهزة و{page.mistakes.length} أخطاء شائعة. القائمة مجانية وقابلة للطباعة بصيغة PDF، وبعدها نموذج وحدة على نص من
-              المجال نفسه بدون حساب. آخر تحديث {page.dateModified}.
-            </p>
-            <div className="we-intro">
-              {page.intro.map((p, i) => <p key={i}>{p}</p>)}
-            </div>
-          </div>
-          <div className="we-aside">
-            <div className="we-stats">
-              <span className="we-stat"><b>{nTerms}</b><span>مصطلحاً</span></span>
-              <span className="we-stat"><b>{page.phrases.length}</b><span>جملة جاهزة</span></span>
-              <span className="we-stat"><b>{page.mistakes.length}</b><span>أخطاء شائعة</span></span>
-            </div>
+        <div className="we-top">
+          <header>
+            <h1 className="il-h1 we-h1">{title}{subtitle ? <>{" "}<span className="sub">{subtitle}</span></> : null}</h1>
+            <p className="we-meta"><span>آخر تحديث {page.dateModified}</span><span>{readTime(wordsIn(page))}</span></p>
+            <p className="we-lead">{nTerms} مصطلحاً مرتبة حسب مواقف العمل، ولكل مصطلح ترجمته العربية ومثال من المجال.</p>
             <div className="we-actions">
-              <PdfDownload slug={page.slug} />
+              <PdfDownload slug={page.slug} variant="primary" />
               <Button
                 href={trialHref}
+                variant="secondary"
                 cta={`work_${page.slug}_top`}
                 onClick={() => track("trial_click", { source: "work_english", field: page.slug, position: "top" })}
               >
                 شوف نموذج وحدة من هذا المجال ←
               </Button>
             </div>
+          </header>
+          <div className="we-sheet-wrap">
+            <div className="we-sheet">
+              <div aria-hidden="true" data-nosnippet="">
+                <div className="we-sheet-top"><b>{page.field}</b><span>من القائمة</span></div>
+                <ul className="we-sheet-rows">
+                  {page.groups[0].terms.slice(0, 3).map((t) => (
+                    <li key={t.en}><span className="e">{t.en}</span><span className="a">{t.ar}</span></li>
+                  ))}
+                </ul>
+              </div>
+              <ul className="we-counts">
+                <li><a href="#terms"><b>{nTerms}</b><span>مصطلحاً</span></a></li>
+                <li><a href="#phrases"><b>{page.phrases.length}</b><span>جملة جاهزة</span></a></li>
+                <li><a href="#mistakes"><b>{page.mistakes.length}</b><span>أخطاء شائعة</span></a></li>
+              </ul>
+            </div>
           </div>
         </div>
       </Section>
 
+      <SectionBar items={bar} />
+
       <Section tight className="we-doc-s">
-        <div className="il-doc we-doc">
-        <InPageNav items={sections} />
-        <div className="we-main" data-il-read>
-        {page.groups.map((g, i) => (
-          <section key={g.title} id={`g-${i}`} className="we-sec">
-            <h2 className="we-h2">{g.title}<HashLink id={`g-${i}`} /></h2>
-            <ul className="we-terms">
-              {g.terms.map((t) => (
-                <li key={t.en} className="we-term">
-                  <div className="we-en"><SayButton can={can} say={say} text={t.en} /><b>{t.en}</b></div>
-                  <div className="we-ar">{t.ar}</div>
-                  {t.ex ? (
-                    <div className="we-ex">
-                      <span className="e">{t.ex}</span>
-                      {t.exAr ? <span className="a">{t.exAr}</span> : null}
-                    </div>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-            {next(`g-${i}`)}
-          </section>
-        ))}
+        <div className="we-main">
+        <div className="we-over">
+          <Callout kind="summary">
+            <p className="we-answer">
+              تقدّم أكاديمية طلاقة (<bdi dir="ltr">Fluentia Academy</bdi>) في هذه الصفحة {nTerms} مصطلحاً في {page.field} بالإنجليزي مع الترجمة العربية ومثال لكل مصطلح،
+              و{page.phrases.length} جملة جاهزة و{page.mistakes.length} أخطاء شائعة. القائمة مجانية وقابلة للطباعة بصيغة PDF، وبعدها نموذج وحدة على نص من
+              المجال نفسه بدون حساب. آخر تحديث <span className="we-nowrap">{page.dateModified}</span>.
+            </p>
+          </Callout>
+          <div className="we-intro">
+            {page.intro.map((p, i) => <p key={i}>{p}</p>)}
+          </div>
+        </div>
+
+        <TermsBrowser slug={page.slug} field={page.field} groups={page.groups} labels={GROUP_LABELS[page.slug] || []} renderTerm={renderTerm} renderNext={next} />
 
         <section id="phrases" className="we-sec">
           <h2 className="we-h2">جمل جاهزة للعمل<small>عبارات تُقال كما هي في مواقف {page.field} اليومية</small></h2>
@@ -216,8 +251,8 @@ export default function WorkEnglishPage() {
           <div className="we-mistakes">
             {page.mistakes.map((m) => (
               <div key={m.wrong} className="we-mistake">
-                <div className="row bad"><i aria-label="خطأ">✕</i><span>{m.wrong}</span></div>
-                <div className="row good"><i aria-label="صحيح">✓</i><span>{m.right}</span></div>
+                <div className="row bad"><i aria-label="خطأ">✕</i><Mixed text={m.wrong} /></div>
+                <div className="row good"><i aria-label="صحيح">✓</i><Mixed text={m.right} /></div>
                 <p className="why">{m.why}</p>
               </div>
             ))}
@@ -242,7 +277,7 @@ export default function WorkEnglishPage() {
           </section>
         ) : null}
 
-        <aside className="we-cta">
+        <aside id="sample" className="we-cta">
           <h2>القائمة تُحفظ… والطلاقة تُبنى بالاستخدام</h2>
           <p>
             في نموذج الوحدة نصّ إنجليزي حقيقي من يوم العمل في {page.field}، ومصطلحاته، وأسئلة عليه،
@@ -302,7 +337,6 @@ export default function WorkEnglishPage() {
 
         <p className="we-foot">أكاديمية طلاقة · آخر تحديث {page.dateModified}</p>
         <nav className="il-backrow" aria-label="العودة"><a href="/">طلاقة</a><a href={WORK_HUB_PATH}>الإنجليزي للعمل ←</a></nav>
-        </div>
         </div>
       </Section>
     </LightPage>
