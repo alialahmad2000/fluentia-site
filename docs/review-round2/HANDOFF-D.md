@@ -64,7 +64,7 @@ Can-do lines are in the spec, verbatim. Format «المتوسط · B1»; test re
 | # | Phase | Status |
 |---|---|---|
 | P1 | **N7 data layer** (LMS): backup, `curriculum_levels`, SQL functions, shared modules, certificates, emails, edge functions | DONE (22 Dec 2026) |
-| P2 | **N7 LMS screens**: every role, old + new admin, join app | TODO |
+| P2 | **N7 LMS screens**: every role, old + new admin, join app | DONE |
 | P3 | **N7 site**: levels module, level test, share card, schema, guides, `llms.txt` | TODO |
 | P4 | **N10 foundation + `/try`**, every step and field | TODO |
 | P5 | **N10**: login family, `/test`, `/verify`, `/testimonials`, `/unsubscribe`, `/preview/verbs-*` | TODO |
@@ -154,3 +154,42 @@ Can-do lines are in the spec, verbatim. Format «المتوسط · B1»; test re
 - The GitHub check `migrations` (predeploy-check) is red on every commit of every session, with no log; it was red before P1. The deploy does not wait for it.
 - `npm run security` still exits 1 on old baseline findings; none names a P1 object.
 - To check a unit page, use a unit with `owner_student_id is null`; the others are personal and answer "not found".
+
+### P2 · N7 LMS screens · DONE 22 Dec 2026 (LMS `f0985ad5`, `c1e79b0e`)
+
+**Shipped**
+- 39 source files plus a `docs/claude/changelog/2026-12.md` entry. Every screen that printed an old level name, its own level map, or a DB name without CEFR now uses `src/lib/levels.js`: old + new admin level tests (incl. the WhatsApp prefill), students, groups, curriculum, progress, content bank, certificates-adjacent labels, enroll-B level picker, register inbox, intro meetings, join app + portal (join list, portal WhatsApp, incoming students), trainer/teacher previews, student curriculum/profile/progress/vocabulary, chat subtitle «حلقة المحادثة · المتوسط · B1», parent page, public testimonials CEFR strip (B2 was wrongly «متقدم»), `/test` (names only; redesign is P5).
+- Edge functions: coach-chat v26, generate-task-briefing v23, ai-submission-feedback v47, all `verify_jwt` false as before (live source matched the repo before deploy), ACTIVE, OPTIONS 200.
+- `c1e79b0e`: the trainer level picker was cut off on phones; now fits «فوق المتوسط · B2».
+- No DB data changed. No DB function or edge function missed by P1 needed a data-layer fix.
+
+**Decisions**
+- `src/lib/levelDescription.js` now returns the spec can-do line (third person), replacing the old verbal-noun descriptions; it matches `description_ar` in the DB.
+- Narrow spots keep CEFR or name alone where both do not fit (student level tabs on phones show CEFR only).
+- Plain «المستوى N» / «م N» number labels are numbers, not names: left.
+- `studentEn.json` old-name keys are dead and harmless; they go on the next extract. No new entries needed (the pattern splitter translates «· name · CEFR»).
+
+**Remaining old-word hits, all stay**
+- TRACK names تأسيس / تطوير (`TRACKS`, lead openers, recordings, placement path); package and brand «طلاقة»; the fluency score «الطلاقة»; XP rank names «طلاقة» / «مبتدئ»; goal «تطوير عام».
+- Ordinary words: «أساسيات» (course titles, curriculum chapter theme «الفصل الأول · أساسيات», can-do line of level 0), «تمكّن/نتمكن», «احتراف», testimonial quote «بثقة كاملة», IELTS «الخطوة الأولى».
+- Self-rating intake buckets مبتدئ / متوسط / متقدم and difficulty سهل / متوسط / متقدم: not the level system. HR «متقدّم» = applicant.
+- `template.js` and `levels.js` legacy lists: needed for already issued certificates.
+- Not shown to users: `docs/`, one-off `scripts/` (provisioning, snapshots), `scripts/curriculum-generator/config.js` (old `name_ar` is read-only config, it does not write level rows), `supabase/seed.sql` (local reseed only, still old names), old migrations.
+- Dead code: `pages/student/StudentCertificate.jsx` and `pages/student/StudentCurriculum.jsx` are not routed (the real pages are `features/certificates/MyCertificates.jsx` and `curriculum/CurriculumBrowser.jsx`).
+
+**Verified on production** (test accounts, magic links without email, writes and analytics blocked; 390 and 1440; screenshots in `~/worktrees/_r2-d-shots/p2/`, not in git)
+- B2 student: curriculum, level page, journey, profile, progress, certificates. A2 student in the English interface (profile response changed in the browser only): home, curriculum, certificates, profile. Chat subtitle. Trainer curriculum, coach. Admin old: level tests, groups, curriculum, progress, join, register. Admin new: level tests, students.
+- New-certificate preview in BOTH admins: «شهادة إتمام المستوى فوق المتوسط (B2)» / "Upper-Intermediate Level (B2)". Nothing issued.
+- All 1178 app chunks and the join chunks fetched: none of the old level names (the only «ثقة كاملة» is the testimonial). `join.fluentia.academy` renders.
+- `lint:ci`, `check-levels --db`, pre-push gates pass.
+
+**Not verified**
+- Signed-in join portal screens (no portal test account); checked by bundle content only.
+- Old admin `/admin/students` (the restricted test admin is redirected); the parent page; a real chat for a B1/B2 group.
+
+**For later phases**
+- P3 (site): send the plain name in `level_ar`; `level_index` is what counts.
+- P5: `/test` and `/testimonials` already use the new names; only the design is left.
+- Existing bug, not from this work: in the NEW admin level-test view the funnel labels are white on cream and unreadable (`components/levelTest/LevelTestV2Panels.jsx` uses the dark theme colours).
+- Test screenshots of team accounts are covered by the notification gate: hide `.ngate` in the script.
+- The pre-push migration-drift gate can refuse for a minute while another session has applied a migration but not yet pushed its file: fetch, rebase, push again.
