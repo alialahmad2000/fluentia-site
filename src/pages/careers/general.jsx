@@ -108,7 +108,7 @@ export function GeneralFields({ en, v, setV, errs, clearErr, saved }) {
 
       {v.field === "other" ? (
         <div className="cr-field">
-          <label htmlFor="cr-field_other">{en ? "Type your field" : "اكتب/ي مجالك"}</label>
+          <label htmlFor="cr-field_other">{en ? "Type your field" : "وش مجالك بالضبط؟"}</label>
           <input id="cr-field_other" value={v.other} maxLength={80} dir="auto" onChange={(e) => set("other", e.target.value, "field_other")}
             aria-invalid={errs.field_other ? "true" : "false"} aria-describedby={errs.field_other ? "cr-field_other-e" : undefined}
             placeholder={en ? "e.g. Accounting" : "مثلًا: المحاسبة"} />
