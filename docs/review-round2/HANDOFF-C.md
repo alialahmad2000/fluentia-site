@@ -39,7 +39,7 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 | P2 | **N9b:** `/emails` index (hero, search + filters) and a full N9 check in both engines | DONE (2026-12-22) |
 | P3 | **N12a:** 11 pre-built branded PDFs, reliable download, print stylesheet | DONE (2026-12-22) |
 | P4 | **N12b-pages:** field pages: hero, sticky section bar, term search + category chips | DONE |
-| P5 | **N12b + N12c:** `/work-english` index: sectors, hero, order | TODO |
+| P5 | **N12b + N12c:** `/work-english` index: sectors, hero, order | DONE (2026-12-22) |
 | P6 | **N15-interview** + kit check on every other long guide / article | TODO |
 | P7 | **N14a:** `/tools/cv` builder: form, helpers, templates, live preview, storage | TODO |
 | P8 | **N14b:** CV PDF + text output, funnel, SEO, links from `/tools` and the CV article, tracking | TODO |
@@ -94,6 +94,9 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 
 | `work_term_filter` | category chip on `/work-english/<slug>` | field, group (`g-N` or `all`), page_path | new |
 | `work_term_search` | first term search on a field page, once per page view | field, page_path | new |
+| `work_sector_jump` | sector tile on `/work-english` | sector (`health`, `business`, `tech`, `admin`), page_path | new |
+
+`work_pdf_download` and `work_glossary_print` now also fire from the 11 PDF links on `/work-english`.
 
 No event carries a typed value (checked in both engines).
 
@@ -107,6 +110,7 @@ No event carries a typed value (checked in both engines).
 | 11 × `/work-english/<slug>` | «طباعة القائمة أو حفظها PDF» is now a link to the ready PDF; added the line «ملف جاهز بتصميم طلاقة.» and the link «فتح ملف PDF». Nothing removed | N12 |
 | 11 × `/work-english/pdf/*.pdf` | new files; `Link: <page>; rel="canonical"` header (`public/_headers`), not in the sitemap | the PDF should not compete with its page |
 | 11 × `/work-english/<slug>` (P4) | Gone: the contents list (h2 «في هذه الصفحة», its `#toc-h` anchor) and the «الأقسام (N)» button, replaced by the sticky section bar and the category chips (same `#g-N` links, short labels); the eyebrow «الإنجليزي للعمل» (still in the breadcrumbs). Added: a short hero lead, «باختصار» label, a sample sheet (aria-hidden, data-nosnippet) with the counts, search box texts. The answer and intro paragraphs now sit below the section bar. H1 text unchanged (split visually); H2/H3, FAQ, terms, anchors unchanged | N12 hero, section bar, search and chips |
+| `/work-english` (P5) | Added: new lead, facts strip, two hero buttons, four sector tiles, H3 per sector with a short line, H2 «كيف تستخدم القوائم» with three steps, H2 «قوائم مجانية قابلة للطباعة» (the former eyebrow text) with 11 PDF links, navy CTA «الخطوة التالية: معرفة المستوى» (the level-test button moved there from the sample box). Moved: long paragraphs below the cards, guide lists after the final CTA; «التسويق» now sits with «البنوك» and «المحاسبة». H1 text unchanged (split visually); title, meta, canonical, JSON-LD, FAQ unchanged. Parity reports one «text missing»: the two button labels that used to be adjacent; both exist | N12b, N12c |
 
 ## Phase log
 
@@ -149,3 +153,12 @@ No event carries a typed value (checked in both engines).
 **Verified:** Chromium + WebKit on a local dev server, all 11 pages at 390 and 1440 (1086 checks each, 0 fails: bar landing and marking, every term found by English and Arabic, variants, empty state, chips + search, `#g-N` under a filter, print view, events without typed text). Preview: served HTML of all 11 holds every term and anchor; JS off (all terms, search hidden, links jump); PDF download (Chromium on preview, WebKit on dev server). Parity 134 URLs: only the rows above plus `/business`, `/emails`, `/llms.txt` as before. Screenshots in `~/worktrees/_r2-c-shots/p4/`, several rounds.
 **Not verified:** real iPhone/Safari and keyboard, in-app browsers, a physical print, events arriving in GA4/TikTok.
 **Blockers:** none.
+
+### P5 (N12b + N12c, `/work-english` index) · DONE 2026-12-22
+**Live:** hero («الإنجليزي للعمل» + lead naming all sectors, «اختر مجالك» / «اطبع قائمة PDF») with four sector tiles listing all 11 fields, all in the first screen at 390×750; then the 11 cards grouped by sector, how to use, 11 PDF downloads, sample, FAQ, level-test CTA, guides.
+**Commit:** `36d31be` (on main).
+**Files (`src/pages/work/`):** new `hubSectors.js`, `HubPdfList.jsx`, `hub.css`; changed `WorkEnglishHub.jsx`, `PdfDownload.jsx` (now also exports `usePdfDownload`, `PdfStatus`), `work.css` (unused hub rules removed).
+**A new work-english field:** add its slug and short name to `hubSectors.js`, otherwise it shows under «مجالات أخرى» with no tile.
+**Verified:** Chromium + WebKit at 390 and 1440. Preview: 11 cards and 11 PDF links visible, card navigation, sector tiles and both hero buttons land below the header, `#sector-tech` deep link, JS off, FAQ, no page errors, no horizontal scroll, in-app user agent shows its message; no horizontal scroll or small targets at 320/360/768/1024 (local). Production: page served and `#root` renders, tiles land below the header, PDFs download byte-identical to the committed files (WebKit 11 × 2 widths × JS on/off). Screenshots: `~/worktrees/_r2-c-shots/p5/`.
+**Not verified:** real iPhone/Safari, real TikTok/Instagram browser, events arriving in GA4/TikTok.
+**Blockers:** none. **Watch:** this Mac's data volume was down to 265 MB free during the phase (swap nearly full); check `df -h /System/Volumes/Data` before P6.
