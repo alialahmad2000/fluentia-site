@@ -6,7 +6,7 @@ Worktree: `~/worktrees/hero-stage`, branch `feat/hero-stage` (this one belongs t
 ## Phases
 - [x] P1 DONE (2026-12-22, `2956050`): Part A, hero. See Log.
 - [x] P2 DONE (2026-12-22, `dbf4fea` + `64087a9`): Part B, navy header. See Log.
-- [ ] P3 TODO: Part C, chat panel and launcher look. Push to `feat/hero-stage` only.
+- [x] P3 DONE (2026-12-22, `cadbe7c`): Part C, white chat panel over a navy dim, compact height, white launcher. Pushed to `feat/hero-stage`. See "P3" in the log.
 - [ ] P4 TODO: whole-spec check ("Check before shipping" 1-6) with fresh eyes, fix what is visible, ship A-C to `main` as one release, verify live by content, after screenshots to `~/Downloads/fluentia-hero-live/`.
 - [ ] P5 TODO: Part D, outage recovery (site + LMS/Supabase), ship and verify.
 
@@ -86,3 +86,18 @@ Class prefix is `hstg`: `hs-` collides with `dawn.css`.
 - Local only, same on the old build: `selfcheck` 9 failures (checkout elite / full-fluency links, `/checkout/welcome`, `/partners/submitted` 404 on a static server); `parity` against `baseline-p4` 69 failures (content drift since that baseline).
 - P4: `origin/main` has moved further (no file overlap with this branch at P2's end). Rebase, rebuild, look again; new pages there get this header too.
 
+### P3, chat panel and launcher (commit `cadbe7c`, not on `main`)
+**Done:** Part C on the React pages and the static guide pages. From 760px: white 372px panel, `#C3CCD8` border, 22px radius, one shadow, navy dim (click, Esc or × closes), height = content up to `min(620px, 100% - 48px)`. White header; visitor bubble navy, team `#F1F3F6`, system note plain grey, send navy. Phones keep the full-height sheet. Launcher white with navy border. No change to copy, storage, network or security code.
+**Behaviour changes that came with it:** Tab is trapped at every width and `aria-modal` is always true; Esc is heard on `document`; an overflowing conversation is a Tab stop; the second click of a double-click on the dim does not close.
+**Files:** `src/chat/{chat.css,panel.js,launcher.js}`, `docs/hero-stage/README.md` ("Chat (part C)").
+**Checked** (Chromium + WebKit, backend mocked in the browser, nothing sent to it): `/`, `/prices`, a guide page, an article at 1440x900, 1280x720, 768x1024, 390x844, 360x740, closed / new / short / long; contact step, bad contact, pending, send error, loading, load failure, closed thread, email form, multiline; `/en/business`. Esc, ×, dim, phone back gesture; focus in, held, returned; no scroll jump; Chromium layout shift 0 on desktop. No console errors, no horizontal scroll, `npm run build` passes. Homepage scroll sweep (Chromium only, 7 sizes): no visible button, tab or the gold card covered.
+
+**Open / not matching:**
+- Not tested on a real iPhone.
+- Input border `#AAB4C2` (2.1:1) and chip border `#C9D1DB` (1.5:1) follow the design and are under the 3:1 non-text figure. Text pairs pass AA (lowest 5.4:1).
+- New conversation shows 4 topic chips (design drawing has 3; copy unchanged). Disabled send looks like enabled, as drawn. The contact step's «أرسل» went gold -> navy.
+- Launcher is 48px at 16px (not 52/24) on phones and on screens under 740px tall, so it clears the gold card at 1280x720.
+- Launcher hides at the top of the guide page at 1280x720 and of `/en/business` at 1440x900, where the contents column fills its corner (same avoidance logic as before; not compared against the old build).
+- At 360x740 it can rest on 15% of one footer text link (the existing under-a-quarter rule for links).
+- Desktop page behind the dim still scrolls with the wheel (no scroll lock, to avoid layout shift).
+- P4: `origin/main` had no changes in `src/chat`, `scripts/guide`, `src/main.jsx` or `scrollLock.js` at P3's end.
