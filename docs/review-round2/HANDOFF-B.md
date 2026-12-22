@@ -43,7 +43,7 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 | P4 | **N3** `/private` polish | DONE |
 | P5 | **N16 backend + admin** (LMS: DB, edge function, both admins) | DONE (2026-12-22); speech-to-text outage needs Ali, see log |
 | P6 | **N16 site**: general application on `/careers` and `/en/careers` | DONE |
-| P7 | **QA on production + `B-REPORT.md`** | TODO |
+| P7 | **QA on production + `B-REPORT.md`** | DONE (2026-12-22); report in `B-REPORT.md` |
 
 ### P1 detail (N6)
 - One content file per story (e.g. `content/stories/<slug>.md` or `.json`). The existing consumers of `src/data/stories.js` must keep working from the same source: no second list.
@@ -185,3 +185,8 @@ Long fields (needed, weak_points, progress, body…): `import BODIES from "../..
 **Not verified:** a real end-to-end run (speech-to-text outage, see P5 «Needs Ali» 1). No test data was created, nothing to clean up.
 **For P7:** in desktop WebKit the date-of-birth selects render 25px high (older CSS, all three application forms); every page, home included, logs one console error there. Both predate P6.
 
+### P7 (QA + report) · DONE · 2026-12-22 · commits fadb867, a3e683f, 67d0258, da12604 (all on main, live)
+**Fixed:** careers component margins and consent padding (two over-broad CSS rules), general-applicant result wording, language-bar gap, WebKit select heights (careers + executive), side stripes, `/adults` hero cards over screen labels, compact phone tables on `/business` and `/adults`, story card repeating the status, one Arabic-Indic numeral.
+**Files:** `src/pages/careers/{careers.css,CareersPage.jsx}`, `src/inner-light/il.css`, `src/pages/sprint/sprint.css`, `src/pages/stories/StoryList.jsx`, `src/pages/preview-light/sections/testimonials.js`.
+**Decisions:** `/stories` H1 kept (framing question left to Ali); shared header/footer 40px targets and the «راسلنا» launcher not touched; no text removed for length.
+**Results, not-verified list and needs-Ali:** `docs/review-round2/B-REPORT.md`. Screenshots: `~/worktrees/_r2-b-shots/p7-final/`.
