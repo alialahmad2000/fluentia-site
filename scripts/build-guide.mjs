@@ -41,6 +41,7 @@ import { registerAttrs } from "../src/register/attrs.js";
 import { ctaBoxHtml, ctaBoxMd, hasCtaBox, isCtaBoxSlot } from "./guide/cta-boxes.mjs";
 import { extraSlotHtml, extraSlotMd, isExtraSlot } from "./guide/extra-slots.mjs";
 import { isToolsPage, isToolsSlot, toolsAssets, toolsCtaHtml, toolsHeadHtml, toolsLd, toolsLlms, toolsSlotHtml, toolsSlotMd } from "./guide/tools-slots.mjs";
+import { cvAssets, cvHeadHtml, cvMain } from "./guide/cv-page.mjs";
 import { trackScript } from "./guide/track-inline.mjs";
 import { EMAIL_GROUPS, EMAIL_PLAN, EMAIL_HUB_CRUMB, EMAIL_HUB_PATH, emailCardHtml, emailCardMd, emailHubHtml, emailHubMd, emailScript, parseEmailBlock, isIntroSlot, introHelperHtml, introHelperMd } from "./guide/emails.mjs";
 import { emailHubGrid, emailHubMain } from "./guide/email-hub.mjs";
@@ -206,7 +207,8 @@ function parseFile(name, raw, opts = {}) {
     author: "organization",
     // inner-light (2026-12-21): `theme: light` renders the page with the light template (scripts/guide/light-template.mjs).
     theme: fm.theme === "light" ? "light" : null,
-    layout: ["landing", "business", "prices"].includes(fm.layout) ? fm.layout : null, // inner-light: the landing layout (light pages only), see light-template.mjs landingMain()
+    hidden: fm.hidden === "true", // not opened yet: noindex, and left out of the sitemap, llms files and the .md mirrors
+    layout: ["landing", "business", "prices", "cv"].includes(fm.layout) ? fm.layout : null, // inner-light: the landing layout (light pages only), see light-template.mjs landingMain()
     body: m[2].replace(/\r/g, "").trim(),
   };
   page.path = page.slug === "index" ? "/guide/" : page.slug.startsWith("en/") ? `/${page.slug}` : `/guide/${page.slug}`;
@@ -924,10 +926,10 @@ function renderPage(page, pages, bySlug) {
 <link rel="preload" href="/fonts/kufam-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <title>${esc(brandTitle(page.title, page.lang, titleBrand(page)))}</title>
 <meta name="description" content="${esc(page.description)}">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="robots" content="${page.hidden ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1"}">
 <link rel="canonical" href="${page.url}">
 ${alternates.join("\n")}
-<link rel="alternate" type="text/markdown" href="${page.mdPath}" title="Markdown">
+${page.hidden ? "" : `<link rel="alternate" type="text/markdown" href="${page.mdPath}" title="Markdown">`}
 <meta name="theme-color" content="#0a1020">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/brand/app-tile-192.png">
@@ -948,10 +950,10 @@ ${alternates.join("\n")}
 <meta name="twitter:title" content="${esc(page.h1)}">
 <meta name="twitter:description" content="${esc(page.description)}">
 <meta name="twitter:image" content="${OG_GUIDE}">
-${ld.join("\n")}${toolsHeadHtml(page)}
+${ld.join("\n")}${toolsHeadHtml(page)}${cvHeadHtml(page)}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-19G2SJ1WYL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-19G2SJ1WYL');</script>
-${OPENAI_PIXEL}
+${page.layout === "cv" ? "" : OPENAI_PIXEL /* the CV form holds personal data: no ad pixel on it */}
 `;
   if (page.theme !== "light") fail(`${page.file}: every page is on the light system now (frontmatter theme: light)`);
   return { html: renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, pages }), faq, howto };
@@ -976,6 +978,12 @@ function renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, p
   const showPk = page.layout === "landing" || (pkgIdx >= 0 && page.lang === "ar" && page.kind !== "press" && !["ai", "index"].includes(page.slug));
   const trackers = (/^\{\{faq_\w+\}\}\s*$/m.test(page.body) || hasCards(page) || showPk ? trackScript + "\n" : "") + (hasCards(page) ? emailScript + "\n" : "") + (page.kind === "email" ? emailPageScript + "\n" : "") + (/^\{\{faq_\w+\}\}\s*$/m.test(page.body) ? faqScript + "\n" : "") + (isToolsPage(page) ? trackScript + "\n" : "");
   const done = (mainHtml, nav = false) => lightPage({ page, headHtml, assets: LIGHT_ASSETS, mainHtml, scripts: trackers, nav });
+
+  if (page.layout === "cv") {
+    // /tools/cv (scripts/guide/cv-page.mjs): the app mounts above; the markdown body is the static help below it
+    const proseHtml = renderBlocksLight(rest, toc, page.lang, page.slug, state);
+    return done(cvMain({ page, crumbHtml, leadHtml: inline(lead.text), proseHtml, relatedHtml, esc }));
+  }
 
   if (page.layout === "business") {
     // /business: bespoke B2B layout (scripts/guide/light-business.mjs); the FAQ blocks become the shared accordion
@@ -1204,6 +1212,7 @@ for (const p of pages) {
 }
 if (pages.some((p) => p.theme === "light")) LIGHT_ASSETS = await lightAssets(ROOT, DIST);
 if (pages.some(isToolsPage)) await toolsAssets(ROOT, DIST);
+if (pages.some((p) => p.layout === "cv")) await cvAssets(ROOT, DIST);
 
 const emailsMarked = { done: false };
 const llmsFull = [llmsHead(), `\n_Last updated: ${pages.reduce((m, p) => (p.dateModified > m ? p.dateModified : m), "")}_\n`];
@@ -1215,6 +1224,10 @@ for (const page of pages) {
   await mkdir(dirname(htmlFile), { recursive: true });
   await mkdir(dirname(mdFile), { recursive: true });
   await writeFile(htmlFile, html, "utf8");
+  if (page.hidden) {
+    console.log(`  ✓ ${page.path.padEnd(48)} ${Math.round(html.length / 1024)} kB (hidden: noindex, unlisted)`);
+    continue;
+  }
   await writeFile(mdFile, mirror(page), "utf8");
   llmsFull.push(`\n---\n\n${isEmail(page) && !emailsMarked.done ? ((emailsMarked.done = true), "## Free English work-email templates (Arabic)\n\n") : ""}${mirror(page)}`);
   sitemapUrls.push({ loc: page.url, lastmod: page.dateModified, priority: page.slug === "index" || page.section === "core" ? "0.8" : "0.6" });
@@ -1222,8 +1235,9 @@ for (const page of pages) {
 }
 
 // llms.txt — the short index.
+const listed = pages.filter((p) => !p.hidden);
 const list = (filter) =>
-  pages
+  listed
     .filter(filter)
     .map((p) => `- [${p.crumb}](${p.url}): ${p.summary} (markdown: ${SITE}${p.mdPath})`)
     .join("\n");
@@ -1239,7 +1253,7 @@ ${list((p) => p.section === "learn")}
 
 ## Free English work-email templates (Arabic)
 ${list((p) => isEmail(p))}
-${toolsLlms(pages, SITE)}
+${toolsLlms(listed, SITE)}
 
 ## مجلة طلاقة — مقالات مطوّلة عن الإنجليزي في بيئة العمل
 ${JOURNAL_MANIFESTO} [فهرس المجلة](${SITE}/journal)
