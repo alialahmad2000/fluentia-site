@@ -69,7 +69,7 @@ Can-do lines are in the spec, verbatim. Format «المتوسط · B1»; test re
 | P4 | **N10 foundation + `/try`**, every step and field | DONE (22 Dec 2026) |
 | P5 | **N10**: login family, `/test`, `/verify`, `/testimonials`, `/unsubscribe`, `/preview/verbs-*` | DONE (22 Dec 2026) |
 | P6 | **N10**: `/join/*`, `/enroll/*`, join.fluentia.academy, shared reports, `/parent`, partner public pages | DONE (22 Dec 2026) |
-| P7 | **QA on production + `D-REPORT.md`** | TODO |
+| P7 | **QA on production + `D-REPORT.md`** | DONE (22 Dec 2026) |
 
 ### P1 detail
 - Backup: `docs/levels-rename-backup.json` in the LMS repo (full rows + old definitions of every function you replace) AND a backup table (RLS on, no grants to anon / authenticated).
@@ -344,3 +344,21 @@ Can-do lines are in the spec, verbatim. Format «المتوسط · B1»; test re
 
 **For P7**
 - Judge «Needs Dr. Ali» here and in P5 (P5 item 1 and 2 are settled by the redirects). Real phone / app-shell pass on login and one payment page. Signed-in `/student` at 1440 wider than the window (P5 note) is still open.
+
+### P7 · QA on production + `D-REPORT.md` · DONE 22 Dec 2026 (LMS `dba08e81`, site `b9a39e1`, live)
+
+**Verdict:** N10 done, N7 done. Every spec bullet, how it was checked and what was not checked are in `D-REPORT.md`.
+
+**Fixed**
+- LMS `8d68c076`: a blocked pixel file no longer stops `/enroll`, `/join`, `/try`; readable funnel in the new admin level-test view; the 429 message on `/try`; `/r/:token` reads its result.
+- LMS `6ce70985`, `87e66d80`: login family without grain or hidden blurred shapes; `/partner` signed out goes to `/login`.
+- LMS `0675b2d5`: student home no longer wider than the window (its hero background, not the sidebar).
+- LMS `5f3201f5`: level label and chart order on `/report/:token`; the label in the register inbox.
+- LMS `e16295a5`, `dba08e81`: Western digits on `/try`; CEFR codes on the old admin level-test chart.
+- Site `b9a39e1`: 9 app screenshots retaken from the demo account, the tour's unit line, one guide caption.
+
+**Data:** one text value in `trial_lesson_cache` (nurse, question 5, `q_ar`: 60/90 to 90/60). Old row: `~/worktrees/_r2-d-shots/p7/trial-nurse-backup.json`. No migration, no edge deploy, no message, no lead, no certificate.
+
+**Checked from the carried list:** the P5 auth change is safe (protected pages, expired session, session removed elsewhere, sign-out on a shared device). `/test` and `/testimonials` redirect, with and without a trailing slash; the P6 route inventory above is current.
+
+**Open:** six decisions for Dr. Ali, in `D-REPORT.md`. Not tested: real payments and uploads, a physical phone, the app shells, a typed real password, pixel arrival.
