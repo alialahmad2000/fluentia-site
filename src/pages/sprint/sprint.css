@@ -64,6 +64,8 @@
 .sx .sx-input::placeholder { color: var(--il-ink-3); }
 .sx .sx-input:focus-visible { outline: 2px solid var(--il-ink); outline-offset: 2px; border-color: var(--il-ink); }
 .sx .sx-input[aria-invalid="true"] { border-color: var(--il-bad); }
+/* desktop and iPhone WebKit ignore min-height on a native select, so the request form draws its own arrow */
+.sx .sx-form select.sx-input { -webkit-appearance: none; appearance: none; padding-left: 36px; background-repeat: no-repeat; background-position: left 14px center; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%234a5568' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); }
 .sx .sx-input--num { max-width: 200px; }
 .sx .sx-input[dir="ltr"] { text-align: end; }
 .sx .sx-textarea { min-height: 120px; resize: vertical; }
