@@ -2,6 +2,7 @@
 /**
  * Replay registrations that were caught by the outage fallback (functions/api/register-fallback.js) into the real
  * system (Supabase edge function register-interest). DRY-RUN by default: it only lists.
+ * This is the manual way. Normally nothing is needed: Supabase's fallback-drain delivers stored entries every 5 minutes.
  *
  *   node scripts/register-replay.mjs --namespace-id <KV id>                 # list pending entries
  *   node scripts/register-replay.mjs --namespace-id <KV id> --send          # replay them
@@ -39,7 +40,9 @@ for (const k of keys) {
   let e; try { e = JSON.parse(wr(["get", k.name], ["--text"])); } catch { console.log(`? ${k.name}  (unreadable, skipped)`); continue; }
   entries.push({ key: k.name, e });
 }
-const pending = entries.filter((x) => x.e.status === "pending");
+// the QA lead left from the register outage test never goes into the platform
+const HELD = new Set(["lead:271c9e64-b141-48b0-9d84-99391525914d"]);
+const pending = entries.filter((x) => x.e.status === "pending" && !HELD.has(x.key));
 console.log(`${entries.length} entries, ${pending.length} pending${SEND ? "" : "   (dry run: nothing sent; add --send)"}`);
 for (const { key, e } of entries) console.log(`${e.status.padEnd(9)} ${key.slice(5, 13)}…  ${e.received_at}  ${e.lead.test ? "[QA] " : ""}${e.lead.name}  ${e.lead.phone}  ${e.lead.form_location}`);
 const service = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -86,7 +89,7 @@ async function replayChat() {
   if (!SEND || !waiting.length) return;
   if (!service) { console.log("  chat: set SUPABASE_SERVICE_ROLE_KEY to replay (nothing sent, entries stay pending)"); return; }
   for (const { key, e } of waiting) {
-    const { v, status: _s, ...fields } = e;
+    const { v, status: _s, first_failed_at: _f, alerted: _a, ...fields } = e;
     let status = 0, body = null;
     try {
       const res = await fetch(CHAT_ENDPOINT, { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${service}` }, body: JSON.stringify({ ...fields, action: "start", via: "fallback" }) });

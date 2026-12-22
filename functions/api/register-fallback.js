@@ -6,8 +6,8 @@
  * sensitive. It never claims success unless the lead is actually stored (KV, durable) or mailed (Resend).
  *
  * Bindings (Pages → Settings → Functions; all optional, but at least one is needed for the function to accept leads):
- *   REGISTER_FALLBACK  KV namespace. Entry `lead:<submission_id>` = {status:"pending", …}. NO expiry while pending; the replay
- *                      script (scripts/register-replay.mjs) marks it "replayed" (then it expires after 90 days).
+ *   REGISTER_FALLBACK  KV namespace. Entry `lead:<submission_id>` = {status:"pending", …}. NO expiry while pending. The automatic drain
+ *                      (/api/fallback-queue) or scripts/register-replay.mjs marks it "replayed" (then it expires after 90 days).
  *   RESEND_API_KEY     secret. Mails the staff inbox a copy. Without it the email is simply off.
  *   REGISTER_FROM      optional "Name <addr>" sender, default «طلاقة <noreply@fluentia.academy>».
  * With neither binding the function answers 503 {error:"unavailable"} and the form shows its call-us state: it never

@@ -5,7 +5,8 @@
     "/tour/*",
     "/status-data",
     "/api/register-fallback",
-    "/api/chat-fallback"
+    "/api/chat-fallback",
+    "/api/fallback-queue"
   ],
   "exclude": [
     "/tour/*.mp3",

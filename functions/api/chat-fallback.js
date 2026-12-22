@@ -4,7 +4,8 @@
  * Contract: fluentia-lms docs/site-chat/CONTRACT.md §5.
  *
  * Answers ok only when the entry is really stored in the REGISTER_FALLBACK KV namespace (prefix `chat:`), because the
- * visitor is then told the message arrived. scripts/register-replay.mjs replays the entries into site-chat.
+ * visitor is then told the message arrived. Once Supabase is back, its edge function fallback-drain picks the entries up
+ * through /api/fallback-queue within 5 minutes (scripts/register-replay.mjs is the manual way).
  * RESEND_API_KEY (optional) also mails the staff inbox a copy.
  */
 const OK_ORIGINS = [/^https:\/\/(www\.)?fluentia\.academy$/, /^https:\/\/([a-z0-9-]+\.)?fluentia-site\.pages\.dev$/, /^http:\/\/localhost:\d+$/, /^http:\/\/127\.0\.0\.1:\d+$/];
@@ -42,12 +43,12 @@ function validate(b) {
   if (phone === null || (email && !EMAIL.test(email)) || (!phone && !email)) return { error: "bad_contact" };
   const utm = {};
   if (b.utm && typeof b.utm === "object" && !Array.isArray(b.utm)) for (const k of Object.keys(b.utm).slice(0, 8)) if (/^utm_[a-z]{2,20}$/.test(k)) utm[k] = str(b.utm[k], 80);
-  const received = Date.parse(b.received_at);
   return {
     value: {
       v: 1, token_hash: b.token_hash, client_message_id: b.client_message_id, name: str(b.name, 80), phone, email,
       topic: str(b.topic, 60), message, page: str(b.page, 300), utm, visitor_id: str(b.visitor_id, 100),
-      language: b.language === "en" ? "en" : "ar", received_at: Number.isNaN(received) ? new Date().toISOString() : new Date(received).toISOString(), hp: "",
+      // stored at the moment of sending, on our clock: a visitor's wrong device clock must not reach staff
+      language: b.language === "en" ? "en" : "ar", received_at: new Date().toISOString(), hp: "",
     },
   };
 }
