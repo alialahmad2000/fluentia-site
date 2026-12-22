@@ -27,7 +27,7 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 | P2 | Spec Part C (meetings, work emails, new `/emails/email-to-manager`) | DONE (5c3f490, b865f35; live 2026-12-22) |
 | P3 | Spec Part D (`/business` disclaimer + FAQ, new `/en/business`, hreflang) | DONE (1af02eb; live 2026-12-22) |
 | P4 | Spec Part E («إنجليزي العمل» related-links block) | DONE (5bad48c; live 2026-12-22) |
-| P5 | Spec Part F (register source label, level-test lead events) | TODO |
+| P5 | Spec Part F (register source label, level-test lead events) | DONE |
 | P6 | Spec Part G (full live check of every URL, IndexNow once, `docs/employee-seo/REPORT.md`) | TODO |
 
 ## Orchestrator notes
@@ -112,8 +112,40 @@ Commit on main: `5bad48c` (E). Checked by script on the branch preview (6481d9f,
 - Seen, not changed: the `/work-english` card for `/emails` still says «16 موضوعاً»; the library now has 17 pages (P6 or Round 2 C can fix).
 - For P6 IndexNow: the 10 pages above changed again.
 
+### P5 (2026-12-22) DONE
+Commits on main: `7f3fd9a` (source label), `051e629` (level-test events). Preview bundle and then the fluentia.academy bundle checked for the new code; live `/register`, `/level-test` and `/guide/ielts-test-fee-saudi` (sheet opened) render in WebKit with no page error (GET only, nothing submitted).
+
+**Source label.** `getLeadSource()` in `src/lib/attribution.js` now fills GA4 `generate_lead.source` (it was `utm.source || 'google_ads'`, and the register form always passed none, so every register lead read google_ads). Order: current URL utm_source / gclid / gbraid / wbraid → stored first touch → current referrer → last touch → caller's utm_source → `direct`.
+- First-touch rule (existing, kept): 90 days in `flu_attr_first`; a direct visit stores nothing, so it never blocks a later source. The label prefers the first touch over a later referrer. The leads payload fields still use the old order (current → last → first).
+- Kept from the existing code: `journal` pages label `journal`; `ttclid` / `fbclid` / `ScCid` etc. label their channel. No false `google_ads` was ever stored, so nothing to clean.
+- Only the GA4 label changed. The database payload is unchanged: `register-interest` sets `leads.source='register'` itself, and `utm_source` has no check constraint (register ≤120, level test ≤64, fallback ≤80), so no value can block a save. CRM still shows utm_source as before (e.g. `google` + medium `organic`, not `google_organic`). `leads.source` of the other callers is unchanged.
+- Static guide pages load no React and stored no first touch: the register opener now stashes the landing in `flu_attr_raw` (only for UTM / click id / outside referrer, never overwriting a fresh stash), and the sheet bundle runs `captureAttribution()`.
+
+**Level test.** `/level-test` (v2) and the still-routed `/level-test-v1` count the lead only after `level-test-submit` returns ok, else after `/api/register-fallback` returns 200 (form_location `level_test`, package `unsure`; goals study→other, travel/confidence→conversation, original in goal_detail). Both fail: the register form's error text + call link, result still shown, no events. v2's quiet retry on the result screen counts it once if it succeeds (`leadTracked` stops a second count). Double tap guarded. v1 finish now has a 15 s timeout.
+
+**What fires together (now all only on a confirmed save)**
+- Level test: GA4 `generate_lead` + Google Ads `conversion` (AW-9314838750), TikTok browser events (`fireTikTokLeadEvents`), ChatGPT pixel `lead_created`; v2 also GA4 `level_test_contact_submitted`.
+- Register (timing unchanged): GA4 `generate_lead` + `conversion`, TikTok browser + 2 `tiktok-events-api` calls, ChatGPT pixel, `register_success`. No Snap pixel call in either.
+
+**Tests.** `node scripts/test-lead-source.mjs`: 43 passed. Browser, dev server, every non-local request aborted or mocked, Chromium and WebKit (same results). Count = `generate_lead` (conversion and, on v2, `level_test_contact_submitted` matched):
+
+| Flow | Saved | Save fails, fallback 200 | Both fail | Double tap |
+|---|---|---|---|---|
+| Level test v2 | 1 | 1 | 0 | 1 |
+| Level test v1 | 1 | 1 | 0 | 1 |
+| Register form | 1 | 1 | 0 | 1 |
+
+No console errors. The fallback payloads were accepted (200) by the real `register-fallback.js` code run in node with a fake KV. Register source from a google.com.sa referrer read `google_organic`.
+
+**Files:** `src/lib/attribution.js`, `src/utils/tracking.js`, `src/register/static-entry.js`, `scripts/guide/light-template.mjs`, `scripts/test-lead-source.mjs` (new), `src/lib/leads/{levelTestFallback.js,LevelTestSaveNotice.jsx}` (new), `src/pages/level-test-v2/{TestApp,ResultView}.jsx`, `src/pages/level-test/{LevelTestPage,ResultScreen}.jsx`, `src/pages/level-test/submit.js`.
+
+**Not verified / limits**
+- No real lead was sent, so GA4 / Ads / TikTok reports and the production KV/mail binding were not checked. The guide → `/register` carry-over was tested in pieces (opener script in node, stash in unit tests), not as a built site in a browser. No iPhone device; no eslint in this worktree. Screenshots: `~/worktrees/_employee-seo-shots/p5/`.
+- A v2 attempt kept only by the fallback has no result row in `level_test_results` (the lead and level arrive through the fallback mail / replay).
+
 ## Questions for Ali
 - (P2) The spec's «<N> نموذج جاهز للنسخ» counts pages (17), while the library holds 69 templates. Show 69 instead?
 - (P1) The CV article now has two close pairs of FAQ (the old «…الراتب أو الصورة…» and «…سطراً بسطر؟» plus the spec's «هل أكتب صورتي؟» and «…حرفياً؟»). Merge each pair into one?
 - (P3) `/business` says «وتحضير التوفل قريباً», but the spec and FACTS say TOEFL is not offered. `/en/business` leaves TOEFL out; should the Arabic line go too?
 - (P3) Should `/en/business` mention the 53 SAR initial meeting? It is not on `/business`, so it was left out.
+- (P5) Should the CRM also show the new labels (`google_organic`, `referral:<host>`, `direct`)? Today only GA4 gets them; storing them as `utm_source` would change CRM grouping, so it was left alone.
