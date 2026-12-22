@@ -6,6 +6,7 @@ import { LightPage, Section, Button, Crumbs, Faq, Steps } from "../../inner-ligh
 import { WORK_PAGES, WORK_HUB_PATH, WORK_ARTICLE_SLUGS, termCount, workPath } from "../../content/workEnglish";
 import { ARTICLES } from "../../content/articles";
 import { SITE } from "../../content/seo";
+import { WORK_LINKS_HEAD, workLinksFor } from "../../content/workLinks";
 import { useTrialHref } from "../../lib/trialLink";
 import { track } from "../../lib/track";
 import HubPdfList from "./HubPdfList";
@@ -19,6 +20,8 @@ import "./hub.css";
 export default function WorkEnglishHub() {
   const guides = WORK_ARTICLE_SLUGS.map((s) => ARTICLES.find((a) => a.slug === s)).filter(Boolean);
   const trialHref = useTrialHref({ source: "work_english_hub" });
+  // «إنجليزي العمل»: the pages the guide cards below do not already link
+  const work = workLinksFor(WORK_HUB_PATH, ["/guide/english-for-employees", "/guide/workplace-english-phrases", "/guide/english-for-job-interviews", "/emails"]);
   const url = `${SITE}${WORK_HUB_PATH}`;
   // a page opened on an address with #…: the content is rendered by script, so jump once the fonts have settled
   useEffect(() => {
@@ -210,7 +213,7 @@ export default function WorkEnglishHub() {
           </section>
         ) : null}
 
-        <section className="we-sec">
+        <section className="we-sec" data-work-links="">
           <h2 className="we-h2">أدلة أكاديمية طلاقة للإنجليزي في العمل</h2>
           <ul className="we-list">
             <li><Link to="/guide/english-for-employees">دورة إنجليزي للموظفين أونلاين<small>الباقات والأسعار وما يناسب الموظف، مع روابط مصطلحات المجالات</small></Link></li>
@@ -219,6 +222,10 @@ export default function WorkEnglishHub() {
             <li><a href="/emails">نماذج إيميلات العمل بالإنجليزي<small>16 موضوعاً بنماذج جاهزة للنسخ مع الترجمة العربية: إجازة، اعتذار، شكر، استقالة، تقديم وظيفة</small></a></li>
             <li><Link to="/level-test">اختبار تحديد مستوى إنجليزي مجاني<small>26 سؤالاً ونحو 10 دقائق</small></Link></li>
           </ul>
+          <div className="il-jump il-worklinks we-work">
+            <h3>{WORK_LINKS_HEAD}</h3>
+            <ul>{work.map(([href, label]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
+          </div>
         </section>
 
         <p className="we-foot">أكاديمية طلاقة · آخر تحديث {HUB_UPDATED}</p>

@@ -17,6 +17,7 @@ import { headerHtml, footerHtml, ICON } from "../../src/inner-light/shell.js";
 import { linkCards, toc as tocHtml, topicCards, sectionsLink, needsNav } from "../../src/inner-light/components.js";
 import { registerAttrs } from "../../src/register/attrs.js";
 import { CONTACT, telHref } from "../../src/lib/contact.js";
+import { WORK_LINKS_HEAD, workLinksFor } from "../../src/content/workLinks.js";
 import { HASH_STRIP } from "../../src/chat/hash-strip.js";
 
 const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -127,9 +128,12 @@ export function lightBusinessCtaEn() {
 }
 
 /** «صفحات ذات صلة» as link cards. */
-export function lightRelated({ head, items }) {
-  if (!items.length) return "";
-  return `<nav class="il-related" aria-labelledby="rel-h"><h2 class="il-h3" id="rel-h">${esc(head)}</h2>${linkCards(items.map((p) => ({ href: p.path, title: p.h1, text: p.summary })))}</nav>`;
+export function lightRelated({ head, items, path }) {
+  // the ten «إنجليزي العمل» pages get the rest of that group as small pills under the cards, in the same list
+  const work = workLinksFor(path, items.map((p) => p.path));
+  if (!items.length && !work?.length) return "";
+  const pills = work?.length ? `<div class="il-jump il-worklinks"><h3>${WORK_LINKS_HEAD}</h3><ul>${work.map(([href, label]) => `<li><a href="${esc(href)}">${esc(label)}</a></li>`).join("")}</ul></div>` : "";
+  return `<nav class="il-related"${work ? " data-work-links" : ""} aria-labelledby="rel-h"><h2 class="il-h3" id="rel-h">${esc(head)}</h2>${items.length ? linkCards(items.map((p) => ({ href: p.path, title: p.h1, text: p.summary }))) : ""}${pills}</nav>`;
 }
 
 const SUMMARY_LABEL = { ar: "باختصار", en: "In short" };

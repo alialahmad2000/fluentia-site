@@ -88,6 +88,7 @@
 .we .we-list a small { display: block; margin-top: 2px; color: var(--il-ink-2); font-weight: 400; font-size: 14.5px; line-height: 1.75; }
 @media (hover: hover) { .we .we-list a:hover { border-color: var(--il-ink); } }
 
+.we .we-work { max-width: none; margin: 22px 0 0; }
 .we .we-faq-wrap { max-width: var(--il-read); }
 .we .we-foot { padding-block: 32px 8px; color: var(--il-ink-3); font-size: 14px; }
 

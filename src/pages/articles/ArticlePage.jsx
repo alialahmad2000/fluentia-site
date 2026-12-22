@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import { LightPage, Section, Button, Crumbs, Faq, InPageNav, NextSection, HashLink, SectionsLink } from "../../inner-light";
 import { getArticle } from "../../content/articles";
 import { articleSeo } from "../../content/seo";
+import { WORK_LINKS_HEAD, workLinksFor } from "../../content/workLinks";
 import Seo from "../../components/Seo";
 import "./articles.css";
 
@@ -209,6 +210,8 @@ export default function ArticlePage() {
   ];
   const midAt = !article.cta && h2At.length >= 6 ? h2At[Math.round(h2At.length / 2)] : -1;
   const next = (id) => sections[sections.findIndex((s) => s.id === id) + 1];
+  // «إنجليزي العمل» (the CV article only): what «صفحات ذات صلة» does not already link
+  const work = workLinksFor(`/articles/${article.slug}`, (article.related || []).map((r) => r.href));
 
   return (
     <LightPage path="/articles" chunk="ArticlePage" className="ar" nav>
@@ -279,7 +282,7 @@ export default function ArticlePage() {
         ) : null}
 
         {article.related?.length ? (
-          <nav aria-labelledby="art-rel" className="ar-sec">
+          <nav aria-labelledby="art-rel" className="ar-sec" data-work-links={work ? "" : undefined}>
             <h2 id="art-rel" className="il-h2 ar-h2 ar-h2--s">صفحات ذات صلة</h2>
             <ul className="ar-links">
               {article.related.map((r) => (
@@ -287,6 +290,12 @@ export default function ArticlePage() {
               ))}
               <li><a href="/level-test">اختبار تحديد مستوى إنجليزي مجاني</a></li>
             </ul>
+            {work ? (
+              <div className="il-jump il-worklinks ar-work">
+                <h3>{WORK_LINKS_HEAD}</h3>
+                <ul>{work.map(([href, label]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
+              </div>
+            ) : null}
           </nav>
         ) : null}
 

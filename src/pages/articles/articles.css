@@ -62,6 +62,7 @@
 .ar .ar-links li { padding-inline-start: 18px; position: relative; line-height: 1.9; }
 .ar .ar-links li::before { content: ""; position: absolute; inset-inline-start: 0; top: .95em; width: 6px; height: 6px; border-radius: 50%; background: var(--il-gold); }
 .ar .ar-links a { color: var(--il-ink); font-weight: 600; text-decoration: underline; text-decoration-color: #A89F8E; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.ar .ar-work { margin: 22px 0 0; }
 .ar .ar-src { font-size: 15.5px; color: var(--il-ink-2); }
 .ar .ar-end { margin-top: clamp(40px, 6vw, 64px); padding: clamp(24px, 4vw, 40px); background: var(--il-navy); border-radius: var(--il-r-l); color: var(--il-cream); }
 .ar .ar-end .il-h2 { color: var(--il-cream); background: none; padding: 0; }

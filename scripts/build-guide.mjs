@@ -973,7 +973,7 @@ function renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, p
   const toc = [];
   const eyebrow = page.slug === "index" ? "" : en ? (page.cta === "business_en" ? "Fluentia Academy · for companies" : "Fluentia Academy · fact sheet") : page.kind === "page" ? "أكاديمية طلاقة · Fluentia Academy" : isEmail(page) ? "أكاديمية طلاقة · نماذج إيميلات العمل" : `دليل طلاقة · ${SECTIONS[page.section]}`;
   const items = page.related.map((s) => bySlug.get(s)).filter(Boolean);
-  const relatedHtml = page.slug === "index" ? "" : lightRelated({ head: en ? "Related pages" : page.kind === "email" ? "نماذج قريبة" : "صفحات ذات صلة", items });
+  const relatedHtml = page.slug === "index" ? "" : lightRelated({ head: en ? "Related pages" : page.kind === "email" ? "نماذج قريبة" : "صفحات ذات صلة", items, path: page.path });
   const ctaHtml = page.slug === "index" ? lightCta(ctaParts(page)) : isEmail(page) ? emailCtaLight(page) : page.cta === "business_en" ? lightBusinessCtaEn() : page.cta === "intro" ? introCtaLight(page) : page.cta === "tools" ? toolsCtaHtml(campaign0(page)) : lightCta(ctaParts(page));
   const src = `guide_${campaign0(page)}`;
   const packagesBand = (innerAfter = "") => IL.section(
