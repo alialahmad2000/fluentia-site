@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { LightPage, Section, Button, Crumbs, Faq, InPageNav, NextSection, HashLink, SectionsLink } from "../../inner-light";
@@ -83,8 +83,43 @@ function MidCta({ slug }) {
   );
 }
 
+/** A ready-to-copy English sample (line breaks kept). The button appears only once JS runs, and never fails silently. */
+function Sample({ block }) {
+  const [ready, setReady] = useState(false);
+  const [state, setState] = useState("");
+  useEffect(() => setReady(true), []);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(block.text);
+      setState("done");
+    } catch {
+      const area = document.createElement("textarea");
+      area.value = block.text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch { ok = false; }
+      area.remove();
+      setState(ok ? "done" : "fail");
+    }
+  };
+  return (
+    <figure className="ar-sample">
+      <h3>{block.name}</h3>
+      <pre dir="ltr" lang="en">{block.text}</pre>
+      <figcaption>{block.note}</figcaption>
+      {ready ? <button type="button" className="ar-copy" onClick={copy}>{state === "done" ? "تم النسخ" : "انسخ النموذج"}</button> : null}
+      <p role="status" className="ar-copy-msg">{state === "fail" ? "تعذّر النسخ: حدّد النص وانسخه يدوياً" : ""}</p>
+    </figure>
+  );
+}
+
 function Block({ block, id }) {
   if (block.type === "h2") return <h2 id={id}>{block.text}<HashLink id={id} /></h2>;
+  if (block.type === "sample") return <Sample block={block} />;
   if (block.type === "quote") return <blockquote className="ar-quote">{block.text}</blockquote>;
   if (block.type === "list") {
     return (
@@ -164,8 +199,11 @@ export default function ArticlePage() {
 
   // in-page navigation (N15): body sections s1, s2 … (`nav` on a block = a shorter name), then the FAQ and the sources
   const h2At = article.body.map((b, i) => (b.type === "h2" ? i : -1)).filter((i) => i >= 0);
+  // A section added later carries its own `id`, so the numbered anchors before and after it never move.
+  let numbered = 0;
+  const h2Ids = h2At.map((i) => article.body[i].id || `s${(numbered += 1)}`);
   const sections = [
-    ...h2At.map((i, k) => ({ id: `s${k + 1}`, text: article.body[i].text, label: article.body[i].nav })),
+    ...h2At.map((i, k) => ({ id: h2Ids[k], text: article.body[i].text, label: article.body[i].nav })),
     ...(article.faq?.length ? [{ id: "art-faq", text: "أسئلة شائعة" }] : []),
     ...(article.sources?.length ? [{ id: "art-src", text: "مصادر وأرقام للتحقق", label: "المصادر" }] : []),
   ];
@@ -213,7 +251,7 @@ export default function ArticlePage() {
               {h2At.indexOf(i) > 0 ? <NextSection next={sections[h2At.indexOf(i)]} /> : null}
               {i === midAt ? <MidCta slug={article.slug} /> : null}
               {article.cta && i === ctaTopAt ? <CtaBox box={article.cta.top} money={article.cta.money} slug={article.slug} pos="top" /> : null}
-              <Block block={block} id={h2At.includes(i) ? `s${h2At.indexOf(i) + 1}` : undefined} />
+              <Block block={block} id={h2Ids[h2At.indexOf(i)]} />
             </Fragment>
           ))}
           {h2At.length ? <NextSection next={sections[h2At.length]} /> : null}
