@@ -42,6 +42,12 @@ export function levelLabel(value, lang = 'ar') {
   return l ? `${levelName(l.n, lang)} · ${l.cefr}` : ''
 }
 
+/** «المتوسط (B1)», for running text. */
+export function levelInline(value, lang = 'ar') {
+  const l = levelOf(value)
+  return l ? `${levelName(l.n, lang)} (${l.cefr})` : ''
+}
+
 /** «مستواك: المتوسط (B1)», the level-test result line. */
 export function levelResult(value) {
   const l = levelOf(value)

@@ -57,7 +57,7 @@ import { CARDS as PKG, COPY as PK_COPY } from "../src/content/packagesSection.js
 import { GUIDE_CORE } from "../src/content/guideCore.js";
 
 import { toPortal } from "../src/lib/portal.js";
-import { levelLabel } from "../src/lib/levels.js";
+import { levelInline } from "../src/lib/levels.js";
 import {
   DISAMBIGUATION_AR,
   DISAMBIGUATION_EN,
@@ -1100,7 +1100,7 @@ ${pk.map((p) => `  - ${p.name}${p.label ? ` — ${p.label}` : ""} (${p.en}): ${p
 - الاشتراك شهري ويُدفع مقدماً، ويبدأ شهر الاشتراك من تاريخ الدفع أو تاريخ البداية المتفق عليه؛ بدون التزام طويل، والإلغاء بأي وقت يوقف التجديد القادم (التفاصيل: ${SITE}/subscription-policy). الدفع عبر صفحة آمنة من مُيسّر بمدى أو Apple Pay أو البطاقة، والتحويل البنكي خيار ثانٍ عند الحاجة وبنفس السعر. لا ضمان لمستوى أو درجة IELTS محددة.
 - المنشأة: ${LEGAL.nameAr} (${LEGAL.nameEn})، ${LEGAL.crLabelAr} ${LEGAL.cr}، ${LEGAL.addressAr}. التواصل: ${LEGAL.email} · هاتف (اتصال فقط) ${LEGAL.phoneDisplay}.
 - المنصّة: تشتغل من الجوال والكمبيوتر، على الويب من أي جهاز: https://app.fluentia.academy
-- المستويات الستة (متوافقة مع مستويات CEFR): ${levelLabel(0)} أول الكلمات والجمل · ${levelLabel(1)} التعريف بالنفس وأسئلة بسيطة · ${levelLabel(2)} مواقف يومية (حجز، طلب، سؤال عن طريق) · ${levelLabel(3)} الكلام عن العمل والتعبير عن الرأي · ${levelLabel(4)} اجتماعات ونقاشات بثقة · ${levelLabel(5)} طلاقة ودقّة في أغلب المواقف.
+- المستويات الستة (متوافقة مع مستويات CEFR): ${levelInline(0)} أول الكلمات والجمل · ${levelInline(1)} التعريف بالنفس وأسئلة بسيطة · ${levelInline(2)} مواقف يومية (حجز، طلب، سؤال عن طريق) · ${levelInline(3)} الكلام عن العمل والتعبير عن الرأي · ${levelInline(4)} اجتماعات ونقاشات بثقة · ${levelInline(5)} طلاقة ودقّة في أغلب المواقف.
 - التواصل: تسجيل الاهتمام https://fluentia.academy/register · هاتف ${PHONE_DISPLAY} (اتصال فقط) · البريد ${EMAIL} · ${PROFILES.map((p) => `${p.label} ${p.url}`).join(" · ")}
 - صفحات مرجعية: الأسعار ${SITE}/prices · قصص الطلاب وآراؤهم ${SITE}/stories · للشركات ${SITE}/business · معلومات للذكاء الاصطناعي والصحافة ${SITE}/ai · للإعلام ${SITE}/press
 `;
