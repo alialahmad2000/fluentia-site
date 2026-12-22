@@ -39,7 +39,7 @@ html.il-html ::selection { background: #F2B544; color: #0F1B2D; }
   --il-wrap: 1180px; --il-read: 690px; --il-gut: clamp(20px, 4.5vw, 48px);
   --il-r-s: 10px; --il-r: 12px; --il-r-l: 20px; --il-pill: 999px;
   --il-section: clamp(56px, 7.5vw, 96px);
-  --il-head-h: 68px;
+  --il-head-h: calc(68px + env(safe-area-inset-top, 0px)); /* 84px from 1024, below */
   /* P10: one shared breathing space between the fixed header and the first line of every hero (crumbs,
      eyebrow or H1). Heroes keep their own padding on top of it; tune the whole site's hero offset here. */
   --il-top-air: clamp(10px, 1.4vw, 20px);
@@ -62,6 +62,7 @@ html.il-html ::selection { background: #F2B544; color: #0F1B2D; }
   font-family: var(--il-font); font-size: 17px; line-height: 1.8; font-weight: 400;
   text-align: start; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
+@media (min-width: 1024px) { .il { --il-head-h: calc(84px + env(safe-area-inset-top, 0px)); } }
 .il[lang="en"], .il [lang="en"] { --il-display: "Readex Pro Variable", "Readex Pro", system-ui, sans-serif; --il-display-w: 700; }
 @media (min-width: 1000px) { .il { --il-fs-read: 18px; } }
 @media (max-width: 760px) { .il { font-size: 16px; } }
@@ -609,54 +610,102 @@ select.il-input { padding-inline-end: 44px; background-image: url("data:image/sv
 .il-pk.is-private:not(.is-top) .il-pk-buy { background: none; border-color: var(--il-ink); }
 @media (hover: hover) { .il-pk.is-private:not(.is-top) .il-pk-buy:hover { background: var(--il-sunken); } }
 
-/* ============================================================ header (= the homepage header) ---- */
-.il-header { position: fixed; top: 0; left: 0; right: 0; z-index: 60; background: var(--il-page); color: var(--il-ink); transition: background-color .4s var(--il-ease), box-shadow .4s var(--il-ease); }
+/* ============================================================ header (= the homepage header) ----
+   One flat navy bar on every light page, the same at the top and scrolled: no shadow, no blur.
+   The current page has a thin gold underline. The homepage's copy is in preview-light/sections.css. */
+.il-header { position: fixed; top: 0; left: 0; right: 0; z-index: 60; background: var(--il-navy); color: var(--il-cream); --il-head-pad: 20px; }
 .il-header.is-open { z-index: 10050; }
-.il-header[data-solid] { background: var(--il-surface); box-shadow: 0 1px 0 var(--il-line); }
-.il-header-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: var(--il-head-h); padding: 10px 20px; padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
-.il-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: var(--il-ink); text-decoration: none; font-family: Alexandria, Kufam, Tajawal, sans-serif; font-size: 22px; line-height: 1; font-weight: 800; }
-.il-brand img { width: 30px; height: 30px; object-fit: contain; flex: none; }
+.il-header-in { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: var(--il-head-h); padding: env(safe-area-inset-top, 0px) max(var(--il-head-pad), env(safe-area-inset-right)) 0 max(var(--il-head-pad), env(safe-area-inset-left)); }
+.il-brand { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; color: var(--il-cream); text-decoration: none; font-family: Kufam, Alexandria, Tajawal, sans-serif; font-size: 22px; line-height: 1.4; font-weight: 800; white-space: nowrap; }
+.il-brand img { width: 26px; height: 33px; object-fit: contain; flex: none; }
 .il-nav { display: none; }
-.il-header-end { display: flex; align-items: center; gap: 10px; }
-.il-header .il-btn--sm { font-size: 15px; white-space: nowrap; }
-/* P10: narrow phones (320–359px): «اشترك الحين» wrapped to two lines. The menu button keeps its 44px icon and an
-   accessible name (aria-label on the summary); its visible word goes, and the buy button tightens. */
+.il-header-end { display: flex; align-items: center; gap: 8px; }
+.il-header .il-btn--sm { min-height: 44px; padding: 8px 16px; font-family: var(--il-font); font-size: 15px; line-height: 1.5; font-weight: 700; white-space: nowrap; }
+.il-header .il-btn--primary { color: var(--il-ink); }
+.il-header .il-sheet-top .il-brand { color: var(--il-cream); }
+/* on navy the focus ring is gold (cream around the gold button); the white menu sheet keeps the ink ring */
+.il .il-header-in > .il-brand:focus-visible, .il .il-nav a:focus-visible, .il .il-menu > summary:focus-visible, .il .il-sheet-top a:focus-visible { outline-color: var(--il-gold); }
+.il .il-header-end > .il-btn:focus-visible { outline-color: var(--il-cream); }
+/* phones: mark + wordmark, «اشترك الحين» and the menu button share one row, down to 360px */
+@media (max-width: 400px) {
+  .il-header { --il-head-pad: 16px; }
+  .il-header .il-btn--sm { padding-inline: 14px; font-size: 14.5px; }
+  .il-header .il-menu:not([open]) > summary { padding-inline: 14px; }
+}
+@media (max-width: 379px) {
+  .il-header { --il-head-pad: 14px; }
+  .il-brand { gap: 7px; font-size: 20px; }
+  .il-brand img { width: 23px; height: 29px; }
+  .il-header .il-btn--sm { padding-inline: 12px; font-size: 14px; }
+  .il-header .il-menu:not([open]) > summary { gap: 6px; padding-inline: 11px; font-size: 13.5px; }
+}
+/* English labels are longer: the menu button is its icon (the summary keeps its aria-label) below 430px */
+@media (max-width: 429px) {
+  [dir="ltr"] .il-header .il-menu:not([open]) > summary { width: 44px; padding: 0; justify-content: center; }
+  [dir="ltr"] .il-header .il-menu-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+/* P10: 320–359px: the menu button keeps its 44px icon and an accessible name (aria-label on the summary) */
 @media (max-width: 359px) {
-  .il-header-in { gap: 8px; padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); }
-  .il-header .il-btn--sm { padding-inline: 16px; }
-  .il-menu > summary { width: 44px; padding: 0; justify-content: center; }
+  .il-header-in { gap: 6px; }
+  .il-header .il-menu:not([open]) > summary { width: 44px; padding: 0; justify-content: center; }
   .il-menu > summary .il-menu-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
-@media (max-width: 400px) { .il-header-in > .il-brand > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+@media (max-width: 339px) {
+  [dir="ltr"] .il-header-in > .il-brand { gap: 6px; font-size: 18px; }
+  [dir="ltr"] .il-header-in > .il-brand img { width: 21px; height: 27px; }
+  [dir="ltr"] .il-header .il-btn--sm { padding-inline: 10px; font-size: 13px; }
+}
 @media (min-width: 1024px) {
-  .il-header-in { display: grid; grid-template-columns: 1fr auto 1fr; padding-inline: 4.5vw; }
-  .il-header-in > .il-brand { justify-self: start; } .il-header-end { justify-self: end; }
-  .il-nav { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 36px); }
-  .il-nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; line-height: 1.6; font-weight: 500; color: var(--il-ink-2); text-decoration: none; white-space: nowrap; transition: color .25s; }
-  .il-nav a::after { content: ""; position: absolute; inset-inline-start: 0; bottom: 9px; width: 14px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .4s var(--il-ease); }
+  .il-header-in { gap: 34px; padding-inline: clamp(24px, 4.5vw, 64px) clamp(24px, 3.4vw, 48px); }
+  .il-header-in > .il-brand { gap: 12px; font-size: 27px; }
+  .il-header-in > .il-brand img { width: 30px; height: 38px; }
+  /* links in the middle; «دخول الطلاب» sits with the gold button at the far end */
+  .il-nav { flex: 1; display: flex; align-items: center; gap: 32px; }
+  .il-nav > a:first-child, .il-nav a.il-nav-login { margin-inline-start: auto; }
+  .il-header .il-nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; line-height: 1.6; font-weight: 400; color: var(--il-on-navy-2); text-decoration: none; white-space: nowrap; }
+  .il-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .3s var(--il-ease); }
   .il[dir="ltr"] .il-nav a::after { transform-origin: left; }
-  .il-nav a[aria-current] { color: var(--il-ink); } .il-nav a[aria-current]::after { transform: scaleX(1); }
-  .il-nav-sep { width: 1px; height: 18px; margin-inline: -8px; background: var(--il-line-2); }
-  .il-nav a.il-nav-login { font-size: 14px; font-weight: 400; }
+  .il-header .il-nav a[aria-current] { color: #FFFFFF; } .il-nav a[aria-current]::after { background: var(--il-gold); transform: scaleX(1); }
+  .il-nav-sep { display: none; }
+  .il-header .il-nav a.il-nav-login { font-size: 15px; color: var(--il-on-navy); }
+  .il-header .il-header-end > .il-btn { min-height: 46px; padding-inline: 24px; font-size: 16px; }
   .il-menu { display: none; }
 }
 /* small laptops and tablets on their side: Safari sets the labels a little wider, so the logo touched the first link */
 @media (min-width: 1024px) and (max-width: 1199px) {
-  .il-header-in { padding-inline: 24px; }
-  .il-nav { gap: 14px; }
-  .il-nav a { font-size: 14px; }
-  .il-nav-sep { margin-inline: -4px; }
-  .il-nav a.il-nav-login { font-size: 13.5px; }
+  .il-header-in { gap: 22px; padding-inline: 24px; }
+  .il-nav { gap: 17px; }
+  .il-header .il-nav a { font-size: 14.5px; }
+  .il-header .il-nav a.il-nav-login { font-size: 14px; }
+  .il-header .il-header-end > .il-btn { padding-inline: 18px; font-size: 15px; }
 }
-@media (hover: hover) and (min-width: 1024px) { .il-nav a:hover { color: var(--il-ink); } .il-nav a:hover::after { transform: scaleX(1); } }
+/* English labels are longer than the Arabic ones: the same tightening starts earlier and goes one step further */
+@media (min-width: 1024px) and (max-width: 1365px) {
+  [dir="ltr"] .il-header-in { gap: 22px; padding-inline: 24px; }
+  [dir="ltr"] .il-nav { gap: 17px; }
+  [dir="ltr"] .il-header .il-nav a { font-size: 14.5px; }
+  [dir="ltr"] .il-header .il-nav a.il-nav-login { font-size: 14px; }
+  [dir="ltr"] .il-header .il-header-end > .il-btn { padding-inline: 18px; font-size: 15px; }
+}
+@media (min-width: 1024px) and (max-width: 1151px) {
+  [dir="ltr"] .il-header-in { gap: 14px; padding-inline: 16px; }
+  [dir="ltr"] .il-header-in > .il-brand { gap: 9px; font-size: 22px; }
+  [dir="ltr"] .il-header-in > .il-brand img { width: 26px; height: 33px; }
+  [dir="ltr"] .il-nav { gap: 12px; }
+  [dir="ltr"] .il-header .il-nav a { font-size: 13.5px; }
+  [dir="ltr"] .il-header .il-nav a.il-nav-login { font-size: 13px; }
+  [dir="ltr"] .il-header .il-header-end > .il-btn { padding-inline: 14px; font-size: 14px; }
+}
+@media (hover: hover) and (min-width: 1024px) { .il-header .il-nav a:hover { color: #FFFFFF; } .il-nav a:hover::after { transform: scaleX(1); } }
 
 /* phone menu: a native <details>, so it opens without JavaScript; menu.js adds Esc, focus, scroll lock, back gesture */
-.il-menu > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--il-line-2); border-radius: var(--il-pill); list-style: none; cursor: pointer; font-family: var(--il-display); font-size: 14px; line-height: 1; font-weight: var(--il-display-w); color: var(--il-ink); -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+.il-menu > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--il-rule-navy-2); border-radius: var(--il-pill); list-style: none; cursor: pointer; font-family: var(--il-display); font-size: 14px; line-height: 1; font-weight: var(--il-display-w); color: var(--il-cream); white-space: nowrap; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
 .il-menu > summary::-webkit-details-marker { display: none; }
 .il .il-menu > summary:focus-visible { border-radius: var(--il-pill); }
+@media (hover: hover) { .il-menu > summary:hover { border-color: var(--il-on-navy); } }
 .il-menu > summary svg { flex: none; }
 .il-menu > summary .il-x { display: none; }
-.il-menu[open] > summary { position: fixed; top: 10px; inset-inline-end: 20px; z-index: 3; width: 44px; height: 44px; padding: 0; justify-content: center; background: var(--il-surface); }
+.il-menu[open] > summary { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); inset-inline-end: var(--il-head-pad); z-index: 3; width: 44px; height: 44px; padding: 0; justify-content: center; background: var(--il-navy); }
 .il-menu[open] > summary .il-x { display: block; } .il-menu[open] > summary .il-burger { display: none; }
 .il-menu[open] > summary .il-menu-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .il-sheet { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 2; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background: var(--il-surface); color: var(--il-ink); animation: il-sheet-in .28s var(--il-ease); }
@@ -666,8 +715,8 @@ select.il-input { padding-inline-end: 44px; background-image: url("data:image/sv
 @keyframes il-sheet-in { from { transform: translateX(100%); } }
 .il[dir="ltr"] .il-sheet { animation-name: il-sheet-in-ltr; }
 @keyframes il-sheet-in-ltr { from { transform: translateX(-100%); } }
-.il-sheet-top { flex: none; display: flex; align-items: center; height: 64px; padding-inline: 20px; border-bottom: 1px solid var(--il-line); }
-.il-sheet-top .il-brand { font-size: 20px; } .il-sheet-top .il-brand img { width: 28px; height: 28px; }
+/* the sheet's top row is the header again, so opening the menu does not move or recolour it */
+.il-sheet-top { flex: none; display: flex; align-items: center; height: var(--il-head-h); padding: env(safe-area-inset-top, 0px) var(--il-head-pad) 0; background: var(--il-navy); }
 .il-sheet-nav { flex: 1 0 auto; padding: 20px 20px 24px; }
 .il-sheet-h { font-size: 12.5px; line-height: 1.7; font-weight: 600; color: var(--il-ink-3); }
 .il-sheet-nav ul { margin-top: 6px; }

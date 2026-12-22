@@ -8,7 +8,7 @@
  * in the sitemaps). Two passes:
  *
  * 1. RAW HTML (fetch, no JavaScript: what a crawler / AI assistant reads)
- *    status 200 · theme-color #FAF8F4 (EXCEPT /elite, a deliberate bespoke identity, and the .txt/.md files) ·
+ *    status 200 · theme-color = the header, navy (cream where there is no site header; EXCEPT /elite, a deliberate bespoke identity, and the .txt/.md files) ·
  *    <html class="il-html"> on converted pages (NOT_IL lists the pages on their own light systems: `/` the untouched
  *    homepage, /checkout/*, /status, /support/) · <html dir="rtl"> (dir="ltr" on /en/*) · every FAQPage JSON-LD answer is
  *    also in the visible HTML · no wa.me link anywhere · every /checkout/* link answers 200 ·
@@ -34,6 +34,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const BASE_DIR = join(ROOT, "docs/inner-light/baseline");
 const UA = "inner-light-selfcheck/1.0 (+QA; no forms are submitted)";
 const LIGHT = "#faf8f4";
+const NAVY = "#0f1b2d"; // browser chrome on pages with the navy site header
 // WhatsApp is off site-wide (register-first, phase 3): no wa.me link may exist on any page.
 
 /** Light routes that are not in the sitemaps, so not in the baseline. */
@@ -42,6 +43,8 @@ const EXTRA_PATHS = ["/partners/submitted", "/mac/", "/register"];
 const NOT_LIGHT = new Set(["/elite", "/llms.txt", "/guide/index.md"]);
 /** Light, but on their own system (no html.il-html): the untouched homepage, the pay pages, status and support. */
 const NOT_IL = (p) => p === "/" || p.startsWith("/checkout/") || p === "/status" || p === "/support/" || p === "/mac/";
+/** No navy header (own header, or a client-only route served the plain light shell): theme-color stays cream. */
+const CREAM_CHROME = (p) => p.startsWith("/checkout/") || p === "/status" || p === "/support/" || p === "/mac/" || p === "/partners/submitted";
 const isText = (p) => /\.(txt|md)$/.test(p);
 
 export const PENDING_SUPABASE = [
@@ -98,7 +101,8 @@ await pool(paths, 8, async (p) => {
   const htmlTag = h.match(/<html\b[^>]*>/i)?.[0] || "";
   const theme = (h.match(/<meta[^>]+name=["']theme-color["'][^>]*>/i)?.[0] || "");
   const tc = (attr(theme, "content") || "").toLowerCase();
-  if (!NOT_LIGHT.has(p)) rec(p, "raw", "theme-color #FAF8F4", tc === LIGHT, tc || "none");
+  const want = CREAM_CHROME(p) ? LIGHT : NAVY;
+  if (!NOT_LIGHT.has(p)) rec(p, "raw", `theme-color ${want}`, tc === want, tc || "none");
   if (!NOT_LIGHT.has(p) && !NOT_IL(p)) rec(p, "raw", "html.il-html", /\bil-html\b/.test(attr(htmlTag, "class") || ""), attr(htmlTag, "class") || "no class");
   const wantDir = p.startsWith("/en/") ? "ltr" : "rtl";
   rec(p, "raw", `dir=${wantDir}`, (attr(htmlTag, "dir") || "").toLowerCase() === wantDir, attr(htmlTag, "dir") || "none");

@@ -2,7 +2,7 @@
  * The light template for the static guide pages (inner-light, docs/inner-light/COMPONENTS.md).
  *
  * A page opts in with `theme: light` in its frontmatter. Its <head> is the dark page's head with three changes
- * (html.il-html, theme-color #FAF8F4, the shared stylesheet instead of guide.css), so title, meta, canonical,
+ * (html.il-html, the header's theme-color, the shared stylesheet instead of guide.css), so title, meta, canonical,
  * OG, JSON-LD and the pixels stay byte-for-byte what they were. The body uses the same header, footer and
  * components as the React pages (src/inner-light/*), with the same text, headings, links and ?src= values as
  * the dark template. Pages without `theme: light` are not touched.
@@ -22,6 +22,7 @@ import { HASH_STRIP } from "../../src/chat/hash-strip.js";
 
 const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export const LIGHT_COLOR = "#FAF8F4";
+const HEADER_COLOR = "#0F1B2D"; // browser chrome = the navy header (HEADER_THEME_COLOR in src/inner-light/routes.js)
 
 /**
  * The two shared files in dist/assets: the stylesheet Vite built for the React pages (chunk "inner-light",
@@ -91,12 +92,12 @@ async function chatAssets(ROOT, dir, build) {
   return put("chat-launcher", "js", launcher.outputFiles[0].text);
 }
 
-/** The page head (meta, canonical, OG, JSON-LD, pixels, built by renderPage) with the light theme-color and stylesheet. */
+/** The page head (meta, canonical, OG, JSON-LD, pixels, built by renderPage) with the header's theme-color and the light stylesheet. */
 export function lightHead(headHtml, { cssHref }) {
   const out = headHtml
-    .replace(/<meta name="theme-color" content="[^"]*">/, `<meta name="theme-color" content="${LIGHT_COLOR}">`)
+    .replace(/<meta name="theme-color" content="[^"]*">/, `<meta name="theme-color" content="${HEADER_COLOR}">`)
     .replace(/(<script type="application\/ld\+json")/, `<style>html.il-html,html.il-html body{background:${LIGHT_COLOR};color:#0F1B2D}</style>\n<link rel="stylesheet" href="${cssHref}">\n$1`);
-  if (!out.includes(LIGHT_COLOR) || !out.includes(cssHref)) throw new Error("inner-light: the page head changed shape (theme-color / JSON-LD) — update scripts/guide/light-template.mjs");
+  if (!out.includes(HEADER_COLOR) || !out.includes(cssHref)) throw new Error("inner-light: the page head changed shape (theme-color / JSON-LD) — update scripts/guide/light-template.mjs");
   return out;
 }
 

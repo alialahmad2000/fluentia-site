@@ -20,7 +20,7 @@
  * Tolerance: reordering is fine (set comparison); whitespace/bidi marks are normalised; text is matched as a substring
  * of the new page text ignoring whitespace, so re-wrapping inline markup does not matter; links that differ only by host
  * (fluentia.academy, www., *.pages.dev, the preview host) compare equal.
- *   --expect-light  also FAIL when theme-color is not #FAF8F4 (use on converted pages).
+ *   --expect-light  also FAIL when theme-color is neither the navy header's nor #FAF8F4 (use on converted pages).
  */
 import "./pages-dev-route.mjs";
 import { createHash } from "node:crypto";
@@ -265,7 +265,7 @@ function comparePage(base, cur, opts) {
   for (const j of setDiff(cur.jsonld, base.jsonld)) fail.push(`JSON-LD added/changed: ${clip(j, 140)}`);
   if ((cur.jsonldBad || 0) > (base.jsonldBad || 0)) fail.push("JSON-LD block does not parse");
   if ((base.themeColor || "") !== (cur.themeColor || "")) info.push(`theme-color ${base.themeColor || "-"} -> ${cur.themeColor || "-"}`);
-  if (opts.expectLight && cur.themeColor !== LIGHT) fail.push(`theme-color is ${cur.themeColor || "missing"}, expected #FAF8F4`);
+  if (opts.expectLight && cur.themeColor !== LIGHT && cur.themeColor !== "#0f1b2d") fail.push(`theme-color is ${cur.themeColor || "missing"}, expected #0F1B2D (navy header) or #FAF8F4`);
   if (base.h1 !== cur.h1) fail.push(`h1 count ${base.h1} -> ${cur.h1}`);
   // headings: anywhere on the page counts as present, main is what matters
   const allH = (r) => [...r.h.main, ...r.h.header, ...r.h.footer];

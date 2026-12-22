@@ -18,6 +18,8 @@ export const LIGHT_ROUTES = [
 export const LIGHT_PREFIXES = ["/articles/", "/journal/", "/work-english/", "/stories/"];
 
 export const LIGHT_THEME_COLOR = "#FAF8F4";
+/** Browser-chrome colour of the pages that carry the navy site header (it meets the status bar). The page stays cream. */
+export const HEADER_THEME_COLOR = "#0F1B2D";
 
 /**
  * P9: client-only routes (no prerendered .html, see scripts/cloudflare-routing.mjs) whose page is on the light

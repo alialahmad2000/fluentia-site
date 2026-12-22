@@ -2,8 +2,7 @@
  * inner-light — header behaviour, for both systems. The phone menu is a native <details> and already
  * opens and closes without JavaScript; this adds what the homepage menu does: the slide out, Esc,
  * focus kept inside and returned to the button, the page frozen behind it, the phone's back gesture
- * closing it (one history entry), close-then-navigate on a link, the referral code on the WhatsApp row,
- * and the white header once the page scrolls.
+ * closing it (one history entry), close-then-navigate on a link, and the referral code on the WhatsApp row.
  *
  * React: index.jsx calls enhanceHeader(root) in an effect and runs the returned cleanup.
  * Static: scripts/build-guide.mjs bundles this file (esbuild, IIFE) into dist/assets/inner-light-<hash>.js,
@@ -32,11 +31,6 @@ export function enhanceHeader(header) {
     el.addEventListener(ev, fn, opt);
     off.push(() => el.removeEventListener(ev, fn, opt));
   };
-
-  // white header once the page has scrolled (the homepage turns solid past its hero)
-  const solid = () => header.toggleAttribute("data-solid", window.scrollY > 24);
-  solid();
-  on(window, "scroll", solid, { passive: true });
 
   if (!menu || !summary) return () => off.forEach((f) => f());
 

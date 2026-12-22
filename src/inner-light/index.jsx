@@ -17,7 +17,7 @@ import { packageCards, packageCompare } from "./packages.js";
 import { enhanceHeader } from "./menu.js";
 import { enhanceNav } from "./nav.js";
 import { enhanceSeats } from "./seats.js";
-import { LIGHT_THEME_COLOR } from "./routes.js";
+import { HEADER_THEME_COLOR, LIGHT_THEME_COLOR } from "./routes.js";
 import { trackClick, trackView, onceHalfVisible } from "../lib/track.js";
 
 /** Static markup from the shared builders. Same string on the server and in the browser, so hydration is a no-op. */
@@ -36,10 +36,10 @@ export function LightPage({ path, lang = "ar", chunk, nav, children, className =
   useEffect(() => {
     const html = document.documentElement;
     html.classList.add("il-html");
-    // browser chrome colour = the page (prerender-meta.mjs bakes the same for LIGHT_ROUTES; this covers in-app navigation)
+    // browser chrome colour = the navy header (prerender-meta.mjs bakes the same for LIGHT_ROUTES; this covers in-app navigation)
     const meta = document.querySelector('meta[name="theme-color"]');
     const prevTheme = meta ? meta.getAttribute("content") : null;
-    if (meta) meta.setAttribute("content", LIGHT_THEME_COLOR);
+    if (meta) meta.setAttribute("content", HEADER_THEME_COLOR);
     const el = root.current;
     const off = enhanceHeader(el && el.querySelector("[data-il-header]"));
 
@@ -78,7 +78,8 @@ export function LightPage({ path, lang = "ar", chunk, nav, children, className =
       el.removeEventListener("click", onClick);
       el.removeEventListener("toggle", onToggle, true);
       html.classList.remove("il-html");
-      if (meta && prevTheme) meta.setAttribute("content", prevTheme);
+      // leaving for a view without this header (the level test in progress) must not keep the navy
+      if (meta && prevTheme) meta.setAttribute("content", prevTheme === HEADER_THEME_COLOR ? LIGHT_THEME_COLOR : prevTheme);
     };
   }, []);
   return (

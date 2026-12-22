@@ -1,25 +1,9 @@
 /* The hero stage (HeroStage.jsx), homepage only; injected after sections.css and only while HOME_HERO = "stage".
  * Flat colours throughout. Phone-width values first, then ≥600 (full-size phone), then ≥1024 (side by side). */
 
-/* ---- header: the stage's navy continues into it -------------------------
- * The smallest change that lets the composition be judged: colours and height.
- * The site-wide navy header (spec part B) replaces this block. */
-.theme-light.fx-next .fx-head.fx-head--home,
-.theme-light.fx-next .fx-head.fx-head--home[data-solid] { background: #0F1B2D; box-shadow: none; box-sizing: border-box; min-height: 66px; }
-@media (max-width: 1023px) {
-  .theme-light.fx-next .fx-head.fx-head--home { padding-top: max(9px, env(safe-area-inset-top)); padding-bottom: 9px; }
-}
-.theme-light.fx-next .fx-head--home .fx-brand-ar { color: #FAF8F4; }
-.theme-light.fx-next .fx-head--home .fx-nav-link { color: #E3E8EF; }
-.theme-light.fx-next .fx-head--home .fx-nav-link::after { background: #F2B544; }
-.theme-light.fx-next .fx-head--home .fx-nav-login { color: #C3CCD8; }
-.theme-light.fx-next .fx-head--home .fx-nav-sep { background: #33435E; }
-.theme-light.fx-next .fx-head--home .fx-menu-toggle { color: #FAF8F4; border-color: #33435E; }
-.theme-light.fx-next .fx-head--home :focus-visible { outline-color: #F2B544; }
-
 /* ---- frame -------------------------------------------------------------- */
 .theme-light .hstg {
-  --hstg-head: calc(66px + max(0px, env(safe-area-inset-top, 0px) - 10px));
+  --hstg-head: calc(68px + env(safe-area-inset-top, 0px)); /* the header's height (sections.css) */
   position: relative;
   padding-top: var(--hstg-head);
   background: #0F1B2D;
@@ -176,10 +160,8 @@ html .theme-light .hstg .dh-l-in { animation: none; }
 
 /* ---- side by side: copy right, stage left -------------------------------- */
 @media (min-width: 1024px) {
-  .theme-light.fx-next .fx-head.fx-head--home,
-  .theme-light.fx-next .fx-head.fx-head--home[data-solid] { min-height: 84px; }
   .theme-light .hstg {
-    --hstg-head: 84px;
+    --hstg-head: calc(84px + env(safe-area-inset-top, 0px));
     /* the copy keeps its width from 1440 up; the stage takes what is left */
     --hstg-copy: min(54vw, 776px);
     display: grid;

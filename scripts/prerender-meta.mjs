@@ -39,7 +39,7 @@ import { JOURNAL } from "../src/content/journal/index.js";
 import { WORK_PAGES } from "../src/content/workEnglish.js";
 import { assertRouterClassified, cloudflareRedirectsFile } from "./cloudflare-routing.mjs";
 import { expectedRewrites } from "./sync-vercel-rewrites.mjs";
-import { LIGHT_ROUTES, isLightRoute, isLightThemeOnly } from "../src/inner-light/routes.js";
+import { LIGHT_ROUTES, HEADER_THEME_COLOR, isLightRoute, isLightThemeOnly } from "../src/inner-light/routes.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -261,7 +261,7 @@ const NOT_FOUND_STATIC = `<noscript>
     </noscript>`;
 if (!shellLight.includes(ROOT_EMPTY_SHELL)) throw new Error("app shell has no empty #root to attach the 404 noscript block to");
 // inner-light P9: the 404 page (NotFound.jsx) is on the light system, so its shell paints light too.
-await writeFile(join(DIST, "404.html"), shellLight.replace(ROOT_EMPTY_SHELL, `${ROOT_EMPTY_SHELL}\n    ${NOT_FOUND_STATIC}`), "utf8");
+await writeFile(join(DIST, "404.html"), shellLight.replace('name="theme-color" content="#FAF8F4"', `name="theme-color" content="${HEADER_THEME_COLOR}"`).replace(ROOT_EMPTY_SHELL, `${ROOT_EMPTY_SHELL}\n    ${NOT_FOUND_STATIC}`), "utf8");
 
 // One explicit rule per client-only route; no catch-all, because Cloudflare
 // follows a redirect rule even when a real asset matches. The generator fails
@@ -427,8 +427,8 @@ for (const seo of targets) {
   await mkdir(dirname(file), { recursive: true });
   let page = deferMain(chunkHead(await withBody(inject(template, seo), seo.path), seo.path), seo.path);
   page = withBreadcrumb(page, seo);
-  // Routes on the light design get the light page's background as the browser chrome colour (= --bg-page in src/pages/preview-light/tokens.css).
-  if (LIGHT_THEME_ROUTES.has(seo.path)) page = page.replace(/<meta name="theme-color" content="[^"]*"\s*\/?>/, `<meta name="theme-color" content="${LIGHT_THEME_COLOR}" />`);
+  // Routes on the light design: the browser chrome takes the navy header's colour. The pay pages keep their own cream header.
+  if (LIGHT_THEME_ROUTES.has(seo.path)) page = page.replace(/<meta name="theme-color" content="[^"]*"\s*\/?>/, `<meta name="theme-color" content="${isLightThemeOnly(seo.path) ? LIGHT_THEME_COLOR : HEADER_THEME_COLOR}" />`);
   // inner-light pages: the light ground from the very first byte (html.il-html paints #FAF8F4 before any CSS file
   // arrives), and the light stylesheet must be in the head (LightPage's data-route-chunk) or the page would paint unstyled.
   // inner-light P9: light-painted pages that are not <LightPage> (/checkout/<pkg>): the light ground from the first byte too.

@@ -297,7 +297,7 @@ html.jg-js .jg .g-rv:not(.is-in) { opacity: 0; transform: translateY(22px); }
 
 /* ─── Scenes ─── */
 .jg .g-scene { grid-column: 1 / -1 !important; position: relative; height: 340vh; margin: clamp(36px, 5vw, 72px) calc(-1 * var(--g-gut)); background: var(--ink); color: #fff; }
-.jg .g-scene-stick { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 78px var(--g-gut) 24px; display: grid; grid-template-rows: minmax(0, 1fr) auto; row-gap: 16px; max-width: 1560px; margin-inline: auto; }
+.jg .g-scene-stick { position: sticky; top: 0; height: 100vh; height: 100svh; padding: calc(var(--il-head-h) + 10px) var(--g-gut) 24px; display: grid; grid-template-rows: minmax(0, 1fr) auto; row-gap: 16px; max-width: 1560px; margin-inline: auto; }
 .jg .g-stage { min-height: 0; display: grid; place-items: center; position: relative; z-index: 1; }
 /* Photo backdrop: a monochrome still behind the drawing, dimmed so the lime line work and captions stay on top. */
 .jg .g-scene-img { position: absolute; inset: 0; z-index: 0; opacity: 0.18; pointer-events: none;  }
@@ -527,6 +527,7 @@ html.jg-js .jg .g-rv:not(.is-in) { opacity: 0; transform: translateY(22px); }
 .jg .g-pull .g-btn { border-radius: var(--il-r-s); }
 .jg .g-scene { border-radius: 0; }
 .jg .g-scene-img { display: none; }
+.jg .g-progress { top: calc(var(--il-head-h) - 4px); } /* on the header's bottom edge, like .il-progress */
 .jg .g-progress i { background: var(--il-gold); }
 .jg .g-invite-s { border-radius: var(--il-r-l); }
 .jg .g-author { border-color: var(--il-line-2); }

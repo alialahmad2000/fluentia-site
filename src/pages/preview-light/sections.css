@@ -41,24 +41,74 @@ body:has(.theme-light) { background: var(--bg-page); }
 /* primary call: solid gold fill, navy text (spec §3) */
 .theme-light .fx-btn--primary { background: var(--gold-cta); color: var(--text-primary); box-shadow: none; }
 
-/* ---- Nav (Header.jsx, menu.css) ---- */
-.theme-light .fx-head { background: var(--bg-page); }
-.theme-light .fx-head[data-solid] { background: var(--bg-surface); box-shadow: 0 1px 0 var(--border); }
-.theme-light .fx-head .fx-btn--nav { background: var(--gold-cta); color: var(--text-primary); }
-.theme-light .fx-menu-toggle { border-color: var(--border-strong); color: var(--text-primary); }
+/* ---- header: the same navy bar as every other light page (.il-header in inner-light/il.css) ----
+   Flat #0F1B2D, the same at the top and scrolled: no shadow, no blur. `.fx-next` is only there to outrank
+   next.css, dawn.css and payfirst.css. */
+.theme-light.fx-next .fx-head,
+.theme-light.fx-next .fx-head[data-solid] {
+  box-sizing: border-box; gap: 8px; min-height: calc(68px + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) 20px 0; background: #0F1B2D; color: #FAF8F4;
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; transition: none;
+}
+.theme-light .fx-head .fx-brand { gap: 9px; white-space: nowrap; }
+.theme-light .fx-head .fx-brand img { width: 26px !important; height: 33px !important; }
+.theme-light .fx-head .fx-brand-ar { display: inline; font-family: Kufam, Alexandria, Tajawal, sans-serif; font-size: 22px; line-height: 1.4; color: #FAF8F4; }
+.theme-light.fx-next .fx-head .fx-btn--nav {
+  min-height: 44px; padding: 8px 16px; border-radius: 999px; background: #F2B544; color: #0F1B2D; box-shadow: none;
+  font-family: "Readex Pro Variable", "Readex Pro", Tajawal, system-ui, sans-serif; font-size: 15px; line-height: 1.5; font-weight: 700; white-space: nowrap;
+}
+.theme-light.fx-next .fx-head .fx-menu-toggle { padding-inline: 16px; border-color: #3A4A63; color: #FAF8F4; white-space: nowrap; }
+.theme-light.fx-next .fx-head :focus-visible { outline: 2px solid #F2B544; outline-offset: 3px; }
+.theme-light.fx-next .fx-head .fx-btn--nav:focus-visible { outline-color: #FAF8F4; }
+.theme-light.fx-next .fx-head .fx-btn--nav:focus-visible,
+.theme-light.fx-next .fx-head .fx-menu-toggle:focus-visible { border-radius: 999px; } /* the ring keeps the pill shape */
+@media (hover: hover) {
+  .theme-light.fx-next .fx-head .fx-btn--nav:hover { background: #E9A92E; box-shadow: none; }
+  .theme-light .fx-head .fx-menu-toggle:hover { border-color: #C3CCD8; }
+}
+@media (max-width: 400px) {
+  .theme-light.fx-next .fx-head { padding-inline: 16px; }
+  .theme-light.fx-next .fx-head .fx-btn--nav { padding-inline: 14px; font-size: 14.5px; }
+  .theme-light.fx-next .fx-head .fx-menu-toggle { padding-inline: 14px; }
+}
+@media (max-width: 379px) {
+  .theme-light.fx-next .fx-head { gap: 6px; padding-inline: 14px; }
+  .theme-light .fx-head .fx-brand { gap: 7px; }
+  .theme-light .fx-head .fx-brand img { width: 23px !important; height: 29px !important; }
+  .theme-light .fx-head .fx-brand-ar { font-size: 20px; }
+  .theme-light.fx-next .fx-head .fx-head-actions { gap: 6px; }
+  .theme-light.fx-next .fx-head .fx-btn--nav { padding-inline: 12px; font-size: 14px; }
+  .theme-light.fx-next .fx-head .fx-menu-toggle { padding-inline: 11px; font-size: 13.5px; }
+}
+@media (min-width: 1024px) {
+  .theme-light.fx-next .fx-head,
+  .theme-light.fx-next .fx-head[data-solid] { gap: 34px; min-height: calc(84px + env(safe-area-inset-top, 0px)); padding-inline: clamp(24px, 3.4vw, 48px) clamp(24px, 4.5vw, 64px); }
+  .theme-light .fx-head .fx-brand { gap: 12px; }
+  .theme-light .fx-head .fx-brand img { width: 30px !important; height: 38px !important; }
+  .theme-light .fx-head .fx-brand-ar { font-size: 27px; }
+  /* links in the middle; «دخول الطلاب» sits with the gold button at the far end */
+  .theme-light .fx-nav { flex: 1; gap: 32px; margin-inline: 0; }
+  .theme-light .fx-nav > a:first-child, .theme-light .fx-nav .fx-nav-login { margin-inline-start: auto; }
+  .theme-light .fx-nav-sep { display: none; }
+  .theme-light.fx-next .fx-head .fx-nav-link { font-family: "Readex Pro Variable", "Readex Pro", Tajawal, system-ui, sans-serif; font-size: 16px; line-height: 1.6; font-weight: 400; color: #E3E8EF; }
+  .theme-light.fx-next .fx-head .fx-nav-link::after { display: block; left: 0; right: 0; bottom: 6px; width: auto; height: 2px; margin: 0; border-radius: 0; background: currentColor; opacity: 1; transform: scaleX(0); transform-origin: right; }
+  .theme-light.fx-next .fx-head .fx-nav-link[aria-current] { color: #FFFFFF; }
+  .theme-light.fx-next .fx-head .fx-nav-link[aria-current]::after { background: #F2B544; transform: none; }
+  .theme-light.fx-next .fx-head .fx-nav-login { font-size: 15px; color: #C3CCD8; }
+  .theme-light.fx-next .fx-head .fx-btn--nav { min-height: 46px; padding-inline: 24px; font-size: 16px; }
+}
+@media (hover: hover) and (min-width: 1024px) {
+  .theme-light.fx-next .fx-head .fx-nav-link:hover { color: #FFFFFF; }
+  .theme-light.fx-next .fx-head .fx-nav-link:hover::after { transform: none; }
+}
 /* 1024–1199: the links tighten a little, or the logo touches «الأسعار» (same values as .il-header in il.css) */
 @media (min-width: 1024px) and (max-width: 1199px) {
-  .theme-light .fx-head { padding-inline: 24px; }
-  .theme-light .fx-nav { gap: 14px; }
-  .theme-light .fx-nav-link { font-size: 14px; }
-  .theme-light .fx-nav-sep { margin-inline: -4px; }
-  .theme-light .fx-nav-login { font-size: 13.5px; }
-}
-/* 320–359: both buttons fit inside the page edges */
-@media (max-width: 359px) {
-  .theme-light .fx-head { gap: 8px; padding-inline: 16px; }
-  .theme-light .fx-head .fx-btn--nav { padding-inline: 14px; }
-  .theme-light .fx-head .fx-menu-toggle { padding-inline: 12px; }
+  .theme-light.fx-next .fx-head,
+  .theme-light.fx-next .fx-head[data-solid] { gap: 22px; padding-inline: 24px; }
+  .theme-light .fx-nav { gap: 17px; }
+  .theme-light.fx-next .fx-head .fx-nav-link { font-size: 14.5px; }
+  .theme-light.fx-next .fx-head .fx-nav-login { font-size: 14px; }
+  .theme-light.fx-next .fx-head .fx-btn--nav { padding-inline: 18px; font-size: 15px; }
 }
 
 /* ---- 0 Hero (DawnHero.jsx): no stars / glow / horizon / grain / bloom ---- */
@@ -138,9 +188,6 @@ body:has(.theme-light) { background: var(--bg-page); }
 .theme-light .fx-floor { background: none; }
 .theme-light .fx-floor::before { background: var(--border); }
 .theme-light .fx-dev { -webkit-box-reflect: initial; }
-
-/* ---- Nav extras ---- */
-.theme-light .fx-nav-sep { background: var(--border-strong); }
 
 /* ---- 1 Pricing (#fx-pricing) ---- */
 /* plain plans: white card, hairline; the group «is-hero» tier is NOT a second
@@ -330,7 +377,19 @@ body:has(.theme-light) .fxm {
 /* no dim, no blur: the sheet stands on a 1px edge (FLAT) */
 body:has(.theme-light) .fxm-backdrop { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 body:has(.theme-light) .fxm-sheet { box-shadow: none; border-inline-end: 1px solid #D4CEC2; }
-body:has(.theme-light) .fxm-close { border-color: #D4CEC2; background: #FFFFFF; color: #0F1B2D; }
+/* its top row is the header again: navy, so opening the menu does not move or recolour it */
+body:has(.theme-light) .fxm-top { background: #0F1B2D; border-bottom: 0; padding: env(safe-area-inset-top, 0px) 20px 0; min-height: calc(68px + env(safe-area-inset-top, 0px)); }
+body:has(.theme-light) .fxm-brand { gap: 9px; color: #FAF8F4; font-family: Kufam, Alexandria, Tajawal, sans-serif; font-size: 22px; line-height: 1.4; }
+body:has(.theme-light) .fxm-brand img { width: 26px !important; height: 33px !important; }
+body:has(.theme-light) .fxm-close { margin: 0; border-color: #3A4A63; background: #0F1B2D; color: #FAF8F4; }
+body:has(.theme-light) .fxm-top :focus-visible { outline-color: #F2B544; }
+body:has(.theme-light) .fxm-close:focus-visible { border-radius: 50%; }
+@media (max-width: 400px) { body:has(.theme-light) .fxm-top { padding-inline: 16px; } }
+@media (max-width: 379px) {
+  body:has(.theme-light) .fxm-top { padding-inline: 14px; }
+  body:has(.theme-light) .fxm-brand { gap: 7px; font-size: 20px; }
+  body:has(.theme-light) .fxm-brand img { width: 23px !important; height: 29px !important; }
+}
 body:has(.theme-light) .fxm-cta { background: #F2B544; color: #0F1B2D; box-shadow: none; }
 body:has(.theme-light) .fxm-minor-link svg { color: #15803D; }
 
@@ -517,7 +576,6 @@ body:has(.theme-light) .st-sound:focus-visible { outline-color: #FAF8F4; }
 .theme-light .fx-panel { overscroll-behavior: auto; }
 
 /* -- 9 · nav «دخول الطلاب» is secondary text, not faint -- */
-.theme-light .fx-nav-login { color: var(--text-secondary); opacity: 1; }
 
 /* -- 7 · content never waits on an animation: under reduced motion the framer-motion
    reveals (pricing rows, «هل طلاقة مناسبة لك؟», FAQ) are simply there, not faded in -- */
