@@ -78,6 +78,7 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 - Third card on `/careers` and `/en/careers`, the 2 roles unchanged. Resume from localStorage, `?preview=1` mocks and tracking must also work for general. One real end-to-end run on production with a test persona, then clean it up.
 
 ### P7 detail (QA)
+- `/adults` hero: the floating cards cover the labels of some rows on the «خطة اليوم» screen (390: «القواعد» and below; 1440: the first letters of «الاستماع» and «المحادثة»). Move or shrink the cards so every visible row reads whole. Also weigh its phone length (about 18,000px) with `/business`.
 - `/business` at 390 is about 19,800px long, with the package cards followed by the per-employee table as stacked cards. Check it does not read as the packages twice; tighten the phone layout if it does, without removing text.
 - Independent pass on PRODUCTION of every bullet in the spec, not from the logs below. Fix what fails. Parity for every touched URL. Then `docs/review-round2/B-REPORT.md` in English: table of N1, N2, N3, N8, N6, N16 with status and live link, bullets that are partial or blocked with the reason, not verified, needs Ali; short Arabic summary at the end.
 
