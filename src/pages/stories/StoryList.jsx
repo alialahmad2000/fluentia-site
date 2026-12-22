@@ -22,7 +22,7 @@ export function StoryCardLight({ story: s, level = 3 }) {
       ) : null}
       <div className="sp-card-text">
         <H className="sp-card-h"><a href={storyPath(s)}>«{s.headline}»</a></H>
-        <p className="sp-card-who"><b>{s.name}</b><span>{s.job || s.kindLabel}</span></p>
+        <p className="sp-card-who"><b>{s.name}</b>{s.job ? <span>{s.job}</span> : null}</p>
         <p className="sp-card-meta">{[s.kindLabel, s.field, s.packageLabel].join(" · ")}</p>
         <span className="sp-card-more" aria-hidden="true">{s.video ? "شاهد واقرأ القصة" : "اقرأ القصة"}</span>
       </div>
