@@ -8,8 +8,7 @@
  *     full platform. 2026-12-09 (SEO/GEO phase 3 A): the «usually a native
  *     speaker» and «one month ≈ 3 months of a traditional course» claims were
  *     removed until Ali confirms them (docs/seo/NEEDS-ALI.md #57).
- * Items the repo does NOT state for the 2,000 plan (mentor, platform access)
- * are tagged «في التدريب الفردي المكثّف» rather than claimed for both.
+ * The academic mentor and the full platform are in BOTH plans (src/content/homePackages.js).
  *
  * Prices are monthly only — no per-day figure anywhere (owner's call, 2026-09-27).
  */
@@ -30,7 +29,6 @@ export const PACKAGES = [
 export const DEFAULT_PKG = intensive.id;
 
 export const CTA = "اطلب التفاصيل";
-export const INTENSIVE_TAG = "في التدريب الفردي المكثّف";
 
 /**
  * The answer-first paragraph under the hero (SEO/GEO phase 3 B, war plan §3.5): brand +
@@ -93,13 +91,11 @@ export const TEAM = {
       title: "مرشدك الأكاديمي",
       body: "يوجّهك ويتابعك، ويعطيك جلسات ممارسة خاصة تستهدف نقاط ضعفك بالذات.",
       note: "وهو شخص مختلف عن معلمك، عشان يشتغل عليك اثنين كل واحد بدوره.",
-      tag: INTENSIVE_TAG,
     },
     {
       icon: "platform",
       title: "منصّة طلاقة كاملة",
       body: "كل المنصّة التعليمية مفتوحة لك طوال اشتراكك.",
-      tag: INTENSIVE_TAG,
     },
   ],
 };

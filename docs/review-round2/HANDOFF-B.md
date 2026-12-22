@@ -136,3 +136,6 @@ Long fields (needed, weak_points, progress, body…): `import BODIES from "../..
 **Screenshots:** `~/worktrees/_r2-b-shots/p4-final/` (before: `p4-before/`).
 **For P7:** WebKit on this Mac cannot load `*.pages.dev` (Chromium with `pages-dev-route.mjs` can). The visible «آخر تحديث: 9 ديسمبر 2026» line inside the answer paragraph was left as it was. A Cloudflare build took about 5–8 minutes this session.
 **Blockers / needs Ali:** none.
+
+### After P4 (orchestrator)
+`/private`, «فريق كامل حولك»: removed the «في التدريب الفردي المكثّف» tag from the mentor and the platform. It was from September; both plans include them (`src/content/homePackages.js`). Disk: cleared `node_modules` and `dist` in four merged, idle worktrees (big-update, homepage-swap, light-preview, seo-geo-p2).
