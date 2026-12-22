@@ -1,0 +1,41 @@
+# Hero stage, navy header, chat look, outage recovery: handoff
+
+Spec (approved, binding): `docs/hero-stage/SPEC.md`. Its appendix is the approved design source.
+Worktree: `~/worktrees/hero-stage`, branch `feat/hero-stage` (this one belongs to this task alone). Site: fluentia.academy, Cloudflare Pages auto-deploys `main`.
+
+## Phases
+- [ ] P1 TODO: Part A, hero (before screenshots and LCP/CLS baseline first). Push to `feat/hero-stage` only.
+- [ ] P2 TODO: Part B, navy header on every light page. Push to `feat/hero-stage` only.
+- [ ] P3 TODO: Part C, chat panel and launcher look. Push to `feat/hero-stage` only.
+- [ ] P4 TODO: whole-spec check ("Check before shipping" 1-6) with fresh eyes, fix what is visible, ship A-C to `main` as one release, verify live by content, after screenshots to `~/Downloads/fluentia-hero-live/`.
+- [ ] P5 TODO: Part D, outage recovery (site + LMS/Supabase), ship and verify.
+
+## Rules for every phase
+- Fully autonomous. Do only your phase. Update this file at the end (done, files, commit, numbers measured, open points) and push.
+- Stage exact paths, never `git add -A`. Never force-push (`--force-with-lease` on `feat/hero-stage` only, after a rebase). `main` only in P4 and P5, always `git fetch && git rebase origin/main` first, and check that files you changed were not changed on main meanwhile.
+- Never touch other worktrees or `~/projects/fluentia-*`.
+- Temporary files, screenshots and scripts go in the session scratchpad; "before" shots that later phases need go in `~/Downloads/fluentia-hero-live/before/`. Disk is tight (about 6 GB free): delete `dist` copies and big traces when done. One build at a time.
+- Complex shell goes in a script file, not a long one-liner.
+- Look at real screenshots (Read the PNG). Code that "should" work is not evidence. Browser tools: Playwright with Chromium and WebKit; `tools/inner-light/*` has parity, selfcheck and shot scripts.
+- Flat solid colours only: no gradient, glow, glass, decorative icon, emoji. Western numerals. Arabic page is RTL: inline-start is the right. No regex lookbehind (old Safari).
+- No founder or personal name, no payment fees, no start dates, no new claims or numbers.
+- `npm run build` must pass before each push.
+
+## Facts found at setup (2026-12-22 06:40)
+- Base: origin/main 0bdbffa. Round 2 A-D and the employee SEO run all marked their last phase done, so nothing is known to be in flight. Re-check with `git log origin/main` anyway.
+- `/` = `HOMEPAGE_VERSION = "light"` in `src/App.jsx` -> `PreviewLight.jsx` -> `DawnHero.jsx` with `copy` -> `PreviewHeroView`. Without `copy` the same file still serves `/home-dark` and the older pages: do not break them.
+- `/home/dawn/plan-*` is also used by the non-copy hero in `DawnHero.jsx` and by `src/pages/cinema-preview/More.jsx`: remove the homepage's preload and usage, keep the files.
+- A/B test: `docs/homepage-swap/AB-TEST.md`, `src/content/heroTest.js`, inline script in `index.html`.
+- Header lives in two places: `src/pages/next/Header.jsx` (homepage) and `src/inner-light/shell.js` + `nav.js` + `menu.js` (React inner pages and static guide pages through `scripts/guide/light-template.mjs`). Read `docs/review-round2/SYSTEM.md` for the sticky section bars.
+- Chat: `src/chat/*`. The launcher moves by `transform` to avoid buttons (fix `29806ec`) and must keep doing so.
+- Part D is NOT done: `docs/site-chat/REPORT.md` (LMS repo) says a message caught in KV waits for a manual run of `scripts/register-replay.mjs`, with no staff alert.
+
+## Notes for P5
+- Suggested mechanism (choose a better one if you find it): `pg_cron` in Supabase every 5 min -> `pg_net` -> a Pages Function guarded by a dedicated shared secret, which lists KV once and stops if nothing is pending, else forwards the entries to a Supabase edge function guarded by the same secret. The cron lives in the database, so it starts again by itself exactly when Supabase recovers, and the service role key never leaves Supabase. Check KV free-plan daily list/read limits against 288 runs a day.
+- LMS work needs its own worktree from the latest `origin/main` of `~/projects/fluentia-lms` (e.g. `~/worktrees/hero-stage-lms`), its `CLAUDE.md` read first, changelog in `docs/claude/changelog/2026-12.md`.
+- Before any edge deploy: read the live `verify_jwt` and keep it (`site-chat` = off), and check that the local file is not missing any line of the live version. New crons use the `_cron_guarded` wrapper. New SECURITY DEFINER functions: guard or revoke from public, anon, authenticated. Migrations applied through MCP create drift: keep the migration file name equal to the ledger version.
+- wrangler: `env -u CLOUDFLARE_API_TOKEN npx wrangler ...`. KV namespace id is in REPORT.md. `~/fluentia-autopilot/.env` holds the service key: never `source` it, never print it. A new Pages secret needs a redeploy.
+- Do not open, answer or change the real visitor thread. Leave `qa_p0_outage` in KV and out of real data. QA mails only go to the staff address the feature already uses; never to a test or `@fluentia.academy` mailbox that does not exist.
+- Nothing in QA may message a real visitor or student. Never load-test production.
+
+## Log
