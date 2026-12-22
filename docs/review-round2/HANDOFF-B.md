@@ -39,7 +39,7 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 |---|---|---|
 | P1 | **N6** stories library (first, because N8 and N3 read from it) | DONE (2026-12-22) |
 | P2 | **N2** `/executive` form, then **N1** `/business` | DONE (2026-12-22) |
-| P3 | **N8** `/adults` full redesign | TODO |
+| P3 | **N8** `/adults` full redesign | DONE (2026-12-22) |
 | P4 | **N3** `/private` polish | TODO |
 | P5 | **N16 backend + admin** (LMS: DB, edge function, both admins) | TODO |
 | P6 | **N16 site**: general application on `/careers` and `/en/careers` | TODO |
@@ -115,4 +115,14 @@ Long fields (needed, weak_points, progress, body…): `import BODIES from "../..
 - Wait for the preview deployment to leave «Active» before testing; a building sha URL returns 404.
 
 **Needs Ali / P5 (LMS, not changed here):** the live `executive_lead_intake` RPC (migration `20261209170000_sprint100k_site_forms.sql`) rejects a team with headcount under 3 («يرجى مراجعة حقل «عدد الموظفين»»), while the form accepts 1+ since «من 3 موظفين» was removed on 2026-12-10. A team of 1–2 cannot send the request. Fix in the DB if teams of 1–2 are wanted.
+
+### P3 (N8) · DONE · 2026-12-22 · commit 5afe34f (on main, live)
+**Live:** https://fluentia.academy/adults
+**Done:** dedicated layout `scripts/guide/light-adults.mjs`: hero (same H1 words, split at the colon; subhead; 2 CTAs; real «خطة اليوم» screenshot + group-class card, word card on desktop) + one ruled stat strip + logo strip → who → 3 steps → what you get (3 real platform screens + 4 points) → packages (shared cards once + the old comparison table) → stories (ملاك video from the P1 source + 2 existing quotes) → long guide text with a side contents list → FAQ → CTA. `#sN` ids keep their old numbers; new anchors `#who #how #get #stories`.
+**Files:** `scripts/guide/light-adults.mjs` (new), `scripts/build-guide.mjs` (landing branch), `scripts/guide/light-template.mjs` (`landingMain` removed), `src/inner-light/il.css` (`il-land-*` out, `il-ad-*` in), `content/guide/adults.md` (dateModified), `scripts/seo-lastmod.json`.
+**Checked** (production): overflow 0 at 390/1440, CLS 0, about 660 KB on first load, readable with no JS, no gradient/glow/blur, no button under 40px. Parity: the only differences are the modified date 18→22 Dec (meta, JSON-LD, visible line).
+**Screenshots:** `~/worktrees/_r2-b-shots/p3-final/`. Right after a deploy the edge can serve the old HTML for a minute: check the image, not only curl.
+**Decisions:** long text moved lower, nothing removed. On phone the two hero buttons sit side by side so the visual starts above the fold; the word card is desktop only.
+**For later phases:** the page is long on phones (about 18,000px; the shared package cards and related list are most of what is left to tighten). P7 can weigh that together with `/business`.
+**Blockers / needs Ali:** none.
 
