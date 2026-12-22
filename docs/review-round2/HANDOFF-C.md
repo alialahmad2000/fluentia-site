@@ -38,7 +38,7 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 | P1 | **N9a:** baseline, then the email tool on the 16 template pages | DONE (2026-12-22) |
 | P2 | **N9b:** `/emails` index (hero, search + filters) and a full N9 check in both engines | DONE (2026-12-22) |
 | P3 | **N12a:** 11 pre-built branded PDFs, reliable download, print stylesheet | DONE (2026-12-22) |
-| P4 | **N12b-pages:** field pages: hero, sticky section bar, term search + category chips | TODO |
+| P4 | **N12b-pages:** field pages: hero, sticky section bar, term search + category chips | DONE |
 | P5 | **N12b + N12c:** `/work-english` index: sectors, hero, order | TODO |
 | P6 | **N15-interview** + kit check on every other long guide / article | TODO |
 | P7 | **N14a:** `/tools/cv` builder: form, helpers, templates, live preview, storage | TODO |
@@ -92,6 +92,9 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 | `email_search` | first search on `/emails`, once per page view | page_path only | new |
 | `email_filter` | situation chip on `/emails` | group, page_path | new |
 
+| `work_term_filter` | category chip on `/work-english/<slug>` | field, group (`g-N` or `all`), page_path | new |
+| `work_term_search` | first term search on a field page, once per page view | field, page_path | new |
+
 No event carries a typed value (checked in both engines).
 
 ## Intended SEO differences
@@ -103,6 +106,7 @@ No event carries a typed value (checked in both engines).
 | `/llms.txt`, `/stories` | differ from baseline-c (`/stories/malak`) | Session B's stories library, shipped between baseline and P1 |
 | 11 × `/work-english/<slug>` | «طباعة القائمة أو حفظها PDF» is now a link to the ready PDF; added the line «ملف جاهز بتصميم طلاقة.» and the link «فتح ملف PDF». Nothing removed | N12 |
 | 11 × `/work-english/pdf/*.pdf` | new files; `Link: <page>; rel="canonical"` header (`public/_headers`), not in the sitemap | the PDF should not compete with its page |
+| 11 × `/work-english/<slug>` (P4) | Gone: the contents list (h2 «في هذه الصفحة», its `#toc-h` anchor) and the «الأقسام (N)» button, replaced by the sticky section bar and the category chips (same `#g-N` links, short labels); the eyebrow «الإنجليزي للعمل» (still in the breadcrumbs). Added: a short hero lead, «باختصار» label, a sample sheet (aria-hidden, data-nosnippet) with the counts, search box texts. The answer and intro paragraphs now sit below the section bar. H1 text unchanged (split visually); H2/H3, FAQ, terms, anchors unchanged | N12 hero, section bar, search and chips |
 
 ## Phase log
 
@@ -136,3 +140,12 @@ No event carries a typed value (checked in both engines).
 **Not verified:** real Safari, real iPhone, real TikTok/Instagram browser, events arriving in GA4/TikTok; the PDFs in Preview/Acrobat/Android viewers.
 **Blockers:** none.
 **For P4:** place `<PdfDownload slug={page.slug} />` (self-contained, own CSS; `label` and `variant` props). **For P5:** link with `pdfHref(slug)` from `PdfDownload.jsx`. The web page's mistake line «debt بنطق…» (Arabic inside an LTR row) reads in the wrong order: pre-existing, worth fixing in P4.
+
+### P4 (N12b-pages) · DONE 2026-12-22
+**Live:** all 11 field pages: new hero (H1 in two visual levels, date/read time, short lead, PDF + sample buttons, a sample sheet with the three counts as links), a sticky section bar (المصطلحات · الجمل الجاهزة · الأخطاء الشائعة · الحوار · نموذج وحدة · أسئلة; short labels on phones) that marks the current section, term search (English or Arabic; alef/hamza, ة/ه, ى/ي, diacritics, «ال», hyphens) combined with category chips, empty state, and glossary rows with one left edge for English and one right edge for Arabic. A `#…` address now lands on its section after the page renders; a `#g-N` link clears a filter that hides it; printing prints the full list. The «debt بنطق…» bidi line is fixed.
+**Commits:** `af91f10` (hero, section bar, search, chips), `cd49dc4` (the «debt تُنطق…» line reads right to left; sample-sheet terms on one line).
+**Files (all in `src/pages/work/`):** new `SectionBar.jsx`, `TermsBrowser.jsx`, `termSearch.js`, `fieldLabels.js` (short chip names, one list per field, in group order: update it when groups change), `field.css`; changed `WorkEnglishPage.jsx`, `work.css` (unused rules removed). Field data and PDFs untouched (`check-work-pdf` green).
+**Decisions:** «الحوار» added as a sixth bar item so the dialogue is marked correctly; own section bar instead of the kit's `InPageNav`; filtered items are hidden by CSS on screen only, so the served HTML and print keep everything.
+**Verified:** Chromium + WebKit on a local dev server, all 11 pages at 390 and 1440 (1086 checks each, 0 fails: bar landing and marking, every term found by English and Arabic, variants, empty state, chips + search, `#g-N` under a filter, print view, events without typed text). Preview: served HTML of all 11 holds every term and anchor; JS off (all terms, search hidden, links jump); PDF download (Chromium on preview, WebKit on dev server). Parity 134 URLs: only the rows above plus `/business`, `/emails`, `/llms.txt` as before. Screenshots in `~/worktrees/_r2-c-shots/p4/`, several rounds.
+**Not verified:** real iPhone/Safari and keyboard, in-app browsers, a physical print, events arriving in GA4/TikTok.
+**Blockers:** none.
