@@ -5,7 +5,7 @@ Worktree: `~/worktrees/hero-stage`, branch `feat/hero-stage` (this one belongs t
 
 ## Phases
 - [x] P1 DONE (2026-12-22, `2956050`): Part A, hero. See Log.
-- [ ] P2 TODO: Part B, navy header on every light page. Push to `feat/hero-stage` only.
+- [x] P2 DONE (2026-12-22, `dbf4fea` + `64087a9`): Part B, navy header. See Log.
 - [ ] P3 TODO: Part C, chat panel and launcher look. Push to `feat/hero-stage` only.
 - [ ] P4 TODO: whole-spec check ("Check before shipping" 1-6) with fresh eyes, fix what is visible, ship A-C to `main` as one release, verify live by content, after screenshots to `~/Downloads/fluentia-hero-live/`.
 - [ ] P5 TODO: Part D, outage recovery (site + LMS/Supabase), ship and verify.
@@ -69,4 +69,20 @@ Class prefix is `hstg`: `hs-` collides with `dawn.css`.
 - `npm install` was needed once in this worktree (`jspdf` missing); lockfile unchanged.
 - `origin/main` is 5 commits ahead (none touches P1's files, but `vite.config.js` and `vite.ssr.config.js` changed): after P4's rebase, rebuild and re-look.
 - `AB-TEST.md` dates the layout change 2026-12-22; P4 corrects it if the release is later.
+
+### P2, navy header (commits `dbf4fea` WIP + `64087a9`, not on `main`)
+**Done:** one flat navy header on the homepage, React inner pages, inner-light shell pages, guide pages and articles; same at top and scrolled; gold 2px underline on the current page; gold focus ring (cream on the gold button). Height 68px below 1024, 84px from 1024, plus safe area (`--il-head-h`, `--hstg-head`). Phone menu keeps its structure, top row matches. P1's stopgap block is gone. Sticky bars and the progress bars sit under the new height. Header text and links unchanged.
+**Theme colour (decision):** `#0F1B2D` on every page with the navy header (`HEADER_THEME_COLOR` in `routes.js`, plus both prerender templates and 404). Checkout, `/status`, `/support`, `/mac` and the app shell stay cream. `html`/`body` stay cream; `site.webmanifest` untouched. `parity.mjs` and `selfcheck.mjs` now accept this.
+**Files:** `inner-light/{il.css,menu.js,routes.js,index.jsx}`, `preview-light/{sections.css,hero-stage.css}`, `journal/gallery.css`, `scripts/prerender-meta.mjs`, `scripts/guide/light-template.mjs`, `tools/inner-light/{parity,selfcheck}.mjs`, `docs/hero-stage/README.md` ("Header (part B)").
+
+**Checked:** 9 pages x 1440/1024/768/390/360 x top/scrolled/menu, Chromium + WebKit: no horizontal scroll, no console errors, header 68/84. 17 widths for header fit. Anchor jumps on 13 pages: nothing hidden (min 9px). Sticky bars flush. Keyboard (skip link, ring, Enter/Escape). Contrast AA. `HOME_HERO="phone"` still decent. `/checkout`, `/elite`, `/home-dark`, `/home-v1`, the `/join` and `/start` archives, level test running, meeting pay: pixel-identical to the P1 build at 1440 and 390. Parity vs a P1 build: 138 URLs, 0 failed.
+**LCP / CLS on `/`,** phone 390, 4x CPU, 1.6 Mbps, 20 alternating pairs, loaded machine: LCP 932 -> 932 ms (paired median -22), FCP 604 -> 610, CLS 0.0007 -> 0.0007. Desktop (7 runs, not paired): LCP 264-272, CLS 0.008-0.010.
+
+**Open / not matching:**
+- Not tested on a real iPhone. iOS 26 Safari is reported to ignore `theme-color` and take the fixed header's colour; not verified on a device.
+- `/private` at 360 shifts 0.015-0.021 when the fonts arrive late. The P1 build does the same; the higher value came up more often with the new header (7/10 vs 2/10).
+- `/careers` uses the site header, so it is navy now. Its own chat row is unchanged; the chat step was not opened (needs a real form submit).
+- Phone header is not in the approved design: kept the gold button and the labelled menu. On `/` the button still appears only after scrolling. English pages below 430px show the menu as an icon.
+- Local only, same on the old build: `selfcheck` 9 failures (checkout elite / full-fluency links, `/checkout/welcome`, `/partners/submitted` 404 on a static server); `parity` against `baseline-p4` 69 failures (content drift since that baseline).
+- P4: `origin/main` has moved further (no file overlap with this branch at P2's end). Rebase, rebuild, look again; new pages there get this header too.
 
