@@ -65,7 +65,7 @@ Can-do lines are in the spec, verbatim. Format «المتوسط · B1»; test re
 |---|---|---|
 | P1 | **N7 data layer** (LMS): backup, `curriculum_levels`, SQL functions, shared modules, certificates, emails, edge functions | DONE (22 Dec 2026) |
 | P2 | **N7 LMS screens**: every role, old + new admin, join app | DONE |
-| P3 | **N7 site**: levels module, level test, share card, schema, guides, `llms.txt` | TODO |
+| P3 | **N7 site**: levels module, level test, share card, schema, guides, `llms.txt` | DONE |
 | P4 | **N10 foundation + `/try`**, every step and field | TODO |
 | P5 | **N10**: login family, `/test`, `/verify`, `/testimonials`, `/unsubscribe`, `/preview/verbs-*` | TODO |
 | P6 | **N10**: `/join/*`, `/enroll/*`, join.fluentia.academy, shared reports, `/parent`, partner public pages | TODO |
@@ -193,3 +193,35 @@ Can-do lines are in the spec, verbatim. Format «المتوسط · B1»; test re
 - Existing bug, not from this work: in the NEW admin level-test view the funnel labels are white on cream and unreadable (`components/levelTest/LevelTestV2Panels.jsx` uses the dark theme colours).
 - Test screenshots of team accounts are covered by the notification gate: hide `.ngate` in the script.
 - The pre-push migration-drift gate can refuse for a minute while another session has applied a migration but not yet pushed its file: fetch, rebase, push again.
+
+### P3 · N7 site · DONE 22 Dec 2026 (site `cc07f8b`, `d44ed9a`)
+
+**Done**
+- `src/lib/levels.js` is the site's one source (mirrors the LMS table; change both together). Used by both level-test engines, the v2 result, landing example card and level list, the v1 result, `App.jsx` `CEFR_TO_FLUENTIA` and `build-guide.mjs` (llms).
+- v2 result: «مستواك: المتوسط (B1)», can-do line, «متوافق مع مستويات CEFR». Share card prints the new name + the CEFR note. Gendered level names removed (`content.js` `LEVEL_NAME_F`).
+- `content/guide/cefr-levels.md`: the Pre-A1 row is «تمهيدي (Foundation)», plus one sentence listing the six names. `llms.txt` / `llms-full.txt` list them.
+- Files: `src/lib/levels.js` (new), `src/App.jsx`, `level-test-v2/{engine,content}.js`, `level-test-v2/{LevelTestV2,ResultView}.jsx`, `level-test-v2/{shareCard.js,lt2.css}`, `level-test/{engine,bank}.js`, `level-test/ResultScreen.jsx`, `scripts/build-guide.mjs`, `content/guide/cefr-levels.md`.
+
+**Decisions**
+- `level_ar` sends the plain new name (the server stores its own from `level_index`). Payload keys, codes, URLs, events unchanged; submit, tracking, fallback and source label not touched.
+- The can-do lines are third person masculine, so the result shows «المتعلّم في هذا المستوى …» before them (female learners see it too).
+- The big CEFR code beside the name on the v2 result is gone: the result line carries it and the sun meter highlights it.
+- OG images print CEFR codes only (`og/level-test-v2.png`); `og/level-test.png` is unreferenced. None regenerated. `docs/seo/FACTS.md` has no old name. Track names kept.
+
+**Verified**
+- Level-test engine sim passes (exit 0). Vite dev: full walks with every Supabase and `/api` call intercepted: Pre-A1, B1, B2 at 390 WebKit and 1440, C1 at 1440; result and share-card PNGs opened; payload `level_ar`/`level_index` checked; no page errors or overflow.
+- Production after deploy: B2 and B1 (390 WebKit) and Pre-A1 (1440) show the new result, no old name, share card downloads; `llms.txt` and `/guide/cefr-levels` serve the new names. Shots in `~/worktrees/_r2-d-shots/p3/`.
+- Parity: preview vs a fresh production snapshot differed only on `/level-test`, `/guide/cefr-levels`, `llms.txt` (all level names; on `/level-test` the level descriptions are still there, now preceded by the name). The final production compare also shows differences from what Employee SEO (`/emails`, meetings and work-emails guides and their links) and session C (`8f60001`, scannable guides) shipped after the snapshot; not from this phase. Their P5 (level-test lead events, register source label) had not landed.
+
+**Remaining old-name hits (all ordinary wording, kept)**
+- «الخطوة الأولى» = "the first step" (join/pay/start): `journal/fear-of-mistakes.js`, `articles.js`, `ArticlePage.jsx`, `CareersPage.jsx`, `WorkEnglishPage.jsx`, `privateContent.js`, `light-template.mjs`, guides `how-long-to-learn-english.md`, `about.md`, `en-about.md`.
+- «ثقة كاملة» in a testimonial; «تمكّن / أساسيات / احتراف» in ordinary sentences; «المستخدم المتمكّن» is the CEFR term.
+
+**Open (not done): app screenshots on the site still print the old level name «طلاقة / Fluency» for B1**
+- `public/next/shot-curriculum.webp`, `shot-recordings.webp`, `shot-vocab.webp` (live on the guide's adults page and `/home-dark`) and `public/preview/shots/curriculum*`, `recordings*`, `vocab*` (preview pages).
+- They need a retake from the app (now showing «المتوسط») with a student account that has B1 progress (captions say 3/12 units, 29%). P7 should do it.
+- Fixed in this phase: the `/tour` unit snapshot showed the old DB name «تطوير» (A2); `unit.json` and `raw-snapshot.json` now say «الأساسي» / Elementary.
+
+**Not verified**
+- The v1 result (`/level-test-v1`, noindex) was parse-checked only, not walked. No eslint config in this repo.
+
