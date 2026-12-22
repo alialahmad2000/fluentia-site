@@ -164,7 +164,7 @@ export function createExport({ slot, pdfSrc, getData, goStep, track }) {
     } catch (e) { /* no File constructor: no sharing */ }
     if (embedded) {
       kids.push(
-        line(`ملفك جاهز (${size})، لكن متصفح هذا التطبيق غالباً ما يحفظ الملفات.`, "cv-note--warn"),
+        line(`ملفك جاهز (${size})، لكن متصفح هذا التطبيق غالباً لا يحفظ الملفات.`, "cv-note--warn"),
         ...(share ? [actions(share)] : []),
         line("أو انسخ سيرتك كنص، أو من قائمة التطبيق اختر «فتح في المتصفح». انتبه: اللي كتبته محفوظ هنا وما ينتقل معك، فانسخه أول."),
         actions(button("il-btn il-btn--quiet il-btn--sm cv-again", "جرّب التنزيل", save)),
