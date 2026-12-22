@@ -68,7 +68,7 @@ Can-do lines are in the spec, verbatim. Format «المتوسط · B1»; test re
 | P3 | **N7 site**: levels module, level test, share card, schema, guides, `llms.txt` | DONE |
 | P4 | **N10 foundation + `/try`**, every step and field | DONE (22 Dec 2026) |
 | P5 | **N10**: login family, `/test`, `/verify`, `/testimonials`, `/unsubscribe`, `/preview/verbs-*` | DONE (22 Dec 2026) |
-| P6 | **N10**: `/join/*`, `/enroll/*`, join.fluentia.academy, shared reports, `/parent`, partner public pages | TODO |
+| P6 | **N10**: `/join/*`, `/enroll/*`, join.fluentia.academy, shared reports, `/parent`, partner public pages | DONE (22 Dec 2026) |
 | P7 | **QA on production + `D-REPORT.md`** | TODO |
 
 ### P1 detail
@@ -300,3 +300,47 @@ Can-do lines are in the spec, verbatim. Format «المتوسط · B1»; test re
 **For P6 and P7**
 - P6: rows marked P6 above. Recipe is in the kit guide; add each path to `GUEST_LIGHT` AND `index.html`, `GuestFallback` + `GuestError` on its route, and keep it in `publicPaths` in `App.jsx` (`/offer`, `/r/`, `/report` are not there yet: check them). `pages.css` has reusable rows (`gp-rows`), verdict marks, centre state (`gp-center`, `gp-mark`, `gp-spinner`).
 - P7: judge the items under «Needs Dr. Ali» and «Not verified»; take a real phone / app-shell pass on login.
+
+### P6 · N10 personal-link, payment, report and partner pages + join app · DONE 22 Dec 2026 (LMS `c59ae4d0`, live on both projects)
+
+**Done**
+- On the light system: `/enroll/:token`, `/enroll-b/:token`, `/join/:token`, `/join/group(/s/:token)`, `/renew/:token`, `/offer/:token`, `/pay/thanks`, `/parent`, `/r/:token`, `/report/:token`, `/partners(/submitted|/terms)`. Presentation only: wording, prices, bank details, payloads, pixels and storage keys kept. The card-pay sheet (used only by public pages) took light tokens.
+- join.fluentia.academy (project `fluentia-join`, `vite.join.config.js`, auto-deploys on push to `main`, no preview environment of its own for `main` work): homepage fonts and tokens, pill gold buttons; the phone country select was widened (`+966` was clipped).
+- Fixed on the way: near-invisible headings on `/enroll` (app `h1-h6` colour leaked in), grey text on the gold renew button, IBAN wrapping on renew and join-pay.
+- The app's grain and gradient washes (`body::before/::after`) are now off on every guest page, P4 and P5 ones included.
+- `publicPaths` now also has `/offer`, `/r/`, `/report/`, `/partner/suspended` (a tab refocus no longer throws a visitor to login).
+- Files: `index.html`, `src/App.jsx`, `join/{index.html,styles.css}`, `features/guest/{pageChrome.js,GuestShell.jsx,guestPaths.js}`, `components/payments/card-pay/card-pay.css`, `components/public/SelfStudyClosed.*`, `crm/screens/{PublicOfferPage.jsx,publicOffer.css}`, `pages/partners/*`, `pages/public/**` (the pages above and their css), `pages/shared/StudentActivityReport.jsx` (optional `fmtDate` prop), LMS changelog.
+
+**Needs Dr. Ali (found, not changed)**
+1. Start dates still show where the data carries one (`/join/:token` summary «تاريخ البداية»). Your rule says never give a start date: hide it?
+2. The join portal shows a package named «التدريب الفردي المكثف (VIP)» (DB content; breaks the no-VIP rule).
+3. Partners copy: «تبدأ من 500 ريال», «تقييمات حقيقية من طلاب فعليين», the «فلوينشا» bidding FAQ, payout «أول كل شهر» against day 5 in the terms, social handles «fluaborabia» look wrong.
+4. `/renew` keeps its «إرسال عبر واتساب» referral button and referral copy.
+5. `/r/:token`: `get_shared_report` returns a table (array) but the page reads one object. `progress_reports` is empty, so no real link is affected; an empty result shows not-found.
+6. Enroll, fast-join (and trial) pages load `lib/openaiPixel` as its own chunk: if a blocker refuses that file the whole page shows «تعذر تحميل الصفحة». Older than this work (seen when the test harness blocked it); worth loading it lazily.
+7. Staff view of a shared report dates in `ar-SA` (Hijri): unchanged.
+
+**Guest-route inventory (after P6)**
+| Route | Verdict |
+|---|---|
+| `/login`, `/forgot-password`, `/reset-password`, first login, `/partner/login`, `/partner/set-password` | light (auth family) |
+| `/partner/suspended` | already light |
+| `/try`, `/verify/:code`, `/unsubscribe` | moved (P4, P5) |
+| `/test`, `/testimonials` | redirect to the website (`34d20e02`) |
+| `/enroll/:token`, `/enroll-b/:token`, `/join/*`, `/renew/:token`, `/offer/:token`, `/pay/thanks` | moved (P6) |
+| `/parent`, `/r/:token`, `/report/:token`, `/partners`, `/partners/submitted`, `/partners/terms` | moved (P6) |
+| join.fluentia.academy | moved (P6) |
+| `/preview/verbs-*`, `/account/paused`, `/download`, `/` | not guest pages / redirects, left |
+
+**Verified**
+- `lint:ci`, check-imports, pre-push gate. Vite dev with mocks, 390 WebKit and 1440, two rounds plus an automated contrast pass (the one flag left on `/report` is a hidden chart measuring span).
+- Request payloads of renew, card start, group-open card, receipt uploads and report load: identical before and after, both widths (intercepted; nothing was submitted).
+- Production with every Supabase call mocked: app pages at 390 and 1440 (enroll / join at 390 and 1440), join app all 11 states at both widths; `#root` renders, served CSS is the new one.
+- Signed in (teststudent, admin-test, trainer) on production: app pages identical before and after, including after returning from a guest page; `/parent` and `/report` light.
+- Shots in `~/worktrees/_r2-d-shots/p6/` (`before/`, `final/`, `prod/`, `prod3/`, `join-*`, `leak-*`).
+
+**Not verified**
+- A real card payment, Apple Pay, a real receipt upload, a real personal link with real data. iOS / Android shells and a real phone. Pixel events at Meta / OpenAI (code unchanged).
+
+**For P7**
+- Judge «Needs Dr. Ali» here and in P5 (P5 item 1 and 2 are settled by the redirects). Real phone / app-shell pass on login and one payment page. Signed-in `/student` at 1440 wider than the window (P5 note) is still open.
