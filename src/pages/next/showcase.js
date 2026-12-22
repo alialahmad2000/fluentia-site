@@ -10,6 +10,8 @@
  *
  * Media under /next/ was captured from the real platform, locally, for a
  * fictional student «سارة» — no real student appears anywhere.
+ * vocab, recordings and curriculum were retaken on 22 Dec 2026 from the test account
+ * demo.student (B1) after the level names changed.
  */
 
 export const STAGE = [

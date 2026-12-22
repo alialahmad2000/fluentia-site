@@ -391,7 +391,7 @@ const PRESS_LOGOS = [
   { base: "fluentia-app-icon-512", tone: "tile", w: 512, h: 512, ar: "أيقونة طلاقة (512 × 512)", en: "Fluentia icon (512 × 512)", formats: ["png"] },
 ];
 const PRESS_SHOTS = [
-  { file: "shot-curriculum", ar: "شاشة المنهج: المستوى B1، 3 من 12 وحدة مكتملة، التقدّم 29%", en: "Curriculum screen: level B1, 3 of 12 units complete, 29% progress" },
+  { file: "shot-curriculum", ar: "شاشة المنهج: المستوى المتوسط (B1)، الوحدات المكتملة من 12 ونسبة التقدّم", en: "Curriculum screen: the Intermediate (B1) level, units completed out of 12 and overall progress" },
   { file: "shot-plan", ar: "خطة اليوم: دقائق مستهدفة لكل مهارة (قواعد، قراءة، كتابة، استماع، محادثة)", en: "Today's plan: target minutes for each skill (grammar, reading, writing, listening, speaking)" },
   { file: "shot-vocab", ar: "المفردات: بطاقة كلمة بمعناها بالعربي ومثال ونطق", en: "Vocabulary: a word card with its Arabic meaning, an example and audio" },
   { file: "shot-shadow", ar: "الترديد بصوتك: جملة إنجليزية مع نسبة تطابق النطق", en: "Shadowing: an English sentence with a pronunciation match score" },
