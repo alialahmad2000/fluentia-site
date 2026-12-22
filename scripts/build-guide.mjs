@@ -185,6 +185,8 @@ function parseFile(name, raw, opts = {}) {
     // inner-light: `tocAfter: N` puts the contents box after the first N sections instead of before the text (see light-template.mjs standardMain)
     tocAfter: /^[1-9]\d?$/.test(fm.tocAfter || "") ? Number(fm.tocAfter) : 0,
     howto: fm.howto === "true",
+    // hub pages only: on phones the direct answer comes above the topic cards (first screen)
+    answerFirst: fm.answerFirst === "true",
     faqAll: fm.faqAll === "true",
     lang: fm.lang === "en" ? "en" : "ar",
     // press = the press kit; page = a site page built from markdown (/prices, /business, /ai: phase 3 B):

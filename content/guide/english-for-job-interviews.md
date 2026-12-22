@@ -13,6 +13,7 @@ dateModified: 2026-12-22
 related: workplace-english-phrases, english-for-employees, english-presentations, private-training, english-for-work-saudi
 cta: private
 topics: اضغط على سؤالك وتوصل لجوابه مباشرة
+answerFirst: true
 howto: false
 lang: ar
 ---

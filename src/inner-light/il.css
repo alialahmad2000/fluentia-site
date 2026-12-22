@@ -938,6 +938,8 @@ html.il-html .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
 @media (hover: hover) { .il-topics a:hover { border-color: var(--il-ink); } }
 .il-doc--hub > .il-guide-head > .il-head-in > .il-h1 { margin-top: 0; }
 .il-doc--hub > .il-meta + .il-summary { margin-top: 14px; }
+/* answerFirst: phones show the direct answer right under the H1, the topic cards after it */
+@media (max-width: 699.98px) { .il-doc--answer-first > .il-head { order: -2; } .il-doc--answer-first > .il-summary { order: -1; } }
 @media (max-width: 1079.98px) { .il-doc--hub { gap: 16px; } .il-doc--hub > .il-meta + .il-summary { margin-top: 0; } }
 @media (min-width: 700px) {
   .il-topics ul { gap: 10px; }

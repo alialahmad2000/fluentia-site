@@ -151,7 +151,7 @@ export function standardMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, 
     : `${toc}\n    <div class="il-prose"${read}>\n${bodyHtml}\n    </div>`;
   return `<div class="il-wrap">
   <nav class="il-crumbs" aria-label="${en ? "Breadcrumb" : "مسار التنقل"}">${crumbHtml}</nav>
-  <article class="il-doc il-guide${page.kind === "press" ? " il-press" : ""}${hub ? " il-doc--hub" : ""}">
+  <article class="il-doc il-guide${page.kind === "press" ? " il-press" : ""}${hub ? " il-doc--hub" : ""}${hub && page.answerFirst ? " il-doc--answer-first" : ""}">
     <header class="il-head il-guide-head">
       <div class="il-head-in">
         <h1 class="il-h1">${esc(page.h1)}</h1>
