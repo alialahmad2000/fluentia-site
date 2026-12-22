@@ -41,7 +41,7 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 | P2 | **N2** `/executive` form, then **N1** `/business` | DONE (2026-12-22) |
 | P3 | **N8** `/adults` full redesign | DONE (2026-12-22) |
 | P4 | **N3** `/private` polish | DONE |
-| P5 | **N16 backend + admin** (LMS: DB, edge function, both admins) | TODO |
+| P5 | **N16 backend + admin** (LMS: DB, edge function, both admins) | DONE (2026-12-22); speech-to-text outage needs Ali, see log |
 | P6 | **N16 site**: general application on `/careers` and `/en/careers` | TODO |
 | P7 | **QA on production + `B-REPORT.md`** | TODO |
 
@@ -140,3 +140,39 @@ Long fields (needed, weak_points, progress, body…): `import BODIES from "../..
 
 ### After P4 (orchestrator)
 `/private`, «فريق كامل حولك»: removed the «في التدريب الفردي المكثّف» tag from the mentor and the platform. It was from September; both plans include them (`src/content/homePackages.js`). Disk: cleared `node_modules` and `dist` in four merged, idle worktrees (big-update, homepage-swap, light-preview, seo-geo-p2).
+
+### P5 (N16 backend + admin, small teams) · DONE · 2026-12-22 · LMS commits e26cf762, fa2285f6 (voice-task fix), 32140772 (changelog), all on LMS main
+**Live:** role `general` in the careers interview; edge `hiring-interview` **v30**, `hr-interview-prep` **v12** (verify_jwt false on both, unchanged; live source = main, byte for byte). Admin: old `/admin/hr/hiring/bot?role=general` ✓ · new `/staff/hr/bot?role=general` ✓ (`&field=<id>` filters). Nothing on `/careers` changed yet: that is P6.
+**Migrations:** `20261222120000_hr_general_application`, `20261222120100_executive_small_teams` (applied, in the ledger, files on main).
+**Files (LMS):** `supabase/functions/hiring-interview/{index,general}.ts`, `supabase/functions/hr-interview-prep/{index,general}.ts`, the 2 migrations, `src/features/hr/` (careersModel, CareersView, BotView, CandidatesView, CalibrationView, InterviewsView, PledgePrint, interviewsModel, hrSectionModel, careers.css), `src/features/salesHub/MeetingRequests.jsx`, `docs/hiring-bot/API.md`, `FLUENTIA-SPEC.md`, changelog 2026-12.
+
+**API for P6** (full contract: LMS `docs/hiring-bot/API.md`, section «تقديم عام»):
+- `start` with `role:"general"` plus, at the top level: `field` = `marketing_content|design|video|programming|sales|customer_service|operations|other`; `field_other` (required for `other`, max 80); `why` (10–1500 chars); `links` (optional array, max 5, http/https, max 300 each). Bad value → 400 `BAD_INPUT` with `field` = `field` / `field_other` / `why` / `links` and a safe `message` (EN) / `message_ar`. Email is required; the CV is optional (`needs_cv:false`).
+- Two clips, 30–60 s: `voice_ar` (or `voice_en` for an English application), then the new kind **`voice_task`**, whose prompt is in the application's language. Today `src/pages/careers/CareersPage.jsx:774` switches to the English UI only on `kind === "voice_en"`: extend it. Mocks: `careersPreview.js` lines 65–93.
+- After finish: `pledge` step as for the other roles, then outcome `received`, or `thanks` (under 18). No booking, no price or pay questions.
+- Resume: keep the token in `flu_careers:general`; a start with a valid `resume` may omit field/why/links. Same field → the draft continues with the new why/links. Other field → the old draft is withdrawn and a new one starts (`resumed:false`). Finished in the last 30 days → 409 `ALREADY_APPLIED`, whatever the field. General can live beside a sales or trainer application.
+- `resume` returns `field`, `field_other`, `why`, `links` for general only. `invite_view.role` can be `general`: show «تقديم عام» / "General application". Render all free text as text, never HTML.
+
+**Every place that branches on role, and what was done:**
+- *Edge `hiring-interview`, explicit third branch added:* voice tasks, chat preview, interviewer prompt, job-reality question + options + close, first question, strengths question and its scoring, hand-off text, criteria, evaluation prompt + schema, second reading, CV claims, pledge, allowed upload kinds, CV rule, outcome texts, received/resume/invite emails, invite view, calendar text, admin label. Knock-out for general: under 18 only. Cut-offs 70/55.
+- *Edge `hr-interview-prep`:* was "else sales"; a person whose latest application is general now gets a brief for their field.
+- *SQL changed:* `hr_careers_tick`, `hr_careers_counts`, `_hr_careers_book2`, `_hr_invite_email_html`, `hr_careers_list`, view `hr_candidate_overview`; role checks on `hr_applications`, `hiring_pledges`, `hr_hire_outcomes`, `hr_interviews`; new helpers `_hr_field_label`, `_hr_general_label` (execute revoked).
+- *SQL checked, passes the role through or ignores it, not changed:* `hr_today`, `hr_bot_calibration`, `hr_owner_rating_calibration`, `mr_admin_list`, `mr_admin_propose`, `_hr_invite_send_core`, `hr_careers_messages`, `_hr_invite_view`, `_hr_invite_confirm`, `_hr_invite_json`, `hr_applications_touch`, `hr_outcome_save`, `hr_badge_counts`, `_hr_derive_stage`, `hr_careers_set_status`, `hr_careers_delete`, `hr_applicants_touch`, `_hr_stage_trigger`, `_hr_invite_on_application`, `hr_careers_resume_sweep`, `hr_careers_funnel`, `hr_interviews_before`, `hr_invite_queue`, `hr_invite_enqueue`, `_hr_trainer_in_panel`, `hr_trainer_*`, `hr_pledge_tick`, `hr_trial_*`, `clr_admin_*`, `hr_intake_from_crm`, `hr_radar_rows`, `hr_merge_applicants`.
+- *Admin UI changed:* the files above. Real "else" bugs fixed there: `PledgePrint` ("else sales"), the trainer-only fields in the outcome form, WhatsApp and invite texts, voice completeness. *Checked, no change needed:* InviteSheet, DecisionsBoard, SettingsView, HiringWorkspace, FunnelView, InvitesView, RadarView, trainers/*, CareersCounter.
+- *Autopilot* (`src/hr/radar.ts`, `hrRoleScore.ts`, `hrDetect.ts`): not changed. It scores everyone for its own closer / trainer / sales roles, so a general applicant also gets those three numbers in the radar.
+
+**Checked:** sales and trainer prompts, criteria, voice tasks, knock-outs and outcomes: 4,394 captured values identical before and after (repeated after the voice fix). Who can read hiring data: 12 roles probed before and after, identical (admin only). 5 full live interviews: design (AR), «أخرى»/accounting with an injection in the form and in the chat (AR), programming (EN), sales (AR), trainer (EN). Each got its own questions, voice tasks, pledge and score; the injection earned nothing and is shown to the reviewer as a warning. Screenshots of both admins at 1440 and 390 looked at. Cleaned up: 6 test people soft-deleted, 5 pledges soft-deleted, 12 files removed, 0 emails sent.
+**Bug found by the live runs and fixed:** the reply that moves the chat to the voice step dropped the field, so everyone got the «أخرى» task (fa2285f6; same step re-run live: correct).
+**Small teams:** `executive_lead_intake` minimum 3 → 1, nothing else; proven in a rolled-back transaction, no lead left.
+
+**Decisions:** links are never opened, only shown (max 3 points for offering them); the public texts never repeat what someone typed in «أخرى»; no pay, hours or trial length in the general texts; one general application per 30 days whatever the field; `hr_interviews.role = 'general'`.
+**Known limits:** no question bank for general (the brief writes its own); the radar note above.
+**Not verified:** real speech-to-text on a general clip, because of the outage below. The general voice score was checked live on 2 personas with their known text put in by SQL.
+
+**⛔ Needs Ali**
+1. **Speech-to-text is down for ALL roles since 21 Dec 15:59** (not caused by this work): ElevenLabs quota used up, OpenAI and fal have no balance. New voice notes are scored as "not transcribed", which lowers the score (52 of 100 points for sales are voice). Real applications hit so far: `82cb9093` (sales, 55), `e1ff8c7c` (trainer, 58), `99d4023c` (trainer, 50, «not qualified»). Decision: top up one account. Then run `admin_reevaluate` on those three and any later ones: it transcribes and scores again. There is no button for it in the admin. P6's end-to-end run needs this first.
+2. Captcha (Turnstile) has no secret on `hiring-interview`, for any role, since before this work: only honeypot, timing and rate limits protect the form.
+3. The Supabase access token was printed once into this session's local transcript on the Mac (script error, fixed). Not sent anywhere; rotate it if you want to be strict.
+4. GitHub Actions does not start (billing limit), so the CI "migrations" check shows red; the same checks pass locally.
+
+**Rollback:** in the LMS, deploy both functions from `f0985ad5` with `--no-verify-jwt`; `git revert fa2285f6 e26cf762`; re-run the old SQL definitions saved in `~/worktrees/_r2-b-rollback-p5/` (functions with their grants + the view). The new columns and wider checks can stay. Undoing only the small-team rule: `executive_lead_intake` from `20261209170000_sprint100k_site_forms.sql`.
