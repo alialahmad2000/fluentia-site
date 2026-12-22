@@ -179,9 +179,3 @@ export const CARD_LINE = [
   "أناقش في شغلي وأفهم التفاصيل، مو بس الفكرة.",
   "لغتي مرنة ودقيقة، وألتقط المعنى بين السطور.",
 ];
-
-/* Level names as shown to the learner. The stored/CRM name (engine LEVELS.ar)
-   stays canonical; two of the six are gendered phrases. */
-const LEVEL_NAME_F = { 3: 'صارت تتكلم', 5: 'جاهزة للعالم' };
-export const levelName = (level, gender) => (gender === 'female' && LEVEL_NAME_F[level.i]) || level.ar;
-

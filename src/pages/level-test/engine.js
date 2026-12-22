@@ -17,6 +17,7 @@
  * ========================================================================== */
 
 import { ITEMS, LISTENING, WRITING, PASSAGE_SETS } from './bank.js';
+import { levelName } from '../../lib/levels.js';
 
 /* ─── Scale ──────────────────────────────────────────────────────────────── */
 
@@ -35,12 +36,12 @@ export const bOf = (item) => LEVEL_B[item.lvl] + 0.3 * (item.d || 0);
 const p3pl = (theta, b) => C + (1 - C) / (1 + Math.exp(-A * (theta - b)));
 
 export const LEVELS = [
-  { i: 0, code: 'L0', cefr: 'Pre-A1', ar: 'ما قبل الخطوة الأولى', track: 'التأسيس' },
-  { i: 1, code: 'L1', cefr: 'A1', ar: 'الخطوة الأولى', track: 'التأسيس' },
-  { i: 2, code: 'L2', cefr: 'A2', ar: 'بداية الثقة', track: 'التأسيس' },
-  { i: 3, code: 'L3', cefr: 'B1', ar: 'صار يتكلم', track: 'التطوير' },
-  { i: 4, code: 'L4', cefr: 'B2', ar: 'ثقة كاملة', track: 'التطوير' },
-  { i: 5, code: 'L5', cefr: 'C1', ar: 'جاهز للعالم', track: 'التطوير المتقدم' },
+  { i: 0, code: 'L0', cefr: 'Pre-A1', ar: levelName(0), track: 'التأسيس' },
+  { i: 1, code: 'L1', cefr: 'A1', ar: levelName(1), track: 'التأسيس' },
+  { i: 2, code: 'L2', cefr: 'A2', ar: levelName(2), track: 'التأسيس' },
+  { i: 3, code: 'L3', cefr: 'B1', ar: levelName(3), track: 'التطوير' },
+  { i: 4, code: 'L4', cefr: 'B2', ar: levelName(4), track: 'التطوير' },
+  { i: 5, code: 'L5', cefr: 'C1', ar: levelName(5), track: 'التطوير المتقدم' },
 ];
 
 export const SKILL_AR = {

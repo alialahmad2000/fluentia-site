@@ -5,7 +5,8 @@
  * (v2_contact / v2_request → lt_request) and Ali proposes a time himself. */
 import React, { useEffect, useRef, useState } from 'react';
 import SunMeter from './SunMeter';
-import { CARD_LINE, CONF_AR, CONF_NOTE, LEVEL_COPY, goalAr, levelName, planFor } from './content';
+import { CARD_LINE, CONF_AR, CONF_NOTE, LEVEL_COPY, goalAr, planFor } from './content';
+import { CEFR_NOTE, levelCanDo } from '../../lib/levels.js';
 import { requestReview, resultFields, submitContact } from './api';
 import { ltEvent, trackBookClick } from './events';
 import { drawShareCard } from './shareCard';
@@ -75,7 +76,7 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake }) {
   const share = async () => {
     setShareMsg('');
     try {
-      const blob = await drawShareCard({ level: r.level, name: levelName(r.level, run.gender), life: CARD_LINE[r.lvl] });
+      const blob = await drawShareCard({ level: r.level, name: r.level.ar, life: CARD_LINE[r.lvl] });
       const file = new File([blob], `fluentia-level-${r.level.cefr}.png`, { type: 'image/png' });
       const url = 'https://fluentia.academy/level-test?utm_source=share&utm_medium=level_test&utm_campaign=result';
       if (navigator.canShare?.({ files: [file] })) {
@@ -99,12 +100,13 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake }) {
       </header>
 
       <section className="lt2-card" aria-labelledby="lt2-res-h">
-        <p className="lt2-hello">{run.name ? `${run.name}، هذا مستواك` : 'هذا مستواك'}</p>
+        <p className="lt2-hello">{run.name ? `${run.name}، هذي نتيجتك` : 'هذي نتيجتك'}</p>
         <SunMeter lvl={r.lvl} title={`مستواك ${r.level.cefr} على مقياس من ما قبل A1 إلى C1`} />
-        <div className="lt2-level">
-          <h1 className="lt2-level-name" id="lt2-res-h" tabIndex={-1} ref={heading} style={{ margin: 0 }}>{levelName(r.level, run.gender)}</h1>
-          <span className="lt2-level-code">{r.level.cefr}</span>
-        </div>
+        <h1 className="lt2-level-result" id="lt2-res-h" tabIndex={-1} ref={heading}>
+          <span>مستواك:</span> {r.level.ar} <bdi dir="ltr">({r.level.cefr})</bdi>
+        </h1>
+        <p className="lt2-cando">المتعلّم في هذا المستوى {levelCanDo(r.lvl)}</p>
+        <p className="lt2-cefr-note">{CEFR_NOTE}</p>
         <p className="lt2-life">{copy.life[k]}</p>
         <p className="lt2-life" style={{ color: 'var(--text-3)', fontSize: 14.5 }}>مسار {r.level.track} · المستوى {r.level.code}</p>
       </section>

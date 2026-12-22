@@ -6,6 +6,7 @@
  * only the level, so nobody shares more than they meant to.
  * ========================================================================== */
 import { sunPoint } from './SunMeter';
+import { CEFR_NOTE } from '../../lib/levels.js';
 
 const CEFR = ['Pre-A1', 'A1', 'A2', 'B1', 'B2', 'C1'];
 
@@ -55,11 +56,13 @@ export async function drawShareCard({ level, name, life }) {
   x.fillStyle = 'rgba(246,241,232,.72)'; x.font = '400 44px "Readex Pro", Tajawal, sans-serif';
   x.fillText('مستواي في الإنجليزي', W - 90, 250);
   x.fillStyle = '#f6f1e8';
-  let fs = 104; // shrink long names ("ما قبل الخطوة الأولى") to the card width
+  let fs = 104; // shrink long names to the card width
   do { x.font = `800 ${fs}px Kufam, "Readex Pro", sans-serif`; fs -= 4; } while (fs > 56 && x.measureText(name || level.ar).width > W - 180);
   x.fillText(name || level.ar, W - 90, 400);
   x.direction = 'ltr'; x.textAlign = 'left'; x.fillStyle = '#ffb547'; x.font = '800 230px "Barlow Condensed", "Arial Narrow", sans-serif';
   x.fillText(level.cefr, 90, 610);
+  x.direction = 'rtl'; x.textAlign = 'right'; x.fillStyle = 'rgba(246,241,232,.65)'; x.font = '400 34px "Readex Pro", Tajawal, sans-serif';
+  x.fillText(CEFR_NOTE, W - 90, 480);
 
   x.direction = 'rtl'; x.textAlign = 'right';
   x.fillStyle = 'rgba(246,241,232,.82)'; x.font = '400 44px "Readex Pro", Tajawal, sans-serif';

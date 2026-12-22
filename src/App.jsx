@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from "react-router-dom";
+import { levelName } from "./lib/levels.js";
 import { getStoredRef, getVisitorId } from './utils/affiliateTracking';
 import { openRegister, registerHref } from './register/open';
 import { fireTikTokLeadEvents, fireTikTokViewContent } from './lib/tiktokPixel';
@@ -277,12 +278,12 @@ const questionBank = {
 const CEFR_ORDER = ["preA1", "A1", "A2", "B1", "B2", "C1"];
 
 const CEFR_TO_FLUENTIA = {
-  preA1: { level: "L0", name: "ما قبل الخطوة الأولى", track: "تأسيس", cefr: "Pre-A1", altLevel: "L1", altName: "الخطوة الأولى" },
-  A1:    { level: "L1", name: "الخطوة الأولى",        track: "تأسيس", cefr: "A1",     altLevel: "L2", altName: "بداية الثقة" },
-  A2:    { level: "L2", name: "بداية الثقة",           track: "تأسيس", cefr: "A2",     altLevel: "L1", altName: "الخطوة الأولى" },
-  B1:    { level: "L3", name: "صار يتكلم",             track: "تطوير", cefr: "B1",     altLevel: "L2", altName: "بداية الثقة" },
-  B2:    { level: "L4", name: "ثقة كاملة",             track: "تطوير", cefr: "B2",     altLevel: "L3", altName: "صار يتكلم" },
-  C1:    { level: "L5", name: "جاهز للعالم",           track: "تطوير متقدم", cefr: "C1", altLevel: "L4", altName: "ثقة كاملة" },
+  preA1: { level: "L0", name: levelName(0), track: "تأسيس", cefr: "Pre-A1", altLevel: "L1", altName: levelName(1) },
+  A1: { level: "L1", name: levelName(1), track: "تأسيس", cefr: "A1", altLevel: "L2", altName: levelName(2) },
+  A2: { level: "L2", name: levelName(2), track: "تأسيس", cefr: "A2", altLevel: "L1", altName: levelName(1) },
+  B1: { level: "L3", name: levelName(3), track: "تطوير", cefr: "B1", altLevel: "L2", altName: levelName(2) },
+  B2: { level: "L4", name: levelName(4), track: "تطوير", cefr: "B2", altLevel: "L3", altName: levelName(3) },
+  C1: { level: "L5", name: levelName(5), track: "تطوير متقدم", cefr: "C1", altLevel: "L4", altName: levelName(4) },
 };
 
 function pickQuestion(level, seenIds) {

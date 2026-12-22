@@ -11,6 +11,7 @@ import { LightPage } from '../../inner-light';
 import SunMeter from './SunMeter';
 import { FAQ, HOW_IT_WORKS, LEVEL_DESCRIPTORS } from './content';
 import { ltEvent } from './events';
+import { levelName } from '../../lib/levels.js';
 import { readRun } from './run';
 import './lt2.css';
 
@@ -132,7 +133,7 @@ export default function LevelTestV2() {
               <span className="lt2-mock-tag">مثال على النتيجة</span>
               <SunMeter lvl={3} title="مثال: مستوى B1 على مقياس من ما قبل A1 إلى C1" />
               <div className="lt2-level">
-                <span className="lt2-level-name">صار يتكلم</span>
+                <span className="lt2-level-name">{levelName(3)}</span>
                 <span className="lt2-level-code">B1</span>
               </div>
               <p className="lt2-life">حوار كامل في موضوع مألوف، وفهم الفكرة العامة في اجتماع أو مقطع.</p>
@@ -167,7 +168,7 @@ export default function LevelTestV2() {
             {LEVEL_DESCRIPTORS.map(([code, , d]) => (
               <li key={code}>
                 <b>{code}</b>
-                <span>{d}</span>
+                <span><strong className="lt2-lv-name">{levelName(code)}</strong>{d}</span>
               </li>
             ))}
           </ul>

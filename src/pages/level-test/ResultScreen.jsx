@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { goalAr } from './submit';
 import { openRegister } from '../../register/open';
 import { track } from '../../lib/track';
+import { CEFR_NOTE, levelCanDo, levelResult } from '../../lib/levels.js';
 
 /* The share link carries its own source, so a friend who arrives through it and
  * later takes the test or leaves a number is counted as utm_source=share. */
@@ -115,7 +116,9 @@ export default function ResultScreen({ lead, report, saving }) {
           </div>
         </div>
 
-        <h1 className="lt-level-name">{L.ar}</h1>
+        <h1 className="lt-level-name">{levelResult(L.i)}</h1>
+        <p className="lt-level-sub">{levelCanDo(L.i)}</p>
+        <p className="lt-hint">{CEFR_NOTE}</p>
         <p className="lt-level-sub">{meaning}</p>
 
         <div className={`lt-confidence ${report.confidence}`}>
