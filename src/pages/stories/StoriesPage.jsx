@@ -2,7 +2,7 @@ import { Play } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import Seo from "../../components/Seo";
 import { LightPage, Section, Crumbs } from "../../inner-light";
-import { TITLES, STORIES_SUB } from "../next/copy";
+import { STORIES_SUB } from "../next/copy";
 import StoriesProvider, { useStories } from "../../components/stories/StoriesProvider";
 import "../../components/stories/stories.css";
 import "./stories-page.css";
@@ -35,7 +35,7 @@ const VIDEO_LD = STORIES.filter((s) => s.video && s.uploaded).map((s) => ({
  * Stories: content/stories/*.md through src/data/stories.js (docs/stories/HOW-TO-ADD.md). Quotes without a story
  * behind them stay quotes (preview-light/sections/testimonials.js).
  */
-const H1_TEXT = TITLES.stories.map((l) => l.text).join(" ");
+const H1_TEXT = "قصص من طلابنا"; // Ali, round 2 (N6): some of our students, never «all»
 
 function Featured({ story }) {
   const { open } = useStories();
@@ -90,7 +90,7 @@ export default function StoriesPage() {
 
         {showList ? (
           <Section tight className="sp-list" labelledby="st-list-h">
-            <h2 id="st-list-h" className="il-h2 sp-testi-h">قصص من طلابنا</h2>
+            <h2 id="st-list-h" className="il-h2 sp-testi-h">كل القصص</h2>
             <StoryList stories={ALL_STORIES} />
           </Section>
         ) : null}

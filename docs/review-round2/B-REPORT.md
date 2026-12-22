@@ -10,7 +10,7 @@ Date: 2026-12-22. All work is on `main` and live. The QA pass (P7) was done on p
 | N2 | Executive form | **Done** | https://fluentia.academy/executive?kind=teams#contact |
 | N3 | Private training | **Done** | https://fluentia.academy/private |
 | N8 | Adults | **Done** | https://fluentia.academy/adults |
-| N6 | Student stories | **Partial**: one real story only, and the H1 framing | https://fluentia.academy/stories · https://fluentia.academy/stories/malak |
+| N6 | Student stories | **Done**, with one real story so far | https://fluentia.academy/stories · https://fluentia.academy/stories/malak |
 | N16 | General application | **Partial**: not verified end to end (speech-to-text is down) | https://fluentia.academy/careers · https://fluentia.academy/en/careers |
 
 ## Per ID
@@ -27,7 +27,7 @@ Date: 2026-12-22. All work is on `main` and live. The QA pass (P7) was done on p
 - Done: one file per story, Article + breadcrumb data, CTA, sitemap, `llms.txt`, `docs/stories/HOW-TO-ADD.md`, featured video on top.
 - Only ملاك is seeded (the only full story on the site). Starting level, weak points, attendance and other unknown fields are left empty, not invented.
 - With one story, no cards or filters show on the live page. They were checked locally with a temporary second story (not committed): three filter groups, keyboard selection, count text.
-- Partial: the H1 is still «قصص طلابنا» (the text before this round, kept for SEO). «قصص من طلابنا» is the heading of the card list, which appears from the second story. The line under the H1 already says «من طلاب طلاقة».
+- The H1 is now «قصص من طلابنا» as the spec asks (changed after the QA pass). The browser title, meta tags and menu label keep «قصص طلابنا» for SEO.
 
 **N16.**
 - Done: third card, the 8 fields, "why", links, optional CV, field-tailored questions, `role=general` + field, field filter in the admin.
@@ -73,8 +73,7 @@ Date: 2026-12-22. All work is on `main` and live. The QA pass (P7) was done on p
 4. **Supabase access token** was printed once into a local session transcript (not sent anywhere). Rotate it if you want to be strict.
 5. **Captcha:** the hiring interview has no Turnstile secret for any role; only the hidden field, timing and rate limits protect it.
 6. **GitHub Actions** does not start (billing limit), so the CI "migrations" check is red. The same checks pass locally.
-7. Decide: change the `/stories` H1 to «قصص من طلابنا»?
-8. Known limit: the autopilot radar also gives general applicants sales/trainer/closer scores.
+7. Known limit: the autopilot radar also gives general applicants sales/trainer/closer scores.
 
 ## الخلاصة
 - صفحة الشركات، ونموذج التنفيذيين، وصفحة التدريب الفردي، وصفحة الكبار: خلصت وشغّالة على الموقع.
