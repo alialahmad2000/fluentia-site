@@ -26,7 +26,7 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 | P1 | Spec Part A (interview page) + Part B (CV article) | DONE (00ad823, 2e869f7; live 2026-12-22) |
 | P2 | Spec Part C (meetings, work emails, new `/emails/email-to-manager`) | DONE (5c3f490, b865f35; live 2026-12-22) |
 | P3 | Spec Part D (`/business` disclaimer + FAQ, new `/en/business`, hreflang) | DONE (1af02eb; live 2026-12-22) |
-| P4 | Spec Part E («إنجليزي العمل» related-links block) | TODO |
+| P4 | Spec Part E («إنجليزي العمل» related-links block) | DONE (5bad48c; live 2026-12-22) |
 | P5 | Spec Part F (register source label, level-test lead events) | TODO |
 | P6 | Spec Part G (full live check of every URL, IndexNow once, `docs/employee-seo/REPORT.md`) | TODO |
 
@@ -95,6 +95,22 @@ Commit on main: `1af02eb` (D). Checked on fluentia.academy (titles, hreflang, la
 - Cloudflare preview content was not checked: `*.pages.dev` timed out from this Mac (deploy status was fine). Checked locally (generator + screenshots 390/1440, Chromium) before the push and by `curl` on production after it; no screenshots of production.
 - The register sheet opened from the English page is in Arabic (the page says so). Nothing was submitted. No eslint binary in this worktree. Not tested in Safari/iPhone.
 - The shared header button «Subscribe now» and «Message us» on English pages are unchanged. Related cards to `/business` and `/prices` are Arabic (those pages are Arabic).
+
+### P4 (2026-12-22) DONE
+Commit on main: `5bad48c` (E). Checked by script on the branch preview (6481d9f, same change before rebase) and on fluentia.academy: on all 10 pages the block is in the served HTML once, 9 links, no self-link, every target 200 with its own title (10 distinct, none the homepage's), no wa.me. Both React pages render on production with no page error at 390 and 1440.
+
+**Done**
+- One list: `src/content/workLinks.js` (read by the generator and by the two React pages).
+- No second stacked list: each page keeps its related cards/links as they were; the group's pages they do not already link are added as small pills under the heading «إنجليزي العمل» inside the same section (two columns on phones). The nine links are counted over that whole section (`data-work-links`).
+- Static pages: `lightRelated` (`scripts/guide/light-template.mjs`); `/work-english`: under «أدلة أكاديمية طلاقة للإنجليزي في العمل»; CV article only: under «صفحات ذات صلة».
+
+**Files:** `src/content/workLinks.js` (new), `scripts/build-guide.mjs`, `scripts/guide/light-template.mjs`, `scripts/seo-lastmod.json` (`/work-english`), `src/inner-light/il.css`, `src/pages/articles/{ArticlePage.jsx,articles.css}`, `src/pages/work/{WorkEnglishHub.jsx,work.css}`.
+
+**Not verified / limits**
+- Chromium only (no Safari/iPhone). Screenshots: `~/worktrees/_employee-seo-shots/p4/`. No eslint in this worktree.
+- The static pages' `dateModified` («آخر تحديث») was not changed for a links-only edit.
+- Seen, not changed: the `/work-english` card for `/emails` still says «16 موضوعاً»; the library now has 17 pages (P6 or Round 2 C can fix).
+- For P6 IndexNow: the 10 pages above changed again.
 
 ## Questions for Ali
 - (P2) The spec's «<N> نموذج جاهز للنسخ» counts pages (17), while the library holds 69 templates. Show 69 instead?
