@@ -60,7 +60,7 @@
   .we .we-sheet-rows { display: block; }
   /* English on the left, Arabic on the right, one line when they fit */
   .we .we-sheet-rows li { display: flex; flex-direction: row-reverse; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; padding: 16px 22px; border-bottom: 1px solid var(--il-line); }
-  .we .we-sheet-rows .e { direction: ltr; text-align: left; font-weight: 700; font-size: 16px; line-height: 1.6; }
+  .we .we-sheet-rows .e { white-space: nowrap; direction: ltr; text-align: left; font-weight: 700; font-size: 16px; line-height: 1.6; }
   .we .we-sheet-rows .a { margin-inline-end: auto; font-size: 15px; line-height: 1.7; color: var(--il-ink-2); }
 }
 
@@ -156,3 +156,5 @@
 }
 
 .we .we-nowrap { white-space: nowrap; }
+/* a /sound/ or an English word inside an Arabic line never breaks in the middle */
+.we .we-mistake .row bdi[dir="ltr"] { white-space: nowrap; }

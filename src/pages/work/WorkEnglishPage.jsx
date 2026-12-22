@@ -66,9 +66,9 @@ function SayButton({ can, say, text }) {
 
 /** A line that mixes the two languages reads in the order of the one that carries it. */
 function Mixed({ text }) {
-  const ar = (text.match(/[\u0600-\u06FF]/g) || []).length;
-  if (!ar) return <span>{text}</span>;
-  if (ar > (text.match(/[A-Za-z]/g) || []).length) {
+  if (!/[\u0600-\u06FF]/.test(text)) return <span>{text}</span>;
+  // Arabic outside brackets means an Arabic sentence, however many English words it quotes
+  if (/[\u0600-\u06FF]/.test(text.replace(/\([^()]*\)/g, ""))) {
     // an Arabic sentence with English words or /sounds/ in it: right to left, each Latin run isolated
     const parts = text.split(/(\/[^/\u0600-\u06FF]+\/|[A-Za-z]+)/);
     return <span dir="rtl">{parts.map((s, i) => (i % 2 ? <bdi key={i} dir="ltr">{s}</bdi> : s))}</span>;
