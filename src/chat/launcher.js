@@ -8,7 +8,7 @@ const HIDDEN_ROUTES = /^\/(checkout|start|start-v1|join\/meeting|level-test-v1|(
 const HARD = "input,select,textarea,button,label,summary,[type=submit],[data-register],.il-btn,[class*=btn],[class*=cta] a,footer a,a[data-cta]";
 // not covered when the button would hide a quarter of it or its middle (a large link card may pass under a corner):
 const SOFT = "a[href],[role=button]";
-const CSS = `.fc-launch{position:fixed;z-index:9990;bottom:calc(16px + env(safe-area-inset-bottom,0px) + var(--fc-lift,0px));display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px;border:1.5px solid #FAF8F4;border-radius:999px;background:#0F1B2D;color:#FAF8F4;font:600 15px/1 "Readex Pro Variable","Readex Pro",Tajawal,system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .18s ease}
+const CSS = `.fc-launch{position:fixed;z-index:9990;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(var(--fc-x,0px),calc(-1 * var(--fc-lift,0px)));display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px;border:1.5px solid #FAF8F4;border-radius:999px;background:#0F1B2D;color:#FAF8F4;font:600 15px/1 "Readex Pro Variable","Readex Pro",Tajawal,system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .18s ease}
 .fc-launch:hover{background:#16253B}.fc-launch:focus-visible{outline:3px solid #F2B544;outline-offset:2px}
 .fc-launch[data-off]{visibility:hidden;opacity:0;pointer-events:none}
 .fc-launch svg{width:20px;height:20px;flex:none}
@@ -37,7 +37,7 @@ export function installChatLauncher(loadPanel) {
     en = /^\/en(\/|$)/.test(location.pathname);
     const text = en ? "Message us" : "راسلنا";
     btn.dir = en ? "ltr" : "rtl";
-    const onRight = en !== flip;
+    const onRight = en; // the home side; the other one is reached by transform, which is not a layout shift
     btn.style.right = onRight ? "16px" : "auto";
     btn.style.left = onRight ? "auto" : "16px";
     if (label.textContent !== text) label.textContent = text;
@@ -138,7 +138,7 @@ export function installChatLauncher(loadPanel) {
   /** → {lift, flip}: where nothing to press or type in is covered, or null to hide. */
   function freeSpot() {
     const w = btn.offsetWidth, h = btn.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
-    const gap = parseFloat(getComputedStyle(btn).bottom) - (parseFloat(btn.style.getPropertyValue("--fc-lift")) || 0);
+    const gap = parseFloat(getComputedStyle(btn).bottom);
     const controls = [];
     for (const el of document.querySelectorAll(`${HARD},${SOFT}`)) {
       if (el === btn) continue;
@@ -179,6 +179,8 @@ export function installChatLauncher(loadPanel) {
     else {
       flip = spot.flip;
       btn.style.setProperty("--fc-lift", `${Math.round(spot.lift)}px`);
+      const across = document.documentElement.clientWidth - 32 - btn.offsetWidth;
+      btn.style.setProperty("--fc-x", `${flip ? (en ? -across : across) : 0}px`);
       btn.removeAttribute("data-off");
     }
     paintLabel();
