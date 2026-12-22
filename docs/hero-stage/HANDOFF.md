@@ -8,7 +8,7 @@ Worktree: `~/worktrees/hero-stage`, branch `feat/hero-stage` (this one belongs t
 - [x] P2 DONE (2026-12-22, `dbf4fea` + `64087a9`): Part B, navy header. See Log.
 - [x] P3 DONE (2026-12-22, `cadbe7c`): Part C, white chat panel over a navy dim, compact height, white launcher. Pushed to `feat/hero-stage`. See "P3" in the log.
 - [x] P4 DONE (2026-12-22, `1842cf7` on `main`): Parts A-C checked, fixed, shipped and verified live by content. See "P4" in the log.
-- [ ] P5 TODO: Part D, outage recovery (site + LMS/Supabase), ship and verify.
+- [x] P5 DONE (2026-12-22, site `c73cbb0`, LMS `35705b32` + `3d6671be`, both on `main`): Part D, outage recovery, live and proven. See "P5" in the log.
 
 ## Rules for every phase
 - Fully autonomous. Do only your phase. Update this file at the end (done, files, commit, numbers measured, open points) and push.
@@ -131,3 +131,20 @@ Class prefix is `hstg`: `hs-` collides with `dawn.css`.
 - The launcher may rest on less than a quarter of a large link card or a text link (on phones up to 22%: "Back to top" on `/en/business`, a footer text link on `/prices`). Existing rule, not changed. It never covered the gold card, tabs or a button in the sweeps.
 - It still hides at the top of the guide page at 1280x720 and of `/en/business` at 1440x900: production before this release did the same.
 - From P1-P3, unchanged: 4 topic chips (drawing has 3); launcher 48px on phones and screens under 740px tall; input and chip borders follow the design and are under 3:1; phone header is not in the design; `/private` at 360 shifts about 0.02 on late fonts.
+
+### P5, outage recovery (on `main`: site `c73cbb0`; LMS `35705b32`, docs `3d6671be`)
+**Done:** chat messages and register leads stored in KV during an outage now reach the platform by themselves within about 5 minutes of recovery, with the normal notification and staff email marked «وصلت أثناء العطل» and the time the visitor wrote. Never twice. Full description: LMS `docs/site-chat/REPORT.md`, "If Supabase is down".
+**Mechanism:** cron `ops-fallback-drain` (every 5 min, `_cron_guarded`) → edge `fallback-drain` (service-key bearer only) → Pages Function `/api/fallback-queue` (shared secret `FALLBACK_DRAIN_SECRET`) → replay through `site-chat` / `register-interest`. The service key stays in Supabase. Changed from the suggestion above: the edge function pulls the queue, so nothing is ever pushed with a key from Cloudflare.
+**Files (site):** `functions/api/fallback-queue.js` (new), `functions/api/chat-fallback.js` (`received_at` is server time), `register-fallback.js` (comment), `public/_routes.json`, `scripts/register-replay.mjs` (skips the held entry).
+**Files (LMS):** `supabase/functions/{fallback-drain,site-chat,register-interest}`, `src/features/siteChat/{SiteChatInbox.jsx,siteChat.css}`, `src/features/registerInbox/RegisterInbox.jsx`, docs.
+**Migrations (applied, in the ledger):** `20261222163500_fallback_replay_marks`, `20261222163600_fallback_drain_cron`. Edge: `fallback-drain` v1, `site-chat` v3, `register-interest` v4, `verify_jwt` off.
+**Pause:** `select cron.alter_job((select jobid from cron.job where jobname = 'ops-fallback-drain'), active := false);`
+**Proof:** QA chat + register entries stored with Supabase blocked in the test browser only; the scheduled 17:47 UTC run delivered both (one thread, one message, one lead, written times, notification + `sent` email with the mark). Re-queued copies added nothing; a refused entry raised one stuck alert. Mark and time seen in old admin, new admin and CRM (register: old and new admin). Live app chunks contain the new strings. QA rows, their email log rows and KV entries removed; the test emails («[اختبار]») are still in the staff inbox. The real visitor thread is unchanged. Real stored entries waiting in KV before the job was enabled: 0.
+**Load:** idle run = one edge call, one Pages call, one KV list (288 a day of the free 1,000).
+**Open:**
+- `lead:271c9e64-b141-48b0-9d84-99391525914d` (`qa_p0_outage`) is still in KV, skipped by name in the job and the script.
+- No alert *during* an outage (no `RESEND_API_KEY` on Pages); it arrives on recovery.
+- Only the first message of a new thread is stored; a later failed send stays in the visitor's browser.
+- An edge crash between store and email leaves the notification without the email. An old register entry replayed after a newer submission would overwrite the answers. A message sent after recovery but before the run lists above the older one.
+- The "failing for 60 minutes" alert was proven locally only. A real Supabase outage was not produced (nothing real was taken down). Not tested on a phone.
+
