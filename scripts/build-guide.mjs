@@ -50,7 +50,7 @@ import { faqHtml, faqMd, faqScript, faqItemsOfBody, isFaqSlot } from "./guide/fa
 import { businessMain } from "./guide/light-business.mjs";
 import { adultsMain } from "./guide/light-adults.mjs";
 import { pricesMain } from "./guide/light-prices.mjs";
-import { lightAssets, lightCta, lightPage, lightRelated, standardMain, pageHasNav } from "./guide/light-template.mjs";
+import { lightAssets, lightBusinessCtaEn, lightCta, lightPage, lightRelated, standardMain, pageHasNav } from "./guide/light-template.mjs";
 import { lightBtn, faqLight, hubLight, emailCtaLight, introCtaLight } from "./guide/light-slots.mjs";
 import { packageCards } from "../src/inner-light/packages.js";
 import * as IL from "../src/inner-light/components.js";
@@ -186,7 +186,7 @@ function parseFile(name, raw, opts = {}) {
     datePublished: fm.datePublished,
     dateModified: fm.dateModified,
     related: fm.related.split(",").map((s) => s.trim()).filter(Boolean),
-    cta: fm.cta === "private" ? "private" : fm.cta === "intro" ? "intro" : fm.cta === "tools" ? "tools" : "home",
+    cta: fm.cta === "business_en" ? "business_en" : fm.cta === "private" ? "private" : fm.cta === "intro" ? "intro" : fm.cta === "tools" ? "tools" : "home",
     // inner-light: `tocAfter: N` puts the contents box after the first N sections instead of before the text (see light-template.mjs standardMain)
     tocAfter: /^[1-9]\d?$/.test(fm.tocAfter || "") ? Number(fm.tocAfter) : 0,
     howto: fm.howto === "true",
@@ -682,7 +682,8 @@ function midCtas(page, sections) {
 // war plan §3.7: guide pages end «| طلاقة»; the press kit and the site pages (/prices, /business, /ai) keep
 // the full «| أكاديمية طلاقة Fluentia Academy».
 // 2026-12-19 brand sitelinks: every Arabic page ends « | أكاديمية طلاقة»; titleExact pages are normalised too.
-const titleBrand = (page) => (page.kind === "guide" ? "short" : "full");
+// an English page with `titleExact: true` keeps its own title and brand (/en/business)
+const titleBrand = (page) => (page.titleExact && page.lang === "en" ? "exact" : page.kind === "guide" ? "short" : "full");
 
 const dateText = (iso, lang) => {
   const [y, m, d] = iso.split("-").map(Number);
@@ -802,7 +803,7 @@ function jsonLd(page, faq, howto, pages) {
   }
   out.push(...toolsLd(page, { SITE, ORG_ID, pages }));
   if (page.slug === "pricing") out.push(...coursesLd(page.url));
-  if (page.slug === "business") out.push(businessServiceLd(page));
+  if (page.slug === "business" || page.slug === "en/business") out.push(businessServiceLd(page));
   if (page.ld === "course") out.push(...moneyCoursesLd(page));
   if (page.ld === "service") out.push(moneyServiceLd(page));
   return out.map((o) => {
@@ -857,18 +858,19 @@ function moneyServiceLd(page) {
 
 /** /business: the corporate offer as a Service. No Offer/price node: there is no seat price (FACTS §00). */
 function businessServiceLd(page) {
+  const en = page.lang === "en";
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${page.url}#service`,
-    name: "إنجليزي للموظفين والشركات من أكاديمية طلاقة",
+    name: en ? "English training for employees and companies, Fluentia Academy" : "إنجليزي للموظفين والشركات من أكاديمية طلاقة",
     serviceType: "Corporate English training for employees",
     description: page.description,
     url: page.url,
-    inLanguage: "ar",
+    inLanguage: en ? "en" : "ar",
     provider: { "@id": ORG_ID },
     areaServed: { "@type": "Country", name: "Saudi Arabia" },
-    audience: { "@type": "BusinessAudience", audienceType: "الشركات والجهات التي تدرّب موظفيها على الإنجليزي" },
+    audience: { "@type": "BusinessAudience", audienceType: en ? "Companies and organisations training their employees in English" : "الشركات والجهات التي تدرّب موظفيها على الإنجليزي" },
     availableChannel: {
       "@type": "ServiceChannel",
       serviceUrl: page.url,
@@ -901,8 +903,11 @@ function renderPage(page, pages, bySlug) {
   // press kit pair: /press (ar) <-> /en/press (en)
   const pressPair = page.slug === "press" ? bySlug.get("en/press") : page.slug === "en/press" ? bySlug.get("press") : null;
   if (pressPair) alternates.push(`<link rel="alternate" hreflang="${en ? "ar-SA" : "en"}" href="${pressPair.url}">`);
+  // companies pair: /business (ar) <-> /en/business (en); x-default is the Arabic page
+  const bizPair = page.slug === "business" ? bySlug.get("en/business") : page.slug === "en/business" ? bySlug.get("business") : null;
+  if (bizPair) alternates.push(`<link rel="alternate" hreflang="${en ? "ar-SA" : "en"}" href="${bizPair.url}">`);
   alternates.unshift(`<link rel="alternate" hreflang="${en ? "en" : "ar-SA"}" href="${page.url}">`);
-  alternates.push(`<link rel="alternate" hreflang="x-default" href="${page.slug === "en/about" ? SITE_ABOUT : page.slug === "en/press" ? pressPair.url.replace("/en/press", "/press") : page.url}">`);
+  alternates.push(`<link rel="alternate" hreflang="x-default" href="${page.slug === "en/about" ? SITE_ABOUT : page.slug === "en/press" ? pressPair.url.replace("/en/press", "/press") : page.slug === "en/business" ? bizPair.url : page.url}">`);
 
   const crumbHtml = en
     ? `<a href="/">Fluentia Academy</a><span aria-hidden="true">›</span><span aria-current="page">${esc(page.crumb)}</span>`
@@ -966,10 +971,10 @@ function renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, p
   const en = page.lang === "en";
   const state = { h2n: 0, en: 0 };
   const toc = [];
-  const eyebrow = page.slug === "index" ? "" : en ? "Fluentia Academy · fact sheet" : page.kind === "page" ? "أكاديمية طلاقة · Fluentia Academy" : isEmail(page) ? "أكاديمية طلاقة · نماذج إيميلات العمل" : `دليل طلاقة · ${SECTIONS[page.section]}`;
+  const eyebrow = page.slug === "index" ? "" : en ? (page.cta === "business_en" ? "Fluentia Academy · for companies" : "Fluentia Academy · fact sheet") : page.kind === "page" ? "أكاديمية طلاقة · Fluentia Academy" : isEmail(page) ? "أكاديمية طلاقة · نماذج إيميلات العمل" : `دليل طلاقة · ${SECTIONS[page.section]}`;
   const items = page.related.map((s) => bySlug.get(s)).filter(Boolean);
   const relatedHtml = page.slug === "index" ? "" : lightRelated({ head: en ? "Related pages" : page.kind === "email" ? "نماذج قريبة" : "صفحات ذات صلة", items });
-  const ctaHtml = page.slug === "index" ? lightCta(ctaParts(page)) : isEmail(page) ? emailCtaLight(page) : page.cta === "intro" ? introCtaLight(page) : page.cta === "tools" ? toolsCtaHtml(campaign0(page)) : lightCta(ctaParts(page));
+  const ctaHtml = page.slug === "index" ? lightCta(ctaParts(page)) : isEmail(page) ? emailCtaLight(page) : page.cta === "business_en" ? lightBusinessCtaEn() : page.cta === "intro" ? introCtaLight(page) : page.cta === "tools" ? toolsCtaHtml(campaign0(page)) : lightCta(ctaParts(page));
   const src = `guide_${campaign0(page)}`;
   const packagesBand = (innerAfter = "") => IL.section(
     IL.sectionHead({ id: "packages", title: PK_COPY.heading, level: 2, leadHtml: `${esc(PK_COPY.renew)} <a href="${PK_COPY.policyHref}">${esc(PK_COPY.policyLabel)}</a>` }) + packageCards({ src, first: page.cta === "private" ? "private" : undefined }) + innerAfter,

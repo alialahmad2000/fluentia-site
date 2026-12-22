@@ -322,7 +322,7 @@ export const LOGOS = [
   { name: "جامعة الملك عبدالعزيز", slug: "kau", h: 40, w: 33 },
 ];
 export const LOGO_CAPTION = "طلابنا يعملون ويدرسون في:";
-export const LOGO_DISCLAIMER = "بعض طلابنا يعملون أو يدرسون في هذه الجهات، وهذا ما يعني شراكة أو اعتماد منها.";
+export const LOGO_DISCLAIMER = "بعض طلابنا يعملون أو يدرسون في هذه الجهات، ولا يعني ذلك وجود شراكة أو اعتماد منها.";
 /** The five marks, the caption and the disclaimer (never shown without it). Images are lazy below the fold. */
 export function logoStrip({ center = false, caption = LOGO_CAPTION, eager = false } = {}) {
   const imgs = LOGOS.map(

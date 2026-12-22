@@ -207,12 +207,13 @@ html.il-html ::selection { background: #F2B544; color: #0F1B2D; }
 .il-linkcard-t { font-size: 17px; line-height: 1.6; font-weight: 600; text-wrap: balance; }
 .il-linkcard-s { font-size: 14.5px; line-height: 1.75; color: var(--il-ink-2); text-wrap: pretty; }
 .il-linkcard > svg { position: absolute; top: 25px; inset-inline-end: 18px; color: var(--il-ink-3); transition: transform .4s var(--il-ease), color .25s; }
-.il[dir="ltr"] .il-linkcard > svg, .il [dir="ltr"] .il-linkcard > svg { transform: scaleX(-1); }
+html[dir="ltr"] .il-linkcard > svg, .il[dir="ltr"] .il-linkcard > svg, .il [dir="ltr"] .il-linkcard > svg { transform: scaleX(-1); }
+html[dir="ltr"] :is(.il-linkcard-t, .il-linkcard-s) { unicode-bidi: plaintext; } /* an Arabic card on an English page keeps its punctuation */
 .il-linkcard[aria-current] { border-color: var(--il-ink); }
 @media (hover: hover) {
   .il-linkcard:hover { border-color: var(--il-ink); }
   .il-linkcard:hover > svg { color: var(--il-ink); transform: translateX(-3px); }
-  .il[dir="ltr"] .il-linkcard:hover > svg { transform: scaleX(-1) translateX(-3px); }
+  html[dir="ltr"] .il-linkcard:hover > svg, .il[dir="ltr"] .il-linkcard:hover > svg { transform: scaleX(-1) translateX(-3px); }
 }
 
 /* «باختصار»: the answer first. The first sentence is the answer (.il-summary-a), the rest is detail. */

@@ -39,6 +39,9 @@ const EN_NAV = {
   "/about": "About us",
 };
 
+// English pages link to the English version of a page where one exists
+const EN_HREF = { "/business": "/en/business" };
+
 // ── icons (stroke = currentColor, aria-hidden) ──────────────────────────────
 export const ICON = {
   wa: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>`,
@@ -62,12 +65,13 @@ export function headerHtml({ path = "", lang = "ar" } = {}) {
   const en = lang === "en";
   const brandLabel = en ? "Fluentia Academy — home" : `${NAV.brand.ar} — الصفحة الرئيسية`;
   const brandText = en ? "Fluentia" : NAV.brand.ar;
-  const label = (l) => (en ? EN_NAV[l.href] || l.label : l.label);
+  const label = (l) => (en ? EN_NAV[l.href] || l.label : l.label); // an EN_HREF link carries its English label
   const cur = (l) => (samePath(l.href, path) ? ' aria-current="page"' : "");
   const login = en ? "Student login" : STUDENT_LOGIN.label;
   const sub = en ? SUBSCRIBE.en : SUBSCRIBE.ar;
-  const links = SITE_NAV.map((l) => `<a href="${l.href}"${cur(l)}>${esc(label(l))}</a>`).join("");
-  const rows = SITE_NAV.map((l) => `<li><a href="${l.href}"${cur(l)}><span>${esc(label(l))}</span>${ICON.chev()}</a></li>`).join("");
+  const nav = SITE_NAV.map((l) => (en && EN_HREF[l.href] ? { ...l, label: EN_NAV[l.href], href: EN_HREF[l.href] } : l));
+  const links = nav.map((l) => `<a href="${l.href}"${cur(l)}>${esc(label(l))}</a>`).join("");
+  const rows = nav.map((l) => `<li><a href="${l.href}"${cur(l)}><span>${esc(label(l))}</span>${ICON.chev()}</a></li>`).join("");
   return `<a class="il-skip" href="#il-main">${en ? "Skip to content" : "تخطَّ إلى المحتوى"}</a>
 <header class="il-header" data-il-header>
   <div class="il-header-in">
@@ -116,7 +120,7 @@ export function footerHtml({ lang = "ar" } = {}) {
         ${FOOTER.social.map((s) => `<li><a href="${s.href}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↖</a></li>`).join("")}
       </ul>`;
   const links = en
-    ? [...SITE_NAV.map((l) => ({ href: l.href, label: EN_NAV[l.href] || l.label })), { href: STUDENT_LOGIN.href, label: "Student login" }, { href: "/press", label: "Press" }, { href: "/ai", label: "For AI assistants and the press" }]
+    ? [...SITE_NAV.map((l) => ({ href: EN_HREF[l.href] || l.href, label: EN_NAV[l.href] || l.label })), { href: STUDENT_LOGIN.href, label: "Student login" }, { href: "/press", label: "Press" }, { href: "/ai", label: "For AI assistants and the press" }]
     : FOOTER.links;
   const guide = GUIDE_CORE.map((p) => `<li><a href="${p.href}">${esc(p.label)}</a></li>`).join("");
   return `<footer class="il-footer il-navy"${en ? ' dir="ltr"' : ""}>

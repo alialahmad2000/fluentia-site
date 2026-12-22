@@ -15,6 +15,8 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { headerHtml, footerHtml, ICON } from "../../src/inner-light/shell.js";
 import { linkCards, toc as tocHtml, topicCards, sectionsLink, needsNav } from "../../src/inner-light/components.js";
+import { registerAttrs } from "../../src/register/attrs.js";
+import { CONTACT, telHref } from "../../src/lib/contact.js";
 import { HASH_STRIP } from "../../src/chat/hash-strip.js";
 
 const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -112,6 +114,15 @@ export function lightCta({ en, lead, buyHref, buyLabel, second, bookHref, regAtt
   <div class="il-actions"><a class="il-btn il-btn--primary" href="${esc(buyHref)}" data-cta="buy_guide"><span>${esc(buyLabel)}</span></a>${second ? `<a class="il-btn il-btn--secondary" href="${esc(second.href)}" data-cta="buy_guide_private"><span>${esc(second.label)}</span></a>` : ""}<a class="il-btn il-btn--secondary" href="${esc(bookHref)}"><span>شوف الباقات</span></a><a class="il-btn il-btn--secondary"${regAttrs} data-cta="guide_register"><span>سجّل اهتمامك</span></a></div>
   <p class="il-cta-sub"><a href="${esc(levelHref)}">أو البدء باختبار تحديد المستوى المجاني — نحو 10 دقائق</a></p>${isPrivate ? `
   <p class="il-cta-sub"><a${studentReg} data-cta="student_budget">طالب وميزانيتك محدودة؟ سجّل اهتمامك</a></p>` : ""}
+</section>`;
+}
+
+/** /en/business: the company enquiry (register sheet in its business form) and the call line. */
+export function lightBusinessCtaEn() {
+  return `<section class="il-cta il-navy" aria-labelledby="cta-h">
+  <h2 class="il-h2" id="cta-h">Register your company&#39;s interest</h2>
+  <p>Tell us the number of employees, the training goal and the period you need. The registration form is in Arabic; you can also email hi@fluentia.academy.</p>
+  <div class="il-actions"><a class="il-btn il-btn--primary"${registerAttrs({ kind: "business", from: "en_business" })} data-cta="en_business_register"><span>Register your company&#39;s interest</span></a><a class="il-btn il-btn--secondary" href="${telHref()}" data-cta="en_business_call"><span>Call: <bdi dir="ltr">${CONTACT.phoneDisplay}</bdi></span></a></div>
 </section>`;
 }
 
