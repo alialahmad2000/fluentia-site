@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath } from 'node:url'
 import { HERO_TEST } from './src/content/heroTest.js'
+import { EMAIL_PAGES } from './scripts/email-count.mjs'
 
 const root = (p) => fileURLToPath(new URL(p, import.meta.url))
 
@@ -34,6 +35,7 @@ function heroTestInHtml() {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), tourEntryInDev(), heroTestInHtml()],
+  define: { __EMAIL_PAGES__: EMAIL_PAGES },
   build: {
     // dist/.vite/manifest.json: scripts/prerender-meta.mjs reads it to put a
     // prerendered route's lazy chunk (its CSS + JS) in that page's <head>, then

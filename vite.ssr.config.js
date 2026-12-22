@@ -8,9 +8,11 @@
  */
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { EMAIL_PAGES } from './scripts/email-count.mjs'
 
 export default defineConfig({
   plugins: [react()],
+  define: { __EMAIL_PAGES__: EMAIL_PAGES },
   build: {
     ssr: 'src/entry-server.jsx',
     outDir: 'dist-ssr',
