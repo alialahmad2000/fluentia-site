@@ -84,6 +84,7 @@ function readTouch(ctx) {
     const v = params.get(k);
     if (v) touch[k] = v.slice(0, 100);
   }
+  if (touch.utm_source) touch.utm_explicit = true; // the URL said it (vs. translated from a click id / referrer below)
 
   for (const [param, source, medium] of CLICK_IDS) {
     const v = params.get(param);
@@ -150,6 +151,7 @@ const RAW_KEY = "flu_attr_raw";
  * the normal capture below handles it.
  */
 function consumeLandingStash() {
+  if (typeof performance === "undefined") return;
   const raw = safeGet(window.localStorage, RAW_KEY);
   if (!raw) return;
   try { window.localStorage.removeItem(RAW_KEY); } catch { /* ignore */ }
@@ -198,6 +200,60 @@ export function getAttribution() {
     landing_path: pick.landing_path || null,
     first_source: first?.utm_source || null,
   };
+}
+
+/* ── Lead source label (GA4 `source` on generate_lead) ─────────────────────────
+ * Order: utm_source → gclid/gbraid/wbraid → referrer host → "direct". The stored FIRST touch wins over later visits,
+ * so someone who lands on a guide from Google and registers days later is still google_organic. A direct visit stores
+ * nothing, so it never blocks a later real source. The stored utm_* fields sent to the database are NOT changed. */
+
+/** Real host suffixes only (no substring match). gemini is listed before google.*. */
+const HOST_LABELS = [
+  [/(^|\.)gemini\.google\.com$/, "gemini"],
+  [/(^|\.)google\.(com(\.[a-z]{2})?|co\.[a-z]{2}|[a-z]{2})$/, "google_organic"],
+  [/(^|\.)bing\.com$/, "bing_organic"],
+  [/(^|\.)(chatgpt\.com|chat\.openai\.com)$/, "chatgpt"],
+  [/(^|\.)perplexity\.ai$/, "perplexity"],
+  [/(^|\.)tiktok\.com$/, "tiktok"],
+  [/(^|\.)instagram\.com$/, "instagram"],
+  [/(^|\.)(x\.com|t\.co)$/, "x"],
+  [/(^|\.)snapchat\.com$/, "snapchat"],
+  [/(^|\.)youtube\.com$/, "youtube"],
+  [/(^|\.)linkedin\.com$/, "linkedin"],
+];
+
+/** null for no referrer and for our own hosts (internal navigation is not a referral). */
+export function hostLabel(host) {
+  const h = String(host || "").toLowerCase().replace(/\.$/, "");
+  if (!h || OWN_HOSTS.test(h)) return null;
+  const hit = HOST_LABELS.find(([re]) => re.test(h));
+  return hit ? hit[1] : `referral:${h}`;
+}
+
+/** The label of one stored/current touch, or null when it says nothing. */
+export function sourceFromTouch(t) {
+  if (!t) return null;
+  if (t.utm_source === "journal") return "journal"; // existing rule: the journal is its own touch
+  // Touches stored before `utm_explicit` existed: a translated referrer / click id has these mediums.
+  const translated = t.click_id_type || (t.referrer && ["organic", "ai", "social", "referral"].includes(t.utm_medium));
+  if (t.utm_source && (t.utm_explicit || !translated)) return t.utm_source;
+  if (["gclid", "gbraid", "wbraid"].includes(t.click_id_type)) return "google_ads";
+  if (t.click_id_type) return t.utm_source || null; // ttclid, fbclid, …: the channel attribution.js already names
+  return hostLabel(t.referrer) || t.utm_source || null;
+}
+
+/** `fallback` = a utm_source the caller already holds (used only when nothing else is known). Never throws. */
+export function getLeadSource(fallback) {
+  try {
+    const now = readTouch();
+    if (now && (now.utm_explicit || ["gclid", "gbraid", "wbraid"].includes(now.click_id_type))) return sourceFromTouch(now);
+    let first = null;
+    try { consumeLandingStash(); first = safeGet(window.localStorage, FIRST_KEY); } catch { /* storage blocked */ }
+    const fresh = first && Date.now() - (first.at || 0) <= FIRST_TTL_MS ? first : null;
+    let last = null;
+    try { last = safeGet(window.sessionStorage, LAST_KEY); } catch { /* storage blocked */ }
+    return sourceFromTouch(fresh) || sourceFromTouch(now) || sourceFromTouch(last) || fallback || "direct";
+  } catch { return fallback || "direct"; }
 }
 
 /**

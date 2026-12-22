@@ -5,7 +5,7 @@
  */
 import { getStoredRef, getVisitorId } from './affiliateTracking';
 import { fireTikTokLeadEvents, normalizePhoneE164 } from '../lib/tiktokPixel';
-import { getAttribution, getOppref } from '../lib/attribution';
+import { getAttribution, getLeadSource, getOppref } from '../lib/attribution';
 import { trackOpenAILead } from '../lib/openaiPixel';
 
 export const UTM_MAP = {
@@ -227,7 +227,7 @@ export async function fireLeadTracking({ name, phone, path, pkg, pkgPrice, goal,
         event_label: 'start_page_form',
         path,
         package: pkg,
-        source: utm.source || 'google_ads',
+        source: getLeadSource(utm.source),
         value: pkgPrice,
         currency: 'SAR',
       });
