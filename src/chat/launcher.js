@@ -8,8 +8,11 @@ const HIDDEN_ROUTES = /^\/(checkout|start|start-v1|join\/meeting|level-test-v1|(
 const HARD = "input,select,textarea,button,label,summary,[type=submit],[data-register],[data-chat-avoid],.il-btn,[class*=btn],[class*=cta] a,footer a,a[data-cta]";
 // not covered when the button would hide a quarter of it or its middle (a large link card may pass under a corner):
 const SOFT = "a[href],[role=button]";
-const CSS = `.fc-launch{position:fixed;z-index:9990;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(var(--fc-x,0px),calc(-1 * var(--fc-lift,0px)));display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px;border:1.5px solid #FAF8F4;border-radius:999px;background:#0F1B2D;color:#FAF8F4;font:600 15px/1 "Readex Pro Variable","Readex Pro",Tajawal,system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .18s ease}
-.fc-launch:hover{background:#16253B}.fc-launch:focus-visible{outline:3px solid #F2B544;outline-offset:2px}
+const WIDE = "(min-width: 760px)"; // the panel's own breakpoint: below it, 16px from the edges; from it, 24px
+const CSS = `.fc-launch{position:fixed;z-index:9990;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(var(--fc-x,0px),calc(-1 * var(--fc-lift,0px)));display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px;border:1.5px solid #0F1B2D;border-radius:999px;background:#FFFFFF;color:#0F1B2D;font:600 15px/1 "Readex Pro Variable","Readex Pro",Tajawal,system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .18s ease}
+.fc-launch:hover{background:#F1F3F6}.fc-launch.fc-launch:focus-visible{border-radius:999px;outline:3px solid #F2B544;outline-offset:2px;box-shadow:0 0 0 2px #0F1B2D}
+@media ${WIDE}{.fc-launch{bottom:calc(24px + env(safe-area-inset-bottom,0px));gap:10px;height:52px;padding:0 22px;font-size:16px}}
+@media ${WIDE} and (max-height:739px){.fc-launch{bottom:calc(16px + env(safe-area-inset-bottom,0px));height:48px}}
 .fc-launch[data-off]{visibility:hidden;opacity:0;pointer-events:none}
 .fc-launch svg{width:20px;height:20px;flex:none}
 .fc-dot{position:absolute;top:-2px;inset-inline-end:2px;width:12px;height:12px;border-radius:50%;background:#F2B544;border:2px solid #0F1B2D}.fc-dot[hidden]{display:none}
@@ -27,19 +30,20 @@ export function installChatLauncher(loadPanel) {
   btn.className = "fc-launch";
   btn.setAttribute("data-off", "");
   btn.setAttribute("aria-haspopup", "dialog");
-  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4z"/></svg><span></span><i class="fc-dot" hidden></i>';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><span></span><i class="fc-dot" hidden></i>';
   const label = btn.querySelector("span");
   const dot = btn.querySelector("i");
   document.body.appendChild(btn);
 
   let open = false, unread = false, en = false, flip = false; // flip: moved to the other side
+  const edge = () => (matchMedia(WIDE).matches ? 24 : 16);
   const paintLabel = () => {
     en = /^\/en(\/|$)/.test(location.pathname);
     const text = en ? "Message us" : "راسلنا";
     btn.dir = en ? "ltr" : "rtl";
     const onRight = en; // the home side; the other one is reached by transform, which is not a layout shift
-    btn.style.right = onRight ? "16px" : "auto";
-    btn.style.left = onRight ? "auto" : "16px";
+    btn.style.right = onRight ? `${edge()}px` : "auto";
+    btn.style.left = onRight ? "auto" : `${edge()}px`;
     if (label.textContent !== text) label.textContent = text;
     btn.setAttribute("aria-label", unread ? (en ? "Message us, new reply" : "راسلنا، وصلك رد") : text);
   };
@@ -138,7 +142,7 @@ export function installChatLauncher(loadPanel) {
   /** → {lift, flip}: where nothing to press or type in is covered, or null to hide. */
   function freeSpot() {
     const w = btn.offsetWidth, h = btn.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
-    const gap = parseFloat(getComputedStyle(btn).bottom);
+    const gap = parseFloat(getComputedStyle(btn).bottom), side = edge();
     const controls = [];
     for (const el of document.querySelectorAll(`${HARD},${SOFT}`)) {
       if (el === btn) continue;
@@ -147,8 +151,8 @@ export function installChatLauncher(loadPanel) {
       controls.push({ el, r, hard: el.matches(HARD) });
     }
     // home side first; on a phone the other side is allowed too
-    const sides = (vw < 760 ? [false, true] : [false]).map((f) => {
-      const x0 = en !== f ? vw - 16 - w : 16;
+    const sides = (matchMedia(WIDE).matches ? [false] : [false, true]).map((f) => {
+      const x0 = en !== f ? vw - side - w : side;
       return { flip: f, x0, base: barLift(x0, w, h, vw, vh, gap) };
     });
     const boxAt = (s, lift) => ({ l: s.x0 - 2, r: s.x0 + w + 2, t: vh - gap - lift - h - 2, b: vh - gap - lift + 2 });
@@ -179,7 +183,7 @@ export function installChatLauncher(loadPanel) {
     else {
       flip = spot.flip;
       btn.style.setProperty("--fc-lift", `${Math.round(spot.lift)}px`);
-      const across = document.documentElement.clientWidth - 32 - btn.offsetWidth;
+      const across = document.documentElement.clientWidth - 2 * edge() - btn.offsetWidth;
       btn.style.setProperty("--fc-x", `${flip ? (en ? -across : across) : 0}px`);
       btn.removeAttribute("data-off");
     }

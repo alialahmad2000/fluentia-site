@@ -34,3 +34,11 @@ One navy bar on every page of the light system, same before and after scrolling.
 
 ## Outside the hero
 - From 1024 px up, `hero-stage.css` moves the first-visit cookie card to the copy side so it does not sit on the gold card.
+
+## Chat (part C)
+Looks only; the logic, copy, storage and security of `src/chat/` are as before. `chat.css` and `launcher.js` serve both the React pages and the static guide pages.
+- From 760 px: white panel 372 px wide, as tall as its content up to `min(620px, 100% - 48px)`, over a flat navy dim. A click on the dim, Esc or × closes it. The page behind is not scroll-locked (locking would shift the layout). Below 760 px: the full-height sheet, as before.
+- Focus stays inside the panel at every width (Tab is handled in `panel.js`, because Safari's own Tab skips buttons). A conversation long enough to scroll is a Tab stop.
+- Launcher: white, navy text and border. 48 px at 16 px from the edges on phones and on screens under 740 px tall (so it stays clear of the gold card at 1280x720); 52 px at 24 px otherwise. It still moves by `transform`, or hides, to stay off buttons.
+- The site's `.il :focus-visible` reaches the chat too, hence the doubled class on the chat's focus rules.
+- Testing: the chat backend is production. Intercept `functions/v1/site-chat` and `/api/chat-fallback` in the browser; send nothing.

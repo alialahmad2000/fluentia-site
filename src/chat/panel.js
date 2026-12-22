@@ -63,7 +63,7 @@ function build(lang) {
   const titles = el("div");
   titles.append(el("h2", "fc-title", t.title, { id: "fc-title" }), el("p", "fc-sub", t.sub));
   const x = el("button", "fc-x", null, { type: "button", "aria-label": t.close });
-  x.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  x.innerHTML = '<svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg>';
   head.append(titles, x);
 
   const scroll = el("div", "fc-scroll");
@@ -91,7 +91,7 @@ function build(lang) {
   const contactInput = el("input", "fc-input", null, { type: "text", id: "fc-contact", autocomplete: "on", autocapitalize: "none", autocorrect: "off", spellcheck: "false", dir: "ltr", maxlength: "200" });
   const contactErr = el("p", "fc-fielderr", null, { id: "fc-contact-err", role: "alert" });
   const nameInput = el("input", "fc-input", null, { type: "text", id: "fc-name", autocomplete: "name", dir: "auto", maxlength: "80" });
-  const submit = el("button", "fc-btn fc-btn--gold", t.submit, { type: "submit" });
+  const submit = el("button", "fc-btn", t.submit, { type: "submit" });
   const edit = el("button", "fc-link", t.edit, { type: "button" });
   contact.append(el("h3", "fc-h", t.whereTitle), el("label", "fc-label", t.contact, { for: "fc-contact" }), contactInput, contactErr,
     el("label", "fc-label", t.name, { for: "fc-name" }), nameInput, submit, edit);
@@ -106,7 +106,7 @@ function build(lang) {
   const input = el("textarea", "fc-text", null, { rows: "1", maxlength: "2000", placeholder: t.placeholder, "aria-label": t.placeholder, dir: "auto" });
   const hp = el("input", "fc-hp", null, { type: "text", name: "fc_company", tabindex: "-1", autocomplete: "off", "aria-hidden": "true" });
   const send = el("button", "fc-send", null, { type: "submit", "aria-label": t.send });
-  send.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+  send.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
   composer.append(input, hp, send);
 
   dialog.append(head, scroll, error, composer);
@@ -216,6 +216,11 @@ export function open({ trigger, linkToken, setDot, onClose } = {}) {
       lastCount = items.length;
       v.scroll.scrollTop = step === "contact" ? 0 : v.scroll.scrollHeight;
     }
+    // a conversation longer than the panel can be scrolled from the keyboard
+    if (v.scroll.scrollHeight > v.scroll.clientHeight + 1) v.scroll.setAttribute("tabindex", "0");
+    else v.scroll.removeAttribute("tabindex");
+    // a control that was just hidden takes the focus with it: keep it in the panel
+    if (v.dialog.isConnected && document.activeElement === document.body) v.dialog.focus({ preventScroll: true });
   }
   const grow = () => {
     input.style.height = "auto";
@@ -504,17 +509,18 @@ export function open({ trigger, linkToken, setDot, onClose } = {}) {
     v.layer.classList.toggle("has-keyboard", window.innerHeight - vv.height > 140);
   };
   const mode = () => {
-    v.dialog.setAttribute("aria-modal", String(small.matches));
     if (small.matches && !locked) { lockScroll(); locked = true; }
     if (!small.matches && locked) { unlockScroll(); locked = false; }
   };
   const onKey = (e) => {
     if (e.key === "Escape" && !e.isComposing) { e.preventDefault(); e.stopPropagation(); close(); return; }
-    if (e.key !== "Tab" || !small.matches) return;
-    const f = [...v.dialog.querySelectorAll("button,a[href],input:not(.fc-hp),textarea")].filter((n) => !n.disabled && n.getClientRects().length);
+    if (e.key !== "Tab" || e.ctrlKey || e.metaKey) return;
+    // every step is ours: Safari's own Tab skips buttons and would walk out to the page under the dim
+    const f = [...v.dialog.querySelectorAll('button,a[href],input:not(.fc-hp),textarea,.fc-scroll[tabindex="0"]')].filter((n) => !n.disabled && n.getClientRects().length);
     if (!f.length) return;
+    e.preventDefault();
     const i = f.indexOf(document.activeElement);
-    if (e.shiftKey ? i <= 0 : i === f.length - 1 || i < 0) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+    f[i < 0 ? (e.shiftKey ? f.length - 1 : 0) : (i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
   };
   const onVisible = () => { if (!document.hidden) poll(); };
   const onStorage = (e) => {
@@ -536,6 +542,7 @@ export function open({ trigger, linkToken, setDot, onClose } = {}) {
     vv?.removeEventListener("resize", fit);
     vv?.removeEventListener("scroll", fit);
     small.removeEventListener?.("change", mode);
+    document.removeEventListener("keydown", onKey, true);
     if (locked) unlockScroll();
     v.layer.remove();
     ui = null;
@@ -544,14 +551,15 @@ export function open({ trigger, linkToken, setDot, onClose } = {}) {
   }
 
   v.x.onclick = () => close();
-  v.scrim.onclick = () => close();
-  v.layer.addEventListener("keydown", onKey);
+  v.scrim.onclick = (e) => { if (e.detail < 2) close(); }; // not the second half of a double-click on «راسلنا»
+  document.addEventListener("keydown", onKey, true); // on the document: Esc works wherever the focus has gone
   document.addEventListener("visibilitychange", onVisible);
   window.addEventListener("storage", onStorage);
   vv?.addEventListener("resize", fit);
   vv?.addEventListener("scroll", fit);
   small.addEventListener?.("change", mode);
 
+  v.dialog.setAttribute("aria-modal", "true");
   document.body.appendChild(v.layer);
   fit();
   mode();
