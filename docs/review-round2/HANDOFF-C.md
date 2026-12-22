@@ -44,7 +44,7 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 | P3 | **N12a:** 11 pre-built branded PDFs, reliable download, print stylesheet | DONE (2026-12-22) |
 | P4 | **N12b-pages:** field pages: hero, sticky section bar, term search + category chips | DONE |
 | P5 | **N12b + N12c:** `/work-english` index: sectors, hero, order | DONE (2026-12-22) |
-| P6 | **N15-interview** + kit check on every other long guide / article | TODO |
+| P6 | **N15-interview** + kit check on every other long guide / article | DONE (2026-12-22) |
 | P7 | **N14a:** `/tools/cv` builder: form, helpers, templates, live preview, storage | TODO |
 | P8 | **N14b:** CV PDF + text output, funnel, SEO, links from `/tools` and the CV article, tracking | TODO |
 | P9 | **QA on production** (spec "QA") + fixes + `C-REPORT.md` | TODO |
@@ -115,6 +115,9 @@ No event carries a typed value (checked in both engines).
 | 11 × `/work-english/pdf/*.pdf` | new files; `Link: <page>; rel="canonical"` header (`public/_headers`), not in the sitemap | the PDF should not compete with its page |
 | 11 × `/work-english/<slug>` (P4) | Gone: the contents list (h2 «في هذه الصفحة», its `#toc-h` anchor) and the «الأقسام (N)» button, replaced by the sticky section bar and the category chips (same `#g-N` links, short labels); the eyebrow «الإنجليزي للعمل» (still in the breadcrumbs). Added: a short hero lead, «باختصار» label, a sample sheet (aria-hidden, data-nosnippet) with the counts, search box texts. The answer and intro paragraphs now sit below the section bar. H1 text unchanged (split visually); H2/H3, FAQ, terms, anchors unchanged | N12 hero, section bar, search and chips |
 | `/work-english` (P5) | Added: new lead, facts strip, two hero buttons, four sector tiles, H3 per sector with a short line, H2 «كيف تستخدم القوائم» with three steps, H2 «قوائم مجانية قابلة للطباعة» (the former eyebrow text) with 11 PDF links, navy CTA «الخطوة التالية: معرفة المستوى» (the level-test button moved there from the sample box). Moved: long paragraphs below the cards, guide lists after the final CTA; «التسويق» now sits with «البنوك» and «المحاسبة». H1 text unchanged (split visually); title, meta, canonical, JSON-LD, FAQ unchanged. Parity reports one «text missing»: the two button labels that used to be adjacent; both exist | N12b, N12c |
+| 9 pages hand-tuned in P6 (8 guides + `/tools/step-to-ielts`) | Added: hand-written «باختصار» lines, bold phrases, «نصيحة» label (how-long). Paragraphs split into lists/sub-labels (CEFR levels lose the «:» after each level name). Reading time +1 min on some. Words, headings, FAQ, links, anchors unchanged | N15 |
+| `/guide/workplace-english-phrases` | The raw `[[quote]] {…json}` text is now a real quote block | was a live bug |
+| `/articles/سيرة-ذاتية-بالانجليزي`, related cards pointing at the interview guide | H1, JSON-LD and text differ from baseline-c | employee SEO session, not Round 2 C |
 
 ## Phase log
 
@@ -166,3 +169,15 @@ No event carries a typed value (checked in both engines).
 **Verified:** Chromium + WebKit at 390 and 1440. Preview: 11 cards and 11 PDF links visible, card navigation, sector tiles and both hero buttons land below the header, `#sector-tech` deep link, JS off, FAQ, no page errors, no horizontal scroll, in-app user agent shows its message; no horizontal scroll or small targets at 320/360/768/1024 (local). Production: page served and `#root` renders, tiles land below the header, PDFs download byte-identical to the committed files (WebKit 11 × 2 widths × JS on/off). Screenshots: `~/worktrees/_r2-c-shots/p5/`.
 **Not verified:** real iPhone/Safari, real TikTok/Instagram browser, events arriving in GA4/TikTok.
 **Blockers:** none. **Watch:** this Mac's data volume was down to 265 MB free during the phase (swap nearly full); check `df -h /System/Volumes/Data` before P6.
+
+### P6 (N15-interview + long guides/articles) · DONE 2026-12-22
+**Live:** commit `8f60001` on main (production deployment `db7483c2`).
+**Interview guide:** every N15 bullet checked at 390/1440 in Chromium and WebKit (H1 not cut, topic cards land right, section bar works); no change needed. Re-checked after the employee SEO hero change (layout only).
+**Fixed:** (1) the raw quote JSON on `/guide/workplace-english-phrases`; (2) the invisible closing heading «الخطوة الأولى: اشترك الحين» (cream on cream) on both `/articles/*` pages (`src/pages/articles/articles.css`).
+**Hand-tuned (9):** `/tools/step-to-ielts`, `/guide/{cefr-levels, english-saudi-job-market-stats, how-long-to-learn-english, english-pronunciation-arabic-speakers, aramco-english-requirements, private-english-teacher-online, how-it-works, workplace-english-phrases}`. The per-score paragraphs on step-to-ielts are now lists (`stepParts` in `scoreTools.js`; `stepParagraph` output is byte-identical).
+**Not tuned:** all other long guides, `/en/about`, every `/journal/*` (magazine layout reads well), pages already structured (online-english-saudi-arabia, apps-vs-tutor, ielts-test-fee, ielts-private-training, english-for-employees and the rest), the 4 employee-SEO pages, Session B's pages.
+**Files:** 9 files in `content/guide/`, `scripts/guide/tools-slots.mjs`, `src/content/scoreTools.js`, `src/score-tools/tools.css`, `src/pages/articles/articles.css`.
+**Verified:** sweep of 74 guide/article/journal paths at 390+1440, Chromium+WebKit, on the branch preview (only flags: `/guide/` hub has no contents/next links by design, journal big H1s and marker highlights, checked by eye); contrast + raw-markup pass on the 74 paths at 390 Chromium on production; 11 touched/re-checked URLs on production in both engines at both widths (no page errors, no horizontal scroll); `test-score-tools` 27 groups; parity vs baseline-c differs only as listed above. Screenshots: `~/worktrees/_r2-c-shots/p6/`.
+**Not verified:** real iPhone/Safari; `.md` mirrors and `llms-full.txt` not read by eye. Not every one of the 74 pages was viewed by eye (the sweep covers objective faults only).
+**Note:** wide 5-column table on how-long-to-learn scrolls sideways inside its frame on phones (kit behaviour, left as is).
+**Blockers:** none.
