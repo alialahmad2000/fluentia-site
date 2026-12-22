@@ -254,6 +254,12 @@ export default function ArticlePage() {
               {h2At.indexOf(i) > 0 ? <NextSection next={sections[h2At.indexOf(i)]} /> : null}
               {i === midAt ? <MidCta slug={article.slug} /> : null}
               {article.cta && i === ctaTopAt ? <CtaBox box={article.cta.top} money={article.cta.money} slug={article.slug} pos="top" /> : null}
+              {article.tool && i === article.body.findIndex((b) => b.type === "sample") ? (
+                <div className="ar-tool">
+                  <p>{article.tool.text}</p>
+                  <Button href={article.tool.href} cta="article_cv_tool" variant="secondary">{article.tool.label}</Button>
+                </div>
+              ) : null}
               <Block block={block} id={h2Ids[h2At.indexOf(i)]} />
             </Fragment>
           ))}

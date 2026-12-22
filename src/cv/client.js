@@ -7,6 +7,7 @@ import { load, save, forget, emptyData, sampleData, hasContent, newItem, blanksI
 import { buildCv, splitSkills } from "./document.js";
 import { renderCv, el } from "./render.js";
 import { FIELDS, WORK_TYPES, LEVELS } from "./phrases.js";
+import { createExport } from "./export.js";
 
 const STEPS = [
   { id: "contact", ar: "بيانات التواصل", hint: "اسمك وكيف يوصلون لك. لا تضيف صورة ولا رقم هوية ولا ديانة ولا حالة اجتماعية." },
@@ -72,6 +73,7 @@ function start(app) {
     clearTimeout(drawTimer);
     drawTimer = setTimeout(draw, 120);
     paintProgress();
+    exporter.stale();
   };
   window.addEventListener("pagehide", persist);
 
@@ -87,6 +89,7 @@ function start(app) {
   const sampleBtn = armed(button("cv-chip", "عبّي بمثال"), "يمسح اللي كتبته، أكيد؟", () => hasContent(data) && !data.sample, () => {
     data = sampleData(data.template);
     openHelper.clear();
+    exporter.reset();
     persist(); paintAll(); track("cv_sample");
     say("انعبّت الخانات بمثال");
   });
@@ -95,6 +98,7 @@ function start(app) {
     data = emptyData();
     data.template = template;
     openHelper.clear();
+    exporter.reset();
     forget(); step = 0; persist(); paintAll(); track("cv_clear");
     say("انمسح كل شيء");
   });
@@ -127,15 +131,22 @@ function start(app) {
   const stage = el("div", "cv-stage");
   const paper = el("div", "cv-paper");
   stage.append(paper);
-  const exportSlot = el("div", "cv-export"); // P8: PDF and «انسخ كنص» go here
+  const exportSlot = el("div", "cv-export");
   exportSlot.setAttribute("data-cv-export", "");
+  const exporter = createExport({
+    slot: exportSlot,
+    pdfSrc: app.dataset.pdf,
+    getData: () => data,
+    goStep: (id) => go({ step: Math.max(0, STEPS.findIndex((s) => s.id === id)), view: "form" }),
+    track,
+  });
   const backToForm = button("il-btn il-btn--secondary il-btn--sm cv-back-form", "ارجع للتعبئة", () => go({ view: "form" }));
-  previewCol.append(picker, tplNote, status, zoomBtn, stage, exportSlot, backToForm);
+  previewCol.append(picker, tplNote, exportSlot, status, zoomBtn, stage, backToForm);
   grid.append(formCol, previewCol);
   app.append(bar, storageNote, switcher, grid, live);
 
   for (const tpl of TEMPLATES) {
-    const b = button("cv-tpl", "", () => { data.template = tpl.id; persist(); draw(); track("cv_template", { template: tpl.id }); });
+    const b = button("cv-tpl", "", () => { data.template = tpl.id; persist(); draw(); exporter.stale(); track("cv_template", { template: tpl.id }); });
     const mini = el("span", `cv-mini cv-mini--${tpl.id}`);
     mini.setAttribute("aria-hidden", "true");
     for (let i = 0; i < 6; i += 1) mini.append(el("i"));

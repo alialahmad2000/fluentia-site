@@ -103,7 +103,22 @@
 .cv-paper.is-fluid { width: auto; min-height: 0; }
 .cv-break { position: absolute; left: 0; right: 0; border-top: 2px dashed #9A5B0B; }
 .cv-break span { position: absolute; right: 8px; top: 2px; padding: 2px 8px; font: 600 13px/1.6 var(--il-font); background: var(--il-tint); color: #0F1B2D; direction: rtl; }
-.cv-export:empty { display: none; }
+.cv-export { margin-block-start: 12px; }
+.cv-file { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+.cv-export-row, .cv-export-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cv-export-row .il-btn { flex: 1 1 140px; }
+.cv-export-actions { margin-block-start: 10px; }
+.cv-export .il-btn:disabled { opacity: .6; cursor: default; }
+.cv-note--ok { border-inline-start: 3px solid var(--il-navy); }
+.cv-check-box { margin-block-start: 10px; padding: 14px; background: var(--il-tint); border-radius: var(--il-r); }
+.cv-check-h { margin: 0; font-weight: 700; font-size: 15.5px; }
+.il .cv-check-box ul { margin: 6px 0 0; padding-inline-start: 20px; font-size: 14.5px; line-height: 1.85; list-style: disc outside; }
+.il .cv-check-box li { list-style: disc outside; margin: 0; }
+.cv-copy-box { width: 100%; margin-block-start: 10px; text-align: left; font-size: 16px; line-height: 1.6; resize: vertical; }
+.cv-after { margin-block-start: 14px; padding: 16px; background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-r); }
+.cv-after-h { margin: 0; font-weight: 700; font-size: 17px; line-height: 1.6; }
+.cv-after-p { margin: 2px 0 0; font-size: 14.5px; line-height: 1.8; color: var(--il-ink-2); }
+@media (max-width: 559px) { .cv-after .cv-export-actions { flex-direction: column; align-items: stretch; } .cv-after .cv-export-actions .il-btn { justify-content: center; } }
 .cv-back-form { margin-block-start: 14px; }
 
 @media (max-width: 559px) {
@@ -124,8 +139,15 @@
   .cv-mini { zoom: .6; }
 }
 
-/* ── the CV itself (A4 at 96dpi = 794 × 1123). Plain system fonts: what recruiters and ATS expect. ── */
-.cvp { padding: 56px 60px; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.5; color: #111; text-align: left; overflow-wrap: anywhere; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* ── the CV itself (A4 at 96dpi = 794 × 1123). The same font files as the PDF (Arimo has Arial's widths, Gelasio
+   Georgia's), so the lines break where the file breaks them. pdf.js mirrors these measures: change both. ── */
+@font-face { font-family: "CV Sans"; font-weight: 400; font-display: swap; src: url("/cv-fonts/arimo-regular.ttf"); }
+@font-face { font-family: "CV Sans"; font-weight: 700; font-display: swap; src: url("/cv-fonts/arimo-bold.ttf"); }
+@font-face { font-family: "CV Sans"; font-weight: 400; font-style: italic; font-display: swap; src: url("/cv-fonts/arimo-italic.ttf"); }
+@font-face { font-family: "CV Serif"; font-weight: 400; font-display: swap; src: url("/cv-fonts/gelasio-regular.ttf"); }
+@font-face { font-family: "CV Serif"; font-weight: 700; font-display: swap; src: url("/cv-fonts/gelasio-bold.ttf"); }
+@font-face { font-family: "CV Serif"; font-weight: 400; font-style: italic; font-display: swap; src: url("/cv-fonts/gelasio-italic.ttf"); }
+.cvp { padding: 56px 60px; font-family: "CV Sans", Arial, sans-serif; font-kerning: none; font-variant-ligatures: none; font-size: 14px; line-height: 1.5; color: #111; text-align: left; overflow-wrap: anywhere; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .cvp-name { font-size: 28px; line-height: 1.25; font-weight: 700; }
 .cvp-headline { margin-top: 3px; font-size: 16px; }
 .cvp-contacts { margin-top: 6px; font-size: 13px; }
@@ -138,13 +160,14 @@
 .cvp-entry-title { min-width: 0; font-weight: 700; }
 .cvp-date { flex: none; max-width: 45%; font-size: 13px; }
 .cvp-org { font-style: italic; }
+.cvp--ats div.cvp-date { max-width: none; }
 .cvp-bullets { margin: 4px 0 0; padding: 0 0 0 18px; list-style: disc outside; }
 .cvp-bullets li { margin: 0 0 2px; padding: 0; list-style: disc outside; }
 .cvp-blank { padding: 0 2px; background: #FBDFA3; color: inherit; }
 .cvp .is-ghost, .cvp .is-ghost .cvp-title { color: #9AA0A8; border-color: #D9DCE1; }
 .cvp-bar { height: 9px; margin: 9px 0; background: #ECEEF1; }
 
-.cvp--classic { font-family: Georgia, "Times New Roman", serif; color: #161616; }
+.cvp--classic { font-family: "CV Serif", Georgia, serif; color: #161616; }
 .cvp--classic .cvp-head { text-align: center; padding-bottom: 14px; border-bottom: 3px double #0F1B2D; }
 .cvp--classic .cvp-name { font-size: 32px; font-weight: 400; letter-spacing: .02em; color: #0F1B2D; }
 .cvp--classic .cvp-headline { font-style: italic; }

@@ -227,6 +227,7 @@ function reqTable() {
 export const TOOL_CARDS = [
   { href: "/tools/step-to-ielts", title: "تحويل ستيب إلى آيلتس", text: "جداول جامعة الملك سعود وجامعة الملك عبدالعزيز وجامعات أخرى في مكان واحد، مع حاسبة تعطيك نتيجة كل جامعة." },
   { href: "/tools/ielts-band-calculator", title: "حاسبة درجة الآيلتس", text: "الدرجة الكلية من المهارات الأربع، وتحويل الإجابات الصحيحة إلى Band، وكم تحتاج في المهارة الأخيرة." },
+  { href: "/tools/cv", title: "سيرة ذاتية بالانجليزي", text: "خانات بشرح عربي وجمل جاهزة لمجالك، وتنزّل سيرتك PDF أو تنسخها كنص." },
   { href: "/level-test", title: "اختبار تحديد المستوى", text: "اختبار تكيّفي مجاني يعطيك مستواك على مقياس CEFR في نحو 10 دقائق." },
   { href: "/verbs", title: "الأفعال الشاذة", text: "جدول الأفعال الشاذة في الإنجليزية مع النطق." },
   { href: "/emails", title: "مكتبة إيميلات العمل", text: "نماذج إيميلات عمل جاهزة بالإنجليزية مع شرحها بالعربي." },
@@ -369,6 +370,7 @@ export function toolsLlms(pages, SITE) {
   const fact = {
     "tools-step-to-ielts": `${FACTS.llmsEn}. Each result links to the university's own page (Arabic page, free tool).`,
     "tools-ielts-band-calculator": "Overall band = average of the four skills rounded to the nearest half band; raw score (out of 40) to approximate band from the IDP table; the lowest fourth-skill band that reaches a target.",
+    "tools-cv": "English CV builder with Arabic guidance: three templates, ready phrases by field, PDF download with selectable text or copy as plain text; what the visitor types stays in the browser.",
   };
-  return `\n## Free score tools (Arabic): STEP→IELTS by Saudi university, IELTS band calculator\n${hub ? `- [${hub.crumb}](${hub.url}): ${hub.summary}\n` : ""}${tools.map((p) => `- [${p.crumb}](${p.url}): ${fact[p.slug] || p.summary} (markdown: ${SITE}${p.mdPath})`).join("\n")}`;
+  return `\n## Free tools (Arabic): STEP→IELTS by Saudi university, IELTS band calculator, English CV builder\n${hub ? `- [${hub.crumb}](${hub.url}): ${hub.summary}\n` : ""}${tools.map((p) => `- [${p.crumb}](${p.url}): ${fact[p.slug] || p.summary} (markdown: ${SITE}${p.mdPath})`).join("\n")}`;
 }

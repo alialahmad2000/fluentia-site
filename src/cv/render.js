@@ -71,9 +71,11 @@ export function renderCv(doc, template) {
         const e = el("div", "cvp-entry");
         const top = el("div", "cvp-entry-top");
         top.append(rich("span", "cvp-entry-title", item.title || item.org));
-        if (item.date) top.append(rich("span", "cvp-date", item.date));
+        const under = template === "ats"; // one column, nothing floating: the date is its own line, read in order
+        if (item.date && !under) top.append(rich("span", "cvp-date", item.date));
         e.append(top);
         if (item.org && item.title) e.append(rich("div", "cvp-org", item.org));
+        if (item.date && under) e.append(rich("div", "cvp-date", item.date));
         if (item.note) e.append(rich("div", "cvp-note", item.note));
         if (item.bullets.length) {
           const ul = el("ul", "cvp-bullets");
