@@ -46,7 +46,7 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 | P5 | **N12b + N12c:** `/work-english` index: sectors, hero, order | DONE (2026-12-22) |
 | P6 | **N15-interview** + kit check on every other long guide / article | DONE (2026-12-22) |
 | P7 | **N14a:** `/tools/cv` builder: form, helpers, templates, live preview, storage | DONE (2026-12-22) |
-| P8 | **N14b:** CV PDF + text output, funnel, SEO, links from `/tools` and the CV article, tracking | TODO |
+| P8 | **N14b:** CV PDF + text output, funnel, SEO, links from `/tools` and the CV article, tracking | DONE |
 | P9 | **QA on production** (spec "QA") + fixes + `C-REPORT.md` | TODO |
 
 ### P1 detail (N9, template pages)
@@ -104,6 +104,13 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 | `cv_sample`, `cv_clear` | «عبّي بمثال», confirmed «امسح كل شيء» | none | new (GA4 only) |
 | `cv_template` | template picked | template | new (GA4 only) |
 | `cv_helper_insert` | a writing helper used | type (`summary`/`bullet`/`verb`/`skill`), field or work | new (GA4 only) |
+| `cv_pdf_download` | a PDF handed to the browser (also «نزّله مرة ثانية» / «جرّب التنزيل») | template, pages | new (GA4 only) |
+| `cv_pdf_inapp` | PDF made inside an app browser (no automatic download) | template | new (GA4 only) |
+| `cv_pdf_share` | share sheet completed | template | new (GA4 only) |
+| `cv_text_copy` | «انسخ كنص» | result (`copied`/`manual`) | new (GA4 only) |
+| `cv_cta_click` | the offer shown after download/copy | target (`private`/`level_test`) | new (GA4 only) |
+
+The CV article button carries `data-cta="article_cv_tool"`.
 
 `work_pdf_download` and `work_glossary_print` now also fire from the 11 PDF links on `/work-english`.
 
@@ -123,6 +130,10 @@ No event carries a typed value (checked in both engines).
 | 9 pages hand-tuned in P6 (8 guides + `/tools/step-to-ielts`) | Added: hand-written «باختصار» lines, bold phrases, «نصيحة» label (how-long). Paragraphs split into lists/sub-labels (CEFR levels lose the «:» after each level name). Reading time +1 min on some. Words, headings, FAQ, links, anchors unchanged | N15 |
 | `/guide/workplace-english-phrases` | The raw `[[quote]] {…json}` text is now a real quote block | was a live bug |
 | `/articles/سيرة-ذاتية-بالانجليزي`, related cards pointing at the interview guide | H1, JSON-LD and text differ from baseline-c | employee SEO session, not Round 2 C |
+| `/tools/cv` | opened: `noindex` removed, in the sitemap, llms files, `.md` mirror; description, lead and one new FAQ mention PDF and copy. Title and H1 unchanged from P7 | N14 |
+| `/tools` | new card «سيرة ذاتية بالانجليزي», ItemList 5 → 6, description/summary/intro name the CV tool, dateModified 2026-12-22 | N14 |
+| `/llms.txt` | section heading now «Free tools … English CV builder», new line for `/tools/cv`, hub summary | N14 |
+| `/articles/سيرة-ذاتية-بالانجليزي` | one box above the first copyable sample: «تبغى سيرتك ملف PDF بدل النسخ واللصق؟» + button to `/tools/cv`. Nothing else changed (checked against production just before shipping) | N14 |
 
 ## Phase log
 
@@ -202,3 +213,14 @@ No event carries a typed value (checked in both engines).
 - Unfilled blanks: `blanksIn` / `BLANK_RE` in `model.js`. Decide what the PDF does with them (warn before download), and with `data.sample` (the fictitious example person).
 - To open the page: delete `hidden: true` in `content/guide/tools-cv.md` (restores robots, sitemap, llms, `.md`). The `.md` mirror carries only the markdown body, not the tool. Then add the card in `TOOL_CARDS` (`tools-slots.mjs`), its `llms.txt` fact line in `toolsLlms`, and the one link on the CV article. Add a line to the FAQ/lead about the PDF only once it works.
 - Local check without `vite build`: `node scripts/build-guide.mjs` into a throwaway `dist/` that already holds `assets/inner-light-*.css` (copy of `src/inner-light/il.css`), `sitemap.xml`, fonts and brand from `public/`; serve with clean URLs; delete `dist/` after. Never stage it.
+
+### P8 (N14b, PDF, copy as text, funnel, tool opened) · DONE 2026-12-22
+**Live:** https://fluentia.academy/tools/cv · **Commit:** `78dca23` on main.
+**Files:** new `src/cv/{pdf,export,output,coverage}.js`, `scripts/cv-fonts/build.py`, `public/cv-fonts/*` (Arimo + Gelasio subsets, OFL texts); changed `src/cv/{client,render}.js`, `cv.css`, `scripts/guide/cv-page.mjs`, `tools-slots.mjs`, `content/guide/tools{,-cv}.md`, `articleUpgrades.js`, `ArticlePage.jsx`, `articles.css`, `package.json` + lock (`jspdf` 4.2.1 exact; lock diff is jsPDF's tree only).
+**Library:** jsPDF 4.2.1 (MIT, maintained, embeds and subsets TTF, real text). Not pdf-lib (last release 2022) or html2pdf (image PDF). Bundle `assets/cv-pdf-<hash>.js`, 425 kB / ~138 kB gzip, loaded only on «نزّل PDF».
+**Behaviour:** warns before download about sample data, missing name, unfilled `[blanks]`, Arabic letters and unsupported symbols (those characters are left out of the PDF, never printed broken); «ارجع أصلّحها» or «نزّل على أي حال». In-app browsers: no automatic download, share button when available, «فتح في المتصفح» text (says the data does not move), copy always works with a selectable-text fallback. ATS template now puts dates on their own line (preview too).
+**CTA truth:** «التدريب الفردي يشمل تصحيح كتابي» is true: both private packages list writing correction (`homePackages.js`, which feeds `packagesSection.js`). The interview-practice clause is listed on «الفردي», not spelled out on «المكثّف».
+**Verified:** Chromium and WebKit, local, preview and production: 3 templates × short CV and 6-job CV (1 and 3 pages), downloads + `pdftotext` + rendered pages looked at; production text equals preview text. Local and preview: warnings, copy, clipboard denied, stale after edit, app-browser user agent, keyboard, 390 without h-scroll, 44px targets, no typed value in any request (analytics blocked; dataLayer inspected locally). Parity: only the intended differences above. Screenshots in `~/worktrees/_r2-c-shots/p8/`.
+**Not verified:** real iPhone, real TikTok/Instagram browser, Word or an ATS opening the file, events arriving in GA4, a physical print.
+**Blockers:** none. IndexNow not called (the employee SEO session does it once).
+**For P9:** the modern template is two-column: check reading order with `pdftotext -raw` (the default layout mode groups the side labels). Fonts are rebuilt with `scripts/cv-fonts/build.py` (needs fonttools and the upstream OFL files).
