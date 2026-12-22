@@ -24,7 +24,7 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 | # | Phase | Status |
 |---|---|---|
 | P1 | Spec Part A (interview page) + Part B (CV article) | DONE (00ad823, 2e869f7; live 2026-12-22) |
-| P2 | Spec Part C (meetings, work emails, new `/emails/email-to-manager`) | TODO |
+| P2 | Spec Part C (meetings, work emails, new `/emails/email-to-manager`) | DONE (5c3f490, b865f35; live 2026-12-22) |
 | P3 | Spec Part D (`/business` disclaimer + FAQ, new `/en/business`, hreflang) | TODO |
 | P4 | Spec Part E («إنجليزي العمل» related-links block) | TODO |
 | P5 | Spec Part F (register source label, level-test lead events) | TODO |
@@ -56,5 +56,27 @@ Commits on main: `00ad823` (A), `2e869f7` (B). Checked on the branch preview and
 - Copy button tested in Chromium only (not Safari/iPhone). No eslint in this worktree. `check-faq-jsonld` needs the prerendered build, so not run locally (`check-jsonld-all` and `check-founder-wording` passed; JSON-LD parsed in the browser on the preview).
 - Local static preview without vite build: fake `dist/` = `public/` + `index.html` + esbuild-minified `src/inner-light/il.css` as `dist/assets/inner-light-dev0.css`, then `node scripts/build-guide.mjs`.
 
+### P2 (2026-12-22) DONE
+Commits on main: `5c3f490` (P1 leftover), `b865f35` (C). Checked on the branch preview (215bcbc, same changes before rebase) and on fluentia.academy (titles, one H1, new content, no wa.me, sitemap, llms.txt).
+
+**Old → new**
+- Meetings title: «الاجتماعات والمكالمات بالإنجليزي: عبارات جاهزة» → «الإنجليزية للاجتماعات والمكالمات: عبارات جاهزة». H1: «…بالإنجليزي: من الافتتاح إلى توزيع المهام» → «الإنجليزية للاجتماعات المهنية والمكالمات: من الافتتاح إلى توزيع المهام». Crumb shortened to «الاجتماعات والمكالمات» (one line at 390, keeps the chat button off the direct answer).
+- Work emails title: «إيميلات العمل بالإنجليزي: 6 نماذج جاهزة» → «كتابة ايميلات العمل بالانجليزي: 6 نماذج جاهزة وقصيرة» (6 is true; H1 kept).
+
+**New URL:** `/emails/email-to-manager` (4 templates, group «متابعة وردود»; `/emails` now shows 17 pages, 69 templates).
+
+**Done**
+- P1 leftover: front matter `answerFirst: true` (interview guide only) puts the direct answer above the topic cards below 700px. At 390×844 and 390×664 the whole sentence is visible.
+- Meetings: `#meeting-minutes` (filled example with Arabic labels, action items table).
+- Work emails: callout «17 نموذجاً جاهزاً للنسخ» → `/emails`; the old «16 صفحة» is now computed too. New token `{{email_count}}` = number of `content/emails/*.md` pages.
+
+**Files:** `content/guide/english-meetings-calls.md`, `content/guide/english-work-emails.md`, `content/guide/english-for-job-interviews.md`, `content/emails/email-to-manager.md`, `scripts/build-guide.mjs`, `scripts/guide/{emails,email-fields,light-template}.mjs`, `scripts/seo-lastmod.json`, `src/inner-light/il.css`.
+
+**Not verified / limits**
+- Phone checks were Chromium at 390 wide, not a real iPhone/Safari. The new page's copy button and fill-in fields use the same component as the other email pages and were not clicked separately.
+
+**Note for P4:** Editing `src/content/work-english/*.js` fails the build until the PDFs are rebuilt with `node scripts/work-pdf/build.mjs <slug>` and committed with stamps.json; a related-links block in the React pages does not trigger this, so avoid those data files.
+
 ## Questions for Ali
+- (P2) The spec's «<N> نموذج جاهز للنسخ» counts pages (17), while the library holds 69 templates. Show 69 instead?
 - (P1) The CV article now has two close pairs of FAQ (the old «…الراتب أو الصورة…» and «…سطراً بسطر؟» plus the spec's «هل أكتب صورتي؟» and «…حرفياً؟»). Merge each pair into one?
