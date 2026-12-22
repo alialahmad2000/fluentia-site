@@ -28,7 +28,7 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 | P3 | Spec Part D (`/business` disclaimer + FAQ, new `/en/business`, hreflang) | DONE (1af02eb; live 2026-12-22) |
 | P4 | Spec Part E («إنجليزي العمل» related-links block) | DONE (5bad48c; live 2026-12-22) |
 | P5 | Spec Part F (register source label, level-test lead events) | DONE |
-| P6 | Spec Part G (full live check of every URL, IndexNow once, `docs/employee-seo/REPORT.md`) | TODO |
+| P6 | Spec Part G (full live check of every URL, IndexNow once, `docs/employee-seo/REPORT.md`) | DONE (453642b; live 2026-12-22) |
 
 ## Orchestrator notes
 - The disclaimer «ما يعني شراكة» is in `src/inner-light/components.js` (`LOGO_DISCLAIMER`) and `src/pages/preview-light/PreviewLight.jsx`; grep again, C-SPEC says archives stay untouched but the spec here says fix every occurrence in the site code.
@@ -142,6 +142,9 @@ No console errors. The fallback payloads were accepted (200) by the real `regist
 **Not verified / limits**
 - No real lead was sent, so GA4 / Ads / TikTok reports and the production KV/mail binding were not checked. The guide → `/register` carry-over was tested in pieces (opener script in node, stash in unit tests), not as a built site in a browser. No iPhone device; no eslint in this worktree. Screenshots: `~/worktrees/_employee-seo-shots/p5/`.
 - A v2 attempt kept only by the fallback has no result row in `level_test_results` (the lead and level arrive through the fallback mail / replay).
+
+### P6 (2026-12-22) DONE
+Commit on main: `453642b` (the `/work-english` card count is computed: `scripts/email-count.mjs` → `__EMAIL_PAGES__` in both vite configs). Checked on production by script (14 pages) and in Chromium + WebKit at 390 and 1440; nothing else needed fixing. IndexNow: one manual ping, 16 URLs, HTTP 200. Full result, limits and open questions: `docs/employee-seo/REPORT.md`. The handoff had only one «Questions for Ali» heading, so nothing to remove.
 
 ## Questions for Ali
 - (P2) The spec's «<N> نموذج جاهز للنسخ» counts pages (17), while the library holds 69 templates. Show 69 instead?
