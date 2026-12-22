@@ -575,8 +575,6 @@ body:has(.theme-light) .st-sound:focus-visible { outline-color: #FAF8F4; }
    its content overflows; `contain` blocked the page even when it fitted -- */
 .theme-light .fx-panel { overscroll-behavior: auto; }
 
-/* -- 9 · nav «دخول الطلاب» is secondary text, not faint -- */
-
 /* -- 7 · content never waits on an animation: under reduced motion the framer-motion
    reveals (pricing rows, «هل طلاقة مناسبة لك؟», FAQ) are simply there, not faded in -- */
 @media (prefers-reduced-motion: reduce) {
