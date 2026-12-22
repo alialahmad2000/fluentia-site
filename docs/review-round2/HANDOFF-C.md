@@ -45,7 +45,7 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 | P4 | **N12b-pages:** field pages: hero, sticky section bar, term search + category chips | DONE |
 | P5 | **N12b + N12c:** `/work-english` index: sectors, hero, order | DONE (2026-12-22) |
 | P6 | **N15-interview** + kit check on every other long guide / article | DONE (2026-12-22) |
-| P7 | **N14a:** `/tools/cv` builder: form, helpers, templates, live preview, storage | TODO |
+| P7 | **N14a:** `/tools/cv` builder: form, helpers, templates, live preview, storage | DONE (2026-12-22) |
 | P8 | **N14b:** CV PDF + text output, funnel, SEO, links from `/tools` and the CV article, tracking | TODO |
 | P9 | **QA on production** (spec "QA") + fixes + `C-REPORT.md` | TODO |
 
@@ -99,6 +99,11 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 | `work_term_filter` | category chip on `/work-english/<slug>` | field, group (`g-N` or `all`), page_path | new |
 | `work_term_search` | first term search on a field page, once per page view | field, page_path | new |
 | `work_sector_jump` | sector tile on `/work-english` | sector (`health`, `business`, `tech`, `admin`), page_path | new |
+| `cv_start` / `cv_step` | `/tools/cv`: first typed value / each step opened | step | new (GA4 only) |
+| `cv_preview`, `cv_finish` | preview opened; «شوف سيرتك» | none | new (GA4 only) |
+| `cv_sample`, `cv_clear` | «عبّي بمثال», confirmed «امسح كل شيء» | none | new (GA4 only) |
+| `cv_template` | template picked | template | new (GA4 only) |
+| `cv_helper_insert` | a writing helper used | type (`summary`/`bullet`/`verb`/`skill`), field or work | new (GA4 only) |
 
 `work_pdf_download` and `work_glossary_print` now also fire from the 11 PDF links on `/work-english`.
 
@@ -181,3 +186,19 @@ No event carries a typed value (checked in both engines).
 **Not verified:** real iPhone/Safari; `.md` mirrors and `llms-full.txt` not read by eye. Not every one of the 74 pages was viewed by eye (the sweep covers objective faults only).
 **Note:** wide 5-column table on how-long-to-learn scrolls sideways inside its frame on phones (kit behaviour, left as is).
 **Blockers:** none.
+
+### P7 (N14a, `/tools/cv` builder) · DONE 2026-12-22
+**On main, hidden on purpose:** https://fluentia.academy/tools/cv is served with `noindex, nofollow`, is absent from the sitemap, llms.txt, llms-full.txt and /tools, has no `.md` mirror and no link to it. P8 opens it.
+**Commit:** `36eecd6`.
+**Files:** new `src/cv/{model,phrases,document,render,client}.js`, `src/cv/cv.css`, `scripts/guide/cv-page.mjs`, `content/guide/tools-cv.md` (`layout: cv`, `hidden: true`); changed `scripts/build-guide.mjs` (`hidden` flag, `cv` layout), `scripts/guide/tools-slots.mjs` (JSON-LD category). No routing change: it is a static guide page.
+**Built:** 7 short steps (back button works), 11 fields + «general» summary starters, 10 work types of verbs and bullet patterns in past/present, skill chips, several jobs/degrees/certificates/languages with add, delete (two taps), up/down; Arabic-letters warning; unfilled `[blanks]` highlighted and selectable; sample and clear-all; templates «بسيط (ATS)», «كلاسيكي», «عصري»; A4 preview with page-break lines; «كبّر الخط للقراءة» on phones; saved in `localStorage` key `fluentia_cv_v1` (versioned, try/catch).
+**Decisions:** GA4 only on this page (`window.gtag`), OpenAI pixel left off and no TikTok events, so no marketing script gets a reason to read the form (check what `guide` pages still load before claiming more). No typed value goes into any event or request.
+**Verified:** scripted edge tests (empty, very long name and bullets, 6 jobs, move/delete, Arabic letters, HTML typed shows as text, two-page warning, reload, back, clear, storage blocked, keyboard only, JS off, no typed value in any request) pass in Chromium and WebKit, on a local static build and on the branch preview; screenshots at 390/1440, empty and filled, three templates, 3 rounds. Preview: noindex, not in sitemap/llms/tools; parity on /tools, both score tools and /guide/index.md clean, `llms.txt` identical to production.
+**Not verified:** real iPhone and its keyboard, in-app browsers, events arriving in GA4, a physical print.
+
+**What P8 needs to know**
+- Build PDF and plain text from `buildCv(data)` (`src/cv/document.js`): `{name, headline, contacts[], sections:[{key,title,items:[para | entry{title,org,date,note,bullets} | inline{items}]}]}`. Screen rendering is `renderCv(doc, template)` in `render.js`; template ids `ats`, `classic`, `modern` (`data.template`).
+- Put the download/copy controls in `<div class="cv-export" data-cv-export>` (see `client.js`); add them to the existing `track()` there.
+- Unfilled blanks: `blanksIn` / `BLANK_RE` in `model.js`. Decide what the PDF does with them (warn before download), and with `data.sample` (the fictitious example person).
+- To open the page: delete `hidden: true` in `content/guide/tools-cv.md` (restores robots, sitemap, llms, `.md`). The `.md` mirror carries only the markdown body, not the tool. Then add the card in `TOOL_CARDS` (`tools-slots.mjs`), its `llms.txt` fact line in `toolsLlms`, and the one link on the CV article. Add a line to the FAQ/lead about the PDF only once it works.
+- Local check without `vite build`: `node scripts/build-guide.mjs` into a throwaway `dist/` that already holds `assets/inner-light-*.css` (copy of `src/inner-light/il.css`), `sitemap.xml`, fonts and brand from `public/`; serve with clean URLs; delete `dist/` after. Never stage it.
