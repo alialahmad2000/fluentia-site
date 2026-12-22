@@ -32,6 +32,10 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 - **N11 (tracking) is referenced by the spec but not defined in it, nor in the A or B specs.** We take it as "GA4 + TikTok custom events through the site's existing helpers": `track()` / `trackClick()` in `src/lib/track.js` for React pages, `window.flTrack` (`scripts/guide/track-inline.mjs`) for static pages. snake_case names. Keep every existing event (`email_template_copy`, `work_glossary_print`, `trial_click`, …) firing. List every new event in the table "Events" below. If main gains an N11 convention from B or D, follow it.
 - Spec wording wins for button labels and headings it gives in «».
 
+- **Employee SEO session (since 2026-12-22 04:26, branch `feat/employee-seo`, spec `~/Downloads/FLUENTIA-EMPLOYEE-SEO-GEO.md`) changes these on purpose; never revert them or report them as parity regressions:** title, H1, description and new sections/FAQ on `/guide/english-for-job-interviews`, `/articles/سيرة-ذاتية-بالانجليزي`, `/guide/english-meetings-calls`, `/guide/english-work-emails`; new pages `/emails/email-to-manager` (17th) and `/en/business`; one FAQ entry and the logo disclaimer on `/business`; a related-links block on the employee pages, `/work-english` and `/emails` included. We told them: on the interview guide we do layout/navigation fixes only, on the CV article only one link or side card to `/tools/cv`, and `/tools/cv` targets TOOL intent so the article keeps the head term. Keep hunks small in those files. Their status: `docs/employee-seo/HANDOFF.md`.
+- The site-chat session added the floating «راسلنا» launcher: don't change it, but make sure our sticky bars and buttons still work next to it.
+- **Disk:** it fell to 265 MB once during P5. Check `df` before each browser run, use at most 2 browsers, and stop the run if it drops under 1.5 GB.
+
 ## Phases
 | # | Phase | Status |
 |---|---|---|
