@@ -33,6 +33,9 @@ export default function RegisterPage() {
           </div>
         </div>
         <p className="rg-page-alt">
+          عندك سؤال قبل ما تسجّل؟ <a href="#chat" data-chat-open>راسلنا</a>
+        </p>
+        <p className="rg-page-alt">
           تبي تجرّب أول؟ <a href="/level-test">اختبر مستواك مجاناً</a> أو <a href="/prices">شوف الباقات</a>.
         </p>
       </Section>

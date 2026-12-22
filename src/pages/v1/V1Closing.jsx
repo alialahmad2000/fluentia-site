@@ -374,6 +374,11 @@ export function V1Footer({ siteLinks = false }) {
                 </a>
               </li>
               <li>
+                <a href="#chat" data-chat-open className="v1-flink" style={{ color: "var(--v1-t-mute)", textDecoration: "none", fontSize: "0.9rem" }}>
+                  راسلنا
+                </a>
+              </li>
+              <li>
                 <a href={`mailto:${FOOTER.contact.email}`} className="v1-num v1-flink" style={{ color: "var(--v1-t-mute)", textDecoration: "none", fontSize: "0.9rem" }}>
                   {FOOTER.contact.email}
                 </a>

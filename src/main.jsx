@@ -58,6 +58,7 @@ import { captureAttribution, getAttribution } from './lib/attribution'
 import { installPortalLinks } from './lib/portal'
 import { installWhatsAppClickTracking } from './lib/track'
 import { installRegisterOpener } from './register/open'
+import { installChatLauncher } from './chat/launcher'
 
 // Capture affiliate ref code on first load
 captureRefFromUrl()
@@ -66,6 +67,8 @@ captureRefFromUrl()
 captureAttribution()
 installWhatsAppClickTracking()
 installRegisterOpener()
+// «راسلنا»: only the button ships with the page; the panel is its own chunk, loaded on the first tap.
+installChatLauncher(() => import('./chat/panel'))
 installPortalLinks(getAttribution) // no-op while the join portal switch is off (src/lib/portal.js)
 
 const tree = (

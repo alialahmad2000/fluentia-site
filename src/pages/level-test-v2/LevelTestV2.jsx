@@ -62,7 +62,7 @@ function TestShell({ children }) {
     html.classList.add('il-html');
     return () => html.classList.remove('il-html');
   }, []);
-  return <div className="il lt2 lt2-testroot" dir="rtl" lang="ar" data-route-chunk="LevelTestV2">{children}</div>;
+  return <div className="il lt2 lt2-testroot" dir="rtl" lang="ar" data-route-chunk="LevelTestV2" data-chat-hide="">{children}</div>;
 }
 
 export default function LevelTestV2() {

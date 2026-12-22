@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
+    <!-- «راسلنا» reply link: take the #chat token out of the address before any script or pixel reads it (same as src/chat/hash-strip.js). -->
+    <script>(function(w){function g(){try{var m=/^#chat=([^&]*)/.exec(location.hash);if(!m)return;w.__chatLink=m[1];history.replaceState(history.state,"",location.pathname+location.search+"#chat")}catch(e){}}g();w.addEventListener("hashchange",g,true);w.addEventListener("popstate",g,true)})(window)</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- SOCIAL_META:START — do not hand-edit. Generated per route at build time by

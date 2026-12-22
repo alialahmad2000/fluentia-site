@@ -15,6 +15,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { headerHtml, footerHtml, ICON } from "../../src/inner-light/shell.js";
 import { linkCards, toc as tocHtml, topicCards, sectionsLink, needsNav } from "../../src/inner-light/components.js";
+import { HASH_STRIP } from "../../src/chat/hash-strip.js";
 
 const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export const LIGHT_COLOR = "#FAF8F4";
@@ -36,7 +37,8 @@ export async function lightAssets(ROOT, DIST) {
   const name = `inner-light-menu-${createHash("sha256").update(code).digest("hex").slice(0, 8)}.js`;
   writeFileSync(join(dir, name), code, "utf8");
   const reg = await registerAssets(ROOT, dir, build);
-  return { cssHref: `/assets/${css[0]}`, jsHref: `/assets/${name}`, registerOpenerHref: reg.openerHref, cssText: readFileSync(join(dir, css[0]), "utf8") };
+  const chatHref = await chatAssets(ROOT, dir, build);
+  return { cssHref: `/assets/${css[0]}`, jsHref: `/assets/${name}`, registerOpenerHref: reg.openerHref, chatHref, cssText: readFileSync(join(dir, css[0]), "utf8") };
 }
 
 /**
@@ -66,6 +68,24 @@ async function registerAssets(ROOT, dir, build) {
   const openerName = `register-opener-${createHash("sha256").update(opener).digest("hex").slice(0, 8)}.js`;
   writeFileSync(join(dir, openerName), opener, "utf8");
   return { openerHref: `/assets/${openerName}` };
+}
+
+/**
+ * «راسلنا» on the static pages: a small launcher every page loads, plus the panel (one IIFE + one CSS file) that the
+ * launcher fetches on the first tap. Same source as the React pages (src/chat).
+ */
+async function chatAssets(ROOT, dir, build) {
+  const opts = { bundle: true, minify: true, format: "iife", target: ["safari14", "chrome90"], write: false, legalComments: "none", logLevel: "warning" };
+  const put = (prefix, ext, text) => {
+    const name = `${prefix}-${createHash("sha256").update(text).digest("hex").slice(0, 8)}.${ext}`;
+    writeFileSync(join(dir, name), text, "utf8");
+    return `/assets/${name}`;
+  };
+  const panel = await build({ ...opts, entryPoints: [join(ROOT, "src", "chat", "static-panel.js")], outdir: "chat-out", define: { "import.meta.env": "{}" } });
+  const js = put("chat-panel", "js", panel.outputFiles.find((f) => f.path.endsWith(".js")).text);
+  const css = put("chat-panel", "css", panel.outputFiles.find((f) => f.path.endsWith(".css")).text);
+  const launcher = await build({ ...opts, entryPoints: [join(ROOT, "src", "chat", "static-launcher.js")], define: { __CHAT_JS__: JSON.stringify(js), __CHAT_CSS__: JSON.stringify(css) } });
+  return put("chat-launcher", "js", launcher.outputFiles[0].text);
 }
 
 /** The page head (meta, canonical, OG, JSON-LD, pixels, built by renderPage) with the light theme-color and stylesheet. */
@@ -156,7 +176,7 @@ export function lightPage({ page, headHtml, assets, mainHtml, scripts, nav = fal
   const en = page.lang === "en";
   return `<!doctype html>
 <html class="il-html" lang="${en ? "en" : "ar"}" dir="${en ? "ltr" : "rtl"}">
-<head>${lightHead(headHtml, assets)}<script defer src="${assets.jsHref}"></script><script defer src="${assets.registerOpenerHref}"></script>
+<head>${HASH_STRIP}${lightHead(headHtml, assets)}<script defer src="${assets.jsHref}"></script><script defer src="${assets.registerOpenerHref}"></script><script defer src="${assets.chatHref}"></script>
 </head>
 <body class="il">
 ${headerHtml({ path: page.path, lang: page.lang })}

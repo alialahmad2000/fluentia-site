@@ -1,0 +1,90 @@
+/* «راسلنا» panel. Self-contained (it sits on <body>, on pages with and without .il). Flat colours only. */
+.fc-layer { position: fixed; inset: 0; z-index: 2147482000; pointer-events: none; font-family: "Readex Pro Variable", "Readex Pro", Tajawal, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.65; color: #0F1B2D; -webkit-font-smoothing: antialiased; }
+.fc-layer *, .fc-layer *::before, .fc-layer *::after { box-sizing: border-box; }
+.fc-layer [hidden] { display: none !important; }
+.fc-layer h2, .fc-layer h3, .fc-layer p { margin: 0; padding: 0; letter-spacing: 0; }
+.fc-layer button, .fc-layer input, .fc-layer textarea { font-family: inherit; letter-spacing: 0; }
+.fc-layer button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.fc-layer button:disabled { cursor: default; }
+.fc-layer :focus-visible { outline: 3px solid #F2B544; outline-offset: 1px; }
+.fc-scrim { display: none; }
+
+.fc-dialog { pointer-events: auto; position: absolute; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 384px; height: min(620px, calc(100% - 32px)); display: flex; flex-direction: column; overflow: hidden; background: #FAF8F4; border: 1px solid #D4CEC2; border-radius: 18px; opacity: 0; transform: translateY(10px); transition: opacity .2s ease, transform .26s cubic-bezier(.22, 1, .36, 1); }
+.fc-layer[dir="ltr"] .fc-dialog { left: auto; right: 16px; }
+.fc-layer.is-in .fc-dialog { opacity: 1; transform: none; }
+.fc-dialog:focus { outline: none; }
+
+.fc-head { flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 20px; background: #0F1B2D; color: #FAF8F4; }
+.fc-layer .fc-title { font-size: 19px; line-height: 1.5; font-weight: 700; color: #FAF8F4; font-family: inherit; }
+.fc-layer .fc-sub { font-size: 14px; color: #C3CCD8; }
+.fc-x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: -8px; margin-inline-start: 0; border: 0; border-radius: 999px; background: transparent; color: #FAF8F4; }
+.fc-x:hover { background: #26364F; }
+
+.fc-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.fc-scroll > :first-child { margin-top: auto; }
+.fc-list { display: flex; flex-direction: column; gap: 10px; flex: none; }
+.fc-list:empty { margin-bottom: -12px; }
+.fc-msg { display: flex; flex-direction: column; max-width: 84%; gap: 3px; }
+.fc-msg--me { align-self: flex-end; align-items: flex-end; }
+.fc-msg--team { align-self: flex-start; align-items: flex-start; }
+.fc-layer .fc-bubble { padding: 9px 14px; border-radius: 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; text-align: start; }
+.fc-msg--me .fc-bubble { background: #0F1B2D; color: #FAF8F4; border-end-end-radius: 5px; }
+.fc-msg--team .fc-bubble { background: #FFFFFF; border: 1px solid #E6E1D8; border-end-start-radius: 5px; }
+.fc-msg--pending .fc-bubble { background: #F3F0EA; color: #0F1B2D; border: 1px dashed #B8B0A0; }
+.fc-who, .fc-meta { font-size: 12px; color: #5F6B7E; padding: 0 4px; }
+.fc-who { font-weight: 600; }
+.fc-layer .fc-sys { align-self: center; text-align: center; max-width: 92%; font-size: 13.5px; line-height: 1.7; color: #4A5568; background: #F3F0EA; border-radius: 12px; padding: 8px 12px; }
+.fc-after { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.fc-after:not(:has(> :not([hidden]))) { display: none; }
+.fc-email { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.fc-emailform { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+.fc-emailform .fc-input { flex: 1 1 180px; }
+.fc-closed { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+.fc-link { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 6px; border: 0; background: transparent; color: #0F1B2D; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.fc-contact { display: flex; flex-direction: column; gap: 8px; flex: none; padding: 16px; background: #FFFFFF; border: 1px solid #E6E1D8; border-radius: 16px; }
+.fc-layer .fc-h { font-size: 16px; font-weight: 700; font-family: inherit; line-height: 1.6; }
+.fc-label { font-size: 13.5px; color: #4A5568; margin-top: 2px; }
+.fc-input { width: 100%; min-height: 46px; padding: 10px 14px; font-size: 16px; color: #0F1B2D; background: #FFFFFF; border: 1px solid #C9C2B4; border-radius: 12px; -webkit-appearance: none; appearance: none; }
+.fc-input[dir="ltr"] { text-align: left; }
+.fc-input:focus { border-color: #0F1B2D; }
+.fc-input[aria-invalid="true"] { border-color: #B91C1C; }
+.fc-layer .fc-fielderr { color: #B91C1C; font-size: 13.5px; }
+.fc-fielderr:empty { display: none; }
+.fc-btn { min-height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid #0F1B2D; background: #0F1B2D; color: #FAF8F4; font-size: 15px; font-weight: 600; }
+.fc-btn--gold { background: #F2B544; border-color: #F2B544; color: #0F1B2D; margin-top: 6px; }
+.fc-btn--line { background: #FFFFFF; color: #0F1B2D; }
+.fc-btn:disabled { opacity: .65; }
+.fc-contact .fc-link { align-self: center; margin-bottom: -10px; }
+
+.fc-topics { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-start; flex: none; }
+.fc-chip { min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 1px solid #D4CEC2; background: #FFFFFF; color: #0F1B2D; font-size: 14px; text-align: start; }
+.fc-chip:hover { border-color: #0F1B2D; }
+.fc-chip[aria-pressed="true"] { background: #FBEED1; border-color: #9A5B0B; }
+.fc-support { font-size: 13.5px; color: #0F1B2D; font-weight: 600; text-underline-offset: 4px; padding: 6px 2px; flex: none; }
+
+.fc-error { flex: none; padding: 10px 16px; background: #FBEAEA; color: #8F1515; font-size: 14px; border-top: 1px solid #F0C9C9; }
+.fc-error:empty { display: none; }
+.fc-error-row { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.fc-error .fc-link { color: #8F1515; min-height: 40px; }
+
+.fc-composer { flex: none; display: flex; align-items: flex-end; gap: 8px; padding: 10px 12px; background: #FFFFFF; border-top: 1px solid #E6E1D8; }
+.fc-text { flex: 1 1 auto; min-width: 0; min-height: 44px; max-height: 132px; resize: none; padding: 9px 14px; font-size: 16px; line-height: 1.55; color: #0F1B2D; background: #FAF8F4; border: 1px solid #D4CEC2; border-radius: 22px; -webkit-appearance: none; appearance: none; }
+.fc-text:focus { border-color: #0F1B2D; }
+.fc-layer .fc-text:focus-visible { outline: none; }
+.fc-send { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; border: 0; background: #F2B544; color: #0F1B2D; }
+.fc-send:disabled { background: #ECE8E0; color: #8A93A3; }
+.fc-hp { position: absolute !important; width: 1px; height: 1px; opacity: 0; pointer-events: none; left: -9999px; }
+
+/* phone: a full-height sheet that follows the visible viewport, so the composer stays above the iPhone keyboard */
+@media (max-width: 759px) {
+  .fc-layer { inset: 0 0 auto 0; top: var(--fc-top, 0); height: var(--fc-vh, 100dvh); }
+  .fc-scrim { display: block; position: absolute; inset: 0; background: #0F1B2D; pointer-events: auto; }
+  .fc-dialog, .fc-layer[dir="ltr"] .fc-dialog { inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; }
+  .fc-head { padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 14px; }
+  .fc-composer { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .has-keyboard .fc-composer { padding-bottom: 10px; }
+  .has-keyboard .fc-sub { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .fc-dialog { transition: none; transform: none; } }
+@media print { .fc-layer { display: none; } }

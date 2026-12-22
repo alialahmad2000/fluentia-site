@@ -111,6 +111,7 @@ export function footerHtml({ lang = "ar" } = {}) {
   const contact = `<ul class="il-foot-list">
         <li><a href="${telHref()}" data-cta="footer_call">${en ? "Call" : "اتصال"}: <bdi dir="ltr">${esc(CONTACT.phoneDisplay)}</bdi></a></li>
         <li><a${registerAttrs({ from: "footer" })} data-cta="footer_register">${en ? "Register your interest" : "سجّل اهتمامك"}</a></li>
+        <li><a href="#chat" data-chat-open>${en ? "Message us" : "راسلنا"}</a></li>
         <li><a href="mailto:${FOOTER.contact.email}" dir="ltr">${esc(FOOTER.contact.email)}</a></li>
         ${FOOTER.social.map((s) => `<li><a href="${s.href}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↖</a></li>`).join("")}
       </ul>`;

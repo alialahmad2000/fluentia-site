@@ -239,6 +239,15 @@ export default function PrivacyPolicy() {
       <H2>15. بيانات المنشأة</H2>
       <LegalIdentity />
 
+      <H2 id="messages">16. رسائل «راسلنا» في الموقع</H2>
+      <p>
+        إذا راسلتنا من الموقع نحفظ رسائلك والردود عليها، ورقم الجوال أو الإيميل الذي كتبته، واسمك إن أضفته، والصفحة التي
+        راسلتنا منها ومصدر زيارتك، ونستخدمها للرد عليك ومتابعة طلبك. يطّلع عليها فريق الأكاديمية فقط، وقد يصلك الرد على
+        إيميلك. ويحتفظ متصفحك برمز يعيد لك المحادثة على الجهاز نفسه، ولا تُرسل نصوص الرسائل ولا بيانات التواصل إلى أدوات
+        التحليلات أو الإعلانات. لطلب حذف المحادثة راسلنا على{' '}
+        <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>.
+      </p>
+
       {/* English section */}
       <EnglishVersion title="Privacy Policy — Fluentia Academy">
           <p>
@@ -312,6 +321,14 @@ export default function PrivacyPolicy() {
             contact and identifying data are deleted, the learning record is kept anonymised and financial
             records required by law are retained (section 8). You can cancel the request within the 30 days
             by contacting support.
+          </p>
+          <p>
+            <strong>Messages sent from this site («Message us»):</strong> we store your messages and our replies, the phone
+            number or email you give, your name if you add it, the page you wrote from and how you reached the site, so we
+            can answer you and follow up. Only the academy team sees them, and a reply may reach you by email. Your browser
+            keeps a random key that brings the conversation back on the same device. Message text and contact details are
+            never sent to analytics or advertising tools. To have a conversation deleted, email{' '}
+            <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>.
           </p>
           <p>Governing law: Kingdom of Saudi Arabia (PDPL, Royal Decree No. M/19).</p>
           <LegalIdentity en />

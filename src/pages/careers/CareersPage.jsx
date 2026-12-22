@@ -1223,7 +1223,7 @@ export default function CareersPage({ lang = "ar" }) {
   return (
     <LangCtx.Provider value={en ? "en" : "ar"}>
     <LightPage path={en ? "/en/careers" : "/careers"} lang={en ? "en" : "ar"} chunk="CareersPage">
-    <div className="cr-root" dir={en ? "ltr" : "rtl"} lang={en ? "en" : "ar"} style={{ "--rise": RISE_OF[stage] ?? 0 }}>
+    <div className="cr-root" data-chat-hide={inFlow ? "" : undefined} dir={en ? "ltr" : "rtl"} lang={en ? "en" : "ar"} style={{ "--rise": RISE_OF[stage] ?? 0 }}>
       <style>{css}</style>
       <Seo path={en ? "/en/careers" : "/careers"} />
       {en ? <Helmet htmlAttributes={{ lang: "en", dir: "ltr" }} /> : null}
