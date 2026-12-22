@@ -20,7 +20,8 @@ export const pdfHref = (slug) => `/work-english/pdf/fluentia-${slug}-terms.pdf`;
 const IN_APP = /musical_ly|BytedanceWebview|TikTok|trill_|Instagram|FBAN|FBAV|Snapchat|\bLine\/|Twitter|LinkedInApp/i;
 const inApp = () => typeof navigator !== "undefined" && IN_APP.test(navigator.userAgent);
 
-export default function PdfDownload({ slug, label = "طباعة القائمة أو حفظها PDF", variant = "secondary" }) {
+/** One file's download: the link's click, what really happened to it, and the line that says so. */
+export function usePdfDownload(slug) {
   const [state, setState] = useState({ step: "idle" });
   const [copied, setCopied] = useState("");
   const href = pdfHref(slug);
@@ -62,25 +63,38 @@ export default function PdfDownload({ slug, label = "طباعة القائمة �
     }
   };
 
+  const linkProps = { href, onClick, ...(embedded ? {} : { download: `fluentia-${slug}-terms.pdf` }) };
+  return { href, state, copied, copy, linkProps };
+}
+
+export function PdfStatus({ dl, idle = null }) {
+  const { state, href, copy, copied } = dl;
   return (
-    <div className="pdf-dl" data-state={state.step}>
-      <Button variant={variant} href={href} onClick={onClick} {...(embedded ? {} : { download: `fluentia-${slug}-terms.pdf` })}>
-        {state.step === "loading" ? "جاري التحميل…" : label}
+    <p className="pdf-dl-note" role="status">
+      {state.step === "idle" ? idle : null}
+      {state.step === "loading" ? "جاري تحميل الملف… " : null}
+      {state.step === "done" ? `تم تحميل الملف (${state.kb} كيلوبايت). إذا لم يظهر في التنزيلات: ` : null}
+      {state.step === "error" ? "تعذّر تحميل الملف. يمكن المحاولة مرة أخرى، أو: " : null}
+      {state.step === "embedded" ? "متصفح هذا التطبيق قد لا يحفظ الملفات. الأفضل فتح الصفحة في Safari أو Chrome من قائمة التطبيق، أو: " : null}
+      {state.step !== "idle" || idle ? <a href={href} target="_blank" rel="noopener"><span>فتح ملف <bdi dir="ltr">PDF</bdi></span></a> : null}
+      {state.step === "embedded" ? (
+        <>
+          <button type="button" onClick={copy}>نسخ رابط الملف</button>
+          {copied ? <bdi className="pdf-dl-copied">{copied}</bdi> : null}
+        </>
+      ) : null}
+    </p>
+  );
+}
+
+export default function PdfDownload({ slug, label = "طباعة القائمة أو حفظها PDF", variant = "secondary" }) {
+  const dl = usePdfDownload(slug);
+  return (
+    <div className="pdf-dl" data-state={dl.state.step}>
+      <Button variant={variant} {...dl.linkProps}>
+        {dl.state.step === "loading" ? "جاري التحميل…" : label}
       </Button>
-      <p className="pdf-dl-note" role="status">
-        {state.step === "idle" ? "ملف جاهز بتصميم طلاقة. " : null}
-        {state.step === "loading" ? "جاري تحميل الملف… " : null}
-        {state.step === "done" ? `تم تحميل الملف (${state.kb} كيلوبايت). إذا لم يظهر في التنزيلات: ` : null}
-        {state.step === "error" ? "تعذّر تحميل الملف. يمكن المحاولة مرة أخرى، أو: " : null}
-        {state.step === "embedded" ? "متصفح هذا التطبيق قد لا يحفظ الملفات. الأفضل فتح الصفحة في Safari أو Chrome من قائمة التطبيق، أو: " : null}
-        <a href={href} target="_blank" rel="noopener"><span>فتح ملف <bdi dir="ltr">PDF</bdi></span></a>
-        {state.step === "embedded" ? (
-          <>
-            <button type="button" onClick={copy}>نسخ رابط الملف</button>
-            {copied ? <bdi className="pdf-dl-copied">{copied}</bdi> : null}
-          </>
-        ) : null}
-      </p>
+      <PdfStatus dl={dl} idle="ملف جاهز بتصميم طلاقة. " />
     </div>
   );
 }

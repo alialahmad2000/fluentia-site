@@ -8,8 +8,6 @@
 
 /* ---- hero ---- */
 .we .we-hero { padding-block: clamp(8px, 2vw, 24px) clamp(28px, 4vw, 48px); }
-.we .we-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
-@media (min-width: 980px) { .we .we-hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(40px, 5vw, 80px); } }
 .we .we-h1 { font-size: var(--il-fs-h1-land); line-height: 1.34; max-width: 16em; margin-top: 12px; }
 .we .we-answer { margin-top: 22px; padding: 18px 20px; background: var(--il-surface); border: 1px solid var(--il-line); border-radius: var(--il-r); font-size: 17px; line-height: 1.95; color: var(--il-ink); }
 .we .we-intro p { margin-top: 16px; font-size: 17px; line-height: 1.95; color: var(--il-ink-2); max-width: 40em; }
@@ -84,13 +82,6 @@
 .we .we-related a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-pill); font-size: 15px; text-decoration: none; }
 @media (hover: hover) { .we .we-related a:hover { border-color: var(--il-ink); } }
 
-/* hub */
-.we .we-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 12px; }
-.we .we-card { display: flex; flex-direction: column; height: 100%; padding: 22px 22px 20px; background: var(--il-surface); border: 1px solid var(--il-line); border-radius: var(--il-r-l); text-decoration: none; transition: border-color .25s; }
-.we .we-card b { font-family: var(--il-display); font-weight: var(--il-display-w); font-size: 21px; line-height: 1.4; }
-.we .we-card span { margin-top: 8px; color: var(--il-ink-2); font-size: 15px; line-height: 1.8; flex: 1; }
-.we .we-card em { margin-top: 14px; font-style: normal; font-size: 14.5px; font-weight: 700; color: var(--il-gold-ink); }
-@media (hover: hover) { .we .we-card:hover { border-color: var(--il-ink); } }
 .we .we-list { display: grid; gap: 10px; }
 @media (min-width: 900px) { .we .we-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .we .we-list a { display: block; height: 100%; padding: 16px 20px; background: var(--il-surface); border: 1px solid var(--il-line); border-radius: var(--il-r); font-weight: 700; line-height: 1.7; text-decoration: none; }
@@ -122,21 +113,3 @@
 .we .il-backrow { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 20px 0; }
 .we .il-backrow a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--il-line-2); border-radius: var(--il-pill); color: var(--il-ink-2); font-size: 14px; text-decoration: none; background: var(--il-surface); }
 @media (hover: hover) { .we .il-backrow a:hover { border-color: var(--il-navy); color: var(--il-navy); } }
-
-/* P10: the 11 domain cards left a hole at the end of the last row (4 columns at 1440 = 4+4+3). Fixed column counts per
-   width, and the last card widens to close the row. Below 600px it stays one column. */
-@media (min-width: 600px) and (max-width: 859px) {
-  .we .we-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .we .we-grid > li:last-child:nth-child(2n+1) { grid-column: span 2; }
-}
-@media (min-width: 860px) and (max-width: 1199px) {
-  .we .we-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .we .we-grid > li:last-child:nth-child(3n+2) { grid-column: span 2; }
-  .we .we-grid > li:last-child:nth-child(3n+1) { grid-column: span 3; }
-}
-@media (min-width: 1200px) {
-  .we .we-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .we .we-grid > li:last-child:nth-child(4n+3) { grid-column: span 2; }
-  .we .we-grid > li:last-child:nth-child(4n+2) { grid-column: span 3; }
-  .we .we-grid > li:last-child:nth-child(4n+1) { grid-column: span 4; }
-}
