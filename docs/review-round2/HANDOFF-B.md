@@ -40,7 +40,7 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 | P1 | **N6** stories library (first, because N8 and N3 read from it) | DONE (2026-12-22) |
 | P2 | **N2** `/executive` form, then **N1** `/business` | DONE (2026-12-22) |
 | P3 | **N8** `/adults` full redesign | DONE (2026-12-22) |
-| P4 | **N3** `/private` polish | TODO |
+| P4 | **N3** `/private` polish | DONE |
 | P5 | **N16 backend + admin** (LMS: DB, edge function, both admins) | TODO |
 | P6 | **N16 site**: general application on `/careers` and `/en/careers` | TODO |
 | P7 | **QA on production + `B-REPORT.md`** | TODO |
@@ -127,3 +127,12 @@ Long fields (needed, weak_points, progress, body…): `import BODIES from "../..
 **For later phases:** the page is long on phones (about 18,000px; the shared package cards and related list are most of what is left to tighten). P7 can weigh that together with `/business`.
 **Blockers / needs Ali:** none.
 
+### P4 (N3) · DONE · 2026-12-22 · commit 7f4f849 (on main, live)
+**Live:** https://fluentia.academy/private
+**Order below the hero (hero untouched):** in-page links → «لمن هذا البرنامج» (each private package's people + suits / does not suit) → «فريق كامل حولك» (ruled list, no icon cards) → «شكل أسبوعك» (both packages on one calendar + 12/8/5) → «منهج نصممه لك» (3 steps + goals) → field sample → ملاك story → compare → «وش يصير بعد ما تشترك؟» (4 steps + direct checkout, `#private-form` stays on the buttons) → «باختصار» → FAQ → final CTA.
+**Files:** `src/pages/private/{PrivatePage.jsx,privateContent.js,private.css}`, `scripts/seo-lastmod.json`.
+**Decisions:** the «لمين هذي الباقة؟» row moved from the compare table to «لمن هذا البرنامج»; the 01–04 section numbers removed (the only parity "missing" items; the labels are now the in-page links); the only private quote on the site is ملاك, so no other quotes were added. No price or card added: package prices appear once, in the compare block.
+**Checked** (production): hero pixel-identical at 390 and 1440 (0 differing pixels); overflow 0; no link or button under 44px; phone height 15,420 → 15,304; every old link kept (+ `/stories/malak` and the in-page anchors); JSON-LD, title, description, canonical unchanged; checkout, meeting, story and policy URLs return 200. No form is rendered on this page, none was submitted.
+**Screenshots:** `~/worktrees/_r2-b-shots/p4-final/` (before: `p4-before/`).
+**For P7:** WebKit on this Mac cannot load `*.pages.dev` (Chromium with `pages-dev-route.mjs` can). The visible «آخر تحديث: 9 ديسمبر 2026» line inside the answer paragraph was left as it was. A Cloudflare build took about 5–8 minutes this session.
+**Blockers / needs Ali:** none.
