@@ -137,12 +137,14 @@ const splitDob = (iso) => {
 // «pay» = the short pay questions after the recordings (sales): still the last stage before «النتيجة»
 const STEP_OF = { landing: 0, chat: 1, voice: 2, pay: 2, pledge: 3, finishing: 3, outcome: 3 };
 const RISE_OF = { landing: 0, chat: 0.2, voice: 0.45, pay: 0.6, pledge: 0.7, finishing: 0.75, outcome: 1 };
-function Steps({ stage, keyVoice }) {
+function Steps({ stage, keyVoice, general }) {
   const en = useEn();
   const at = STEP_OF[stage] ?? 0;
+  // a general application gets no verdict, only a confirmation that it arrived
+  const labels = (en ? STEPS_EN : STEPS).map((l, i) => (general && i === 3 ? (en ? "Received" : "الاستلام") : l));
   return (
     <ol className="cr-steps" aria-label={en ? "Steps" : "الخطوات"}>
-      {(en ? STEPS_EN : STEPS).map((l, i) => (
+      {labels.map((l, i) => (
         <li key={l} className={i < at ? "done" : i === at ? "now" : ""} aria-current={i === at ? "step" : undefined}>
           <span>{l}{keyVoice && i === 2 ? <em className="cr-key">{en ? "Key step" : "الأهم"}</em> : null}</span>
         </li>
@@ -366,14 +368,14 @@ function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, previ
           <li><b>Your details</b><span>1 minute</span></li>
           <li><b>Written chat</b><span>5–7 minutes</span></li>
           <li><b>{role === "sales" ? <>Three voice recordings (in Arabic) <em className="cr-key">Key step</em></> : "Two voice recordings"}</b><span>{role === "sales" ? "3 minutes" : "2 minutes"}</span></li>
-          <li><b>Result</b><span>right after you submit</span></li>
+          <li><b>{isGen ? "Confirmation your application arrived" : "Result"}</b><span>right after you submit</span></li>
         </ol>
         ) : (
         <ol>
           <li><b>بياناتك</b><span>دقيقة</span></li>
           <li><b>محادثة كتابية</b><span>5 إلى 7 دقائق</span></li>
           <li><b>{role === "sales" ? <>ثلاث تسجيلات صوتية <em className="cr-key">الأهم</em></> : "تسجيلان صوتيان"}</b><span>{role === "sales" ? "3 دقائق" : "دقيقتان"}</span></li>
-          <li><b>النتيجة</b><span>فورًا بعد الإرسال</span></li>
+          <li><b>{isGen ? "تأكيد استلام طلبك" : "النتيجة"}</b><span>فورًا بعد الإرسال</span></li>
         </ol>
         )}
       </div>
@@ -1295,7 +1297,7 @@ export default function CareersPage({ lang = "ar" }) {
           {inFlow ? <button type="button" className="cr-pv-btn" onClick={() => reset(null)}>من البداية</button> : null}
         </div>
       ) : null}
-      {inFlow ? <Steps stage={stage} keyVoice={role === "sales"} /> : null}
+      {inFlow ? <Steps stage={stage} keyVoice={role === "sales"} general={role === "general"} /> : null}
 
       {!inFlow && en && (
         <div className="cr-land">
