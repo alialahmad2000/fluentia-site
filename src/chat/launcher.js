@@ -4,7 +4,10 @@
 import { ENDPOINT, STORE_KEY, load, save } from "./config";
 
 const HIDDEN_ROUTES = /^\/(checkout|start|start-v1|join\/meeting|level-test-v1|(en\/)?careers\/(pledge|invite))(\/|$)/;
-const AVOID = "input,select,textarea,button,summary,[type=submit],[data-register],.il-btn,[class*=btn],[class*=cta] a,footer a,a[data-cta]";
+// never covered, however big:
+const HARD = "input,select,textarea,button,label,summary,[type=submit],[data-register],.il-btn,[class*=btn],[class*=cta] a,footer a,a[data-cta]";
+// not covered when the button would hide a quarter of it or its middle (a large link card may pass under a corner):
+const SOFT = "a[href],[role=button]";
 const CSS = `.fc-launch{position:fixed;z-index:9990;bottom:calc(16px + env(safe-area-inset-bottom,0px) + var(--fc-lift,0px));display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px;border:1.5px solid #FAF8F4;border-radius:999px;background:#0F1B2D;color:#FAF8F4;font:600 15px/1 "Readex Pro Variable","Readex Pro",Tajawal,system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .18s ease}
 .fc-launch:hover{background:#16253B}.fc-launch:focus-visible{outline:3px solid #F2B544;outline-offset:2px}
 .fc-launch[data-off]{visibility:hidden;opacity:0;pointer-events:none}
@@ -29,13 +32,14 @@ export function installChatLauncher(loadPanel) {
   const dot = btn.querySelector("i");
   document.body.appendChild(btn);
 
-  let open = false, unread = false, en = false;
+  let open = false, unread = false, en = false, flip = false; // flip: moved to the other side
   const paintLabel = () => {
     en = /^\/en(\/|$)/.test(location.pathname);
     const text = en ? "Message us" : "راسلنا";
     btn.dir = en ? "ltr" : "rtl";
-    btn.style.right = en ? "16px" : "auto";
-    btn.style.left = en ? "auto" : "16px";
+    const onRight = en !== flip;
+    btn.style.right = onRight ? "16px" : "auto";
+    btn.style.left = onRight ? "auto" : "16px";
     if (label.textContent !== text) label.textContent = text;
     btn.setAttribute("aria-label", unread ? (en ? "Message us, new reply" : "راسلنا، وصلك رد") : text);
   };
@@ -75,20 +79,15 @@ export function installChatLauncher(loadPanel) {
     const a = document.activeElement;
     return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && matchMedia("(pointer: coarse)").matches;
   }
-  /** → px to move up so nothing is covered, or -1 to hide. */
-  function liftNeeded() {
-    const w = btn.offsetWidth, h = btn.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
-    const x0 = en ? vw - 16 - w : 16;
-    const gap = parseFloat(getComputedStyle(btn).bottom) - (parseFloat(btn.style.getPropertyValue("--fc-lift")) || 0);
-    const under = (x, y) => document.elementsFromPoint(x, y).filter((el) => el !== btn && !btn.contains(el));
+  /** px to move up so the button sits above bars stuck to the bottom (cookie banner, sticky CTA, toasts). */
+  function barLift(x0, w, h, vw, vh, gap) {
     let lift = 0;
-    // 1) sit above bars that are stuck to the bottom (cookie banner, sticky CTA, toasts)
     for (let pass = 0; pass < 3; pass++) {
       const bottom = vh - gap - lift;
       let next = lift;
       for (const y of [bottom - 2, bottom - h / 2, bottom - h + 2, vh - 4]) {
         for (const x of [x0 + 4, x0 + w / 2, x0 + w - 4, vw / 2]) {
-          const top = under(x, Math.min(vh - 1, Math.max(0, y)))[0];
+          const top = document.elementsFromPoint(x, Math.min(vh - 1, Math.max(0, y))).find((el) => el !== btn && !btn.contains(el));
           const box = top && fixedBox(top);
           if (!box) continue;
           const r = box.getBoundingClientRect();
@@ -99,36 +98,106 @@ export function installChatLauncher(loadPanel) {
       if (next === lift) break;
       lift = next;
     }
-    if (lift > vh * 0.45) return -1;
-    // 2) never sit on a button, a field or a last-line link
-    const top = vh - gap - lift - h;
-    // dense enough that a small round button (44px) cannot sit between two probes
-    for (const x of [x0 - 2, x0 + w * 0.25, x0 + w * 0.5, x0 + w * 0.75, x0 + w + 2]) {
-      for (const y of [top - 2, top + h / 2, top + h + 2]) {
-        for (const el of under(x, Math.min(vh - 1, y))) {
-          if (el.closest(AVOID) && visible(el)) return -1;
-        }
-      }
-    }
     return lift;
   }
+  const hits = (r, box) => r.left < box.r && r.right > box.l && r.top < box.b && r.bottom > box.t;
+  /** Is the thing at this rectangle really what the person sees there (not under a closed drawer or an overlay)? */
+  function onTop(el, r, box) {
+    const x = (Math.max(r.left, box.l) + Math.min(r.right, box.r)) / 2, y = (Math.max(r.top, box.t) + Math.min(r.bottom, box.b)) / 2;
+    const top = document.elementsFromPoint(Math.min(document.documentElement.clientWidth - 1, Math.max(0, x)), Math.min(window.innerHeight - 1, Math.max(0, y)))
+      .find((n) => n !== btn && !btn.contains(n));
+    return !!top && (el === top || el.contains(top) || top.contains(el));
+  }
+  function covers(controls, box) {
+    for (const c of controls) {
+      const r = c.r;
+      if (!hits(r, box)) continue;
+      if (!c.hard) {
+        const shared = (Math.min(r.right, box.r) - Math.max(r.left, box.l)) * (Math.min(r.bottom, box.b) - Math.max(r.top, box.t));
+        const mx = r.left + r.width / 2, my = r.top + r.height / 2;
+        if (shared < r.width * r.height * 0.25 && !(mx > box.l && mx < box.r && my > box.t && my < box.b)) continue;
+      }
+      if (onTop(c.el, r, box)) return true;
+    }
+    return false;
+  }
+  /** Rectangles of the text lines on screen: a button lifted into the reading area should rest on blank space. */
+  function textRects(vh) {
+    const out = [], range = document.createRange();
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      const p = n.parentElement;
+      if (!p || btn.contains(p) || !n.data.trim()) continue;
+      const pr = p.getBoundingClientRect();
+      if (pr.bottom < vh * 0.4 || pr.top > vh || !pr.width || !visible(p)) continue;
+      range.selectNodeContents(n);
+      out.push(...range.getClientRects());
+    }
+    return out;
+  }
+  /** → {lift, flip}: where nothing to press or type in is covered, or null to hide. */
+  function freeSpot() {
+    const w = btn.offsetWidth, h = btn.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    const gap = parseFloat(getComputedStyle(btn).bottom) - (parseFloat(btn.style.getPropertyValue("--fc-lift")) || 0);
+    const controls = [];
+    for (const el of document.querySelectorAll(`${HARD},${SOFT}`)) {
+      if (el === btn) continue;
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height || r.bottom < vh * 0.3 || r.top > vh || !visible(el)) continue;
+      controls.push({ el, r, hard: el.matches(HARD) });
+    }
+    // home side first; on a phone the other side is allowed too
+    const sides = (vw < 760 ? [false, true] : [false]).map((f) => {
+      const x0 = en !== f ? vw - 16 - w : 16;
+      return { flip: f, x0, base: barLift(x0, w, h, vw, vh, gap) };
+    });
+    const boxAt = (s, lift) => ({ l: s.x0 - 2, r: s.x0 + w + 2, t: vh - gap - lift - h - 2, b: vh - gap - lift + 2 });
+    const max = vh * 0.45;
+    const free = (s, lift) => lift <= max && !covers(controls, boxAt(s, lift));
+    for (const s of sides) if (free(s, s.base)) return { lift: s.base, flip: s.flip };
+    // stay where it is when that is still free, so it does not wander from one stop to the next
+    const now = parseFloat(btn.style.getPropertyValue("--fc-lift")) || 0;
+    const here = sides.find((s) => s.flip === flip);
+    if (here && !btn.hasAttribute("data-off") && now >= here.base && free(here, now)) return { lift: now, flip };
+    let lines = null, fallback = null;
+    for (let up = 12; up <= max; up += 12) {
+      for (const s of sides) {
+        const lift = s.base + up;
+        if (!free(s, lift)) continue;
+        lines = lines || textRects(vh);
+        const box = boxAt(s, lift);
+        if (!lines.some((r) => hits(r, box))) return { lift, flip: s.flip };
+        fallback = fallback || { lift, flip: s.flip };
+      }
+    }
+    return fallback;
+  }
   function place() {
-    paintLabel();
-    let lift = -1;
-    if (!blocked()) lift = liftNeeded();
-    if (lift < 0) btn.setAttribute("data-off", "");
+    paintLabel(); // language and width first
+    const spot = blocked() ? null : freeSpot();
+    if (!spot) btn.setAttribute("data-off", "");
     else {
-      btn.style.setProperty("--fc-lift", `${Math.round(lift)}px`);
+      flip = spot.flip;
+      btn.style.setProperty("--fc-lift", `${Math.round(spot.lift)}px`);
       btn.removeAttribute("data-off");
     }
+    paintLabel();
   }
   let timer = 0, tail = 0;
   const later = () => {
-    if (!timer) timer = setTimeout(() => { timer = 0; place(); }, 120);
+    if (!timer) timer = setTimeout(() => { timer = 0; if (Date.now() - scrolled > 150) place(); }, 120);
     clearTimeout(tail); // once more after entrance animations settle
     tail = setTimeout(place, 700);
   };
-  addEventListener("scroll", later, { passive: true, capture: true });
+  let scrolled = 0, rest = 0;
+  const onScroll = () => {
+    scrolled = Date.now();
+    clearTimeout(rest);
+    rest = setTimeout(place, 180);
+    clearTimeout(tail);
+    tail = setTimeout(place, 700);
+  };
+  addEventListener("scroll", onScroll, { passive: true, capture: true });
   addEventListener("resize", later);
   addEventListener("focusin", later);
   addEventListener("focusout", later);
