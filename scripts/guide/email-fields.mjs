@@ -348,6 +348,8 @@ const TEMPLATE = {
   "apology-late#3": { date: "data_date" },
   "apology-late#4": { "Company name": "g.company" },
   "decline-job-offer#4": { month: ["month_free", "month_again"] },
+  "email-to-manager#1": { date: "respond_by" },
+  "email-to-manager#4": { date: "sent_date" },
   "follow-up#1": { date: "sent_date" },
   "follow-up#2": { date: ["postpone_date", "due1", "due2", "plan_date", "next_meeting"], action: ["action1", "action2"] },
   "follow-up#3": { "Job title": "position", date: ["date", "decision_date"] },

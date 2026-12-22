@@ -18,11 +18,12 @@ export const EMAIL_GROUPS = [
   { key: "resignation", ar: "استقالة" },
 ];
 
-/** The 16 planned template slugs (spec §B). A `related:` entry that is planned but not written yet is skipped, not an error. */
+/** The 17 planned template slugs (spec §B). A `related:` entry that is planned but not written yet is skipped, not an error. */
 export const EMAIL_PLAN = [
   "leave-request", "sick-leave", "apology-late", "apology-absence", "apology-late-reply", "decline-job-offer",
   "thank-you-manager", "thank-you-employee", "reply-thank-you", "resignation", "job-application",
   "reply-interview-invitation", "accept-job-offer", "follow-up", "meeting-request", "formal-company-email",
+  "email-to-manager",
 ];
 
 export const EMAIL_HUB_PATH = "/emails";

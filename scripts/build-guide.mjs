@@ -25,7 +25,7 @@
  * Run: npm run build (last step). Standalone: node scripts/build-guide.mjs
  */
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { JOURNAL, JOURNAL_MANIFESTO, journalPath } from "../src/content/journal/index.js";
@@ -141,12 +141,16 @@ function fail(msg) {
 
 // Public prices: {{price:<key>}} = gross SAR from src/content/prices.js (synced from the DB price table),
 // (Ali 2026-12-17: no per-class / per-meeting price tokens; prices are monthly only.)
+// {{email_count}} = the number of /emails/<slug> pages (content/emails/*.md without the index)
+const EMAIL_COUNT = readdirSync(join(dirname(fileURLToPath(import.meta.url)), "..", "content", "emails")).filter((f) => f.endsWith(".md") && f !== "index.md" && f !== "README.md").length;
+
 function priceTokens(name, raw) {
   const num = (key) => {
     if (!(key in PRICES)) fail(`${name}: unknown price token «${key}»`);
     return fmt(PRICES[key]);
   };
   return raw
+    .replace(/\{\{email_count\}\}/g, String(EMAIL_COUNT))
     .replace(/\{\{price:(\w+)\}\}/g, (_, k) => num(k));
 }
 
