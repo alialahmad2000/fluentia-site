@@ -5,7 +5,7 @@ import { ENDPOINT, STORE_KEY, load, save } from "./config";
 
 const HIDDEN_ROUTES = /^\/(checkout|start|start-v1|join\/meeting|level-test-v1|(en\/)?careers\/(pledge|invite))(\/|$)/;
 // never covered, however big:
-const HARD = "input,select,textarea,button,label,summary,[type=submit],[data-register],.il-btn,[class*=btn],[class*=cta] a,footer a,a[data-cta]";
+const HARD = "input,select,textarea,button,label,summary,[type=submit],[data-register],[data-chat-avoid],.il-btn,[class*=btn],[class*=cta] a,footer a,a[data-cta]";
 // not covered when the button would hide a quarter of it or its middle (a large link card may pass under a corner):
 const SOFT = "a[href],[role=button]";
 const CSS = `.fc-launch{position:fixed;z-index:9990;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(var(--fc-x,0px),calc(-1 * var(--fc-lift,0px)));display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px;border:1.5px solid #FAF8F4;border-radius:999px;background:#0F1B2D;color:#FAF8F4;font:600 15px/1 "Readex Pro Variable","Readex Pro",Tajawal,system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .18s ease}

@@ -33,7 +33,7 @@ const LOGO_FIT = {
   kau: { h: 50, r: 0.817 },
 };
 
-function TrustLogos({ dir = "mono-lg", color = true, describedBy }) {
+export function TrustLogos({ dir = "mono-lg", color = true, describedBy }) {
   return (
     <ul className="dh-logos" aria-label={`${TRUSTED_LOGOS.lead} ${TRUSTED_LOGOS.emphasis}`} aria-describedby={describedBy}>
       {TRUSTED_LOGOS.items.map((it) => {
@@ -124,7 +124,7 @@ function Cards() {
  *   copy        R1 (2026-12-14): the round-2 hero copy {eyebrow,h1,key,line,sub,cta,link,trust,caption};
  *               when set, the hero renders that copy instead of the live lines (default null = live hero)
  */
-function Line2({ text, accentWord }) {
+export function Line2({ text, accentWord }) {
   const i = accentWord ? text.indexOf(accentWord) : -1;
   if (i < 0) return text;
   return (

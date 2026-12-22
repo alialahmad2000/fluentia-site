@@ -29,3 +29,9 @@ and events keep carrying `hero_variant` so reports stay comparable. After a few 
    Rate = event count / `page_view` (or Sessions) per row; compare A vs B only when each has several hundred sessions.
 4. TikTok: Events Manager -> the pixel -> events carry the `hero_variant` property (visible in event details / test events). For ad reporting use the GA4 view.
 - Quick check without GA4: open `/?h=a` or `/?h=b` in the browser, DevTools -> Application -> Local Storage `flu_hero_variant`; or Network `collect?...ep.hero_variant=b`.
+
+## Layout changes during the test
+- **2026-12-22, hero stage** (release date = the day `feat/hero-stage` reaches `main`; write it here if later): the first screen of `/` got a new layout for BOTH variants
+  (copy column + interactive speaking stage, `docs/hero-stage/`). Headlines, copy, links, `data-cta` values and the 50/50 split are unchanged.
+  Compare A and B only within the same layout period; do not add numbers from before and after. One new event: `hero_scene_select {scene}`.
+

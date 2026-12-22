@@ -1,4 +1,7 @@
 import NextLanding from "../next/NextLanding";
+import HeroStage from "./HeroStage";
+import STAGE_CSS from "./hero-stage.css?inline";
+import { HOME_HERO } from "../../content/heroView";
 import { TRUSTED_LOGOS } from "../landing-v2/content";
 import TOKENS_CSS from "./tokens.css?inline";
 import SECTIONS_CSS from "./sections.css?inline";
@@ -24,7 +27,7 @@ import { WHO_FOR } from "../landing-v2/content";
  * the sitemap, robots.txt, llms.txt or any link. Tracking stays wired but never fires: the guard at the
  * top of index.html turns gtag / ttq / oaiq into "[preview] would fire" logs.
  */
-const LIGHT_CSS = TOKENS_CSS + SECTIONS_CSS;
+const LIGHT_CSS = TOKENS_CSS + SECTIONS_CSS + (HOME_HERO === "stage" ? STAGE_CSS : "");
 
 /* Hero headline A/B test (docs/homepage-swap/AB-TEST.md, switch: src/content/heroTest.js). Both headlines are rendered;
  * html[data-hero] (set before first paint by the inline script in index.html) picks the visible one by CSS. A = main
@@ -88,12 +91,12 @@ export default function PreviewLight() {
   const heroProps = { logoDir: "ink", logoColor: false, copy: HERO_COPY };
   return (
     <>
-      {/* The hero phone is the LCP element and sits ~125 KB into the HTML (after the inline CSS), so
-          the parser only reaches it late. Preloading it from the very top of #root starts the fetch
-          with the first bytes. Same avif candidates + sizes as the <picture> in DawnHero. */}
-      <link rel="preload" as="image" type="image/avif" imageSrcSet="/home/dawn/plan-400.avif 400w, /home/dawn/plan-600.avif 600w" imageSizes="(min-width: 1024px) 272px, 196px" fetchPriority="high" />
+      {/* The "phone" hero only (src/content/heroView.js): its screenshot is the LCP element and sits ~125 KB into the
+          HTML (after the inline CSS), so the parser reaches it late; the preload starts the fetch with the first bytes.
+          Same avif candidates + sizes as the <picture> in DawnHero. */}
+      {HOME_HERO === "phone" ? <link rel="preload" as="image" type="image/avif" imageSrcSet="/home/dawn/plan-400.avif 400w, /home/dawn/plan-600.avif 600w" imageSizes="(min-width: 1024px) 272px, 196px" fetchPriority="high" /> : null}
       {/* seoPath "/" -> PAGE_SEO["/"] (indexable, canonical https://fluentia.academy/) is emitted by NextLanding's <Seo>. */}
-      <NextLanding seoPath="/" dawn themeClass="theme-light" themeCss={LIGHT_CSS} heroProps={heroProps} marqueeLogos={MARQUEE_LOGOS} pricingSlot={<PreviewPackages />} getItems={GET_ITEMS} faqItems={FAQ_ITEMS} fitData={FIT_DATA} finalSub={FINAL_SUB}
+      <NextLanding seoPath="/" dawn themeClass="theme-light" themeCss={LIGHT_CSS} heroProps={heroProps} heroSlot={HOME_HERO === "stage" ? <HeroStage {...heroProps} /> : null} marqueeLogos={MARQUEE_LOGOS} pricingSlot={<PreviewPackages />} getItems={GET_ITEMS} faqItems={FAQ_ITEMS} fitData={FIT_DATA} finalSub={FINAL_SUB}
         bodySlot={({ tier }) => previewBody({ tier, logos: MARQUEE_LOGOS, getItems: GET_ITEMS })} />
     </>
   );

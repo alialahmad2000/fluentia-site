@@ -198,7 +198,7 @@ const CAMPAIGN_CTA = { label: CTA_LABEL, pricingFoot: CAMPAIGN_PRICING_FOOT };
  * `faqItems` — /preview-light only: replacement FAQ list (undefined = the live HOME_FAQ).
  */
 const NO_HERO_PROPS = {};
-export default function NextLanding({ seoPath = "/next", campaign = false, dawn: dawnProp = false, themeClass = "", themeCss = "", heroProps = NO_HERO_PROPS, marqueeLogos = null, pricingSlot = null, getItems = undefined, bodySlot = null, faqItems = undefined, fitData = undefined, finalSub = null }) {
+export default function NextLanding({ seoPath = "/next", campaign = false, dawn: dawnProp = false, themeClass = "", themeCss = "", heroProps = NO_HERO_PROPS, heroSlot = null, marqueeLogos = null, pricingSlot = null, getItems = undefined, bodySlot = null, faqItems = undefined, fitData = undefined, finalSub = null }) {
   const dawn = dawnProp && !campaign;
   // Pay-first: the packages right after the hero, «اشترك الحين» everywhere. Only the dawn homepage.
   const payFirst = dawn;
@@ -444,7 +444,7 @@ export default function NextLanding({ seoPath = "/next", campaign = false, dawn:
         <MemoHeader solidAt={dawn ? 40 : 80} />
 
         <main className="fx-main">
-          {dawn ? <DawnHero {...heroProps} /> : <Hero gl={introDone ? cfg : null} campaign={campaign} />}
+          {heroSlot || (dawn ? <DawnHero {...heroProps} /> : <Hero gl={introDone ? cfg : null} campaign={campaign} />)}
           {campaign ? (
             <section className="fx-block join-page fx-joinform" aria-label={CTA_LABEL}>
               <div className="v1-card j-card" id="join-form" ref={formRef}>
