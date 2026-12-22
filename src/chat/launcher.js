@@ -5,7 +5,7 @@ import { ENDPOINT, STORE_KEY, load, save } from "./config";
 
 const HIDDEN_ROUTES = /^\/(checkout|start|start-v1|join\/meeting|level-test-v1|(en\/)?careers\/(pledge|invite))(\/|$)/;
 // never covered, however big:
-const HARD = "input,select,textarea,button,label,summary,[type=submit],[data-register],[data-chat-avoid],.il-btn,[class*=btn],[class*=cta] a,footer a,a[data-cta]";
+const HARD = "input,select,textarea,button,label,summary,[type=submit],[data-register],[data-chat-avoid],.il-btn,[class*=btn],[class*=cta] a,footer a,.fx-footer a,a[data-cta]";
 // not covered when the button would hide a quarter of it or its middle (a large link card may pass under a corner):
 const SOFT = "a[href],[role=button]";
 const WIDE = "(min-width: 760px)"; // the panel's own breakpoint: below it, 16px from the edges; from it, 24px
@@ -13,6 +13,7 @@ const CSS = `.fc-launch{position:fixed;z-index:9990;bottom:calc(16px + env(safe-
 .fc-launch:hover{background:#F1F3F6}.fc-launch.fc-launch:focus-visible{border-radius:999px;outline:3px solid #F2B544;outline-offset:2px;box-shadow:0 0 0 2px #0F1B2D}
 @media ${WIDE}{.fc-launch{bottom:calc(24px + env(safe-area-inset-bottom,0px));gap:10px;height:52px;padding:0 22px;font-size:16px}}
 @media ${WIDE} and (max-height:739px){.fc-launch{bottom:calc(16px + env(safe-area-inset-bottom,0px));height:48px}}
+.fc-launch.fc-launch[data-compact]{bottom:calc(16px + env(safe-area-inset-bottom,0px));gap:8px;height:48px;padding:0 18px;font-size:15px}
 .fc-launch[data-off]{visibility:hidden;opacity:0;pointer-events:none}
 .fc-launch svg{width:20px;height:20px;flex:none}
 .fc-dot{position:absolute;top:-2px;inset-inline-end:2px;width:12px;height:12px;border-radius:50%;background:#F2B544;border:2px solid #0F1B2D}.fc-dot[hidden]{display:none}
@@ -36,7 +37,7 @@ export function installChatLauncher(loadPanel) {
   document.body.appendChild(btn);
 
   let open = false, unread = false, en = false, flip = false; // flip: moved to the other side
-  const edge = () => (matchMedia(WIDE).matches ? 24 : 16);
+  const edge = () => (matchMedia(WIDE).matches && !btn.hasAttribute("data-compact") ? 24 : 16);
   const paintLabel = () => {
     en = /^\/en(\/|$)/.test(location.pathname);
     const text = en ? "Message us" : "راسلنا";
@@ -177,8 +178,16 @@ export function installChatLauncher(loadPanel) {
     return fallback;
   }
   function place() {
+    btn.removeAttribute("data-compact");
     paintLabel(); // language and width first
-    const spot = blocked() ? null : freeSpot();
+    const off = blocked();
+    let spot = off ? null : freeSpot();
+    // no room for the wide button: try the small one in the corner before giving up (a contents column)
+    if (!off && !spot && matchMedia(WIDE).matches) {
+      btn.setAttribute("data-compact", "");
+      paintLabel();
+      spot = freeSpot();
+    }
     if (!spot) btn.setAttribute("data-off", "");
     else {
       flip = spot.flip;

@@ -512,8 +512,32 @@ export function open({ trigger, linkToken, setDot, onClose } = {}) {
     if (small.matches && !locked) { lockScroll(); locked = true; }
     if (!small.matches && locked) { unlockScroll(); locked = false; }
   };
+  // Wider than a phone the page behind the dim holds still too. A scroll lock would drop the scrollbar and shift the
+  // layout, so the wheel, a finger drag and the scroll keys are stopped unless something in the panel can take them.
+  const canScroll = (from, dy) => {
+    for (let n = from; n && n !== v.layer; n = n.parentElement) {
+      if (n.scrollHeight - n.clientHeight < 2 || !/auto|scroll/.test(getComputedStyle(n).overflowY)) continue;
+      if (dy < 0 ? n.scrollTop > 0 : n.scrollTop + n.clientHeight < n.scrollHeight - 1) return true;
+    }
+    return false;
+  };
+  let touchY = 0;
+  const hold = (e) => {
+    if (small.matches || e.ctrlKey || e.touches?.length > 1) return; // phones are locked already; pinch and zoom pass
+    const y = e.touches?.[0].clientY;
+    const dy = e.type === "wheel" ? e.deltaY : e.type === "touchmove" ? touchY - y : 0;
+    if (y !== undefined) touchY = y;
+    if (dy && !canScroll(e.target, dy)) e.preventDefault();
+  };
+  for (const type of ["wheel", "touchstart", "touchmove"]) v.layer.addEventListener(type, hold, { passive: false });
+  const SCROLL_KEYS = { ArrowUp: -1, PageUp: -1, Home: -1, ArrowDown: 1, PageDown: 1, End: 1, " ": 1 };
   const onKey = (e) => {
     if (e.key === "Escape" && !e.isComposing) { e.preventDefault(); e.stopPropagation(); close(); return; }
+    const dir = SCROLL_KEYS[e.key];
+    if (dir && !small.matches && !e.target.closest?.(e.key === " " ? "input,textarea,button,a" : "input,textarea")) {
+      if (!canScroll(e.target, e.key === " " && e.shiftKey ? -1 : dir)) e.preventDefault();
+      return;
+    }
     if (e.key !== "Tab" || e.ctrlKey || e.metaKey) return;
     // every step is ours: Safari's own Tab skips buttons and would walk out to the page under the dim
     const f = [...v.dialog.querySelectorAll('button,a[href],input:not(.fc-hp),textarea,.fc-scroll[tabindex="0"]')].filter((n) => !n.disabled && n.getClientRects().length);
