@@ -63,7 +63,7 @@ Can-do lines are in the spec, verbatim. Format «المتوسط · B1»; test re
 ## Phases
 | # | Phase | Status |
 |---|---|---|
-| P1 | **N7 data layer** (LMS): backup, `curriculum_levels`, SQL functions, shared modules, certificates, emails, edge functions | TODO |
+| P1 | **N7 data layer** (LMS): backup, `curriculum_levels`, SQL functions, shared modules, certificates, emails, edge functions | DONE (22 Dec 2026) |
 | P2 | **N7 LMS screens**: every role, old + new admin, join app | TODO |
 | P3 | **N7 site**: levels module, level test, share card, schema, guides, `llms.txt` | TODO |
 | P4 | **N10 foundation + `/try`**, every step and field | TODO |
@@ -107,3 +107,50 @@ Can-do lines are in the spec, verbatim. Format «المتوسط · B1»; test re
 - Then `docs/review-round2/D-REPORT.md` in English: table of N10 and N7 with status and live link, bullets that are partial or blocked with the reason, not verified, needs Ali; short Arabic summary at the end.
 
 ## Phase log
+
+### P1 · N7 data layer · DONE 22 Dec 2026 (LMS `c9361a30`)
+
+**Shipped**
+- Migration `20261221235000_one_level_system` (live, ledger body = file): 6 `curriculum_levels` rows (names, English names, can-do lines), 6 `join_config` `level_copy_N.name`, the active group (now «الأساسي · A2 — المجموعة أ»), one personal curriculum title, one unit description.
+- SQL functions now read the table: `_join_level_label` («المتوسط · B1»), `_join_render`, `verify_certificate`, `_register_row`, `lt_attach_lead`, `lt_book`, `lt_request`, `_sprint_level_ar`. New helpers `_level_name_ar(cefr, fallback)` and `_cert_level_is_legacy(name)`, no public execute.
+- Backup: LMS `docs/levels-rename-backup.json` (rows + 8 function definitions) and table `levels_rename_backup` (23 rows, RLS on, service role only). To undo: write the rows back from there.
+- Certificates (template, admin, student page, `/verify`), portal emails, `placement-engine`, `seed-curriculum`, `level-test-submit`.
+- Screens that printed an old map next to the DB name, fixed now: unit page (V1, V3, original), curriculum map, scenes filter, `ACADEMIC_LEVELS` in `src/lib/constants.js`, join app fallback. 17 new strings in `studentEn.json`.
+- Edge functions deployed: level-test-submit v25, portal-mail v9, seed-curriculum v29 (all `verify_jwt` false as before), placement-engine v6 (true as before).
+
+**What P2 to P7 use**
+- LMS and join app: `src/lib/levels.js`. Edge functions: `supabase/functions/_shared/levels.ts`. Each takes a number 0-5, a CEFR code or `L3`, then `'ar'` (default) or `'en'`:
+  - `levelLabel(3)` «المتوسط · B1» · `levelInline(3)` «المتوسط (B1)» · `levelResult(3)` «مستواك: المتوسط (B1)»
+  - `levelName(3)` name alone (only where the CEFR is printed beside it) · `levelCanDo(3)` · `levelOf(3)` full row · `LEVELS`
+  - LMS module only: `certLevelTitle(3)`, `certTitleFrom(name, cefr, { achievement, lang })`, `isLegacyCertLevel(storedNameAr)`
+- `node scripts/check-levels.mjs` runs in `lint:ci` (module against its twin); `--db` compares the live tables. Any change of a name goes in the table (new migration) and both modules together.
+- `ACADEMIC_LEVELS[n].name_ar / name_en / cefr` already come from the module, so its users only need the display form (name + CEFR).
+- **Certificates, old or new:** decided only by the level name STORED in the row. One of تأسيس, أساسيات, تطوير, طلاقة, تمكّن, احتراف, or empty = old wording for ever. Anything else = new wording. Never decide by date and never look up today's name.
+- **`level_ar` (P3):** should carry the plain new name, for example «المتوسط», without CEFR. The server now ignores the text it receives and writes `levelName(level_index)`, so `level_index` is what matters. History rows keep the old text; screens must derive the name from `level_index` / `cefr`, not from `level_ar`.
+
+**For P2: known leftovers (consistent with themselves today, so no clash)**
+- Own maps: `pages/admin/AdminLevelTests.jsx`, `staff/pages/sales/LevelTestsView.jsx`, `pages/staff/enrollment-b/ActionDialogs.jsx`, `pages/student/curriculum/StylePreview.jsx`, `pages/student/placement/PlacementResultsPage.jsx`, `pages/public/PlacementTest.jsx`, `pages/public/ParentDashboard.jsx`, `StaffMaterials.jsx`, `StaffStudentTracks.jsx`, `features/join/portal/portalApi.js` + `IncomingStudents.jsx`, `RegisterInbox.jsx`, `studentNavigation.js`, `features/introMeetings/api.js:112`, `tools/sales-wave/lib/signals.mjs`, `scripts/curriculum-generator/config.js`.
+- DB name printed without CEFR: LevelUnits, LevelCard, CurriculumBrowser, LevelJourneyMap, VocabularyFlashcards, BriefHero, admin LevelDetail / CurriculumProgress / UnitEditor, `pages/shared/InteractiveCurriculum*`. The list is not complete, search again.
+- `level_test_results.level_ar` readers show the stored old name on old rows.
+- «المتوسط» also means "average" (speaking practice, teaching tab). Staff screens translate it themselves; do not blind-replace. TRACK names in `constants.js` stay.
+- The old names are still keys in `studentEn.json`: remove them in P2 once no screen prints them (تأسيس and تطوير stay as tracks, طلاقة is the brand).
+
+**Decisions**
+- New certificate English title is "Certificate of Achievement, Intermediate Level (B1)"; the completion type says «شهادة إتمام المستوى المتوسط (B1)».
+- `students.curriculum_level_labels`, `level_test_results.level_ar` and `level_ordinal_ar` left alone.
+
+**Verified on production**
+- LMS app: live entry chunk holds the new text (Cloudflare build of `c9361a30` succeeded 00:30 UTC). `join.fluentia.academy`: new names in the bundle, none of the old test names.
+- Real browser, test accounts, writes blocked: student home «الأساسي · A2», level page «الأساسي» + Elementary + A2, unit page «المستوى 2 — الأساسي · A2 · الوحدة 1», admin curriculum map (6 names + CEFR), `/admin/certificates` and `/staff/certificates`. 0 page errors. Screenshots in `~/worktrees/_r2-d-shots/p1/` (not in git); scripts beside it: `p1.mjs`, `p1d.mjs`.
+- The issued certificate: row, HTML and verify answer have the same SHA-256 before and after; `/verify` still shows «المستوى الثالث · B1». Two sample new certificates rendered and looked at.
+- `check-levels --db`, lint, import check and the pre-push drift gate pass. Live `portal-mail` in render mode gives the subject «مستواك: المتوسط (B1)»; nothing was sent.
+
+**Not verified**
+- A real level-test submission end to end (it would create a lead). The function boots and its live source equals the repo.
+- Issuing a real new certificate. The student `/certificates` page and the English interface were not opened on production.
+- The unit page was seen only at level 2, in the Arabic interface.
+
+**Notes**
+- The GitHub check `migrations` (predeploy-check) is red on every commit of every session, with no log; it was red before P1. The deploy does not wait for it.
+- `npm run security` still exits 1 on old baseline findings; none names a P1 object.
+- To check a unit page, use a unit with `owner_student_id is null`; the others are personal and answer "not found".
