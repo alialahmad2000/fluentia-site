@@ -25,7 +25,7 @@ Started 2026-12-22. An orchestrator runs ONE fresh subagent per phase, in order.
 |---|---|---|
 | P1 | Spec Part A (interview page) + Part B (CV article) | DONE (00ad823, 2e869f7; live 2026-12-22) |
 | P2 | Spec Part C (meetings, work emails, new `/emails/email-to-manager`) | DONE (5c3f490, b865f35; live 2026-12-22) |
-| P3 | Spec Part D (`/business` disclaimer + FAQ, new `/en/business`, hreflang) | TODO |
+| P3 | Spec Part D (`/business` disclaimer + FAQ, new `/en/business`, hreflang) | DONE (1af02eb; live 2026-12-22) |
 | P4 | Spec Part E («إنجليزي العمل» related-links block) | TODO |
 | P5 | Spec Part F (register source label, level-test lead events) | TODO |
 | P6 | Spec Part G (full live check of every URL, IndexNow once, `docs/employee-seo/REPORT.md`) | TODO |
@@ -77,6 +77,27 @@ Commits on main: `5c3f490` (P1 leftover), `b865f35` (C). Checked on the branch p
 
 **Note for P4:** Editing `src/content/work-english/*.js` fails the build until the PDFs are rebuilt with `node scripts/work-pdf/build.mjs <slug>` and committed with stamps.json; a related-links block in the React pages does not trigger this, so avoid those data files.
 
+### P3 (2026-12-22) DONE
+Commit on main: `1af02eb` (D). Checked on fluentia.academy (titles, hreflang, lang/dir, new sentence, FAQ, sitemap, llms.txt, no wa.me; all JS chunks of the homepage carry only the new sentence).
+
+**New URL:** `/en/business`, title «Online Corporate English Training for Employees in Saudi Arabia | Fluentia Academy».
+
+**Done**
+- Disclaimer sentence «…ولا يعني ذلك وجود شراكة أو اعتماد منها.» (`components.js`, `PreviewLight.jsx`).
+- `/business`: one FAQ «كيف نقارن بين جهات تدريب الموظفين على الإنجليزي؟» (six points, page facts only; visible = schema).
+- `/en/business`: LTR page from `content/guide/en-business.md`; FAQPage (8), Service (English, no Offer, like `/business`); hreflang en/ar-SA, x-default `/business`; own CTA (`cta: business_en`): register sheet with `kind=business&from=en_business` + `tel:`.
+- Linked from `/en/about`; on English pages the header and footer «For business» now go to `/en/business`.
+- LTR fix on all English pages: link-card arrows point forward, Arabic card text keeps its punctuation (`il.css`).
+
+**Files:** `content/guide/{business,en-about,en-business}.md`, `scripts/build-guide.mjs`, `scripts/guide/light-template.mjs`, `scripts/seo-lastmod.json`, `src/inner-light/{components.js,shell.js,il.css}`, `src/pages/preview-light/PreviewLight.jsx`.
+
+**Not verified / limits**
+- Cloudflare preview content was not checked: `*.pages.dev` timed out from this Mac (deploy status was fine). Checked locally (generator + screenshots 390/1440, Chromium) before the push and by `curl` on production after it; no screenshots of production.
+- The register sheet opened from the English page is in Arabic (the page says so). Nothing was submitted. No eslint binary in this worktree. Not tested in Safari/iPhone.
+- The shared header button «Subscribe now» and «Message us» on English pages are unchanged. Related cards to `/business` and `/prices` are Arabic (those pages are Arabic).
+
 ## Questions for Ali
 - (P2) The spec's «<N> نموذج جاهز للنسخ» counts pages (17), while the library holds 69 templates. Show 69 instead?
 - (P1) The CV article now has two close pairs of FAQ (the old «…الراتب أو الصورة…» and «…سطراً بسطر؟» plus the spec's «هل أكتب صورتي؟» and «…حرفياً؟»). Merge each pair into one?
+- (P3) `/business` says «وتحضير التوفل قريباً», but the spec and FACTS say TOEFL is not offered. `/en/business` leaves TOEFL out; should the Arabic line go too?
+- (P3) Should `/en/business` mention the 53 SAR initial meeting? It is not on `/business`, so it was left out.
