@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { fireTikTokCompletePayment } from '../../lib/tiktokPixel';
 import { track } from '../../lib/track';
+import { hashedId } from '../../lib/cleanUrl';
 import { checkoutCall, sarFromHalalas, saudiPhone, toWestern } from '../../lib/siteCheckout';
 import CoHeader from './CoHeader';
 import '../apply/apply.css';
@@ -100,12 +101,10 @@ export default function WelcomePage() {
       try { localStorage.setItem(key, '1'); } catch { /* none */ }
       try {
         const v = Number(g.gross_halalas) / 100;
-        track('purchase', { transaction_id: ref, currency: 'SAR', value: v, package: g.package, package_name: g.label_ar, items: [{ item_id: g.package, item_name: g.label_ar, price: v, quantity: 1 }] });
+        const txn = await hashedId(ref); // the ref opens the buyer's receipt page: tools only ever get this one-way id
+        track('purchase', { transaction_id: txn, currency: 'SAR', value: v, package: g.package, package_name: g.label_ar, items: [{ item_id: g.package, item_name: g.label_ar, price: v, quantity: 1 }] });
+        fireTikTokCompletePayment({ contentId: `fluentia_${g.package}`, contentName: g.label_ar, value: v, phone: g.phone, eventId: `dc_pay_${txn}` });
       } catch { /* analytics only */ }
-      fireTikTokCompletePayment({
-        contentId: `fluentia_${g.package}`, contentName: g.label_ar, value: Number(g.gross_halalas) / 100, phone: g.phone,
-        eventId: `dc_pay_${ref.slice(0, 24)}`,
-      });
     }
   }, []);
 

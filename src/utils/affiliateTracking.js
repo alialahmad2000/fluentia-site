@@ -1,3 +1,5 @@
+import { cleanUrl } from '../lib/cleanUrl';
+
 const REF_COOKIE = 'flu_ref';
 const VISITOR_COOKIE = 'flu_vid';
 const COOKIE_DAYS = 60; // 2026-12-13: invite codes live 60 days (was 30)
@@ -100,8 +102,8 @@ async function fireClickTracker(refCode) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         ref_code: refCode,
-        landing_url: window.location.href,
-        referrer: document.referrer || null,
+        landing_url: cleanUrl(window.location.href),
+        referrer: cleanUrl(document.referrer) || null,
         utm_source: p.get('utm_source'),
         utm_medium: p.get('utm_medium'),
         utm_campaign: p.get('utm_campaign'),

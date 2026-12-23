@@ -4,6 +4,47 @@
     <meta charset="UTF-8" />
     <!-- «راسلنا» reply link: take the #chat token out of the address before any script or pixel reads it (same as src/chat/hash-strip.js). -->
     <script>(function(w){function g(){try{var m=/^#chat=([^&]*)/.exec(location.hash);if(!m)return;w.__chatLink=m[1];history.replaceState(history.state,"",location.pathname+location.search+"#chat")}catch(e){}}g();w.addEventListener("hashchange",g,true);w.addEventListener("popstate",g,true)})(window)</script>
+    <!-- Private addresses (/m/<token>, /checkout/welcome?ref=…, ?t=…). __fluClean(url) is the only form of an address or referrer
+         that may reach Google, TikTok, OpenAI or PostHog: the token part of a private path becomes ":token" and every query key
+         except utm_* and Google's own ad-click ids is dropped. __fluPrivate() = where this address holds one ('path' | 'query' | ''): the
+         TikTok and OpenAI SDKs and the Ads tag, which read location themselves, never run there, and gtag.js (its own diagnostic
+         ping repeats the raw path) is not loaded on a 'path' one. document.referrer is shadowed too, because they read it as well. -->
+    <script>
+      (function (w, d) {
+        var ROUTE = /^((?:\/en)?\/(?:m|i|r|join\/meeting|join\/group\/s|careers\/invite|careers\/pledge|enroll-b|enroll|renew|verify))\/[^\/]+.*$/;
+        var KEEP = /^(utm_[a-z_]+|gclid|gbraid|wbraid|dclid|gad_[a-z]+|srsltid)$/;
+        var CLICK = /clid$|^(msclkid|oppref|igsh|igshid|li_fat_id|_branch_match_id|mc_[ce]id|tt_\w+)$/i, SECRET = /^(t|o|k|cid|id|name|code|phone|email|token|resume|vid)$/;
+        var PERSON = /@|%40|\d{9}/;
+        function clean(u) {
+          if (!u) return '';
+          try {
+            var x = new URL(u, location.origin);
+            if (!/^https?:$/.test(x.protocol)) return String(u).split(/[?#]/)[0];
+            if (x.hostname !== location.hostname && !/(^|\.)fluentia\.academy$/.test(x.hostname)) return x.origin + '/';
+            var q = [];
+            x.searchParams.forEach(function (v, k) { if (KEEP.test(k) && v && !(k.indexOf('utm_') === 0 && PERSON.test(v))) q.push(k + '=' + encodeURIComponent(v)); });
+            return x.origin + x.pathname.replace(ROUTE, '$1/:token') + (q.length ? '?' + q.join('&') : '');
+          } catch (e) { return ''; }
+        }
+        w.__fluClean = clean;
+        w.__fluCleanPath = function (p) { return String(p || '').split(/[?#]/)[0].replace(ROUTE, '$1/:token'); };
+        w.__fluPrivate = function () {
+          try {
+            if (ROUTE.test(location.pathname)) return 'path';
+            if (/^\/(checkout\/welcome|partners\/submitted)\/?$/.test(location.pathname)) return 'query';
+            var hit = '';
+            new URLSearchParams(location.search).forEach(function (v, k) {
+              if (!KEEP.test(k) && !CLICK.test(k) && (SECRET.test(k) || PERSON.test(v) || /[\w-]{20,}/.test(v))) hit = 'query';
+            });
+            return hit;
+          } catch (e) { return 'path'; }
+        };
+        try {
+          var r = d.referrer, c = clean(r);
+          if (r && c !== r) Object.defineProperty(d, 'referrer', { configurable: true, get: function () { return c; } });
+        } catch (e) {}
+      })(window, document);
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- SOCIAL_META:START — do not hand-edit. Generated per route at build time by
@@ -195,12 +236,14 @@
         gtag('set', 'url_passthrough', true);
       })();
       gtag('js', new Date());
+      gtag('set', { page_location: __fluClean(location.href), page_referrer: __fluClean(document.referrer) });
       // hero A/B test: event-scoped default parameter (every event incl. the page_view below) + user property
       // (a config field is the default event parameter of every later event to this property, page_view included)
       var __hv = window.__heroVariant;
       if (__hv) gtag('set', 'user_properties', { hero_variant: __hv });
       if (__hv) gtag('config', 'G-19G2SJ1WYL', { hero_variant: __hv }); else gtag('config', 'G-19G2SJ1WYL');
-      gtag('config', 'AW-9314838750');
+      // the Ads tag sends location as it is («op») and ignores page_location, so it never runs on a private address
+      if (!__fluPrivate()) gtag('config', 'AW-9314838750');
       // Only the Google tag (gtag ~350 KB) waits until after the page's load event AND the
       // visitor first touches, scrolls or types, or 5 s after load at the latest (7 s on the
       // level test, whose every step starts with a tap). Queued dataLayer calls are sent unchanged.
@@ -241,6 +284,7 @@
         return function (fn) { if (ready) setTimeout(fn, 0); else queue.push(fn); };
       })();
       window.__afterLoad(function () {
+        if (__fluPrivate() === 'path') return;
         var s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=G-19G2SJ1WYL';
@@ -260,7 +304,7 @@
       var c = w.__consent || {};
       if (c.marketing) ttq.grantConsent(); else ttq.holdConsent();
       w.__loadTikTok = function () {
-        if (w.__tiktokLoaded) return;
+        if (w.__tiktokLoaded || w.__fluPrivate()) return;
         w.__tiktokLoaded = true;
         ttq.load('D79DFR3C77UA3HU6E70G');
         ttq.page();
@@ -305,7 +349,7 @@
         q.q = [];
         w.oaiq = q;
         w.__loadOpenAI = function () {
-          if (w.__oaiqLoaded) return;
+          if (w.__oaiqLoaded || w.__fluPrivate()) return;
           w.__oaiqLoaded = true;
           var js = d.createElement(s);
           js.async = true;

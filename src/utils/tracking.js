@@ -7,6 +7,7 @@ import { getStoredRef, getVisitorId } from './affiliateTracking';
 import { fireTikTokLeadEvents, normalizePhoneE164 } from '../lib/tiktokPixel';
 import { getAttribution, getLeadSource, getOppref } from '../lib/attribution';
 import { trackOpenAILead } from '../lib/openaiPixel';
+import { cleanUrl } from '../lib/cleanUrl';
 
 export const UTM_MAP = {
   tiktok:    'تيك توك',
@@ -264,7 +265,7 @@ export async function fireLeadTracking({ name, phone, path, pkg, pkgPrice, goal,
           event_id:    eventId,
           phone:       phoneValid ? phoneE164 : phone,
           external_id: phoneValid ? phoneE164 : phone,
-          url:         window.location.href,
+          url:         cleanUrl(window.location.href),
           user_agent:  navigator.userAgent,
           value:       pkgPrice,
           currency:    'SAR',

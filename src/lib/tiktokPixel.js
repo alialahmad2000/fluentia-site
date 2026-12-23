@@ -7,6 +7,7 @@
 // regress silently on future edits.
 
 import { experimentParams } from './experiment';
+import { cleanUrl } from './cleanUrl';
 
 /**
  * Normalize a Saudi phone to strict E.164: "+966XXXXXXXXX" (exactly 13 chars,
@@ -323,37 +324,30 @@ export function fireTikTokInitiateCheckout({
 
 /**
  * Direct checkout — CompletePayment, fired ONLY from the welcome page after the server verified the payment.
- * Same shape as fireTikTokLeadEvents: identify() first, user data inline, one event_id (dedupe with any server event).
- * The caller guarantees once-per-payment (see WelcomePage); this function does not remember anything.
+ * The address there is the buyer's private receipt link and the pixel reads location by itself, so the pixel is not loaded on
+ * that page (window.__fluPrivate): the event goes through our own server function (TikTok Events API) with a clean page address,
+ * and only for a visitor who accepted marketing cookies. The phone is hashed by that function.
+ * The caller guarantees once-per-payment (see WelcomePage); this function does not remember anything and never throws.
  */
-export async function fireTikTokCompletePayment({
-  contentId,
-  contentName,
-  value,
-  currency = 'SAR',
-  phone,
-  email,
-  eventId,
-} = {}) {
-  if (typeof window === 'undefined' || !window.ttq) return null;
+export async function fireTikTokCompletePayment({ contentId, contentName, value, currency = 'SAR', phone, email, eventId } = {}) {
+  if (typeof window === 'undefined' || !window.__consent?.marketing) return null;
   try {
-    const userData = await buildTikTokUserData({ email, phone, externalId: phone });
-    if (Object.keys(userData).length > 0) window.ttq.identify(userData);
+    const cookie = (n) => { const m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? m[1].slice(0, 200) : undefined; };
     const id = eventId || `dc_pay_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
-    window.ttq.track('CompletePayment', {
-      content_id: contentId,
-      content_name: contentName,
-      content_type: 'product',
-      content_category: 'English Course',
-      value,
-      currency,
-      event_id: id,
-      ...experimentParams(),
-    }, { event_id: id, context: { user: userData } });
+    await fetch('https://nmjexpuycmqcxuxljier.supabase.co/functions/v1/tiktok-events-api', {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        event_name: 'CompletePayment', event_id: id, consent: true,
+        phone: normalizePhoneE164(phone) || undefined, external_id: normalizePhoneE164(phone) || undefined, email: normalizeEmail(email) || undefined,
+        url: cleanUrl(window.location.href), user_agent: navigator.userAgent, value, currency,
+        content_id: contentId, content_name: contentName, ttp: cookie('_ttp'), ttclid: cookie('ttclid'),
+      }),
+    });
     return id;
-  } catch (e) {
-    if (typeof console !== 'undefined') console.error('[TikTok] CompletePayment failed:', e);
-    return null;
+  } catch {
+    return null; // analytics only
   }
 }
 

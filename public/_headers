@@ -151,6 +151,36 @@
 /checkout/*
   X-Robots-Tag: noindex, nofollow
 
+# Addresses that carry a private token or a personal value: the next page (and any tool on it) sees only the origin as referrer,
+# never the address. Not no-referrer: Origin and CORS on our own API calls stay as they are. The site-wide value is detached first.
+/m/*
+  ! Referrer-Policy
+  Referrer-Policy: strict-origin
+/i/*
+  ! Referrer-Policy
+  Referrer-Policy: strict-origin
+/join/meeting/*
+  ! Referrer-Policy
+  Referrer-Policy: strict-origin
+/careers/invite/*
+  ! Referrer-Policy
+  Referrer-Policy: strict-origin
+/careers/pledge/*
+  ! Referrer-Policy
+  Referrer-Policy: strict-origin
+/en/careers/invite/*
+  ! Referrer-Policy
+  Referrer-Policy: strict-origin
+/en/careers/pledge/*
+  ! Referrer-Policy
+  Referrer-Policy: strict-origin
+/checkout/*
+  ! Referrer-Policy
+  Referrer-Policy: strict-origin
+/partners/submitted
+  ! Referrer-Policy
+  Referrer-Policy: strict-origin
+
 # Work-English PDFs (scripts/work-pdf/build.mjs): each one names its web page as canonical, so search engines rank the
 # page, not a second copy of it. No Content-Disposition: inside an app's browser the file must still open.
 /work-english/pdf/fluentia-medical-terms.pdf

@@ -14,11 +14,12 @@ import { experimentParams } from "./experiment";
 import { trackOpenAILead } from "./openaiPixel";
 import { getAttribution } from "./attribution";
 import { sourceLabel } from "../utils/tracking";
+import { cleanProps, isPrivateAddress } from "./cleanUrl";
 
 export function track(event, params = {}) {
   if (typeof window === "undefined") return;
   try {
-    window.gtag?.("event", event, { ...params, ...experimentParams() });
+    window.gtag?.("event", event, { ...cleanProps(params), ...experimentParams() });
   } catch { /* analytics only */ }
 }
 
@@ -150,7 +151,7 @@ function prepareHold(a, href, e) {
     if (window.__previewNoTrack) return null;
     const tt = window.ttq;
     const gaPending = !window.google_tag_manager?.["G-19G2SJ1WYL"];
-    const ttPending = !!tt && !tt._env && !!window.__consent?.marketing;
+    const ttPending = !!tt && !tt._env && !!window.__consent?.marketing && !isPrivateAddress(); // never loaded on a private address
     if (!gaPending && !ttPending) return null;
     let gaFinished = !gaPending;
     const dest = a.href;

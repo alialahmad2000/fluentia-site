@@ -5,6 +5,7 @@ import { getStoredRef, getVisitorId } from './utils/affiliateTracking';
 import { openRegister, registerHref } from './register/open';
 import { fireTikTokLeadEvents, fireTikTokViewContent } from './lib/tiktokPixel';
 import { trackOpenAILead, trackOpenAIPageView } from './lib/openaiPixel';
+import { cleanPath } from './lib/cleanUrl';
 import CookieBanner from './components/CookieBanner';
 import BuyButton from './pages/checkout/BuyButton';
 
@@ -1211,8 +1212,9 @@ function AppRoutes(){
   useEffect(() => {
     if (firstView.current) { firstView.current = false; return; }
     if (window.gtag) {
+      window.gtag('set', { page_location: window.__fluClean?.(window.location.href) });
       window.gtag('config', 'G-19G2SJ1WYL', {
-        page_path: location.pathname,
+        page_path: cleanPath(location.pathname),
         ...experimentParams(),
       });
     }
@@ -1234,7 +1236,7 @@ function AppRoutes(){
   // query/hash change on the same page is not a new view. A short wait lets the
   // page's <Helmet> title land first; a redirect that leaves at once sends nothing.
   useEffect(() => {
-    const path = location.pathname;
+    const path = cleanPath(location.pathname); // never a private link's token
     const t = setTimeout(() => trackOpenAIPageView(path, document.title), 250);
     return () => clearTimeout(t);
   }, [location.pathname]);
