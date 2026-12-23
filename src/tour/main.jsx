@@ -5,9 +5,8 @@ import "@fontsource/alexandria/500.css";
 import "@fontsource/alexandria/700.css";
 import "./shell/shell.css";
 import Hub from "./Hub";
-import { captureAttribution } from "../lib/attribution";
 import { installWhatsAppClickTracking } from "../lib/track";
-import { trackOpenAIPageView } from "../lib/openaiPixel";
+import { fl } from "../lib/fl";
 
 /**
  * /tour — a walk through the real student platform, from outside.
@@ -22,23 +21,16 @@ const ROOM_MODULES = {
   library: lazy(() => import("./rooms/library/index.jsx")),
 };
 
-// Same boot as the main site (src/main.jsx): remember where the visitor came
-// from, and count every CTA tap (CTAs carry data-cta).
-captureAttribution();
+// Same boot as the main site (src/main.jsx): count every CTA tap (CTAs carry data-cta).
 installWhatsAppClickTracking();
 
 /** Each room change starts at the top and counts as a page view, the way the
- *  main site's router reports its routes to GA4 (src/App.jsx AppRoutes). */
+ *  main site's router reports its routes (src/App.jsx AppRoutes). */
 function RouteEffects() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
-    try {
-      window.gtag?.("config", "G-19G2SJ1WYL", { page_path: pathname });
-    } catch {
-      /* analytics only */
-    }
-    trackOpenAIPageView(pathname, document.title);
+    fl()?.page();
   }, [pathname]);
   return null;
 }

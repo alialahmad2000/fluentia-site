@@ -141,7 +141,7 @@ var D=JSON.parse(root.querySelector(".ew-data").textContent),slug=location.pathn
 var store={},kept=true,started=false,cur=D.first;
 try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&typeof o==="object")store=o}localStorage.setItem(KEY+"_t","1");localStorage.removeItem(KEY+"_t")}catch(e){kept=false}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){kept=false}}
-function tr(n,p){p.page_path=location.pathname;p.slug=slug;try{if(window.flTrack)window.flTrack(n,p,"ClickButton",{content_id:"email_"+slug,content_name:n});else if(window.gtag)window.gtag("event",n,p)}catch(e){}}
+function tr(n,p){p.page_path=location.pathname;p.slug=slug;try{if(window.flTrack)window.flTrack(n,p,"ClickButton",{content_id:"email_"+slug,content_name:n})}catch(e){}}
 function key(id,n){return id.indexOf("g.")===0?id:id.indexOf("p.")===0?slug+"/"+id:slug+"#"+n+"/"+id}
 function val(id,n){var v=store[key(id,n)];return typeof v==="string"?v:""}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}

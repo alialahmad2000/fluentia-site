@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath } from 'node:url'
 import { HERO_TEST } from './src/content/heroTest.js'
 import { EMAIL_PAGES } from './scripts/email-count.mjs'
+import { trackHead, TRACK_MARK } from './scripts/track-asset.mjs'
 
 const root = (p) => fileURLToPath(new URL(p, import.meta.url))
 
@@ -33,8 +34,23 @@ function heroTestInHtml() {
   }
 }
 
+// index.html and tour.html load the one measurement layer (public/t/fl-track.js) where the mark stands. `post`: the tag is
+// written after vite has looked for scripts to bundle, so the public file stays as it is.
+function trackInHtml() {
+  return {
+    name: 'fl-track-in-html',
+    transformIndexHtml: {
+      order: 'post',
+      handler: (html) => {
+        if (!html.includes(TRACK_MARK)) throw new Error('fl-track mark missing in an html entry')
+        return html.replace(TRACK_MARK, () => trackHead())
+      },
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), tourEntryInDev(), heroTestInHtml()],
+  plugins: [react(), tailwindcss(), tourEntryInDev(), heroTestInHtml(), trackInHtml()],
   define: { __EMAIL_PAGES__: EMAIL_PAGES },
   build: {
     // dist/.vite/manifest.json: scripts/prerender-meta.mjs reads it to put a

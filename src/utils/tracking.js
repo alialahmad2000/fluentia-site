@@ -8,6 +8,7 @@ import { fireTikTokLeadEvents, normalizePhoneE164 } from '../lib/tiktokPixel';
 import { getAttribution, getLeadSource, getOppref } from '../lib/attribution';
 import { trackOpenAILead } from '../lib/openaiPixel';
 import { cleanUrl } from '../lib/cleanUrl';
+import { allowed, fl } from '../lib/fl';
 
 export const UTM_MAP = {
   tiktok:    'تيك توك',
@@ -195,7 +196,7 @@ export async function submitLeadIntake({ name, phone, email, path, pkg, goal, so
 
 /**
  * Fires the full tracking cascade for a submitted lead:
- *  1. GA4 generate_lead + Google Ads conversion
+ *  1. GA4 + PostHog generate_lead, Google Ads conversion (through window.FL, each with its own consent)
  *  2. TikTok Pixel: identify (EMQ) → SubmitForm → Lead → CompleteRegistration
  *  3. TikTok Events API server-side (Lead + CompleteRegistration)
  *  4. Lead → CRM lead-intake edge function (REST `leads` insert as fallback)
@@ -221,20 +222,18 @@ export async function fireLeadTracking({ name, phone, path, pkg, pkgPrice, goal,
   const oaiEventId = (typeof hp === 'string' && hp.trim() !== '') ? null : trackOpenAILead();
 
   // 1. GA4
-  if (typeof window !== 'undefined' && window.gtag) {
-    try {
-      window.gtag('event', 'generate_lead', {
-        event_category: 'form',
-        event_label: 'start_page_form',
-        path,
-        package: pkg,
-        source: getLeadSource(utm.source),
-        value: pkgPrice,
-        currency: 'SAR',
-      });
-      window.gtag('event', 'conversion', { send_to: 'AW-9314838750', value: 1.0, currency: 'SAR' });
-    } catch (e) { console.error('GA4 error:', e); }
-  }
+  try {
+    fl()?.track('generate_lead', {
+      event_category: 'form',
+      event_label: 'start_page_form',
+      path,
+      package: pkg,
+      source: getLeadSource(utm.source),
+      value: pkgPrice,
+      currency: 'SAR',
+    });
+    fl()?.adsConversion({ value: 1.0, currency: 'SAR' });
+  } catch { /* analytics only */ }
 
   // 2. TikTok Pixel (client-side) — via shared helper (src/lib/tiktokPixel.js).
   //    SHA-256 hashes phone/email/external_id, calls identify() BEFORE track(),
@@ -254,8 +253,8 @@ export async function fireLeadTracking({ name, phone, path, pkg, pkgPrice, goal,
     eventIdBase: eventId,
   });
 
-  // 3. TikTok Events API (server-side, non-blocking)
-  try {
+  // 3. TikTok Events API (server-side, non-blocking): the same consent as the pixel. The function requires `consent: true`.
+  if (allowed('marketing')) try {
     ['Lead', 'CompleteRegistration'].forEach(ev =>
       fetch(`${SUPABASE_URL}/functions/v1/tiktok-events-api`, {
         method: 'POST',
@@ -263,6 +262,7 @@ export async function fireLeadTracking({ name, phone, path, pkg, pkgPrice, goal,
         body: JSON.stringify({
           event_name:  ev,
           event_id:    eventId,
+          consent:     true,
           phone:       phoneValid ? phoneE164 : phone,
           external_id: phoneValid ? phoneE164 : phone,
           url:         cleanUrl(window.location.href),

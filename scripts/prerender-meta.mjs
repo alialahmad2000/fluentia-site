@@ -362,7 +362,6 @@ function deferMain(html, path) {
   const loader =
     `(function(){var M=${JSON.stringify(main[1])},P=${JSON.stringify(pre)},d=document,st=0,held=null,` +
     `T=/^\\/(level-test|meeting|checkout|private)(\\/|\\?|$)/;` +
-    `try{var r=d.referrer,ex=r&&r.indexOf(location.host)<0;if(location.search||ex)localStorage.setItem("flu_attr_raw",JSON.stringify({s:location.search,r:r,p:location.pathname,at:Date.now()}))}catch(e){}` +
     `function replay(a){var n=0;(function rep(){if(a.getAttribute("href")==="#"&&n++<200)return setTimeout(rep,50);a.__fxr=1;a.click()})()}` +
     `function done(){window.__fxMain=1;if(held){var a=held;held=null;replay(a)}}` +
     `function go(){if(st)return;st=1;for(var i=0;i<P.length;i++){var l=d.createElement("link");l.rel="modulepreload";l.crossOrigin="";l.href=P[i];d.head.appendChild(l)}` +

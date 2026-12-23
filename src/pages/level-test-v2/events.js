@@ -8,6 +8,7 @@
  *   level_test_result_view · level_test_book_click (→ TikTok Contact) · level_test_share
  * ========================================================================== */
 import { track } from '../../lib/track';
+import { fl } from '../../lib/fl';
 import { trackOpenAILead } from '../../lib/openaiPixel';
 import { fireTikTokContact, fireTikTokLeadEvents, normalizePhoneE164 } from '../../lib/tiktokPixel';
 
@@ -33,7 +34,8 @@ export function ltEvent(name, { attempt = 'page', key = '', ...params } = {}) {
   if (typeof window === 'undefined') return null;
   const dedup = `${name}:${attempt}:${key}`;
   if (!once(dedup)) return null;
-  const eventId = `lt2_${attempt}_${name}${key ? `_${key}` : ''}`.slice(0, 120);
+  // the end of the attempt's id is enough to tell retries apart; the whole id never leaves
+  const eventId = `lt2_${String(attempt).slice(-12)}_${name}${key ? `_${key}` : ''}`.slice(0, 120);
   track(name, { ...params, event_id: eventId, test_version: 'v2' });
   return eventId;
 }
@@ -43,8 +45,8 @@ export function trackContact({ attempt, phone, result }) {
   if (!eventId) return;
   trackOpenAILead(); // OpenAI Ads «Website Lead» (no personal data)
   try {
-    window.gtag?.('event', 'generate_lead', { event_category: 'level_test', event_label: result.level.code, value: LEAD_VALUE_SAR, currency: 'SAR', event_id: eventId });
-    window.gtag?.('event', 'conversion', { send_to: 'AW-9314838750', value: 1.0, currency: 'SAR', transaction_id: eventId });
+    track('generate_lead', { event_category: 'level_test', event_label: result.level.code, value: LEAD_VALUE_SAR, currency: 'SAR', event_id: eventId });
+    fl()?.adsConversion({ value: 1.0, currency: 'SAR', transaction_id: eventId });
   } catch { /* analytics only */ }
   try {
     const e164 = normalizePhoneE164(phone);

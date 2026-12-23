@@ -48,10 +48,8 @@ const ROTATE_MS = 5200;
    /try then logs its own view + steps under the SAME visitor id, carried
    across origins as ?vid=, so one query reads the whole funnel.
 
-   UTMs on the link: utm_source=home_band identifies the entry point, and
-   utm_campaign keeps the channel that brought the visitor to the site
-   (tiktok, google, direct…) — trial_sessions has only three utm columns and
-   losing the original channel would cost more than a purist utm_campaign. */
+   On the link: surface=home_band names the entry point; utm_* are the visitor's real campaign when
+   known, else utm_source=home_band (src/lib/trialLink.js). vid goes only with analytics consent. */
 const FUNNEL_URL = `${SUPABASE_URL}/functions/v1/trial-lesson`;
 
 function visitor() {

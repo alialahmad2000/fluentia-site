@@ -142,7 +142,7 @@ export const emailCss = `
 //   email_template_copy {slug, variant}   cta_click {source_page, cta_id, destination}
 export const emailScript = `<script>(function(){
 var path=location.pathname,slug=path.replace(/^\\/(emails|guide)\\/?/,"")||"index";
-function tr(n,p,id){p.page_path=path;try{if(window.flTrack)window.flTrack(n,p,"ClickButton",{content_id:id,content_name:n});else if(window.gtag)window.gtag("event",n,p)}catch(e){}}
+function tr(n,p,id){p.page_path=path;try{if(window.flTrack)window.flTrack(n,p,"ClickButton",{content_id:id,content_name:n})}catch(e){}}
 var bs=document.querySelectorAll(".em-copy,.em-subcopy,.em-mail");for(var i=0;i<bs.length;i++)bs[i].hidden=false;
 function fb(t){var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";document.body.appendChild(a);a.focus({preventScroll:true});a.select();a.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(a);return ok}
 function put(t,done){if(fb(t))done(true);else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)});else done(false)}

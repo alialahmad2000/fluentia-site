@@ -20,101 +20,10 @@
     <meta name="twitter:description" content="هذا محتوى المنصة الحقيقي كما يراه طلابنا — جرّبه بنفسك قبل أن تشترك." />
     <meta name="twitter:image" content="https://fluentia.academy/og/home-v3.png" />
 
-    <!-- Analytics: copied verbatim from index.html (GA4 + Google Ads + TikTok pixel) so tour visits and
-         CTA taps count like every other page. Keep in step with index.html. -->
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-19G2SJ1WYL"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      // Consent first, same as index.html: the choice made in the site's cookie banner
-      // (same origin, localStorage "fluentia_cookie_consent_v1"); no choice = denied.
-      window.__consent = (function () {
-        try { var c = JSON.parse(localStorage.getItem('fluentia_cookie_consent_v1') || 'null'); return c && typeof c === 'object' ? c : null; }
-        catch (e) { return null; }
-      })();
-      (function () {
-        var c = window.__consent || {};
-        var m = c.marketing ? 'granted' : 'denied';
-        gtag('consent', 'default', {
-          analytics_storage: c.analytics ? 'granted' : 'denied',
-          ad_storage: m, ad_user_data: m, ad_personalization: m,
-          functionality_storage: 'granted', security_storage: 'granted'
-        });
-        gtag('set', 'ads_data_redaction', m !== 'granted');
-        gtag('set', 'url_passthrough', true);
-      })();
-      gtag('js', new Date());
-      gtag('config', 'G-19G2SJ1WYL');
-      gtag('config', 'AW-9314838750');
-    </script>
+    <!-- Measurement, consent and the cookie banner: the same file as every other page (see index.html) -->
+    <!--fl-track-->
 
-    <!-- TikTok Pixel Code Start -->
-    <script>
-    !function (w, d, t) {
-      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
 
-      if ((w.__consent || {}).marketing) ttq.grantConsent(); else ttq.holdConsent();
-      ttq.load('D79DFR3C77UA3HU6E70G');
-      ttq.page();
-    }(window, document, 'ttq');
-    </script>
-
-    <!-- OpenAI Ads (ChatGPT Ads) measurement pixel — the official oaiq snippet, with
-         the same consent rule as TikTok above: oaiq() calls queue from the first
-         moment, but the SDK is only downloaded once the visitor allows marketing
-         cookies; without that the queue dies with the page. Pixel ID: one place,
-         VITE_OPENAI_PIXEL_ID in .env. Events: src/lib/openaiPixel.js.
-         ?oaiq_debug=1 turns the SDK's console debug on for that page view only.
-         The ad's click id (?oppref=) is kept 30 days ("flu_oppref") and handed to
-         init, so a visitor who consents on a later page or visit is still attributed. -->
-    <script>
-      (function (w, d, s, u) {
-        if (w.oaiq) return;
-        var q = function () { q.q.push(arguments); };
-        q.q = [];
-        w.oaiq = q;
-        w.__loadOpenAI = function () {
-          if (w.__oaiqLoaded) return;
-          w.__oaiqLoaded = true;
-          var js = d.createElement(s);
-          js.async = true;
-          js.src = u;
-          var f = d.getElementsByTagName(s)[0];
-          f.parentNode.insertBefore(js, f);
-        };
-      })(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
-
-      (function (w) {
-        var init = { pixelId: "%VITE_OPENAI_PIXEL_ID%" };
-        var qs = location.search;
-        if (/[?&]oaiq_debug=1(&|$)/.test(qs)) init.debug = true;
-        try {
-          var m = /[?&]oppref=([^&#]+)/.exec(qs), now = Date.now(), ref = null;
-          if (m) {
-            ref = decodeURIComponent(m[1]).slice(0, 512);
-            localStorage.setItem('flu_oppref', JSON.stringify({ v: ref, at: now, exp: now + 30 * 864e5 }));
-          } else {
-            var r = JSON.parse(localStorage.getItem('flu_oppref') || 'null');
-            if (r && r.v && r.exp > now) ref = r.v;
-          }
-          if (ref) init.oppref = ref;
-        } catch (e) { /* storage blocked — the SDK still reads ?oppref itself */ }
-        oaiq("init", init);
-        var later = w.__afterLoad || function (fn) { fn(); }; // tour.html has no __afterLoad
-        // Mirror the marketing choice to app.fluentia.academy (its public /try, /enroll, /join
-        // pages load this pixel only when this cookie says yes). Production host only.
-        var share = function (ok) { try { if (/(^|\.)fluentia\.academy$/.test(location.hostname))
-          document.cookie = 'fluentia_mkt_consent=' + (ok ? 1 : 0) + ';domain=fluentia.academy;path=/;max-age=15552000;samesite=lax;secure'; } catch (e) {} };
-        if ((w.__consent || {}).marketing) { share(true); later(w.__loadOpenAI); }
-        w.addEventListener('fluentia-consent-updated', function (e) {
-          var ok = !!((e && e.detail) || {}).marketing;
-          oaiq("consent", ok);
-          share(ok);
-          if (ok) later(w.__loadOpenAI);
-        });
-      })(window);
-    </script>
 
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" type="image/png" sizes="96x96" href="/brand/app-tile-96.png" />

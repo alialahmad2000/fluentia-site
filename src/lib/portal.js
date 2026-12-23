@@ -10,6 +10,8 @@
  *   unless the default is true. The same build-time switch is read by scripts/build-guide.mjs (process.env.VITE_PORTAL_LIVE).
  *   Before flipping: `curl -I https://join.fluentia.academy` must answer 200.
  */
+import { allowed } from "./fl.js";
+
 const PORTAL_LIVE_DEFAULT = true; // flipped ON 2026-12-10: join.fluentia.academy answers 200, cross-domain session proven. Rollback: false here, or VITE_PORTAL_LIVE=0 on the Pages project.
 
 function envFlag() {
@@ -42,14 +44,14 @@ export function toPortal(legacy) {
 /** The portal link for the end of the /start application (its token lets the portal claim the bot row). */
 export const portalResumeHref = (token) => (PORTAL_LIVE && token ? `${PORTAL_ORIGIN}/?src=start&app=${encodeURIComponent(token)}` : null);
 
-const PASS = /^(utm_(source|medium|campaign|content|term)|ttclid|fbclid)$/;
+const UTM = /^utm_(source|medium|campaign|content|term)$/, CLICK = /^(ttclid|fbclid)$/;
 
-/** Adds the visitor's campaign touch (utm_*, ttclid, fbclid) to a portal URL so ad attribution survives the hop. */
+/** Adds the visitor's campaign touch (utm_*; ttclid and fbclid only with marketing consent) to a portal URL so attribution survives the hop. */
 export function withTouch(url, attribution) {
   try {
     if (typeof url !== "string" || !url.startsWith(PORTAL_ORIGIN)) return url;
     const u = new URL(url);
-    new URLSearchParams(window.location.search).forEach((v, k) => { if (PASS.test(k) && !u.searchParams.has(k)) u.searchParams.set(k, v); });
+    new URLSearchParams(window.location.search).forEach((v, k) => { if ((UTM.test(k) || (CLICK.test(k) && allowed("marketing"))) && !u.searchParams.has(k)) u.searchParams.set(k, v); });
     const a = attribution || {};
     for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) if (a[k] && !u.searchParams.has(k)) u.searchParams.set(k, a[k]);
     return u.toString();

@@ -398,27 +398,6 @@ body:has(.theme-light) .fxm-minor-link svg { color: #15803D; }
   .theme-light .fd-sun { animation: none; }
 }
 
-/* ---- Cookie banner (src/components/CookieBanner.jsx, inline styles → !important):
-   a white card on a hairline, navy text, the gold primary like every other call ---- */
-body:has(.theme-light) [aria-describedby="fluentia-cookie-body"] {
-  background: #FFFFFF !important;
-  border-color: #D4CEC2 !important;
-  color: #0F1B2D !important;
-}
-body:has(.theme-light) #fluentia-cookie-title,
-body:has(.theme-light) .flu-cookie-toggle div[style*="font-weight: 700"] { color: #0F1B2D !important; }
-body:has(.theme-light) #fluentia-cookie-body { color: #4A5568 !important; }
-body:has(.theme-light) #fluentia-cookie-body a { color: #0F1B2D !important; text-decoration: underline !important; }
-body:has(.theme-light) .flu-cookie-toggle div[style*="0.8125rem"] { color: #5F6B7E !important; }
-body:has(.theme-light) .flu-cookie-toggle span[style] { color: #0F1B2D !important; }
-body:has(.theme-light) .flu-cookie-toggle { background: #FAF8F4; border-color: #E6E1D8; }
-body:has(.theme-light) .flu-cookie-btn-primary { background: #F2B544; color: #0F1B2D; }
-body:has(.theme-light) .flu-cookie-btn-primary:hover { background: #F2B544; }
-body:has(.theme-light) .flu-cookie-btn-secondary,
-body:has(.theme-light) .flu-cookie-btn-secondary:hover { background: #FFFFFF; color: #0F1B2D; border-color: #D4CEC2; }
-body:has(.theme-light) .flu-cookie-btn-ghost { color: #4A5568; }
-body:has(.theme-light) .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
-
 /* ============================================================
  * LP4 review fixes (round 1: own read + premium-ui-critic + axe + contrast audit)
  * ============================================================ */

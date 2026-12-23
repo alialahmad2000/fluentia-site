@@ -1,14 +1,12 @@
 /**
  * openaiPixel — the one place OpenAI Ads (ChatGPT Ads) measurement events leave the site.
  *
- * The pixel itself is bootstrapped in the <head> of index.html / tour.html (and the
- * static /guide pages, scripts/build-guide.mjs): it defines the `oaiq` queue, runs
- * `oaiq("init", { pixelId })` once, and downloads the SDK only with marketing consent
- * (same rule as the TikTok pixel). The Pixel ID lives in ONE place: VITE_OPENAI_PIXEL_ID
- * in .env. Calls made here before the SDK arrives wait in the queue.
+ * The SDK itself is loaded by public/t/fl-track.js (window.FL): only with marketing consent, never on a private address.
+ * The Pixel ID lives in ONE place: VITE_OPENAI_PIXEL_ID in .env (scripts/track-asset.mjs hands it over). Page views are sent
+ * by that file too.
  *
  * Events (OpenAI's documented names, see the brief in the commit):
- *   page_viewed            — initial load + every SPA route change (App.jsx)
+ *   page_viewed            — initial load + every SPA route change (FL.page)
  *   lead_created           — every WhatsApp CTA tap (lib/track.js) and every lead form
  *                            that resolves (utils/tracking.js fireLeadTracking + the
  *                            level test, the landing modals, the trial band, /start)
@@ -21,7 +19,7 @@
  * Never throws, and is a no-op when the pixel is missing (blocked, or not on the page).
  */
 
-export const OPENAI_PIXEL_ID = import.meta.env.VITE_OPENAI_PIXEL_ID || "";
+import { fl } from "./fl";
 
 export function newEventId() {
   try {
@@ -40,16 +38,12 @@ export function newEventId() {
 }
 
 /**
- * oaiq("measure", eventName, eventData, options). Returns the event_id it sent
- * (options.event_id, or a fresh one), or null when nothing was queued.
+ * One event. Returns the event_id it sent (options.event_id, or a fresh one), or null when nothing was or will be sent
+ * (refused, blocked, private address).
  */
 export function trackOpenAI(eventName, eventData = {}, options = {}) {
-  if (typeof window === "undefined" || typeof window.oaiq !== "function") return null;
   try {
-    const opts = { ...options };
-    if (!opts.event_id) opts.event_id = newEventId();
-    window.oaiq("measure", eventName, eventData, opts);
-    return opts.event_id;
+    return fl()?.oa(eventName, eventData, { ...options, event_id: options.event_id || newEventId() }) || null;
   } catch {
     return null;
   }
@@ -78,15 +72,4 @@ export function trackOpenAIAppointment() {
 
 export function trackOpenAIRegistration() {
   return trackOpenAI("registration_completed", { type: "customer_action" });
-}
-
-export function trackOpenAIPageView(path, title) {
-  return trackOpenAI("page_viewed", {
-    type: "contents",
-    contents: [{
-      id: String(path || "/").slice(0, 200),
-      name: String(title || "").slice(0, 200) || String(path || "/"),
-      content_type: "page",
-    }],
-  });
 }

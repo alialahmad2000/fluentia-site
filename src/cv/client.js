@@ -1,7 +1,7 @@
 /* /tools/cv — the CV builder (static page, no framework). scripts/guide/cv-page.mjs bundles this with cv.css.
  * Rules: what the visitor types stays in this browser (localStorage) and is only ever written with textContent/value.
- * Events carry step ids and helper kinds, never typed text. Only GA4 (gtag) is used on this page: no pixel that can
- * read form fields is loaded. */
+ * Events carry step ids and helper kinds, never typed text. No ad pixel is loaded on this page (data-no-ads), and
+ * the whole app is blocked in PostHog's recording. */
 import "./cv.css";
 import { load, save, forget, emptyData, sampleData, hasContent, newItem, blanksIn, TEMPLATES, LIMITS, BLANK_RE, ARABIC_RE } from "./model.js";
 import { buildCv, splitSkills } from "./document.js";
@@ -23,7 +23,7 @@ const root = document.getElementById("cv-app");
 if (root) start(root);
 
 function track(name, params) {
-  try { if (window.gtag) window.gtag("event", name, params || {}); } catch (e) { /* measurement never breaks the tool */ }
+  try { if (window.flTrack) window.flTrack(name, params || {}); } catch (e) { /* measurement never breaks the tool */ }
 }
 
 function start(app) {

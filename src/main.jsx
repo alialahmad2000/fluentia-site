@@ -54,7 +54,7 @@ import './index.css'
 import './styles/typography.css'
 import App from './App.jsx'
 import { captureRefFromUrl } from './utils/affiliateTracking'
-import { captureAttribution, getAttribution } from './lib/attribution'
+import { getAttribution } from './lib/attribution'
 import { installPortalLinks } from './lib/portal'
 import { installWhatsAppClickTracking } from './lib/track'
 import { installRegisterOpener } from './register/open'
@@ -62,9 +62,7 @@ import { installChatLauncher } from './chat/launcher'
 
 // Capture affiliate ref code on first load
 captureRefFromUrl()
-// Remember where this visitor came from before any navigation drops the query
-// string, and count every WhatsApp tap (the site's main conversion path).
-captureAttribution()
+// Count every WhatsApp tap (the site's main conversion path). Where the visitor came from is read earlier, by public/t/fl-track.js.
 installWhatsAppClickTracking()
 installRegisterOpener()
 // «راسلنا»: only the button ships with the page; the panel is its own chunk, loaded on the first tap.

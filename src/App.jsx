@@ -4,13 +4,12 @@ import { levelName } from "./lib/levels.js";
 import { getStoredRef, getVisitorId } from './utils/affiliateTracking';
 import { openRegister, registerHref } from './register/open';
 import { fireTikTokLeadEvents, fireTikTokViewContent } from './lib/tiktokPixel';
-import { trackOpenAILead, trackOpenAIPageView } from './lib/openaiPixel';
+import { trackOpenAILead } from './lib/openaiPixel';
 import { cleanPath } from './lib/cleanUrl';
-import CookieBanner from './components/CookieBanner';
 import BuyButton from './pages/checkout/BuyButton';
 
 import { getSource } from './utils/tracking';
-import { experimentParams } from './lib/experiment';
+import { fl } from './lib/fl';
 const PartnersLanding = lazy(() => import('./pages/partners/PartnersLanding'));
 const PartnersSubmitted = lazy(() => import('./pages/partners/PartnersSubmitted'));
 const PartnersTerms = lazy(() => import('./pages/partners/PartnersTerms'));
@@ -564,8 +563,6 @@ function HomePage(){
   const[activeSection,setActiveSection]=useState("");
   const[showSections,setShowSections]=useState(false);
   useEffect(()=>{const h=()=>{let current="";navSections.forEach(s=>{const el=document.getElementById(s.id);if(el&&window.scrollY>=el.offsetTop-300)current=s.id});setActiveSection(current)};window.addEventListener("scroll",h);return()=>window.removeEventListener("scroll",h)},[]);
-  // Preserve UTM across SPA navigation
-  useEffect(()=>{const p=new URLSearchParams(window.location.search).get("utm_source");if(p)sessionStorage.setItem("utm_source",p)},[]);
 
   return(
 <div style={{minHeight:"100vh",overflowX:"hidden",direction:"rtl"}}>
@@ -1151,6 +1148,7 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
         <div style={{fontSize:"0.875rem",fontWeight:800,color:"var(--t2)",marginBottom:"10px",fontFamily:"'Tajawal',sans-serif"}}>قانوني</div>
         <ul style={{listStyle:"none",padding:0,margin:0,display:"flex",flexDirection:"column",gap:"8px"}}>
           <li><a href="/privacy" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>سياسة الخصوصية</a></li>
+          <li><a href="/privacy#cookies" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>إعدادات الخصوصية</a></li>
           <li><a href="/terms" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>الشروط والأحكام</a></li>
           <li><a href="/subscription-policy" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>سياسة الاشتراك والإلغاء والاسترداد</a></li>
           <li><a href="/complaints" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>الشكاوى والمقترحات</a></li>
@@ -1206,40 +1204,20 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
 function AppRoutes(){
   const location = useLocation();
 
-  // index.html's gtag('config') already sends the landing page_view; this effect
-  // only reports in-app navigations after it (it used to send the first one twice).
-  const firstView = useRef(true);
-  useEffect(() => {
-    if (firstView.current) { firstView.current = false; return; }
-    if (window.gtag) {
-      window.gtag('set', { page_location: window.__fluClean?.(window.location.href) });
-      window.gtag('config', 'G-19G2SJ1WYL', {
-        page_path: cleanPath(location.pathname),
-        ...experimentParams(),
-      });
-    }
-  }, [location]);
+  // One page view per address in GA4, PostHog, TikTok and OpenAI Ads. The landing one is sent by public/t/fl-track.js itself, and
+  // page() ignores an address it has already counted (a query or hash change, StrictMode).
+  useEffect(() => { fl()?.page(); }, [location.pathname]);
 
   useEffect(() => {
     // Fire TikTok ViewContent on initial page load (upper-funnel signal).
     // No PII at this stage — goes through the helper so all ttq.track
     // calls in src/ live in src/lib/tiktokPixel.js.
     // Not on the homepage previews (/preview*) nor the private dark homepage (/home-dark): PageView only there
-    // (index.html's own guard silences /home-dark too). `/` and everything else fires. Phase 3: the old pattern
+    // (fl-track.js itself silences /home-dark too). `/` and everything else fires. Phase 3: the old pattern
     // did not match /preview-light, so the light preview relied on the guard alone.
     if (/^\/(preview|home-dark)(\/|$)/.test(window.location.pathname)) return;
     fireTikTokViewContent();
   }, []); // empty dependency array = fire once on mount
-
-  // OpenAI Ads pixel page_viewed: the landing view AND every in-app navigation
-  // (the oaiq snippet in index.html sends none by itself). Keyed on the path, so a
-  // query/hash change on the same page is not a new view. A short wait lets the
-  // page's <Helmet> title land first; a redirect that leaves at once sends nothing.
-  useEffect(() => {
-    const path = cleanPath(location.pathname); // never a private link's token
-    const t = setTimeout(() => trackOpenAIPageView(path, document.title), 250);
-    return () => clearTimeout(t);
-  }, [location.pathname]);
 
   return(
     <Routes>
@@ -1380,7 +1358,6 @@ export function AppShell(){
   return(
     <>
       <AppRoutes />
-      <CookieBanner />
     </>
   );
 }

@@ -236,6 +236,7 @@ export default function ElitePage() {
           <nav className="el-foot-links" aria-label="روابط">
             <a href="/subscription-policy">سياسة الاشتراك</a>
             <a href="/privacy">الخصوصية</a>
+            <a href="/privacy#cookies">إعدادات الخصوصية</a>
           </nav>
         </div>
       </footer>

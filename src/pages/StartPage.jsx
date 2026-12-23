@@ -220,12 +220,9 @@ export default function StartPage() {
   const isPathValid  = !!path;
   const canSubmit    = isNameValid && isPhoneValid && isPathValid && !submitting;
 
-  /* ── PageView + UTM + TikTok page() ── */
+  /* ── UTM ── */
   useEffect(() => {
     setUtm(getUTM());
-    if (typeof window !== 'undefined' && window.ttq) {
-      try { window.ttq.page(); } catch (e) {}
-    }
   }, []);
 
   /* ── IELTS path → private training only (fardi / fardi_intensive), never a group package ── */

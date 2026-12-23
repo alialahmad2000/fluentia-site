@@ -2,12 +2,16 @@
 // TikTok Pixel helpers — guarantees identify() runs before track()
 // and injects user_data into every event's context.user.
 //
-// All raw ttq.track() calls in this app must go through this module
-// so the EMQ diagnostic ("email and phone are missing") does not
-// regress silently on future edits.
+// Every TikTok event of the React pages goes through this module, and from here through window.FL.tt
+// (public/t/fl-track.js): marketing consent, never on a private address, hero_variant added there.
 
-import { experimentParams } from './experiment';
+import { allowed, fl } from './fl';
 import { cleanUrl } from './cleanUrl';
+
+/** One TikTok standard event. Waits in memory while the visitor has not chosen yet; forgotten if they refuse. */
+function tt(name, props, options) {
+  try { fl()?.tt(name, props, options); } catch { /* analytics only */ }
+}
 
 /**
  * Normalize a Saudi phone to strict E.164: "+966XXXXXXXXX" (exactly 13 chars,
@@ -101,18 +105,15 @@ export async function fireTikTokLeadEvents({
   contentId = 'fluentia_lead_form',
   eventIdBase,
 } = {}) {
-  if (typeof window === 'undefined' || !window.ttq) {
-    if (typeof console !== 'undefined') console.warn('[TikTok] ttq not loaded — skipping events');
-    return null;
-  }
+  if (!fl()) return null;
 
   try {
-    // Build hashed user_data once — reused in all events
-    const userData = await buildTikTokUserData({
+    // Hashed user_data only for a visitor who already accepted marketing; otherwise the events carry nothing personal.
+    const userData = allowed('marketing') ? await buildTikTokUserData({
       email,
       phone,
       externalId: externalId || phone, // fallback external_id = phone
-    });
+    }) : {};
 
     // Debug log (stripped in prod by Vite's esbuild drop config)
     if (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.DEV) {
@@ -133,7 +134,7 @@ export async function fireTikTokLeadEvents({
 
     // Only call identify() if we actually have at least one piece of PII
     if (Object.keys(identifyPayload).length > 0) {
-      window.ttq.identify(identifyPayload);
+      fl()?.ttIdentify(identifyPayload);
     }
 
     // 2. Shared event_id for deduplication with Events API.
@@ -159,13 +160,13 @@ export async function fireTikTokLeadEvents({
 
     // 3. Fire SubmitForm — with user_data INLINE in context.user.
     //    Key fix: even if identify() was silently dropped, each event carries user_data.
-    window.ttq.track('SubmitForm', baseProps, eventOptions);
+    tt('SubmitForm', baseProps, eventOptions);
 
     // 4. Fire Lead — same user_data
-    window.ttq.track('Lead', baseProps, eventOptions);
+    tt('Lead', baseProps, eventOptions);
 
     // 5. Fire CompleteRegistration
-    window.ttq.track('CompleteRegistration', baseProps, eventOptions);
+    tt('CompleteRegistration', baseProps, eventOptions);
 
     if (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.DEV) {
       console.log('[TikTok Debug] Fired 3 events: SubmitForm, Lead, CompleteRegistration', { baseId });
@@ -196,7 +197,7 @@ export function fireTikTokRedirectEvents({
   value = 1100,
   currency = 'SAR',
 } = {}) {
-  if (typeof window === 'undefined' || !window.ttq) return null;
+  if (!fl()) return null;
   try {
     const eventId = `waredirect_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
     const baseProps = {
@@ -209,8 +210,8 @@ export function fireTikTokRedirectEvents({
       event_id: eventId,
     };
     const eventOptions = { event_id: eventId, context: {} };
-    window.ttq.track('Lead', baseProps, eventOptions);
-    window.ttq.track('SubmitForm', baseProps, eventOptions);
+    tt('Lead', baseProps, eventOptions);
+    tt('SubmitForm', baseProps, eventOptions);
     if (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.DEV) {
       console.log('[TikTok] Redirect events fired (Lead + SubmitForm)', { eventId });
     }
@@ -229,17 +230,11 @@ export function fireTikTokContact({
   contentId = 'fluentia_whatsapp',
   contentName = 'WhatsApp conversation',
 } = {}) {
-  if (typeof window === 'undefined' || !window.ttq) return;
-  try {
-    window.ttq.track('Contact', {
-      content_id: contentId,
-      content_name: contentName,
-      content_type: 'product',
-      ...experimentParams(),
-    });
-  } catch (e) {
-    if (typeof console !== 'undefined') console.error('TikTok Contact error:', e);
-  }
+  tt('Contact', {
+    content_id: contentId,
+    content_name: contentName,
+    content_type: 'product',
+  });
 }
 
 /**
@@ -255,20 +250,14 @@ export function fireTikTokViewContent({
   value = 750,
   currency = 'SAR',
 } = {}) {
-  if (typeof window === 'undefined' || !window.ttq) return;
-  try {
-    window.ttq.track('ViewContent', {
-      content_name: contentName,
-      content_category: contentCategory,
-      content_type: contentType,
-      content_id: contentId,
-      currency,
-      value,
-      ...experimentParams(),
-    });
-  } catch (e) {
-    if (typeof console !== 'undefined') console.error('TikTok ViewContent error:', e);
-  }
+  tt('ViewContent', {
+    content_name: contentName,
+    content_category: contentCategory,
+    content_type: contentType,
+    content_id: contentId,
+    currency,
+    value,
+  });
 }
 
 /**
@@ -276,18 +265,12 @@ export function fireTikTokViewContent({
  * TikTok's standard `ClickButton`; no PII. `contentId` = `fluentia_cta_<cta_id>` (the same cta_id GA4 gets on `cta_click`).
  */
 export function fireTikTokClickButton({ contentId, contentName = 'CTA click', extra } = {}) {
-  if (typeof window === 'undefined' || !window.ttq) return;
-  try {
-    window.ttq.track('ClickButton', {
-      content_id: contentId,
-      content_name: contentName,
-      content_type: 'product',
-      ...(extra || {}),
-      ...experimentParams(),
-    });
-  } catch (e) {
-    if (typeof console !== 'undefined') console.error('TikTok ClickButton error:', e);
-  }
+  tt('ClickButton', {
+    content_id: contentId,
+    content_name: contentName,
+    content_type: 'product',
+    ...(extra || {}),
+  });
 }
 
 /**
@@ -302,10 +285,10 @@ export function fireTikTokInitiateCheckout({
   currency = 'SAR',
   eventId,
 } = {}) {
-  if (typeof window === 'undefined' || !window.ttq) return null;
+  if (!fl()) return null;
   try {
     const id = eventId || `dc_init_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
-    window.ttq.track('InitiateCheckout', {
+    tt('InitiateCheckout', {
       content_id: contentId,
       content_name: contentName,
       content_type: 'product',
@@ -313,7 +296,6 @@ export function fireTikTokInitiateCheckout({
       value,
       currency,
       event_id: id,
-      ...experimentParams(),
     }, { event_id: id, context: {} });
     return id;
   } catch (e) {
@@ -325,12 +307,12 @@ export function fireTikTokInitiateCheckout({
 /**
  * Direct checkout — CompletePayment, fired ONLY from the welcome page after the server verified the payment.
  * The address there is the buyer's private receipt link and the pixel reads location by itself, so the pixel is not loaded on
- * that page (window.__fluPrivate): the event goes through our own server function (TikTok Events API) with a clean page address,
+ * that page (FL.isPrivate): the event goes through our own server function (TikTok Events API) with a clean page address,
  * and only for a visitor who accepted marketing cookies. The phone is hashed by that function.
  * The caller guarantees once-per-payment (see WelcomePage); this function does not remember anything and never throws.
  */
 export async function fireTikTokCompletePayment({ contentId, contentName, value, currency = 'SAR', phone, email, eventId } = {}) {
-  if (typeof window === 'undefined' || !window.__consent?.marketing) return null;
+  if (typeof window === 'undefined' || !allowed('marketing')) return null;
   try {
     const cookie = (n) => { const m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? m[1].slice(0, 200) : undefined; };
     const id = eventId || `dc_pay_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
@@ -356,10 +338,5 @@ export async function fireTikTokCompletePayment({ contentId, contentName, value,
  * with the custom GA4 name carried in `fluentia_event`. No PII. hero_variant joins like every other TikTok event.
  */
 export function fireTikTokStandard(name, props = {}) {
-  if (typeof window === 'undefined' || !window.ttq) return;
-  try {
-    window.ttq.track(name, { content_type: 'product', ...props, ...experimentParams() });
-  } catch (e) {
-    if (typeof console !== 'undefined') console.error('TikTok ' + name + ' error:', e);
-  }
+  tt(name, { content_type: 'product', ...props });
 }

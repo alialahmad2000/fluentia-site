@@ -56,8 +56,13 @@ const ERRORS = {
   failed: "تعذّر التصحيح هذه المرة. جرّب مرة ثانية.",
 };
 
+// The function needs an id to limit how often one visitor asks. Without analytics consent it is one for this page view only, not stored.
+let pageId = null;
 function visitor() {
-  try { return getVisitorId(); } catch { return null; }
+  const id = getVisitorId();
+  if (id) return id;
+  if (!pageId) pageId = "v_" + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+  return pageId;
 }
 
 async function post(fields, ms = 30000) {

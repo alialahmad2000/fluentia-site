@@ -500,11 +500,6 @@ export default function PrivatePage() {
   const formRef = useRef(null);
   const cookieOpen = useCookieBannerOpen();
 
-  useEffect(() => {
-    // Parity with /join: TikTok PageView for a paid landing.
-    if (window.ttq) { try { window.ttq.page(); } catch (e) { /* pixel is best-effort */ } }
-  }, []);
-
   // Sticky bar: only past the hero (its own buttons are the CTA there), never while the start card is on screen.
   useEffect(() => {
     const el = formRef.current;

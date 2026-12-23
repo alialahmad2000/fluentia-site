@@ -1,7 +1,7 @@
 import { cleanUrl } from '../lib/cleanUrl';
+import { fl, whenAllowed } from '../lib/fl';
 
 const REF_COOKIE = 'flu_ref';
-const VISITOR_COOKIE = 'flu_vid';
 const COOKIE_DAYS = 60; // 2026-12-13: invite codes live 60 days (was 30)
 const SUPABASE_URL = 'https://nmjexpuycmqcxuxljier.supabase.co';
 
@@ -19,13 +19,9 @@ function lsRemove(key) {
   try { localStorage.removeItem(key); } catch { /* nothing stored */ }
 }
 
+/** The shared anonymous id (cookie flu_touch on .fluentia.academy). null until the visitor accepts analytics: callers send null. */
 export function getVisitorId() {
-  let v = lsGet(VISITOR_COOKIE);
-  if (!v) {
-    v = 'v_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
-    lsSet(VISITOR_COOKIE, v);
-  }
-  return v;
+  return fl()?.visitorId() || null;
 }
 
 function setCookie(name, value, days) {
@@ -70,8 +66,9 @@ export function captureRefFromUrl() {
   setCookie(REF_COOKIE, cleanRef, COOKIE_DAYS);
   lsSet(REF_COOKIE, JSON.stringify({ code: cleanRef, at: Date.now() }));
 
-  // Fire click tracker (non-blocking)
-  fireClickTracker(cleanRef);
+  // The partner's click count is measurement: only with analytics consent, now or when it is given on this page
+  const landing = { search: window.location.search, url: cleanUrl(window.location.href) };
+  whenAllowed('analytics', () => fireClickTracker(cleanRef, landing));
   return cleanRef;
 }
 
@@ -94,15 +91,15 @@ export function clearStoredRef() {
   lsRemove(REF_COOKIE);
 }
 
-async function fireClickTracker(refCode) {
+async function fireClickTracker(refCode, landing) {
   try {
-    const p = new URLSearchParams(window.location.search);
+    const p = new URLSearchParams(landing.search);
     await fetch(`${SUPABASE_URL}/functions/v1/track-click`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         ref_code: refCode,
-        landing_url: cleanUrl(window.location.href),
+        landing_url: landing.url,
         referrer: cleanUrl(document.referrer) || null,
         utm_source: p.get('utm_source'),
         utm_medium: p.get('utm_medium'),

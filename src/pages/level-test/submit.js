@@ -11,6 +11,7 @@ import { fireTikTokLeadEvents, normalizePhoneE164 } from '../../lib/tiktokPixel'
 import { getAttribution } from '../../lib/attribution';
 import { timedFetch } from '../../lib/timedFetch';
 import { trackOpenAILead } from '../../lib/openaiPixel';
+import { fl } from '../../lib/fl';
 
 const FN = `${SUPABASE_URL}/functions/v1/level-test-submit`;
 
@@ -106,15 +107,8 @@ export async function finishAttempt({ attemptId, lead, report }) {
 export function fireTracking(lead, report) {
   const eventId = `ltest_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
   try {
-    if (window.gtag) {
-      window.gtag('event', 'generate_lead', {
-        event_category: 'level_test',
-        event_label: report.level.code,
-        value: LEAD_VALUE_SAR,
-        currency: 'SAR',
-      });
-      window.gtag('event', 'conversion', { send_to: 'AW-9314838750', value: 1.0, currency: 'SAR' });
-    }
+    fl()?.track('generate_lead', { event_category: 'level_test', event_label: report.level.code, value: LEAD_VALUE_SAR, currency: 'SAR' });
+    fl()?.adsConversion({ value: 1.0, currency: 'SAR' });
   } catch { /* silent */ }
 
   try {

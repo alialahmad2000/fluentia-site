@@ -220,7 +220,7 @@ none.hidden=cards>0;status.hidden=!cards;
 if(!cards){none.querySelector(".eh-none-q").textContent="«"+q.value.trim()+"»";none.querySelector(".eh-all").textContent=group&&elsewhere?"ابحث في كل التصنيفات":"اعرض كل النماذج"}
 status.textContent=templates(total)+" في "+pages(cards)}
 function url(){try{history.replaceState(history.state,"",group?"#eg-"+group:location.pathname+location.search)}catch(e){}}
-function track(n,p){try{p.page_path=location.pathname;if(window.flTrack)window.flTrack(n,p,"ClickButton",{content_id:"email_hub",content_name:n});else if(window.gtag)window.gtag("event",n,p)}catch(e){}}
+function track(n,p){try{p.page_path=location.pathname;if(window.flTrack)window.flTrack(n,p,"ClickButton",{content_id:"email_hub",content_name:n})}catch(e){}}
 function fromHash(){var m=/^#eg-([a-z]+)$/.exec(location.hash);if(!m)return"";for(var i=0;i<groups.length;i++)if(groups[i].getAttribute("data-g")===m[1])return m[1];return""}
 /* bring the results back into view only when the reader has scrolled past their start */
 function reveal(){var t=root.querySelector(".eh-tools");if(t.getBoundingClientRect().top<0)t.scrollIntoView({block:"start"})}

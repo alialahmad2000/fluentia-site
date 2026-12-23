@@ -38,7 +38,7 @@ export default function PrivacyPolicy() {
           <strong>معلومات الطالب:</strong> مستواك اللغوي، أهدافك، ملاحظات الأداء، سجل الحضور، نتائج الاختبارات.
         </li>
         <li>
-          <strong>بيانات استخدام الموقع:</strong> IP، نوع المتصفح، الصفحات التي زرتها، مصدر الإحالة — عبر Google Analytics 4 و TikTok Pixel، وفقط بعد موافقتك في شريط الموافقة. قبل موافقتك لا تُضبط أي كوكيز تحليلية أو إعلانية، ويصل إلى Google Analytics قياس مجهول للزيارة فقط (بلا كوكيز وبلا معرّف).
+          <strong>بيانات استخدام الموقع:</strong> IP، نوع المتصفح، الصفحات التي زرتها، ما ضغطت عليه فيها، ومصدر الإحالة — عبر Google Analytics 4 و PostHog و TikTok Pixel و OpenAI Ads، وفقط بعد موافقتك في شريط الموافقة. قبل موافقتك، أو إذا اخترت «الضروري فقط»، لا نحمّل أي أداة تحليل أو إعلان ولا يصلها شيء عن زيارتك. ولا نرسل لهذه الأدوات ما تكتبه في النماذج ولا الروابط الخاصة بك.
         </li>
         <li>
           <strong>تسجيلات صوتية:</strong> عند إرسالك تسجيلات تدريب داخل منصة LMS فقط، وبإذنك الصريح. لا نسجّل كلاساتك الحية إلا بإخطار مسبق.
@@ -88,6 +88,12 @@ export default function PrivacyPolicy() {
           <strong>Resend</strong> — إرسال البريد الإلكتروني المعاملاتي.
         </li>
         <li>
+          <strong>Google Analytics 4</strong> — إحصاءات زيارات الموقع، بموافقتك على الكوكيز التحليلية فقط.
+        </li>
+        <li>
+          <strong>PostHog</strong> (خوادم في الاتحاد الأوروبي) — فهم استخدام الموقع: الصفحات والأزرار، وخرائط النقر والتمرير، وتسجيل تفاعلي للجلسة مع إخفاء كل حقول الإدخال، بموافقتك على الكوكيز التحليلية فقط. لا نسجّل صفحات الدفع ولا نماذج التقديم.
+        </li>
+        <li>
           <strong>Google Ads و TikTok Ads</strong> — قياس أداء الإعلانات، بموافقتك على الكوكيز التسويقية فقط. عند إرسالك نموذج تواصل بعد هذه الموافقة، تُرسَل نسخة مُشفَّرة تشفيراً أحادياً (SHA-256) من رقمك وبريدك إلى TikTok لمطابقة الإعلان الذي أوصلك إلينا، ولا يمكن استرجاع الرقم منها.
         </li>
         <li>
@@ -129,21 +135,22 @@ export default function PrivacyPolicy() {
         وسنرد خلال 30 يوماً.
       </P>
 
-      <H2>6. ملفات تعريف الارتباط (Cookies)</H2>
+      <H2 id="cookies">6. ملفات تعريف الارتباط (Cookies)</H2>
       <P>نستخدم ثلاث فئات من الكوكيز:</P>
       <Ul>
         <li>
-          <strong>ضرورية:</strong> لتشغيل الموقع وحفظ جلستك. لا يمكن تعطيلها.
+          <strong>ضرورية:</strong> لتشغيل الموقع وحفظ جلستك واختيارك في شريط الموافقة، ورمز الشريك إذا وصلتنا عن طريق رابط شريك. لا يمكن تعطيلها.
         </li>
         <li>
-          <strong>تحليلية:</strong> GA4 لفهم كيف يستخدم الزوار الموقع. اختيارية.
+          <strong>تحليلية:</strong> Google Analytics 4 و PostHog لفهم كيف يستخدم الزوار الموقع، مع معرّف عشوائي لا يدل عليك والمصدر الذي أوصلك إلينا، ويبقيان في متصفحك 90 يومًا من آخر زيارة. اختيارية.
         </li>
         <li>
           <strong>تسويقية:</strong> TikTok Pixel و Google Ads و OpenAI Ads لقياس أداء الإعلانات. اختيارية.
         </li>
       </Ul>
       <P>
-        يمكنك التحكم في تفضيلاتك عبر شريط الموافقة الذي يظهر عند أول زيارة، وتغيير اختيارك في أي وقت من هنا:{' '}
+        يمكنك التحكم في تفضيلاتك عبر شريط الموافقة الذي يظهر عند أول زيارة، وتغيير اختيارك في أي وقت من رابط «إعدادات
+        الخصوصية» أسفل صفحات الموقع أو من هنا. إذا سحبت موافقتك تتوقف الأدوات فورًا ونحذف ما حفظته في متصفحك:{' '}
         <button
           type="button"
           onClick={() => window.dispatchEvent(new Event('fluentia-open-cookie-settings'))}
@@ -263,9 +270,11 @@ export default function PrivacyPolicy() {
           </p>
           <p>
             <strong>Data we collect:</strong> name, email, phone, language level and goals,
-            performance notes, voice recordings (LMS only, with consent), site analytics (GA4,
-            TikTok Pixel, OpenAI Ads — only after you accept them in the consent banner; before that GA4 gets
-            cookieless, anonymous pings only). <strong>Payments:</strong> you enter your card details on the payment form
+            performance notes, voice recordings (LMS only, with consent), site analytics (IP, browser, the pages
+            you visit, what you press on them and how you reached us, through Google Analytics 4, PostHog, TikTok Pixel and
+            OpenAI Ads — only after you accept them in the consent banner; before that, or if you refuse, none of these tools
+            is loaded and nothing about your visit reaches them). What you type in forms and your private links are never sent
+            to them. <strong>Payments:</strong> you enter your card details on the payment form
             of {LEGAL.processorEn}; they never pass through or stay on our servers. We keep only the payment token
             Moyasar issues and the card's last 4 digits (for renewals and receipts), plus the amounts and dates paid.
           </p>
@@ -277,7 +286,9 @@ export default function PrivacyPolicy() {
             <strong>We share data with:</strong> Moyasar (SAMA-licensed payment gateway: payments, monthly renewals
             and tokenized card storage), Google Workspace, Supabase, Cloudflare, ElevenLabs,
             Anthropic (the LMS assistant and the «مستشار طلاقة» admissions chat on this site), Resend,
-            Google Ads, TikTok Ads (with marketing consent only; a one-way SHA-256 hash of the phone
+            Google Analytics 4 (site statistics, with analytics consent only), PostHog (EU servers; pages and buttons used,
+            click and scroll maps, and an interactive session replay with every input field hidden, with analytics consent only;
+            payment pages and application forms are not recorded), Google Ads, TikTok Ads (with marketing consent only; a one-way SHA-256 hash of the phone
             and email you submit is used to match the ad that brought you), OpenAI Ads (ChatGPT ad
             measurement, with marketing consent only). We do not sell your data.
           </p>
@@ -290,9 +301,12 @@ export default function PrivacyPolicy() {
             to exercise any right.
           </p>
           <p>
-            <strong>Cookies:</strong> essential (always on), analytics (optional), marketing
-            (optional). Nothing optional runs until you accept it in the consent banner; change your
-            choice any time with the «إعدادات ملفات تعريف الارتباط» button above.
+            <strong>Cookies:</strong> essential (always on: your session, your consent choice and a partner code if a
+            partner link brought you), analytics (optional: Google Analytics 4 and PostHog, with a random id that does not
+            identify you and the source that brought you, kept in your browser for 90 days after your last visit), marketing (optional: TikTok
+            Pixel, Google Ads, OpenAI Ads). Nothing optional runs until you accept it in the consent banner; change your
+            choice any time with «Privacy settings» at the bottom of the site's pages or the «إعدادات ملفات تعريف الارتباط»
+            button above. If you withdraw it, the tools stop at once and what they stored in your browser is deleted.
           </p>
           <p>
             <strong>Security:</strong> TLS 1.3 in transit, AES-256 at rest. <strong>Retention:</strong>{' '}

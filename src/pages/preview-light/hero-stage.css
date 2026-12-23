@@ -181,24 +181,6 @@ html .theme-light .hstg .dh-l-in { animation: none; }
   .theme-light .hstg-stage { --over: min(92px, calc((max(46vw, 100vw - 776px) - 322px) / 2)); height: auto; min-height: 0; }
   .theme-light .hstg-stage .hstg-said { font-size: clamp(22px, 2.2vw, 28px); }
 }
-/* first visit: the same cookie card (words, choices and consent logic untouched) as a slim bar at the bottom edge. At full
-   size it took a third of a phone screen, over the logos and the tabs. !important only because CookieBanner.jsx styles
-   itself inline. */
-body:has(.theme-light .hstg) [aria-labelledby="fluentia-cookie-title"] {
-  bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important; inset-inline: 8px !important;
-  max-height: calc(100vh - 24px); overflow-y: auto; padding: 10px 12px !important; font-size: 13px; line-height: 1.6;
-}
-body:has(.theme-light .hstg) #fluentia-cookie-title,
-body:has(.theme-light .hstg) #fluentia-cookie-body { display: inline; margin: 0 !important; font-size: 13px !important; line-height: 1.6 !important; }
-body:has(.theme-light .hstg) #fluentia-cookie-title { margin-inline-end: 8px !important; }
-body:has(.theme-light .hstg) [aria-labelledby="fluentia-cookie-title"] > div:last-child { align-items: center; margin-top: 8px; }
-body:has(.theme-light .hstg) [aria-labelledby="fluentia-cookie-title"] .flu-cookie-btn { min-height: 44px; padding: 0 14px; font-size: 14px; }
-body:has(.theme-light .hstg) [aria-labelledby="fluentia-cookie-title"] .flu-cookie-btn-ghost { margin-inline-start: auto; }
-body:has(.theme-light .hstg) [aria-labelledby="fluentia-cookie-title"] .flu-cookie-toggle { margin-top: 8px; margin-bottom: 0; }
-/* side by side: the card (centred by its inline style) sits on the copy side, not over the gold card */
-@media (min-width: 1024px) {
-  body:has(.theme-light .hstg) [aria-labelledby="fluentia-cookie-title"] { margin-inline-start: 0 !important; max-width: min(720px, calc(54vw - 24px)) !important; }
-}
 @media (min-width: 1200px) {
   .theme-light .hstg-copy { padding: 24px 64px 24px 48px; }
   .theme-light .hstg-copy .dh-logos { --k: 1; gap: 34px; }

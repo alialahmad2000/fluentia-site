@@ -37,12 +37,14 @@ export const LEGAL = {
 export const LEGAL_LINE_AR = `${LEGAL.brandAr} (${LEGAL.brandEn}) · ${LEGAL.nameAr} · ${LEGAL.crLabelAr}: ${LEGAL.cr} · ${LEGAL.addressShortAr}`;
 export const LEGAL_LINE_EN = `${LEGAL.brandEn} (${LEGAL.brandAr}) · ${LEGAL.nameEn} · CR (Unified No.): ${LEGAL.cr} · Al Mabuth Dist., Madinah 42362, Saudi Arabia`;
 
-/** The four policy pages, in the order every footer lists them. */
+/** The four policy pages, in the order every footer lists them, then the consent choice: public/t/fl-track.js opens the
+ *  privacy settings in place on any link that ends in /privacy#cookies; without JavaScript it is the cookies section. */
 export const LEGAL_LINKS = [
   { href: "/terms", ar: "الشروط والأحكام", en: "Terms & Conditions" },
   { href: "/privacy", ar: "سياسة الخصوصية", en: "Privacy Policy" },
   { href: "/subscription-policy", ar: "سياسة الاشتراك والإلغاء والاسترداد", en: "Subscription, Cancellation & Refund Policy" },
   { href: "/complaints", ar: "الشكاوى والمقترحات", en: "Complaints & Suggestions" },
+  { href: "/privacy#cookies", ar: "إعدادات الخصوصية", en: "Privacy settings" },
 ];
 
 /** Accepted payment methods, in display order. */
@@ -56,7 +58,7 @@ export const LEGAL_DATES = {
   termsEffective: { iso: "2026-03-23", ar: "23 مارس 2026", en: "March 23, 2026" },
   termsUpdated: { iso: "2026-12-17", ar: "17 ديسمبر 2026", en: "December 17, 2026" },
   privacyEffective: { iso: "2026-03-23", ar: "23 مارس 2026", en: "March 23, 2026" },
-  privacyUpdated: { iso: "2026-12-22", ar: "22 ديسمبر 2026", en: "December 22, 2026" },
+  privacyUpdated: { iso: "2026-12-24", ar: "24 ديسمبر 2026", en: "December 24, 2026" },
   subscriptionUpdated: { iso: "2026-12-10", ar: "10 ديسمبر 2026", en: "December 10, 2026" },
   complaintsUpdated: { iso: "2026-12-04", ar: "4 ديسمبر 2026", en: "December 4, 2026" },
 };

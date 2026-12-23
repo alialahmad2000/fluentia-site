@@ -4,6 +4,7 @@
  * page never reads a table. Calls never throw: a network blip must not cost
  * anyone their place in the test.
  * ========================================================================== */
+import { allowed } from '../../lib/fl';
 import { SUPABASE_URL } from '../../utils/tracking';
 import { getStoredRef, getVisitorId } from '../../utils/affiliateTracking';
 import { getAttribution } from '../../lib/attribution';
@@ -27,10 +28,10 @@ async function call(action, payload, { keepalive = false } = {}) {
   }
 }
 
-/** Click ids live on the first URL only; keep them for the session. */
+/** Click ids live on the first URL only; kept for the session, and only for a visitor who accepted marketing. */
 const CLICK_KEY = 'lt2_click';
 export function clickIds() {
-  if (typeof window === 'undefined') return {};
+  if (typeof window === 'undefined' || !allowed('marketing')) return {};
   try {
     const q = new URLSearchParams(window.location.search);
     const fresh = {};

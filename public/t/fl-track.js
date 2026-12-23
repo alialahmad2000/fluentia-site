@@ -1,0 +1,785 @@
+/*
+ * fl-track.js: the ONE measurement layer of fluentia.academy (React pages, /tour and every static page).
+ *
+ * Loaded with `defer` in every <head> (React: vite plugin in vite.config.js; static: scripts/build-guide.mjs). It owns the
+ * consent choice and its banner, the clean form of an address, the visit's source (first / last touch), the shared visitor id,
+ * and it is the only file that downloads Google, TikTok, OpenAI or PostHog code.
+ * Rules: docs/review-round2/E-TRACKING.md. How to use it: docs/review-round2/HANDOFF-E.md («API»).
+ *
+ *  1. Nothing non-essential is requested, sent, written or read before the visitor says yes.
+ *       analytics -> GA4, PostHog, flu_touch, flu_vid     marketing -> TikTok, Google Ads, OpenAI Ads, flu_click
+ *  2. No name, phone, email, free text or link token leaves through here (allow-list + value rules + clean addresses).
+ *  3. It never throws into the page. If it is blocked the site works, and nothing is measured.
+ *
+ * Plain JS on purpose (no bundler, no imports): the same bytes run everywhere. The build minifies the copy in dist/.
+ */
+(function (w, d) {
+  "use strict";
+  if (w.FL) return;
+
+  var GA = "G-19G2SJ1WYL", AW = "AW-9314838750", TT = "D79DFR3C77UA3HU6E70G";
+  var PH_KEY = "phc_kMPgGRYGkRnkqWLc5HMuhv6gi4THooPzEhgYKViw5fSD", PH_HOST = "https://eu.i.posthog.com"; // public client key, the same project the platform uses
+  var DAY = 864e5;
+  var me = d.currentScript, OA = (me && me.getAttribute("data-oa")) || "";
+  if (/%/.test(OA)) OA = "";
+  var NOADS = !!(me && me.hasAttribute("data-no-ads")); // /tools/cv: the page holds a CV, no ad pixel on it
+  var PROD = /(^|\.)fluentia\.academy$/.test(location.hostname);
+  var PREVIEW = /^\/home-dark(\/|$)/.test(location.pathname); // rollback copy of the old homepage: events go to the console only
+  if (PREVIEW) w.__previewNoTrack = true;
+
+  function noop() {}
+  function safe(fn) { return function () { try { return fn.apply(this, arguments); } catch (e) { if (!PROD && w.console) console.warn("[fl-track]", e); } }; }
+  function store(name) { try { return w[name]; } catch (e) { return null; } }
+  var LS = store("localStorage"), SS = store("sessionStorage");
+  function get(s, k) { try { return s.getItem(k); } catch (e) { return null; } }
+  function set(s, k, v) { try { s.setItem(k, v); } catch (e) { /* blocked storage */ } }
+  function del(s, k) { try { s.removeItem(k); } catch (e) { /* blocked storage */ } }
+  function parse(t) { try { return JSON.parse(t); } catch (e) { return null; } }
+  function cookie(n) { var m = ("; " + d.cookie).match(new RegExp("; " + n.replace(/[$.*+?^{}()|[\]\\]/g, "\\$&") + "=([^;]*)")); return m ? m[1] : null; }
+  function setCookie(n, v, days) {
+    try { d.cookie = n + "=" + v + (PROD ? ";domain=fluentia.academy;secure" : "") + ";path=/;max-age=" + Math.round(days * 86400) + ";samesite=lax"; } catch (e) { /* blocked */ }
+  }
+
+  /* ── 1. Addresses ──────────────────────────────────────────────────────────────────────────────────────────────────
+     The only form of an address or referrer that may leave: the token part of a private path becomes ":token", every query key
+     except utm_* (and Google's own ad-click ids, with marketing consent) is dropped, another site is reduced to its origin.
+     TikTok, OpenAI, the Ads tag and PostHog read location themselves, so they never run on a private address; gtag.js (its own
+     diagnostic ping repeats the raw path) is not loaded where the token is in the path. */
+  var ROUTE = /^((?:\/en)?\/(?:m|i|r|join\/meeting|join\/group\/s|careers\/invite|careers\/pledge|enroll-b|enroll|renew|verify))\/[^/]+.*$/;
+  var GCLICK = /^(gclid|gbraid|wbraid|dclid|gad_[a-z]+|srsltid)$/, UTM = /^utm_[a-z_]+$/;
+  var CLICK = /clid$|^(msclkid|oppref|igsh|igshid|li_fat_id|_branch_match_id|mc_[ce]id|tt_\w+)$/i, SECRET = /^(t|o|k|cid|id|name|code|phone|email|token|resume|vid)$/;
+  var PERSON = /@|%40|\d{9}/, OWN = /(^|\.)(fluentia\.academy|fluentia\.online|fluentia-site\.vercel\.app|localhost|127\.0\.0\.1)$/;
+  function clean(u, noClickIds) {
+    if (!u) return "";
+    try {
+      var x = new URL(u, location.origin);
+      if (!/^https?:$/.test(x.protocol)) return String(u).split(/[?#]/)[0];
+      if (x.hostname !== location.hostname && !/(^|\.)fluentia\.academy$/.test(x.hostname)) return x.origin + "/";
+      var q = [];
+      x.searchParams.forEach(function (v, k) { if (v && ((UTM.test(k) && !PERSON.test(v)) || (!noClickIds && GCLICK.test(k)))) q.push(k + "=" + encodeURIComponent(v)); });
+      return x.origin + x.pathname.replace(ROUTE, "$1/:token") + (q.length ? "?" + q.join("&") : "");
+    } catch (e) { return ""; }
+  }
+  function cleanPath(p) { return String(p || "").split(/[?#]/)[0].replace(ROUTE, "$1/:token"); }
+  function isPrivate() {
+    try {
+      if (ROUTE.test(location.pathname)) return "path";
+      if (/^\/(checkout\/welcome|partners\/submitted)\/?$/.test(location.pathname)) return "query";
+      var hit = "";
+      new URLSearchParams(location.search).forEach(function (v, k) {
+        if (!UTM.test(k) && !GCLICK.test(k) && !CLICK.test(k) && (SECRET.test(k) || PERSON.test(v) || /[\w-]{20,}/.test(v))) hit = "query";
+      });
+      return hit;
+    } catch (e) { return "path"; }
+  }
+  var rawRef = "";
+  try {
+    rawRef = d.referrer || "";
+    var cr = clean(rawRef, true);
+    if (rawRef && cr !== rawRef) Object.defineProperty(d, "referrer", { configurable: true, get: function () { return cr; } });
+  } catch (e) { /* the SDKs then read the browser's own value: never on a private address */ }
+
+  /* ── 2. Consent ────────────────────────────────────────────────────────────────────────────────────────────────────
+     localStorage fluentia_cookie_consent_v1 { essential, analytics, marketing, decidedAt, v }. v 2 = chosen on the text that names
+     screen recording; an older choice stays valid for everything else and is not asked again. Shared with the subdomains through
+     fluentia_ana_consent / fluentia_mkt_consent (1 | 0). */
+  var CK = "fluentia_cookie_consent_v1", consent = null, listeners = [];
+  function norm(c) { return c && typeof c === "object" ? { essential: true, analytics: !!c.analytics, marketing: !!c.marketing, decidedAt: c.decidedAt || null, v: c.v === 2 ? 2 : 1 } : null; }
+  function readConsent() {
+    var c = norm(parse(get(LS, CK) || "null"));
+    if (PROD) {
+      var a = cookie("fluentia_ana_consent"), m = cookie("fluentia_mkt_consent");
+      if (/^[01]$/.test(a || "") && /^[01]$/.test(m || "") && (!c || c.analytics !== (a === "1") || c.marketing !== (m === "1"))) {
+        c = { essential: true, analytics: a === "1", marketing: m === "1", decidedAt: new Date().toISOString(), v: 1 }; // chosen on another fluentia.academy surface
+        set(LS, CK, JSON.stringify(c));
+      }
+    }
+    return c;
+  }
+  function shareConsent(c) {
+    if (!PROD) return;
+    setCookie("fluentia_ana_consent", c.analytics ? 1 : 0, 180);
+    setCookie("fluentia_mkt_consent", c.marketing ? 1 : 0, 180);
+  }
+  function setConsent(next) {
+    var c = norm(next);
+    if (!c) return null;
+    c.decidedAt = new Date().toISOString();
+    c.v = 2;
+    set(LS, CK, JSON.stringify(c));
+    shareConsent(c);
+    applyConsent(c, true);
+    return c;
+  }
+  function applyConsent(c, byHand) {
+    var was = consent || { analytics: false, marketing: false };
+    consent = c;
+    w.__consent = c;
+    if (was.analytics && !c.analytics) stopAnalytics();
+    if (was.marketing && !c.marketing) stopMarketing();
+    if (!c.analytics) wipe("a");
+    if (!c.marketing) wipe("m");
+    if (c.analytics) keepAnalytics();
+    if (c.marketing) keepClicks();
+    startTools(byHand);
+    flush();
+    if (byHand) {
+      try { w.dispatchEvent(new CustomEvent("fluentia-consent-updated", { detail: c })); } catch (e) { /* old browser */ }
+      listeners.forEach(function (fn) { safe(fn)(c); });
+    }
+  }
+
+  // What each kind of consent may leave on the device. Refusing, or withdrawing, removes it.
+  var OWNED = {
+    a: { ls: /^(flu_vid|flu_attr_first|flu_attr_raw|flu_hero_variant|ph_|__ph_)/, ss: /^(flu_attr_last|flu_phq|utm_source$|ph_)/, ck: /^(_ga|_gid|_gat|ph_|__ph_|flu_touch$)/ },
+    m: { ls: /^(flu_oppref|_gcl_|tt_|_tt|ttcsid|oaiq|__oaiq|__oppref)/, ss: /^(lt2_click$|tt_|_tt|ttcsid|oaiq|__oaiq)/, ck: /^(_gcl_|_ttp$|_tt_|ttclid$|ttcsid|__oaiq|__oppref|__obref$|oaiq|flu_click$)/ },
+  };
+  function wipe(kind) {
+    var r = OWNED[kind];
+    [[LS, r.ls], [SS, r.ss]].forEach(function (p) {
+      try { for (var i = p[0].length - 1; i >= 0; i--) { var k = p[0].key(i); if (k && p[1].test(k)) p[0].removeItem(k); } } catch (e) { /* blocked storage */ }
+    });
+    try {
+      d.cookie.split("; ").forEach(function (c) {
+        var n = c.split("=")[0];
+        if (!r.ck.test(n)) return;
+        var h = location.hostname.split("."), out = n + "=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT";
+        d.cookie = out;
+        for (var i = 0; i < h.length - 1; i++) d.cookie = out + ";domain=." + h.slice(i).join(".");
+      });
+    } catch (e) { /* blocked */ }
+  }
+
+  /* ── 3. Where the visit came from ──────────────────────────────────────────────────────────────────────────────────
+     Click ids and a search / social referrer are translated into utm_* when the address has none, so an organic Google visit is
+     google / organic, not "direct". Without analytics consent the touch lives in memory only (this page view and its route changes).
+     With it: cookie flu_touch on .fluentia.academy, 90 days { v, id, f: first, l: last }. */
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  var CLICK_IDS = [["gclid", "google", "cpc"], ["gbraid", "google", "cpc"], ["wbraid", "google", "cpc"], ["ttclid", "tiktok", "paid"], ["ScCid", "snapchat", "paid"], ["fbclid", "facebook", "social"], ["twclid", "twitter", "paid"], ["msclkid", "bing", "cpc"]];
+  // AI assistants come FIRST: gemini.google.com would otherwise read as google organic.
+  var REFERRERS = [
+    [/(^|\.)(chatgpt\.com|chat\.openai\.com)$/, "chatgpt.com", "ai"], [/(^|\.)perplexity\.ai$/, "perplexity.ai", "ai"],
+    [/^(gemini|bard|aistudio|notebooklm)\.google\.com$/, "gemini.google.com", "ai"], [/^(copilot\.microsoft\.com|copilot\.com)$/, "copilot.microsoft.com", "ai"],
+    [/(^|\.)claude\.ai$/, "claude.ai", "ai"], [/(^|\.)google\./, "google", "organic"], [/(^|\.)bing\.com$/, "bing", "organic"],
+    [/(^|\.)duckduckgo\.com$/, "duckduckgo", "organic"], [/(^|\.)yahoo\./, "yahoo", "organic"], [/(^|\.)yandex\./, "yandex", "organic"],
+    [/(^|\.)tiktok\.com$/, "tiktok", "social"], [/(^|\.)instagram\.com$/, "instagram", "social"], [/(^|\.)(facebook\.com|fb\.me|l\.facebook\.com)$/, "facebook", "social"],
+    [/(^|\.)(t\.co|twitter\.com|x\.com)$/, "twitter", "social"], [/(^|\.)snapchat\.com$/, "snapchat", "social"], [/(^|\.)youtube\.com$/, "youtube", "social"],
+    [/(^|\.)linkedin\.com$/, "linkedin", "social"], [/(^|\.)(whatsapp\.com|wa\.me)$/, "whatsapp", "social"],
+  ];
+  /** One touch from an address + referrer. null = it says nothing (a direct visit). */
+  function readTouch(search, referrer, pathname, at, prev) {
+    var params, t = {}, host = "", path = "", i;
+    try { params = new URLSearchParams(search); } catch (e) { return null; }
+    UTM_KEYS.forEach(function (k) { var v = params.get(k); if (v && !PERSON.test(v)) t[k] = v.slice(0, 100); });
+    if (t.utm_source) t.utm_explicit = true; // the address said it (vs. translated below)
+    for (i = 0; i < CLICK_IDS.length; i++) {
+      if (!params.get(CLICK_IDS[i][0])) continue;
+      t.click_id_type = CLICK_IDS[i][0];
+      if (!t.utm_source) t.utm_source = CLICK_IDS[i][1];
+      if (!t.utm_medium) t.utm_medium = CLICK_IDS[i][2];
+      break;
+    }
+    try { if (referrer) { var r = new URL(referrer); host = r.hostname; path = r.pathname; } } catch (e) { /* opaque */ }
+    var external = host && !OWN.test(host);
+    if (external) t.referrer = host;
+    if (!t.utm_source && external && /(^|\.)bing\.com$/.test(host) && path.indexOf("/chat") === 0) { t.utm_source = "copilot.microsoft.com"; t.utm_medium = "ai"; } // Copilot inside Bing
+    if (!t.utm_source && external) {
+      var hit = null;
+      for (i = 0; i < REFERRERS.length && !hit; i++) if (REFERRERS[i][0].test(host)) hit = REFERRERS[i];
+      t.utm_source = hit ? hit[1] : host;
+      t.utm_medium = hit ? hit[2] : "referral";
+    }
+    // «مجلة طلاقة»: a visit to /journal or /journal/<slug> without explicit UTMs is the journal's own touch; what brought the
+    // reader is kept in utm_content («via:google»).
+    var j = pathname.match(/^\/journal(?:\/([^/]+))?\/?$/);
+    if (j && !params.get("utm_source")) {
+      var via = t.utm_source || (prev && prev.utm_source === "journal" ? (prev.utm_content || "").replace(/^via:/, "") : prev && prev.utm_source) || "";
+      var slug = "index";
+      try { if (j[1]) slug = decodeURIComponent(j[1]).slice(0, 100); } catch (e) { /* malformed */ }
+      t.utm_source = "journal";
+      t.utm_medium = t.utm_medium || "editorial";
+      t.utm_campaign = slug;
+      if (via) t.utm_content = ("via:" + via).slice(0, 100);
+    }
+    if (!t.utm_source) return null;
+    t.landing_path = cleanPath(pathname).slice(0, 120);
+    t.at = at || Date.now();
+    return t;
+  }
+  var SHORT = [["s", "utm_source"], ["m", "utm_medium"], ["c", "utm_campaign"], ["ct", "utm_content"], ["t", "utm_term"], ["r", "referrer"], ["l", "landing_path"], ["at", "at"], ["k", "click_id_type"]];
+  function shorten(t) { if (!t) return null; var o = {}; SHORT.forEach(function (p) { if (t[p[1]]) o[p[0]] = typeof t[p[1]] === "string" ? t[p[1]].slice(0, 80) : t[p[1]]; }); if (t.utm_explicit) o.e = 1; return o; }
+  function lengthen(o) { if (!o || !o.s) return null; var t = {}; SHORT.forEach(function (p) { if (o[p[0]]) t[p[1]] = o[p[0]]; }); if (o.e) t.utm_explicit = true; return t; }
+  var fresh = function (t) { return t && Date.now() - (t.at || 0) <= 90 * DAY ? t : null; };
+
+  var mem = { id: null, first: null, last: null };
+  var land = { s: location.search, p: location.pathname, at: Date.now() };
+  function landing(prev) { return readTouch(land.s, rawRef, land.p, land.at, prev); }
+  /** What the address says now. The referrer belongs to the landing address only: after a route change it proves nothing. */
+  function live(prev) { return readTouch(location.search, location.pathname === land.p && location.search === land.s ? rawRef : "", location.pathname, 0, prev); }
+  function newId() {
+    var r = "";
+    try { var b = new Uint32Array(2); w.crypto.getRandomValues(b); r = b[0].toString(36) + b[1].toString(36); } catch (e) { r = Math.random().toString(36).slice(2); }
+    return "v_" + r + Date.now().toString(36);
+  }
+  /** Analytics consent is on: read what is stored (moving the old keys once), add this visit, write the cookie. */
+  function keepAnalytics() {
+    var c = null;
+    try { c = parse(decodeURIComponent(cookie("flu_touch") || "")); } catch (e) { /* malformed */ }
+    var f = fresh(lengthen(c && c.f)), l = fresh(lengthen(c && c.l));
+    if (!f) {
+      f = fresh(parse(get(LS, "flu_attr_first") || "null"));
+      var raw = parse(get(LS, "flu_attr_raw") || "null"); // a landing the old homepage loader kept
+      if (!f && raw && raw.at) f = fresh(readTouch(raw.s || "", raw.r || "", raw.p || "/", raw.at));
+    }
+    if (!l) l = fresh(parse(get(SS, "flu_attr_last") || "null"));
+    ["flu_attr_first", "flu_attr_raw"].forEach(function (k) { del(LS, k); });
+    ["flu_attr_last", "utm_source"].forEach(function (k) { del(SS, k); });
+    var id = (c && /^v[_-][a-z0-9]{6,48}$/i.test(c.id || "") && c.id) || get(LS, "flu_vid") || mem.id || newId();
+    var now = landing(l);
+    if (now) { if (!f) f = now; l = now; }
+    mem = { id: id, first: f || null, last: l || null };
+    del(LS, "flu_vid"); // the id lives in the cookie only, so it ends with it
+    var out = { v: 1, id: id };
+    if (f) out.f = shorten(f);
+    if (l) out.l = shorten(l);
+    setCookie("flu_touch", encodeURIComponent(JSON.stringify(out)), 90);
+    // the headline this visitor is seeing (assigned in memory by the head script) stays the same on the next visit
+    if (/^[ab]$/.test(w.__heroVariant || "") && /^\/(index\.html)?$/.test(location.pathname) && !/bot|crawl|spider|lighthouse|pagespeed/i.test(navigator.userAgent || "")) set(LS, "flu_hero_variant", w.__heroVariant);
+  }
+  function touch() {
+    return { now: live(mem.last), first: mem.first, last: mem.last };
+  }
+  function visitorId() { return consent && consent.analytics ? mem.id : null; }
+
+  // Ad click ids: cookie flu_click, 30 days, marketing consent only.
+  var CLICK_KEYS = ["gclid", "gbraid", "wbraid", "ttclid", "ScCid", "fbclid", "twclid", "msclkid", "oppref"], clicks = {};
+  function keepClicks() {
+    var old = {};
+    try { old = parse(decodeURIComponent(cookie("flu_click") || "")) || {}; } catch (e) { /* malformed */ }
+    var op = parse(get(LS, "flu_oppref") || "null"), found = false, out = {}, size = 0;
+    if (op && op.v && op.exp > Date.now() && !old.oppref) { old.oppref = String(op.v); found = true; }
+    del(LS, "flu_oppref");
+    try { var q = new URLSearchParams(location.search); CLICK_KEYS.forEach(function (k) { var v = q.get(k); if (v) { old[k] = v; found = true; } }); } catch (e) { /* none */ }
+    CLICK_KEYS.forEach(function (k) { var v = old[k]; if (typeof v !== "string" || !v || !/^[\w.~+/=:-]+$/.test(v)) return; v = v.slice(0, 512); size += v.length; if (size < 2600) out[k] = v; });
+    clicks = out;
+    if (found) setCookie("flu_click", encodeURIComponent(JSON.stringify(out)), 30);
+  }
+  function clickIds() { var o = {}; if (consent && consent.marketing) for (var k in clicks) o[k] = clicks[k]; return o; }
+
+  /* ── 4. What an event may carry ────────────────────────────────────────────────────────────────────────────────── */
+  var KEYS = {};
+  ("page_path page_type surface lang utm_source utm_medium utm_campaign utm_content first_source hero_variant title seconds max_scroll percent cta_id cta_type cta_text section " +
+    "package package_name package_interest destination host seats_left faq_id question_id page topic value currency reason reason_code stage step event_id transaction_id form_id form_location " +
+    "slug variant field template file_name tool mode where has_results filter group role goal method level confidence source medium campaign link_text contact_type via target type work pages " +
+    "result cefr status lane src key tier_id items content_type item_id verdict scene typed story_id budget position score total sector event_category event_label path send_to event_callback " +
+    "event_timeout test_version attempt").split(" ").forEach(function (k) { KEYS[k] = 1; });
+  /** A long run that is not words: hex, 20+ letters and digits, or the mixed case + digits of a base64 link. */
+  function isToken(s) {
+    return (s.match(/[\w-]{16,}/g) || []).some(function (r) {
+      if (!/\d/.test(r) || !/[A-Za-z]/.test(r)) return false;
+      return /^[0-9a-f]+$/i.test(r) || /[A-Za-z0-9]{20,}/.test(r) || (/[A-Z]/.test(r) && /[a-z]/.test(r));
+    });
+  }
+  var AS_IS = { event_id: 1, transaction_id: 1, send_to: 1 };
+  function drop(k, why) { if (!PROD && w.console) console.warn("[fl-track] dropped «" + k + "»: " + why); }
+  function text(k, v) {
+    var s = v.trim();
+    if (AS_IS[k]) return s.slice(0, 120);
+    if (/^\/[^/]/.test(s) || s === "/") return (cleanPath(s) + (/^[^?]*#[\w-]{1,60}$/.test(s) ? "#" + s.split("#")[1] : "")).slice(0, 200);
+    if (/^https?:\/\//i.test(s)) return clean(s, true).slice(0, 200);
+    var digits = s.replace(/[٠-٩]/g, function (c) { return String(c.charCodeAt(0) - 1632); }).replace(/[\s()+-]/g, "");
+    if (/\S@\S+\.\S/.test(s)) return drop(k, "looks like an email"), undefined;
+    if (/\d{9}/.test(digits)) return drop(k, "looks like a phone number"), undefined;
+    if (/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-/i.test(s)) return drop(k, "looks like an id"), undefined;
+    if (isToken(s)) return drop(k, "looks like a token"), undefined;
+    return s.slice(0, 80);
+  }
+  function allowed(props) {
+    var out = {}, k, v;
+    for (k in props || {}) {
+      v = props[k];
+      if (v === undefined || v === null || v === "") continue;
+      if (!KEYS[k]) { drop(k, "not on the allow-list"); continue; }
+      if (typeof v === "string") v = text(k, v);
+      else if (typeof v === "function") { if (k !== "event_callback") continue; }
+      else if (typeof v === "object") { if (k !== "items" || !Array.isArray(v)) { drop(k, "objects are not sent"); continue; } }
+      else if (typeof v === "number" && !isFinite(v)) continue;
+      if (v !== undefined) out[k] = v;
+    }
+    return out;
+  }
+  var TYPES = [[/^\/$/, "home"], [/^\/(prices|packages)/, "prices"], [/^\/business/, "business"], [/^\/checkout\/welcome/, "checkout_welcome"], [/^\/checkout/, "checkout"], [/^\/register/, "register"],
+    [/^\/(level-test|test)/, "level_test"], [/^\/journal/, "journal"], [/^\/articles/, "article"], [/^\/guide/, "guide"], [/^\/emails/, "email"], [/^\/tools\/cv/, "cv"], [/^\/tools/, "tool"],
+    [/^\/stories/, "story"], [/^\/(en\/)?careers/, "careers"], [/^\/work-english/, "work_english"], [/^\/private/, "private"], [/^\/executive/, "executive"], [/^\/(meeting|interview|schedule|book|m\/)/, "meeting"],
+    [/^\/waves/, "waves"], [/^\/partners/, "partners"], [/^\/join/, "join"], [/^\/start/, "start"], [/^\/tour/, "tour"], [/^\/verbs/, "verbs"], [/^\/(privacy|terms|subscription-policy|complaints)/, "legal"], [/^\/about/, "about"]];
+  function pageType(p) { for (var i = 0; i < TYPES.length; i++) if (TYPES[i][0].test(p)) return TYPES[i][1]; return "other"; }
+  function langNow() { return /^\/en(\/|$)/.test(location.pathname) || /^en/.test(d.documentElement.lang || "") ? "en" : "ar"; }
+  function hero() {
+    var v = w.__heroVariant;
+    if (v !== "a" && v !== "b") v = consent && consent.analytics ? get(LS, "flu_hero_variant") : null;
+    return v === "a" || v === "b" ? v : null;
+  }
+  function common() {
+    var path = cleanPath(location.pathname), t = touch(), c = t.now || t.last || t.first || {}, h = hero();
+    var o = { page_path: path, page_type: pageType(path), surface: "site", lang: langNow() };
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { var v = c[k] && text(k, c[k]); if (v) o[k] = v; });
+    if (t.first && t.first.utm_source) o.first_source = text("first_source", t.first.utm_source);
+    if (h) o.hero_variant = h;
+    return o;
+  }
+  function merge() { var o = {}; for (var i = 0; i < arguments.length; i++) for (var k in arguments[i] || {}) if (arguments[i][k] !== undefined) o[k] = arguments[i][k]; return o; }
+
+  /* ── 5. The gate ───────────────────────────────────────────────────────────────────────────────────────────────────
+     Every call to a tool goes through send(tool, fn). No choice yet: it waits in memory (never on the device), goes out if the
+     visitor accepts on this page, and is forgotten if they refuse or leave. */
+  var waiting = [];
+  function here(tool) { // may this tool see this address at all?
+    if (tool === "google" || tool === "ga") return isPrivate() !== "path";
+    return !isPrivate() && !(NOADS && tool !== "posthog");
+  }
+  function may(tool) {
+    if (!consent || PREVIEW) return false;
+    if (tool === "google") return consent.analytics || (consent.marketing && here("ads"));
+    if (tool === "ga" || tool === "posthog") return consent.analytics;
+    return consent.marketing;
+  }
+  function send(tool, fn, label) {
+    if (PREVIEW) { if (w.console) console.log("[preview] would fire: " + label); return; }
+    if (!here(tool)) return;
+    if (consent) { if (may(tool)) safe(fn)(); return; }
+    if (waiting.length < 120) waiting.push([tool, fn]);
+  }
+  function flush() {
+    if (!consent) return;
+    var list = waiting;
+    waiting = [];
+    list.forEach(function (x) { if (may(x[0])) safe(x[1])(true); });
+  }
+
+  /* ── 6. When the tools load ────────────────────────────────────────────────────────────────────────────────────────
+     TikTok and OpenAI at the page's load event. Google after load AND the first touch / scroll / key, or 5 s (7 s on the level
+     test). PostHog two seconds after Google. Accepting in the banner loads them at once. */
+  var loadedAt = false, gaGo = false, afterLoad = [], afterTouch = [];
+  function onLoad(fn) { if (loadedAt) setTimeout(fn, 0); else afterLoad.push(fn); }
+  function onTouch(fn) { if (gaGo) setTimeout(fn, 0); else afterTouch.push(fn); }
+  var FIRST = ["pointerdown", "keydown", "scroll", "touchstart"];
+  function goGoogle() {
+    if (gaGo) return;
+    gaGo = true;
+    FIRST.forEach(function (t) { w.removeEventListener(t, goGoogle, true); });
+    afterTouch.splice(0).forEach(function (fn) { setTimeout(fn, 0); });
+  }
+  function windowLoaded() {
+    if (loadedAt) return;
+    loadedAt = true;
+    afterLoad.splice(0).forEach(function (fn) { setTimeout(fn, 0); });
+    FIRST.forEach(function (t) { w.addEventListener(t, goGoogle, { capture: true, passive: true }); });
+    setTimeout(goGoogle, /^\/(level-test|test)(\/|$)/.test(location.pathname) ? 7000 : 5000);
+  }
+  if (d.readyState === "complete") windowLoaded(); else w.addEventListener("load", windowLoaded, { once: true });
+  function script(src, fail) {
+    var s = d.createElement("script");
+    s.async = true;
+    s.src = src;
+    if (fail) s.onerror = fail;
+    d.head.appendChild(s);
+  }
+
+  /* Google (GA4 + Ads) */
+  var g = { up: false, said: "", ga: false, aw: false, js: false, failed: false };
+  function gtag() { w.dataLayer.push(arguments); }
+  function loc() { return clean(location.href, !(consent && consent.marketing)); }
+  function modes() { var a = consent.analytics ? "granted" : "denied", m = consent.marketing ? "granted" : "denied"; return { analytics_storage: a, ad_storage: m, ad_user_data: m, ad_personalization: m }; }
+  function startGoogle() {
+    if (!may("google") || !here("google")) return;
+    var say = JSON.stringify(modes());
+    if (!g.up) {
+      g.up = true;
+      w.dataLayer = w.dataLayer || [];
+      gtag("consent", "default", merge(modes(), { functionality_storage: "granted", security_storage: "granted" }));
+      gtag("set", "ads_data_redaction", !consent.marketing);
+      gtag("js", new Date());
+      gtag("set", { page_location: loc(), page_referrer: clean(rawRef, true) });
+      var h = hero();
+      if (h) gtag("set", "user_properties", { hero_variant: h });
+    } else if (say !== g.said) {
+      gtag("consent", "update", modes());
+      gtag("set", "ads_data_redaction", !consent.marketing);
+    }
+    g.said = say;
+    if (consent.analytics) {
+      w["ga-disable-" + GA] = false;
+      if (!g.ga) { g.ga = true; gtag("config", GA, merge({ send_page_view: false }, hero() ? { hero_variant: hero() } : null)); }
+    }
+    if (consent.marketing && !g.aw && here("ads")) { g.aw = true; gtag("config", AW); }
+    if (!g.js) {
+      g.js = true;
+      onTouch(function () {
+        if (!may("google") || !here("google")) { g.js = false; return; }
+        script("https://www.googletagmanager.com/gtag/js?id=" + (consent.analytics ? GA : AW), function () { g.failed = true; });
+      });
+    }
+  }
+
+  /* TikTok: the official snippet's queue, created only with marketing consent */
+  var tk = { up: false, failed: false };
+  function startTikTok() {
+    if (!may("tiktok") || !here("tiktok")) return;
+    if (tk.up) { if (tk.held) { tk.held = false; w.ttq.grantConsent(); } return; }
+    tk.up = true;
+    w.TiktokAnalyticsObject = "ttq";
+    var q = (w.ttq = w.ttq || []);
+    q.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias", "group", "enableCookie", "disableCookie", "holdConsent", "revokeConsent", "grantConsent"];
+    q.setAndDefer = function (o, m) { o[m] = function () { o.push([m].concat(Array.prototype.slice.call(arguments, 0))); }; };
+    q.methods.forEach(function (m) { q.setAndDefer(q, m); });
+    q.instance = function (id) { var i = q._i[id] || []; q.methods.forEach(function (m) { q.setAndDefer(i, m); }); return i; };
+    q.load = function (id, o) {
+      var u = "https://analytics.tiktok.com/i18n/pixel/events.js";
+      q._i = q._i || {}; q._i[id] = []; q._i[id]._u = u;
+      q._t = q._t || {}; q._t[id] = +new Date();
+      q._o = q._o || {}; q._o[id] = o || {};
+      script(u + "?sdkid=" + id + "&lib=ttq", function () { tk.failed = true; });
+    };
+    q.grantConsent();
+    onLoad(function () { if (may("tiktok") && here("tiktok")) q.load(TT); else tk.up = false; });
+  }
+
+  /* OpenAI Ads (ChatGPT Ads) */
+  var oa = { up: false };
+  function startOpenAI() {
+    if (!OA || !may("openai") || !here("openai")) return;
+    if (oa.up) { if (oa.held) { oa.held = false; w.oaiq("consent", true); } return; }
+    oa.up = true;
+    if (!w.oaiq) { var q = function () { q.q.push(arguments); }; q.q = []; w.oaiq = q; }
+    var init = { pixelId: OA };
+    if (/[?&]oaiq_debug=1(&|$)/.test(location.search)) init.debug = true;
+    if (clicks.oppref) init.oppref = clicks.oppref;
+    w.oaiq("init", init);
+    onLoad(function () { if (may("openai") && here("openai")) script("https://bzrcdn.openai.com/sdk/oaiq.min.js"); else oa.up = false; });
+  }
+
+  /* PostHog: events for everyone who accepted analytics; recording and heatmaps only on production, for a choice made on the text
+     that names them, and never where someone types a CV, pays, applies for a job or signs in. */
+  var ph = { up: false, on: false, q: [], rec: false };
+  var NO_REC = /^\/(checkout|(en\/)?careers|login|start|start-v1|apply|partners\/submitted|join)(\/|$)/;
+  var MASK = "form,bdi,[class^='rg-'],[data-private],.ew-ph,.em-body,.em-s,.lt2-hello,.lt2-teaser-veil,.lt2-ok,.lt-h1";
+  var BLOCK = ".fc-layer,.cv-app,a[href^='mailto:'],img[src^='blob:'],img[src^='data:'],canvas,iframe,[data-private-block]";
+  function mayRecord() { return PROD && !PREVIEW && may("posthog") && consent.v === 2 && !isPrivate() && !NO_REC.test(location.pathname); }
+  var ID_KEY = /(clid|gbraid|wbraid|igshid|igsh|mc_cid|li_fat_id|_kx|epik|irclid|oppref)$/i;
+  function scrub(o, depth) {
+    if (!o || typeof o !== "object" || depth > 6) return o;
+    for (var k in o) {
+      var v = o[k];
+      if (ID_KEY.test(k)) delete o[k];
+      else if (typeof v === "string") { if (/pathname$/i.test(k)) o[k] = cleanPath(v); else if (/^https?:\/\//i.test(v)) o[k] = clean(v, true); }
+      else if (v && typeof v === "object") scrub(v, depth + 1);
+    }
+    return o;
+  }
+  function beforeSend(e) {
+    try {
+      if (!e || !may("posthog") || isPrivate()) return null;
+      var p = e.properties || {};
+      if (e.event === "$snapshot") { (p.$snapshot_data || []).forEach(function (s) { if (s && s.data && typeof s.data.href === "string") s.data.href = clean(s.data.href, true); }); return e; }
+      if (p.$heatmap_data) { var m = {}; for (var u in p.$heatmap_data) { var c = clean(u, true); m[c] = (m[c] || []).concat(p.$heatmap_data[u]); } p.$heatmap_data = m; }
+      ["$set", "$set_once"].forEach(function (k) { scrub(e[k], 0); });
+      var keep = p.$heatmap_data;
+      delete p.$heatmap_data;
+      scrub(p, 0);
+      if (keep) p.$heatmap_data = keep;
+      return e;
+    } catch (x) { return null; }
+  }
+  function startPostHog() {
+    if (!PH_KEY || !may("posthog") || !here("posthog")) return;
+    if (ph.up) { if (ph.on && ph.off) { ph.off = false; w.posthog.set_config({ disable_persistence: false, capture_heatmaps: PROD && consent.v === 2 }); w.posthog.opt_in_capturing({ captureEventName: false }); } record(); return; }
+    ph.up = true;
+    var kept = parse(get(SS, "flu_phq") || "null"); // events of the page before, which was left too early for PostHog
+    del(SS, "flu_phq");
+    if (Array.isArray(kept)) ph.q = kept.slice(0, 30).concat(ph.q);
+    onTouch(function () { setTimeout(function () {
+      if (!may("posthog") || !here("posthog")) { ph.up = false; return; }
+      var cfg = {
+        api_host: PH_HOST, ui_host: "https://eu.posthog.com", autocapture: false, capture_pageview: false, capture_pageleave: true, rageclick: false, capture_dead_clicks: false,
+        capture_performance: false, capture_exceptions: false, disable_surveys: true, advanced_disable_feature_flags: true,
+        capture_heatmaps: PROD && consent.v === 2, person_profiles: "identified_only", persistence: "localStorage+cookie",
+        disable_session_recording: true, before_send: beforeSend,
+        session_recording: { maskAllInputs: true, maskTextSelector: MASK, blockSelector: BLOCK, recordHeaders: false, recordBody: false, maskCapturedNetworkRequestFn: function (r) { if (r && r.name) r.name = clean(r.name, true); return r; } },
+        loaded: function (x) { ph.on = true; w.posthog = x; ph.q.splice(0).forEach(function (a) { capture(a[0], a[1], a[2]); }); record(); },
+      };
+      if (!cookie("ph_" + PH_KEY + "_posthog") && !get(LS, "ph_" + PH_KEY + "_posthog")) cfg.bootstrap = { distinctID: mem.id }; // never over a signed-in student's own id
+      var p = [];
+      p._i = [[PH_KEY, cfg, "posthog"]];
+      p.people = [];
+      p.__SV = 1;
+      w.posthog = p;
+      script("https://eu-assets.i.posthog.com/static/array.js");
+    }, 2000); });
+  }
+  function capture(name, props, at) { w.posthog.capture(name, props, at ? { timestamp: new Date(at) } : undefined); }
+  function record() {
+    if (!ph.on) return;
+    var on = mayRecord();
+    if (on === ph.rec) return;
+    ph.rec = on;
+    if (on) w.posthog.startSessionRecording(); else w.posthog.stopSessionRecording();
+  }
+  w.addEventListener("pagehide", safe(function () {
+    if (consent && consent.analytics && !ph.on && ph.q.length) set(SS, "flu_phq", JSON.stringify(ph.q.slice(0, 30)));
+  }));
+
+  function startTools(byHand) {
+    if (PREVIEW || !consent) return;
+    [startGoogle, startTikTok, startOpenAI, startPostHog].forEach(function (fn) { safe(fn)(); });
+    if (byHand && (consent.analytics || consent.marketing)) goGoogle();
+  }
+  function stopAnalytics() {
+    w["ga-disable-" + GA] = true;
+    if (g.up) { gtag("consent", "update", modes()); g.said = JSON.stringify(modes()); }
+    ph.q = [];
+    if (ph.on) safe(function () { ph.off = true; ph.rec = false; w.posthog.stopSessionRecording(); w.posthog.opt_out_capturing(); w.posthog.set_config({ disable_persistence: true, capture_heatmaps: false }); })();
+    mem = { id: null, first: null, last: landing(null) };
+    wipeLater("a");
+  }
+  function stopMarketing() {
+    if (g.up) { gtag("consent", "update", modes()); gtag("set", "ads_data_redaction", true); g.said = JSON.stringify(modes()); }
+    if (tk.up) safe(function () { tk.held = true; w.ttq.revokeConsent(); })();
+    if (oa.up) safe(function () { oa.held = true; w.oaiq("consent", false); })();
+    clicks = {};
+    wipeLater("m");
+  }
+  /** An SDK that is already running can write once more while it stops: clean again, and once more when the page goes away. */
+  function wipeLater(kind) {
+    var again = safe(function () { if (!consent[kind === "a" ? "analytics" : "marketing"]) wipe(kind); });
+    [600, 3000, 8000].forEach(function (ms) { setTimeout(again, ms); });
+    w.addEventListener("pagehide", again);
+  }
+
+  /* ── 7. The API ────────────────────────────────────────────────────────────────────────────────────────────────────── */
+  /** One event to GA4 (+ Ads tag) and PostHog; with `std`, also to TikTok as that STANDARD event (the name rides in fluentia_event). */
+  function track(name, props, std, stdProps) {
+    if (!name) return;
+    var p = allowed(props), cb = p.event_callback, q = merge(common(), p);
+    if (cb && !(may("google") && here("google"))) { setTimeout(safe(cb), 0); delete q.event_callback; delete q.event_timeout; }
+    send("google", function () { gtag("event", name, q); }, "event " + name);
+    var r = merge(q);
+    ["event_callback", "event_timeout", "send_to"].forEach(function (k) { delete r[k]; });
+    toPostHog(name, r);
+    if (std) tt(std, merge({ content_type: "product", fluentia_event: name }, stdProps));
+  }
+  function toPostHog(name, props) {
+    var at = Date.now();
+    props.$current_url = clean(location.href, true);
+    props.$pathname = cleanPath(location.pathname);
+    send("posthog", function () { if (ph.on) capture(name, props, at); else if (ph.q.length < 60) ph.q.push([name, props, at]); }, "posthog " + name);
+  }
+  /** A TikTok standard event. opts = { event_id, context: { user } }: hashed values only, and only when marketing is already accepted. */
+  function tt(event, props, opts) {
+    var p = {}, k, v;
+    for (k in props || {}) { v = typeof props[k] === "string" ? text(k, props[k]) : props[k]; if (v !== undefined && v !== null) p[k] = v; }
+    if (hero()) p.hero_variant = hero();
+    send("tiktok", function (late) {
+      var o = opts;
+      if (late && o && o.context) o = { event_id: o.event_id };
+      if (o) w.ttq.track(event, p, o); else w.ttq.track(event, p);
+    }, "TikTok " + event);
+  }
+  function ttIdentify(user) { if (consent && consent.marketing && here("tiktok") && tk.up) safe(function () { w.ttq.identify(user); })(); }
+  /** An OpenAI Ads event. Returns its event_id, or null when nothing was or will be sent. */
+  function oaEvent(event, data, opts) {
+    if (!OA || PREVIEW || !here("openai") || (consent && !consent.marketing)) return null;
+    var o = merge(opts);
+    if (!o.event_id) return null;
+    send("openai", function () { w.oaiq("measure", event, data || {}, o); }, "OpenAI " + event);
+    return o.event_id;
+  }
+  /** The Google Ads conversion. Marketing consent only; no page or visitor properties. */
+  function adsConversion(p) { var q = merge({ send_to: AW }, allowed(p)); send("ads", function () { gtag("event", "conversion", q); }, "Google Ads conversion"); }
+
+  var lastPath = null, lastUrl = clean(rawRef, true);
+  /** One page view per address. The first is sent by this file; React calls page() on every route change. */
+  function page() {
+    var path = cleanPath(location.pathname);
+    if (path === lastPath) return;
+    var first = lastPath === null, from = lastUrl;
+    lastPath = path;
+    lastUrl = clean(location.href, true);
+    if (!first) { startTools(false); safe(record)(); } // the page before may have been a private one
+    var go = function () {
+      if (cleanPath(location.pathname) !== path) return; // a redirect route: the next one counts
+      var title = String(d.title || "").slice(0, 120), c = common(), href = location.href;
+      send("ga", function () {
+        gtag("set", { page_location: loc(), page_referrer: from });
+        gtag("event", "page_view", merge(c, { send_to: GA, page_location: clean(href, !consent.marketing), page_referrer: from, page_title: title }));
+      }, "page_view " + path);
+      send("tiktok", function () { w.ttq.page(); }, "TikTok page " + path);
+      oaEvent("page_viewed", { type: "contents", contents: [{ id: path.slice(0, 200), name: title || path, content_type: "page" }] }, { event_id: uuid() });
+      toPostHog("$pageview", merge(c, { title: title, $referrer: from }));
+    };
+    if (first) go(); else setTimeout(safe(go), 250); // the new page sets its title in an effect
+  }
+  function uuid() {
+    try { if (w.crypto.randomUUID) return w.crypto.randomUUID(); } catch (e) { /* insecure context */ }
+    return Date.now().toString(16) + "-" + Math.random().toString(16).slice(2);
+  }
+  /** Allowed here but its code has not arrived yet: a navigating tap may wait for it (src/lib/track.js). */
+  function pending(tool) {
+    if (tool === "google") return may("ga") && here("ga") && !g.failed && !(w.google_tag_manager && w.google_tag_manager[GA]);
+    if (tool === "tiktok") return may("tiktok") && here("tiktok") && !tk.failed && !(w.ttq && w.ttq._env);
+    return false;
+  }
+
+  /* ── 8. The banner ─────────────────────────────────────────────────────────────────────────────────────────────────────
+     One slim bar on every page, Arabic or English with the page. It steps aside (not dismissed, nothing written) while a menu, a
+     sheet or the chat is open and while someone is typing. */
+  var TXT = {
+    ar: { title: "نحن نقدّر خصوصيتك", slim: "نستخدم ملفات تعريف الارتباط لتشغيل الموقع، وللتحليلات (تشمل تسجيل تصفّحك، واللي تكتبه يبقى مخفي)، وللإعلانات. ", body: "الضرورية تشغّل الموقع، والباقي باختيارك. تقدر تغيّر رأيك في أي وقت من رابط «إعدادات الخصوصية» أسفل الصفحة. ",
+      policy: "سياسة الخصوصية", ess: "الضرورية", essSub: "لتشغيل الموقع — لا يمكن تعطيلها", on: "مفعّلة", ana: "التحليلية", anaSub: "Google Analytics و PostHog: الصفحات اللي تزورها، وتسجيل الشاشة وأماكن الضغط. كل ما تكتبه مخفي.",
+      mkt: "التسويقية", mktSub: "TikTok Pixel و Google Ads و OpenAI Ads", save: "حفظ الخيارات", back: "رجوع", all: "قبول الكل", none: "الضروري فقط", custom: "تخصيص" },
+    en: { title: "We value your privacy", slim: "We use cookies to run the site, for analytics (including a recording of your visit, with everything you type hidden) and for ads. ", body: "Essential cookies run the site; the rest is up to you. You can change your mind at any time from “Privacy settings” at the bottom of the page. ",
+      policy: "Privacy policy", ess: "Essential", essSub: "Needed to run the site — always on", on: "On", ana: "Analytics", anaSub: "Google Analytics and PostHog: pages you visit, a screen recording and where you tap. Everything you type is hidden.",
+      mkt: "Marketing", mktSub: "TikTok Pixel, Google Ads and OpenAI Ads", save: "Save choices", back: "Back", all: "Accept all", none: "Essential only", custom: "Customise" },
+  };
+  var CSS = "@keyframes fluCookieIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}" +
+    ".flu-cookie{position:fixed;inset-inline:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:9999;box-sizing:border-box;max-width:560px;max-height:calc(100vh - 24px);margin-inline:auto;overflow-y:auto;padding:10px 12px;border:1px solid #D4CEC2;border-radius:16px;background:#FFFFFF;color:#0F1B2D;font:400 13px/1.6 'Readex Pro Variable','Readex Pro',Tajawal,'Segoe UI',system-ui,sans-serif;text-align:start;animation:fluCookieIn .4s ease-out}" +
+    ".flu-cookie[lang=en]{font-family:'Readex Pro Variable','Readex Pro',Inter,'Segoe UI',system-ui,sans-serif}.flu-cookie:focus{outline:none}" +
+    ".flu-cookie.is-top{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px)}" +
+    ".flu-cookie #fluentia-cookie-title{display:inline;margin:0;margin-inline-end:8px;padding:0;font-family:inherit;font-weight:700;font-size:13px;line-height:1.6;color:#0F1B2D;letter-spacing:normal}" +
+    ".flu-cookie #fluentia-cookie-body{display:inline;margin:0;padding:0;max-width:none;font-size:13px;line-height:1.6;color:#4A5568}" +
+    ".flu-cookie #fluentia-cookie-body a{color:#0F1B2D;text-decoration:underline;text-underline-offset:2px}" +
+    ".flu-cookie-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}" +
+    ".flu-cookie .flu-cookie-btn{box-sizing:border-box;min-height:44px;margin:0;padding:0 14px;border:1px solid transparent;border-radius:10px;font-family:inherit;font-weight:700;font-size:14px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}" +
+    ".flu-cookie .flu-cookie-btn-primary{background:#F2B544;color:#0F1B2D}.flu-cookie .flu-cookie-btn-secondary{background:#FFFFFF;border-color:#D4CEC2;color:#0F1B2D}" +
+    ".flu-cookie .flu-cookie-btn-ghost{margin-inline-start:auto;background:transparent;color:#4A5568}.flu-cookie .flu-cookie-btn-ghost:hover{color:#0F1B2D}" +
+    ".flu-cookie .flu-cookie-btn:focus-visible,.flu-cookie input:focus-visible,.flu-cookie a:focus-visible{outline:3px solid #0F1B2D;outline-offset:2px}" +
+    ".flu-cookie-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding:10px 12px;border:1px solid #E6E1D8;border-radius:8px;background:#FAF8F4;cursor:pointer}" +
+    ".flu-cookie-toggle b{display:block;font-weight:700;font-size:14px;color:#0F1B2D}.flu-cookie-toggle small{display:block;font-size:13px;line-height:1.6;color:#4A5568}.flu-cookie-toggle i{font-style:normal;font-weight:700;color:#0F1B2D;white-space:nowrap}" +
+    ".flu-cookie-toggle input{flex:none;width:24px;height:24px;margin:0;accent-color:#0F1B2D}" +
+    "@media(min-width:1024px){.flu-cookie{margin-inline-start:0;max-width:min(720px,calc(54vw - 24px))}}" +
+    "@media(prefers-reduced-motion:reduce){.flu-cookie{animation:none}}@media print{.flu-cookie{display:none}}";
+  var bar = null, wanted = false, custom = false, byUser = false, back = null, raf = 0;
+  // where the page's own form must not be covered even before it is touched: /join (paid traffic) while the lead form is on screen
+  function inView() {
+    if (!/^\/join\/?$/.test(location.pathname)) return false;
+    return Array.prototype.some.call(d.querySelectorAll("#join-form,#join-form-bottom"), function (f) { var r = f.getBoundingClientRect(); return r.top < w.innerHeight && r.bottom > 0; });
+  }
+  function typing() {
+    var a = d.activeElement;
+    if (!a || (bar && bar.contains(a))) return false;
+    if (a.isContentEditable || /^(TEXTAREA|SELECT)$/.test(a.tagName) || (a.tagName === "INPUT" && !/^(button|submit|reset|checkbox|radio|range|file|image)$/.test(a.type))) return true;
+    return !!(a.closest && a.closest(".co-form,.co-code,.adv-compose,.adv-card,.cr-composer,.cr-form,.cr-card"));
+  }
+  function covered() {
+    if (d.documentElement.classList.contains("fx-menu-open") || d.querySelector(".il-menu[open],.il-sec,.rg-layer")) return true;
+    return Array.prototype.some.call(d.querySelectorAll('[aria-modal="true"]'), function (m) { return m.getClientRects().length > 0 && getComputedStyle(m).visibility !== "hidden"; });
+  }
+  function el(tag, attrs, kids) {
+    var n = d.createElement(tag);
+    for (var k in attrs || {}) if (k === "text") n.textContent = attrs.text; else n.setAttribute(k, attrs[k]);
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function button(kind, label, fn) { var b = el("button", { type: "button", class: "flu-cookie-btn flu-cookie-btn-" + kind, text: label }); b.addEventListener("click", safe(fn)); return b; }
+  function toggle(id, title, sub, right) { return el(id ? "label" : "div", { class: "flu-cookie-toggle" }, [el("span", {}, [el("b", { text: title }), el("small", { text: sub })]), right]); }
+  function build() {
+    if (!d.getElementById("flu-cookie-css")) d.head.appendChild(el("style", { id: "flu-cookie-css", text: CSS }));
+    var en = langNow() === "en", t = en ? TXT.en : TXT.ar;
+    var top = /^\/start\/?$/.test(location.pathname) && !custom; // the advisor chat: its composer lives at the bottom
+    var kids = [el("h2", { id: "fluentia-cookie-title", text: t.title }), el("p", { id: "fluentia-cookie-body", text: custom ? t.body : t.slim }, [el("a", { href: "/privacy", text: t.policy })])];
+    var choose = function (a, m) { return function () { close({ analytics: a, marketing: m }); }; };
+    if (custom) {
+      var now = consent || { analytics: false, marketing: false };
+      var a = el("input", { type: "checkbox" }), m = el("input", { type: "checkbox" });
+      a.checked = !!now.analytics;
+      m.checked = !!now.marketing;
+      kids.push(toggle(null, t.ess, t.essSub, el("i", { text: t.on })), toggle("a", t.ana, t.anaSub, a), toggle("m", t.mkt, t.mktSub, m));
+      kids.push(el("div", { class: "flu-cookie-row" }, [
+        button("primary", t.save, function () { close({ analytics: a.checked, marketing: m.checked }); }),
+        button("secondary", t.all, choose(true, true)), button("secondary", t.none, choose(false, false)),
+        button("ghost", t.back, function () { if (byUser) hide(); else { custom = false; paint(true); } })]));
+    } else {
+      kids.push(el("div", { class: "flu-cookie-row flu-cookie-slim" }, [
+        button("primary", t.all, choose(true, true)), button("secondary", t.none, choose(false, false)),
+        button("ghost", t.custom, function () { custom = true; paint(true); })]));
+    }
+    return el("div", { role: "dialog", "aria-labelledby": "fluentia-cookie-title", "aria-describedby": "fluentia-cookie-body", dir: en ? "ltr" : "rtl", lang: en ? "en" : "ar", tabindex: "-1", class: "flu-cookie" + (top ? " is-top" : "") }, kids);
+  }
+  function paint(focus) {
+    raf = 0;
+    var show = wanted && (custom || !(typing() || covered() || inView()));
+    var lang = langNow(), stale = bar && (bar.lang !== lang || focus);
+    if (bar && (!show || stale)) { bar.remove(); bar = null; }
+    if (show && !bar) {
+      bar = build();
+      if (stale) bar.style.animation = "none";
+      d.body.appendChild(bar);
+      if (focus) bar.focus({ preventScroll: true });
+    }
+  }
+  function later() { if (!raf && wanted) raf = requestAnimationFrame(function () { safe(paint)(); }); }
+  function hide() {
+    wanted = custom = byUser = false;
+    paint();
+    if (back && back.isConnected) back.focus({ preventScroll: true });
+    back = null;
+  }
+  function close(c) { hide(); setConsent(c); }
+  function openSettings() {
+    back = d.activeElement && d.activeElement !== d.body ? d.activeElement : null;
+    wanted = custom = true;
+    byUser = !!consent; // «رجوع» closes it when a choice exists already
+    paint(true);
+  }
+  ["scroll", "resize"].forEach(function (e) { w.addEventListener(e, later, { passive: true }); });
+  ["focusin", "focusout", "toggle"].forEach(function (e) { d.addEventListener(e, later, true); });
+  d.addEventListener("click", safe(function (e) {
+    var a = e.target && e.target.closest && e.target.closest('[data-cookie-settings],a[href$="/privacy#cookies"]');
+    if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); openSettings(); return; }
+    if (wanted) { setTimeout(later, 60); setTimeout(later, 420); }
+  }), true);
+  w.addEventListener("popstate", function () { setTimeout(later, 60); });
+  w.addEventListener("fluentia-open-cookie-settings", safe(openSettings));
+  w.addEventListener("keydown", safe(function (e) {
+    if (e.key !== "Escape" || !bar) return;
+    var a = d.activeElement;
+    if (a && a !== d.body && !bar.contains(a)) return;
+    if (byUser) hide(); else close({ analytics: false, marketing: false });
+  }));
+  function askIfNeeded() {
+    if (consent) return;
+    setTimeout(function () {
+      if (consent) return;
+      // shown with its fonts ready: text that reflows in a fixed bar counts as a layout shift. Capped, so a slow font never hides it.
+      var load = function (f) { return Promise.all(["400", "700"].map(function (x) { return d.fonts.load(x + " 13px " + f, "ملفات الارتباط Cookies"); })); };
+      var fonts = d.fonts && d.fonts.load ? load('"Readex Pro Variable"').then(function (x) { return x[0].length ? x : load("Tajawal"); }).catch(noop) : Promise.resolve();
+      Promise.race([fonts, new Promise(function (r) { setTimeout(r, 2500); })]).then(function () { if (!consent && !wanted) { wanted = true; safe(paint)(); if (w.MutationObserver) new MutationObserver(later).observe(d.body, { childList: true }); } });
+    }, 1000);
+  }
+
+  // The choice made in another tab applies here too.
+  w.addEventListener("storage", safe(function (e) {
+    if (e.key !== CK) return;
+    var c = norm(parse(e.newValue || "null"));
+    if (!c || (consent && c.analytics === consent.analytics && c.marketing === consent.marketing)) return;
+    if (wanted && !custom) hide();
+    applyConsent(c, false);
+  }));
+
+  /* ── 9. Start ──────────────────────────────────────────────────────────────────────────────────────────────────────── */
+  w.FL = {
+    v: 1, track: safe(track), page: safe(page), tt: safe(tt), ttIdentify: safe(ttIdentify), oa: safe(oaEvent), adsConversion: safe(adsConversion),
+    consent: { get: function () { return consent; }, set: safe(setConsent), open: safe(openSettings), on: function (fn) { listeners.push(fn); } },
+    clean: function (u) { return clean(u, !(consent && consent.marketing)); }, cleanPath: cleanPath, isPrivate: isPrivate,
+    touch: function () { try { return touch(); } catch (e) { return { now: null, first: null, last: null }; } },
+    visitorId: visitorId, clickIds: clickIds, pending: function (t) { try { return pending(t); } catch (e) { return false; } }, loadNow: safe(goGoogle),
+  };
+  w.flTrack = w.FL.track;
+  safe(function () {
+    mem.last = landing(null);
+    var c = readConsent();
+    if (c) { shareConsent(c); applyConsent(c, false); }
+    page();
+    askIfNeeded();
+  })();
+  (w.flq || []).splice(0).forEach(function (a) { w.FL.track.apply(null, a); });
+})(window, document);

@@ -4,47 +4,10 @@
     <meta charset="UTF-8" />
     <!-- «راسلنا» reply link: take the #chat token out of the address before any script or pixel reads it (same as src/chat/hash-strip.js). -->
     <script>(function(w){function g(){try{var m=/^#chat=([^&]*)/.exec(location.hash);if(!m)return;w.__chatLink=m[1];history.replaceState(history.state,"",location.pathname+location.search+"#chat")}catch(e){}}g();w.addEventListener("hashchange",g,true);w.addEventListener("popstate",g,true)})(window)</script>
-    <!-- Private addresses (/m/<token>, /checkout/welcome?ref=…, ?t=…). __fluClean(url) is the only form of an address or referrer
-         that may reach Google, TikTok, OpenAI or PostHog: the token part of a private path becomes ":token" and every query key
-         except utm_* and Google's own ad-click ids is dropped. __fluPrivate() = where this address holds one ('path' | 'query' | ''): the
-         TikTok and OpenAI SDKs and the Ads tag, which read location themselves, never run there, and gtag.js (its own diagnostic
-         ping repeats the raw path) is not loaded on a 'path' one. document.referrer is shadowed too, because they read it as well. -->
-    <script>
-      (function (w, d) {
-        var ROUTE = /^((?:\/en)?\/(?:m|i|r|join\/meeting|join\/group\/s|careers\/invite|careers\/pledge|enroll-b|enroll|renew|verify))\/[^\/]+.*$/;
-        var KEEP = /^(utm_[a-z_]+|gclid|gbraid|wbraid|dclid|gad_[a-z]+|srsltid)$/;
-        var CLICK = /clid$|^(msclkid|oppref|igsh|igshid|li_fat_id|_branch_match_id|mc_[ce]id|tt_\w+)$/i, SECRET = /^(t|o|k|cid|id|name|code|phone|email|token|resume|vid)$/;
-        var PERSON = /@|%40|\d{9}/;
-        function clean(u) {
-          if (!u) return '';
-          try {
-            var x = new URL(u, location.origin);
-            if (!/^https?:$/.test(x.protocol)) return String(u).split(/[?#]/)[0];
-            if (x.hostname !== location.hostname && !/(^|\.)fluentia\.academy$/.test(x.hostname)) return x.origin + '/';
-            var q = [];
-            x.searchParams.forEach(function (v, k) { if (KEEP.test(k) && v && !(k.indexOf('utm_') === 0 && PERSON.test(v))) q.push(k + '=' + encodeURIComponent(v)); });
-            return x.origin + x.pathname.replace(ROUTE, '$1/:token') + (q.length ? '?' + q.join('&') : '');
-          } catch (e) { return ''; }
-        }
-        w.__fluClean = clean;
-        w.__fluCleanPath = function (p) { return String(p || '').split(/[?#]/)[0].replace(ROUTE, '$1/:token'); };
-        w.__fluPrivate = function () {
-          try {
-            if (ROUTE.test(location.pathname)) return 'path';
-            if (/^\/(checkout\/welcome|partners\/submitted)\/?$/.test(location.pathname)) return 'query';
-            var hit = '';
-            new URLSearchParams(location.search).forEach(function (v, k) {
-              if (!KEEP.test(k) && !CLICK.test(k) && (SECRET.test(k) || PERSON.test(v) || /[\w-]{20,}/.test(v))) hit = 'query';
-            });
-            return hit;
-          } catch (e) { return 'path'; }
-        };
-        try {
-          var r = d.referrer, c = clean(r);
-          if (r && c !== r) Object.defineProperty(d, 'referrer', { configurable: true, get: function () { return c; } });
-        } catch (e) {}
-      })(window, document);
-    </script>
+    <!-- Measurement, consent and the cookie banner: public/t/fl-track.js, the same file on every page (tag written by
+         scripts/track-asset.mjs through vite.config.js). It downloads Google, TikTok, OpenAI and PostHog only after the visitor
+         accepts, and no private address (/m/<token>, ?t=…) reaches them. No other analytics code belongs in this file. -->
+    <!--fl-track-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- SOCIAL_META:START — do not hand-edit. Generated per route at build time by
@@ -141,254 +104,21 @@
           var bot = /bot|crawl|spider|slurp|lighthouse|pagespeed|facebookexternalhit|whatsapp|telegram|twitterbot|linkedin|pinterest|applebot|bingpreview|google-inspectiontool|googleother|duckduck|yandex|baidu|ahrefs|semrush|mj12|petalbot/i.test(navigator.userAgent || "");
           var home = location.pathname === "/" || location.pathname === "/index.html";
           var q = /[?&]h=([ab])(?:&|$)/i.exec(location.search), f = q ? q[1].toLowerCase() : null, s = null;
-          try { s = w.localStorage.getItem(K); } catch (e) {}
+          var yes = false, no = false; // kept on the device only with analytics consent (fl-track.js keeps it when the banner is accepted); refused = always "a", never a coin toss per visit
+          try { var c = JSON.parse(w.localStorage.getItem("fluentia_cookie_consent_v1") || "null"); if (c) { yes = !!c.analytics; no = !yes; } } catch (e) {}
+          try { s = yes ? w.localStorage.getItem(K) : null; } catch (e) {}
           if (!ok.test(s)) s = null;
           if (ok.test(T)) v = T;
           else if (f && home) v = f;
           else if (s) v = s;
-          else if (home) v = bot ? "a" : (Math.random() < 0.5 ? "a" : "b");
-          if (v && home && !bot && !ok.test(T) && v !== s) { try { w.localStorage.setItem(K, v); } catch (e) {} }
+          else if (home) v = bot || no ? "a" : (Math.random() < 0.5 ? "a" : "b");
+          if (v && home && !bot && yes && !ok.test(T) && v !== s) { try { w.localStorage.setItem(K, v); } catch (e) {} }
         } catch (e) {}
         w.__heroVariant = v;
         if (v) d.documentElement.setAttribute("data-hero", v);
       })(window, document);
     </script>
 
-    <!-- /home-dark (the previous dark homepage, rollback target; since 2026-12-15 `/` is the light page and
-         /preview-light is a 301): every tracking call below stays wired, but nothing leaves the browser. gtag's dataLayer, ttq and
-         oaiq become console loggers ("[preview] would fire: …") and __afterLoad / __atLoad never
-         loads gtag.js or the TikTok / ChatGPT pixel scripts. Any other path: returns at once. -->
-    <script>
-      (function (w) {
-        if (!/^\/home-dark(\/|$)/.test(location.pathname)) return;
-        w.__previewNoTrack = true;
-        function log(what, data) {
-          try { console.log('[preview] would fire: ' + what, data === undefined ? '' : data); } catch (e) {}
-        }
-        var dl = [];
-        dl.push = function () {
-          for (var i = 0; i < arguments.length; i++) {
-            var a = arguments[i] || [];
-            log('gtag ' + a[0] + (typeof a[1] === 'string' ? ' ' + a[1] : ''), a[2] || (typeof a[1] === 'object' ? a[1] : undefined));
-          }
-          return Array.prototype.push.apply(this, arguments);
-        };
-        w.dataLayer = dl;
-        var never = function (fn) {
-          log(fn && fn === w.__loadTikTok ? 'load TikTok pixel script' : fn ? 'load gtag.js script' : 'load ChatGPT pixel script');
-        };
-        Object.defineProperty(w, '__afterLoad', { get: function () { return never; }, set: function () {} });
-        Object.defineProperty(w, '__atLoad', { get: function () { return never; }, set: function () {} });
-        var ttq = [];
-        ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group',
-          'enableCookie', 'disableCookie', 'holdConsent', 'revokeConsent', 'grantConsent', 'load', 'instance'].forEach(function (m) {
-          Object.defineProperty(ttq, m, { value: function (a, b) { log('ttq.' + m + (typeof a === 'string' ? ' ' + a : ''), b); return ttq; } });
-        });
-        Object.defineProperty(w, 'ttq', { get: function () { return ttq; }, set: function () {} });
-        var oaiq = function (a, b, c) { log('oaiq ' + a + (typeof b === 'string' ? ' ' + b : ''), typeof b === 'string' ? c : b); };
-        Object.defineProperty(w, 'oaiq', { get: function () { return oaiq; }, set: function () {} });
-      })(window);
-    </script>
-
-    <!-- Consent first (Consent Mode v2 + TikTok holdConsent). Nothing measures or
-         sets an ad/analytics cookie until the visitor says yes in the cookie banner
-         (src/components/CookieBanner.jsx, localStorage "fluentia_cookie_consent_v1",
-         event "fluentia-consent-updated"). This is what /privacy promises. With
-         analytics denied GA4 still receives cookieless, anonymous pings (no cookie,
-         no identifier), which keeps visit counts modelled instead of blank. -->
-    <script>
-      window.__consent = (function () {
-        try {
-          var c = JSON.parse(localStorage.getItem('fluentia_cookie_consent_v1') || 'null');
-          return c && typeof c === 'object' ? c : null;
-        } catch (e) { return null; }
-      })();
-    </script>
-
-    <!-- Google tag (gtag.js). The library (~190 KB) loads after the page's own load
-         event so it never competes with the first screen; calls made before then
-         wait in dataLayer and are sent when it arrives. -->
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      (function () {
-        var c = window.__consent || {};
-        var a = c.analytics ? 'granted' : 'denied';
-        var m = c.marketing ? 'granted' : 'denied';
-        gtag('consent', 'default', {
-          analytics_storage: a,
-          ad_storage: m,
-          ad_user_data: m,
-          ad_personalization: m,
-          functionality_storage: 'granted',
-          security_storage: 'granted',
-          wait_for_update: 500
-        });
-        // The default above IS the final state until the banner updates it (no CMP loads later), so close the
-        // wait_for_update window at once: hits (and a navigating CTA tap's event_callback) no longer wait ~500 ms.
-        gtag('consent', 'update', {
-          analytics_storage: a,
-          ad_storage: m,
-          ad_user_data: m,
-          ad_personalization: m
-        });
-        gtag('set', 'ads_data_redaction', m !== 'granted');
-        gtag('set', 'url_passthrough', true);
-      })();
-      gtag('js', new Date());
-      gtag('set', { page_location: __fluClean(location.href), page_referrer: __fluClean(document.referrer) });
-      // hero A/B test: event-scoped default parameter (every event incl. the page_view below) + user property
-      // (a config field is the default event parameter of every later event to this property, page_view included)
-      var __hv = window.__heroVariant;
-      if (__hv) gtag('set', 'user_properties', { hero_variant: __hv });
-      if (__hv) gtag('config', 'G-19G2SJ1WYL', { hero_variant: __hv }); else gtag('config', 'G-19G2SJ1WYL');
-      // the Ads tag sends location as it is («op») and ignores page_location, so it never runs on a private address
-      if (!__fluPrivate()) gtag('config', 'AW-9314838750');
-      // Only the Google tag (gtag ~350 KB) waits until after the page's load event AND the
-      // visitor first touches, scrolls or types, or 5 s after load at the latest (7 s on the
-      // level test, whose every step starts with a tap). Queued dataLayer calls are sent unchanged.
-      window.__afterLoad = (function () {
-        var lazy = true;
-        var wait = /^\/(level-test|test)(\/|$)/.test(location.pathname) ? 7000 : 5000;
-        var queue = [], ready = false;
-        function go() {
-          if (ready) return;
-          ready = true;
-          ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (t) { removeEventListener(t, go, true); });
-          queue.forEach(function (fn) { setTimeout(fn, 0); });
-          queue = [];
-        }
-        function onLoad() {
-          if (!lazy) return go();
-          ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (t) { addEventListener(t, go, { capture: true, passive: true }); });
-          setTimeout(go, wait);
-        }
-        if (document.readyState === 'complete') onLoad();
-        else addEventListener('load', onLoad, { once: true });
-        window.__loadGtagNow = go; // a navigating CTA tap pulls the library in at once (src/lib/track.js)
-        return function (fn) { if (ready) setTimeout(fn, 0); else queue.push(fn); };
-      })();
-      // Non-GA tags (TikTok, ChatGPT Ads pixels) run at the page's load event, with no
-      // wait for interaction: only Google Analytics is deferred. Queued ttq / oaiq calls
-      // made before then are sent unchanged once the SDK arrives.
-      window.__atLoad = (function () {
-        var queue = [], ready = false;
-        function go() {
-          if (ready) return;
-          ready = true;
-          queue.forEach(function (fn) { setTimeout(fn, 0); });
-          queue = [];
-        }
-        if (document.readyState === 'complete') go();
-        else addEventListener('load', go, { once: true });
-        return function (fn) { if (ready) setTimeout(fn, 0); else queue.push(fn); };
-      })();
-      window.__afterLoad(function () {
-        if (__fluPrivate() === 'path') return;
-        var s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-19G2SJ1WYL';
-        document.head.appendChild(s);
-      });
-    </script>
-
-    <!-- TikTok Pixel Code Start -->
-    <script>
-    !function (w, d, t) {
-      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
-
-      // Without marketing consent the pixel's script (~160 KB) is not even
-      // downloaded: calls made meanwhile wait in the ttq queue, and are sent only
-      // if the visitor accepts (grantConsent + load below); otherwise they die
-      // with the page.
-      var c = w.__consent || {};
-      if (c.marketing) ttq.grantConsent(); else ttq.holdConsent();
-      w.__loadTikTok = function () {
-        if (w.__tiktokLoaded || w.__fluPrivate()) return;
-        w.__tiktokLoaded = true;
-        ttq.load('D79DFR3C77UA3HU6E70G');
-        ttq.page();
-      };
-
-      // The pixel script loads at the page's load event (not deferred further); calls queue until then.
-      if (c.marketing) w.__atLoad(w.__loadTikTok);
-    }(window, document, 'ttq');
-
-    // The banner's choice, applied the moment it is made (and on later visits via __consent above).
-    window.addEventListener('fluentia-consent-updated', function (e) {
-      var d = (e && e.detail) || {};
-      window.__consent = d;
-      var m = d.marketing ? 'granted' : 'denied';
-      gtag('consent', 'update', {
-        analytics_storage: d.analytics ? 'granted' : 'denied',
-        ad_storage: m,
-        ad_user_data: m,
-        ad_personalization: m
-      });
-      gtag('set', 'ads_data_redaction', m !== 'granted');
-      if (window.ttq) {
-        if (d.marketing) { window.ttq.grantConsent(); window.__atLoad(window.__loadTikTok); }
-        else window.ttq.revokeConsent();
-      }
-    });
-    </script>
-    <!-- TikTok Pixel Code End -->
-
-    <!-- OpenAI Ads (ChatGPT Ads) measurement pixel — the official oaiq snippet, with
-         the same consent rule as TikTok above: oaiq() calls queue from the first
-         moment, but the SDK is only downloaded once the visitor allows marketing
-         cookies; without that the queue dies with the page. Pixel ID: one place,
-         VITE_OPENAI_PIXEL_ID in .env. Events: src/lib/openaiPixel.js.
-         ?oaiq_debug=1 turns the SDK's console debug on for that page view only.
-         The ad's click id (?oppref=) is kept 30 days ("flu_oppref") and handed to
-         init, so a visitor who consents on a later page or visit is still attributed. -->
-    <script>
-      (function (w, d, s, u) {
-        if (w.oaiq) return;
-        var q = function () { q.q.push(arguments); };
-        q.q = [];
-        w.oaiq = q;
-        w.__loadOpenAI = function () {
-          if (w.__oaiqLoaded || w.__fluPrivate()) return;
-          w.__oaiqLoaded = true;
-          var js = d.createElement(s);
-          js.async = true;
-          js.src = u;
-          var f = d.getElementsByTagName(s)[0];
-          f.parentNode.insertBefore(js, f);
-        };
-      })(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
-
-      (function (w) {
-        var init = { pixelId: "%VITE_OPENAI_PIXEL_ID%" };
-        var qs = location.search;
-        if (/[?&]oaiq_debug=1(&|$)/.test(qs)) init.debug = true;
-        try {
-          var m = /[?&]oppref=([^&#]+)/.exec(qs), now = Date.now(), ref = null;
-          if (m) {
-            ref = decodeURIComponent(m[1]).slice(0, 512);
-            localStorage.setItem('flu_oppref', JSON.stringify({ v: ref, at: now, exp: now + 30 * 864e5 }));
-          } else {
-            var r = JSON.parse(localStorage.getItem('flu_oppref') || 'null');
-            if (r && r.v && r.exp > now) ref = r.v;
-          }
-          if (ref) init.oppref = ref;
-        } catch (e) { /* storage blocked — the SDK still reads ?oppref itself */ }
-        oaiq("init", init);
-        var later = w.__atLoad || function (fn) { fn(); }; // tour.html has no __afterLoad
-        // Mirror the marketing choice to app.fluentia.academy (its public /try, /enroll, /join
-        // pages load this pixel only when this cookie says yes). Production host only.
-        var share = function (ok) { try { if (/(^|\.)fluentia\.academy$/.test(location.hostname))
-          document.cookie = 'fluentia_mkt_consent=' + (ok ? 1 : 0) + ';domain=fluentia.academy;path=/;max-age=15552000;samesite=lax;secure'; } catch (e) {} };
-        if ((w.__consent || {}).marketing) { share(true); later(w.__loadOpenAI); }
-        w.addEventListener('fluentia-consent-updated', function (e) {
-          var ok = !!((e && e.detail) || {}).marketing;
-          oaiq("consent", ok);
-          share(ok);
-          if (ok) later(w.__loadOpenAI);
-        });
-      })(window);
-    </script>
 
     <!-- JSON-LD: Organization / EducationalOrganization -->
     <script type="application/ld+json">

@@ -43,6 +43,7 @@ import { extraSlotHtml, extraSlotMd, isExtraSlot } from "./guide/extra-slots.mjs
 import { isToolsPage, isToolsSlot, toolsAssets, toolsCtaHtml, toolsHeadHtml, toolsLd, toolsLlms, toolsSlotHtml, toolsSlotMd } from "./guide/tools-slots.mjs";
 import { cvAssets, cvHeadHtml, cvMain } from "./guide/cv-page.mjs";
 import { trackScript } from "./guide/track-inline.mjs";
+import { trackHead, minifyTrack } from "./track-asset.mjs";
 import { EMAIL_GROUPS, EMAIL_PLAN, EMAIL_HUB_CRUMB, EMAIL_HUB_PATH, emailCardHtml, emailCardMd, emailHubHtml, emailHubMd, emailScript, parseEmailBlock, isIntroSlot, introHelperHtml, introHelperMd } from "./guide/emails.mjs";
 import { emailHubGrid, emailHubMain } from "./guide/email-hub.mjs";
 import { emailWorkspace, emailTableClass, emailNavLabel, emailPageCss, emailPageScript } from "./guide/email-page.mjs";
@@ -83,23 +84,6 @@ const isEmail = (p) => p.kind === "email" || p.kind === "emailhub";
 const hasCards = (p) => isEmail(p) || /^:::(email|intro)\s*$/m.test(p.body);
 const DIST = join(ROOT, "dist");
 
-// OpenAI Ads (ChatGPT Ads) pixel: the ID lives once, in .env (VITE_OPENAI_PIXEL_ID), like the SPA.
-const OPENAI_PIXEL_ID = (process.env.VITE_OPENAI_PIXEL_ID || (() => {
-  try {
-    const m = /^VITE_OPENAI_PIXEL_ID=(.*)$/m.exec(readFileSync(join(ROOT, ".env"), "utf8"));
-    return m ? m[1].trim().replace(/^["']|["']$/g, "") : "";
-  } catch { return ""; }
-})()).replace(/[^A-Za-z0-9_-]/g, "");
-// Static pages have no banner of their own: they honour the choice made on the site
-// (localStorage fluentia_cookie_consent_v1), marketing only — exactly the SPA's rule.
-// page_viewed on load (lead_created is sent by the registration sheet's own success path, not from here).
-const OPENAI_PIXEL = OPENAI_PIXEL_ID ? `<script>(function(w,d){try{var c=JSON.parse(localStorage.getItem('fluentia_cookie_consent_v1')||'null');if(!c||!c.marketing)return;}catch(e){return;}
-if(w.oaiq)return;var q=function(){q.q.push(arguments);};q.q=[];w.oaiq=q;var js=d.createElement('script');js.async=true;js.src='https://bzrcdn.openai.com/sdk/oaiq.min.js';d.head.appendChild(js);
-var init={pixelId:'${OPENAI_PIXEL_ID}'},qs=location.search;if(/[?&]oaiq_debug=1(&|$)/.test(qs))init.debug=true;
-try{var m=/[?&]oppref=([^&#]+)/.exec(qs),r=JSON.parse(localStorage.getItem('flu_oppref')||'null');if(m)init.oppref=decodeURIComponent(m[1]).slice(0,512);else if(r&&r.v&&r.exp>Date.now())init.oppref=r.v;}catch(e){}
-q('init',init);var id=function(){try{return crypto.randomUUID();}catch(e){return Date.now().toString(16)+'-'+Math.random().toString(16).slice(2);}};
-q('measure','page_viewed',{type:'contents',contents:[{id:location.pathname,name:d.title,content_type:'page'}]},{event_id:id()});
-})(window,document);</script>` : "";
 const OG_GUIDE = `${SITE}/og/guide-v2.png`; // flat (scripts/og/guide-og.html)
 
 const REQUIRED = ["slug", "order", "section", "title", "description", "h1", "crumb", "summary", "datePublished", "dateModified", "related"];
@@ -956,9 +940,7 @@ ${page.hidden ? "" : `<link rel="alternate" type="text/markdown" href="${page.md
 <meta name="twitter:description" content="${esc(page.description)}">
 <meta name="twitter:image" content="${OG_GUIDE}">
 ${ld.join("\n")}${toolsHeadHtml(page)}${cvHeadHtml(page)}
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-19G2SJ1WYL"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-19G2SJ1WYL');</script>
-${page.layout === "cv" ? "" : OPENAI_PIXEL /* the CV form holds personal data: no ad pixel on it */}
+${trackHead({ noAds: page.layout === "cv" }) /* the CV form holds personal data: no ad pixel on it */}
 `;
   if (page.theme !== "light") fail(`${page.file}: every page is on the light system now (frontmatter theme: light)`);
   return { html: renderLight(page, headHtml, { crumbHtml, updated, lead, rest, bySlug, pages }), faq, howto };
@@ -1293,5 +1275,8 @@ const entries = sitemapUrls
   .map((u) => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`)
   .join("\n");
 await writeFile(smPath, sitemap.replace("</urlset>", `${entries}\n</urlset>`), "utf8");
+
+// The measurement layer that every page of the site loads (vite copied it here): drop comments and spaces.
+await minifyTrack(DIST);
 
 console.log(`build-guide: ${pages.length} pages, llms.txt, llms-full.txt (${Math.round(llmsFull.join("").length / 1024)} kB), sitemap +${sitemapUrls.length}`);

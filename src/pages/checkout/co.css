@@ -260,19 +260,6 @@
 }
 .co-input::placeholder, .co .ja-input::placeholder { color: #5F6B7E; }
 
-/* inner-light P9: on /checkout/* the cookie banner (inline styles in CookieBanner.jsx, hence !important) gets the light look
-   it has on every LightPage (il.css). Presentation only. */
-html:has(.ja.co) [aria-describedby="fluentia-cookie-body"] { background: #FFFFFF !important; border-color: #D4CEC2 !important; color: #0F1B2D !important; }
-html:has(.ja.co) #fluentia-cookie-title, html:has(.ja.co) .flu-cookie-toggle div[style*="font-weight: 700"] { color: #0F1B2D !important; }
-html:has(.ja.co) #fluentia-cookie-body { color: #4A5568 !important; }
-html:has(.ja.co) #fluentia-cookie-body a { color: #0F1B2D !important; text-decoration: underline !important; }
-html:has(.ja.co) .flu-cookie-toggle div[style*="0.8125rem"] { color: #5F6B7E !important; }
-html:has(.ja.co) .flu-cookie-toggle span[style] { color: #0F1B2D !important; }
-html:has(.ja.co) .flu-cookie-toggle { background: #FAF8F4; border-color: #E6E1D8; }
-html:has(.ja.co) .flu-cookie-btn-primary, html:has(.ja.co) .flu-cookie-btn-primary:hover { background: #F2B544; color: #0F1B2D; }
-html:has(.ja.co) .flu-cookie-btn-secondary, html:has(.ja.co) .flu-cookie-btn-secondary:hover { background: #FFFFFF; color: #0F1B2D; border-color: #D4CEC2; }
-html:has(.ja.co) .flu-cookie-btn-ghost { color: #4A5568; }
-html:has(.ja.co) .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
 
 /* inner-light P9: a heading that only receives programmatic focus (tabIndex -1, for screen readers) drew a boxed ring
    over the title on /checkout/welcome; the generic ring above out-ranked `.dc-h1:focus`. Keyboard targets keep theirs. */

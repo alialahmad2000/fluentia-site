@@ -1,26 +1,21 @@
 /**
- * track — the one place custom analytics events leave the site.
+ * track — the React pages' helpers over the one measurement layer (public/t/fl-track.js, window.FL).
  *
- * GA4 gets every event (snake_case names, snake_case params — Google's
- * convention, and what the existing generate_lead calls use). TikTok only gets
- * its STANDARD events, and only through src/lib/tiktokPixel.js, which keeps
- * src/ free of raw ttq.track calls. If a Snap or Meta pixel is ever added to
- * index.html, fan it out from here rather than from call sites.
+ * track(name, props) goes to GA4 and PostHog, each only with the consent it needs, with the common properties (page_path,
+ * page_type, lang, utm_*, hero_variant …) added there and every value checked against the allow-list there. A new property
+ * name must be added to that list, or it is dropped (the console says so outside production). TikTok only gets its STANDARD
+ * events, through src/lib/tiktokPixel.js; OpenAI Ads through src/lib/openaiPixel.js. Never call gtag / ttq / oaiq / posthog.
  *
- * Never throws: an ad blocker or a missing tag must not break a click.
+ * Never throws: a blocked file or a refused consent must not break a click.
  */
+import { fl } from "./fl";
 import { fireTikTokContact, fireTikTokClickButton, fireTikTokStandard } from "./tiktokPixel";
-import { experimentParams } from "./experiment";
 import { trackOpenAILead } from "./openaiPixel";
 import { getAttribution } from "./attribution";
 import { sourceLabel } from "../utils/tracking";
-import { cleanProps, isPrivateAddress } from "./cleanUrl";
 
 export function track(event, params = {}) {
-  if (typeof window === "undefined") return;
-  try {
-    window.gtag?.("event", event, { ...cleanProps(params), ...experimentParams() });
-  } catch { /* analytics only */ }
+  try { fl()?.track(event, params); } catch { /* analytics only */ }
 }
 
 /* ── Measurement events (big update, Phase 7) ────────────────────────────
@@ -148,10 +143,10 @@ function prepareHold(a, href, e) {
     if (!e || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
     if (a.hasAttribute("data-register")) return null; // opens the sheet in place: nothing to hold, and a held tap would swallow the opener
     if (!href || href.startsWith("#") || (a.target && a.target !== "_self") || a.hasAttribute("download")) return null;
-    if (window.__previewNoTrack) return null;
-    const tt = window.ttq;
-    const gaPending = !window.google_tag_manager?.["G-19G2SJ1WYL"];
-    const ttPending = !!tt && !tt._env && !!window.__consent?.marketing && !isPrivateAddress(); // never loaded on a private address
+    const FL = fl(); // refused, blocked or failed = not pending: the tap leaves at once
+    if (!FL) return null;
+    const gaPending = FL.pending("google");
+    const ttPending = FL.pending("tiktok");
     if (!gaPending && !ttPending) return null;
     let gaFinished = !gaPending;
     const dest = a.href;
@@ -159,11 +154,11 @@ function prepareHold(a, href, e) {
       gaDone: () => { gaFinished = true; },
       start: () => {
         e.preventDefault();
-        if (gaPending) window.__loadGtagNow?.();
+        if (gaPending) FL.loadNow();
         const t0 = Date.now();
         let seen = 0;
         const tick = () => {
-          if (ttPending && !seen && tt._env) seen = Date.now();
+          if (ttPending && !seen && !FL.pending("tiktok")) seen = Date.now();
           const ttOk = !ttPending || (seen && Date.now() - seen > 450);
           if ((gaFinished && ttOk) || Date.now() - t0 > 2200) { window.location.assign(dest); return; }
           setTimeout(tick, 50);

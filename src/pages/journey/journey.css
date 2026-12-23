@@ -534,10 +534,6 @@ html[data-jn-tier="low"] .jn-facts, html[data-jn-gl="lost"] .jn-facts { position
 
 /* the consent banner (global) never covers this page's first action:
    compact on /journey, and the hero copy stands above it while it shows */
-html.jn-page [aria-labelledby="fluentia-cookie-title"] { padding: 0.8rem 0.9rem !important; bottom: calc(10px + env(safe-area-inset-bottom)) !important; backdrop-filter: none !important; }
-html.jn-page #fluentia-cookie-body { font-size: 12.5px !important; line-height: 1.6 !important; margin: 4px 0 8px !important; }
-html.jn-page #fluentia-cookie-title { font-size: 14px !important; margin: 0 !important; }
-html.jn-page .flu-cookie-btn { padding: 0.45rem 0.8rem !important; font-size: 13.5px !important; }
 html.jn-page:has([aria-labelledby="fluentia-cookie-title"]) .jn-hero-copy { bottom: calc(var(--consent-h, 178px) + 14px); }
 @media (min-width: 900px) { html.jn-page:has([aria-labelledby="fluentia-cookie-title"]) .jn-hero-copy { bottom: 0; } }
 

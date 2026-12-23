@@ -865,18 +865,6 @@ select.il-input { padding-inline-end: 44px; background-image: url("data:image/sv
 /* ---- React only ---- */
 .il-html-host { display: contents; }
 
-/* Cookie banner (src/components/CookieBanner.jsx: inline styles, hence !important). Same look as on `/`. */
-html.il-html [aria-describedby="fluentia-cookie-body"] { background: #FFFFFF !important; border-color: #D4CEC2 !important; color: #0F1B2D !important; }
-html.il-html #fluentia-cookie-title, html.il-html .flu-cookie-toggle div[style*="font-weight: 700"] { color: #0F1B2D !important; }
-html.il-html #fluentia-cookie-body { color: #4A5568 !important; }
-html.il-html #fluentia-cookie-body a { color: #0F1B2D !important; text-decoration: underline !important; }
-html.il-html .flu-cookie-toggle div[style*="0.8125rem"] { color: #5F6B7E !important; }
-html.il-html .flu-cookie-toggle span[style] { color: #0F1B2D !important; }
-html.il-html .flu-cookie-toggle { background: #FAF8F4; border-color: #E6E1D8; }
-html.il-html .flu-cookie-btn-primary, html.il-html .flu-cookie-btn-primary:hover { background: #F2B544; color: #0F1B2D; }
-html.il-html .flu-cookie-btn-secondary, html.il-html .flu-cookie-btn-secondary:hover { background: #FFFFFF; color: #0F1B2D; border-color: #D4CEC2; }
-html.il-html .flu-cookie-btn-ghost { color: #4A5568; }
-html.il-html .flu-cookie-btn-ghost:hover { color: #0F1B2D; }
 
 /* ── in-page navigation (N15): nav.js + the builders in components.js. SYSTEM.md "In-page navigation" ─────────── */
 /* long pages: the phone bar's height is part of the anchor offset, so a #link lands under the bar (also before the JS runs) */
