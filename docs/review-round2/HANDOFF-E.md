@@ -59,7 +59,7 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 ## Phase log
 
 ### P1 · N11 audit + design · DONE (2026-12-24, 01:45 Riyadh)
-**Output:** `docs/review-round2/E-TRACKING.md`. Read it in full before P2 to P6; section 6 is the build list with file paths. Commit: @@HASH@@ (docs only, no product code, database only read).
+**Output:** `docs/review-round2/E-TRACKING.md`. Read it in full before P2 to P6; section 6 is the build list with file paths. Commit: ff836a7 (docs only, no product code, database only read).
 
 **Done:** 29 pages on the site, app and join portal, each with no choice / refused / accepted, analytics hosts answered locally. Extra runs: body links, accepting and withdrawing by hand, token routes, and a deny-by-default run that found nothing missed. Read-only SQL for columns and volumes.
 
