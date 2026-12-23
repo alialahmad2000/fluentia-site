@@ -120,3 +120,18 @@ The P5 auth change (no jump to login on tab refocus) was tested on production an
 - الفحص الأخير كشف أخطاء وأصلحناها، أهمها أن مانع الإعلانات كان يوقف صفحة التسجيل بالكامل.
 - لم نختبر: الدفع الحقيقي، والجوال الفعلي، وتطبيقات الآيفون والأندرويد والماك.
 - ننتظر قرارك يا د. علي في ست نقاط: تاريخ البداية في رابط الانضمام، كلمة VIP في اسم الباقة، سعر 500 ريال وجملة التقييمات في صفحة الشركاء، موعد دفع عمولة الشركاء، حسابات التواصل في صفحة الشركاء، وزر الواتساب في صفحة التجديد.
+
+## Update, 23 December 2026: the six decisions are closed
+
+Dr. Ali answered all six. Live in LMS `dd72aa66`, checked on production at 390 (WebKit) and 1440 with mocked customer data.
+
+| # | Decision | Done |
+|---|---|---|
+| 1 | Start date on `/join/:token` | Hidden from the customer |
+| 2 | «(VIP)» in the package name | Removed in `crm_packages`, so every screen that reads it follows |
+| 3 | `/partners` claims | «تبدأ من 780 ريال»; the «تقييمات حقيقية» row removed, because the page shows no reviews |
+| 4 | Commission payout day | «اليوم الخامس من كل شهر» on `/partners`, same as the terms |
+| 5 | Social links on `/partners/submitted` | Instagram `fluentia__`, TikTok `@fluentia_` |
+| 6 | `/renew/:token` | WhatsApp button kept. Free class per friend removed from the page, the renewal message and the automatic grant (nobody was sent it, none was granted) |
+
+The WhatsApp button on `/renew` shares a link with the student's own contacts, so it holds no number. The academy's own WhatsApp links still read `CONTACT.whatsapp` and stay hidden while it is empty.
