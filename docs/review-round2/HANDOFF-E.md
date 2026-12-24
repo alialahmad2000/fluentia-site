@@ -48,7 +48,7 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 | P1 | **N11 audit + design**: every tracker and event really firing per page type, broken / duplicated / missing; the event contract; identity, attribution and admin data design → `E-TRACKING.md`. No product code | DONE |
 | P2 | **N11 site core**: one `track()` layer (GA4 + TikTok + PostHog), identity + UTM carry, consent banner, masked replay, `/privacy` | DONE |
 | P3 | **N11 site events**: every event in the contract on every page, incl. what A to D built | DONE |
-| P4 | **N11 data**: attribution columns on leads and students, first-touch / last-touch through every intake, data source for the admin page | TODO |
+| P4 | **N11 data**: attribution columns on leads and students, first-touch / last-touch through every intake, data source for the admin page | DONE |
 | P5 | **N11 app public pages** (`/try`, `/enroll`, `/join`, join portal, `/partners`…) on the same layer and identity; WhatsApp one-value; `/join` load error after a deploy | TODO |
 | P6 | **N11 admin «تحليلات الموقع»**, old + new admin | TODO |
 | P7 | **Site carry-over UI**: «راسلنا» position (1), careers print (2), mobile menu (7), «سجّل اهتمامك» sheet (8) | TODO |
@@ -158,3 +158,47 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 **«تنتظر علي»:** GA4 Enhanced measurement is on and sends its own copy of some events (measured on production with collect requests answered locally: `file_download`, `form_start`, and `page_view` on a route change each went twice). In GA4 → Admin → Data streams → the web stream → Enhanced measurement, turn off **File downloads**, **Form interactions**, and under Page views **"Page changes based on browser history events"**. PostHog and TikTok are not affected.
 **For later phases:** `tools/site-events/matrix.mjs` is ready for P9. On the phone CV page the PDF button is in the preview tab, and a sample CV asks before downloading.
 
+### P4 · N11 data · DONE (2026-12-24, Riyadh)
+**Done**
+- `leads`, `crm_leads`, `students` have `first_touch` (written once) and `last_touch` (updated): UTM, referrer host, landing page, click id type, `direct`, time. A lead carries both to its CRM lead, and to the student when it converts.
+- Every intake sends and saves them: register (and its Cloudflare fallback), lead forms, level test (and fallback), trial lesson, checkout, priority list, executive, meeting, advisor chat, «راسلنا» (and fallback), join application. Careers and partners are not leads: unchanged. The server saves the touch after the form's own row, in the background, 5 s limit, errors swallowed: it cannot fail or delay a form or a payment.
+- `site_events`: consented visits, sent by `public/t/fl-track.js` (section 6b) in 1 to 2 small writes per page. 22 event names, fixed fields, no name, phone, email, typed text or IP. Rows are deleted after 30 days, daily totals stay. Limits: 30 events a call, 200 per visitor per hour, 20,000 a day. Nobody can read rows through the API.
+- `site_analytics_report(p_from, p_to)`: totals, full admins only (restricted admins refused).
+- `tiktok-events-api` needs `consent:true`, and the site now sends it the public key: **before today every site call to it was refused with 401**.
+- `/privacy` says we keep this copy, for how long, and that the id and the source are saved with a form.
+
+**Commits:** LMS `255f5a73` (database), `128264f0` (functions), `7199c6ec` (docs). Site: `9ecfcd6`, live in the build of `f35c29f`. (The build of `9ecfcd6` itself failed on another session's careers wording check, not on this work.)
+**Migration:** `20261224201500_site_attribution_and_events.sql` (applied, file committed, drift 0 missing).
+**Function versions** (`verify_jwt` unchanged): site-chat 5→6, level-test-submit 28→29, admissions-bot 18→19, trial-lesson 26→27, site-checkout 11→12 (another session has since deployed v13, which keeps this work), join-apply 15→16, tiktok-events-api 25→26 (JWT on), lead-intake 14→15, register-interest 6→7, sprint-public 7→8, guest-checkout 9→10.
+**Files:** LMS `supabase/functions/_shared/touch.ts` + the 11 functions. Site `public/t/fl-track.js`, `src/lib/{attribution,siteCheckout,supabasePublic,tiktokPixel}.js`, `src/utils/tracking.js`, the form files, `functions/api/{register,chat}-fallback.js`, `src/pages/PrivacyPolicy.jsx`, `tools/site-events/matrix.mjs`, `scripts/test-lead-source.mjs`.
+
+**Checked**
+- Database, in transactions that were rolled back: first touch stays, last touch moves, a lead carries both to the student, a touch writes only the lead's own row (no message, notification, ad event or activity entry), limits hold, anon, students and restricted admins are refused.
+- Functions: all 11 answered harmless calls after the deploy. No real form, payment or message was sent.
+- Production: a visit with consent wrote its rows in Chromium and WebKit; a refused visit made no call. The 4 test rows were then deleted.
+- Leaving the page still delivers the last write: tested on a local server in both engines.
+- Form payloads on production, with the request caught before it left: register, checkout, meeting and executive carry the touch. Not opened in a browser: lead form, level test contact, advisor chat, «راسلنا», priority list, join application (bundle and server side checked only).
+- `matrix.mjs` on production, both engines: 206 of 208 checks passed on the first run. The two misses passed on rerun: a slow click on the PDF button, and a card digit lost by the test's own fast typing (the test now checks what it typed). It also checks our own store now, and it never writes to the real table.
+- `app.fluentia.academy` renders.
+
+**Decisions**
+- **No backfill.** Old rows have no landing page or time to restore, and `crm_leads` feeds ads, plans and alerts. Reports start on 2026-12-24.
+- Without analytics consent a form sends only the source of the page view it was sent from: no first touch from an earlier visit, no visitor id.
+- For a lead who first wrote to us in a DM, first touch means their first touch on the site.
+- Our own store skips automated browsers. `window.FL_QA_OWN = 1` turns it on for a test.
+- **An event or field must be in both lists**: `OWN_EVENTS` in `fl-track.js` and `_site_event_keys` in the database.
+
+**Rollback**
+- Site: `git revert` the site commit. The database and the functions work without it.
+- Functions: revert `128264f0`, **but take `site-checkout` from the newest main** (another session changed it after), then deploy with the same `verify_jwt`.
+- Database: `supabase/rollbacks/20261224201500_site_attribution_and_events.sql` removes the cron, triggers and functions and restores `crm_funnel`; columns and tables stay on purpose.
+
+**«تنتظر علي»**
+1. **TikTok server events are off:** the secret `TIKTOK_ACCESS_TOKEN` does not exist, and `TIKTOK_PIXEL_ID_V3` is not the site's pixel. Until both are set the function answers `not_configured`. The browser pixel is not affected, but `CompletePayment` from the welcome page goes only through this function, so **TikTok does not receive purchases today**. Create the token in TikTok Events Manager for pixel `D79DFR3C77UA3HU6E70G`, then set both secrets in Supabase.
+2. **Meta server events are blocked on Meta's side:** `crm_capi_events` has 90 failures ("API access blocked", 17 of them purchases, last on 2026-12-15) and none sent.
+
+**Known issue, not from this phase:** `scripts/predeploy-check.sh` stops on 13 old mentions of departed staff, so `npm run db:migrate` refuses. The pre-push hook does not run that part.
+
+**For P5:** the app reads the same cookie: portal → `attribution.touch` and `attribution.visitor_id` on `join_applications` (the triggers are ready); `/try` `TrialLesson.jsx` → `touch` in the `lead` action body. Copy `touchPayload()` from `src/lib/attribution.js`. `site_events_log` already accepts `app.` and `join.fluentia.academy`.
+**For P6:** `site_analytics_report` returns `from, to, launch, visitors_exact, min_group, labels, consented{visitors, events, by_day, pages, ctas, packages, downloads, sources, devices}, complete{level_test, leads, lead_sources, landing_pages, test_sources, meetings, checkouts, link}`. `consented` counts only people who accepted; `complete` comes from our own records and counts everyone: label them apart. Visitors are exact inside 30 days only (`visitors_exact`). Rates need at least `min_group` (20) people. Also reuse `lt_funnel`, `abot_admin_funnel`, `hr_careers_funnel`, `portal_staff_numbers`.
+**For P7:** the one real test lead should show `first_touch` and `last_touch` on `leads` and `crm_leads`. That last step was not tested end to end with a real form.
