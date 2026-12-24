@@ -53,7 +53,7 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 | P6 | **N11 admin «تحليلات الموقع»**, old + new admin | DONE |
 | P7 | **Site carry-over UI**: «راسلنا» position (1), careers print (2), mobile menu (7), «سجّل اهتمامك» sheet (8) | DONE |
 | P8 | **Services**: N5 email, careers Turnstile (3), voice transcription (4), seats end to end (5) | DONE |
-| P9a | **Final QA without a browser** (curl, SQL, code, text): SEO comparison on all URLs, old level names, contact constants, database arrival, routes, deployed versions, every ID of the round that can be proven this way. Fix what fails | TODO |
+| P9a | **Final QA without a browser** (curl, SQL, code, text): SEO comparison on all URLs, old level names, contact constants, database arrival, routes, deployed versions, every ID of the round that can be proven this way. Fix what fails | DONE |
 | P9b | **Final QA in a browser on production**: screenshots 1440/390, event matrices, the events never browser-tested (`purchase`, level test stage/result/share, careers step/submit), every ID P9a could not prove. Fix what fails. Start only when the Mac is calm (orchestrator decides) | TODO |
 | P10 | **`FINAL-REPORT.md`**: every ID of the round re-verified live | TODO |
 
@@ -297,3 +297,10 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 - AI credit: OpenAI, fal, ElevenLabs are still empty; AI voice output (TTS) stays down.
 
 **Seen, not fixed:** `library_shadow_attempts` got no row from the live test (latest row 2026-07-19); `ai_usage` still logs a whisper-1 cost when the free fallback served; `RESEND_API_KEY` in the local `.env.backend` is invalid (production sending works).
+
+## P9a · Final QA without a browser · DONE (2026-12-24, Riyadh)
+- Results, one row per ID: `E-QA.md`. PASS: WhatsApp. FAIL: carry-over 3 (Turnstile off, needs Ali's keys). Everything else NEEDS BROWSER with the passed parts and the exact thing to look at (P9b).
+- SEO: no Round 2 regression (152 URLs; differences explained in `E-QA.md`).
+- Fixed, pushed, confirmed live: `fa62889` (/support, /mac loaded a day-old measurement file), `0050a7e` (privacy names the transcription services).
+- P9b first: no `app`/`join` rows in `site_events` yet, and the CV article's tool button was not identified.
+- Blocker: Turnstile keys (P8 «تنتظر علي»).
