@@ -88,7 +88,7 @@ export const JOB_CONTENT = {
     ar: {
       title: JOB_HEADS["creator-teacher"][0],
       line: JOB_HEADS["creator-teacher"][1],
-      why: "الناس تختار الشخص اللي تفهم منه قبل ما تختار الأكاديمية. نبغى مدرّب يشرح أونلاين للطلاب، ويشرح للناس في مقاطع قصيرة.",
+      why: "الناس تختار الشخص اللي تفهم منه قبل ما تختار الأكاديمية. نبغى مدرّب/ة يشرح أونلاين للطلاب، ويشرح للناس في مقاطع قصيرة.",
       days: ["تدريس طلاب ومعرفة أخطائهم المتكررة", "مقاطع قصيرة ثابتة كل أسبوع من مواقف حقيقية", "أسلوب واضح يعرفه المشاهد من أول ثواني"],
       does: ["تدريس بالغين أونلاين على منهج طلاقة وكتابة تقرير بعد الحصة", "أفكار ونصوص مقاطع قصيرة وتصويرها", "الظهور باسم الأكاديمية", "قراءة أرقام المقاطع وتحسين اللي بعدها"],
       must: ["سنتين تدريس إنجليزي أو أكثر", "إنجليزي C1 فأعلى وشرح سهل بالعربي", "رابط مقطع واحد على الأقل، حتى لو كان غير منشور", "المؤهل: بكالوريوس في أي تخصص أو شهادة تدريس إنجليزي"],
@@ -189,6 +189,7 @@ export const JOB_CONTENT = {
 export const SHARED = {
   ar: {
     about: "أكاديمية طلاقة أكاديمية سعودية أونلاين تعلّم البالغين الإنجليزي على منصّتها الخاصة.",
+    establishment: `${LEGAL.nameAr} (${LEGAL.typeAr})`,
     base: LEGAL.addressShortAr,
     place: "عن بُعد بالكامل",
     engagement: "دوام كامل أو جزئي، ونتفق عليه حسب الدور وخبرتك",
@@ -199,6 +200,7 @@ export const SHARED = {
   },
   en: {
     about: "Fluentia Academy is a Saudi online academy that teaches adults English on its own platform.",
+    establishment: LEGAL.nameEn,
     base: "Al Mabuth Dist., Madinah 42362, Saudi Arabia",
     place: "Fully remote",
     engagement: "Full-time or part-time, agreed around the role and your experience",

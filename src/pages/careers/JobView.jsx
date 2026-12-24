@@ -67,7 +67,7 @@ function JobLd({ slug, en, row }) {
     "@context": "https://schema.org",
     "@type": "JobPosting",
     title: j.title,
-    description: `<p>${j.line}</p><p>${j.why}</p>${en ? "<p>Fluent Arabic is required.</p>" : ""}${h("أول 90 يوم", "The first 90 days")}${li(j.days)}${h("المسؤوليات", "Responsibilities")}${li(j.does)}${h("الأساسيات", "Requirements")}${li(j.must)}${h("يزيدك قوة", "Good to have")}${li(j.plus)}<p>${s.place}. ${s.engagement}. ${s.perks} ${s.trial}</p><p>${s.about} ${s.base}</p>`,
+    description: `<p>${j.line}</p><p>${j.why}</p>${en ? "<p>Fluent Arabic is required.</p>" : ""}${h("أول 90 يوم", "The first 90 days")}${li(j.days)}${h("المسؤوليات", "Responsibilities")}${li(j.does)}${h("الأساسيات", "Requirements")}${li(j.must)}${h("يزيدك قوة", "Good to have")}${li(j.plus)}<p>${s.place}. ${s.engagement}. ${s.perks} ${s.trial}</p><p>${s.about} ${s.establishment}, ${s.base}</p>`,
     datePosted: row.posted_date,
     validThrough: `${row.closing_date}T23:59:59+03:00`,
     employmentType: ["FULL_TIME", "PART_TIME"],
@@ -162,6 +162,7 @@ export default function JobView({ slug, en, jobs, qs, saved, busy, applying, onA
           <div><dt>{en ? "Location" : "مكان العمل"}</dt><dd>{s.place}</dd></div>
           <div><dt>{en ? "Engagement" : "نوع التعاون"}</dt><dd>{s.engagement}</dd></div>
           <div><dt>{en ? "Hours" : "الوقت"}</dt><dd>{j.hours}</dd></div>
+          {row?.posted_date ? <div><dt>{en ? "Applications open" : "فتح التقديم"}</dt><dd>{fmtDate(row.posted_date, L)}</dd></div> : null}
           <div><dt>{en ? "Last day to apply" : "آخر يوم للتقديم"}</dt><dd>{row?.closing_date ? fmtDate(row.closing_date, L) : intake === "now" ? (en ? "30 days from opening" : "30 يومًا من فتح التقديم") : (en ? "60 days from opening" : "60 يومًا من فتح التقديم")}</dd></div>
         </dl>
         <div className="cr-jobcta" ref={topBtn}>
@@ -209,7 +210,7 @@ export default function JobView({ slug, en, jobs, qs, saved, busy, applying, onA
       {error && !applying ? <p className="cr-err cr-err-box" role="alert">{error}</p> : null}
       <div ref={formRef} tabIndex={-1} className="cr-formwrap">{open ? form : null}</div>
 
-      <section className="cr-block"><h2>{en ? "About the academy" : "عن الأكاديمية"}</h2><p>{s.about}</p><p className="cr-base">{en ? "Base: " : "المقر: "}{s.base}</p></section>
+      <section className="cr-block"><h2>{en ? "About the academy" : "عن الأكاديمية"}</h2><p>{s.about}</p><p className="cr-base">{en ? "Registered establishment: " : "المنشأة: "}{s.establishment}</p><p className="cr-base">{en ? "Base: " : "المقر: "}{s.base}</p></section>
 
       <CopyLink slug={slug} en={en} />
       <JobRows en={en} jobs={jobs} qs={qs} exclude={slug} headingId="cr-other-h" heading={en ? "Other leadership roles" : "وظائف قيادية أخرى"} />
