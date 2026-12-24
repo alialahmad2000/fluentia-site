@@ -18,6 +18,19 @@ function openaiId() {
   return id.trim().replace(/[^A-Za-z0-9_-]/g, "");
 }
 
+/** The two hand-written pages in public/ carry a plain tag, so the build adds ?v=. Without it the edge kept serving an
+ *  older copy of the file to them for a day or more. */
+export function versionPublicPages(dist) {
+  const src = /src="\/t\/fl-track\.js[^"]*"/;
+  const tag = src.exec(trackHead())[0];
+  for (const page of ["support/index.html", "mac/index.html"]) {
+    const file = join(dist, page);
+    const html = readFileSync(file, "utf8");
+    if (!src.test(html)) throw new Error(`fl-track: ${page} has no tag to version`);
+    writeFileSync(file, html.replace(src, () => tag), "utf8");
+  }
+}
+
 /** `defer`: it never blocks the first paint, and it runs before the page's own module. Calls made earlier wait in flq. */
 export function trackHead({ noAds = false } = {}) {
   const v = createHash("sha256").update(readFileSync(FILE)).digest("hex").slice(0, 10);

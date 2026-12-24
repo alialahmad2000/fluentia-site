@@ -45,7 +45,7 @@ import { extraSlotHtml, extraSlotMd, isExtraSlot } from "./guide/extra-slots.mjs
 import { isToolsPage, isToolsSlot, toolsAssets, toolsCtaHtml, toolsHeadHtml, toolsLd, toolsLlms, toolsSlotHtml, toolsSlotMd } from "./guide/tools-slots.mjs";
 import { cvAssets, cvHeadHtml, cvMain } from "./guide/cv-page.mjs";
 import { trackScript } from "./guide/track-inline.mjs";
-import { trackHead, minifyTrack } from "./track-asset.mjs";
+import { trackHead, minifyTrack, versionPublicPages } from "./track-asset.mjs";
 import { EMAIL_GROUPS, EMAIL_PLAN, EMAIL_HUB_CRUMB, EMAIL_HUB_PATH, emailCardHtml, emailCardMd, emailHubHtml, emailHubMd, emailScript, parseEmailBlock, isIntroSlot, introHelperHtml, introHelperMd } from "./guide/emails.mjs";
 import { emailHubGrid, emailHubMain } from "./guide/email-hub.mjs";
 import { emailWorkspace, emailTableClass, emailNavLabel, emailPageCss, emailPageScript } from "./guide/email-page.mjs";
@@ -1282,5 +1282,6 @@ await writeFile(smPath, sitemap.replace("</urlset>", `${entries}\n</urlset>`), "
 
 // The measurement layer that every page of the site loads (vite copied it here): drop comments and spaces.
 await minifyTrack(DIST);
+versionPublicPages(DIST);
 
 console.log(`build-guide: ${pages.length} pages, llms.txt, llms-full.txt (${Math.round(llmsFull.join("").length / 1024)} kB), sitemap +${sitemapUrls.length}`);

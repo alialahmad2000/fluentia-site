@@ -24,7 +24,7 @@
   Cache-Control: public, max-age=31536000, immutable
 
 # The measurement layer (public/t/fl-track.js). Pages ask for it with ?v=<hash of the file>, so a new version is a new
-# address; /support and /mac ask without one, hence a day and not a year.
+# address; the build adds it to /support and /mac too. The bare address is why this is a day and not a year.
 /t/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
