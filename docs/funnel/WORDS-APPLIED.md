@@ -45,4 +45,7 @@ Small notes
 
 ## Checks
 - Browser, `fluentia-funnel/spec/c6-words.mjs`: iPhone WebKit 390 and desktop Chromium 1440, 6 pages plus the register form with 4 answers each. New words show, old ones are gone, no sideways scroll.
-- SEO comparison: PENDING
+- SEO comparison (`tools/inner-light/parity.mjs`), live before against live after, 10 pages. The tool prints FAIL on 7 pages because it counts
+  every reworded sentence as missing. All of its lines are the sentences replaced above. Nothing else: no title, description, heading, link
+  or structured data lost, and `/prices` gained one link (`/guide/step`). CEFR, مقابلات, العروض and الإلقاء are still on their pages.
+- Same browser check again on the live site after the deploy: all good.
