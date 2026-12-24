@@ -1,6 +1,7 @@
 /**
  * POST /api/hiring-stt — speech to text for job applicants' voice notes, on Workers AI (whisper-large-v3-turbo) inside
- * Fluentia's own Cloudflare account. Only the Supabase edge function `hiring-interview` calls it.
+ * Fluentia's own Cloudflare account. Only Supabase edge functions call it, through `_shared/voice-providers.ts`
+ * (`hiring-interview`, and the students' speaking tools while STT_STUDENT_CF_CAP is set).
  *
  * Credential: HIRING_STT_SECRET (its own random value, used nowhere else), sent as x-stt-key. No secret or no AI binding
  * configured (preview deployments) = 503. It stores nothing and logs nothing: no audio, no text, no file name.

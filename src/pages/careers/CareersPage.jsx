@@ -194,12 +194,14 @@ function BotBubbleText({ children }) {
  * itself. If Cloudflare's script never arrives (blocked network) the applicant
  * gets a short Arabic note and a retry button — never a silently dead button. */
 const TS_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-function Turnstile({ onToken, resetKey }) {
+function Turnstile({ onToken, resetKey, onUnavailable }) {
   const en = useEn();
   const box = useRef(null);
   const widget = useRef(null);
   const [state, setState] = useState("loading"); // loading | ready | failed
   const [attempt, setAttempt] = useState(0);
+  // the check could not run on this device: the form stays usable and the server applies its tighter limit
+  useEffect(() => { onUnavailable(state === "failed"); }, [state, onUnavailable]);
   useEffect(() => {
     if (!TURNSTILE_SITEKEY) return undefined;
     let dead = false;
@@ -214,7 +216,7 @@ function Turnstile({ onToken, resetKey }) {
           callback: (t) => onToken(t),
           "expired-callback": () => onToken(null),
           "timeout-callback": () => onToken(null),
-          "error-callback": () => { onToken(null); return false; },
+          "error-callback": () => { onToken(null); setState("failed"); return false; },
         });
         setState("ready");
       } catch { setState("failed"); }
@@ -294,6 +296,7 @@ function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, previ
   const [token, setToken] = useState(null);
   const [errs, setErrs] = useState({});
   const [resetKey, setResetKey] = useState(0);
+  const [noCaptcha, setNoCaptcha] = useState(false);
   const shownAt = useRef(0);
   useEffect(() => { shownAt.current = Date.now(); }, []);
   useEffect(() => { if (error) setResetKey((k) => k + 1); }, [error]);
@@ -342,7 +345,7 @@ function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, previ
       if (!dobOf(dob)) x.birth_date = dob.d && dob.m && dob.y ? "That date doesn't exist — please check it" : "Please choose your day, month and year of birth";
       if (!agree) x.consent = "Please agree to the application terms to continue";
       if (r.cvRequired && !file) x.cv = "Please attach your CV";
-      if (TURNSTILE_SITEKEY && !token) x.captcha = "Please confirm you're not a robot";
+      if (TURNSTILE_SITEKEY && !token && !noCaptcha) x.captcha = "Please confirm you're not a robot";
     } else {
     if (f.name.trim().length < 3) x.name = g(gd, "اكتب/ي اسمك الكامل", "اكتب اسمك الكامل", "اكتبي اسمك الكامل");
     if (!phoneLooksValid(f.phone)) x.phone = "رقم الجوال غير مكتمل. مثال: 05xxxxxxxx أو +9665xxxxxxxx";
@@ -355,7 +358,7 @@ function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, previ
     if (!dobOf(dob)) x.birth_date = dob.d && dob.m && dob.y ? "التاريخ غير صحيح، نرجو مراجعته" : g(gd, "اختر/ي يوم وشهر وسنة ميلادك", "اختر يوم وشهر وسنة ميلادك", "اختاري يوم وشهر وسنة ميلادك");
     if (!agree) x.consent = "نحتاج موافقتك على شروط التقديم للمتابعة";
     if (r.cvRequired && !file) x.cv = g(gd, "ارفق/ي سيرتك الذاتية", "ارفق سيرتك الذاتية", "أرفقي سيرتك الذاتية");
-    if (TURNSTILE_SITEKEY && !token) x.captcha = "أكّد أنك لست روبوت";
+    if (TURNSTILE_SITEKEY && !token && !noCaptcha) x.captcha = "أكّد أنك لست روبوت";
     }
     const parsed = slug ? parseLinks(links) : [];
     if (slug && parsed === null) x.links = en ? "Please check the link — up to 3 links, one per line" : "راجع الرابط — حتى 3 روابط، كل رابط في سطر";
@@ -368,7 +371,7 @@ function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, previ
     onSubmit({
       basics: { ...f, name: f.name.trim(), phone: toAscii(f.phone).trim(), city: f.city.trim(), country: f.country.trim(), nationality: f.nationality.trim(), email: f.email.trim() },
       birth_date: dobOf(dob), consent: { accepted: true, version: consentVersion },
-      file, hp, elapsed_ms: Date.now() - shownAt.current, turnstile_token: TURNSTILE_SITEKEY ? token : null,
+      file, hp, elapsed_ms: Date.now() - shownAt.current, turnstile_token: TURNSTILE_SITEKEY ? token : null, captcha_unavailable: noCaptcha,
       ...(slug ? { position: { links: parsed, jobs_optin: optin } } : {}),
       ...(isGen ? { general: genPayload(gen) } : {}),
     });
@@ -528,11 +531,11 @@ function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, previ
         </div>
       ) : null}
 
-      {preview ? null : <Turnstile onToken={setToken} resetKey={resetKey} />}
+      {preview ? null : <Turnstile onToken={setToken} resetKey={resetKey} onUnavailable={setNoCaptcha} />}
       {errs.captcha ? <p className="cr-err" role="alert">{errs.captcha}</p> : null}
       {error && !(isGen && GEN_ERR_KEYS.includes(fieldError)) ? <p className="cr-err cr-err-box" role="alert">{error}</p> : null}
 
-      <button type="submit" className="cr-btn cr-btn-primary" disabled={busy || (!preview && !!TURNSTILE_SITEKEY && !token)}>
+      <button type="submit" className="cr-btn cr-btn-primary" disabled={busy || (!preview && !!TURNSTILE_SITEKEY && !token && !noCaptcha)}>
         {busy ? (en ? "One moment…" : "لحظات…") : <>{en ? "Start the chat" : g(gd, "بدء المحادثة", "ابدأ المحادثة", "ابدئي المحادثة")} <Arrow /></>}
       </button>
       <p className="cr-fine">{en ? "Your details are used only to review your job application, and they stay confidential." : "بياناتك تُستخدم فقط لمراجعة طلب التوظيف، وتبقى سرّية."}</p>
@@ -1149,14 +1152,14 @@ export default function CareersPage({ lang = "ar", job = "" }) {
     return undefined;
   }, [showOutcome]);
 
-  const startFlow = useCallback(async ({ basics, birth_date, consent, file, hp, elapsed_ms, turnstile_token, general, position }) => {
+  const startFlow = useCallback(async ({ basics, birth_date, consent, file, hp, elapsed_ms, turnstile_token, captcha_unavailable, general, position }) => {
     setBusy(true); setError(""); setFieldError(""); setNotice("");
     const prev = loadSaved(role);
     const att = (() => { try { return getAttribution(); } catch { return {}; } })();
     const qs = new URLSearchParams(window.location.search);
     const slug = slugOf(role);
     const body = {
-      role: slug ? "position" : role, turnstile_token, hp, elapsed_ms, birth_date, consent,
+      role: slug ? "position" : role, turnstile_token, captcha_unavailable, hp, elapsed_ms, birth_date, consent,
       ...(slug ? { job_slug: slug, ...(position || {}) } : {}),
       basics: { name: basics.name, phone: basics.phone, city: basics.city, country: basics.country, nationality: basics.nationality, gender: basics.gender, email: basics.email },
       source: {
