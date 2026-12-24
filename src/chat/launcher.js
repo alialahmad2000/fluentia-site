@@ -216,6 +216,10 @@ export function installChatLauncher(loadPanel) {
   addEventListener("focusin", later);
   addEventListener("focusout", later);
   addEventListener("click", later);
+  // text that fades or slides in after a scroll is not there when the button picks its spot: look again when it lands
+  const landed = (e) => { if (e.target !== btn && (!e.propertyName || e.propertyName === "opacity" || e.propertyName === "transform")) later(); };
+  addEventListener("transitionend", landed, true);
+  addEventListener("animationend", landed, true);
   new MutationObserver((list) => { if (list.some((m) => m.target !== btn && !btn.contains(m.target))) later(); })
     .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["open", "hidden", "data-chat-hide"] });
   setTimeout(place, 300);
