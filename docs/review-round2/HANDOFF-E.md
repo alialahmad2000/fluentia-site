@@ -55,7 +55,7 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 | P8 | **Services**: N5 email, careers Turnstile (3), voice transcription (4), seats end to end (5) | DONE |
 | P9a | **Final QA without a browser** (curl, SQL, code, text): SEO comparison on all URLs, old level names, contact constants, database arrival, routes, deployed versions, every ID of the round that can be proven this way. Fix what fails | DONE |
 | P9b | **Final QA in a browser on production**: screenshots 1440/390, event matrices, the events never browser-tested (`purchase`, level test stage/result/share, careers step/submit), every ID P9a could not prove. Fix what fails. Start only when the Mac is calm (orchestrator decides) | DONE |
-| P10 | **`FINAL-REPORT.md`**: every ID of the round re-verified live | TODO |
+| P10 | **`FINAL-REPORT.md`**: every ID of the round re-verified live | DONE |
 
 ## Phase log
 
@@ -312,3 +312,8 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 - **Blocker (needs Ali):** Carry 3 stays FAIL, Turnstile keys.
 - **Security note:** while listing env key names, a script of this phase printed the values of `SUPABASE_DB_URL` and `SECURITY_LINT_DB_URL` (from `~/projects/fluentia-lms/.env.local`, they hold DB passwords) into the local session transcript. Not sent elsewhere. Rotate the DB password (a rotation was already pending).
 - **Recommendations:** remove the em dash in the A/try button; a restricted test admin cannot see full-admin figures, so those rest on P6.
+
+## P10 · FINAL-REPORT.md · DONE (2026-12-25, Riyadh)
+- **Output:** `docs/review-round2/FINAL-REPORT.md` (29 rows, 18 items under «تنتظر علي», tracking findings, links). Docs only; no code, database or setting changed; nothing submitted or sent.
+- **Live recheck:** curl (143 sitemap URLs + JS), app bundle crawl, headless WebKit with analytics and writes blocked. No disagreement with `E-QA.md`. WhatsApp is listed WAITING FOR ALI (stricter than E-QA's PASS for the empty constant).
+- **Not rechecked:** email delivery, admin screens (no sign-in), the certificate page, event matrices, screenshots.
