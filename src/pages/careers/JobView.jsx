@@ -207,7 +207,7 @@ export default function JobView({ slug, en, jobs, qs, saved, busy, applying, onA
 
       {notice ? <p className="cr-notice" role="status">{notice}</p> : null}
       {error && !applying ? <p className="cr-err cr-err-box" role="alert">{error}</p> : null}
-      <div ref={formRef} className="cr-formwrap">{open ? form : null}</div>
+      <div ref={formRef} tabIndex={-1} className="cr-formwrap">{open ? form : null}</div>
 
       <section className="cr-block"><h2>{en ? "About the academy" : "عن الأكاديمية"}</h2><p>{s.about}</p><p className="cr-base">{en ? "Base: " : "المقر: "}{s.base}</p></section>
 

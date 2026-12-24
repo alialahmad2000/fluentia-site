@@ -601,6 +601,13 @@ function Chat({ messages, typing, onSend, error, gender, disabled, options, mult
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     endRef.current?.scrollIntoView({ block: "end", behavior: reduce ? "auto" : "smooth" });
   }, [messages.length, typing]);
+  // a typed answer from a real keyboard: the box is disabled while the reply arrives, so give the focus back to it
+  const refocus = useRef(false);
+  useEffect(() => {
+    if (typing || disabled || !refocus.current) return;
+    refocus.current = false;
+    if (document.activeElement === document.body || !document.activeElement) taRef.current?.focus({ preventScroll: true });
+  }, [typing, disabled]);
 
   const grow = () => {
     const t = taRef.current;
@@ -613,6 +620,7 @@ function Chat({ messages, typing, onSend, error, gender, disabled, options, mult
     if (!v || typing || disabled) return;
     const s = sig.current;
     if (multi && picked.length) { sendPicked(v); return; }
+    refocus.current = !!window.matchMedia?.("(pointer: fine)").matches;
     onSend(v, () => setText(""), free ? "other" : undefined, {
       typing_ms: s.first ? Date.now() - s.first : 0, paste: s.paste, paste_chars: s.pasteChars, blur_count: s.blur, chars: v.length,
     });
@@ -1245,7 +1253,11 @@ export default function CareersPage({ lang = "ar", job = "" }) {
   const choose = (id) => {
     if (id !== role) measure("careers_role_open", { role: slugOf(id) || id });
     setRole(id); setError(""); setNotice("");
-    requestAnimationFrame(() => formRef.current?.scrollIntoView({ behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
+    requestAnimationFrame(() => {
+      formRef.current?.scrollIntoView({ behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      // the keyboard follows the screen: the next Tab is the form's first field (no field is focused, so no phone keyboard pops up)
+      formRef.current?.focus({ preventScroll: true });
+    });
   };
 
   // every step reached: chat, voice, pay, pledge, finishing, outcome
@@ -1437,7 +1449,7 @@ export default function CareersPage({ lang = "ar", job = "" }) {
           {notice ? <p className="cr-notice" role="status">{notice}</p> : null}
           {error && !role ? <p className="cr-err cr-err-box" role="alert">{error}</p> : null}
 
-          <div ref={formRef} className="cr-formwrap">
+          <div ref={formRef} tabIndex={-1} className="cr-formwrap">
             {role ? <ApplyForm key={role} role={role} saved={saved[role]} pick={role === "general" ? pick : null} onSubmit={startFlow} busy={busy} error={error} fieldError={fieldError} preview={preview} /> : null}
           </div>
 
@@ -1492,7 +1504,7 @@ export default function CareersPage({ lang = "ar", job = "" }) {
           {notice ? <p className="cr-notice" role="status">{notice}</p> : null}
           {error && !role ? <p className="cr-err cr-err-box" role="alert">{error}</p> : null}
 
-          <div ref={formRef} className="cr-formwrap">
+          <div ref={formRef} tabIndex={-1} className="cr-formwrap">
             {role ? <ApplyForm key={role} role={role} saved={saved[role]} pick={role === "general" ? pick : null} onSubmit={startFlow} busy={busy} error={error} fieldError={fieldError} preview={preview} /> : null}
           </div>
 

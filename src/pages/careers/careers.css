@@ -52,6 +52,7 @@
 .cr-root :where(h1,h2,h3,p,ul,ol){margin:0}
 .cr-root main,.cr-root .cr-land,.cr-root .cr-flow{position:relative;z-index:1;max-width:760px;margin-inline:auto}
 .cr-root :focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.cr-root .cr-formwrap:focus{outline:none}
 
 /* ─── the sky: stars up top, a dawn at the bottom that rises with --rise ─── */
 .cr-sky{position:fixed;inset:0;z-index:0;pointer-events:none}
