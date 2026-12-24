@@ -7,6 +7,7 @@ import { getAttribution, touchPayload } from './attribution';
 import { getVisitorId } from '../utils/affiliateTracking';
 import { checkoutCall, fetchCheckoutConfig } from './checkoutConfig';
 import { PRICES, fmt } from '../content/prices.js';
+import { PROGRAMS } from '../content/programsLive.js';
 import { registerAttrObj } from '../register/attrs';
 export { loadMoyasar } from './guestCheckout';
 
@@ -50,7 +51,20 @@ export const CHECKOUT_PACKAGES = {
       'نتابع تقدمك أول بأول، وتتحدّث الخطة حسب مستواك وهدفك',
     ],
   },
+  // 2026-12-24 self-study programs (fluentia-lms docs/programs/ENGINE.md «Buying»): one payment, no renewal, no saved card. The key
+  // is program_products.key. Price, days and whether it is on sale come from the server config; while the sale is off the config has no
+  // price for the slug and the page says so.
+  step: {
+    kind: 'program', program: true, oneTime: true, label: 'ستيب، من التأسيس إلى الاختبار',
+    lines: ['خطة 12 أسبوع، من أساسيات القواعد إلى نماذج اختبار كاملة', 'شرح بالعربي لكل إجابة', 'دراسة ذاتية من الجوال أو الكمبيوتر: بدون مدرب، وبدون حصص مباشرة، وبدون تصحيح بشري'],
+  },
+  ielts: {
+    kind: 'program', program: true, oneTime: true, label: 'برنامج آيلتس',
+    lines: ['التحضير لاختبار آيلتس على منصة طلاقة، في الوقت اللي يناسبك', 'دراسة ذاتية من الجوال أو الكمبيوتر: بدون مدرب، وبدون حصص مباشرة، وبدون تصحيح بشري'],
+  },
 };
+/** 90 → «90 يوم», 7 → «7 أيام». */
+export const daysAr = (n) => `${Number(n)} ${Number(n) <= 10 ? 'أيام' : 'يوم'}`;
 
 /** One-time tier? Server flag first (config prices[slug].one_time), the label map as the fallback before it answers. */
 export const isOneTime = (slug, price) => (price && typeof price.one_time === 'boolean' ? price.one_time : !!(CHECKOUT_PACKAGES[slug] || {}).oneTime);
@@ -58,6 +72,7 @@ export const isOneTime = (slug, price) => (price && typeof price.one_time === 'b
 /** «ر.س / شهرياً», or for a one-time tier «ر.س · دفعة وحدة لـ 3 شهور» (months from the server). */
 export function priceUnit(slug, price) {
   if (!isOneTime(slug, price)) return 'ر.س / شهرياً';
+  if (price && price.program && Number(price.access_days) > 0) return `ر.س · دفعة وحدة لـ ${daysAr(price.access_days)}`;
   const m = Number(price && price.months) || 0;
   return m > 1 ? `ر.س · دفعة وحدة لـ ${m} شهور` : 'ر.س · دفعة وحدة';
 }
@@ -77,7 +92,7 @@ export const checkoutPath = (slug) => `/checkout/${slug}`;
 const STATIC_PRICE_KEY = { asas: 'asas', tamayuz: 'tamayuz', private: 'fardi', intensive: 'fardi_intensive', elite: 'elite', 'full-fluency': 'full_fluency' };
 /** Official gross SAR for a checkout slug from the /prices constants, or null. */
 export const staticPriceSar = (slug) => {
-  const n = Number(PRICES[STATIC_PRICE_KEY[slug]]);
+  const n = Number(PROGRAMS[slug] ? PROGRAMS[slug].price_sar : PRICES[STATIC_PRICE_KEY[slug]]);
   return Number.isFinite(n) && n > 0 ? n : null;
 };
 export const fmtSar = (n) => fmt(n);

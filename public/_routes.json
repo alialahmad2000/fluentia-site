@@ -4,6 +4,7 @@
     "/tour",
     "/tour/*",
     "/status-data",
+    "/llms.txt",
     "/api/register-fallback",
     "/api/chat-fallback",
     "/api/fallback-queue"

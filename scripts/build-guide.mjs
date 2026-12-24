@@ -34,6 +34,8 @@ import { LEGAL, LEGAL_LINE_AR, LEGAL_LINE_EN, LEGAL_LINKS } from "../src/content
 import { brandTitle } from "../src/content/seo.js";
 import { SITE_FOOTER_LINKS, STUDENT_LOGIN } from "../src/content/siteNav.js";
 import { PRICES, fmt } from "../src/content/prices.js";
+import { PROGRAMS } from "../src/content/programsLive.js";
+import { committedList, programsMd, withPrograms } from "../src/lib/programFacts.js";
 import { QUOTABLE, QUOTABLE_TITLE } from "../src/content/quotableFacts.js";
 import { PAYMENT_MARKS } from "../src/content/paymentMarks.js";
 import { packagesMd } from "./guide/packages-html.mjs";
@@ -1263,7 +1265,8 @@ ${ALL_STORIES.map((s) => `- [قصة ${s.name}، ${s.job || s.kindLabel}: ${s.hea
 ## Optional
 - [Full knowledge file — every guide page in one markdown file](${SITE}/llms-full.txt)
 `;
-await writeFile(join(DIST, "llms.txt"), llms, "utf8");
+// Self-study programs on sale. functions/llms.txt.js refreshes this section live between builds.
+await writeFile(join(DIST, "llms.txt"), withPrograms(llms, programsMd(committedList(PROGRAMS), SITE)), "utf8");
 await writeFile(join(DIST, "llms-full.txt"), llmsFull.join(""), "utf8");
 
 // sitemap.xml — append the hub.

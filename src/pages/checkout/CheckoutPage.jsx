@@ -6,9 +6,10 @@ import { fireTikTokInitiateCheckout } from '../../lib/tiktokPixel';
 import { track } from '../../lib/track';
 import { fireTikTokStandard } from '../../lib/tiktokPixel';
 import {
-  CHECKOUT_PACKAGES, cachedCheckoutConfig, checkoutCall, checkoutSrc, checkoutTouch, checkoutRegisterProps, fetchCheckoutConfig, fmtSar, isOneTime,
+  CHECKOUT_PACKAGES, cachedCheckoutConfig, checkoutCall, checkoutSrc, checkoutTouch, checkoutRegisterProps, daysAr, fetchCheckoutConfig, fmtSar, isOneTime,
   loadMoyasar, priceUnit, saudiPhone, sarFromHalalas, soldOut, staticPriceSar,
 } from '../../lib/siteCheckout';
+import { rememberOrder, unfinishedOrder } from '../programs/order';
 import { putSigned } from '../apply/api';
 import CoHeader from './CoHeader';
 import InviteRow, { useInviteCode } from './InviteCode';
@@ -33,6 +34,8 @@ import './co.css';
  * constants (src/content/prices.js) + one primary «سجّل اهتمامك» button. No phone field, no card form, no payment
  * marks in that state. One quiet retry in the background; if it answers, the normal checkout appears by itself. Every page
  * load tries the server first, so the normal flow comes back on its own when the backend is restored (no deploy).
+ * Self-study programs (2026-12-24, meta.program: step, ielts): one payment, no invite code, no seat line, `start` carries program:true.
+ * No price in a config that answered = the sale is off, and the page says so. After paying: ../programs/AfterPay.jsx.
  */
 const ERR = {
   bad_phone: 'رقم الجوال لازم يكون سعودي، مثل 0501234567.',
@@ -50,6 +53,7 @@ const ERR = {
   offer_not_found: 'هالرابط غير صحيح. تقدر تسجّل اهتمامك ونرسل لك رابط جديد.',
   not_found: 'هالرابط غير صحيح. تقدر تسجّل اهتمامك ونرسل لك رابط جديد.',
 };
+const PROG_PAID = 'وصلتنا دفعة لهذا البرنامج من نفس الرقم قبل شوي. لو تسكّرت الصفحة قبل ما تكتمل بياناتك، راسلنا على hi@fluentia.academy ونفتح لك البرنامج.';
 // WA-LINK (2026-12-10): a per-lead link made by our team, /checkout/<pkg>?o=<token> or /checkout/pay?o=<token> for an agreed
 // monthly amount. The token is the only thing the page sends: name, phone, package and price come from the server.
 const OFFER_RE = /^[0-9a-f]{32,128}$/;
@@ -213,6 +217,8 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
   const label = (price && price.label_ar) || meta.label;
   const oneTime = !testKey && !offer && isOneTime(slug, price);
   const canTransfer = !testKey && !offer && !!(price && price.transfer);
+  const prog = !testKey && !offer && !!meta.program;
+  const closed = prog && !!cfg && !price; // the server answered and this program is not on sale
   const bank = (cfg && cfg.bank) || null;
   const top = !testKey && !offer && !!((price && price.top) || meta.top);
   const sold = !testKey && !offer && (gone || soldOut(slug, cfg));
@@ -231,6 +237,9 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
     return d > 0 ? d : 0;
   }, [meta.compareWith, price, cfg]);
   const compareLabel = (meta.compareWith && cfg && cfg.prices && cfg.prices[meta.compareWith] && cfg.prices[meta.compareWith].label_ar) || '';
+
+  // A program paid for in a tab that closed: back to the step that is left (the server says whether there is one).
+  useEffect(() => { if (prog) unfinishedOrder(slug).then((to) => { if (to) window.location.replace(to); }); }, [prog, slug]);
 
   // InitiateCheckout once per page open, as soon as the server price is known.
   useEffect(() => {
@@ -252,18 +261,20 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
   // one-time tier: never save the card (the server says so too: start → save_card:false)
   const keepCard = !oneTime && !(co && co.save_card === false);
 
-  const code = inv.applied;
+  const code = prog ? null : inv.applied;
   const start = useCallback(async (ph) => {
     setBusy(true); setErr('');
     const invite = code ? { invite_code: code } : {};
     const r = offer
       ? await checkoutCall({ action: 'start', offer: offer.o, hp, ...invite, src: checkoutSrc({ page: `checkout_offer_${slug}` }), ...checkoutTouch() })
-      : await checkoutCall({ action: 'start', package: slug, phone: ph, consent: !oneTime, hp, ...invite, src: checkoutSrc({ page: `checkout_${slug}` }), ...checkoutTouch(), ...(testKey ? { test_key: testKey } : {}) });
+      : await checkoutCall({ action: 'start', package: slug, phone: ph, ...(prog ? { program: true } : {}), consent: !oneTime, hp, ...invite, src: checkoutSrc({ page: `checkout_${slug}` }), ...checkoutTouch(), ...(testKey ? { test_key: testKey } : {}) });
     setBusy(false);
     if (r && r.error === 'sold_out') { setGone(true); payFail(slug, 'sold_out'); return; }
-    if (!r || !r.ok) { payFail(slug, r && ERR[r.error] ? r.error : 'server'); setErr(ERR[r && r.error] || 'ما قدرنا نبدأ الدفع. تقدر تعيد المحاولة أو تسجّل اهتمامك ونتواصل معك.'); return; }
+    if (prog && r && r.error === 'already_paid') { const to = await unfinishedOrder(slug); if (to) { window.location.replace(to); return; } }
+    if (!r || !r.ok) { payFail(slug, r && ERR[r.error] ? r.error : 'server'); setErr((prog && r && r.error === 'already_paid' && PROG_PAID) || ERR[r && r.error] || 'ما قدرنا نبدأ الدفع. تقدر تعيد المحاولة أو تسجّل اهتمامك ونتواصل معك.'); return; }
+    if (prog) rememberOrder(slug, r.ref);
     setCo(r);
-  }, [slug, hp, testKey, oneTime, offer, code]);
+  }, [slug, hp, testKey, oneTime, offer, code, prog]);
 
   // The invite code changed (applied / removed) after the payment form opened: the checkout record carries the code, so start again.
   useEffect(() => { setCo(null); startedFor.current = ''; }, [code]);
@@ -332,10 +343,10 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
 
   return (
     <div className={`ja co${top ? ' co--top' : ''}`} dir="rtl" lang="ar" data-route-chunk="CheckoutPage">
-      {slug === 'test' || top || offer ? (
-        // the hidden test page, and the top tiers (their link preview lives on /elite, not on the checkout)
+      {slug === 'test' || top || offer || prog ? (
+        // the hidden test page, and the top tiers and programs (their link preview lives on their own page, not on the checkout)
         <Helmet>
-          <title>{offer ? 'رابط الدفع | أكاديمية طلاقة' : `احجز مقعدك في ${label} | أكاديمية طلاقة`}</title>
+          <title>{offer ? 'رابط الدفع | أكاديمية طلاقة' : prog ? `${label} | أكاديمية طلاقة` : `احجز مقعدك في ${label} | أكاديمية طلاقة`}</title>
           <meta name="robots" content="noindex, nofollow" />
         </Helmet>
       ) : (
@@ -347,7 +358,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
       <main className="co-main" id="main">
         <div className="co-grid">
           <aside className={`co-sum${top ? ' co-sum--dark' : ''}`} aria-label="ملخص الطلب">
-            <p className="co-kicker">{sold ? 'المقعد محجوز' : offer ? (hello ? `أهلاً ${hello}، هذا رابط الدفع الخاص فيك` : 'رابط الدفع الخاص فيك') : (slug === 'private' || slug === 'intensive') ? 'ابدأ الحين' : 'احجز مقعدك'}</p>
+            <p className="co-kicker">{sold ? 'المقعد محجوز' : offer ? (hello ? `أهلاً ${hello}، هذا رابط الدفع الخاص فيك` : 'رابط الدفع الخاص فيك') : prog ? 'برنامج دراسة ذاتية' : (slug === 'private' || slug === 'intensive') ? 'ابدأ الحين' : 'احجز مقعدك'}</p>
             <h1 className="co-h1" id="co-h1">{label}</h1>
 
             <div className={`co-price${shown ? ' co-price--ok' : ''}`} aria-live="polite">
@@ -356,7 +367,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                   <span className="co-price-n" dir="ltr" data-testid="dc-price">{shown}</span>
                   <span className="co-price-u">{unit}</span>
                 </>
-              ) : down ? null : (
+              ) : down || closed ? null : (
                 <span className="co-skel" aria-busy="true" aria-label="جاري تحميل السعر" />
               )}
             </div>
@@ -373,13 +384,14 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
             <div className={`co-det${sumOpen ? ' is-open' : ''}`} id="co-det">
               <ul className="co-lines">
                 {meta.lines.map((l) => <li key={l}><Check /><span>{l}</span></li>)}
+                {prog && price && price.access_days ? <li><Check /><span>{`مدة الوصول ${daysAr(price.access_days)}، تبدأ من يوم فتح البرنامج لك`}</span></li> : null}
                 {saving > 0 && <li><Check /><span>{`تدفع مرة وحدة وتوفر ${sarFromHalalas(saving)} ريال مقارنة ب${compareLabel || 'النخبة'} ${Number(price.months)} شهور`}</span></li>}
               </ul>
-              {!testKey && <InviteRow inv={inv} />}
-              <div className="co-total">
+              {!testKey && !prog && <InviteRow inv={inv} />}
+              {!closed && <div className="co-total">
                 <span className="co-total-l">الإجمالي اليوم</span>
                 <span className="co-total-n" dir="rtl">{total}</span>
-              </div>
+              </div>}
               <p className="co-trust">{oneTime
                 ? 'دفعة وحدة للبرنامج كامل · بدون تجديد تلقائي'
                 : top ? 'اشتراك شهري بدون التزام · د. علي يتابعك بنفسه'
@@ -390,9 +402,9 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
           <section className="co-pay" aria-label="الدفع">
             {sold ? (
               <PriorityForm slug={slug} label={label} src={`checkout_${slug}_soldout`} />
-            ) : down ? (
-              <div className="co-down" data-testid="dc-down">
-                <p className="co-down-p">الدفع من الصفحة متوقف مؤقتاً. سجّل اهتمامك ونتواصل معك خلال 24 ساعة ونرسل لك رابط الدفع.</p>
+            ) : down || closed ? (
+              <div className="co-down" data-testid={closed ? 'dc-closed' : 'dc-down'}>
+                <p className="co-down-p">{closed ? 'الاشتراك في هذا البرنامج ما انفتح بعد. تقدر تسجّل اهتمامك ونتواصل معك أول ما يفتح.' : prog ? 'الدفع من الصفحة متوقف مؤقتاً. تقدر ترجع بعد شوي، أو تسجّل اهتمامك ونتواصل معك.' : 'الدفع من الصفحة متوقف مؤقتاً. سجّل اهتمامك ونتواصل معك خلال 24 ساعة ونرسل لك رابط الدفع.'}</p>
                 <a className="co-btn co-btn--primary" {...regBuy}
                   onClick={() => { try { track('checkout_register_fallback', { package: slug }); } catch { /* analytics only */ } }}>
                   سجّل اهتمامك
@@ -421,7 +433,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                   </div>
                   {phoneBad
                     ? <p className="co-err" id="dc-phone-note" role="alert">{ERR.bad_phone}</p>
-                    : <p className="co-note" id="dc-phone-note">{offer ? 'رقمك اللي نتواصل معك عليه.' : 'عليه نوصلك ونرسل لك تفاصيل مقعدك.'}</p>}
+                    : <p className="co-note" id="dc-phone-note">{offer ? 'رقمك اللي نتواصل معك عليه.' : prog ? 'نتواصل معك عليه لو احتاجت دفعتك شي.' : 'عليه نوصلك ونرسل لك تفاصيل مقعدك.'}</p>}
 
                   <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)}
                     style={{ position: 'absolute', insetInlineStart: '-9999px', width: 1, height: 1, opacity: 0 }} />
