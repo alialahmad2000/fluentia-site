@@ -16,6 +16,7 @@ import BrandMark from "../../components/BrandMark";
 import DawnSun from "../next/DawnSun";
 import { startWavRecording } from "../../lib/wavRecorder";
 import { getAttribution } from "../../lib/attribution";
+import { track as measure } from "../../lib/track";
 import css from "./careers.css?inline";
 import {
   call, ApiError, uploadAndAttach, loadSaved, saveApp, clearSaved, track,
@@ -356,7 +357,7 @@ function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, previ
   );
 
   return (
-    <form className={`cr-form cr-card${isGen ? " cr-form-gen" : ""}`} onSubmit={submit} noValidate aria-labelledby="cr-form-h">
+    <form data-form="careers" className={`cr-form cr-card${isGen ? " cr-form-gen" : ""}`} onSubmit={submit} noValidate aria-labelledby="cr-form-h">
       <p className="cr-form-k">{en ? "Step 1 of 4" : "الخطوة الأولى من أربع"}</p>
       {preview ? <p className="cr-pv-note" role="note">معاينة: كل الحقول اختيارية هنا — تقدر تضغط «ابدأ المحادثة» مباشرة.</p> : null}
       <h2 id="cr-form-h">{isGen ? r.title : en ? `Apply: ${r.title}` : <>التقديم على وظيفة {r.title}</>}</h2>
@@ -1083,6 +1084,7 @@ export default function CareersPage({ lang = "ar" }) {
       saveApp(role, keep);
       if (role === "general") setSaved((s) => ({ ...s, general: keep }));
       setApp(a);
+      measure("form_submit", { form_id: "careers" });
       let hasCv = res.has_cv;
       if (file && !hasCv) {
         try {
@@ -1093,6 +1095,7 @@ export default function CareersPage({ lang = "ar" }) {
       }
       await enter({ ...res, has_cv: hasCv }, a);
     } catch (x) {
+      measure("form_error", { form_id: "careers", reason_code: x.code || "server" });
       if (x.code === "ALREADY_APPLIED") {
         setOutcome(en
           ? { kind: "thanks", title_ar: "We already have your application — thank you", body_ar: x.messageAr || (role === "general"
@@ -1156,9 +1159,13 @@ export default function CareersPage({ lang = "ar" }) {
   };
 
   const choose = (id) => {
+    if (id !== role) measure("careers_role_open", { role: id });
     setRole(id); setError(""); setNotice("");
     requestAnimationFrame(() => formRef.current?.scrollIntoView({ behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
   };
+
+  // every step reached: chat, voice, pay, pledge, finishing, outcome
+  useEffect(() => { if (stage !== "landing") measure("careers_step", { role: role || "general", step: stage }); }, [stage]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* chat */
   const send = useCallback(async (text, clear, choice, signals) => {

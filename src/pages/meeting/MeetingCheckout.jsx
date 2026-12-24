@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { registerAttrObj } from '../../register/attrs';
+import { track } from '../../lib/track';
 import { telHref } from '../../lib/contact';
 import { guestCall, loadMoyasar } from '../../lib/guestCheckout';
 import { MEETING_FEE_SAR } from '../../content/paidMeeting';
@@ -100,11 +101,13 @@ export default function MeetingCheckout() {
     setBusy(false);
     if (!r || !r.ok) {
       const e2 = r && r.error;
+      track('form_error', { form_id: 'meeting', reason_code: e2 || 'network' });
       // server unreachable / unknown failure: the «سجّل اهتمامك» way forward, with what was typed
       if (!e2 || e2 === 'network' || !ERR[e2] || e2 === 'card_unavailable') setDown(true);
       setErr(e2 === 'network' || !e2 ? 'الدفع من الصفحة متوقف مؤقتاً. راسلنا ونرسل لك رابط الدفع مباشرة.' : ERR[e2] || 'ما قدرنا نبدأ الدفع. جرّب مرة ثانية أو اتصل بنا أو راسلنا على البريد.');
       return;
     }
+    track('form_submit', { form_id: 'meeting' });
     setDown(false);
     setCo(r);
   };
@@ -133,7 +136,7 @@ export default function MeetingCheckout() {
         <p className="sx-warn" role="alert">{result.message ? `ما تمت عملية الدفع: ${result.message}` : 'ما تمت عملية الدفع، وما انسحب منك أي مبلغ.'} <a {...telProps}>اتصل بنا أو راسلنا على البريد</a> إذا تحتاج مساعدة.</p>
       )}
       {!co ? (
-        <form className="sx-form" onSubmit={submit} noValidate style={{ width: '100%' }}>
+        <form data-form="meeting" className="sx-form" onSubmit={submit} noValidate style={{ width: '100%' }}>
           <p>اكتب بياناتك ثم ادفع رسوم اللقاء بمدى أو Apple Pay أو البطاقة. بعد الدفع نراجع طلبك ويرسل لك د. علي الموعد.</p>
           <label className="sx-label sx-label--bare" htmlFor="mc-name">الاسم</label>
           <input id="mc-name" className="sx-input" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={bad.name ? 'true' : undefined} />

@@ -271,7 +271,7 @@
   ("page_path page_type surface lang utm_source utm_medium utm_campaign utm_content first_source hero_variant title seconds max_scroll percent cta_id cta_type cta_text section " +
     "package package_name package_interest destination host seats_left faq_id question_id page topic value currency reason reason_code stage step event_id transaction_id form_id form_location " +
     "slug variant field template file_name tool mode where has_results filter group role goal method level confidence source medium campaign link_text contact_type via target type work pages " +
-    "result cefr status lane src key tier_id items content_type item_id verdict scene typed story_id budget position score total sector event_category event_label path send_to event_callback " +
+    "result results cefr status lane src key tier_id items content_type item_id verdict scene typed story_id budget position score total sector event_category event_label path send_to event_callback " +
     "event_timeout test_version attempt").split(" ").forEach(function (k) { KEYS[k] = 1; });
   /** A long run that is not words: hex, 20+ letters and digits, or the mixed case + digits of a base64 link. */
   function isToken(s) {
@@ -602,6 +602,8 @@
     var path = cleanPath(location.pathname);
     if (path === lastPath) return;
     var first = lastPath === null, from = lastUrl;
+    if (!first) safe(leave)();
+    newView(path);
     lastPath = path;
     lastUrl = clean(location.href, true);
     if (!first) { startTools(false); safe(record)(); } // the page before may have been a private one
@@ -772,7 +774,222 @@
     applyConsent(c, false);
   }));
 
-  /* ── 9. Start ──────────────────────────────────────────────────────────────────────────────────────────────────────── */
+  /* ── 9. Site events (N11) ───────────────────────────────────────────────────────────────────────────────────────────
+     One delegated listener per behaviour, HERE AND NOWHERE ELSE: a page that sends one of these names itself counts it twice.
+     Markup read: data-cta, data-pkg(-name), data-register, data-section, data-form, data-search + data-results,
+     data-filter + data-value + data-where (+ data-toggle), data-story on a <video>, data-seats / data-seats-view + data-seats-left.
+     A "view" is one page view; page() opens it. Nothing typed is ever read: only that something was typed. */
+  var view = null, booted = false;
+  function now() { return w.performance && w.performance.now ? w.performance.now() : Date.now(); }
+  function once(k) { if (!view || view.done[k]) return false; view.done[k] = 1; return true; }
+  function samePage() { return !!view && cleanPath(location.pathname) === view.path; }
+  function scrolled() {
+    var all = d.documentElement.scrollHeight, seen = (w.pageYOffset || 0) + w.innerHeight;
+    return !all ? 0 : seen >= all - 2 ? 100 : Math.min(99, Math.floor((seen / all) * 100));
+  }
+  function newView(path) {
+    var first = !booted; // the first view counts from the start of the navigation
+    booted = true;
+    view = { path: path, type: pageType(path), ms: 0, since: d.visibilityState === "hidden" ? null : first ? 0 : now(), max: 0, done: {} };
+    var mine = view;
+    setTimeout(function () { if (view === mine && samePage()) view.max = Math.max(view.max, scrolled()); }, 1500);
+    safe(watch)();
+  }
+  /** The page is left or hidden: the VISIBLE seconds not yet reported. */
+  function leave() {
+    if (!view) return;
+    if (view.since !== null) { view.ms += now() - view.since; view.since = null; }
+    var s = Math.round(view.ms / 1000);
+    if (s < 1) return;
+    view.ms = 0;
+    track("time_on_page", { seconds: s, max_scroll: view.max, page_path: view.path, page_type: view.type });
+  }
+  d.addEventListener("visibilitychange", safe(function () {
+    if (d.visibilityState === "hidden") leave(); else if (view && view.since === null) view.since = now();
+  }));
+  w.addEventListener("pagehide", safe(leave));
+  w.addEventListener("pageshow", safe(function (e) { if (e.persisted) { view = null; lastPath = null; page(); } })); // back / forward from the browser's cache
+
+  var scrolling = 0;
+  w.addEventListener("scroll", function () {
+    if (scrolling) return;
+    scrolling = setTimeout(safe(function () {
+      scrolling = 0;
+      if (!samePage() || !(w.pageYOffset > 0)) return; // a route change scrolls to the top by itself
+      var p = scrolled();
+      view.max = Math.max(view.max, p);
+      [25, 50, 75, 100].forEach(function (t) { if (p >= t && once("s" + t)) track("scroll_depth", { percent: t }); });
+    }), 150);
+  }, { passive: true });
+
+  function sectionOf(n) {
+    var s = n.closest("section[id],[data-section],footer,header,nav,dialog");
+    return s ? s.getAttribute("data-section") || s.id || s.tagName.toLowerCase() : "page";
+  }
+  var CTA_PATH = /^\/(checkout|register|meeting|interview|level-test|test|prices|private|try)(\/|$)/, PACKS = /^#(fx-pricing|packages)$/;
+  var WA = /^(whatsapp:|https?:\/\/(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com)\/)/i; // whatsapp_click: src/lib/track.js
+  var FILE_EXT = /\.(pdf|docx?|xlsx?|pptx?|csv|txt|ics|zip|dmg|pkg|apk|mp3|m4a)$/i;
+  /** Our own file names only. A file made in the browser can carry a person's name: it gets a fixed label. */
+  function fileName(a, u) {
+    var given = a.getAttribute("data-file"), dl = a.getAttribute("download") || "";
+    if (given) return given;
+    var base = dl || u.pathname.split("/").pop() || "";
+    if (/^(blob|data):$/.test(u.protocol) && !/^fluentia[\w-]*\.\w{2,4}$/.test(base)) return "file" + (/\.\w{2,4}$/.exec(base) || [""])[0];
+    return base.slice(0, 80);
+  }
+  function ctaType(n, path, hash, search, cta) {
+    if (n.hasAttribute("data-register") || /^\/register(\/|$)/.test(path)) return "register";
+    if (/quote/.test(cta) || (path === "/executive" && /kind=teams/.test(search))) return "quote";
+    if (/^\/checkout(\/|$)/.test(path) || /subscribe|^buy_|^picker_/.test(cta) || PACKS.test(hash)) return "subscribe";
+    if (/^\/(meeting|interview)(\/|$)/.test(path)) return "meeting";
+    if (/^\/(level-test|test)(\/|$)/.test(path)) return "level_test";
+    if (/^\/try(\/|$)/.test(path)) return "trial";
+    if (/^\/private(\/|$)/.test(path)) return "private";
+    if (/^\/prices(\/|$)/.test(path)) return "compare";
+    return "other";
+  }
+  function onClick(e) {
+    var t = e.target && e.target.closest ? e.target : null;
+    if (!t || !view || t.closest(".flu-cookie")) return;
+    var f = t.closest("[data-filter]");
+    if (f) { // the chip already chosen changes nothing, unless a second tap clears it (data-toggle)
+      var on = f.getAttribute("aria-pressed") === "true" || f.getAttribute("aria-current") === "true";
+      if (!on || f.hasAttribute("data-toggle")) track("filter_use", { where: f.getAttribute("data-where") || view.type, filter: f.getAttribute("data-filter"), value: on ? "all" : f.getAttribute("data-value") || "all" });
+    }
+    var sum = t.closest("summary"), det = sum && sum.parentNode;
+    if (det && det.classList.contains("faq-item") && !det.open) { // a tap or Enter; never the #hash that opens one by itself
+      var qid = (det.id || "").replace(/^faq-/, "") || String(Array.prototype.indexOf.call(d.querySelectorAll("details.faq-item"), det) + 1);
+      track("faq_open", { faq_id: qid, question_id: qid });
+    }
+    var n = t.closest("a[href],button,[role=button]");
+    if (!n) return;
+    var href = n.getAttribute("href"), u = null, a = n.tagName === "A" && href !== null;
+    if (a) { try { u = new URL(href, location.href); } catch (x) { return; } }
+    if (u && WA.test(u.href)) return;
+    var web = !!u && /^https?:$/.test(u.protocol), local = web && (u.hostname === location.hostname || /(^|\.)fluentia\.academy$/.test(u.hostname));
+    if (u && (n.hasAttribute("download") || (web && FILE_EXT.test(u.pathname)))) {
+      var file = fileName(n, u);
+      track("file_download", { file_name: file }, "Download", { content_id: "fluentia_file", content_name: text("file_name", file) });
+    }
+    if (web && !local && !OWN.test(u.hostname)) track("outbound_click", { host: u.hostname });
+    var tagged = n.closest("[data-cta]"), inPage = !!a && href.charAt(0) === "#";
+    var path = local && !inPage ? u.pathname : "", hash = local ? u.hash : "";
+    if (!(tagged || n.hasAttribute("data-register") || CTA_PATH.test(path) || PACKS.test(hash) || (path === "/executive" && /kind=teams/.test(u.search)))) return;
+    var cta = tagged ? tagged.getAttribute("data-cta") : sectionOf(n);
+    var pk = n.closest("[data-pkg]"), buy = pk && (pk === n || /^\/(checkout|private)(\/|$)/.test(path) || /^(buy|picker)_/.test(cta));
+    var slug = buy ? pk.getAttribute("data-pkg") : (/^\/checkout\/([a-z-]+)\/?$/.exec(path) || [])[1];
+    var c = touch(), from = c.now || c.last || c.first || {};
+    var props = {
+      cta_id: cta, cta_type: ctaType(n, path, hash, u ? u.search : "", cta), section: sectionOf(n), cta_text: (n.textContent || "").trim().slice(0, 60),
+      destination: local ? u.pathname + u.hash : web ? u.origin + "/" : undefined, package: slug,
+      source: from.utm_source || "direct", medium: from.utm_medium, campaign: from.utm_campaign,
+    };
+    var hold = a && location.pathname === "/" ? prepareHold(n, href, e) : null;
+    if (hold) { props.event_callback = hold.done; props.event_timeout = 2000; }
+    if (buy) {
+      var name = pk.getAttribute("data-pkg-name") || slug;
+      props.package_name = name;
+      track("package_cta_click", props, "ClickButton", { content_id: ("fluentia_pkg_" + slug).slice(0, 64), content_name: name, package: slug });
+    } else track("cta_click", props, "ClickButton", { content_id: ("fluentia_cta_" + cta).slice(0, 64), content_name: "CTA click" });
+    if (hold) hold.start();
+  }
+  d.addEventListener("click", safe(onClick), true);
+  /* The homepage only: a tap that leaves before gtag.js (loads after `load` + first touch) or the TikTok SDK has arrived would take
+     its event with it. The navigation waits until GA4 has sent it and TikTok has flushed its queue: at most ~2.2 s. */
+  function prepareHold(a, href, e) {
+    try {
+      if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
+      if (a.hasAttribute("data-register") || href.charAt(0) === "#" || (a.target && a.target !== "_self") || a.hasAttribute("download")) return null;
+      var ga = pending("google"), tik = pending("tiktok"), gaDone = !ga, dest = a.href;
+      if (!ga && !tik) return null;
+      return {
+        done: function () { gaDone = true; },
+        start: function () {
+          e.preventDefault();
+          if (ga) goGoogle();
+          var t0 = Date.now(), seen = 0;
+          (function tick() {
+            if (tik && !seen && !pending("tiktok")) seen = Date.now();
+            if ((gaDone && (!tik || (seen && Date.now() - seen > 450))) || Date.now() - t0 > 2200) { w.location.assign(dest); return; }
+            setTimeout(tick, 50);
+          })();
+        },
+      };
+    } catch (x) { return null; } // analytics only: never block a tap
+  }
+
+  function onField(e) {
+    var t = e.target, form = t && t.closest && t.closest("form[data-form]");
+    if (form && t.type !== "hidden" && once("f:" + form.getAttribute("data-form"))) track("form_start", { form_id: form.getAttribute("data-form") });
+  }
+  d.addEventListener("input", safe(onField), true);
+  d.addEventListener("change", safe(onField), true);
+  var searchTimer = 0;
+  d.addEventListener("input", safe(function (e) {
+    var t = e.target;
+    if (!t || !t.getAttribute || !t.getAttribute("data-search") || !view) return;
+    var where = t.getAttribute("data-search");
+    clearTimeout(searchTimer);
+    if (!String(t.value).trim()) { delete view.done["q:" + where]; return; }
+    searchTimer = setTimeout(safe(function () { // settled: once per search, again only after the box was emptied
+      var n = parseInt(t.getAttribute("data-results"), 10);
+      if (samePage() && once("q:" + where)) track("search_use", { where: where, results: n, has_results: n > 0 });
+    }), 1000);
+  }), true);
+  ["play", "ended"].forEach(function (type) {
+    d.addEventListener(type, safe(function (e) {
+      var slug = e.target && e.target.tagName === "VIDEO" && e.target.getAttribute("data-story");
+      if (slug && once(type + ":" + slug)) track(type === "play" ? "video_play" : "video_complete", { slug: slug });
+    }), true);
+  });
+
+  /* package_view (a card half on screen for 1 s) and seat_counter_view (the server's seat line seen), once per package per view. */
+  var io = null, mo = null, scanTimer = 0, watched = [];
+  function fire(x) {
+    if (x.view !== view || !samePage() || !x.el.isConnected) return;
+    var slug = x.slug;
+    if (x.seats) {
+      if (!x.el.textContent.trim() || !once("sv:" + slug)) return;
+      track("seat_counter_view", { package: slug, seats_left: parseInt(x.el.getAttribute("data-seats-left"), 10) });
+    } else if (once("pv:" + slug)) track("package_view", { package: slug, section: sectionOf(x.el) });
+  }
+  function seen(entries) {
+    entries.forEach(function (en) {
+      var vh = (en.rootBounds && en.rootBounds.height) || w.innerHeight;
+      var half = en.isIntersecting && (en.intersectionRatio >= 0.5 || en.intersectionRect.height >= vh * 0.5);
+      (en.target.__flw || []).forEach(function (x) {
+        if (half && !x.timer) x.timer = setTimeout(safe(function () { fire(x); }), x.seats ? 300 : 1000);
+        else if (!half && x.timer) { clearTimeout(x.timer); x.timer = 0; }
+      });
+    });
+  }
+  function add(el, slug, seats) {
+    var key = seats ? "__fls" : "__flp";
+    if (!slug || el[key] === view) return;
+    el[key] = view;
+    if (!el.__flw) { el.__flw = []; watched.push(el); }
+    el.__flw.push({ el: el, slug: slug, seats: seats, view: view, timer: 0 });
+    io.unobserve(el);
+    io.observe(el); // observe again, so an element already on screen is reported
+  }
+  function scan() {
+    scanTimer = 0;
+    if (!io || !samePage()) return;
+    Array.prototype.forEach.call(d.querySelectorAll("[data-pkg]"), function (el) { add(el.closest("article,li,.dcb") || el, el.getAttribute("data-pkg"), false); });
+    Array.prototype.forEach.call(d.querySelectorAll("[data-seats],[data-seats-view]"), function (el) { if (el.textContent.trim()) add(el, el.getAttribute("data-seats-view") || el.getAttribute("data-seats"), true); });
+  }
+  function rescan() { if (!scanTimer) scanTimer = setTimeout(safe(scan), 400); }
+  function watch() {
+    if (!w.IntersectionObserver) return;
+    if (io) io.disconnect();
+    watched.forEach(function (el) { (el.__flw || []).forEach(function (x) { clearTimeout(x.timer); }); el.__flw = null; });
+    watched = [];
+    io = new IntersectionObserver(seen, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
+    if (!mo && w.MutationObserver && d.body) { mo = new MutationObserver(rescan); mo.observe(d.body, { childList: true, subtree: true }); }
+    rescan();
+  }
+
+  /* ── 10. Start ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
   w.FL = {
     v: 1, track: safe(track), page: safe(page), tt: safe(tt), ttIdentify: safe(ttIdentify), oa: safe(oaEvent), adsConversion: safe(adsConversion),
     consent: { get: function () { return consent; }, set: safe(setConsent), open: safe(openSettings), on: function (fn) { listeners.push(fn); } },

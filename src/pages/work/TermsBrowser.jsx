@@ -116,6 +116,8 @@ export default function TermsBrowser({ slug, field, groups, labels, renderTerm, 
           <div className="we-search-box">
             <input
               id="we-q"
+              data-search="work_terms"
+              data-results={shown}
               ref={input}
               type="search"
               dir="auto"
@@ -133,7 +135,7 @@ export default function TermsBrowser({ slug, field, groups, labels, renderTerm, 
         </form>
         <ul className="we-chips" aria-label="مواقف العمل">
           <li>
-            <a href="#terms" data-chip="" aria-current={only === null ? "true" : undefined} onClick={onChip(null)}>
+            <a href="#terms" data-chip="" data-filter="group" data-value="all" data-where="work_terms" aria-current={only === null ? "true" : undefined} onClick={onChip(null)}>
               <span>الكل</span><small>{q.trim() ? elsewhere : total}</small>
             </a>
           </li>
@@ -142,6 +144,10 @@ export default function TermsBrowser({ slug, field, groups, labels, renderTerm, 
               <a
                 href={`#g-${i}`}
                 data-chip=""
+                data-filter="group"
+                data-value={`g-${i}`}
+                data-where="work_terms"
+                data-toggle=""
                 title={g.title}
                 className={q.trim() && !sets[i].size ? "is-none" : undefined}
                 aria-current={only === i ? "true" : undefined}

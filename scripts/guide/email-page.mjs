@@ -138,7 +138,8 @@ export const emailPageCss = `<style>
 export const emailPageScript = `<script>(function(){
 var root=document.querySelector(".ew");if(!root)return;
 var D=JSON.parse(root.querySelector(".ew-data").textContent),slug=location.pathname.replace(/^\\/emails\\//,"").replace(/\\/$/,""),KEY="fl_email_fields";
-var store={},kept=true,started=false,cur=D.first;
+var store={},kept=true,started=false,cur=D.first,full={};
+try{if(window.flTrack)window.flTrack("email_template_open",{slug:slug})}catch(e){}
 try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&typeof o==="object")store=o}localStorage.setItem(KEY+"_t","1");localStorage.removeItem(KEY+"_t")}catch(e){kept=false}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){kept=false}}
 function tr(n,p){p.page_path=location.pathname;p.slug=slug;try{if(window.flTrack)window.flTrack(n,p,"ClickButton",{content_id:"email_"+slug,content_name:n})}catch(e){}}
@@ -166,7 +167,8 @@ var side=function(dir){var t="",n=ph[dir];while(n&&t.length<60){t=dir==="previou
 var a=side("previousSibling").split("\\n").pop(),z=side("nextSibling").split("\\n")[0];
 if(a.length>34)a="…"+a.slice(-34).replace(/^\\S*\\s/,"");if(z.length>26)z=z.slice(0,26).replace(/\\s\\S*$/,"")+"…";
 out[i].appendChild(document.createTextNode(a));out[i].appendChild(ph.cloneNode(true));out[i].appendChild(document.createTextNode(z))}}
-function typed(id,v){if(v)store[key(id,cur)]=v;else delete store[key(id,cur)];save();paint();context();if(!started&&v){started=true;tr("email_fill_start",{variant:cur})}}
+function typed(id,v){if(v)store[key(id,cur)]=v;else delete store[key(id,cur)];save();paint();context();if(!started&&v){started=true;tr("email_fill_start",{variant:cur})}
+if(v&&!full[cur]&&secs[cur-D.first].querySelector(".em-card").getAttribute("data-left")==="0"){full[cur]=1;tr("email_fields_complete",{variant:cur})}}
 function build(){var d=D.t[cur-D.first],seen={},ids=[];d.en.forEach(function(id){if(!seen[id]){seen[id]=1;ids.push(id)}});
 panel.textContent="";var h=el("p","ew-h","عبّي بياناتك");h.id="ew-ph";panel.appendChild(h);
 panel.appendChild(el("p","ew-note","اكتب بالإنجليزي ويتعبّى الإيميل وأنت تكتب. "+(kept?"بياناتك تبقى في متصفحك وما تنرسل لأي جهة.":"متصفحك ما يسمح بالحفظ، فتبقى بياناتك لين تقفل الصفحة.")));

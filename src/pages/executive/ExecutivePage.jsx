@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import Seo from '../../components/Seo';
 import SprintShell from '../sprint/SprintShell';
 import { Section, Button, Faq } from '../../inner-light';
+import { track } from '../../lib/track';
 import ExecutiveForm from '../sprint/ExecutiveForm';
 import {
   EXEC_DAYS, EXEC_FACTS, EXEC_FAQ, EXEC_FEE_LINE, EXEC_INCLUDES, EXEC_WEEKS, execFaqLd,
@@ -35,6 +36,7 @@ export default function ExecutivePage() {
   }, []);
   const goForm = (k) => (e) => {
     e.preventDefault();
+    if (k !== kind) track('executive_toggle', { value: k });
     setKind(k);
     const el = document.getElementById('contact');
     if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -57,7 +59,7 @@ export default function ExecutivePage() {
           {EXEC_FACTS.map((f) => <li key={f.k}><span>{f.k}</span><strong>{f.v}</strong></li>)}
         </ul>
         <p className="sx-actions">
-          <Button href="#contact" onClick={goForm('executive')}>طلب التفاصيل</Button>
+          <Button href="#contact" cta="executive_details" onClick={goForm('executive')}>طلب التفاصيل</Button>
         </p>
       </Section>
 
@@ -104,7 +106,7 @@ export default function ExecutivePage() {
             للشركات عرض حسب عدد الموظفين، والفاتورة باسم الشركة. نرتب مع مسؤول الموارد البشرية
             أو مدير الفريق مواعيد الجلسات وتشخيص كل موظف.
           </p>
-          <Button href="#contact" variant="secondary" onClick={goForm('teams')}>طلب عرض لفريقك</Button>
+          <Button href="#contact" variant="secondary" cta="quote_team" onClick={goForm('teams')}>طلب عرض لفريقك</Button>
         </div>
       </Section>
 

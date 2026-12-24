@@ -154,6 +154,8 @@ export default function TestApp({ fresh, onExit }) {
   /* ─── Answering ────────────────────────────────────────────────────────── */
   const answer = useCallback((item, served, choice, ms) => {
     const correct = choice === served.correctIndex;
+    const at = runRef.current; // which question, never the answer
+    ltEvent('level_test_question', { attempt: at.att?.id || 'local', key: `s${at.stage}q${at.idx + 1}`, stage: at.stage, step: at.idx + 1 });
     setRun((s) => {
       const responses = [...s.responses, { id: item.id, lvl: item.lvl, skill: item.skill, b: bOf(item), correct, ms, stage: s.stage }];
       const trail = [...s.trail, {
@@ -253,6 +255,8 @@ export default function TestApp({ fresh, onExit }) {
     body = <Listening run={run} ix={ix} setRun={setRun} hiddenMs={hiddenMs}
       onAnswer={(item, served, choice, ms) => {
         const correct = choice === served.correctIndex;
+        const step = run.listen.blocks.slice(0, run.listen.bi).reduce((n, b) => n + b.items.length, 0) + run.listen.ii + 1;
+        ltEvent('level_test_question', { attempt: run.att?.id || 'local', key: `s4q${step}`, stage: 4, step });
         setRun((s) => {
           const L = s.listen;
           const blk = L.blocks[L.bi];

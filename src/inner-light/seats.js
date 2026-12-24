@@ -21,7 +21,12 @@ export function enhanceSeats(root = document) {
   let off = false;
   const paint = (cfg) => {
     if (off || !cfg) return;
-    for (const el of els) el.textContent = seatText(cfg, el.getAttribute("data-seats"));
+    for (const el of els) {
+      const slug = el.getAttribute("data-seats");
+      const left = cfg.scarcity && cfg.scarcity[slug] && cfg.scarcity[slug].seats;
+      if (left != null) el.dataset.seatsLeft = left; // seat_counter_view (public/t/fl-track.js)
+      el.textContent = seatText(cfg, slug);
+    }
   };
   const cached = cachedCheckoutConfig();
   if (cached) { paint(cached); return () => { off = true; }; }

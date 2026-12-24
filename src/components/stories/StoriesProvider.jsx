@@ -301,6 +301,7 @@ export default function StoriesProvider({ stories, children, payFirst = false })
         <div className="st-viewer-frame">
           <video
             ref={videoRef}
+                data-story={story ? (story.slug || story.id) : undefined}
             playsInline
             preload="none"
             poster={story ? story.poster : undefined}
