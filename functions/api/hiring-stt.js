@@ -31,22 +31,6 @@ function base64(bytes) {
   return btoa(bin);
 }
 
-// Accuracy tests only (behind the same secret): a few documented model options, sent as base64 JSON in x-stt-opts.
-function testOptions(header) {
-  if (!header) return null;
-  try {
-    const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(header), (c) => c.charCodeAt(0))));
-    return {
-      ...(typeof o.initial_prompt === "string" ? { initial_prompt: o.initial_prompt.slice(0, 300) } : {}),
-      ...(Number.isInteger(o.beam_size) && o.beam_size >= 1 && o.beam_size <= 10 ? { beam_size: o.beam_size } : {}),
-      ...(typeof o.vad_filter === "boolean" ? { vad_filter: o.vad_filter } : {}),
-      ...(typeof o.condition_on_previous_text === "boolean" ? { condition_on_previous_text: o.condition_on_previous_text } : {}),
-    };
-  } catch {
-    return null;
-  }
-}
-
 export async function onRequestPost({ request, env }) {
   const secret = env.HIRING_STT_SECRET || "";
   if (secret.length < 32 || !env.AI) return json({ ok: false, error: "off" }, 503);
@@ -66,7 +50,6 @@ export async function onRequestPost({ request, env }) {
       // whisper invents sentences on silence: drop the silent parts first, and do not let one bad line feed the next
       vad_filter: true,
       condition_on_previous_text: false,
-      ...testOptions(request.headers.get("x-stt-opts")),
     });
   } catch (e) {
     const msg = String(e?.message || e);
