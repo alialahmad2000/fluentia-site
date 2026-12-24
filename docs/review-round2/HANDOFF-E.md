@@ -50,7 +50,7 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 | P3 | **N11 site events**: every event in the contract on every page, incl. what A to D built | DONE |
 | P4 | **N11 data**: attribution columns on leads and students, first-touch / last-touch through every intake, data source for the admin page | DONE |
 | P5 | **N11 app public pages** (`/try`, `/enroll`, `/join`, join portal, `/partners`…) on the same layer and identity; WhatsApp one-value; `/join` load error after a deploy | DONE |
-| P6 | **N11 admin «تحليلات الموقع»**, old + new admin | TODO |
+| P6 | **N11 admin «تحليلات الموقع»**, old + new admin | DONE |
 | P7 | **Site carry-over UI**: «راسلنا» position (1), careers print (2), mobile menu (7), «سجّل اهتمامك» sheet (8) | TODO |
 | P8 | **Services**: N5 email, careers Turnstile (3), voice transcription (4), seats end to end (5) | TODO |
 | P9 | **Final QA on production**, whole round, fix what fails (independent of P1 to P8) | TODO |
@@ -239,3 +239,27 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 **For everyone:** after changing `public/t/fl-track.js`, copy it to the LMS `src/lib/visitorLayer.js` and run `node scripts/check-public-layer.mjs --site <site path>`.
 **For P6:** app and portal visits go to `site_events` with `surface` = `app` or `join`, so the page can separate them from the site. No real app row was written: the tests answer that call locally.
 **For P9:** run `app-matrix.mjs` as well as `matrix.mjs`.
+
+### P6 · N11 admin «تحليلات الموقع», old + new admin · DONE (2026-12-24, Riyadh)
+**Done** (old admin ✓ `/admin/site-analytics` · new admin ✓ `/staff/sales/site`, both full admins only)
+- One shared page `src/features/siteAnalytics/`: consented visitor funnel, level test / leads / meetings / checkouts from our records (shown apart, never divided across), top pages and CTAs, packages, downloads, conversion per source (first and last touch), 7/30/90/custom with the previous period, «البيانات من 24 ديسمبر», no percentage under 20, loading / error / empty states. No duplicate: AdminAnalytics, LeadFunnelWidget and CrmIntelligence show none of this; the stale "2 of 134" note is corrected.
+- Migration `20261225020000_site_analytics_admin_page.sql` (rollback beside it): funnel and source conversion in `site_analytics_report`, staff browsers left out (`site_internal_visitors`, `site_visitor_mark_internal`, `src/lib/markInternalVisitor.js`), QA level tests (`test`, `v2_test`) and test-lead checkouts left out, crawlers dropped in `site_events_log`. Applied with psql + history row (`supabase db push` refuses on old remote-only versions). The orchestrator pushed the file alone as `03d60b8a`.
+
+**Commits (LMS main):** `45e859ef` page, `6953ec44` and `7db483d9` keep the open sales tab in sight.
+
+**Figures vs direct SQL** (2026-11-25 to 12-24, as full admin, all equal): visitors 5=5, level test visitors 0=0, paid visitors 0=0, page views 15=15, top pages sum 15=15, CTA clicks 0=0, downloads 0=0, level test started / completed / contact 78 / 36 / 36, site leads 31=31, all leads 328=328, meetings requested / confirmed 42 / 0, checkouts started / paid / refunded 48 / 1 / 1. New traffic since then shows 6 visitors.
+
+**Checked**
+- Production, full admin (generated link, no email): old admin 1440 and 390, staff 1440 and 390. No overflow, no target under 44px. Old themes night, aurora, minimal and the staff light theme read well (local, plus made-up rows intercepted in the browser to see full tables; nothing written).
+- Refused: test student is sent to `/student` on both addresses and gets 403 from the RPC; trainer, anon and restricted admin refused in SQL.
+- eslint, `lint:ci`, check-imports, check-admin-nav, migration drift pass. `npm run security`: standing findings only.
+- **Not tested:** a real iPhone; a real staff browser writing its row to `site_internal_visitors` (the call was seen with the right id and intercepted; table has 0 rows).
+
+**Decisions**
+- Level tests count `v1` + `v2` over calendar days (`lt_funnel` counts `v2` over rolling days; equal within 30 days).
+- A staff browser is only marked once it has an analytics-consented visitor id; without one it sends no visitor events anyway.
+- Menu: inside «أدوات المبيعات» and pinned (the sales group was at its size limit).
+
+**For P9:** open both pages again after real traffic: funnel steps above 0 and percentages (from 20 visitors) have only been seen with made-up rows.
+**Seen, not from this phase:** both admins showed the red banner «الأوتوبايلوت متوقف» for hours (Mac load average 200 to 900).
+
