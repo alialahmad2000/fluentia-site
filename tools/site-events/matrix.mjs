@@ -50,6 +50,7 @@ async function router(route, opts) {
     if (/moyasar/.test(url.hostname)) return route.fulfill(json({ type: "invalid_request_error", message: "test" }, 400));
     if (/site-checkout/.test(url.pathname)) {
       if (body.action === "config") return route.fulfill(json(CONFIG));
+      if (body.action === "get" && opts.paid) return route.fulfill(json({ ok: true, found: true, paid: true, state: "paid", kind: "group", registered: false, gross_halalas: 78000, package: "asas", label_ar: "باقة" }));
       if (body.action === "start") return route.fulfill(json(opts.startFails ? { ok: false, error: "too_many" } : { ok: true, checkout_id: "qa", amount_halalas: 50000, publishable_key: "pk_test_" + "a".repeat(40), save_card: true }));
       return route.fulfill(json({ ok: false, error: "network" }));
     }
@@ -208,8 +209,50 @@ const B = [
     ["load", async () => {}, { page_view: 1 }],
     ["role", async (p) => { await click(p, "button.cr-role-go"); await wait(p, 800); }, { careers_role_open: 1 }],
     ["type", (p) => fill(p, "form[data-form=careers] input[autocomplete=name], form[data-form=careers] input[type=text]", "اختبار احذف"), { form_start: 1 }],
+    ["apply", applyJob, { form_submit: 1, careers_step: "1" }],
+  ] },
+  { name: "level test to result", path: "/level-test", steps: [
+    ["load", async () => {}, { page_view: 1, level_test_view: 1 }],
+    ["to the result", async (p) => { await click(p, "button.lt2-cta"); await wait(p, 1200); await playTest(p); await wait(p, 1500); },
+      { level_test_start: 1, level_test_question: "10", level_test_stage_complete: "3", level_test_result_view: 1 }],
+    ["share", async (p) => { await click(p, "button:has-text('شارك')"); await wait(p, 2500); }, { level_test_share: 1 }],
+  ] },
+  { name: "purchase", path: "/checkout/welcome?ref=qamatrixref0123456789", opts: { paid: true }, steps: [
+    ["load", (p) => wait(p, 1500), { page_view: 1, purchase: 1 }],
   ] },
 ];
+/** Plays level test v2 from wherever it is to the result screen, one screen at a time. Every server call is answered above. */
+async function playTest(p) {
+  const vis = (s) => p.locator(s).filter({ visible: true }).first();
+  const tap = async (s) => { const b = vis(s); if (!(await b.count()) || (await b.isDisabled())) return false; await b.click({ timeout: 6000 }); await wait(p, 120); return true; };
+  for (let n = 0; n < 160; n++) {
+    if (await vis("button:has-text('شارك')").count()) return;
+    if (await tap("button.lt2-opt")) { await tap("button.lt2-cta.is-block"); continue; }
+    if (await vis("#lt2-name").count()) { await vis("#lt2-name").fill("اختبار احذف"); await tap("button.lt2-chip"); await tap("button.lt2-cta[type=submit]"); continue; }
+    if (await vis("#lt2-phone").count()) { await vis("#lt2-phone").fill("500000000"); if (await vis("#lt2-age").count()) await vis("#lt2-age").fill("30"); await tap("button.lt2-chip"); await tap("button.lt2-cta[type=submit]"); await wait(p, 1500); continue; }
+    if (await tap("button.lt2-link:has-text('أتخطى')")) continue;
+    if (await vis("textarea").count()) { await vis("textarea").fill("I work in a hospital and I want to speak English with patients and my team every day. ".repeat(3)); await tap("button.lt2-cta"); continue; }
+    if (!(await tap("button.lt2-cta"))) await wait(p, 600);
+  }
+  throw new Error("result not reached: " + (await p.locator("main, body").first().innerText()).slice(0, 120).replace(/\n/g, " "));
+}
+/** Every required field of the job form, made-up values; the answer to «start» is the router's. */
+async function applyJob(p) {
+  const f = p.locator("form[data-form=careers]");
+  for (const el of await f.locator("input:not([type=file]):not([type=checkbox]):not([type=radio]):visible").all()) {
+    const t = await el.getAttribute("type");
+    await el.fill(t === "tel" ? "0500000000" : t === "email" ? "qa@example.com" : t === "url" ? "https://example.com" : "اختبار احذف");
+  }
+  for (const el of await f.locator("select:visible").all()) await el.selectOption({ index: (await el.locator("option").count()) > 40 ? 25 : 1 });
+  for (const el of await f.locator("textarea:visible").all()) await el.fill("اختبار احذف");
+  for (const g of await f.locator("[role=radiogroup]:visible, fieldset:visible").all()) await g.locator("button, input[type=radio], label").first().click({ timeout: 4000 }).catch(() => {});
+  for (const el of await f.locator("input[type=checkbox]").all()) await el.check({ force: true });
+  if (await f.locator("input[type=file]").count()) await f.locator("input[type=file]").first().setInputFiles({ name: "cv.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4 qa") });
+  await f.locator("[type=submit]").click({ timeout: 6000 });
+  await wait(p, 2000);
+  if (await f.count()) throw new Error("form refused: " + (await f.locator("[role=alert], .cr-err").allInnerTexts()).join(" / ").slice(0, 160));
+}
+
 const C = [
   { name: "prices", path: "/prices", steps: [
     ["load", async () => {}, { page_view: 1 }],
@@ -254,6 +297,7 @@ const NO_ADS_PATH = /^\/tools\/cv/;
 
 function check(records, expect, path) {
   const bad = [], count = (d, names) => records.filter((r) => r[0] === d && (d === "tt" ? names.includes((r[2] || {}).fluentia_event) : names.includes(r[1] === "$pageview" ? "page_view" : r[1]))).length;
+  const hidden = /^\/checkout\/welcome/.test(path); // a private address: only Google (cleaned) and our own store see it, never PostHog or the pixel
   for (const [key, want] of Object.entries(expect)) {
     if (key.startsWith("tt:")) { // a TikTok standard event by its own name
       const n = records.filter((r) => r[0] === "tt" && r[1] === key.slice(3)).length;
@@ -263,6 +307,7 @@ function check(records, expect, path) {
     const names = key.split("|");
     for (const d of ["ga", "ph", "tt"]) {
       let n = count(d, names), w = want;
+      if (hidden && d !== "ga") { if (records.some((r) => r[0] === d)) bad.push(`${d} saw a private address`); continue; }
       if (d === "tt") {
         if (key === "page_view") { n = records.filter((r) => r[0] === "tt" && r[1] === "page").length; if (NO_ADS_PATH.test(path)) w = 0; }
         else if (NO_ADS_PATH.test(path)) w = 0;
@@ -284,6 +329,7 @@ async function run(engine, sc, consent) {
   const records = [], out = [], opts = { ...(sc.opts || {}), own: [], noKey: false };
   await ctx.exposeBinding("__rec", (_s, s) => records.push(JSON.parse(s)));
   await ctx.addInitScript(RECORDER);
+  await ctx.addInitScript(() => { try { Object.defineProperty(navigator, "canShare", { value: undefined }); } catch (e) {} });
   // Our store: recorded inside the page and never sent. Playwright cannot catch a request made while a page unloads (it would reach the real database).
   await ctx.addInitScript(() => {
     window.FL_QA_OWN = 1; // the layer skips automated browsers otherwise
