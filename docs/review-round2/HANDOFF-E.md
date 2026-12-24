@@ -54,7 +54,7 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 | P7 | **Site carry-over UI**: «راسلنا» position (1), careers print (2), mobile menu (7), «سجّل اهتمامك» sheet (8) | DONE |
 | P8 | **Services**: N5 email, careers Turnstile (3), voice transcription (4), seats end to end (5) | DONE |
 | P9a | **Final QA without a browser** (curl, SQL, code, text): SEO comparison on all URLs, old level names, contact constants, database arrival, routes, deployed versions, every ID of the round that can be proven this way. Fix what fails | DONE |
-| P9b | **Final QA in a browser on production**: screenshots 1440/390, event matrices, the events never browser-tested (`purchase`, level test stage/result/share, careers step/submit), every ID P9a could not prove. Fix what fails. Start only when the Mac is calm (orchestrator decides) | TODO |
+| P9b | **Final QA in a browser on production**: screenshots 1440/390, event matrices, the events never browser-tested (`purchase`, level test stage/result/share, careers step/submit), every ID P9a could not prove. Fix what fails. Start only when the Mac is calm (orchestrator decides) | DONE |
 | P10 | **`FINAL-REPORT.md`**: every ID of the round re-verified live | TODO |
 
 ## Phase log
@@ -304,3 +304,11 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 - Fixed, pushed, confirmed live: `fa62889` (/support, /mac loaded a day-old measurement file), `0050a7e` (privacy names the transcription services).
 - P9b first: no `app`/`join` rows in `site_events` yet, and the CV article's tool button was not identified.
 - Blocker: Turnstile keys (P8 «تنتظر علي»).
+
+## P9b (browser half of the final QA, production), DONE 2026-12-25
+- **site_events:** not a fault, only no consenting visitors. Accepted consent on A/try, join, /checkout/asas: rows 33 to 36 arrived, then deleted (the only DB change).
+- **Results:** per ID in `E-QA.md`. NOT TESTED: N6 filters (one story), N12 and Carry 2 (real Safari print), Carry 4, GA4 / TikTok / PostHog dashboards, keyboard-open on a real iPhone, seat decrement on a real payment.
+- **Fixed:** site `6d672bd` (/emails long blank, N9), `3f70cb0` + `26cc8ed` + this commit (event matrices); LMS `90eee216` (sign-in help link to hi@, N5), `e6bc1894` (changelog).
+- **Blocker (needs Ali):** Carry 3 stays FAIL, Turnstile keys.
+- **Security note:** while listing env key names, a script of this phase printed the values of `SUPABASE_DB_URL` and `SECURITY_LINT_DB_URL` (from `~/projects/fluentia-lms/.env.local`, they hold DB passwords) into the local session transcript. Not sent elsewhere. Rotate the DB password (a rotation was already pending).
+- **Recommendations:** remove the em dash in the A/try button; a restricted test admin cannot see full-admin figures, so those rest on P6.

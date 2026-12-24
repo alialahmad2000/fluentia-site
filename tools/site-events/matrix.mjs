@@ -165,7 +165,7 @@ const B = [
   { name: "checkout pay", path: "/checkout/asas", steps: [
     ["load", (p) => wait(p, 800), { page_view: 1, begin_checkout: 1, seat_counter_view: 1 }],
     ["phone, pay refused by the bank", async (p) => {
-      await fill(p, ".co input[type=tel]", "0500000000");
+      await fill(p, ".co input[type=tel]", "0500000000"); await click(p, ".co-go"); // the number is confirmed with «متابعة إلى الدفع»
       await p.locator(".co-moy form input").first().waitFor({ timeout: 15000 });
       const i = p.locator(".co-moy form input");
       for (const [n, v] of ["Test Name", "4111111111111111", "1230", "123"].entries()) for (let t = 0; t < 3; t++) { // a busy machine can lose a key, and the form then refuses the card
@@ -177,7 +177,7 @@ const B = [
   ] },
   { name: "checkout start refused", path: "/checkout/asas", opts: { startFails: true }, steps: [
     ["load", (p) => wait(p, 500), { page_view: 1, begin_checkout: 1 }],
-    ["phone", async (p) => { await fill(p, ".co input[type=tel]", "0500000000"); await wait(p, 1200); }, { checkout_fail: 1, checkout_submit: 0 }],
+    ["phone", async (p) => { await fill(p, ".co input[type=tel]", "0500000000"); await click(p, ".co-go"); await wait(p, 1200); }, { checkout_fail: 1, checkout_submit: 0 }],
   ] },
   { name: "checkout failed=1", path: "/checkout/asas?failed=1", steps: [["load", (p) => wait(p, 500), { page_view: 1, checkout_fail: 1 }]] },
   { name: "verbs", path: "/verbs", steps: [
