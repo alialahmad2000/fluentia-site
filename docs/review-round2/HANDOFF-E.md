@@ -49,7 +49,7 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 | P2 | **N11 site core**: one `track()` layer (GA4 + TikTok + PostHog), identity + UTM carry, consent banner, masked replay, `/privacy` | DONE |
 | P3 | **N11 site events**: every event in the contract on every page, incl. what A to D built | DONE |
 | P4 | **N11 data**: attribution columns on leads and students, first-touch / last-touch through every intake, data source for the admin page | DONE |
-| P5 | **N11 app public pages** (`/try`, `/enroll`, `/join`, join portal, `/partners`…) on the same layer and identity; WhatsApp one-value; `/join` load error after a deploy | TODO |
+| P5 | **N11 app public pages** (`/try`, `/enroll`, `/join`, join portal, `/partners`…) on the same layer and identity; WhatsApp one-value; `/join` load error after a deploy | DONE |
 | P6 | **N11 admin «تحليلات الموقع»**, old + new admin | TODO |
 | P7 | **Site carry-over UI**: «راسلنا» position (1), careers print (2), mobile menu (7), «سجّل اهتمامك» sheet (8) | TODO |
 | P8 | **Services**: N5 email, careers Turnstile (3), voice transcription (4), seats end to end (5) | TODO |
@@ -202,3 +202,40 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 **For P5:** the app reads the same cookie: portal → `attribution.touch` and `attribution.visitor_id` on `join_applications` (the triggers are ready); `/try` `TrialLesson.jsx` → `touch` in the `lead` action body. Copy `touchPayload()` from `src/lib/attribution.js`. `site_events_log` already accepts `app.` and `join.fluentia.academy`.
 **For P6:** `site_analytics_report` returns `from, to, launch, visitors_exact, min_group, labels, consented{visitors, events, by_day, pages, ctas, packages, downloads, sources, devices}, complete{level_test, leads, lead_sources, landing_pages, test_sources, meetings, checkouts, link}`. `consented` counts only people who accepted; `complete` comes from our own records and counts everyone: label them apart. Visitors are exact inside 30 days only (`visitors_exact`). Rates need at least `min_group` (20) people. Also reuse `lt_funnel`, `abot_admin_funnel`, `hr_careers_funnel`, `portal_staff_numbers`.
 **For P7:** the one real test lead should show `first_touch` and `last_touch` on `leads` and `crm_leads`. That last step was not tested end to end with a real form.
+
+### P5 · N11 app public pages, WhatsApp one value, /join load error · DONE (2026-12-24, Riyadh)
+**Done**
+- **Private links (first commit):** tokens in `/enroll`, `/enroll-b`, `/renew`, `/join`, `/join/group/s`, `/offer`, `/report`, `/r`, `/verify` no longer reach Sentry, PostHog or a pixel through URL, breadcrumb, referrer or title.
+- **Same layer on the app's public pages and the portal:** `src/lib/visitorLayer.js` in the LMS is a byte copy of the site's `public/t/fl-track.js`. Same id, consent cookie and source. PostHog, Sentry, GA4, TikTok, OpenAI and replay wait for consent. The consent bar shows there for people who arrive directly; on personal links and in the portal it sits on top and covers nothing. «إعدادات الخصوصية» reopens it.
+- **Trial events:** start, each question once, complete, signup. The source goes with the trial lead and the portal application.
+- **Signed-in people:** the visitor layer switches off and their analytics run as before.
+- **«تعذر تحميل الصفحة»**, three causes, all fixed: (1) an ad blocker stopping an analytics file used up the one allowed reload; (2) the portal's screens had no retry; (3) for a few seconds after a deploy a file can answer with an error, and Safari repeats that error even after a reload. Now the file is fetched again first, then one guarded reload, no loop.
+- **WhatsApp:** stays `null` (decision 1). All three constants agree. The number is read in 3 places: site 2 (`src/lib/whatsapp.js`, which nothing calls, and `src/register/form.js`), app 1 (`GuestShell` footer), edge functions 0. With a made-up number on a local server the links appeared on `/register`, `/partners/terms` and `/try`. `/renew` share button untouched.
+
+**Commits:** LMS `4f9554c1` (tokens), `1ad56ea2` and `c71f33b5` (load error), `abb59321` (layer, consent, WhatsApp check). Site `a9b1ba9`. App live 10:00 (`my17kc0u`). Portal live 10:05 with the build of `2e4832d7`, which contains this work: Cloudflare left the portal builds of `abb59321` and `811f4a15` «in progress».
+**Files:** LMS `join/{app,main}.jsx`, `join/components/Shell.jsx`, `join/lib/{attribution,track,layer}.js`, `src/App.jsx`, `src/features/guest/*`, `src/lib/{errorTracker,monitoring,openaiPixel,visitor,visitorLayer}.js`, `src/pages/partners/PartnersLanding.jsx`, `src/pages/public/{enroll,enroll-b,join,renew,group-open,trial}/*`, `src/utils/affiliateTracking.js`, `scripts/{check-contact,check-public-layer}.mjs`. Site `public/t/fl-track.js`, `src/pages/PrivacyPolicy.jsx`, `tools/site-events/app-matrix.mjs`.
+
+**Checked on production**
+- `app-matrix.mjs`, WebKit 390 and Chromium 1440: 274 of 274. Coverage: `E-TRACKING.md` section 9.
+- `/join`, `/join/group`, `/join/:token` and the portal in WebKit iPhone: 10 of 10 each before the work; `/join/group` 8 of 10 after the second commit's deploy, which exposed cause 3; 10 of 10 each after the last deploy. Tabs opened before the deploy: typed text kept, all 5 page moves fine, no error screen.
+- The site's own `matrix.mjs` with the new layer, WebKit: 104 of 104.
+- No token left 9 app routes or the portal, with and without consent.
+- Test student signed in through a generated link (no email): `/student` and the curriculum render, PostHog and Sentry start, no consent bar.
+- **Not tested:** a real iPhone; a real trial lead or portal application end to end; later portal steps. Activity metrics were not compared before and after.
+
+**Decisions**
+- On personal links the browser no longer sends TikTok `InitiateCheckout` (`/enroll-b`, `/renew`) or OpenAI `registration_completed` (`/enroll`, `/join/:token`).
+- `try_view` and `try_step` count only people who accept, so those numbers drop from today. Guest errors reach Sentry only with consent; `client_error_log` still gets them.
+- The partner code `flu_ref` is kept without consent because the partner's commission depends on it. The portal keeps the application link in `fj_go` on its own host.
+- After sign-out the visitor layer stays off until the next full page load.
+
+**«تنتظر علي»**
+1. A working WhatsApp number. Then set it in the three constants and run `node scripts/check-contact.mjs --site <site path>` in the LMS.
+2. How long a partner code counts: the site cookie keeps 60 days, the app and the partner terms say 30. Not changed.
+
+**Known issues, not from this phase:** two unit tests fail in the LMS (`duration.test.mjs`, `writingBrief.test.mjs`). The contact email differs: site `hi@`, LMS `hello@`.
+**Disclosure:** the public PostHog key and the public Supabase anon key were printed in this session's output by mistake. Both are in every page the site serves; no secret key was printed.
+
+**For everyone:** after changing `public/t/fl-track.js`, copy it to the LMS `src/lib/visitorLayer.js` and run `node scripts/check-public-layer.mjs --site <site path>`.
+**For P6:** app and portal visits go to `site_events` with `surface` = `app` or `join`, so the page can separate them from the site. No real app row was written: the tests answer that call locally.
+**For P9:** run `app-matrix.mjs` as well as `matrix.mjs`.
