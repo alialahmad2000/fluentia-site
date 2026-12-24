@@ -246,12 +246,12 @@ export const PAGE_SEO = {
   "/careers": {
     title: "وظائف أونلاين: انضم لفريق طلاقة",
     description:
-      "وظائف عن بُعد في أكاديمية طلاقة: أدوار قيادية، ومستشارو قبول، ومدرّبو لغة إنجليزية. قدّم من الصفحة نفسها، مع مساعد توظيف.",
+      "وظائف عن بُعد في أكاديمية طلاقة، ومنها مستشارو القبول ومدرّبو اللغة الإنجليزية. شوف المفتوح الآن، وقدّم من الصفحة نفسها مع مساعد توظيف.",
     ogTitle: "انضم لفريق طلاقة",
     // Hiring share card (scripts/og/careers-og.html → npm run og:careers).
     // Bump ?v= whenever the image changes — WhatsApp caches previews per URL.
-    ogImage: `${SITE}/og/careers.png?v=3`,
-    ogImageAlt: "انضم لفريق طلاقة — أدوار قيادية ووظائف الفريق، عمل عن بُعد",
+    ogImage: `${SITE}/og/careers.png?v=4`,
+    ogImageAlt: "انضم لفريق طلاقة — وظائف عن بُعد وطريقة التقديم",
     alternates: CAREERS_ALTERNATES,
   },
 
@@ -261,11 +261,11 @@ export const PAGE_SEO = {
     lang: "en",
     title: "Remote jobs: join the Fluentia team",
     description:
-      "Remote jobs at Fluentia Academy: leadership roles, admissions advisors and English trainers. Apply on the page with our hiring assistant.",
+      "Remote jobs at Fluentia Academy, including admissions advisors and English trainers. See what is open and apply on the page with our hiring assistant.",
     ogTitle: "Join the Fluentia team",
     // scripts/og/careers-og-en.html → npm run og:careers:en. Bump ?v= when the image changes.
-    ogImage: `${SITE}/og/careers-en.png?v=3`,
-    ogImageAlt: "Join the Fluentia team — leadership and team roles, fully remote",
+    ogImage: `${SITE}/og/careers-en.png?v=4`,
+    ogImageAlt: "Join the Fluentia team — remote roles and how to apply",
     alternates: CAREERS_ALTERNATES,
   },
 
