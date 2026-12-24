@@ -21,8 +21,9 @@ import './co.css';
 
 /**
  * /checkout/<asas|tamayuz|private|intensive> — one screen: package, price (from the server), phone, pay.
- * Only the phone is asked before paying. The payment form (Apple Pay, mada, Visa, Mastercard) appears as soon as the
- * phone is valid. Paid is decided on the server (welcome page), never here.
+ * Only the phone is asked before paying. The payment form (Apple Pay, mada, Visa, Mastercard) opens on «متابعة إلى الدفع», and the
+ * number is saved only then (2026-12-24, funnel C5: it used to start by itself 0.35 s after a valid number, so a typo became a
+ * stranger's lead). A per-lead link still opens by itself: its number comes from the server. Paid is decided on the server.
  * Phase H (2026-12-10): no consent checkbox. One small-print line under the pay area (PayTerms) says paying = agreeing to the
  * terms + policies, no refunds, and (monthly) the automatic monthly renewal. Monthly packages always save the card (server side).
  * P5 redesign (2026-12-13): light flat page (co.css, built to docs/checkout/REFERENCES.md): summary on the start side, payment on the
@@ -182,7 +183,8 @@ const Lock = () => (
 function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
   const [cfg, setCfg] = useState(() => cachedCheckoutConfig());
   const [phone, setPhone] = useState(() => (offer && offer.phone) || '');
-  const [touched, setTouched] = useState(false);
+  const [touched, setTouched] = useState(false); // false | true (left the field) | 'press' (asked to go on)
+  const [go, setGo] = useState(''); // the number the person confirmed with the button
   const [hp, setHp] = useState('');
   const [co, setCo] = useState(null); // the started checkout (server answer)
   const [method, setMethod] = useState('card'); // card | transfer (transfer only for a tier the server allows)
@@ -192,6 +194,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
   const [sumOpen, setSumOpen] = useState(false); // mobile «تفاصيل الطلب» bar, closed by default
   const [failed, setFailed] = useState(() => (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('failed') === '1'));
   const holder = useRef(null);
+  const phoneRef = useRef(null);
   const startedFor = useRef('');
   const initFired = useRef(false);
   const inv = useInviteCode();
@@ -279,13 +282,19 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
   // The invite code changed (applied / removed) after the payment form opened: the checkout record carries the code, so start again.
   useEffect(() => { setCo(null); startedFor.current = ''; }, [code]);
 
-  // The payment form opens by itself once the phone is valid (one tap fewer).
+  // The payment form opens once the number is confirmed with the button (a per-lead link: by itself).
   useEffect(() => {
     if (!ready || co || busy || err) return undefined;
+    if (!offer && go !== phoneOk) return undefined;
     if (startedFor.current === phoneOk) return undefined;
-    const t = setTimeout(() => { startedFor.current = phoneOk; start(phoneOk); }, 350);
+    const t = setTimeout(() => { startedFor.current = phoneOk; start(phoneOk); }, offer ? 350 : 0);
     return () => clearTimeout(t);
-  }, [ready, phoneOk, co, busy, err, start]);
+  }, [ready, phoneOk, co, busy, err, start, offer, go]);
+  const proceed = () => {
+    if (co || busy || offer) return;
+    if (!phoneOk) { setTouched('press'); if (phoneRef.current) phoneRef.current.focus(); return; }
+    startedFor.current = ''; setErr(''); setGo(phoneOk);
+  };
 
   useEffect(() => {
     if (!co || method !== 'card' || !holder.current) return undefined;
@@ -330,15 +339,16 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
     }, () => payFail(slug, 'payment_failed'));
   }, [co, method, slug, label]);
 
-  const edit = () => { setCo(null); startedFor.current = ''; setErr(''); setFailed(false); setMethod('card'); };
+  const edit = () => { setCo(null); setGo(''); startedFor.current = ''; setErr(''); setFailed(false); setMethod('card'); };
   const retry = () => { setFailed(false); setErr(''); startedFor.current = ''; setCo(null); };
 
   const regHelp = useMemo(() => checkoutRegisterProps(slug, 'checkout_help'), [slug]);
   const locked = !!co || busy || !!offer;
-  const waitText = !phoneOk ? 'بعد رقم جوالك يظهر الدفع.' : err ? 'لازم تصحيح الخطأ أولاً.' : 'لحظات…';
+  const waitText = err ? 'لازم تصحيح الخطأ أولاً.' : 'لحظات…';
+  const askGo = !offer && !err && !(phoneOk && go === phoneOk) && !(cfg && cfg.ready === false);
   const shown = gross != null ? sarFromHalalas(gross) : staticSar != null ? fmtSar(staticSar) : ''; // price on screen
   const total = shown ? `${shown} ر.س` : '';
-  const phoneBad = touched && phone.trim() !== '' && !phoneOk && !offer;
+  const phoneBad = (touched === 'press' || (touched && phone.trim() !== '')) && !phoneOk && !offer;
   const unit = testKey ? 'ر.س / شهرياً' : priceUnit(slug, price);
 
   return (
@@ -420,13 +430,14 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                   </div>
                 )}
 
-                <form className="co-form" onSubmit={(e) => e.preventDefault()} noValidate>
+                {/* the card form is a second form inside this one and its submit bubbles here: only our own counts */}
+                <form className="co-form" onSubmit={(e) => { e.preventDefault(); if (e.target === e.currentTarget) proceed(); }} noValidate>
                   <label className="co-label" htmlFor="dc-phone">رقم الجوال</label>
                   <div className="co-phone-row">
                     <input
-                      id="dc-phone" className="co-input" dir="ltr" type="tel" inputMode="tel" autoComplete="tel-national"
-                      placeholder="05XXXXXXXX" value={phone} onChange={(e) => { setPhone(e.target.value.slice(0, 18)); setErr(''); }}
-                      onBlur={() => setTouched(true)}
+                      id="dc-phone" ref={phoneRef} className="co-input" dir="ltr" type="tel" inputMode="tel" autoComplete="tel-national"
+                      placeholder="05XXXXXXXX" value={phone} onChange={(e) => { setPhone(e.target.value.slice(0, 18)); setErr(''); setGo(''); }}
+                      onBlur={() => setTouched((t) => t || true)}
                       readOnly={locked} aria-invalid={(err && !phoneOk) || phoneBad ? 'true' : undefined} aria-describedby="dc-phone-note"
                     />
                     {co && !offer && <button type="button" className="co-link" onClick={edit}>تعديل</button>}
@@ -462,6 +473,8 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                         style={{ '--co-pay': `"ادفع ${sarFromHalalas(co.amount_halalas)} ر.س"`, '--co-paying': '"جاري الدفع…"', '--co-payfail': '"ما تمت العملية"' }} />
                     ) : busy ? (
                       <p className="co-wait">نجهّز الدفع…</p>
+                    ) : askGo ? (
+                      <button type="submit" className="co-btn co-btn--primary co-go" data-cta="checkout_continue">متابعة إلى الدفع</button>
                     ) : (
                       <p className="co-wait">{waitText}</p>
                     )}
