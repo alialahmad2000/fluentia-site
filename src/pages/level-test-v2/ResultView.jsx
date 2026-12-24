@@ -9,7 +9,7 @@ import SunMeter from './SunMeter';
 import { CARD_LINE, CONF_AR, CONF_NOTE, LEVEL_COPY, g, goalAr, planFor } from './content';
 import { SKILL_AR } from './engine';
 import { CEFR_NOTE, levelCanDo } from '../../lib/levels.js';
-import { requestReview, resultFields, submitContact } from './api';
+import { requestReview, resultFields, saveOffer, submitContact } from './api';
 import { ltEvent, trackBookClick, trackContact } from './events';
 import { PROGRAM_PAGES, pickMistakes, programOffer, recommend } from './recommend';
 import ResultEmail from './ResultEmail';
@@ -111,6 +111,7 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake, reopened 
     <a className={className} href={x.href || formHref(x)} data-cta={`level_test_${x.via}`}
       onClick={(e) => {
         trackBookClick({ attempt: attId, via: x.via });
+        ensureAtt().then((att) => att && saveOffer(att, x.via));
         if (x.register && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); register(x); }
       }}>{text}</a>
   );

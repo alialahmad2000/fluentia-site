@@ -17,7 +17,8 @@ async function call(action, payload, { keepalive = false } = {}) {
     // 15 s cap: a backend that never answers must not hold the result screen (keepalive = page-hide beacon, no cap)
     const res = await timedFetch(FN, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      // leaving the page: as plain text it is one request, not two (no CORS preflight to wait for)
+      headers: { 'Content-Type': keepalive ? 'text/plain' : 'application/json' },
       body: JSON.stringify({ action, ...payload }),
       keepalive,
     }, keepalive ? 0 : 15000);
@@ -72,6 +73,9 @@ export const submitContact = (att, payload) => call('v2_contact', { id: att.id, 
 export const requestReview = (att) => call('v2_request', { id: att.id, token: att.token });
 // C4: the result by email. The server writes it; errors: invalid_email · limit · stopped · anything else = not sent.
 export const sendResultEmail = (att, { email, news, consent }) => call('v2_email', { id: att.id, token: att.token, email, news, consent });
+
+/** Which offer was pressed, for everyone (the analytics event counts only who accepted). keepalive: the page may be leaving. */
+export const saveOffer = (att, via) => call('v2_offer', { id: att.id, token: att.token, via }, { keepalive: true });
 
 /** Optional voice note: signed upload URL → PUT the blob → confirm. */
 export async function uploadVoice(att, blob, seconds) {
