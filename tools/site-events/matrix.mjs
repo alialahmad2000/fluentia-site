@@ -156,7 +156,10 @@ const B = [
       await fill(p, ".co input[type=tel]", "0500000000");
       await p.locator(".co-moy form input").first().waitFor({ timeout: 15000 });
       const i = p.locator(".co-moy form input");
-      for (const [n, v] of ["Test Name", "4111111111111111", "1230", "123"].entries()) { await i.nth(n).click(); await i.nth(n).pressSequentially(v, { delay: 20 }); }
+      for (const [n, v] of ["Test Name", "4111111111111111", "1230", "123"].entries()) for (let t = 0; t < 3; t++) { // a busy machine can lose a key, and the form then refuses the card
+        await i.nth(n).click(); await i.nth(n).fill(""); await i.nth(n).pressSequentially(v, { delay: 60 });
+        if ((await i.nth(n).inputValue()).replace(n ? /\D/g : /$^/g, "") === v) break;
+      }
       await click(p, ".co-moy form button[type=submit]"); await wait(p, 2500);
     }, { checkout_submit: 1, checkout_fail: 1 }],
   ] },
