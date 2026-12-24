@@ -1522,7 +1522,7 @@ export default function CareersPage({ lang = "ar", job = "" }) {
 
           {stage === "voice" && (
             <div className="cr-voicewrap">
-              <h1 className="cr-flow-h">{en ? "Last step: record your voice" : g(gender, "خطوة أخيرة: سجّل/ي صوتك", "خطوة أخيرة: سجّل صوتك", "خطوة أخيرة: سجّلي صوتك")}</h1>
+              <h1 className="cr-flow-h">{en ? "Record your voice" : g(gender, "سجّل/ي صوتك", "سجّل صوتك", "سجّلي صوتك")}</h1>
               {messages.length ? <div className="cr-card cr-intro" dir="auto">{messages[messages.length - 1].content}</div> : null}
               {keyNote ? <p className="cr-keynote" role="note"><b>{en ? "Key step" : "الأهم"}</b><span dir="auto">{keyNote}</span></p> : null}
               <p className="cr-hint cr-saved" role="note">{en
