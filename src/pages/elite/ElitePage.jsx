@@ -26,6 +26,9 @@ import { SOLD_LABEL } from "../checkout/BuyButton";
 import PriorityForm from "../checkout/PriorityForm";
 import "../apply/apply.css"; // .ja-input / .ja-btn used by PriorityForm (tokens re-set on .el-prio)
 import eliteCss from "./elite.css?inline";
+import { Html } from "../../inner-light";
+import { headerHtml } from "../../inner-light/shell.js";
+import { enhanceHeader } from "../../inner-light/menu.js";
 
 const ELITE_REG = registerAttrObj({ pkg: "unsure", goal: "other", from: "elite_ask", detail: "سؤال عن برنامج النخبة والطلاقة الكاملة" });
 
@@ -155,23 +158,18 @@ export default function ElitePage() {
   const cfg = useLiveConfig();
   const afterRef = useReveal();
   const expRef = useReveal();
+  const head = useRef(null);
+  useEffect(() => enhanceHeader(head.current.querySelector("[data-il-header]")), []);
 
   return (
-    <div className="el" dir="rtl" lang="ar">
+    <div className="el" dir="rtl" lang="ar" data-route-chunk="ElitePage">
       <Seo path="/elite" />
       <style>{eliteCss}</style>
 
-      <header className="el-top">
-        <div className="el-wrap el-top-in">
-          <a className="el-brand" href="/" aria-label="أكاديمية طلاقة، الصفحة الرئيسية">
-            <Mark size={28} />
-            <span>طلاقة</span>
-          </a>
-          <a className="el-top-link" href="/">كل البرامج</a>
-        </div>
-      </header>
+      {/* the site's one header and phone menu (inner-light), on a navy strip the height of the fixed bar */}
+      <div ref={head} className="il el-shared"><Html html={headerHtml({ path: "/elite" })} /></div>
 
-      <main>
+      <main id="il-main">
         <section className="el-hero" aria-labelledby="el-h1">
           <div className="el-frame" aria-hidden="true">
             <i className="el-f el-f--top" /><i className="el-f el-f--start" /><i className="el-f el-f--end" /><i className="el-f el-f--bottom" />

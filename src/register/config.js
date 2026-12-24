@@ -6,11 +6,10 @@ export const FALLBACK_ENDPOINT = "/api/register-fallback";
 export const TIMEOUT_MS = 8000;
 
 export const PACKAGES = [
+  ["intensive", "التدريب الفردي المكثّف"],
+  ["private", "التدريب الفردي"],
   ["asas", "أساس"],
   ["tamayuz", "تميّز"],
-  ["private", "التدريب الفردي"],
-  ["intensive", "الفردي المكثّف"],
-  ["ielts", "الآيلتس"],
   ["unsure", "ما أدري، ساعدوني أختار"],
 ];
 export const GOALS = [

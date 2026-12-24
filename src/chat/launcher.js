@@ -9,12 +9,14 @@ const HARD = "input,select,textarea,button,label,summary,[type=submit],[data-reg
 // not covered when the button would hide a quarter of it or its middle (a large link card may pass under a corner):
 const SOFT = "a[href],[role=button]";
 const WIDE = "(min-width: 760px)"; // the panel's own breakpoint: below it, 16px from the edges; from it, 24px
+const PHONE_RAISE = 144; // on a phone, how far the button may rise to find blank space before it shrinks or steps aside
 const CSS = `.fc-launch{position:fixed;z-index:9990;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(var(--fc-x,0px),calc(-1 * var(--fc-lift,0px)));display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px;border:1.5px solid #0F1B2D;border-radius:999px;background:#FFFFFF;color:#0F1B2D;font:600 15px/1 "Readex Pro Variable","Readex Pro",Tajawal,system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .18s ease}
 .fc-launch:hover{background:#F1F3F6}.fc-launch.fc-launch:focus-visible{border-radius:999px;outline:3px solid #F2B544;outline-offset:2px;box-shadow:0 0 0 2px #0F1B2D}
 @media ${WIDE}{.fc-launch{bottom:calc(24px + env(safe-area-inset-bottom,0px));gap:10px;height:52px;padding:0 22px;font-size:16px}}
 @media ${WIDE} and (max-height:739px){.fc-launch{bottom:calc(16px + env(safe-area-inset-bottom,0px));height:48px}}
 .fc-launch.fc-launch[data-compact]{bottom:calc(16px + env(safe-area-inset-bottom,0px));gap:8px;height:48px;padding:0 18px;font-size:15px}
 .fc-launch[data-off]{visibility:hidden;opacity:0;pointer-events:none}
+@media not all and ${WIDE}{.fc-launch.fc-launch[data-compact]{width:48px;padding:0;justify-content:center;gap:0}.fc-launch[data-compact] span{display:none}}
 .fc-launch svg{width:20px;height:20px;flex:none}
 .fc-dot{position:absolute;top:-2px;inset-inline-end:2px;width:12px;height:12px;border-radius:50%;background:#F2B544;border:2px solid #0F1B2D}.fc-dot[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.fc-launch{transition:none}}
@@ -38,6 +40,7 @@ export function installChatLauncher(loadPanel) {
 
   let open = false, unread = false, en = false, flip = false; // flip: moved to the other side
   const edge = () => (matchMedia(WIDE).matches && !btn.hasAttribute("data-compact") ? 24 : 16);
+  const phone = () => !matchMedia(WIDE).matches;
   const paintLabel = () => {
     en = /^\/en(\/|$)/.test(location.pathname);
     const text = en ? "Message us" : "راسلنا";
@@ -126,15 +129,15 @@ export function installChatLauncher(loadPanel) {
     }
     return false;
   }
-  /** Rectangles of the text lines on screen: a button lifted into the reading area should rest on blank space. */
+  /** Rectangles of the text lines on screen: the button rests on blank space only, never on a price or a sentence. */
   function textRects(vh) {
     const out = [], range = document.createRange();
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
       const p = n.parentElement;
-      if (!p || btn.contains(p) || !n.data.trim()) continue;
+      if (!p || btn.contains(p) || !n.data.trim() || p.closest(".il-sr,.il-skip,.rg-hp")) continue;
       const pr = p.getBoundingClientRect();
-      if (pr.bottom < vh * 0.4 || pr.top > vh || !pr.width || !visible(p)) continue;
+      if (pr.bottom < vh * 0.3 || pr.top > vh || !pr.width || !visible(p)) continue;
       range.selectNodeContents(n);
       out.push(...range.getClientRects());
     }
@@ -157,33 +160,28 @@ export function installChatLauncher(loadPanel) {
       return { flip: f, x0, base: barLift(x0, w, h, vw, vh, gap) };
     });
     const boxAt = (s, lift) => ({ l: s.x0 - 2, r: s.x0 + w + 2, t: vh - gap - lift - h - 2, b: vh - gap - lift + 2 });
-    const max = vh * 0.45;
-    const free = (s, lift) => lift <= max && !covers(controls, boxAt(s, lift));
+    const lines = textRects(vh);
+    const max = (s) => (phone() ? s.base + PHONE_RAISE : vh * 0.45);
+    const free = (s, lift) => {
+      if (lift > max(s)) return false;
+      const box = boxAt(s, lift);
+      return !lines.some((r) => hits(r, box)) && !covers(controls, box);
+    };
     for (const s of sides) if (free(s, s.base)) return { lift: s.base, flip: s.flip };
     // stay where it is when that is still free, so it does not wander from one stop to the next
     const now = parseFloat(btn.style.getPropertyValue("--fc-lift")) || 0;
     const here = sides.find((s) => s.flip === flip);
     if (here && !btn.hasAttribute("data-off") && now >= here.base && free(here, now)) return { lift: now, flip };
-    let lines = null, fallback = null;
-    for (let up = 12; up <= max; up += 12) {
-      for (const s of sides) {
-        const lift = s.base + up;
-        if (!free(s, lift)) continue;
-        lines = lines || textRects(vh);
-        const box = boxAt(s, lift);
-        if (!lines.some((r) => hits(r, box))) return { lift, flip: s.flip };
-        fallback = fallback || { lift, flip: s.flip };
-      }
-    }
-    return fallback;
+    for (let up = 8; up <= vh * 0.45; up += 8) for (const s of sides) if (free(s, s.base + up)) return { lift: s.base + up, flip: s.flip };
+    return null;
   }
   function place() {
     btn.removeAttribute("data-compact");
     paintLabel(); // language and width first
     const off = blocked();
     let spot = off ? null : freeSpot();
-    // no room for the wide button: try the small one in the corner before giving up (a contents column)
-    if (!off && !spot && matchMedia(WIDE).matches) {
+    // no room for the labelled button: try the small one (a round icon on phones) before stepping aside
+    if (!off && !spot) {
       btn.setAttribute("data-compact", "");
       paintLabel();
       spot = freeSpot();
@@ -207,6 +205,7 @@ export function installChatLauncher(loadPanel) {
   let scrolled = 0, rest = 0;
   const onScroll = () => {
     scrolled = Date.now();
+    if (phone() && !open) btn.setAttribute("data-off", "");
     clearTimeout(rest);
     rest = setTimeout(place, 180);
     clearTimeout(tail);

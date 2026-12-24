@@ -44,6 +44,8 @@ async function router(route, opts) {
     let body = {};
     try { body = req.postDataJSON() || {}; } catch { /* not JSON */ }
     if (process.env.QA_DEBUG && method === "POST") console.log("POST", url.pathname.split("/").pop(), body.action || "", "touch" in body || "first_touch" in body ? "touch " + JSON.stringify(body.touch || body.first_touch) : "no touch");
+    // the lead form's endpoint: accepted, rate limited (429) or down (500, and the fallback too)
+    if (/register-interest/.test(url.pathname) && opts.register) return route.fulfill(json({ ok: false, error: opts.register === "rate" ? "rate_limited" : "server" }, opts.register === "rate" ? 429 : 500));
     if (/tiktok-events-api/.test(url.pathname) && !/^Bearer ey/.test(req.headers().authorization || "")) opts.noKey = true;
     if (/moyasar/.test(url.hostname)) return route.fulfill(json({ type: "invalid_request_error", message: "test" }, 400));
     if (/site-checkout/.test(url.pathname)) {
@@ -53,6 +55,7 @@ async function router(route, opts) {
     }
     return route.fulfill(json({ ok: true, success: true, data: { id: "qa", token: "qa" }, ref_code: "QA", id: "qa", application_id: "qa", token: "qa", step: "chat", messages: [] }));
   }
+  if (url.pathname === "/api/register-fallback") return route.fulfill(opts.register ? json({ ok: false }, 500) : json({ ok: true }));
   if (method !== "GET" && method !== "HEAD") return route.fulfill(json({ ok: true, success: true }));
   return route.continue();
 }
@@ -133,12 +136,20 @@ const A = [
     ["forward", async (p) => { await p.goForward(); await wait(p, 900); }, { page_view: 1 }],
   ], navigates: true },
 ];
+const REG = "form[data-form=register]";
+const regFill = async (p) => { await fill(p, `${REG} input[name=name]`, "اختبار احذف"); await fill(p, `${REG} input[type=tel]`, "0500000000"); };
+const regSend = async (p) => { await click(p, `${REG} [type=submit]`); await wait(p, 1200); };
 const B = [
-  { name: "register", path: "/register", steps: [
+  { name: "register", path: "/register?pkg=unsure&goal=other&from=qa_matrix", steps: [
     ["load", async () => {}, { page_view: 1 }],
-    ["type", (p) => fill(p, "form[data-form=register] input[name=name], form[data-form=register] input[autocomplete=name]", "اختبار احذف"), { form_start: 1 }],
-    ["refused", async (p) => { await click(p, "form[data-form=register] [type=submit]"); }, { form_submit: 0 }],
+    ["type", (p) => fill(p, `${REG} input[name=name]`, "اختبار احذف"), { form_start: 1 }],
+    ["refused", (p) => click(p, `${REG} [type=submit]`), { form_submit: 0, register_success: 0, generate_lead: 0 }],
+    ["submit accepted", async (p) => { await regFill(p); await regSend(p); }, { form_submit: 1, register_success: 1, generate_lead: 1, form_error: 0, "tt:SubmitForm": 1, "tt:Lead": 1 }],
   ] },
+  ...["rate", "down"].map((how) => ({ name: `register ${how}`, path: "/register?pkg=unsure&goal=other&from=qa_matrix", opts: { register: how }, steps: [
+    ["load", async () => {}, { page_view: 1 }],
+    ["submit fails", async (p) => { await regFill(p); await regSend(p); }, { form_error: 1, form_submit: 0, register_success: 0, generate_lead: 0, "tt:Lead": 0 }],
+  ] })),
   { name: "meeting", path: "/meeting", steps: [
     ["load", async () => {}, { page_view: 1 }],
     ["type and submit", async (p) => {
@@ -244,6 +255,11 @@ const NO_ADS_PATH = /^\/tools\/cv/;
 function check(records, expect, path) {
   const bad = [], count = (d, names) => records.filter((r) => r[0] === d && (d === "tt" ? names.includes((r[2] || {}).fluentia_event) : names.includes(r[1] === "$pageview" ? "page_view" : r[1]))).length;
   for (const [key, want] of Object.entries(expect)) {
+    if (key.startsWith("tt:")) { // a TikTok standard event by its own name
+      const n = records.filter((r) => r[0] === "tt" && r[1] === key.slice(3)).length;
+      if (n !== want) bad.push(`${key}=${n} want ${want}`);
+      continue;
+    }
     const names = key.split("|");
     for (const d of ["ga", "ph", "tt"]) {
       let n = count(d, names), w = want;
