@@ -111,7 +111,7 @@ export function lightCta({ en, lead, buyHref, buyLabel, second, bookHref, regAtt
   <p>${lead}</p>
   <div class="il-actions"><a class="il-btn il-btn--primary" href="${esc(buyHref)}" data-cta="buy_guide"><span>${esc(buyLabel)}</span></a>${second ? `<a class="il-btn il-btn--secondary" href="${esc(second.href)}" data-cta="buy_guide_private"><span>${esc(second.label)}</span></a>` : ""}<a class="il-btn il-btn--secondary" href="${esc(bookHref)}"><span>شوف الباقات</span></a><a class="il-btn il-btn--secondary"${regAttrs} data-cta="guide_register"><span>سجّل اهتمامك</span></a></div>
   <p class="il-cta-sub"><a href="${esc(levelHref)}">أو البدء باختبار تحديد المستوى المجاني — قرابة 15 دقيقة</a></p>${isPrivate ? `
-  <p class="il-cta-sub"><a${studentReg} data-cta="student_budget">طالب وميزانيتك محدودة؟ سجّل اهتمامك</a></p>` : ""}
+  <p class="il-cta-sub"><a${studentReg} data-cta="student_budget">الميزانية أقل من باقاتنا؟ سجّل اهتمامك</a></p>` : ""}
 </section>`;
 }
 

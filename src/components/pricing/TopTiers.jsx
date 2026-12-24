@@ -167,8 +167,8 @@ export default function TopTiers({ src = "pricing", className = "", bleed = fals
   );
 }
 
-/* ── «طالب وميزانيتك محدودة؟ سجّل اهتمامك»: one line under the prices, opens the registration sheet with the student note pre-filled ── */
-const STUDENT_REG = registerAttrObj({ pkg: "unsure", goal: "other", from: "student_budget", detail: "طالب وميزانيتي محدودة" });
+/* ── «الميزانية أقل من باقاتنا؟ سجّل اهتمامك»: one line under the prices, opens the registration sheet with the budget note pre-filled ── */
+const STUDENT_REG = registerAttrObj({ pkg: "unsure", goal: "other", from: "student_budget", detail: "الميزانية أقل من الباقات" });
 
 export function StudentLine({ className = "", style }) {
   return (
@@ -178,7 +178,7 @@ export function StudentLine({ className = "", style }) {
         data-cta="student_budget"
         style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 44, color: "inherit", textDecoration: "none" }}
       >
-        <span>طالب وميزانيتك محدودة؟</span>
+        <span>الميزانية أقل من باقاتنا؟</span>
         <span style={{ fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 4 }}>سجّل اهتمامك</span>
       </a>
     </p>

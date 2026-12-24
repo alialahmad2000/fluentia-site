@@ -17,7 +17,7 @@ export const GOALS = [
   ["work", "الشغل والاجتماعات"],
   ["ielts", "الآيلتس أو الابتعاث"],
   ["step", "ستيب"],
-  ["conversation", "المحادثة اليومية"],
+  ["conversation", "أتكلم في حياتي اليومية"],
   ["other", "غير ذلك"],
 ];
 export const TIMES = [

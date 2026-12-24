@@ -46,6 +46,7 @@ html .theme-light .hstg .dh-l-in { animation: none; }
  * slow connection everything below jumped by a line (CLS 0.27). Reserve the final height. */
 @media (max-width: 402px) { .theme-light .hstg .dh-title[data-hv="a"] { display: flow-root; min-height: 3.9em; } } /* 3 lines */
 @media (max-width: 440px) { .theme-light .hstg-copy .hstg-sub { min-height: 5.55em; } }
+@media (max-width: 395px) { .theme-light .hstg-copy .hstg-sub { min-height: 7.4em; } } /* 4 lines */
 
 /* ---- stage -------------------------------------------------------------- */
 .theme-light .hstg-stage {

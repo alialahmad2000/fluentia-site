@@ -124,7 +124,7 @@ export default function LevelTestV2() {
             <div>
               <p className="lt2-eyebrow">مجاني، بدون تسجيل</p>
               <h1 id="lt2-h1" className="lt2-h1">اختبار تحديد مستوى اللغة الإنجليزية مجاناً</h1>
-              <p className="lt2-lede">أسئلة تتكيّف مع إجاباتك، ومقاطع استماع بأصوات حقيقية، ونتيجة على مقياس CEFR توضّح نقطة البداية.</p>
+              <p className="lt2-lede">مو واضح من وين البداية؟ أسئلة تتغير حسب إجاباتك، ومقاطع استماع بأصوات حقيقية، ونتيجة تقول لك وين مستواك وأول خطوة بعده.</p>
               {saved?.kind === 'broken' && (
                 <p className="lt2-border" role="status" style={{ marginBottom: 16 }}>ما قدرنا نفتح نتيجتك المحفوظة. {saved.female ? 'تقدرين تعيدين الاختبار.' : 'تقدر تعيد الاختبار.'}</p>
               )}

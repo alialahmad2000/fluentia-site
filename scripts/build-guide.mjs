@@ -688,8 +688,8 @@ function bookingLinks(page) {
 
 const campaign0 = (page) => encodeURIComponent(page.slug.replace("/", "-"));
 
-// «طالب وميزانيتك محدودة؟» (the price ladder, 2026-12-10): registers interest with the note, like src/components/pricing/TopTiers.jsx.
-const STUDENT_REG = registerAttrs({ pkg: "unsure", goal: "other", from: "guide_student", detail: "طالب وميزانيتي محدودة" });
+// «الميزانية أقل من باقاتنا؟» (the price ladder, 2026-12-10): registers interest with the note, like src/components/pricing/TopTiers.jsx.
+const STUDENT_REG = registerAttrs({ pkg: "unsure", goal: "other", from: "guide_student", detail: "الميزانية أقل من الباقات" });
 
 /** The words and links of the page-end CTA, shared by the dark ctaBox and the light template. */
 function ctaParts(page) {

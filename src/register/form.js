@@ -133,7 +133,7 @@ export function createForm({ ctx = {}, onClose } = {}) {
   const phoneF = field("phone", "رقم الجوال", phoneIn);
   const pkgF = chips("pkg", "الباقة اللي تهمّك", PACKAGES, { required: true });
   const goalF = chips("goal", "هدفك من الإنجليزي", GOALS, { required: true });
-  const detailF = h("div", { class: "rg-field rg-detail", hidden: "true" }, h("label", { class: "rg-label", for: detailIn.id }, "وش هدفك بالتحديد؟", h("span", { class: "rg-opt", text: "اختياري" })), detailIn);
+  const detailF = h("div", { class: "rg-field rg-detail", hidden: "true" }, h("label", { class: "rg-label", for: detailIn.id }, "وش هدفك بالتحديد؟ وإذا له موعد، متى؟", h("span", { class: "rg-opt", text: "اختياري" })), detailIn);
   const companyF = biz ? field("company", "اسم الشركة", companyIn) : null;
   const teamF = biz ? chips("teamSize", "عدد الفريق", TEAM_SIZES, { optional: true, deselect: true }) : null;
   const timeF = chips("time", "أنسب وقت للتواصل", TIMES, { optional: true, deselect: true });
@@ -281,12 +281,15 @@ export function createForm({ ctx = {}, onClose } = {}) {
     const nm = v.name.trim();
     let shown = nm;
     if (nm.length > 32) { const cut = nm.slice(0, 32); shown = cut.slice(0, Math.max(cut.lastIndexOf(" "), 8)).trim(); }
+    // say back only what the person chose: «اتصال» is pre-selected, so it counts only when they pressed it
+    const how = touched.pref || v.pref !== "call";
+    const chosen = v.time && how ? "، بالطريقة والوقت اللي اخترتهم" : v.time ? "، في الوقت اللي اخترته" : how ? "، بالطريقة اللي اخترتها" : "";
     const box = h(
       "div",
       { class: "rg-thanks", tabindex: "-1", role: "status" },
       svg('<svg class="rg-tick" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="24" fill="#15803D"/><path d="M14 25l7 7 13-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
       h("h2", { class: "rg-thanks-t" }, "وصلنا طلبك يا ", h("bdi", { class: "rg-thanks-name", text: shown }), "."),
-      h("p", { class: "rg-thanks-b", text: "بنتواصل معك خلال 24 ساعة." }),
+      h("p", { class: "rg-thanks-b", text: `بنتواصل معك خلال 24 ساعة${chosen}.` }),
       h("div", { class: "rg-thanks-links" },
         h("a", { class: "rg-btn rg-btn--primary", href: "/level-test", text: "اختبر مستواك مجاناً" }),
         h("a", { class: "rg-btn rg-btn--ghost", href: "/prices", text: "شوف الباقات" }),

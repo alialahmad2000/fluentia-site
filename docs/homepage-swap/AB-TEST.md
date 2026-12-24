@@ -34,4 +34,6 @@ and events keep carrying `hero_variant` so reports stay comparable. After a few 
 - **2026-12-22, hero stage** (release date = the day `feat/hero-stage` reaches `main`; write it here if later): the first screen of `/` got a new layout for BOTH variants
   (copy column + interactive speaking stage, `docs/hero-stage/`). Headlines, copy, links, `data-cta` values and the 50/50 split are unchanged.
   Compare A and B only within the same layout period; do not add numbers from before and after. One new event: `hero_scene_select {scene}`.
-
+- **2026-12-24, hero paragraph** (funnel C6, `docs/funnel/WORDS-APPLIED.md` item 1): the paragraph under BOTH headlines has new words on the same day.
+  It is one line longer on phones under 396px, so the start button sits about 30px lower there. Headlines, links, `data-cta` values and the split are unchanged.
+  Do not add numbers from before and after this date.

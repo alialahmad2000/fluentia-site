@@ -82,7 +82,7 @@ const CRUMB_LD = {
 
 const JOIN_LABEL = "ابدأ التدريب الفردي";
 const JOIN_LABEL_INT = "ابدأ التدريب الفردي المكثّف";
-const MEETING_LINE = "تبي تتكلم معنا قبل؟ احجز لقاء مبدئي بـ 53 ريال تنخصم من أول شهر.";
+const MEETING_LINE = "ودك بكلمة مع د. علي قبل الاشتراك؟ لقاء من 15 إلى 20 دقيقة بـ 53 ريال، تنخصم من أول شهر.";
 const joinHref = (pkg) => `/checkout/${pkg === "fardi_intensive" ? "intensive" : "private"}?src=private`;
 /** The page's two doors, always in this order: المكثّف is the main button, التدريب الفردي the second choice (N4). */
 const JoinPair = () => (

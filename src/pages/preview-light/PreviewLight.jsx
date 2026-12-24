@@ -34,7 +34,7 @@ const LIGHT_CSS = TOKENS_CSS + SECTIONS_CSS + (HOME_HERO === "stage" ? STAGE_CSS
  * headline (also what the prerendered HTML, crawlers and no-JS get), B = «انجلش يبيض وجهك». Copy is the approved copy, unchanged. */
 const HERO_COPY = {
   eyebrow: "أكاديمية طلاقة · دورات إنجليزي أونلاين",
-  sub: "حصص مباشرة مع مدربين سعوديين، وممارسة للمحادثة مع مرشدين أكاديميين، ومنصة تتمرّن فيها من جوالك بين الحصص.",
+  sub: "الفهم موجود والكلام ما يطلع؟ حصص مباشرة مع مدربين سعوديين، وممارسة للمحادثة مع مرشدين أكاديميين، ومنصة للتمرين من الجوال بين الحصص.",
   cta: "شوف الباقات",
   link: "اختبر مستواك مجاناً",
   adultsLink: "تعلّم الإنجليزي للكبار أونلاين",

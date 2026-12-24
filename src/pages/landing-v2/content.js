@@ -497,7 +497,7 @@ export const FORM = {
 };
 
 export const FOOTER = {
-  tagline: "أكاديمية إنجليزي للكبار في السعودية، مبنية على منهج علمي ومنصة تعلّم متكاملة.",
+  tagline: "أكاديمية إنجليزي للكبار في السعودية: حصص مباشرة مع مدربين سعوديين، والكلام من أول حصة.",
   contact: {
     phone: CONTACT.phone,
     phoneDisplay: CONTACT.phoneDisplay,
