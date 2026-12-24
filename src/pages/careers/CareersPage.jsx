@@ -1043,7 +1043,7 @@ export default function CareersPage({ lang = "ar", job = "" }) {
   const en = lang === "en";
   const jobSlug = job && JOB_CONTENT[job] ? job : "";
   const basePath = jobSlug ? jobPath(jobSlug, en) : en ? "/en/careers" : "/careers";
-  const [jobs, setJobs] = useState(null); // live status from hr_jobs_public; null = not loaded or the call failed
+  const [jobs, setJobs] = useState(undefined); // live status from hr_jobs_public; undefined = not loaded yet, null = the call failed
   const counted = useRef("");
   setApiLang(lang); // module-level, read by every call(): the edge answers this page's language
   const R = rolesFor(en);
@@ -1070,8 +1070,9 @@ export default function CareersPage({ lang = "ar", job = "" }) {
   const [pledge, setPledge] = useState(null); // the trial-commitment pledge: the last step before submitting
   const [pledgeMsg, setPledgeMsg] = useState(""); // set after «ما أقدر ألتزم»
   const [preview, setPreview] = useState(false); // read after hydration: the prerendered HTML has no query string
-  // while every leadership job is hidden, paused or past, the list page does not say we are hiring for one
-  const noLead = !preview && jobs !== null && !JOB_SLUGS.some((x) => jobState(jobs, x) === "open");
+  // the list page says we are hiring for leadership only once the live status confirms an open job, so the
+  // prerendered page (and a visit while every job is hidden, paused or past) promises nothing it cannot show
+  const noLead = !preview && !(jobs && JOB_SLUGS.some((x) => jobState(jobs, x) === "open"));
   const formRef = useRef(null);
   const gender = app?.basics?.gender || "";
 

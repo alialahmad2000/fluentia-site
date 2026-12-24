@@ -139,7 +139,7 @@ export default function PrivacyPolicy() {
       <P>نستخدم ثلاث فئات من الكوكيز:</P>
       <Ul>
         <li>
-          <strong>ضرورية:</strong> لتشغيل الموقع وحفظ جلستك واختيارك في شريط الموافقة، ورمز الشريك إذا وصلتنا عن طريق رابط شريك. لا يمكن تعطيلها.
+          <strong>ضرورية:</strong> لتشغيل الموقع وحفظ جلستك واختيارك في شريط الموافقة، ورمز الشريك إذا وصلتنا عن طريق رابط شريك، وطلب التسجيل أو الدعوة إذا فتحت بوابة التسجيل من رابط خاص بك. لا يمكن تعطيلها.
         </li>
         <li>
           <strong>تحليلية:</strong> Google Analytics 4 و PostHog لفهم كيف يستخدم الزوار الموقع، مع معرّف عشوائي لا يدل عليك والمصدر الذي أوصلك إلينا، ويبقيان في متصفحك 90 يومًا من آخر زيارة. ونحفظ في قاعدة بياناتنا نسخة من الصفحات والأزرار بهذا المعرّف، بلا اسمك ولا رقمك ولا عنوان IP، ونحذفها بعد 30 يومًا وتبقى المجاميع فقط. وإذا أرسلت لنا نموذجًا نحفظ معه هذا المعرّف والمصدر الذي أوصلك. اختيارية.
@@ -150,7 +150,7 @@ export default function PrivacyPolicy() {
       </Ul>
       <P>
         يمكنك التحكم في تفضيلاتك عبر شريط الموافقة الذي يظهر عند أول زيارة، وتغيير اختيارك في أي وقت من رابط «إعدادات
-        الخصوصية» أسفل صفحات الموقع أو من هنا. إذا سحبت موافقتك تتوقف الأدوات فورًا ونحذف ما حفظته في متصفحك:{' '}
+        الخصوصية» أسفل صفحات الموقع أو من هنا. واختيارك واحد في الموقع وصفحات التطبيق العامة وبوابة التسجيل. إذا سحبت موافقتك تتوقف الأدوات فورًا ونحذف ما حفظته في متصفحك:{' '}
         <button
           type="button"
           onClick={() => window.dispatchEvent(new Event('fluentia-open-cookie-settings'))}
@@ -302,11 +302,11 @@ export default function PrivacyPolicy() {
           </p>
           <p>
             <strong>Cookies:</strong> essential (always on: your session, your consent choice and a partner code if a
-            partner link brought you), analytics (optional: Google Analytics 4 and PostHog, with a random id that does not
+            partner link brought you, and your application or invitation if you opened the registration portal from your own link), analytics (optional: Google Analytics 4 and PostHog, with a random id that does not
             identify you and the source that brought you, kept in your browser for 90 days after your last visit; we also keep our own copy of the pages and buttons
             under that id, without your name, phone or IP address, for 30 days, then totals only; if you send us a form, this id and the source are saved with it), marketing (optional: TikTok
             Pixel, Google Ads, OpenAI Ads). Nothing optional runs until you accept it in the consent banner; change your
-            choice any time with «Privacy settings» at the bottom of the site's pages or the «إعدادات ملفات تعريف الارتباط»
+            choice (one choice for the site, the app's public pages and the registration portal) any time with «Privacy settings» at the bottom of the site's pages or the «إعدادات ملفات تعريف الارتباط»
             button above. If you withdraw it, the tools stop at once and what they stored in your browser is deleted.
           </p>
           <p>

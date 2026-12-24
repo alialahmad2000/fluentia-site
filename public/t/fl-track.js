@@ -12,6 +12,10 @@
  *  3. It never throws into the page. If it is blocked the site works, and nothing is measured.
  *
  * Plain JS on purpose (no bundler, no imports): the same bytes run everywhere. The build minifies the copy in dist/.
+ *
+ * The SAME file runs on app.fluentia.academy (visitor pages only) and join.fluentia.academy: fluentia-lms/src/lib/visitorLayer.js is a
+ * byte-for-byte copy (its scripts/check-public-layer.mjs compares the two). Change it HERE, then copy it. Those two set
+ * window.flConfig before it loads: { surface: "app" | "join", oa, off: ["posthog", ...], land: { s, p, r, at } }.
  */
 (function (w, d) {
   "use strict";
@@ -22,7 +26,9 @@
   var OWN_URL = "https://nmjexpuycmqcxuxljier.supabase.co/rest/v1/rpc/site_events_log"; // our own store of consented visits (section 6b)
   var OWN_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5tamV4cHV5Y21xY3h1eGxqaWVyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMxMjU2MTgsImV4cCI6MjA4ODcwMTYxOH0.Lznjnw2Pmrr04tFjQD6hRfWp-12JlRagZaCmo59KG8A"; // public client key (role anon), the same one as src/lib/supabasePublic.js
   var DAY = 864e5;
-  var me = d.currentScript, OA = (me && me.getAttribute("data-oa")) || "";
+  var CFG = w.flConfig || {}, SURFACE = CFG.surface === "app" || CFG.surface === "join" ? CFG.surface : "site", SITE = SURFACE === "site";
+  var OFF = CFG.off || []; // tools this surface runs itself (the join portal has its own PostHog and TikTok module)
+  var me = d.currentScript, OA = CFG.oa || (me && me.getAttribute("data-oa")) || "";
   if (/%/.test(OA)) OA = "";
   var NOADS = !!(me && me.hasAttribute("data-no-ads")); // /tools/cv: the page holds a CV, no ad pixel on it
   var PROD = /(^|\.)fluentia\.academy$/.test(location.hostname);
@@ -47,9 +53,9 @@
      except utm_* (and Google's own ad-click ids, with marketing consent) is dropped, another site is reduced to its origin.
      TikTok, OpenAI, the Ads tag and PostHog read location themselves, so they never run on a private address; gtag.js (its own
      diagnostic ping repeats the raw path) is not loaded where the token is in the path. */
-  var ROUTE = /^((?:\/en)?\/(?:m|i|r|join\/meeting|join\/group\/s|careers\/invite|careers\/pledge|enroll-b|enroll|renew|verify))\/[^/]+.*$/;
+  var ROUTE = /^((?:\/en)?\/(?:m|i|r|join\/meeting|join\/group\/s|careers\/invite|careers\/pledge|enroll-b|enroll|renew|offer|report|verify|join(?!\/(?:group|meeting)(?:\/|$))))\/[^/]+.*$/;
   var GCLICK = /^(gclid|gbraid|wbraid|dclid|gad_[a-z]+|srsltid)$/, UTM = /^utm_[a-z_]+$/;
-  var CLICK = /clid$|^(msclkid|oppref|igsh|igshid|li_fat_id|_branch_match_id|mc_[ce]id|tt_\w+)$/i, SECRET = /^(t|o|k|cid|id|name|code|phone|email|token|resume|vid)$/;
+  var CLICK = /clid$|^(msclkid|oppref|igsh|igshid|li_fat_id|_branch_match_id|mc_[ce]id|tt_\w+)$/i, SECRET = SITE ? /^(t|o|k|cid|id|name|code|phone|email|token|resume|vid)$/ : /^(t|o|k|cid|id|name|code|phone|email|token|resume|vid|app|invite|lead|key)$/;
   var PERSON = /@|%40|\d{9}/, OWN = /(^|\.)(fluentia\.academy|fluentia\.online|fluentia-site\.vercel\.app|localhost|127\.0\.0\.1)$/;
   function clean(u, noClickIds) {
     if (!u) return "";
@@ -63,6 +69,10 @@
     } catch (e) { return ""; }
   }
   function cleanPath(p) { return String(p || "").split(/[?#]/)[0].replace(ROUTE, "$1/:token"); }
+  /** This page's path as it is reported. The portal's «/» is not the homepage: it reads /portal. */
+  function herePath(p) { var x = cleanPath(p === undefined ? location.pathname : p); return SURFACE === "join" ? "/portal" + (x === "/" ? "" : x) : x; }
+  // The app's sign-in screens: one page view, nothing else, no ad tool, no bar.
+  function bare() { return SURFACE === "app" && /^\/(login|forgot-password|reset-password)(\/|$)/.test(location.pathname); }
   function isPrivate() {
     try {
       if (ROUTE.test(location.pathname)) return "path";
@@ -76,7 +86,7 @@
   }
   var rawRef = "";
   try {
-    rawRef = d.referrer || "";
+    rawRef = (CFG.land && CFG.land.r) || d.referrer || "";
     var cr = clean(rawRef, true);
     if (rawRef && cr !== rawRef) Object.defineProperty(d, "referrer", { configurable: true, get: function () { return cr; } });
   } catch (e) { /* the SDKs then read the browser's own value: never on a private address */ }
@@ -87,6 +97,7 @@
      fluentia_ana_consent / fluentia_mkt_consent (1 | 0). */
   var CK = "fluentia_cookie_consent_v1", consent = null, listeners = [];
   function norm(c) { return c && typeof c === "object" ? { essential: true, analytics: !!c.analytics, marketing: !!c.marketing, decidedAt: c.decidedAt || null, v: c.v === 2 ? 2 : 1 } : null; }
+  // fluentia_consent_v = 2: the shared choice was made on the text that names screen recording (so a yes on the site counts on /try too)
   function readConsent() {
     var c = norm(parse(get(LS, CK) || "null"));
     if (PROD) {
@@ -95,6 +106,7 @@
         c = { essential: true, analytics: a === "1", marketing: m === "1", decidedAt: new Date().toISOString(), v: 1 }; // chosen on another fluentia.academy surface
         set(LS, CK, JSON.stringify(c));
       }
+      if (c && c.v === 1 && a && m && cookie("fluentia_consent_v") === "2") { c.v = 2; set(LS, CK, JSON.stringify(c)); }
     }
     return c;
   }
@@ -102,6 +114,7 @@
     if (!PROD) return;
     setCookie("fluentia_ana_consent", c.analytics ? 1 : 0, 180);
     setCookie("fluentia_mkt_consent", c.marketing ? 1 : 0, 180);
+    if (c.v === 2) setCookie("fluentia_consent_v", 2, 180);
   }
   function setConsent(next) {
     var c = norm(next);
@@ -117,6 +130,7 @@
     var was = consent || { analytics: false, marketing: false };
     consent = c;
     w.__consent = c;
+    if (gone) return; // someone signed in: see retire()
     if (was.analytics && !c.analytics) stopAnalytics();
     if (was.marketing && !c.marketing) stopMarketing();
     if (!c.analytics) wipe("a");
@@ -133,7 +147,7 @@
 
   // What each kind of consent may leave on the device. Refusing, or withdrawing, removes it.
   var OWNED = {
-    a: { ls: /^(flu_vid|flu_attr_first|flu_attr_raw|flu_hero_variant|ph_|__ph_)/, ss: /^(flu_attr_last|flu_phq|utm_source$|ph_)/, ck: /^(_ga|_gid|_gat|ph_|__ph_|flu_touch$)/ },
+    a: { ls: /^(flu_vid|flu_attr_first|flu_attr_raw|flu_hero_variant|ph_|__ph_)/, ss: /^(flu_attr_last|flu_phq|utm_source$|ph_)/, ck: /^(_ga|_gid|_gat|ph_|__ph_|flu_touch$|fj_attr$)/ },
     m: { ls: /^(flu_oppref|_gcl_|tt_|_tt|ttcsid|oaiq|__oaiq|__oppref)/, ss: /^(lt2_click$|tt_|_tt|ttcsid|oaiq|__oaiq)/, ck: /^(_gcl_|_ttp$|_tt_|ttclid$|ttcsid|__oaiq|__oppref|__obref$|oaiq|flu_click$)/ },
   };
   function wipe(kind) {
@@ -204,7 +218,7 @@
       if (via) t.utm_content = ("via:" + via).slice(0, 100);
     }
     if (!t.utm_source) return null;
-    t.landing_path = cleanPath(pathname).slice(0, 120);
+    t.landing_path = herePath(pathname).slice(0, 120);
     t.at = at || Date.now();
     return t;
   }
@@ -215,6 +229,7 @@
 
   var mem = { id: null, first: null, last: null };
   var land = { s: location.search, p: location.pathname, at: Date.now() };
+  if (CFG.land) land = { s: CFG.land.s || "", p: CFG.land.p || "/", at: CFG.land.at || Date.now() }; // the address the visitor arrived on, read before the app changed it
   function landing(prev) { return readTouch(land.s, rawRef, land.p, land.at, prev); }
   /** What the address says now. The referrer belongs to the landing address only: after a route change it proves nothing. */
   function live(prev) { return readTouch(location.search, location.pathname === land.p && location.search === land.s ? rawRef : "", location.pathname, 0, prev); }
@@ -249,7 +264,7 @@
     if (/^[ab]$/.test(w.__heroVariant || "") && /^\/(index\.html)?$/.test(location.pathname) && !/bot|crawl|spider|lighthouse|pagespeed/i.test(navigator.userAgent || "")) set(LS, "flu_hero_variant", w.__heroVariant);
   }
   function touch() {
-    return { now: live(mem.last), first: mem.first, last: mem.last, landing: cleanPath(land.p).slice(0, 120) };
+    return { now: live(mem.last), first: mem.first, last: mem.last, landing: herePath(land.p).slice(0, 120) };
   }
   function visitorId() { return consent && consent.analytics ? mem.id : null; }
 
@@ -313,7 +328,7 @@
   var TYPES = [[/^\/$/, "home"], [/^\/(prices|packages)/, "prices"], [/^\/business/, "business"], [/^\/checkout\/welcome/, "checkout_welcome"], [/^\/checkout/, "checkout"], [/^\/register/, "register"],
     [/^\/(level-test|test)/, "level_test"], [/^\/journal/, "journal"], [/^\/articles/, "article"], [/^\/guide/, "guide"], [/^\/emails/, "email"], [/^\/tools\/cv/, "cv"], [/^\/tools/, "tool"],
     [/^\/stories/, "story"], [/^\/(en\/)?careers/, "careers"], [/^\/work-english/, "work_english"], [/^\/private/, "private"], [/^\/executive/, "executive"], [/^\/(meeting|interview|schedule|book|m\/)/, "meeting"],
-    [/^\/waves/, "waves"], [/^\/partners/, "partners"], [/^\/join/, "join"], [/^\/start/, "start"], [/^\/tour/, "tour"], [/^\/verbs/, "verbs"], [/^\/(privacy|terms|subscription-policy|complaints)/, "legal"], [/^\/about/, "about"]];
+    [/^\/try/, "trial"], [/^\/enroll/, "enroll"], [/^\/renew/, "renew"], [/^\/offer/, "offer"], [/^\/login/, "login"], [/^\/portal/, "portal"], [/^\/waves/, "waves"], [/^\/partners/, "partners"], [/^\/join/, "join"], [/^\/start/, "start"], [/^\/tour/, "tour"], [/^\/verbs/, "verbs"], [/^\/(privacy|terms|subscription-policy|complaints)/, "legal"], [/^\/about/, "about"]];
   function pageType(p) { for (var i = 0; i < TYPES.length; i++) if (TYPES[i][0].test(p)) return TYPES[i][1]; return "other"; }
   function langNow() { return /^\/en(\/|$)/.test(location.pathname) || /^en/.test(d.documentElement.lang || "") ? "en" : "ar"; }
   function hero() {
@@ -322,8 +337,8 @@
     return v === "a" || v === "b" ? v : null;
   }
   function common() {
-    var path = cleanPath(location.pathname), t = touch(), c = t.now || t.last || t.first || {}, h = hero();
-    var o = { page_path: path, page_type: pageType(path), surface: "site", lang: langNow() };
+    var path = herePath(), t = touch(), c = t.now || t.last || t.first || {}, h = hero();
+    var o = { page_path: path, page_type: pageType(path), surface: SURFACE, lang: langNow() };
     ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { var v = c[k] && text(k, c[k]); if (v) o[k] = v; });
     if (t.first && t.first.utm_source) o.first_source = text("first_source", t.first.utm_source);
     if (h) o.hero_variant = h;
@@ -336,19 +351,21 @@
      visitor accepts on this page, and is forgotten if they refuse or leave. */
   var waiting = [];
   function here(tool) { // may this tool see this address at all?
+    if (OFF.indexOf(tool) >= 0 || (bare() && /^(tiktok|openai|ads)$/.test(tool))) return false;
     if (tool === "own") return true; // it never reads location: it gets the cleaned path only
     if (tool === "google" || tool === "ga") return isPrivate() !== "path";
     return !isPrivate() && !(NOADS && tool !== "posthog");
   }
+  var gone = false; // retire(): somebody signed in to the app
   function may(tool) {
-    if (!consent || PREVIEW) return false;
+    if (!consent || PREVIEW || gone) return false;
     if (tool === "google") return consent.analytics || (consent.marketing && here("ads"));
     if (tool === "ga" || tool === "posthog" || tool === "own") return consent.analytics;
     return consent.marketing;
   }
   function send(tool, fn, label) {
     if (PREVIEW) { if (w.console) console.log("[preview] would fire: " + label); return; }
-    if (!here(tool)) return;
+    if (gone || !here(tool)) return;
     if (consent) { if (may(tool)) safe(fn)(); return; }
     if (waiting.length < 160) waiting.push([tool, fn]);
   }
@@ -465,9 +482,9 @@
      that names them, and never where someone types a CV, pays, applies for a job or signs in. */
   var ph = { up: false, on: false, q: [], rec: false };
   var NO_REC = /^\/(checkout|(en\/)?careers|login|start|start-v1|apply|partners\/submitted|join)(\/|$)/;
-  var MASK = "form,bdi,[class^='rg-'],[data-private],.ew-ph,.em-body,.em-s,.lt2-hello,.lt2-teaser-veil,.lt2-ok,.lt-h1";
+  var MASK = !SITE ? "*" : "form,bdi,[class^='rg-'],[data-private],.ew-ph,.em-body,.em-s,.lt2-hello,.lt2-teaser-veil,.lt2-ok,.lt-h1";
   var BLOCK = ".fc-layer,.cv-app,a[href^='mailto:'],img[src^='blob:'],img[src^='data:'],canvas,iframe,[data-private-block]";
-  function mayRecord() { return PROD && !PREVIEW && may("posthog") && consent.v === 2 && !isPrivate() && !NO_REC.test(location.pathname); }
+  function mayRecord() { return PROD && !bare() && !PREVIEW && may("posthog") && consent.v === 2 && !isPrivate() && !NO_REC.test(location.pathname); }
   var ID_KEY = /(clid|gbraid|wbraid|igshid|igsh|mc_cid|li_fat_id|_kx|epik|irclid|oppref)$/i;
   function scrub(o, depth) {
     if (!o || typeof o !== "object" || depth > 6) return o;
@@ -495,7 +512,7 @@
   }
   function startPostHog() {
     if (!PH_KEY || !may("posthog") || !here("posthog")) return;
-    if (ph.up) { if (ph.on && ph.off) { ph.off = false; w.posthog.set_config({ disable_persistence: false, capture_heatmaps: PROD && consent.v === 2 }); w.posthog.opt_in_capturing({ captureEventName: false }); } record(); return; }
+    if (ph.up) { if (ph.on && ph.off) { ph.off = false; w.posthog.set_config({ disable_persistence: false, capture_heatmaps: PROD && consent.v === 2 }); if (SITE) w.posthog.opt_in_capturing({ captureEventName: false }); } record(); return; }
     ph.up = true;
     var kept = parse(get(SS, "flu_phq") || "null"); // events of the page before, which was left too early for PostHog
     del(SS, "flu_phq");
@@ -583,7 +600,7 @@
     if (g.up) { gtag("consent", "update", modes()); g.said = JSON.stringify(modes()); }
     ph.q = [];
     own.q = [];
-    if (ph.on) safe(function () { ph.off = true; ph.rec = false; w.posthog.stopSessionRecording(); w.posthog.opt_out_capturing(); w.posthog.set_config({ disable_persistence: true, capture_heatmaps: false }); })();
+    if (ph.on) safe(function () { ph.off = true; ph.rec = false; w.posthog.stopSessionRecording(); if (SITE) w.posthog.opt_out_capturing(); /* app: the flag would silence the signed-in platform too; beforeSend already stops everything */ w.posthog.set_config({ disable_persistence: true, capture_heatmaps: false }); })();
     mem = { id: null, first: null, last: landing(null) };
     wipeLater("a");
   }
@@ -594,9 +611,25 @@
     clicks = {};
     wipeLater("m");
   }
+  /** App only: this person has signed in. The platform's own measurement takes over (privacy §13) and this layer stays silent until the
+      next full load. Its PostHog lets go of the shared storage keys first, or it would write the visitor id over the student's. */
+  function retire() {
+    if (gone) return;
+    safe(leave)();
+    safe(flushOwn)();
+    gone = true;
+    waiting = [];
+    ph.q = [];
+    wanted = custom = byUser = false;
+    safe(paint)();
+    w["ga-disable-" + GA] = true;
+    if (w.posthog && ph.on) safe(function () { ph.rec = false; w.posthog.stopSessionRecording(); w.posthog.set_config({ disable_persistence: true, capture_heatmaps: false, capture_pageleave: false }); })();
+    if (tk.up) safe(function () { w.ttq.revokeConsent(); })();
+    if (oa.up) safe(function () { w.oaiq("consent", false); })();
+  }
   /** An SDK that is already running can write once more while it stops: clean again, and once more when the page goes away. */
   function wipeLater(kind) {
-    var again = safe(function () { if (!consent[kind === "a" ? "analytics" : "marketing"]) wipe(kind); });
+    var again = safe(function () { if (!gone && !consent[kind === "a" ? "analytics" : "marketing"]) wipe(kind); });
     [600, 3000, 8000].forEach(function (ms) { setTimeout(again, ms); });
     w.addEventListener("pagehide", again);
   }
@@ -604,7 +637,7 @@
   /* ── 7. The API ────────────────────────────────────────────────────────────────────────────────────────────────────── */
   /** One event to GA4 (+ Ads tag) and PostHog; with `std`, also to TikTok as that STANDARD event (the name rides in fluentia_event). */
   function track(name, props, std, stdProps) {
-    if (!name) return;
+    if (!name || gone || (bare() && !(props && props.page_path && props.page_path !== herePath()))) return; // the page left for the sign-in screen still reports its time
     var p = allowed(props), cb = p.event_callback, q = merge(common(), p);
     if (cb && !(may("google") && here("google"))) { setTimeout(safe(cb), 0); delete q.event_callback; delete q.event_timeout; }
     send("google", function () { gtag("event", name, q); }, "event " + name);
@@ -617,7 +650,7 @@
   function toPostHog(name, props) {
     var at = Date.now();
     props.$current_url = clean(location.href, true);
-    props.$pathname = cleanPath(location.pathname);
+    props.$pathname = herePath();
     send("posthog", function () { if (ph.on) capture(name, props, at); else if (ph.q.length < 60) ph.q.push([name, props, at]); }, "posthog " + name);
   }
   /** A TikTok standard event. opts = { event_id, context: { user } }: hashed values only, and only when marketing is already accepted. */
@@ -631,10 +664,10 @@
       if (o) w.ttq.track(event, p, o); else w.ttq.track(event, p);
     }, "TikTok " + event);
   }
-  function ttIdentify(user) { if (consent && consent.marketing && here("tiktok") && tk.up) safe(function () { w.ttq.identify(user); })(); }
+  function ttIdentify(user) { if (!gone && consent && consent.marketing && here("tiktok") && tk.up) safe(function () { w.ttq.identify(user); })(); }
   /** An OpenAI Ads event. Returns its event_id, or null when nothing was or will be sent. */
   function oaEvent(event, data, opts) {
-    if (!OA || PREVIEW || !here("openai") || (consent && !consent.marketing)) return null;
+    if (!OA || PREVIEW || gone || !here("openai") || (consent && !consent.marketing)) return null;
     var o = merge(opts);
     if (!o.event_id) return null;
     send("openai", function () { w.oaiq("measure", event, data || {}, o); }, "OpenAI " + event);
@@ -646,16 +679,16 @@
   var lastPath = null, lastUrl = clean(rawRef, true);
   /** One page view per address. The first is sent by this file; React calls page() on every route change. */
   function page() {
-    var path = cleanPath(location.pathname);
-    if (path === lastPath) return;
+    var path = herePath();
+    if (gone || path === lastPath) return;
     var first = lastPath === null, from = lastUrl;
     if (!first) safe(leave)();
     newView(path);
     lastPath = path;
     lastUrl = clean(location.href, true);
-    if (!first) { startTools(false); safe(record)(); } // the page before may have been a private one
+    if (!first) { startTools(false); safe(record)(); later(); } // the page before may have been a private one
     var go = function () {
-      if (cleanPath(location.pathname) !== path) return; // a redirect route: the next one counts
+      if (herePath() !== path) return; // a redirect route: the next one counts
       var title = String(d.title || "").slice(0, 120), c = common(), href = location.href;
       send("ga", function () {
         gtag("set", { page_location: loc(), page_referrer: from });
@@ -683,6 +716,7 @@
      One slim bar on every page, Arabic or English with the page. While the level test is open it sits above the test, in the page
      itself (is-flow): fixed at the bottom it hid «التالي» on question 1, so nobody could go on before answering it. It steps aside (not dismissed, nothing written) while a menu, a
      sheet or the chat is open and while someone is typing. */
+  var POLICY = (SITE ? "" : "https://fluentia.academy") + "/privacy";
   var TXT = {
     ar: { title: "نحن نقدّر خصوصيتك", slim: "نستخدم ملفات تعريف الارتباط لتشغيل الموقع، وللتحليلات (تشمل تسجيل تصفّحك، واللي تكتبه يبقى مخفي)، وللإعلانات. ", body: "الضرورية تشغّل الموقع، والباقي باختيارك. تقدر تغيّر رأيك في أي وقت من رابط «إعدادات الخصوصية» أسفل الصفحة. ",
       policy: "سياسة الخصوصية", ess: "الضرورية", essSub: "لتشغيل الموقع — لا يمكن تعطيلها", on: "مفعّلة", ana: "التحليلية", anaSub: "Google Analytics و PostHog: الصفحات اللي تزورها، وتسجيل الشاشة وأماكن الضغط. كل ما تكتبه مخفي.",
@@ -710,15 +744,16 @@
     ".flu-cookie-toggle input{flex:none;width:24px;height:24px;margin:0;accent-color:#0F1B2D}" +
     "@media(min-width:1024px){.flu-cookie{margin-inline-start:0;max-width:min(720px,calc(54vw - 24px))}.flu-cookie.is-flow{max-width:720px;margin-inline:auto}}" +
     "@media(prefers-reduced-motion:reduce){.flu-cookie{animation:none}}@media print{.flu-cookie{display:none}}";
+  if (SURFACE === "join") { TXT.ar.body = TXT.ar.body.replace("أسفل الصفحة", "في القائمة أعلى الصفحة"); TXT.en.body = TXT.en.body.replace("at the bottom of the page", "in the menu at the top"); }
   var bar = null, wanted = false, custom = false, byUser = false, back = null, raf = 0;
   // where the page's own form must not be covered even before it is touched: /join (paid traffic) while the lead form is on screen
   function inView() {
     if (!/^\/join\/?$/.test(location.pathname)) return false;
     return Array.prototype.some.call(d.querySelectorAll("#join-form,#join-form-bottom"), function (f) { var r = f.getBoundingClientRect(); return r.top < w.innerHeight && r.bottom > 0; });
   }
-  // the level test is open (not its landing page)
-  function inTest() { return !!d.querySelector(".lt2-testroot"); }
-  // the height the page keeps free above itself while the bar sits in it: --flu-room, read by lt2.css
+  // the level test is open (not its landing page), or an app page whose main button is fixed at the bottom
+  function inTest() { return !!d.querySelector(".lt2-testroot,[data-flu-flow]") || (SURFACE === "app" && /^\/(enroll|enroll-b|join|renew)\//.test(location.pathname)); }
+  // the height the page keeps free above itself while the bar sits in it: --flu-room, read by lt2.css (app: guest.css, join/styles.css)
   function room() {
     var s = d.documentElement.style, h = bar && bar.flow ? bar.offsetHeight + 16 + "px" : "";
     if (s.getPropertyValue("--flu-room") !== h) { if (h) s.setProperty("--flu-room", h); else s.removeProperty("--flu-room"); }
@@ -751,7 +786,7 @@
     if (!d.getElementById("flu-cookie-css")) d.head.appendChild(el("style", { id: "flu-cookie-css", text: CSS }));
     var en = langNow() === "en", t = en ? TXT.en : TXT.ar;
     var top = /^\/start\/?$/.test(location.pathname) && !custom; // the advisor chat: its composer lives at the bottom
-    var kids = [el("h2", { id: "fluentia-cookie-title", text: t.title }), el("p", { id: "fluentia-cookie-body", class: custom ? "" : "flu-cookie-slimtext" }, (custom ? [d.createTextNode(t.body)] : words(t.slim)).concat([el("a", { href: "/privacy", text: t.policy })]))];
+    var kids = [el("h2", { id: "fluentia-cookie-title", text: t.title }), el("p", { id: "fluentia-cookie-body", class: custom ? "" : "flu-cookie-slimtext" }, (custom ? [d.createTextNode(t.body)] : words(t.slim)).concat([el("a", SITE ? { href: POLICY, text: t.policy } : { href: POLICY, target: "_blank", rel: "noopener", text: t.policy })]))];
     var choose = function (a, m) { return function () { close({ analytics: a, marketing: m }); }; };
     if (custom) {
       var now = consent || { analytics: false, marketing: false };
@@ -773,7 +808,7 @@
   function paint(focus) {
     raf = 0;
     var flow = inTest(); // it covers nothing there, so it stays while someone types: leaving would move the form under the finger
-    var show = wanted && (custom || !((typing() && !flow) || covered() || inView()));
+    var show = wanted && !bare() && (custom || !((typing() && !flow) || covered() || inView()));
     var lang = langNow(), stale = bar && (bar.lang !== lang || bar.flow !== flow || focus);
     if (bar && (!show || stale)) { bar.remove(); bar = null; }
     if (show && !bar) {
@@ -820,7 +855,7 @@
       if (consent) return;
       // shown with its fonts ready: text that reflows in a fixed bar counts as a layout shift. Capped, so a slow font never hides it.
       var load = function (f) { return Promise.all(["400", "700"].map(function (x) { return d.fonts.load(x + " 13px " + f, "ملفات الارتباط Cookies"); })); };
-      var fonts = d.fonts && d.fonts.load ? load('"Readex Pro Variable"').then(function (x) { return x[0].length ? x : load("Tajawal"); }).catch(noop) : Promise.resolve();
+      var fonts = d.fonts && d.fonts.load ? load('"Readex Pro Variable"').then(function (x) { return x[0].length ? x : load('"Readex Pro"'); }).then(function (x) { return x[0].length ? x : load("Tajawal"); }).catch(noop) : Promise.resolve();
       Promise.race([fonts, new Promise(function (r) { setTimeout(r, 2500); })]).then(function () { if (!consent && !wanted) { wanted = true; safe(paint)(); if (w.MutationObserver) new MutationObserver(later).observe(d.body, { childList: true }); } });
     }, 1000);
   }
@@ -842,7 +877,7 @@
   var view = null, booted = false;
   function now() { return w.performance && w.performance.now ? w.performance.now() : Date.now(); }
   function once(k) { if (!view || view.done[k]) return false; view.done[k] = 1; return true; }
-  function samePage() { return !!view && cleanPath(location.pathname) === view.path; }
+  function samePage() { return !!view && herePath() === view.path; }
   function scrolled() {
     var all = d.documentElement.scrollHeight, seen = (w.pageYOffset || 0) + w.innerHeight;
     return !all ? 0 : seen >= all - 2 ? 100 : Math.min(99, Math.floor((seen / all) * 100));
@@ -944,7 +979,7 @@
       destination: local ? u.pathname + u.hash : web ? u.origin + "/" : undefined, package: slug,
       source: from.utm_source || "direct", medium: from.utm_medium, campaign: from.utm_campaign,
     };
-    var hold = a && location.pathname === "/" ? prepareHold(n, href, e) : null;
+    var hold = a && SITE && location.pathname === "/" ? prepareHold(n, href, e) : null;
     if (hold) { props.event_callback = hold.done; props.event_timeout = 2000; }
     if (buy) {
       var name = pk.getAttribute("data-pkg-name") || slug;
@@ -1056,6 +1091,7 @@
     clean: function (u) { return clean(u, !(consent && consent.marketing)); }, cleanPath: cleanPath, isPrivate: isPrivate,
     touch: function () { try { return touch(); } catch (e) { return { now: null, first: null, last: null, landing: null }; } },
     visitorId: visitorId, clickIds: clickIds, pending: function (t) { try { return pending(t); } catch (e) { return false; } }, loadNow: safe(goGoogle),
+    retire: safe(retire),
   };
   w.flTrack = w.FL.track;
   safe(function () {

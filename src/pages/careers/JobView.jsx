@@ -24,7 +24,8 @@ const listed = (jobs) => JOB_SLUGS.filter((s) => canApply(jobState(jobs, s)));
 
 export function JobRows({ en, jobs, qs, exclude, headingId, heading }) {
   const L = en ? "en" : "ar";
-  const slugs = listed(jobs).filter((s) => s !== exclude);
+  // nothing is listed (not in the prerender either) until the status call answers; a failed call (null) lists all
+  const slugs = jobs === undefined ? [] : listed(jobs).filter((s) => s !== exclude);
   if (!slugs.length) return null;
   return (
     <section className="cr-jobs" aria-labelledby={headingId}>
