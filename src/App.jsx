@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { levelName } from "./lib/levels.js";
 import { getStoredRef, getVisitorId } from './utils/affiliateTracking';
 import { openRegister, registerHref } from './register/open';
@@ -20,7 +20,13 @@ const JoinApply = lazy(() => import('./pages/apply/JoinApply.legacy'));
 const CheckoutPage = lazy(() => import('./pages/checkout/CheckoutPage'));
 const WelcomePage = lazy(() => import('./pages/checkout/WelcomePage'));
 const MeetingPayRoute = lazy(() => import('./pages/apply/MeetingPayRoute'));
+import { JOB_SLUGS } from './pages/careers/jobSlugs.js';
 const CareersPage = lazy(() => import('./pages/careers/CareersPage'));
+/** /careers/<slug>: keyed by slug so moving between two job pages starts clean. */
+function CareersJobRoute({ lang }) {
+  const { slug } = useParams();
+  return JOB_SLUGS.includes(slug) ? <CareersPage key={`${lang || "ar"}:${slug}`} lang={lang} job={slug} /> : <NotFound />;
+}
 const CareersPledgePage = lazy(() => import('./pages/careers/CareersPledgePage'));
 const CareersInvitePage = lazy(() => import('./pages/careers/CareersInvitePage'));
 const MeetingConfirmPage = lazy(() => import('./pages/meeting/MeetingConfirmPage'));
@@ -1263,6 +1269,9 @@ function AppRoutes(){
       <Route path="/join-classic" element={<Suspense fallback={JOIN_CLASSIC_FALLBACK}><JoinPage /></Suspense>} />
       <Route path="/careers" element={<Suspense fallback={LightFallback}><CareersPage /></Suspense>} />
       <Route path="/en/careers" element={<Suspense fallback={LightFallback}><CareersPage lang="en" /></Suspense>} />
+      {/* named leadership jobs: the 14 URLs are prerendered (PAGE_SEO); an unknown slug gets the real 404.html */}
+      <Route path="/careers/:slug" element={<Suspense fallback={LightFallback}><CareersJobRoute /></Suspense>} />
+      <Route path="/en/careers/:slug" element={<Suspense fallback={LightFallback}><CareersJobRoute lang="en" /></Suspense>} />
       {/* «تعهّد الالتزام بالفترة التجريبية» behind a link (2026-11-22): sign it, or the applicant's read-only copy. noindex. */}
       <Route path="/careers/pledge/:token" element={<Suspense fallback={LightFallback}><CareersPledgePage /></Suspense>} />
       <Route path="/en/careers/pledge/:token" element={<Suspense fallback={LightFallback}><CareersPledgePage lang="en" /></Suspense>} />

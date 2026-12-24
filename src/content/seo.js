@@ -15,6 +15,7 @@
  * add the path to PRERENDER_ROUTES below, and list it in public/sitemap.xml.
  */
 
+import { JOB_SLUGS, JOB_HEADS } from "../pages/careers/jobSlugs.js";
 import { VERB_COUNT } from "./irregularVerbs.js";
 import { PRICES, fmt } from "./prices.js";
 import { STORIES } from "../data/stories.js";
@@ -41,6 +42,32 @@ const CAREERS_ALTERNATES = [
   { hreflang: "en", href: `${SITE}/en/careers` },
   { hreflang: "x-default", href: `${SITE}/careers` },
 ];
+
+/** /careers/<slug> in both languages: one indexable, prerendered page per named job (share image per job). */
+const JOB_PAGES = Object.fromEntries(JOB_SLUGS.flatMap((slug) => {
+  const [arT, arL, enT, enL] = JOB_HEADS[slug];
+  const ar = `${SITE}/careers/${slug}`, en = `${SITE}/en/careers/${slug}`;
+  const alternates = [{ hreflang: "ar-SA", href: ar }, { hreflang: "en", href: en }, { hreflang: "x-default", href: ar }];
+  return [
+    [`/careers/${slug}`, {
+      title: `وظيفة ${arT} (عن بُعد)`,
+      description: `${arL} عمل عن بُعد بالكامل، دوام كامل أو جزئي. التقديم حوالي 15 دقيقة.`,
+      ogTitle: `${arT} — أكاديمية طلاقة`,
+      ogImage: `${SITE}/og/careers/${slug}.png?v=1`,
+      ogImageAlt: `${arT} — وظيفة عن بُعد في أكاديمية طلاقة`,
+      alternates,
+    }],
+    [`/en/careers/${slug}`, {
+      lang: "en",
+      title: `${enT} (remote job)`,
+      description: `${enL} Fully remote, full-time or part-time. Fluent Arabic required.`,
+      ogTitle: `${enT} — Fluentia Academy`,
+      ogImage: `${SITE}/og/careers/${slug}-en.png?v=1`,
+      ogImageAlt: `${enT} — a remote job at Fluentia Academy`,
+      alternates,
+    }],
+  ];
+}));
 
 /**
  * Brand title suffix (Phase C, 2026-12-08). «طلاقة» is a common Arabic word («fluency»), so every
@@ -219,12 +246,12 @@ export const PAGE_SEO = {
   "/careers": {
     title: "وظائف أونلاين: انضم لفريق طلاقة",
     description:
-      "نبحث عن مستشاري قبول ومدرّبي لغة إنجليزية للعمل عن بُعد مع أكاديمية طلاقة. قدّم بياناتك وتحدّث مع مساعد التوظيف في دقائق.",
+      "وظائف عن بُعد في أكاديمية طلاقة: أدوار قيادية، ومستشارو قبول، ومدرّبو لغة إنجليزية. قدّم من الصفحة نفسها، مع مساعد توظيف.",
     ogTitle: "انضم لفريق طلاقة",
     // Hiring share card (scripts/og/careers-og.html → npm run og:careers).
     // Bump ?v= whenever the image changes — WhatsApp caches previews per URL.
-    ogImage: `${SITE}/og/careers.png?v=2`,
-    ogImageAlt: "انضم لفريق طلاقة — نبحث عن مستشار قبول ومدرّب لغة إنجليزية، عمل عن بُعد",
+    ogImage: `${SITE}/og/careers.png?v=3`,
+    ogImageAlt: "انضم لفريق طلاقة — أدوار قيادية ووظائف الفريق، عمل عن بُعد",
     alternates: CAREERS_ALTERNATES,
   },
 
@@ -234,13 +261,15 @@ export const PAGE_SEO = {
     lang: "en",
     title: "Remote jobs: join the Fluentia team",
     description:
-      "We're hiring English trainers and admissions advisors to work remotely with Fluentia Academy. Apply and chat with our hiring assistant in minutes.",
+      "Remote jobs at Fluentia Academy: leadership roles, admissions advisors and English trainers. Apply on the page with our hiring assistant.",
     ogTitle: "Join the Fluentia team",
     // scripts/og/careers-og-en.html → npm run og:careers:en. Bump ?v= when the image changes.
-    ogImage: `${SITE}/og/careers-en.png?v=2`,
-    ogImageAlt: "Join the Fluentia team — we're hiring English trainers and admissions advisors, fully remote",
+    ogImage: `${SITE}/og/careers-en.png?v=3`,
+    ogImageAlt: "Join the Fluentia team — leadership and team roles, fully remote",
     alternates: CAREERS_ALTERNATES,
   },
+
+  ...JOB_PAGES,
 
   // The 1:1 programmes (التدريب الفردي + المكثّف). Indexable, in the sitemap;
   // paid ads point here too.

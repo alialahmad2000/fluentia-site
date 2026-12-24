@@ -27,6 +27,10 @@ import PledgeCard from "./PledgeCard";
 import {
   GENERAL, GENERAL_EN, GEN_ERR_KEYS, GeneralFields, GeneralPanel, genState, genErrors, genPayload, genKeep,
 } from "./general";
+import JobView, { JobRows } from "./JobView";
+import { JOB_CONTENT } from "./jobsContent";
+import { JOB_SLUGS, jobPath } from "./jobSlugs";
+import { fetchJobs, countView } from "./jobStatus";
 // inner-light P9: on the light system (site header + footer, light tokens). Words, links, events, the bot, the
 // recording and every call are unchanged; the old LegalFooter's links are in the site footer.
 import { LightPage } from "../../inner-light";
@@ -74,8 +78,34 @@ const ROLES_EN = {
 const LangCtx = createContext("ar");
 const useEn = () => useContext(LangCtx) === "en";
 const rolesFor = (en) => (en ? ROLES_EN : ROLES);
-/** Any role id → its texts. «general» is not one of the job cards, so it lives outside ROLES. */
-const roleOf = (en, id) => (id === "general" ? (en ? GENERAL_EN : GENERAL) : rolesFor(en)[id] || null);
+/* A named leadership job is the role id «position:<slug>»: its own draft on this device, sent to the API as
+ * role «position» + job_slug. */
+const JOBS_CONSENT_VERSION = "careers-2026-12";
+const posId = (slug) => `position:${slug}`;
+const slugOf = (id) => (typeof id === "string" && id.startsWith("position:") && JOB_CONTENT[id.slice(9)] ? id.slice(9) : "");
+const LINK_REQUIRED = ["creator-teacher"];
+/** Same rule as the server: up to 3 http(s) links, spaces or commas between them, https added. null = not valid. */
+function parseLinks(raw) {
+  const parts = String(raw || "").split(/[\s,،]+/).filter(Boolean);
+  if (parts.length > 3) return null;
+  const out = [];
+  for (const x of parts) {
+    const u = /^https?:\/\//i.test(x) ? x : `https://${x}`;
+    try {
+      const h = new URL(u);
+      if (!h.hostname.includes(".") || h.username || h.password || /^[\d.]+$/.test(h.hostname) || u.length > 300) return null;
+      out.push(u);
+    } catch { return null; }
+  }
+  return out;
+}
+/** Any role id → its texts. «general» and the named jobs are not job cards, so they live outside ROLES. */
+const roleOf = (en, id) => {
+  if (id === "general") return en ? GENERAL_EN : GENERAL;
+  const slug = slugOf(id);
+  if (slug) { const title = JOB_CONTENT[slug][en ? "en" : "ar"].title; return { id, title, short: title, cvRequired: false }; }
+  return rolesFor(en)[id] || null;
+};
 const RIYADH_TZ = "Asia/Riyadh";
 /** The applicant's own time for a slot, only when their browser is not on Riyadh time. */
 function localTimeOf(iso) {
@@ -243,6 +273,11 @@ function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, previ
   const en = useEn();
   const r = roleOf(en, role);
   const isGen = role === "general";
+  const slug = slugOf(role);
+  const needLink = LINK_REQUIRED.includes(slug);
+  const consentVersion = slug ? JOBS_CONSENT_VERSION : CONSENT_VERSION;
+  const [links, setLinks] = useState(() => (saved?.links || []).join("\n"));
+  const [optin, setOptin] = useState(false); // never pre-ticked
   const [gen, setGen] = useState(() => genState(saved, pick?.field));
   // a field picked again on the card while the form is open
   useEffect(() => { if (pick?.field) { setGen((p) => ({ ...p, field: pick.field })); setErrs((p) => ({ ...p, field: "" })); } }, [pick]);
@@ -288,7 +323,8 @@ function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, previ
       onSubmit({
         basics: { name: f.name.trim() || "ضيف المعاينة", phone: toAscii(f.phone).trim() || "0500000000", city: f.city.trim() || "الرياض",
           country: f.country.trim() || "السعودية", nationality: f.nationality.trim() || "سعودي", gender: f.gender || "m", email: "" },
-        birth_date: dobOf(dob), consent: { accepted: true, version: CONSENT_VERSION }, file, hp: "", elapsed_ms: 60000, turnstile_token: null,
+        birth_date: dobOf(dob), consent: { accepted: true, version: consentVersion }, file, hp: "", elapsed_ms: 60000, turnstile_token: null,
+        ...(slug ? { position: { links: parseLinks(links) || [], jobs_optin: optin } } : {}),
         ...(isGen ? { general: genPayload({ ...gen, field: gen.field || "design", why: gen.why.trim() || (en ? "A preview answer about my work." : "إجابة للمعاينة عن شغلي."), other: gen.other.trim() || (en ? "Accounting" : "المحاسبة") }) } : {}),
       });
       return;
@@ -321,6 +357,9 @@ function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, previ
     if (r.cvRequired && !file) x.cv = g(gd, "ارفق/ي سيرتك الذاتية", "ارفق سيرتك الذاتية", "أرفقي سيرتك الذاتية");
     if (TURNSTILE_SITEKEY && !token) x.captcha = "أكّد أنك لست روبوت";
     }
+    const parsed = slug ? parseLinks(links) : [];
+    if (slug && parsed === null) x.links = en ? "Please check the link — up to 3 links, one per line" : "راجع الرابط — حتى 3 روابط، كل رابط في سطر";
+    else if (needLink && !parsed.length) x.links = en ? "Add a link to at least one video (even one you have not published)." : "أضف رابط مقطع واحد على الأقل (حتى لو ما نشرته).";
     setErrs(x);
     if (Object.keys(x).length) {
       requestAnimationFrame(() => document.querySelector(".cr-form [aria-invalid='true']")?.focus());
@@ -328,8 +367,9 @@ function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, previ
     }
     onSubmit({
       basics: { ...f, name: f.name.trim(), phone: toAscii(f.phone).trim(), city: f.city.trim(), country: f.country.trim(), nationality: f.nationality.trim(), email: f.email.trim() },
-      birth_date: dobOf(dob), consent: { accepted: true, version: CONSENT_VERSION },
+      birth_date: dobOf(dob), consent: { accepted: true, version: consentVersion },
       file, hp, elapsed_ms: Date.now() - shownAt.current, turnstile_token: TURNSTILE_SITEKEY ? token : null,
+      ...(slug ? { position: { links: parsed, jobs_optin: optin } } : {}),
       ...(isGen ? { general: genPayload(gen) } : {}),
     });
   };
@@ -352,6 +392,7 @@ function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, previ
       <input id="cr-cv" type="file" className="cr-file-hidden" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/*" onChange={pickFile}
         aria-invalid={errs.cv ? "true" : "false"} aria-describedby="cr-cv-h" />
       <p className="cr-hint" id="cr-cv-h">{file ? file.name : en ? "PDF, Word or an image, up to 10 MB." : "PDF أو Word أو صورة، حتى 10 ميجابايت."}</p>
+      {slug ? <p className="cr-hint">{en ? "A CV helps us understand your experience faster." : "السيرة تساعدنا نفهم خبرتك أسرع."}</p> : null}
       {fileErr || errs.cv ? <p className="cr-err" role="alert">{fileErr || errs.cv}</p> : null}
     </div>
   );
@@ -363,8 +404,15 @@ function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, previ
       <h2 id="cr-form-h">{isGen ? r.title : en ? `Apply: ${r.title}` : <>التقديم على وظيفة {r.title}</>}</h2>
       {en && r.note ? <p className="cr-role-note" role="note">{r.note}</p> : null}
       <div className="cr-plan" role="group" aria-labelledby="cr-plan-h">
-        <p className="cr-plan-h" id="cr-plan-h">{en ? <>Steps and time <span>about 10 minutes</span></> : <>الخطوات والوقت المتوقع <span>حوالي 10 دقائق</span></>}</p>
-        {en ? (
+        <p className="cr-plan-h" id="cr-plan-h">{en ? <>Steps and time <span>about {slug ? 15 : 10} minutes</span></> : <>الخطوات والوقت المتوقع <span>{slug ? "حوالي 15 دقيقة" : "حوالي 10 دقائق"}</span></>}</p>
+        {slug ? (
+        <ol>
+          <li><b>{en ? "Your details" : "بياناتك"}</b><span>{en ? "1 minute" : "دقيقة"}</span></li>
+          <li><b>{en ? "Written chat" : "محادثة كتابية"}</b><span>{en ? "8–10 minutes" : "8 إلى 10 دقائق"}</span></li>
+          <li><b>{en ? "Two voice recordings" : "تسجيلان صوتيان"}</b><span>{en ? "2 minutes" : "دقيقتان"}</span></li>
+          <li><b>{en ? "Last questions and the pledge" : "أسئلة أخيرة والتعهّد"}</b><span>{en ? "2 minutes" : "دقيقتان"}</span></li>
+        </ol>
+        ) : en ? (
         <ol>
           <li><b>Your details</b><span>1 minute</span></li>
           <li><b>Written chat</b><span>5–7 minutes</span></li>
@@ -435,6 +483,19 @@ function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, previ
 
       {isGen ? null : cvBlock}
 
+      {slug ? (
+        <div className="cr-field">
+          <label htmlFor="cr-links">{needLink ? (en ? "Video link (required)" : "رابط مقطع (مطلوب)") : en ? "Links (optional)" : "روابط (اختياري)"}</label>
+          <textarea id="cr-links" className="cr-links" dir="ltr" rows={2} value={links} inputMode="url" autoCapitalize="off" autoCorrect="off" spellCheck={false}
+            onChange={(e) => { setLinks(e.target.value); setErrs((p) => ({ ...p, links: "" })); }}
+            aria-invalid={errs.links ? "true" : "false"} aria-describedby={errs.links ? "cr-links-e" : "cr-links-h"} />
+          <p className="cr-hint" id="cr-links-h">{needLink
+            ? (en ? "At least one video, even one you have not published. Up to 3 links, one per line." : "مقطع واحد على الأقل، حتى لو ما نشرته. حتى 3 روابط، كل رابط في سطر.")
+            : (en ? "Work, a profile or anything that shows what you did. Up to 3 links, one per line." : "شغل لك أو ملف مهني أو أي شي يبيّن اللي سويته. حتى 3 روابط، كل رابط في سطر.")}</p>
+          {errs.links ? <p className="cr-err" id="cr-links-e" role="alert">{errs.links}</p> : null}
+        </div>
+      ) : null}
+
       {/* honeypot: real people never see or fill this */}
       <div className="cr-hp" aria-hidden="true">
         <label>الموقع<input tabIndex={-1} autoComplete="off" name="website" value={hp} onChange={(e) => setHp(e.target.value)} /></label>
@@ -458,6 +519,14 @@ function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, previ
         </label>
         {errs.consent ? <p className="cr-err" id="cr-consent-e" role="alert">{errs.consent}</p> : null}
       </div>
+      {slug ? (
+        <div className="cr-field">
+          <label className="cr-consent">
+            <input type="checkbox" checked={optin} onChange={(e) => setOptin(e.target.checked)} />
+            <span>{en ? "Send to me if you open other roles that suit me. (optional)" : "أرسلوا لي إذا فتحتوا وظائف ثانية تناسبني. (اختياري)"}</span>
+          </label>
+        </div>
+      ) : null}
 
       {preview ? null : <Turnstile onToken={setToken} resetKey={resetKey} />}
       {errs.captcha ? <p className="cr-err" role="alert">{errs.captcha}</p> : null}
@@ -970,8 +1039,12 @@ function ReceivedCard({ outcome, gender, onEmail }) {
 }
 
 /* ───────────────────────── Page ───────────────────────── */
-export default function CareersPage({ lang = "ar" }) {
+export default function CareersPage({ lang = "ar", job = "" }) {
   const en = lang === "en";
+  const jobSlug = job && JOB_CONTENT[job] ? job : "";
+  const basePath = jobSlug ? jobPath(jobSlug, en) : en ? "/en/careers" : "/careers";
+  const [jobs, setJobs] = useState(null); // live status from hr_jobs_public; null = not loaded or the call failed
+  const counted = useRef("");
   setApiLang(lang); // module-level, read by every call(): the edge answers this page's language
   const R = rolesFor(en);
   const [langQs, setLangQs] = useState(""); // query string carried by the language switch (src, i, role…)
@@ -1002,12 +1075,17 @@ export default function CareersPage({ lang = "ar" }) {
 
   useEffect(() => {
     setPreview(isPreview());
-    setSaved({ sales: loadSaved("sales"), trainer: loadSaved("trainer"), general: loadSaved("general") });
+    setSaved({ sales: loadSaved("sales"), trainer: loadSaved("trainer"), general: loadSaved("general"),
+      ...Object.fromEntries(JOB_SLUGS.map((sl) => [posId(sl), loadSaved(posId(sl))])) });
+    if (!isPreview()) {
+      fetchJobs().then(setJobs);
+      if (jobSlug && counted.current !== jobSlug) { counted.current = jobSlug; countView(jobSlug); }
+    }
     const params = new URLSearchParams(window.location.search);
     const rz = params.get("resume");
     if (rz && /^[0-9a-f-]{36}\.[0-9a-f]{20,}$/i.test(rz)) { params.delete("resume"); resumeLink(rz); }
     const want = params.get("role");
-    if (want && (ROLES[want] || want === "general")) choose(want);
+    if (!jobSlug && want && (ROLES[want] || want === "general")) choose(want);
     // the switch keeps every param (src, i, role, utm…); «lang» is the page's own choice, so it is not carried
     const carry = new URLSearchParams(params);
     carry.delete("lang");
@@ -1060,13 +1138,15 @@ export default function CareersPage({ lang = "ar" }) {
     return undefined;
   }, [showOutcome]);
 
-  const startFlow = useCallback(async ({ basics, birth_date, consent, file, hp, elapsed_ms, turnstile_token, general }) => {
+  const startFlow = useCallback(async ({ basics, birth_date, consent, file, hp, elapsed_ms, turnstile_token, general, position }) => {
     setBusy(true); setError(""); setFieldError(""); setNotice("");
     const prev = loadSaved(role);
     const att = (() => { try { return getAttribution(); } catch { return {}; } })();
     const qs = new URLSearchParams(window.location.search);
+    const slug = slugOf(role);
     const body = {
-      role, turnstile_token, hp, elapsed_ms, birth_date, consent,
+      role: slug ? "position" : role, turnstile_token, hp, elapsed_ms, birth_date, consent,
+      ...(slug ? { job_slug: slug, ...(position || {}) } : {}),
       basics: { name: basics.name, phone: basics.phone, city: basics.city, country: basics.country, nationality: basics.nationality, gender: basics.gender, email: basics.email },
       source: {
         utm_source: att.utm_source || qs.get("utm_source") || "", utm_medium: att.utm_medium || qs.get("utm_medium") || "",
@@ -1080,7 +1160,7 @@ export default function CareersPage({ lang = "ar" }) {
     try {
       const res = await call("start", body);
       const a = { id: res.application_id, token: res.token, role, basics };
-      const keep = { application_id: a.id, token: a.token, basics, birth_date, ...genKeep(general) };
+      const keep = { application_id: a.id, token: a.token, basics, birth_date, ...genKeep(general), ...(slug ? { links: position?.links || [] } : {}) };
       saveApp(role, keep);
       if (role === "general") setSaved((s) => ({ ...s, general: keep }));
       setApp(a);
@@ -1108,7 +1188,7 @@ export default function CareersPage({ lang = "ar" }) {
       } else if (x.code === "AUTH") { clearSaved(role); setError(en ? "Something went wrong while continuing. Please try again." : "حصل خلل بسيط في المتابعة. نرجو المحاولة مرة ثانية."); }
       else { setError(x.messageAr || (en ? "Something went wrong. Please try again." : "صار خلل. نرجو المحاولة مرة ثانية.")); if (x.code === "BAD_INPUT" && x.field) setFieldError(x.field); }
     } finally { setBusy(false); }
-  }, [role, enter, en]);
+  }, [role, enter, en, basePath]);
 
   const resume = useCallback(async (role) => {
     const s = saved[role];
@@ -1116,9 +1196,10 @@ export default function CareersPage({ lang = "ar" }) {
     if (TURNSTILE_SITEKEY || !s.basics) { setRole(role); requestAnimationFrame(() => formRef.current?.scrollIntoView({ behavior: "smooth" })); return; }
     setBusy(true); setError("");
     try {
-      const res = await call("start", { role, turnstile_token: null, hp: "", elapsed_ms: 60000, basics: s.basics, ...(s.birth_date ? { birth_date: s.birth_date } : s.birth_year ? { birth_year: s.birth_year } : {}), source: { landing: en ? "/en/careers" : "/careers" }, resume: { application_id: s.application_id, token: s.token } });
+      const slug = slugOf(role);
+      const res = await call("start", { role: slug ? "position" : role, ...(slug ? { job_slug: slug, links: s.links || [] } : {}), turnstile_token: null, hp: "", elapsed_ms: 60000, basics: s.basics, ...(s.birth_date ? { birth_date: s.birth_date } : s.birth_year ? { birth_year: s.birth_year } : {}), source: { landing: basePath }, resume: { application_id: s.application_id, token: s.token } });
       const a = { id: res.application_id, token: res.token, role, basics: s.basics };
-      saveApp(role, { application_id: a.id, token: a.token, basics: s.basics, birth_date: s.birth_date, birth_year: s.birth_year, ...genKeep(s) });
+      saveApp(role, { application_id: a.id, token: a.token, basics: s.basics, birth_date: s.birth_date, birth_year: s.birth_year, ...genKeep(s), ...(s.links ? { links: s.links } : {}) });
       setApp(a);
       await enter(res, a);
     } catch (x) {
@@ -1138,7 +1219,7 @@ export default function CareersPage({ lang = "ar" }) {
     setBusy(true); setError(""); setNotice("");
     try {
       const res = await call("resume", { application_id: id, resume_token: rt });
-      const r = res.role === "general" || ROLES[res.role] ? res.role : "sales";
+      const r = res.role === "position" && res.job_slug ? posId(res.job_slug) : res.role === "general" || ROLES[res.role] ? res.role : "sales";
       const a = { id: res.application_id, token: res.token, role: r, basics: res.basics };
       const keep = { application_id: a.id, token: a.token, basics: res.basics, ...(res.birth_date ? { birth_date: res.birth_date } : res.birth_year ? { birth_year: res.birth_year } : {}), ...(r === "general" ? genKeep(res) : {}) };
       saveApp(r, keep);
@@ -1159,13 +1240,13 @@ export default function CareersPage({ lang = "ar" }) {
   };
 
   const choose = (id) => {
-    if (id !== role) measure("careers_role_open", { role: id });
+    if (id !== role) measure("careers_role_open", { role: slugOf(id) || id });
     setRole(id); setError(""); setNotice("");
     requestAnimationFrame(() => formRef.current?.scrollIntoView({ behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
   };
 
   // every step reached: chat, voice, pay, pledge, finishing, outcome
-  useEffect(() => { if (stage !== "landing") measure("careers_step", { role: role || "general", step: stage }); }, [stage]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (stage !== "landing") measure("careers_step", { role: slugOf(role) || role || "general", step: stage }); }, [stage]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* chat */
   const send = useCallback(async (text, clear, choice, signals) => {
@@ -1210,7 +1291,7 @@ export default function CareersPage({ lang = "ar" }) {
     const from = stage;
     setError("");
     // sales: «إرسال الطلب» first opens the pay questions (fast); show the review spinner only if it takes a while
-    const slow = role === "sales" && from === "voice" ? setTimeout(() => setStage("finishing"), 1200) : null;
+    const slow = (role === "sales" || slugOf(role)) && from === "voice" ? setTimeout(() => setStage("finishing"), 1200) : null;
     if (!slow) setStage("finishing");
     else setTyping(true);
     try {
@@ -1270,16 +1351,16 @@ export default function CareersPage({ lang = "ar" }) {
 
   const inFlow = stage !== "landing";
   const r = roleOf(en, role);
-  const otherHref = `${en ? "/careers" : "/en/careers"}${langQs}`;
+  const otherHref = `${jobSlug ? jobPath(jobSlug, !en) : en ? "/careers" : "/en/careers"}${langQs}`;
   const pickLang = (l) => { try { window.localStorage.setItem("flu_careers_lang", l); } catch { /* private mode */ } };
   const tryTrainer = () => { reset(null); choose("trainer"); };
 
   return (
     <LangCtx.Provider value={en ? "en" : "ar"}>
-    <LightPage path={en ? "/en/careers" : "/careers"} lang={en ? "en" : "ar"} chunk="CareersPage">
+    <LightPage path={basePath} lang={en ? "en" : "ar"} chunk="CareersPage">
     <div className="cr-root" data-chat-hide={inFlow ? "" : undefined} dir={en ? "ltr" : "rtl"} lang={en ? "en" : "ar"} style={{ "--rise": RISE_OF[stage] ?? 0 }}>
       <style>{css}</style>
-      <Seo path={en ? "/en/careers" : "/careers"} />
+      <Seo path={basePath} />
       {en ? <Helmet htmlAttributes={{ lang: "en", dir: "ltr" }} /> : null}
 
       <header className={`cr-top${inFlow ? "" : " wide"}`}>
@@ -1304,23 +1385,32 @@ export default function CareersPage({ lang = "ar" }) {
           {inFlow ? <button type="button" className="cr-pv-btn" onClick={() => reset(null)}>من البداية</button> : null}
         </div>
       ) : null}
-      {inFlow ? <Steps stage={stage} keyVoice={role === "sales"} general={role === "general"} /> : null}
+      {inFlow ? <Steps stage={stage} keyVoice={role === "sales"} general={role === "general" || !!slugOf(role)} /> : null}
 
-      {!inFlow && en && (
+      {!inFlow && jobSlug ? (
+        <JobView slug={jobSlug} en={en} jobs={preview ? null : jobs} qs={langQs} busy={busy} notice={notice} error={error} formRef={formRef}
+          saved={saved[posId(jobSlug)]} applying={role === posId(jobSlug)} onApply={() => choose(posId(jobSlug))}
+          onResume={() => { setRole(posId(jobSlug)); resume(posId(jobSlug)); }}
+          form={role === posId(jobSlug) ? <ApplyForm key={role} role={role} saved={saved[role]} pick={null} onSubmit={startFlow} busy={busy} error={error} fieldError={fieldError} preview={preview} /> : null} />
+      ) : null}
+
+      {!inFlow && !jobSlug && en && (
         <div className="cr-land">
           <section className="cr-hero">
             <p className="cr-eyebrow">Careers at Fluentia Academy</p>
             <h1>Join the <span className="cr-grad">Fluentia</span> team</h1>
-            <p className="cr-lead">We're hiring English trainers and admissions advisors — fully remote.</p>
+            <p className="cr-lead">We're hiring for leadership roles, plus English trainers and admissions advisors — fully remote.</p>
             <ul className="cr-facts">
               <li>Fully remote</li>
               <li>Flexible hours</li>
-              <li>Apply in ~10 minutes</li>
+              <li>Apply in 10 to 15 minutes</li>
             </ul>
           </section>
           <div className="cr-horizon" aria-hidden="true"><DawnSun id="cr-sun" /></div>
 
-          <h2 className="cr-sec-h" id="cr-roles-h">Open roles</h2>
+          <JobRows en jobs={preview ? null : jobs} qs={langQs} headingId="cr-lead-h" heading="Leadership roles" />
+
+          <h2 className="cr-sec-h" id="cr-roles-h">Team roles</h2>
           <section className="cr-roles" aria-labelledby="cr-roles-h">
             {Object.values(R).map((x, i) => (
               <article key={x.id} className={`cr-role${role === x.id ? " on" : ""}`}>
@@ -1351,21 +1441,21 @@ export default function CareersPage({ lang = "ar" }) {
           <section className="cr-how" aria-labelledby="cr-how-h">
             <h2 className="cr-sec-h" id="cr-how-h">How it works</h2>
             <ol>
-              <li><b>Share your details</b><span>Your name, phone number and city — plus your CV for trainer roles.</span></li>
-              <li><b>Chat with our hiring assistant</b><span>A few written questions about your experience, then a short voice recording.{" "}A general application asks for two: an introduction and a short task from your field.</span></li>
+              <li><b>Share your details</b><span>Your name, phone number and city — plus your CV for trainer roles. For leadership roles a CV is optional.</span></li>
+              <li><b>Chat with our hiring assistant</b><span>Written questions about your experience, then short voice recordings. Leadership roles add a situation from the job, expectation questions and a trial pledge.</span></li>
               <li><b>We review every application</b><span>If you are shortlisted, you receive an email inviting you to a short interview.</span></li>
             </ol>
-            <p className="cr-how-total">It all takes about 10 minutes, and your details stay confidential.</p>
+            <p className="cr-how-total">About 15 minutes for leadership roles and 10 for the other roles. Your details stay confidential.</p>
           </section>
         </div>
       )}
 
-      {!inFlow && !en && (
+      {!inFlow && !jobSlug && !en && (
         <div className="cr-land">
           <section className="cr-hero">
             <p className="cr-eyebrow">وظائف في أكاديمية طلاقة</p>
             <h1>انضم لفريق <span className="cr-grad">طلاقة</span></h1>
-            <p className="cr-lead">أكاديمية طلاقة تعلّم البالغين في السعودية الإنجليزي أونلاين، على منصّتها الخاصة.</p>
+            <p className="cr-lead">أكاديمية طلاقة تعلّم البالغين في السعودية الإنجليزي أونلاين، على منصّتها الخاصة. نوظّف أدوارًا قيادية، ومستشاري قبول ومدرّبين.</p>
             <ul className="cr-facts">
               <li>عن بُعد بالكامل</li>
               <li>فريق صغير وقريب</li>
@@ -1374,7 +1464,9 @@ export default function CareersPage({ lang = "ar" }) {
           </section>
           <div className="cr-horizon" aria-hidden="true"><DawnSun id="cr-sun" /></div>
 
-          <h2 className="cr-sec-h" id="cr-roles-h">الوظائف المتاحة</h2>
+          <JobRows en={false} jobs={preview ? null : jobs} qs={langQs} headingId="cr-lead-h" heading="وظائف قيادية" />
+
+          <h2 className="cr-sec-h" id="cr-roles-h">وظائف الفريق</h2>
           <section className="cr-roles" aria-labelledby="cr-roles-h">
             {Object.values(ROLES).map((x, i) => (
               <article key={x.id} className={`cr-role${role === x.id ? " on" : ""}`}>
@@ -1404,12 +1496,12 @@ export default function CareersPage({ lang = "ar" }) {
           <section className="cr-how" aria-labelledby="cr-how-h">
             <h2 className="cr-sec-h" id="cr-how-h">كيف يتم التقديم</h2>
             <ol>
-              <li><b>اختيار الوظيفة والبيانات</b><span>الاسم ورقم الجوال والمدينة، والسيرة الذاتية للمدرّبين.</span></li>
-              <li><b>محادثة قصيرة</b><span>أسئلة عن خبرتك مع مساعد التوظيف، بالكتابة.</span></li>
+              <li><b>اختيار الوظيفة والبيانات</b><span>الاسم ورقم الجوال والمدينة. السيرة الذاتية مطلوبة للمدرّبين، واختيارية للوظائف القيادية.</span></li>
+              <li><b>محادثة كتابية</b><span>أسئلة عن خبرتك مع مساعد التوظيف. وفي الوظائف القيادية: موقف من الشغل، وأسئلة عن توقعاتك، وتعهّد بالتجربة.</span></li>
               <li><b>تسجيل صوتي</b><span>تسجيلات قصيرة بصوتك، نسمع فيها طريقة كلامك. لمستشاري القبول: تعريف بنفسك ومكالمتين تمثيليتين قصيرتين.{" "}وفي التقديم العام: تعريف بنفسك ومهمة قصيرة من مجالك.</span></li>
               <li><b>المراجعة</b><span>الفريق يراجع كل طلب بعناية، واللي يترشّح للمقابلة يوصله إيميل فيه الدعوة.</span></li>
             </ol>
-            <p className="cr-how-total">كل الخطوات تاخذ حوالي 10 دقائق، وبياناتك تبقى سرّية.</p>
+            <p className="cr-how-total">التقديم حوالي 15 دقيقة للوظائف القيادية، و10 دقائق لوظائف الفريق. وبياناتك تبقى سرّية.</p>
           </section>
         </div>
       )}

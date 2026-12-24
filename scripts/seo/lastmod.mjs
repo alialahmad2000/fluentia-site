@@ -9,6 +9,7 @@
  *
  * Paths listed here are the SOURCE files per URL; a URL with no entry keeps its sitemap lastmod.
  */
+import { JOB_SLUGS } from "../../src/pages/careers/jobSlugs.js";
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -38,6 +39,7 @@ const map = {
   "/about": ["src/pages/AboutPage.jsx"],
   "/careers": ["src/pages/careers"],
   "/en/careers": ["src/pages/careers"],
+  ...Object.fromEntries(JOB_SLUGS.flatMap((s) => [[`/careers/${s}`, ["src/pages/careers"]], [`/en/careers/${s}`, ["src/pages/careers"]]])),
   "/privacy": ["src/pages/PrivacyPolicy.jsx", "src/content/legal.js"],
   "/terms": ["src/pages/TermsOfService.jsx", "src/content/legal.js"],
   "/subscription-policy": ["src/pages/SubscriptionPolicy.jsx", "src/content/legal.js"],

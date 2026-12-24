@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Source of public/og/careers/<slug>[-en].png (npm run og:careers:jobs). {{…}} are filled by render-careers-og.mjs.
+     Flat colours only. No pay or numbers about money. Bump ?v= in src/content/seo.js after a change. -->
+<html lang="{{LANG}}" dir="{{DIR}}">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Kufam"; font-weight: 800; src: url("../../public/fonts/kufam-800-arabic.woff2") format("woff2"); }
+  @font-face { font-family: "Kufam"; font-weight: 800; src: url("../../public/fonts/kufam-800-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2010-2027; }
+  @font-face { font-family: "Alexandria"; font-weight: 100 900; src: url("../../public/fonts/alexandria-var-arabic.woff2") format("woff2"); }
+  @font-face { font-family: "Alexandria"; font-weight: 100 900; src: url("../../public/fonts/alexandria-var-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2010-2027; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #0F1B2D; }
+  body { font-family: "Alexandria", system-ui, sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  .card { width: 1200px; height: 630px; padding: 70px 84px; display: flex; flex-direction: column; }
+  .brand { font-family: "Kufam"; font-weight: 800; font-size: 30px; color: #F2B544; }
+  .main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 30px; }
+  h1 { font-family: "Kufam"; font-weight: 800; font-size: {{SIZE}}px; line-height: 1.3; }
+  p { font-size: 34px; line-height: 1.6; color: #DCE3EF; max-width: 940px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; border-top: 1px solid #2A3A55; padding-top: 28px; font-size: 23px; color: #DCE3EF; }
+  .url { direction: ltr; color: #F2B544; font-weight: 600; font-size: 21px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand">{{BRAND}}</div>
+  <div class="main"><h1>{{TITLE}}</h1><p>{{LINE}}</p></div>
+  <div class="foot"><span>{{FACTS}}</span><span class="url">{{URL}}</span></div>
+</div>
+</body>
+</html>

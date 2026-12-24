@@ -16,6 +16,7 @@
     "sync:rewrites": "node scripts/sync-vercel-rewrites.mjs",
     "og:careers": "node scripts/og/render-careers-og.mjs",
     "og:careers:en": "node scripts/og/render-careers-og.mjs en",
+    "og:careers:jobs": "node scripts/og/render-careers-og.mjs jobs",
     "og:level-test": "node scripts/og/render-careers-og.mjs level-test",
     "og:home": "node scripts/og/render-careers-og.mjs home",
     "og:home:v3": "node scripts/og/render-careers-og.mjs home-v3",

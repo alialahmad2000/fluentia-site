@@ -163,8 +163,8 @@ export function GeneralPanel({ en, on, picked, saved, busy, onApply, onResume, a
           {en ? <><span>Don't see your role?</span> <span>Send a general application</span></> : <><span>ما لقيت وظيفتك؟</span> <span>قدّم تقديم عام</span></>}
         </h2>
         <p>{en
-          ? "If you're exceptional at something these two jobs don't cover, this is the place, and we'd like to meet your work. It isn't a specific vacancy: we keep your application on file and come back to it when we need someone in your field."
-          : "إذا عندك شي تتميّز فيه وما تغطيه الوظيفتين، هذا مكانه، ونحب نتعرّف على شغلك. مو وظيفة محددة: نحتفظ بطلبك ونرجع له لما نحتاج أحد في مجالك."}</p>
+          ? "If you're exceptional at something the listed roles don't cover, this is the place, and we'd like to meet your work. It isn't a specific vacancy: we keep your application on file and come back to it when we need someone in your field."
+          : "إذا عندك شي تتميّز فيه وما تغطيه الوظائف المعلنة، هذا مكانه، ونحب نتعرّف على شغلك. مو وظيفة محددة: نحتفظ بطلبك ونرجع له لما نحتاج أحد في مجالك."}</p>
         <ul className="cr-open-meta">
           {(en
             ? ["A short chat with questions on your field", "Two voice notes, one of them a task from your field", "Links to your work and a CV are optional"]

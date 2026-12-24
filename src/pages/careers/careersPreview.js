@@ -9,6 +9,8 @@
  */
 
 import { GEN_FIELDS } from "./general";
+// the job wording is ~80 KB and only the preview needs it, so it loads on demand
+let PREVIEW_JOBS = {}, PREVIEW_SHARED = {}, KSA_ONLY = [];
 
 const G = (g, m, f) => (g === "f" ? f : m);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -331,6 +333,66 @@ function genStep(s, choice, text) {
 }
 const GEN_NAMES = Object.fromEntries(GEN_FIELDS.map(([id, ar, en]) => [id, [ar, en]]));
 
+/* ── named leadership job (role «position»): the order and wording of hiring-interview; the case and the job task
+ * are assessment items, so they are placeholders here. ── */
+const posKey = (s) => (s.lang === "en" ? "en" : s.g === "f" ? "f" : "m");
+const posT = (s) => PREVIEW_JOBS[s.slug][posKey(s)];
+const posS = (s) => PREVIEW_SHARED[posKey(s)];
+const posNote = (s, ar, en) => (s.lang === "en" ? en : ar);
+function posTasks(s) {
+  const t = posT(s);
+  return [
+    { ...t.intro, done: !!s.done[t.intro.kind] },
+    { kind: "voice_task", title_ar: t.taskTitle, min_s: 30, max_s: 60, done: !!s.done.voice_task,
+      prompt_ar: posNote(s, "(معاينة) هنا تظهر مهمة قصيرة من الوظيفة نفسها، وتجاوبها بصوتك.", "(Preview) A short task from the job itself appears here, and you answer it by voice.") },
+  ];
+}
+const posJpOpts = (s) => (s.lang === "en"
+  ? [{ id: "yes", label: "I understand, and I'm serious about continuing" }, { id: "no", label: "No, it's not for me" }]
+  : [{ id: "yes", label: G(s.g, "فاهم طبيعة الوظيفة وجاد إني أكمل", "فاهمة طبيعة الوظيفة وجادة إني أكمل") }, { id: "no", label: "لا، مو مناسبة لي" }]);
+const posPayOpts = (s) => posS(s).pay[s.pending]?.opts || null;
+function posStep(s, choice, text) {
+  const t = posT(s);
+  const say = (reply, extra) => ({ reply, step: "chat", options: null, multi: false, ...extra });
+  if (s.pending === "jp_ok") {
+    if (choice === "no" || /^(لا|no\b)/i.test(String(text || "").trim())) {
+      s.step = "done"; s.pending = null;
+      const body = posS(s).jpClose;
+      return { reply: body, step: "done", options: null, outcome: { kind: "withdrew", title_ar: posNote(s, "شكرًا على صراحتك", "Thank you for being honest"), body_ar: body } };
+    }
+    s.pending = "btn"; s.turn = 0;
+    return say(t.buttons[0].q, { options: t.buttons[0].opts, multi: t.buttons[0].multi });
+  }
+  if (s.pending === "btn") {
+    s.turn += 1;
+    const b = t.buttons[s.turn];
+    if (b) return say(b.q, { options: b.opts, multi: b.multi });
+    s.pending = "jp_str";
+    return say(t.strQ);
+  }
+  if (s.pending === "jp_str") { s.pending = "first"; return say(t.firstQ); }
+  if (s.pending === "first") {
+    s.pending = "case";
+    return say(posNote(s, "(معاينة) هنا يجيك موقف حقيقي من الشغل، وتكتب كيف تتصرف.", "(Preview) A real situation from the job appears here, and you write how you would handle it."));
+  }
+  s.pending = null; s.step = "voice";
+  return { reply: posS(s).handoff, step: "voice", voice_tasks: posTasks(s), options: null };
+}
+function posPayStep(s) {
+  const order = ["pj_1", "pj_2", "pj_3", ...(KSA_ONLY.includes(s.slug) ? ["pj_4"] : []), "pj_5"];
+  const next = order[order.indexOf(s.pending) + 1];
+  if (!next) { s.pending = null; s.pulse.done = true; return { reply: posS(s).payDone, step: "finish", options: null }; }
+  s.pending = next;
+  return { reply: posS(s).pay[next].q, step: "pay", options: posPayOpts(s), multi: false };
+}
+function posPledgeView(s) {
+  const en = s.lang === "en";
+  const signed = s.pledge === "signed";
+  return { ref: "FL-P-0000", status: s.pledge || "pending", title: en ? "Trial-period commitment pledge" : "تعهّد الالتزام بالفترة التجريبية", text: posT(s).pledge.replace("{name}", s.name),
+    name: s.name, applicant_code: "A-0000", date: en ? new Date().toISOString().slice(0, 10) : todayAr(), version: "v1", lang: s.lang, role: "position", gender: s.g,
+    signed_name: signed ? s.signedName : null, signed_at: signed ? new Date().toISOString() : null, signed, declined: s.pledge === "declined" };
+}
+
 /* ── the session (memory only; a reload starts over) ── */
 let S = null;
 const ageOf = (iso) => {
@@ -414,6 +476,14 @@ export function previewTag() {
 /** A believable answer for «تخطي هذا السؤال». */
 export function previewSample() {
   if (!S) return { text: "تمام" };
+  if (S.role === "position") {
+    const opts = S.pending === "jp_ok" ? posJpOpts(S) : S.pending === "btn" ? posT(S).buttons[S.turn]?.opts : S.step === "pay" && S.pending !== "pj_5" ? posPayOpts(S) : null;
+    if (opts) return { text: opts[0].label, choice: opts[0].id };
+    if (S.pending === "pj_5") return { text: posPayOpts(S)[0].label, choice: "skip" };
+    if (S.pending === "pj_1") return { text: "8000" };
+    if (S.pending === "pj_2") return { text: "6000" };
+    return { text: posNote(S, "قدت مشروع صغير من الفكرة إلى التسليم والتزمت بالموعد.", "I led a small project from the first idea to delivery and kept to the deadline.") };
+  }
   if (S.role === "general") {
     const t = genText(S);
     if (S.pending === "jp_ok") return { text: t.opts[0].label, choice: t.opts[0].id };
@@ -428,7 +498,17 @@ export function previewSample() {
 }
 
 export async function mockCall(action, p = {}) {
-  await wait(action === "finish" ? (S?.role === "sales" && !S.pulse?.done ? 400 : 2500) : action === "message" ? 700 : 350);
+  await wait(action === "finish" ? ((S?.role === "sales" || S?.role === "position") && !S.pulse?.done ? 400 : 2500) : action === "message" ? 700 : 350);
+  if (action === "start" && p.role === "position") ({ PREVIEW_JOBS, PREVIEW_SHARED, KSA_ONLY } = await import("./careersPreviewJobs"));
+  if (action === "start" && p.role === "position" && PREVIEW_JOBS[p.job_slug]) {
+    const g = p.basics?.gender === "f" ? "f" : "m";
+    S = { role: "position", slug: p.job_slug, g, lang: p.lang === "en" ? "en" : "ar", name: p.basics?.name || "", step: "chat", pending: "jp_ok", turn: 0, done: {}, attempts: {}, pulse: {}, pledge: null };
+    const base = { application_id: "preview", token: "preview", resumed: false, needs_cv: false, has_cv: false, job_slug: S.slug };
+    const age = ageOf(p.birth_date);
+    if (age !== null && age < 18) { S.step = "done"; return { ...base, step: "done", messages: [], voice_tasks: [], outcome: previewOutcome("under18", g) }; }
+    const q = S.lang === "en" ? "Would you like to go ahead?" : "وش قرارك؟";
+    return { ...base, step: "chat", messages: [{ role: "bot", content: `${posT(S).preview}\n\n${q}` }], options: posJpOpts(S), multi: false, voice_tasks: posTasks(S) };
+  }
   if (action === "start") {
     const role = p.role === "trainer" ? "trainer" : p.role === "general" ? "general" : "sales";
     const g = p.basics?.gender === "f" ? "f" : "m";
@@ -447,6 +527,29 @@ export async function mockCall(action, p = {}) {
     return { ...base, step: "chat", messages: [{ role: "bot", content: open }], options: optionsFor(S), multi: multiFor(S), voice_tasks: voiceTasks(S) };
   }
   if (!S) throw Object.assign(new Error("preview"), { code: "AUTH", messageAr: "ابدأ المعاينة من جديد." });
+  if (S.role === "position") {
+    switch (action) {
+      case "message": return S.step === "pay" ? posPayStep(S) : posStep(S, p.choice, p.text);
+      case "preview_skip_chat": S.pending = null; S.step = "voice"; return { reply: posS(S).handoff, step: "voice", voice_tasks: posTasks(S), options: null };
+      case "preview_skip_voice": S.done[p.kind] = true; return { voice_tasks: posTasks(S) };
+      case "finish":
+        if (!S.pulse.done) {
+          if (S.step !== "pay") { S.step = "pay"; S.pending = "pj_1"; }
+          return { step: "pay", reply: posS(S).pay[S.pending].q, options: posPayOpts(S), multi: false };
+        }
+        if (S.pledge !== "signed") return { step: "pledge", pledge: posPledgeView(S) };
+        S.step = "done";
+        return { outcome: { ...(S.lang === "en" ? genReceived(S) : previewOutcome("received", S.g, S.name)), pledge: { ref: "FL-P-0000", copy_url: null } } };
+      case "pledge_get": return { pledge: posPledgeView(S), copy_url: null };
+      case "pledge_sign": {
+        if (normName(p.name) !== normName(S.name)) throw Object.assign(new Error("name"), { code: "NAME_MISMATCH", messageAr: "الاسم ما يطابق الاسم المكتوب في طلبك. نرجو كتابته مرة ثانية بنفس الشكل." });
+        S.pledge = "signed"; S.signedName = p.name; return { pledge: posPledgeView(S), copy_url: null };
+      }
+      case "pledge_decline": S.pledge = "declined"; return { message: "نقدّر صراحتك، الالتزام بالتجربة شرط أساسي للتقديم عندنا.", pledge: posPledgeView(S) };
+      case "set_email": return { ok: true, email_hint: "pr•••••@example.com" };
+      default: return {};
+    }
+  }
   switch (action) {
     case "message": {
       if (S.role === "general") return genStep(S, p.choice, p.text);
@@ -489,7 +592,8 @@ export async function mockCall(action, p = {}) {
 /** upload_url → attach, without uploading. */
 export async function mockAttach({ kind }) {
   await wait(600);
-  if (kind === "cv") return { kind, has_cv: true, voice_tasks: S ? voiceTasks(S) : [] };
+  const tasks = () => (!S ? [] : S.role === "position" ? posTasks(S) : voiceTasks(S));
+  if (kind === "cv") return { kind, has_cv: true, voice_tasks: tasks() };
   if (S) S.done[kind] = true;
-  return { kind, voice_tasks: S ? voiceTasks(S) : [] };
+  return { kind, voice_tasks: tasks() };
 }

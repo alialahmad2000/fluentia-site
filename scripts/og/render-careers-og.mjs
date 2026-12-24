@@ -10,10 +10,11 @@
  * WhatsApp caches previews per image URL.
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import { deflateSync, inflateSync, crc32 } from "node:zlib";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { JOB_SLUGS, JOB_HEADS } from "../../src/pages/careers/jobSlugs.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 // target → [source html in scripts/og/, output png in public/og/]. No argument = careers.
@@ -29,11 +30,7 @@ const TARGETS = {
   "home-en": ["home-en-og.html", "home-en-v1.png"],
 };
 const target = process.argv[2] || "careers";
-if (!TARGETS[target]) throw new Error(`unknown target "${target}" — one of: ${Object.keys(TARGETS).join(", ")}`);
-const [SRC_FILE, OUT_FILE] = TARGETS[target];
-const NAME = OUT_FILE.replace(/\.png$/, "");
-const SRC = join(ROOT, "scripts", "og", SRC_FILE);
-const OUT = join(ROOT, "public", "og", OUT_FILE);
+if (target !== "jobs" && !TARGETS[target]) throw new Error(`unknown target "${target}" — one of: ${Object.keys(TARGETS).join(", ")}`);
 const MAX_BYTES = 300 * 1024;
 
 const CANDIDATES = [
@@ -46,7 +43,10 @@ const CANDIDATES = [
 const chrome = CANDIDATES.find((p) => existsSync(p));
 if (!chrome) throw new Error("No Chrome found — set CHROME=/path/to/chrome");
 
-execFileSync(chrome, [
+function shoot(SRC, OUT) {
+// on a loaded machine Chrome can write the PNG and then exit badly or hang: a freshly written file is the proof
+rmSync(OUT, { force: true });
+try { execFileSync(chrome, [
   "--headless=new",
   "--disable-gpu",
   "--hide-scrollbars",
@@ -56,7 +56,8 @@ execFileSync(chrome, [
   "--allow-file-access-from-files",
   `--screenshot=${OUT}`,
   pathToFileURL(SRC).href,
-], { stdio: ["ignore", "ignore", "pipe"] });
+], { stdio: "ignore", timeout: 120000, killSignal: "SIGKILL" }); }
+catch (e) { if (!existsSync(OUT)) throw e; }
 
 /** Chrome writes PNGs with fast zlib settings. Re-deflate the image data at
  *  level 9 — lossless, same pixels, typically 10–25% smaller. */
@@ -89,10 +90,37 @@ function recompress(buf) {
 writeFileSync(OUT, recompress(readFileSync(OUT)));
 
 // PNG IHDR: width/height are big-endian u32 at bytes 16 and 20.
+const NAME = OUT.slice(join(ROOT, "public", "og").length + 1);
 const png = readFileSync(OUT);
 const w = png.readUInt32BE(16);
 const h = png.readUInt32BE(20);
 const bytes = statSync(OUT).size;
-if (w !== 1200 || h !== 630) throw new Error(`${NAME}.png is ${w}×${h}, expected 1200×630`);
-if (bytes > MAX_BYTES) throw new Error(`${NAME}.png is ${Math.round(bytes / 1024)} KB — over 300 KB; simplify gradients or quantize`);
-console.log(`og:${NAME} → public/og/${NAME}.png  ${w}×${h}  ${Math.round(bytes / 1024)} KB`);
+if (w !== 1200 || h !== 630) throw new Error(`${NAME} is ${w}×${h}, expected 1200×630`);
+if (bytes > MAX_BYTES) throw new Error(`${NAME} is ${Math.round(bytes / 1024)} KB — over 300 KB; simplify gradients or quantize`);
+console.log(`og:${NAME} → ${w}×${h}  ${Math.round(bytes / 1024)} KB`);
+}
+
+if (target !== "jobs") {
+  shoot(join(ROOT, "scripts", "og", TARGETS[target][0]), join(ROOT, "public", "og", TARGETS[target][1]));
+} else {
+  // one card per named job and language, from the shared template careers-job-og.html
+  const tpl = readFileSync(join(ROOT, "scripts", "og", "careers-job-og.html"), "utf8");
+  const tmp = join(ROOT, "scripts", "og", ".job-og.tmp.html");
+  mkdirSync(join(ROOT, "public", "og", "careers"), { recursive: true });
+  for (const slug of JOB_SLUGS) {
+    const [arT, arL, enT, enL] = JOB_HEADS[slug];
+    for (const en of [false, true]) {
+      const v = {
+        LANG: en ? "en" : "ar", DIR: en ? "ltr" : "rtl",
+        BRAND: en ? "Fluentia Academy" : "أكاديمية طلاقة",
+        TITLE: en ? enT : arT, LINE: en ? enL : arL,
+        FACTS: en ? "Fully remote · Full-time or part-time · Fluent Arabic required" : "عن بُعد بالكامل · دوام كامل أو جزئي",
+        URL: `fluentia.academy${en ? "/en" : ""}/careers/${slug}`,
+        SIZE: (en ? enT : arT).length > 26 ? "62" : "76",
+      };
+      writeFileSync(tmp, tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => v[k]));
+      shoot(tmp, join(ROOT, "public", "og", "careers", `${slug}${en ? "-en" : ""}.png`));
+    }
+  }
+  unlinkSync(tmp);
+}

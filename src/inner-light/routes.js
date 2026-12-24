@@ -15,7 +15,7 @@ export const LIGHT_ROUTES = [
 ];
 
 /** Whole families (every dynamic slug under the prefix): /articles/<slug>, /journal/<slug>, /work-english/<slug>, /stories/<slug>. */
-export const LIGHT_PREFIXES = ["/articles/", "/journal/", "/work-english/", "/stories/"];
+export const LIGHT_PREFIXES = ["/articles/", "/journal/", "/work-english/", "/stories/", "/careers/", "/en/careers/"];
 
 export const LIGHT_THEME_COLOR = "#FAF8F4";
 /** Browser-chrome colour of the pages that carry the navy site header (it meets the status bar). The page stays cream. */
