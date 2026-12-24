@@ -316,3 +316,41 @@ People who refuse can't be counted, so visitor numbers are **always lower than r
 - **Real visit numbers** and arrival in GA4, TikTok and PostHog: not verified.
 - **Tokens already sent to Google** (A1) stay in GA4's records. Deleting them, or expiring old links, is Ali's decision.
 - **Legal wording:** this follows the spec's reading of PDPL. It is not legal advice.
+
+---
+
+## 8. P3 coverage on fluentia.academy (2026-12-24, production)
+
+Run: `node tools/site-events/matrix.mjs --part=a|b|c --engine=chromium|webkit` (run a, b, c together; 1.5 to 3 min each; `--local-fl`, `--base`, `--only`, `QA_DEBUG=1`). Chromium 1440 and WebKit 390, 84 checks each, all passed. Each action is done with consent (one event per destination) and after a refusal (nothing). Analytics hosts are blocked and Supabase and Moyasar are answered locally, so this shows what the page **tried** to send, not what arrived.
+
+| Event | Page tested | Tested |
+|---|---|---|
+| `page_view` (load, route change, back, forward) | every page below, 404 | yes |
+| `time_on_page` | `/`, 404 route change | yes |
+| `scroll_depth` | `/` | yes |
+| `cta_click` | `/`, `/executive`, `/partners`, `/business` | yes |
+| `outbound_click`, `file_download` (generic link) | `/` | yes |
+| `view_packages`, `package_view`, `package_cta_click` | `/`, `/prices` | yes |
+| `seat_counter_view` | `/checkout/asas` | yes (home, prices, elite: no) |
+| `faq_open` | `/private`, `/prices` | yes |
+| `begin_checkout`, `checkout_submit`, `checkout_fail` | `/checkout/asas` (bank refusal, refused start, `?failed=1`) | yes |
+| `purchase` | `/checkout/welcome` | no |
+| `level_test_view`, `level_test_start`, `level_test_question` | `/level-test` | yes |
+| `level_test_stage_complete`, contact, result, share | `/level-test` | no (unchanged code) |
+| `form_start` | executive, partners, register, meeting, careers | yes (join, waves, private: no) |
+| `form_submit` | executive, partners, meeting | yes (register, careers, join: no) |
+| `form_error`, `generate_lead` | forms | no |
+| `executive_toggle` | `/executive` | yes |
+| `careers_role_open` | `/careers` | yes |
+| `careers_step`, general application submit | `/careers` | no |
+| `search_use`, `filter_use` | `/verbs`, `/work-english/nursing`, `/emails` | yes (stories has no chips with today's data) |
+| `email_template_open`, `email_fill_start`, `email_fields_complete`, copy | `/emails/leave-request` | yes |
+| CV `file_download` (`cv.pdf`), `cv_pdf_download` | `/tools/cv` | yes |
+| `work_pdf_download` | `/work-english/nursing` | yes |
+| `video_play`, `video_complete` | `/stories` (media events dispatched by the script) | yes (home: no) |
+| `not_found` | 404 | yes |
+| `whatsapp_click` | none: the number is null | no |
+| `chat_*`, `story_open`, `story_cta_click`, `trial_band_*`, other kept names | unchanged by P3 | no |
+| `trial_*` on `/try` | app | P5 |
+| `quote_print`, `package_compare` | **dropped**: no quote print button and no compare table or toggle exists | n/a |
+

@@ -3,7 +3,7 @@
  * call to supabase / Moyasar is answered here. No real form, payment or message.
  *
  *   node tools/site-events/matrix.mjs --part=a|b|c [--base=https://fluentia.academy] [--local-fl] [--only=name] [--engine=webkit]
- * Run the three parts at the same time (one browser each). --local-fl serves the working copy of public/t/fl-track.js.
+ * Run the three parts at the same time (one browser each; 1.5 to 3 minutes each). --local-fl serves the working copy of public/t/fl-track.js.
  * Playwright is resolved at run time (tools/inner-light/lib.mjs).
  */
 import { readFileSync } from "node:fs";
@@ -49,7 +49,7 @@ async function router(route, opts) {
       if (body.action === "start") return route.fulfill(json(opts.startFails ? { ok: false, error: "too_many" } : { ok: true, checkout_id: "qa", amount_halalas: 50000, publishable_key: "pk_test_" + "a".repeat(40), save_card: true }));
       return route.fulfill(json({ ok: false, error: "network" }));
     }
-    return route.fulfill(json({ ok: true, success: true, data: {}, ref_code: "QA", application_id: "qa", token: "qa", step: "chat", messages: [] }));
+    return route.fulfill(json({ ok: true, success: true, data: { id: "qa", token: "qa" }, ref_code: "QA", id: "qa", application_id: "qa", token: "qa", step: "chat", messages: [] }));
   }
   if (method !== "GET" && method !== "HEAD") return route.fulfill(json({ ok: true, success: true }));
   return route.continue();
@@ -153,7 +153,7 @@ const B = [
     ["load", async () => {}, { page_view: 1 }],
     ["search", async (p) => { await fill(p, "#we-q", "pain"); await wait(p, 1500); }, { search_use: 1, work_term_search: 1 }],
     ["filter", (p) => click(p, 'a[data-filter][data-value="g-0"]'), { filter_use: 1, work_term_filter: 1 }],
-    ["pdf", (p) => click(p, "a[download]"), { file_download: 1, work_pdf_download: 1 }],
+    ["pdf", async (p) => { await click(p, "a[download]"); await wait(p, 4000); /* counted once the file is confirmed */ }, { file_download: 1, work_pdf_download: 1 }],
   ] },
   { name: "stories", path: "/stories", steps: [
     ["load", async () => {}, { page_view: 1 }],
@@ -166,8 +166,14 @@ const B = [
   ] },
   { name: "level test", path: "/level-test", steps: [
     ["load", async () => {}, { page_view: 1, level_test_view: 1 }],
+    ["start", async (p) => { await click(p, "button.lt2-cta"); await wait(p, 1500); }, { level_test_start: 1 }],
+    ["one answer", async (p) => { await click(p, "button.lt2-opt"); await click(p, "button.lt2-cta"); await wait(p, 500); }, { level_test_question: 1 }],
   ] },
-  { name: "careers", path: "/careers", steps: [["load", async () => {}, { page_view: 1 }]] },
+  { name: "careers", path: "/careers", steps: [
+    ["load", async () => {}, { page_view: 1 }],
+    ["role", async (p) => { await click(p, "button.cr-role-go"); await wait(p, 800); }, { careers_role_open: 1 }],
+    ["type", (p) => fill(p, "form[data-form=careers] input[autocomplete=name], form[data-form=careers] input[type=text]", "اختبار احذف"), { form_start: 1 }],
+  ] },
 ];
 const C = [
   { name: "prices", path: "/prices", steps: [
@@ -195,8 +201,10 @@ const C = [
     ["download", async (p) => {
       await click(p, "[data-cv-sample], .cv-sample, button:has-text('مثال')");
       await wait(p, 800);
-      await p.locator("button:has-text('PDF')").filter({ visible: true }).first().click();
-      await wait(p, 6000);
+      if (!(await p.locator("button.cv-get").isVisible())) await click(p, ".cv-switch-btn:has-text('المعاينة')"); // on a phone the PDF button is in the preview tab
+      await click(p, "button.cv-get");
+      await click(p, "button:has-text('نزّل على أي حال')"); // the sample asks first
+      await wait(p, 7000);
     }, { file_download: 1, cv_pdf_download: 1 }],
   ] },
   { name: "business", path: "/business", steps: [
@@ -250,7 +258,8 @@ async function run(engine, sc, consent) {
       first = false;
       try {
         await act(page);
-        await page.evaluate(() => window.dispatchEvent(new Event("pointerdown"))); // the "first touch" that lets the tools load
+        await page.waitForLoadState("load").catch(() => {}); // a success that goes to another page
+        await page.evaluate(() => window.dispatchEvent(new Event("pointerdown"))).catch(() => {}); // the "first touch" that lets the tools load
         await wait(page, 500);
         if (consent && !records.slice(from).some((r) => r[0] === "ph")) await wait(page, 2200); // PostHog arrives 2 s after the touch
         if (consent) {

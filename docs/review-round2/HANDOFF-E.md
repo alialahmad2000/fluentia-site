@@ -47,7 +47,7 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 |---|---|---|
 | P1 | **N11 audit + design**: every tracker and event really firing per page type, broken / duplicated / missing; the event contract; identity, attribution and admin data design → `E-TRACKING.md`. No product code | DONE |
 | P2 | **N11 site core**: one `track()` layer (GA4 + TikTok + PostHog), identity + UTM carry, consent banner, masked replay, `/privacy` | DONE |
-| P3 | **N11 site events**: every event in the contract on every page, incl. what A to D built | TODO |
+| P3 | **N11 site events**: every event in the contract on every page, incl. what A to D built | DONE |
 | P4 | **N11 data**: attribution columns on leads and students, first-touch / last-touch through every intake, data source for the admin page | TODO |
 | P5 | **N11 app public pages** (`/try`, `/enroll`, `/join`, join portal, `/partners`…) on the same layer and identity; WhatsApp one-value; `/join` load error after a deploy | TODO |
 | P6 | **N11 admin «تحليلات الموقع»**, old + new admin | TODO |
@@ -142,3 +142,19 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 - **PostHog replay is switched off in the project settings** (the live project config says so). The site is ready; turn on "Record user sessions" there and recordings start. Heatmaps are turned on from our code and send now.
 - **Cloudflare Web Analytics** still loads before consent on all pages: a switch in the Cloudflare dashboard.
 - GA4 visitor numbers drop from today: only people who accept are counted.
+
+### P3 · N11 site events · DONE (2026-12-24, Riyadh)
+**Done:** the contract's events on fluentia.academy, mostly from one delegated block (section 9 of `public/t/fl-track.js`): time on page, scroll, CTA and package clicks, package and seat views, outbound, downloads, FAQ, form start, search (never the words), filters, story video. Per-page: form submit / error, `/executive` toggle, checkout submit / fail, level test question, 404, email template open and all-fields, CV download (fixed name `cv.pdf`), careers role / step.
+**Commits:** `bfaf0dc` (events + matrix), then the matrix fixes and these notes. Live: `fl-track.js` checked for the new names, then the full matrix on production.
+**Files:** `public/t/fl-track.js`, `src/lib/track.js`, `src/pages/**` (checkout, careers, executive, meeting, partners, join, level test, verbs, work, stories, elite, NotFound, v1), `src/{register,cv,inner-light,score-tools,components}`, `scripts/guide/{email-hub,email-page,emails,track-inline}.mjs`, `tools/site-events/matrix.mjs`.
+**Tests:** coverage table in `E-TRACKING.md` §8 (with what was **not** tested). No real form, payment or message. No visual change, so no screenshots.
+**Decisions:**
+- One sender of `cta_click` / `package_cta_click` (the layer); the old page listeners were removed.
+- `faq_open` no longer sends TikTok ClickButton: 21 ad groups and 19 Smart+ ad groups were read, none optimises for it.
+- A choice in a form (the `/executive` radio) counts as `form_start`.
+- Bank transfer receipt upload is not counted as `checkout_submit`. Moyasar config and flow untouched (submit is watched from outside).
+- `quote_print` and `package_compare` dropped: nothing on the site to fire them.
+
+**«تنتظر علي»:** GA4 Enhanced measurement is on and sends its own copy of some events (measured on production with collect requests answered locally: `file_download`, `form_start`, and `page_view` on a route change each went twice). In GA4 → Admin → Data streams → the web stream → Enhanced measurement, turn off **File downloads**, **Form interactions**, and under Page views **"Page changes based on browser history events"**. PostHog and TikTok are not affected.
+**For later phases:** `tools/site-events/matrix.mjs` is ready for P9. On the phone CV page the PDF button is in the preview tab, and a sample CV asks before downloading.
+
