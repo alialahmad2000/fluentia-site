@@ -238,6 +238,9 @@
 @media (max-width: 640px), (max-height: 1000px) { .lt2-teaser-card .lt2-bars, .lt2-teaser-card .lt2-muted > :first-child { display: none; } .lt2-teaser-card .lt2-level { margin-top: 0; } } /* no bars and no empty chart: the phone field shows above the fixed button without scrolling */
 .lt2-teaser-veil { order: -1; display: flex; justify-content: center; text-align: center; padding: 0 0 18px; margin-bottom: 18px; border-bottom: 1px solid var(--il-line); }
 .lt2-teaser-veil b { font-family: var(--il-display); font-weight: var(--il-display-w); font-size: 22px; color: var(--il-ink); background: var(--il-surface); border: 1px solid var(--il-line-2); border-radius: var(--il-pill); padding: 8px 22px; }
+/* The cookie notice was never answered: it takes 152px above the test, so the card keeps only its words and the phone field stays clear of the fixed button. */
+@media (max-width: 640px), (max-height: 1000px) { html[style*="--flu-room"] .lt2-teaser-card { padding-block: 0; border: 0; background: none; } html[style*="--flu-room"] .lt2-teaser-card .lt2-muted { display: none; } html[style*="--flu-room"] .lt2-teaser-veil { padding: 0; margin: 0; border: 0; } }
+@media (max-height: 600px) { html[style*="--flu-room"] .lt2-teaser-card { display: none; } } /* very short screens (Instagram on a small phone): the field first */
 
 /* ── Result ──────────────────────────────────────────────────────────────── */
 .lt2-result { padding-block: 20px 56px; display: grid; gap: 24px; align-content: start; }
