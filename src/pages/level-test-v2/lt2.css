@@ -294,6 +294,18 @@
 .lt2-nx .lt2-cta { margin-top: 18px; }
 .lt2-nx .lt2-nx-alt { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 2px; text-align: center; font-size: 15px; color: var(--il-ink-2); }
 .lt2-nx-alt .lt2-link { display: inline-flex; align-items: center; color: var(--il-ink); }
+/* The result by email: quiet, after a line, so the one gold button above stays the main step. */
+.lt2-mail { display: grid; gap: 8px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--il-line); text-align: start; }
+.lt2-mail > label:first-child { font-weight: 700; font-size: 16px; line-height: 1.6; color: var(--il-ink); }
+.lt2-mail-note { font-size: 15px; line-height: 1.7; color: var(--il-ink-2); }
+.lt2-mail .lt2-input { width: 100%; min-width: 0; }
+.lt2-check { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding-block: 9px; font-size: 15px; line-height: 1.7; color: var(--il-ink-2); cursor: pointer; }
+.lt2-check input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--il-ink); }
+.lt2-result .lt2-nx .lt2-mail .lt2-ghost { margin: 2px 0 0; }
+.lt2-mail [role="status"]:empty { display: none; }
+.lt2-mail .lt2-err, .lt2-mail-ok { font-size: 15px; line-height: 1.7; }
+.lt2-mail-ok { color: var(--il-ink); overflow-wrap: anywhere; }
+.lt2-mail-ok bdi { display: inline-block; max-width: 100%; } /* an address breaks only when it is wider than the line */
 
 .lt2-toast { position: fixed; inset-inline: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 20; margin-inline: auto; max-width: 520px; padding: 12px 16px; border-radius: var(--lt-r-s); background: var(--il-navy); color: var(--il-cream); font-size: 15px; }
 

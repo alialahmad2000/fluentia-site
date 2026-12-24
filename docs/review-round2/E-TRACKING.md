@@ -141,6 +141,8 @@ No event is renamed. Four mappings change:
 3. `faq_open` no longer sends TikTok `ClickButton`. Reason: it teaches TikTok that reading an answer is a buying click. **Before shipping, P3 checks that no live ad group optimises for ClickButton.** If one does, leave it.
 4. `ViewContent` and PageView go out once per page, not twice. TikTok's `ViewContent` count will drop on `/` and `/start`; that is the correction, not a loss.
 
+Ids added later to `cta_click` (no new event name): `level_test_email`, the button that sends the level-test result by email (`/level-test`, funnel C4). The address is never in the event.
+
 ### 2.3 What may be sent
 - **Allowed keys:** the common ones, the properties in 2.1, and `event_id`. Anything else is dropped, with a console warning in dev only. Text values are cut at 80 characters; values that look like an email, a phone number, a UUID or a token of 20+ characters are dropped.
 - **Never:** name, phone, email, employer, message, typed search text, answers, file names chosen by visitors, link tokens, payment references, chat text. A SHA-256 hash of the phone goes to TikTok only, with marketing consent only, as advanced matching (already the case in the browser).

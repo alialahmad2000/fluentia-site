@@ -70,6 +70,8 @@ export const saveProgress = (att, step, patch = {}, opts) => call('v2_progress',
 export const submitContact = (att, payload) => call('v2_contact', { id: att.id, token: att.token, touch: touchPayload(), ...payload });
 // 2026-11-25 (Ali): no slots, no booking. v2_request hands the attempt to «طلبات بانتظار قرارك».
 export const requestReview = (att) => call('v2_request', { id: att.id, token: att.token });
+// C4: the result by email. The server writes it; errors: invalid_email · limit · stopped · anything else = not sent.
+export const sendResultEmail = (att, { email, news, consent }) => call('v2_email', { id: att.id, token: att.token, email, news, consent });
 
 /** Optional voice note: signed upload URL → PUT the blob → confirm. */
 export async function uploadVoice(att, blob, seconds) {

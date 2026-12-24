@@ -12,6 +12,7 @@ import { CEFR_NOTE, levelCanDo } from '../../lib/levels.js';
 import { requestReview, resultFields, submitContact } from './api';
 import { ltEvent, trackBookClick, trackContact } from './events';
 import { PROGRAM_PAGES, pickMistakes, programOffer, recommend } from './recommend';
+import ResultEmail from './ResultEmail';
 import { SaveFailed } from '../../lib/leads/LevelTestSaveNotice';
 import { sendLevelTestFallback } from '../../lib/leads/levelTestFallback';
 import { drawShareCard } from './shareCard';
@@ -48,10 +49,10 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake, reopened 
   const saved = !!(run.contacted || run.fallbackSent);
   const [saving, setSaving] = useState(!saved);
   const [again, setAgain] = useState(false); // the visitor asked for another try: the button stays where it was pressed
-  const busy = useRef(false);
-  const save = async () => {
-    if (busy.current) return;
-    busy.current = true;
+  const busy = useRef(null); // the save on its way: a second caller waits for the same one
+  const save = () => { busy.current ??= saveOnce().finally(() => { busy.current = null; }); return busy.current; };
+  /** Tells whether the attempt itself was saved (the fallback only passes the phone number on). */
+  const saveOnce = async () => {
     setSaving(true);
     const s = cur.current;
     const att = await ensureAtt();
@@ -65,8 +66,10 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake, reopened 
     }
     if (att && (ok || !reopened)) requestReview(att); // idempotent: one open request per lead
     setSaving(false);
-    busy.current = false;
+    return ok;
   };
+  /** The email is written from the saved attempt, so the attempt comes first. */
+  const readyToMail = async () => (cur.current.contacted || await save() ? ensureAtt() : null);
 
   const opened = useRef(false);
   useEffect(() => {
@@ -178,7 +181,7 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake, reopened 
         </section>
       )}
 
-      {/* The next step. The email box of C4 goes at the end of this card, never for someone who paid (rec.main is null). */}
+      {/* The next step. The email box ends this card, never for someone who paid (rec.main is null). */}
       <section className="lt2-card lt2-nx" aria-labelledby="lt2-next" data-testid="lt2-rec" data-rule={rec.rule} aria-busy={offer === undefined}>
         <div className="lt2-save" role="status">
           {saving && !saved ? <p>نحفظ نتيجتك…</p>
@@ -196,6 +199,7 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake, reopened 
             {rec.main && !mainSent && link(rec.main, 'lt2-cta is-block', rec.main.button)}
             {altSent ? <p className="lt2-nx-alt" role="status">وصلنا طلبك. بنتواصل معك على جوالك.</p>
               : rec.alternative && <p className="lt2-nx-alt"><span>{rec.alternative.lead}</span> {link(rec.alternative, 'lt2-link', rec.alternative.link)}</p>}
+            {rec.main && <ResultEmail gender={run.gender} age={run.age} ready={readyToMail} />}
           </>
         )}
       </section>
