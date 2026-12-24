@@ -7,7 +7,7 @@
     "/llms.txt",
     "/api/register-fallback",
     "/api/chat-fallback",
-    "/api/fallback-queue"
+    "/api/fallback-queue", "/api/hiring-stt"
   ],
   "exclude": [
     "/tour/*.mp3",
