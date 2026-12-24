@@ -51,7 +51,7 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 | P4 | **N11 data**: attribution columns on leads and students, first-touch / last-touch through every intake, data source for the admin page | DONE |
 | P5 | **N11 app public pages** (`/try`, `/enroll`, `/join`, join portal, `/partners`…) on the same layer and identity; WhatsApp one-value; `/join` load error after a deploy | DONE |
 | P6 | **N11 admin «تحليلات الموقع»**, old + new admin | DONE |
-| P7 | **Site carry-over UI**: «راسلنا» position (1), careers print (2), mobile menu (7), «سجّل اهتمامك» sheet (8) | TODO |
+| P7 | **Site carry-over UI**: «راسلنا» position (1), careers print (2), mobile menu (7), «سجّل اهتمامك» sheet (8) | DONE |
 | P8 | **Services**: N5 email, careers Turnstile (3), voice transcription (4), seats end to end (5) | TODO |
 | P9 | **Final QA on production**, whole round, fix what fails (independent of P1 to P8) | TODO |
 | P10 | **`FINAL-REPORT.md`**: every ID of the round re-verified live | TODO |
@@ -263,3 +263,18 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 **For P9:** open both pages again after real traffic: funnel steps above 0 and percentages (from 20 visitors) have only been seen with made-up rows.
 **Seen, not from this phase:** both admins showed the red banner «الأوتوبايلوت متوقف» for hours (Mac load average 200 to 900).
 
+### P7 · Site carry-over UI (items 1, 2, 7, 8) · DONE (2026-12-24, Riyadh)
+**Done**
+- **1 «راسلنا»:** never rests on text now; round icon on phones when space is tight, hides while scrolling, re-checks after fade/slide-ins. Production, WebKit 390x664 / 375x667 / 390x844, four scroll stops on 13 pages (business, prices, private, executive, about, adults, stories, careers, meeting, work-english, emails, tools/cv, elite): the only overlap was /elite (text sliding in after placement), fixed in `e25c68f` and re-run clean on /elite, /private, /business. It steps aside (hidden) where no free spot exists. Not every public page was scanned.
+- **2 careers print:** no code change. WebKit, signed pledge (mocked) 390 + 1440: the tap calls `window.print()` with the page fully loaded and starts no request; print view hides chrome, no overflow. A real Safari print dialog cannot be tested headless.
+- **7 menu:** 129 AR pages carry the identical shared menu, 11 EN pages the English one (static scan); /elite had none and now has the shared header. «دخول الطلاب» now closes the menu. Open / same items / X, Esc, back / scroll lock / not covered: WebKit iPhone 13 (before `c3c060e`) and Chromium Pixel 7 (after) on the templates. Every item tapped on /, /prices, /private (WebKit) and /prices (Chromium); homepage «اشترك الحين» lands on #fx-pricing in both. Full-screen sheet, so "tap outside" does not apply.
+- **8 sheet:** «الآيلتس» package chip gone (old `pkg=ielts` links map to private + goal ielts), الفردي المكثّف first under its full name (one line at 390), pre-selection, inline Arabic errors, short/wrong phones refused, +966 accepted, double tap sends once. iPhone SE 375x667: «أرسل طلبي» reachable at every scroll in the sheet.
+- **Events:** `generate_lead`, /register success, `form_error` (429 and both endpoints down) now in `matrix.mjs` (`--only=register`, "register rate", "register down"): 14/14 on WebKit.
+
+**The one real test lead** (2026-12-24 19:28 Riyadh, menu on /prices, `?utm_source=qa_p7`): `leads` `e3493c35-8de3-43c1-849e-4239e6599f96` with pkg intensive, goal work, evening, call, from=menu (in `form_extra`; `source` is `register`), first_touch + last_touch. Attached to `crm_leads` `c18ec987-1f47-4a61-95a8-a68ebea436fc` (old CRM-11 test row, soft-deleted since 2026-10-12) with first/last touch. Staff notification and email: `register_alerts` 14, both sent. Nothing is sent to the lead. "Soft delete": `leads` has no `deleted_at`, so `is_test` false → true on leads, crm_leads and alert 14; the CRM row was already deleted.
+
+**Commits (site main):** `f1a07cc`, `c3c060e`, `e25c68f`. No LMS, DB schema or edge change. `fl-track.js` unchanged.
+
+**Open (needs a decision, not changed)**
+- A person whose CRM lead was soft-deleted and who registers again is attached to the deleted row: staff get the alert, but the lead stays hidden in the CRM. Fix would be in the LMS (`register-interest` / lead merge).
+- **Not tested:** a real iPhone or Android; the on-screen keyboard over the focused field; Playwright WebKit opens no tab from «دخول الطلاب» even with page JavaScript off (Chromium does), so check that one tap on a real iPhone.
