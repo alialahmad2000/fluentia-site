@@ -84,7 +84,7 @@ export const emailPageCss = `<style>
 .il-prose .ew-f .ew-hint{margin-top:4px;font-size:13px;line-height:1.6;color:var(--il-ink-2)}
 .il-prose .ew-panel .ew-ctx{margin-top:6px;font-size:13.5px;line-height:1.7;color:var(--il-ink-2);text-align:left;overflow-wrap:anywhere}
 .ew-ctx .ew-ph{padding:0 3px}
-.ew-ctx .ew-ph.is-empty{white-space:nowrap}
+.ew-ctx .ew-ph.is-empty{-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .ew-panel-end{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .ew-mini{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 18px;border:1px solid var(--il-line-2);border-radius:var(--il-pill);background:var(--il-surface);color:var(--il-ink);font:inherit;font-size:14.5px;font-weight:600;text-decoration:none;cursor:pointer}
 .il-prose .ew-panel .ew-said{flex-basis:100%;font-size:13.5px;line-height:1.6;color:var(--il-ink-2);min-height:1.6em}
