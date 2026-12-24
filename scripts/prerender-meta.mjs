@@ -347,7 +347,9 @@ function chunkHead(html, path) {
  *  back by ~0.7 s. The loader below runs the same module graph on `load` (or on the first touch /
  *  key / scroll, or after 8 s at the latest). Until it has run, a tap on a CTA link is held,
  *  the entry is loaded at once, and the tap is replayed (once a placeholder href="#" has been filled in by hydration, waiting up to 10 s) so the registration opener and the click tracking
- *  (src/lib/track.js) still see it and no conversion event is lost. */
+ *  (src/lib/track.js) still see it and no conversion event is lost.
+ *  The measurement layer (public/t/fl-track.js) starts here too, for the same reason: from the head it was fetched before the CSS
+ *  and cost the home page ~0.2 s of first paint. `async = false` on both keeps the order: fl-track first, then main. */
 // `/` plus the inner pages converted to the light system (src/inner-light/routes.js, docs/inner-light/COMPONENTS.md).
 const LIGHT_THEME_ROUTES = { has: (p) => p === "/" || isLightRoute(p) || isLightThemeOnly(p) };
 const LIGHT_INNER_ROUTES = { has: (p) => isLightRoute(p) };
@@ -358,14 +360,18 @@ function deferMain(html, path) {
   const mainRe = /<script type="module" crossorigin src="(\/assets\/main-[^"]+\.js)"><\/script>/;
   const main = html.match(mainRe);
   if (!main) throw new Error(`deferMain: no entry <script type="module"> in the page for ${path}`);
+  const trackRe = /\s*<script defer src="(\/t\/fl-track\.js\?v=[^"]+)" data-oa="([^"]*)"><\/script>/;
+  const track = html.match(trackRe);
+  if (!track) throw new Error(`deferMain: no fl-track <script> in the page for ${path}`);
   const pre = [...html.matchAll(/<link rel="modulepreload" crossorigin href="([^"]+)">/g)].map((m) => m[1]);
   const loader =
-    `(function(){var M=${JSON.stringify(main[1])},P=${JSON.stringify(pre)},d=document,st=0,held=null,` +
+    `(function(){var M=${JSON.stringify(main[1])},P=${JSON.stringify(pre)},F=${JSON.stringify([track[1], track[2]])},d=document,st=0,held=null,` +
     `T=/^\\/(level-test|meeting|checkout|private)(\\/|\\?|$)/;` +
     `function replay(a){var n=0;(function rep(){if(a.getAttribute("href")==="#"&&n++<200)return setTimeout(rep,50);a.__fxr=1;a.click()})()}` +
     `function done(){window.__fxMain=1;if(held){var a=held;held=null;replay(a)}}` +
     `function go(){if(st)return;st=1;for(var i=0;i<P.length;i++){var l=d.createElement("link");l.rel="modulepreload";l.crossOrigin="";l.href=P[i];d.head.appendChild(l)}` +
-    `var s=d.createElement("script");s.type="module";s.crossOrigin="";s.src=M;s.onload=s.onerror=done;d.head.appendChild(s)}` +
+    `var k=d.createElement("script");k.async=false;k.src=F[0];k.setAttribute("data-oa",F[1]);d.head.appendChild(k);` +
+    `var s=d.createElement("script");s.type="module";s.async=false;s.crossOrigin="";s.src=M;s.onload=s.onerror=done;d.head.appendChild(s)}` +
     `function early(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a||a.__fxr)return;var h=a.getAttribute("href")||"";if(window.__fxMain&&h!=="#")return;if(!(T.test(h)||a.closest("[data-cta]")))return;` +
     `e.preventDefault();e.stopImmediatePropagation();if(window.__fxMain)replay(a);else{held=a;go()}}` +
     `d.addEventListener("click",early,true);` +
@@ -373,6 +379,7 @@ function deferMain(html, path) {
     `setTimeout(go,8000);` +
     `if(d.readyState==="complete")setTimeout(go,0);else addEventListener("load",function(){setTimeout(go,0)})})();`;
   return html
+    .replace(trackRe, "")
     .replace(mainRe, `<script data-defer-main>${loader}</script>`)
     .replace(/<link rel="modulepreload" crossorigin href="[^"]+">\s*/g, "");
 }
