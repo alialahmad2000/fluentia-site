@@ -14,7 +14,7 @@ const SHARE_URL = 'https://fluentia.academy/level-test?utm_source=share&utm_medi
  *  want to broadcast, and a share nobody sends converts no one. */
 function shareText(report) {
   const lvl = report.lvlIndex >= 2 ? ` وطلع مستواي ${report.level.cefr}` : '';
-  return `اختبرت مستواي في الإنجليزي مع أكاديمية طلاقة (اختبار تكيّفي مجاني، 10 دقائق)${lvl}.`;
+  return `اختبرت مستواي في الإنجليزي مع أكاديمية طلاقة (اختبار تكيّفي مجاني، قرابة 15 دقيقة)${lvl}.`;
 }
 
 

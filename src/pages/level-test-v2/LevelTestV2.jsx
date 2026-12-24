@@ -34,7 +34,7 @@ const appLd = {
   applicationCategory: 'EducationalApplication',
   operatingSystem: 'Any',
   isAccessibleForFree: true,
-  description: 'اختبار تكيّفي من 26 سؤالاً ونحو 10 دقائق، ونتيجته على مقياس CEFR من ما قبل A1 إلى C1.',
+  description: 'اختبار تكيّفي من 26 سؤالاً وقرابة 15 دقيقة، ونتيجته على مقياس CEFR من ما قبل A1 إلى C1.',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'SAR' },
   provider: { '@id': `${LT_SITE}/#organization` },
 };

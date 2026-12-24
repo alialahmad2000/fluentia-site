@@ -114,7 +114,7 @@ A Saudi online English academy for adults, founded in 2021, with live Google Mee
 Live-class packages run from SAR {{price:asas}} to SAR {{price:fardi_intensive}} a month: Asas SAR {{price:asas}}, Tamayuz SAR {{price:tamayuz}}, One-to-one SAR {{price:fardi}} and Intensive one-to-one SAR {{price:fardi_intensive}}.
 
 ### Is there a free trial class?
-There is no free trial class: the subscription is monthly, so the first month is the real trial. What is free is the level test (26 questions, about 10 minutes).
+There is no free trial class: the subscription is monthly, so the first month is the real trial. What is free is the level test (26 questions, about 15 minutes).
 
 ### Can I use the logo and screenshots in an article or comparison?
 Yes. The information and images on this page are available to writers covering English learning in Saudi Arabia. To get in touch: hi@fluentia.academy.
