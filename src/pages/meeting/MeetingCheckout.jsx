@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { registerAttrObj } from '../../register/attrs';
 import { track } from '../../lib/track';
-import { telHref } from '../../lib/contact';
+import { telHref, CONTACT } from '../../lib/contact';
 import { guestCall, loadMoyasar } from '../../lib/guestCheckout';
 import { checkoutTouch } from '../../lib/siteCheckout';
 import { MEETING_FEE_SAR } from '../../content/paidMeeting';
@@ -14,6 +14,8 @@ import PayTerms from '../../components/PayTerms';
  * Flat: light-system il-* classes only (no gradients, glows or shadows).
  * Backend down (2026-12-17): `meeting_start` failing (network / no answer in 15 s) keeps everything typed and adds a primary
  * «سجّل اهتمامك» button that carries it. A verify that cannot reach the server says «ما قدرنا نتأكد», never «ما تمت» or «وصلتنا».
+ * «ما انسحب منك أي مبلغ» only when the payment company says `failed`. Any other unpaid status, or no answer: a box that checks again
+ * and asks for no second payment (the form is not shown under it).
  */
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i;
 const toWestern = (s) => String(s || '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x0660)).replace(/[۰-۹]/g, (c) => String(c.charCodeAt(0) - 0x06f0));
@@ -27,6 +29,8 @@ const ERR = {
   network: 'الاتصال انقطع. تأكد من النت وجرّب مرة ثانية.',
 };
 
+const RECHECK_MS = [4000, 8000, 15000]; // quiet checks after a payment that is not confirmed yet
+
 export default function MeetingCheckout() {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -37,25 +41,31 @@ export default function MeetingCheckout() {
   const [err, setErr] = useState('');
   const [bad, setBad] = useState({});
   const [co, setCo] = useState(null);
-  const [result, setResult] = useState(null); // null | 'checking' | { paid, unknown?, message }
+  const [result, setResult] = useState(null); // null | 'checking' | { paid } | { wait: 'pending' | 'unknown' } | { failed, message }
   const [down, setDown] = useState(false); // meeting_start could not reach the server → register button
   const holder = useRef(null);
 
   // Back from Moyasar: verify on the server (never trust the URL).
-  useEffect(() => {
+  const run = useRef(0); // only the newest check may answer
+  const check = useCallback(async (quiet) => {
     const q = new URLSearchParams(window.location.search);
     const cid = q.get('cid'); const id = q.get('id');
-    if (!cid || !id) return undefined;
-    let off = false;
-    setResult('checking');
-    guestCall({ action: 'verify', checkout_id: cid, id }).then((r) => {
-      if (off) return;
-      // no answer from the server ≠ not paid: say we could not check, never claim either way
-      if (!r || !r.ok) { setResult({ paid: false, unknown: true, message: '' }); return; }
-      setResult({ paid: !!r.paid, message: r.message || q.get('message') || '' });
-    });
-    return () => { off = true; };
+    if (!cid || !id) return;
+    const mine = ++run.current;
+    if (quiet !== true) setResult('checking');
+    const r = await guestCall({ action: 'verify', checkout_id: cid, id });
+    if (mine !== run.current) return;
+    if (r && r.ok && r.paid) setResult({ paid: true });
+    else if (r && r.ok && r.status === 'failed') setResult({ failed: true, message: r.message || q.get('message') || '' });
+    // not an answer yet, or no answer from the server: never claim either way
+    else setResult((was) => ({ wait: r && r.ok ? 'pending' : 'unknown', n: ((was && was.n) || 0) + 1 }));
   }, []);
+  useEffect(() => { check(); return () => { run.current += 1; }; }, [check]);
+  useEffect(() => {
+    if (!result || !result.wait || !RECHECK_MS[result.n - 1]) return undefined;
+    const t = setTimeout(() => check(true), RECHECK_MS[result.n - 1]);
+    return () => clearTimeout(t);
+  }, [result, check]);
 
   useEffect(() => {
     if (!co || !holder.current) return undefined;
@@ -127,14 +137,22 @@ export default function MeetingCheckout() {
       </section>
     );
   }
+  if (result && result.wait) {
+    return (
+      <section className="sx-box sx-box--white" id="pay" data-testid="meeting-wait" aria-live="polite">
+        <h2 className="sx-h2">نتأكد من عملية الدفع</h2>
+        <p>{result.wait === 'pending' ? 'ما وصلنا تأكيد البنك إلى الآن.' : 'ما قدرنا نتأكد من دفعتك الحين.'} لا داعي للدفع مرة ثانية: إذا انسحب المبلغ، ما راح يضيع.</p>
+        <p>إذا ما وصل التأكيد، اتصل بنا أو راسلنا على {CONTACT.email} ونتأكد لك.</p>
+        <button type="button" className="il-btn il-btn--primary" onClick={check}>إعادة التأكد</button>
+        <a className="il-btn il-btn--secondary" {...telProps}>اتصال: <bdi dir="ltr">{CONTACT.phoneDisplay}</bdi></a>
+      </section>
+    );
+  }
   return (
     <section className="sx-box sx-box--white" id="pay" aria-labelledby="jx-pay-h">
       <h2 className="sx-h2" id="jx-pay-h">اطلب لقاءك المبدئي</h2>
-      {result && result.unknown && (
-        <p className="sx-warn" role="alert">ما قدرنا نتأكد من دفعتك الحين. <a {...telProps}>اتصل بنا أو راسلنا على البريد</a> ونتأكد لك منها.</p>
-      )}
-      {result && !result.paid && !result.unknown && (
-        <p className="sx-warn" role="alert">{result.message ? `ما تمت عملية الدفع: ${result.message}` : 'ما تمت عملية الدفع، وما انسحب منك أي مبلغ.'} <a {...telProps}>اتصل بنا أو راسلنا على البريد</a> إذا تحتاج مساعدة.</p>
+      {result && result.failed && (
+        <p className="sx-warn" role="alert">ما تمت عملية الدفع، وما انسحب منك أي مبلغ. <a {...telProps}>اتصل بنا أو راسلنا على البريد</a> إذا تحتاج مساعدة.</p>
       )}
       {!co ? (
         <form data-form="meeting" className="sx-form" onSubmit={submit} noValidate style={{ width: '100%' }}>

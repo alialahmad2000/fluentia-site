@@ -17,6 +17,8 @@ import './co.css';
  *   ?ref=<opaque token>                                       (after verification, and the link the buyer can come back to).
  * Paid → «تم الدفع»: name, email, age (+ guardian under 12), goal (optional) → success screen.
  * A self-study program (kind 'program') has its own steps after paying: ../programs/AfterPay.jsx.
+ * «ما انسحب منك أي مبلغ» is said only when the payment company itself says `failed`. Any other unpaid status (`initiated`, `authorized` …)
+ * is not an answer yet: 'pending' says so, checks again by itself a few times, and asks for no second payment.
  * CompletePayment fires here only, once per payment (localStorage guard), only for a server-verified paid checkout.
  */
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i;
@@ -38,6 +40,8 @@ const ERR = {
   network: 'الاتصال انقطع. تأكد من النت وجرّب مرة ثانية.',
 };
 
+const RECHECK_MS = [4000, 8000, 15000]; // a payment not confirmed yet: quiet checks after it, then only on the button
+
 const stripDigits = (s) => toWestern(s).replace(/[^\d]/g, '');
 
 /** Level-test prefill: same-origin localStorage, never in the URL. TestApp's freshRun() reads it (3 days). */
@@ -49,14 +53,17 @@ function writeLevelTestPrefill({ name, phone, age, goal }) {
 }
 
 export default function WelcomePage() {
-  const [state, setState] = useState({ phase: 'checking' }); // checking | retry | bad | unpaid | form | done | program
+  const [state, setState] = useState({ phase: 'checking' }); // checking | pending | retry | bad | unpaid | form | done | program
   const [info, setInfo] = useState(null);
   const refRef = useRef('');
   const heading = useRef(null);
   const offerRef = useRef(null);
+  const run = useRef(0); // only the newest check may answer
+  const [rechecks, setRechecks] = useState(0);
 
-  const load = useCallback(async () => {
-    setState({ phase: 'checking' });
+  const load = useCallback(async (quiet) => {
+    const mine = ++run.current;
+    if (quiet !== true) { setState({ phase: 'checking' }); setRechecks(0); }
     const q = new URLSearchParams(window.location.search);
     let ref = q.get('ref') || '';
     const cid = q.get('cid');
@@ -68,19 +75,25 @@ export default function WelcomePage() {
     const back = (pk) => `/checkout/${/^[a-z]+(-[a-z]+)?$/.test(pk) ? pk : 'asas'}?failed=1${pk === 'test' && /^[0-9a-f]{24,64}$/.test(q.get('k') || '') ? `&k=${q.get('k')}` : ''}${offer ? `&o=${offer}` : ''}`;
 
     if (!ref && cid) {
-      if (!id) { window.location.replace(back(pkg)); return; }
+      if (!id) { setState({ phase: 'bad' }); return; } // no payment to ask about: we do not know, so we do not say
       const v = await checkoutCall({ action: 'verify', checkout_id: cid, id });
+      if (mine !== run.current) return;
       if (v && v.ok && v.paid && v.ref) {
         ref = v.ref;
         try { window.history.replaceState(null, '', `/checkout/welcome?ref=${encodeURIComponent(ref)}`); } catch { /* fine */ }
-      } else if (v && v.ok && !v.paid) {
+      } else if (v && v.ok && v.status === 'failed') {
         // a definite "not paid": back to the same checkout, retry possible, nothing marked paid
         window.location.replace(back(pkg));
+        return;
+      } else if (v && v.ok) {
+        setState({ phase: 'pending' });
+        setRechecks((n) => n + 1);
         return;
       } else if (v && (v.error === 'amount_mismatch' || v.error === 'not_your_payment' || v.error === 'payment_not_found' || v.error === 'not_found')) {
         setState({ phase: 'bad' });
         return;
       } else {
+        if (quiet === true) { setRechecks((n) => n + 1); return; } // still «pending» on screen
         setState({ phase: 'retry' }); // the answer did not arrive: never claim a failure we have not seen
         return;
       }
@@ -88,6 +101,7 @@ export default function WelcomePage() {
     if (!ref) { setState({ phase: 'bad' }); return; }
 
     const g = await checkoutCall({ action: 'get', ref });
+    if (mine !== run.current) return;
     if (!g || !g.ok) { setState({ phase: 'retry' }); return; }
     if (!g.found) { setState({ phase: 'bad' }); return; }
     if (!g.paid && g.state !== 'refunded') { setState({ phase: 'unpaid', pkg: g.package }); return; }
@@ -112,6 +126,11 @@ export default function WelcomePage() {
   }, []);
 
   useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    if (state.phase !== 'pending' || !RECHECK_MS[rechecks - 1]) return undefined;
+    const t = setTimeout(() => load(true), RECHECK_MS[rechecks - 1]);
+    return () => clearTimeout(t);
+  }, [state.phase, rechecks, load]);
   useEffect(() => { if (heading.current) heading.current.focus({ preventScroll: true }); }, [state.phase]);
 
   return (
@@ -127,6 +146,17 @@ export default function WelcomePage() {
             <div role="status" aria-live="polite">
               <h1 className="dc-h1" id="dc-wh" ref={heading} tabIndex={-1}>نتأكد من دفعتك</h1>
               <p className="ja-p">لحظات، لا تسكّر الصفحة.</p>
+            </div>
+          )}
+          {state.phase === 'pending' && (
+            <div role="alert">
+              <h1 className="dc-h1" id="dc-wh" ref={heading} tabIndex={-1}>نتأكد من عملية الدفع</h1>
+              <p className="ja-p">ما وصلنا تأكيد البنك إلى الآن. لا داعي للدفع مرة ثانية: إذا انسحب المبلغ، ما راح يضيع.</p>
+              <p className="ja-p">إذا ما وصل التأكيد، اتصل بنا أو راسلنا على hi@fluentia.academy ونتأكد لك.</p>
+              <div className="dc-actions">
+                <button type="button" className="ja-btn ja-btn--primary" onClick={load}>إعادة التأكد</button>
+                <a className="ja-btn" href={telHref()}>اتصال: <bdi dir="ltr">{CONTACT.phoneDisplay}</bdi></a>
+              </div>
             </div>
           )}
           {state.phase === 'retry' && (
@@ -152,9 +182,11 @@ export default function WelcomePage() {
           {state.phase === 'unpaid' && (
             <div role="alert">
               <h1 className="dc-h1" id="dc-wh" ref={heading} tabIndex={-1}>الدفع ما اكتمل</h1>
-              <p className="ja-p">ما انسحب منك أي مبلغ. تقدر ترجع وتجرّب من جديد.</p>
+              <p className="ja-p">ما وصلتنا دفعة على هذا الطلب إلى الآن. تقدر ترجع وتكمل الدفع.</p>
+              <p className="ja-p">إذا انسحب المبلغ من بطاقتك، لا داعي للدفع مرة ثانية: اتصل بنا أو راسلنا على hi@fluentia.academy ونتأكد لك.</p>
               <div className="dc-actions">
                 <a className="ja-btn ja-btn--primary" href={offerRef.current ? `/checkout/${offerRef.current.pkg}?o=${offerRef.current.o}` : `/checkout/${state.pkg && /^[a-z]+(-[a-z]+)?$/.test(state.pkg) ? state.pkg : 'asas'}`}>رجوع للدفع</a>
+                <a className="ja-btn" href={telHref()}>اتصال: <bdi dir="ltr">{CONTACT.phoneDisplay}</bdi></a>
               </div>
             </div>
           )}
