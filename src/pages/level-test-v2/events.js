@@ -63,7 +63,8 @@ export function trackContact({ attempt, phone, result }) {
   } catch { /* analytics only */ }
 }
 
+/** Each button counts once per attempt (`via` names it); TikTok still gets one Contact per attempt. */
 export function trackBookClick({ attempt, via }) {
-  if (!ltEvent('level_test_book_click', { attempt, via })) return;
+  if (!ltEvent('level_test_book_click', { attempt, key: via, via }) || !once(`contact:${attempt}`)) return;
   try { fireTikTokContact({ contentId: 'fluentia_level_test_booking', contentName: 'Level test intro meeting' }); } catch { /* analytics only */ }
 }

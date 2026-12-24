@@ -7,6 +7,9 @@
 //
 // Clip scripts never reach the client (they would give the answers away);
 // the client only knows a clip's id, level and the Arabic situation line.
+//
+// rationales.v2.json is a second, smaller file: question id → the bank's own short
+// Arabic explanation. Only the result page loads it (two of the visitor's mistakes).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,4 +34,7 @@ const lean = {
   })),
 };
 fs.writeFileSync(out, JSON.stringify(lean));
+const why = path.join(path.dirname(out), 'rationales.v2.json');
+fs.writeFileSync(why, JSON.stringify(Object.fromEntries(items.map((i) => [i.id, i.rationale_ar.trim()]))));
+console.log(`wrote ${path.relative(process.cwd(), why)} · ${(fs.statSync(why).size / 1024).toFixed(1)} kB`);
 console.log(`wrote ${path.relative(process.cwd(), out)} · ${lean.items.length} items · ${lean.passages.length} passages · ${lean.clips.length} clips · ${(fs.statSync(out).size / 1024).toFixed(1)} kB`);

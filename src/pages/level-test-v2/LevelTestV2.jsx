@@ -12,7 +12,7 @@ import SunMeter from './SunMeter';
 import { FAQ, HOW_IT_WORKS, LEVEL_DESCRIPTORS } from './content';
 import { ltEvent } from './events';
 import { levelName } from '../../lib/levels.js';
-import { readRun } from './run';
+import { readRun, runKind } from './run';
 import './lt2.css';
 
 const TestApp = lazy(() => import('./TestApp'));
@@ -68,15 +68,24 @@ function TestShell({ children }) {
 
 export default function LevelTestV2() {
   const [mode, setMode] = useState('landing'); // landing | test
-  const [resume, setResume] = useState(null);
+  const [saved, setSaved] = useState(null); // what this device keeps: { kind: test | result | broken, female }
+
+  const look = () => {
+    const r = readRun();
+    const kind = runKind(r);
+    setSaved(kind && { kind, female: r.gender === 'female' });
+    return kind;
+  };
 
   useEffect(() => {
     ltEvent('level_test_view', { attempt: 'page' });
-    const r = readRun();
-    if (r && !r.done) setResume(r);
+    const now = look();
+    // A reload of the result, or the back button from the packages page: straight back to the result.
+    if (now === 'result' && window.history.state?.lt2) begin(false);
     // Prefetch the test chunk once the page is idle — the first tap is instant.
     const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1500));
     idle(() => { import('./TestApp'); });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const begin = (fresh) => {
@@ -84,15 +93,17 @@ export default function LevelTestV2() {
     window.scrollTo(0, 0);
   };
 
-  // The start button is on screen before the saved test is read: a quick tap must continue that test, never wipe it.
-  const start = () => { const r = readRun(); begin(!(r && !r.done)); };
+  // The start button is on screen before the saved test is read: a quick tap must continue that test (or open that result), never wipe it.
+  // A result we cannot draw is not one of those: the message stays until a new test replaces it.
+  const start = () => begin(!['test', 'result'].includes(runKind(readRun())));
+  const startLabel = saved?.kind === 'test' ? 'نكمل من حيث توقفنا' : saved?.kind === 'result' ? 'نتيجتي الأخيرة' : 'نبدأ الاختبار';
 
   if (mode !== 'landing') {
     return (
       <TestShell>
         <Seo path="/level-test" />
         <Suspense fallback={<div style={{ minHeight: '100dvh' }} aria-busy="true" />}>
-          <TestApp fresh={mode === 'test-new'} onExit={() => { setMode('landing'); setResume(readRun()); }} />
+          <TestApp fresh={mode === 'test-new'} onExit={() => { setMode('landing'); look(); }} />
         </Suspense>
       </TestShell>
     );
@@ -114,16 +125,15 @@ export default function LevelTestV2() {
               <p className="lt2-eyebrow">مجاني، بدون تسجيل</p>
               <h1 id="lt2-h1" className="lt2-h1">اختبار تحديد مستوى اللغة الإنجليزية مجاناً</h1>
               <p className="lt2-lede">أسئلة تتكيّف مع إجاباتك، ومقاطع استماع بأصوات حقيقية، ونتيجة على مقياس CEFR توضّح نقطة البداية.</p>
-              {resume ? (
-                <>
-                  <button type="button" className="lt2-cta is-block" onClick={() => begin(false)}>نكمل من حيث توقفنا</button>
-                  <div className="lt2-resume">
-                    <span>إجاباتك محفوظة على هذا الجهاز.</span>
-                    <button type="button" className="lt2-link" onClick={() => begin(true)}>بدء اختبار جديد</button>
-                  </div>
-                </>
-              ) : (
-                <button type="button" className="lt2-cta is-block" onClick={start}>نبدأ الاختبار</button>
+              {saved?.kind === 'broken' && (
+                <p className="lt2-border" role="status" style={{ marginBottom: 16 }}>ما قدرنا نفتح نتيجتك المحفوظة. {saved.female ? 'تقدرين تعيدين الاختبار.' : 'تقدر تعيد الاختبار.'}</p>
+              )}
+              <button type="button" className="lt2-cta is-block" onClick={start}>{startLabel}</button>
+              {(saved?.kind === 'test' || saved?.kind === 'result') && (
+                <div className="lt2-resume">
+                  <span>{saved.kind === 'result' ? 'نتيجتك محفوظة على هذا الجهاز.' : 'إجاباتك محفوظة على هذا الجهاز.'}</span>
+                  <button type="button" className="lt2-link" onClick={() => begin(true)}>{saved.kind === 'result' ? 'اختبار جديد' : 'بدء اختبار جديد'}</button>
+                </div>
               )}
               <ul className="lt2-trust" aria-label="عن الاختبار">
                 <li>بدون حساب</li>
@@ -190,7 +200,7 @@ export default function LevelTestV2() {
 
         <section className="lt2-wrap lt2-final">
           <p className="lt2-h2" style={{ marginBottom: 18 }}>ربع ساعة تقريباً، ونقطة بداية واضحة.</p>
-          <button type="button" className="lt2-cta" onClick={start}>{resume ? 'نكمل من حيث توقفنا' : 'نبدأ الاختبار'}</button>
+          <button type="button" className="lt2-cta" onClick={start}>{startLabel}</button>
         </section>
       </div>
     </LightPage>

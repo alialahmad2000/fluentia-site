@@ -7,14 +7,15 @@ import { getAttribution, touchPayload } from "../attribution";
 import { timedFetch } from "../timedFetch";
 
 /** The level test's goals → the ones the fallback accepts. The original goes in goal_detail. */
-const GOAL_MAP = { work: "work", ielts: "ielts", study: "other", travel: "conversation", confidence: "conversation" };
+const GOAL_MAP = { work: "work", ielts: "ielts", step: "step", study: "other", travel: "conversation", confidence: "conversation" };
 
-export async function sendLevelTestFallback({ name, phone, goal, cefr, code }) {
+/** `submissionId`: the same id on a second try, so a first try that did arrive is not saved twice. */
+export async function sendLevelTestFallback({ name, phone, goal, cefr, code, submissionId }) {
   try {
     let a = {};
     try { a = getAttribution(); } catch { /* none */ }
     const body = {
-      submission_id: newSubmissionId(),
+      submission_id: submissionId || newSubmissionId(),
       form_location: "level_test",
       name,
       phone,

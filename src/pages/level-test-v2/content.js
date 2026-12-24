@@ -14,7 +14,8 @@ export const GOALS = [
   { id: 'work', ar: 'الشغل' },
   { id: 'study', ar: 'الدراسة' },
   { id: 'travel', ar: 'السفر' },
-  { id: 'ielts', ar: 'اختبار مثل IELTS' },
+  { id: 'ielts', ar: 'اختبار IELTS' },
+  { id: 'step', ar: 'اختبار STEP' },
   { id: 'confidence', ar: 'الثقة بالكلام' },
 ];
 export const goalAr = (id) => GOALS.find((x) => x.id === id)?.ar || '—';
@@ -116,6 +117,8 @@ const GOAL_LINE = {
     high: { m: 'تتكلم بطلاقة أمام الناس بدون ما تترجم في راسك', f: 'تتكلمين بطلاقة أمام الناس بدون ما تترجمين في راسك' },
   },
 };
+
+GOAL_LINE.step = GOAL_LINE.ielts; // the line names both exams
 
 export function planFor(lvl, goal, gender) {
   const k = gender === 'female' ? 'f' : 'm';

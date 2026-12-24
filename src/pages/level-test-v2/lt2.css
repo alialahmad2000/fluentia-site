@@ -260,6 +260,40 @@
 .lt2-ok { padding: 16px 18px; border-radius: var(--lt-r-s); background: var(--il-sunken); border: 1px solid var(--il-line-2); }
 .lt2-result .lt2-card .lt2-cta, .lt2-result .lt2-card .lt2-ghost { width: 100%; }
 .lt2-result .lt2-card .lt2-ghost { margin-top: 10px; }
+/* The screen reader starts at the level; the heading is not a control, so no ring around it. */
+.lt2-result h1:focus-visible, .lt2-result h2:focus-visible { outline: none; }
+.lt2-kept { margin: 4px 0 0; font-size: 14.5px; color: var(--il-ink-2); }
+
+/* What the result is worth, in one tight group. */
+.lt2-notes { display: grid; gap: 10px; }
+
+/* Two real mistakes in one card: the question, their answer, the right one, why. Short on purpose: the next step comes after it. */
+.lt2-miss { list-style: none; padding: 0 16px; margin: 0; border-radius: var(--lt-r); border: 1px solid var(--il-line-2); background: var(--il-surface); }
+.lt2-miss li { padding-block: 14px; }
+.lt2-miss li + li { border-top: 1px solid var(--il-line); }
+.lt2-miss p, .lt2-miss dl, .lt2-miss dd { margin: 0; }
+.lt2-miss-skill { font-size: 13.5px; font-weight: 600; color: var(--il-ink-2); }
+.lt2-miss-stem { font-family: var(--en); font-size: 16px; line-height: 1.55; text-align: left; color: var(--il-ink); white-space: pre-line; overflow-wrap: break-word; }
+.lt2-miss dl { display: flex; flex-wrap: wrap; gap: 0 20px; margin-block: 6px 4px; }
+.lt2-miss dl > div { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.lt2-miss dt { flex: none; font-size: 14.5px; color: var(--il-ink-2); }
+.lt2-miss dd { min-width: 0; font-family: var(--en); font-size: 16px; font-weight: 600; line-height: 1.6; overflow-wrap: break-word; }
+.lt2-miss .is-no { color: var(--il-bad); }
+.lt2-miss .is-yes { color: var(--il-ok); }
+.lt2-miss-why { font-size: 15px; line-height: 1.75; color: var(--il-ink-2); }
+
+/* The next step: one card, one gold button, one quiet line. */
+.lt2-nx { border-color: var(--il-ink); }
+.lt2-nx p { margin: 0; }
+.lt2-nx h2 { margin: 0; font-family: var(--il-display); font-weight: var(--il-display-w); font-size: 22px; line-height: 1.5; color: var(--il-ink); text-wrap: balance; }
+.lt2-save > p { margin-bottom: 10px; font-size: 14.5px; line-height: 1.7; color: var(--il-ink-2); }
+.lt2-result .lt2-nx .lt2-ghost { margin: 0 0 18px; }
+.lt2-nx .lt2-ghost[aria-disabled="true"] { color: var(--il-ink-3); cursor: default; }
+.lt2-nx .lt2-nx-why { margin-top: 6px; color: var(--il-ink-2); line-height: 1.85; }
+.lt2-nx .lt2-nx-note { margin-top: 8px; font-weight: 600; color: var(--il-ink); }
+.lt2-nx .lt2-cta { margin-top: 18px; }
+.lt2-nx .lt2-nx-alt { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 2px; text-align: center; font-size: 15px; color: var(--il-ink-2); }
+.lt2-nx-alt .lt2-link { display: inline-flex; align-items: center; color: var(--il-ink); }
 
 .lt2-toast { position: fixed; inset-inline: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 20; margin-inline: auto; max-width: 520px; padding: 12px 16px; border-radius: var(--lt-r-s); background: var(--il-navy); color: var(--il-cream); font-size: 15px; }
 

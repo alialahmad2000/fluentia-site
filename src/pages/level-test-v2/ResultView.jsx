@@ -1,82 +1,116 @@
-/* Level test v2 — the result. Level first (sun meter), then what it means in
- * real life, how sure we are, skills relative to the learner's own level, the
- * first four weeks, and one call: leave your number and we get back to you. No prices.
- * 2026-11-25 (Ali): no slot picker, no booking — the result goes to «طلبات بانتظار قرارك»
- * (v2_contact / v2_request → lt_request) and Ali proposes a time himself. */
+/* Level test v2 — the result. Level first (sun meter) with what it means in real life and how sure we are, then two
+ * real mistakes from this very test, then ONE next step chosen by recommend.js, then the longer reading: what the level
+ * means, skills, the first four weeks. No prices, no slot picker, no booking.
+ * The recommendation shows in every state: saving, saved, not saved, opened again, retake, under 18.
+ * 2026-11-25 (Ali): the result goes to «طلبات بانتظار قرارك» (v2_contact / v2_request → lt_request) and Ali proposes a
+ * time himself. 2026-12-24 (funnel C3): the page ended with «بنتواصل معك» and nothing to press. */
 import React, { useEffect, useRef, useState } from 'react';
 import SunMeter from './SunMeter';
-import { CARD_LINE, CONF_AR, CONF_NOTE, LEVEL_COPY, goalAr, planFor } from './content';
+import { CARD_LINE, CONF_AR, CONF_NOTE, LEVEL_COPY, g, goalAr, planFor } from './content';
+import { SKILL_AR } from './engine';
 import { CEFR_NOTE, levelCanDo } from '../../lib/levels.js';
 import { requestReview, resultFields, submitContact } from './api';
 import { ltEvent, trackBookClick, trackContact } from './events';
-import { SaveFailed, SaveThanks } from '../../lib/leads/LevelTestSaveNotice';
+import { PROGRAM_PAGES, pickMistakes, programOffer, recommend } from './recommend';
+import { SaveFailed } from '../../lib/leads/LevelTestSaveNotice';
+import { sendLevelTestFallback } from '../../lib/leads/levelTestFallback';
 import { drawShareCard } from './shareCard';
-import { openRegister } from '../../register/open';
+import { openRegister, registerHref } from '../../register/open';
 
 const VERDICT = { strong: 'أقوى عندك', weak: 'تحتاج شغل', even: 'متوازنة' };
-const GENDER_AR = { male: 'ذكر', female: 'أنثى' };
+const FROM = 'level_test';
 
-export function resultMessage(run) {
-  const r = run.result; const L = r.level;
-  const lines = [
-    'السلام عليكم 👋',
-    'هذي نتيجة اختبار تحديد المستوى من موقع طلاقة:',
-    '',
-    `الاسم: ${run.name || '—'}`,
-    `العمر: ${run.age || '—'}`,
-    `الجنس: ${GENDER_AR[run.gender] || '—'}`,
-    `الهدف: ${goalAr(run.goal)}`,
-    '',
-    `المستوى: ${L.code} · ${L.cefr} — ${L.ar}`,
-    `المسار: ${L.track}`,
-    `دقة التقييم: ${CONF_AR[r.confidence]} (${Math.round(r.confidenceScore * 100)}%)`,
-  ];
-  if (r.borderline && r.alt) lines.push(`ملاحظة: على الحد مع ${r.alt.cefr}`);
-  if (r.listeningSkipped) lines.push('الاستماع: تم تخطيه');
-  lines.push(`الإجابات الصحيحة: ${r.correct} من ${r.total}`, '', 'المهارات:');
-  r.skills.forEach((s) => lines.push(`${s.verdict === 'strong' ? '↑' : s.verdict === 'weak' ? '↓' : '·'} ${s.ar}: ${s.correct}/${s.total}`));
-  if (run.writing) lines.push('', 'عينة الكتابة:', `"${run.writing.length > 420 ? `${run.writing.slice(0, 420)}…` : run.writing}"`);
-  lines.push('', 'أبي أعرف الخطوة الجاية 🌅');
-  return lines.join('\n');
-}
+/** The bank's own short explanations, asked for while the visitor types the phone number. Offline → no mistakes section. */
+let notesOnce = null;
+export const loadNotes = () => {
+  notesOnce ??= import('./rationales.v2.json').then((m) => m.default || m).catch(() => { notesOnce = null; return {}; });
+  return notesOnce;
+};
 
-export default function ResultView({ run, setRun, ensureAtt, onRetake }) {
+/** English inside an Arabic sentence keeps its own direction, so «please?» does not lose its question mark to the other side. */
+const isolate = (text) => text.split(/('?[A-Za-z](?:[A-Za-z0-9 '’.,?!/+=-]*[A-Za-z0-9?!])?(?: ?\.\.\.)?)/).map((x, i) => (i % 2 ? <bdi key={i} lang="en" dir="ltr">{x}</bdi> : x));
+
+export default function ResultView({ run, setRun, ensureAtt, onRetake, reopened = false }) {
   const r = run.result;
-  const female = run.gender === 'female';
-  const k = female ? 'f' : 'm';
+  const k = run.gender === 'female' ? 'f' : 'm';
+  const t = (m, f) => g(run.gender, m, f);
   const copy = LEVEL_COPY[r.lvl];
   const attId = run.att?.id || 'local';
-  const [sent, setSent] = useState(!!run.contacted); // info reached the team (contact saved / request made)
   const [shareMsg, setShareMsg] = useState('');
   const heading = useRef(null);
+  const next = useRef(null);
+  const cur = useRef(run);
+  cur.current = run;
+  /** Changes this test only: an answer that comes back after «أعد الاختبار» must not touch the new one. */
+  const patch = (d) => setRun((s) => (s.done && s.seed === run.seed ? { ...s, ...d } : s));
 
+  /* ─── Is the result with us? Normal save first, then the /register outage fallback, once each per try ─── */
+  const saved = !!(run.contacted || run.fallbackSent);
+  const [saving, setSaving] = useState(!saved);
+  const [again, setAgain] = useState(false); // the visitor asked for another try: the button stays where it was pressed
+  const busy = useRef(false);
+  const save = async () => {
+    if (busy.current) return;
+    busy.current = true;
+    setSaving(true);
+    const s = cur.current;
+    const att = await ensureAtt();
+    const res = att ? await submitContact(att, { phone: s.phone, goal: s.goal || null, age: s.age || null, name: s.name, ...resultFields(r), answers: s.trail }) : null;
+    const ok = !!res?.ok;
+    const viaFallback = !ok && !s.fallbackSent && await sendLevelTestFallback({ name: s.name, phone: s.phone, goal: s.goal, cefr: r.level.cefr, code: r.level.code, submissionId: s.fallbackId });
+    if (ok || viaFallback) {
+      // the first confirmed save counts the lead, unless an earlier one already did
+      if (!s.leadTracked) trackContact({ attempt: att?.id || 'local', phone: s.phone, result: r });
+      patch({ leadTracked: true, ...(ok ? { contacted: true, contactPending: false } : { fallbackSent: true }) });
+    }
+    if (att && (ok || !reopened)) requestReview(att); // idempotent: one open request per lead
+    setSaving(false);
+    busy.current = false;
+  };
+
+  const opened = useRef(false);
   useEffect(() => {
+    if (opened.current) return;
+    opened.current = true;
     heading.current?.focus({ preventScroll: true });
-    ltEvent('level_test_result_view', { attempt: attId, level: r.level.cefr });
-    let live = true;
-    (async () => {
-      const att = await ensureAtt();
-      // The contact save failed earlier (network): try once more, quietly.
-      if (att && run.contactPending) {
-        const res = await submitContact(att, { phone: run.phone, goal: run.goal || null, age: run.age || null, name: run.name, ...resultFields(r), answers: run.trail });
-        if (res?.ok) {
-          // the first confirmed save counts the lead, unless the outage fallback already did
-          if (!run.leadTracked) trackContact({ attempt: att.id, phone: run.phone, result: r });
-          setRun((s) => ({ ...s, contacted: true, contactPending: false, leadTracked: true }));
-        }
-      }
-      if (!att) return;
-      if (run.contacted || run.phone) {
-        const q = await requestReview(att); // idempotent: one open request per lead
-        if (live && (q?.ok || run.contacted)) setSent(true);
-      }
-    })();
-    return () => { live = false; };
+    if (!reopened) ltEvent('level_test_result_view', { attempt: attId, level: r.level.cefr });
+    if (!run.contacted) save(); // it failed on the last screen (network): try once more, quietly
+    else if (!reopened) ensureAtt().then((att) => att && requestReview(att));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // register-first: «سجّل اهتمامك» opens with the level (and the name / phone the visitor already gave) filled in
-  const register = () => openRegister({ pkg: 'unsure', goal: 'conversation', from: 'level_test', level: r.level.cefr, detail: `نتيجة اختبار المستوى: ${r.level.code} · ${r.level.cefr}`, name: run.name || undefined, phone: run.phone || undefined });
+  /* ─── Two real mistakes, and the next step ─── */
+  const [notes, setNotes] = useState(null);
+  useEffect(() => { loadNotes().then(setNotes); }, []);
+  const mistakes = notes ? pickMistakes(run.trail, r.lvl, notes) : [];
+
+  const [offer, setOffer] = useState(() => (Object.hasOwn(PROGRAM_PAGES, run.goal) ? undefined : null)); // undefined = asking whether its sale is on
+  useEffect(() => { if (offer === undefined) programOffer(run.goal).then(setOffer); }, [offer, run.goal]);
+  const rec = recommend({ goal: run.goal, lvl: r.lvl, age: run.age, gender: run.gender, skills: r.skills, confidence: r.confidence, paid: run.paid, offer });
+  const sentFrom = run.registered; // the via of the button whose form was sent
+  const mainSent = !!rec.main?.register && sentFrom === rec.main.via;
+  const altSent = !!rec.alternative?.register && sentFrom === rec.alternative.via;
+
+  // The form opens with the level, and the name and phone they already gave. Only a form that was really sent changes this page.
+  const formDone = useRef(null);
+  const stopListening = () => { if (formDone.current) document.removeEventListener('rg:done', formDone.current); formDone.current = null; };
+  useEffect(() => stopListening, []);
+  const register = (x) => {
+    stopListening();
+    formDone.current = () => { stopListening(); patch({ registered: x.via }); };
+    document.addEventListener('rg:done', formDone.current);
+    openRegister({ ...x.register, from: FROM, level: r.level.cefr, name: run.name || undefined, phone: run.phone || undefined, returnTo: next.current })
+      .catch(() => { window.location.href = formHref(x); });
+  };
+  const formHref = (x) => registerHref({ ...x.register, from: FROM, level: r.level.cefr });
+  /** One link for both kinds: a page of ours, or the register form (its own page if the sheet cannot load). */
+  const link = (x, className, text) => (
+    <a className={className} href={x.href || formHref(x)} data-cta={`level_test_${x.via}`}
+      onClick={(e) => {
+        trackBookClick({ attempt: attId, via: x.via });
+        if (x.register && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); register(x); }
+      }}>{text}</a>
+  );
 
   const share = async () => {
     setShareMsg('');
@@ -110,21 +144,65 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake }) {
         <h1 className="lt2-level-result" id="lt2-res-h" tabIndex={-1} ref={heading}>
           <span>مستواك:</span> {r.level.ar} <bdi dir="ltr">({r.level.cefr})</bdi>
         </h1>
+        {reopened && <p className="lt2-kept">هذي نتيجتك المحفوظة على هذا الجهاز.</p>}
         <p className="lt2-cando">المتعلّم في هذا المستوى {levelCanDo(r.lvl)}</p>
         <p className="lt2-cefr-note">{CEFR_NOTE}</p>
         <p className="lt2-life">{copy.life[k]}</p>
-        <p className="lt2-life" style={{ color: 'var(--text-3)', fontSize: 14.5 }}>مسار {r.level.track} · المستوى {r.level.code}</p>
+        <p className="lt2-life" style={{ color: 'var(--il-ink-2)', fontSize: 14.5 }}>مسار {r.level.track} · المستوى {r.level.code}</p>
       </section>
 
-      <p style={{ margin: 0, color: 'var(--text-2)' }}>{CONF_NOTE[r.confidence]}</p>
-      {r.borderline && r.alt && (
-        <p className="lt2-border">نتيجتك على الحد بين {r.level.cefr} و{r.alt.cefr}. المدرب يحسم أيهما أنسب للبداية.</p>
+      <div className="lt2-notes">
+        <p style={{ margin: 0, color: 'var(--il-ink-2)' }}>{CONF_NOTE[r.confidence]}</p>
+        {r.borderline && r.alt && (
+          <p className="lt2-border">نتيجتك على الحد بين {r.level.cefr} و{r.alt.cefr}. المدرب يحسم أيهما أنسب للبداية.</p>
+        )}
+        {r.listeningSkipped && <p className="lt2-border">{t('تخطيت الاستماع', 'تخطيتي الاستماع')}، فالنتيجة محسوبة من القواعد والمفردات والقراءة.</p>}
+      </div>
+
+      {mistakes.length > 0 && (
+        <section aria-labelledby="lt2-miss" data-testid="lt2-mistakes">
+          <h2 className="lt2-h3" id="lt2-miss">من أخطائك في هذا الاختبار</h2>
+          <ul className="lt2-miss">
+            {mistakes.map((m) => (
+              <li key={m.id}>
+                {(m.skill === 'reading' || m.skill === 'listening') && <p className="lt2-miss-skill">{SKILL_AR[m.skill]}</p>}
+                <p className="lt2-miss-stem" lang="en" dir="ltr">{m.stem}</p>
+                <dl>
+                  <div><dt>إجابتك</dt><dd className="is-no"><bdi lang="en" dir="ltr">{m.chosen}</bdi></dd></div>
+                  <div><dt>الصحيح</dt><dd className="is-yes"><bdi lang="en" dir="ltr">{m.correct}</bdi></dd></div>
+                </dl>
+                <p className="lt2-miss-why">{isolate(m.why)}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
-      {r.listeningSkipped && <p className="lt2-border">{female ? 'تخطيتي الاستماع' : 'تخطيت الاستماع'}، فالنتيجة محسوبة من القواعد والمفردات والقراءة.</p>}
+
+      {/* The next step. The email box of C4 goes at the end of this card, never for someone who paid (rec.main is null). */}
+      <section className="lt2-card lt2-nx" aria-labelledby="lt2-next" data-testid="lt2-rec" data-rule={rec.rule} aria-busy={offer === undefined}>
+        <div className="lt2-save" role="status">
+          {saving && !saved ? <p>نحفظ نتيجتك…</p>
+            : !saved ? <p className="lt2-border" data-testid="lt2-unsaved"><SaveFailed /></p>
+            : rec.main && !mainSent && <p data-testid="lt2-saved">{rec.main.register ? 'وصلتنا نتيجتك.' : 'وصلتنا نتيجتك، وبنتواصل معك على جوالك.'}</p>}
+        </div>
+        {!saved && (!saving || again) && (
+          <button type="button" className="lt2-ghost" aria-disabled={saving} onClick={() => { setAgain(true); save(); }}>{t('حاول مرة ثانية', 'حاولي مرة ثانية')}</button>
+        )}
+        {offer !== undefined && (
+          <>
+            <h2 id="lt2-next" tabIndex={-1} ref={next}>{!rec.main ? 'اشتراكك مسجّل عندنا' : mainSent ? 'وصلنا طلبك' : rec.main.heading}</h2>
+            <p className="lt2-nx-why">{!rec.main ? 'نتيجتك تساعدنا نجهّز بدايتك، وبنتواصل معك على جوالك.' : mainSent ? 'بنتواصل معك على جوالك.' : rec.reason}</p>
+            {rec.note && !mainSent && <p className="lt2-nx-note">{rec.note}</p>}
+            {rec.main && !mainSent && link(rec.main, 'lt2-cta is-block', rec.main.button)}
+            {altSent ? <p className="lt2-nx-alt" role="status">وصلنا طلبك. بنتواصل معك على جوالك.</p>
+              : rec.alternative && <p className="lt2-nx-alt"><span>{rec.alternative.lead}</span> {link(rec.alternative, 'lt2-link', rec.alternative.link)}</p>}
+          </>
+        )}
+      </section>
 
       <section aria-labelledby="lt2-mean">
         <h2 className="lt2-h3" id="lt2-mean">وش يعني هذا المستوى</h2>
-        <p style={{ margin: 0, color: 'var(--text-2)' }}>{copy.meaning[k]}</p>
+        <p style={{ margin: 0, color: 'var(--il-ink-2)' }}>{copy.meaning[k]}</p>
       </section>
 
       {r.skills.length > 1 && (
@@ -150,34 +228,9 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake }) {
         </ul>
       </section>
 
-      <section className="lt2-card" aria-labelledby="lt2-next">
-        {sent && !run.contactPending ? (
-          <div className="lt2-ok" role="status">
-            <h2 className="lt2-h3" id="lt2-next" style={{ marginBottom: 4 }}>وصلتنا بياناتك 🌷</h2>
-            <p style={{ margin: 0 }}>بنراجعها ونتواصل معك قريب إن شاء الله.</p>
-          </div>
-        ) : (
-          <>
-            <h2 className="lt2-h3" id="lt2-next">الخطوة الجاية</h2>
-            {run.contactPending && (run.fallbackSent
-              ? <p className="lt2-ok" role="status" data-testid="lt2-fallback-sent" style={{ margin: '0 0 14px' }}><SaveThanks name={run.name} /></p>
-              : <p className="lt2-border" role="alert" data-testid="lt2-unsaved" style={{ marginBottom: 14 }}><SaveFailed /></p>
-            )}
-            <p style={{ margin: '0 0 14px', color: 'var(--text-2)' }}>{female ? 'اشتركي الحين، ونحدد لك القروب أو البرنامج المناسب لمستواك. أو سجّلي اهتمامك مع نتيجتك ونتواصل معك خلال 24 ساعة.' : 'اشترك الحين، ونحدد لك القروب أو البرنامج المناسب لمستواك. أو سجّل اهتمامك مع نتيجتك ونتواصل معك خلال 24 ساعة.'}</p>
-            {/* Join system (2026-12-04): F1 (2026-12-13): pay-first, the primary action is the packages page. */}
-            <a className="lt2-cta is-block" href="/prices?src=level_test" onClick={() => trackBookClick({ attempt: attId, via: 'join' })}>
-              اشترك الحين
-            </a>
-            <button type="button" className="lt2-ghost" style={{ marginTop: 10, width: '100%' }} data-cta="level_test_register" onClick={() => { trackBookClick({ attempt: attId, via: 'register' }); register(); }}>
-              سجّل اهتمامك
-            </button>
-          </>
-        )}
-      </section>
-
       <div className="lt2-row" style={{ justifyContent: 'space-between' }}>
-        <button type="button" className="lt2-ghost" onClick={share}>{female ? 'شاركي نتيجتك' : 'شارك نتيجتك'}</button>
-        <button type="button" className="lt2-link" onClick={onRetake}>{female ? 'أعيدي الاختبار' : 'أعد الاختبار'}</button>
+        <button type="button" className="lt2-ghost" onClick={share}>{t('شارك نتيجتك', 'شاركي نتيجتك')}</button>
+        <button type="button" className="lt2-link" onClick={onRetake}>{t('أعد الاختبار', 'أعيدي الاختبار')}</button>
       </div>
       {shareMsg && <p className="lt2-hint" role="status">{shareMsg}</p>}
       <p className="lt2-hint">النتيجة تقدير مبدئي على مقياس CEFR، وليست شهادة رسمية ولا تعادل درجة في STEP أو IELTS.</p>

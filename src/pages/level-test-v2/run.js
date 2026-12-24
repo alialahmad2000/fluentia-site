@@ -14,8 +14,18 @@ export function readRun() {
     return r;
   } catch { return null; }
 }
+/** A finished test keeps the time it was finished: opening the result again does not keep it longer. */
 export function writeRun(r) {
-  try { localStorage.setItem(RUN, JSON.stringify({ ...r, updated: Date.now() })); } catch { /* none */ }
+  try { localStorage.setItem(RUN, JSON.stringify({ ...r, updated: (r.done && r.doneAt) || Date.now() })); } catch { /* none */ }
+}
+/** What is saved on this device: 'test' to continue, 'result' to open, 'broken' = a finished test we cannot draw, null = nothing. */
+export function runKind(r) {
+  if (!r) return null;
+  if (!r.done) return 'test';
+  const x = r.result;
+  const ok = x && Number.isInteger(x.lvl) && x.lvl >= 0 && x.lvl <= 5 && x.level?.cefr && x.level.ar && x.level.code
+    && ['high', 'medium', 'low'].includes(x.confidence) && Array.isArray(x.skills);
+  return ok ? 'result' : 'broken';
 }
 export function clearRun() {
   try { localStorage.removeItem(RUN); } catch { /* none */ }

@@ -44,7 +44,7 @@ const stripDigits = (s) => toWestern(s).replace(/[^\d]/g, '');
 function writeLevelTestPrefill({ name, phone, age, goal }) {
   try {
     const first = String(name || '').trim().split(/\s+/)[0] || '';
-    localStorage.setItem('lt2_prefill', JSON.stringify({ name: first.slice(0, 60), phone: phone || '', age: age || '', goal: goal || '', t: Date.now() }));
+    localStorage.setItem('lt2_prefill', JSON.stringify({ name: first.slice(0, 60), phone: phone || '', age: age || '', goal: goal || '', paid: true, t: Date.now() }));
   } catch { /* storage can be missing */ }
 }
 

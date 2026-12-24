@@ -17,21 +17,22 @@ import { resultFields, saveProgress, startAttempt, submitContact, uploadVoice } 
 import { ltEvent, trackContact } from './events';
 import { sendLevelTestFallback } from '../../lib/leads/levelTestFallback';
 import { makeSaver } from './saver';
-import { addSeen, clearRun, hashStr, readRun, readSeen, writeRun } from './run';
+import { addSeen, clearRun, hashStr, readRun, readSeen, runKind, writeRun } from './run';
+import { newSubmissionId } from '../../register/submit';
 import SunMeter from './SunMeter';
-import ResultView from './ResultView';
+import ResultView, { loadNotes } from './ResultView';
 
 /** Minutes left at each break: the median of 37 real finishers (24 Dec 2026) plus one minute for the screens between. No writing, no voice. */
 const LEFT = { details: 10, between: 6, listening: 3 };
 const STAGE_SIZE = { 1: 6, 2: 11, 3: 5, 4: 8 };
 const AUDIO = (id) => `/audio/level-test-v2/${id}.mp3`;
 
-/** Name/phone/age/goal handed over by /checkout/welcome (same-origin localStorage, never in the URL; 3 days). */
+/** Name/phone/age/goal handed over by /checkout/welcome (same-origin localStorage, never in the URL; 3 days). `paid`: they are a student already. */
 function readPrefill() {
   try {
     const p = JSON.parse(localStorage.getItem('lt2_prefill') || 'null');
     if (!p || Date.now() - (p.t || 0) > 3 * 86400_000) return {};
-    return { name: String(p.name || '').slice(0, 60), phone: String(p.phone || ''), age: p.age ? String(p.age) : '', goal: GOALS.some((x) => x.id === p.goal) ? p.goal : '' };
+    return { name: String(p.name || '').slice(0, 60), phone: String(p.phone || ''), age: p.age ? String(p.age) : '', goal: GOALS.some((x) => x.id === p.goal) ? p.goal : '', paid: p.paid === true };
   } catch { return {}; }
 }
 
@@ -42,8 +43,15 @@ function freshRun() {
     queue: [], idx: 0, responses: [], trail: [],
     name: pre.name || '', gender: '', age: pre.age || '', goal: pre.goal || '', phone: pre.phone || '',
     listen: null, listeningSkipped: false, writing: '', writingPasted: false, voice: 'none',
-    tabSwitches: 0, startedAt: Date.now(), result: null, contacted: false, contactPending: false, done: false, booked: null,
+    tabSwitches: 0, startedAt: Date.now(), result: null, contacted: false, contactPending: false, done: false, booked: null, paid: !!pre.paid,
   };
+}
+
+/** Paid before the test, or after it on the same phone number: this person is never sold a package. */
+function isPaid(run, phone = run.phone) {
+  if (run.paid) return true;
+  const pre = readPrefill();
+  return !!pre.paid && !!localPhone(pre.phone) && localPhone(pre.phone) === localPhone(phone);
 }
 
 /** Engine state rebuilt from the saved run (so a resumed attempt never repeats an item). */
@@ -61,21 +69,26 @@ export default function TestApp({ fresh, onExit }) {
   const [bank, setBank] = useState(null);
   const [run, setRun] = useState(() => {
     const saved = !fresh && readRun();
-    if (saved && !saved.done) return saved;
+    const kind = runKind(saved);
+    if (kind === 'test') return saved;
+    if (kind === 'result') return { ...saved, phase: 'result', doneAt: saved.doneAt || saved.updated || Date.now(), paid: isPaid(saved) };
     clearRun();
     return freshRun();
   });
+  const [reopened, setReopened] = useState(() => run.done); // the saved result, opened again: nothing is counted or asked for twice
   const [toast, setToast] = useState('');
   const runRef = useRef(run);
   runRef.current = run;
   const ix = useMemo(() => (bank ? indexBank(bank) : null), [bank]);
 
   /* ─── Load the bank, start the server attempt, build stage 1 ─────────── */
+  const needBank = run.phase !== 'result'; // a saved result opens without the questions
   useEffect(() => {
+    if (!needBank || bank) return undefined;
     let live = true;
     import('./bank.v2.json').then((m) => { if (live) setBank(m.default || m); });
     return () => { live = false; };
-  }, []);
+  }, [needBank, bank]);
 
   // One start request at a time: a quick visitor on a slow network used to open two rows for one test.
   const starting = useRef(null);
@@ -164,7 +177,8 @@ export default function TestApp({ fresh, onExit }) {
 
   /* ─── Back button: stays on the current question ───────────────────────── */
   useEffect(() => {
-    window.history.pushState({ lt2: 1 }, '');
+    // A result reopened by a reload or the back button already sits on the entry this page pushed.
+    if (!(runRef.current.phase === 'result' && window.history.state?.lt2)) window.history.pushState({ lt2: 1 }, '');
     const onPop = () => {
       if (runRef.current.phase === 'result') { onExit?.(); return; }
       window.history.pushState({ lt2: 1 }, '');
@@ -176,6 +190,7 @@ export default function TestApp({ fresh, onExit }) {
   useEffect(() => { if (!toast) return undefined; const t = setTimeout(() => setToast(''), 4200); return () => clearTimeout(t); }, [toast]);
 
   useEffect(() => { window.scrollTo(0, 0); }, [run.phase, run.stage]);
+  useEffect(() => { if (run.phase === 'teaser') loadNotes(); }, [run.phase]); // ready before the result shows, so nothing jumps
 
   /* ─── Answering ────────────────────────────────────────────────────────── */
   const answer = useCallback((item, served, choice, ms) => {
@@ -251,7 +266,7 @@ export default function TestApp({ fresh, onExit }) {
   };
 
   /* ─── Render ───────────────────────────────────────────────────────────── */
-  if (!ix) {
+  if (!ix && needBank) {
     return <div className="lt2-test"><main className="lt2-wrap lt2-step" aria-busy="true"><p>نجهّز الأسئلة…</p></main></div>;
   }
 
@@ -322,16 +337,17 @@ export default function TestApp({ fresh, onExit }) {
       if (res?.status === 400) return { error: 'phone' };
       // A lead is counted only once it is really saved: here, or else by the /register outage fallback.
       const saved = !!res?.ok;
-      const fallbackSent = !saved && await sendLevelTestFallback({ name: s.name, phone, goal, cefr: s.result.level.cefr, code: s.result.level.code });
+      const fallbackId = newSubmissionId();
+      const fallbackSent = !saved && await sendLevelTestFallback({ name: s.name, phone, goal, cefr: s.result.level.cefr, code: s.result.level.code, submissionId: fallbackId });
       const leadTracked = saved || fallbackSent;
       if (leadTracked) trackContact({ attempt: att?.id || 'local', phone, result: s.result });
       addSeen(s.responses.map((r) => r.id).concat((s.listen?.blocks || []).map((b) => b.clip)));
-      setRun((x) => ({ ...x, phone, goal, age, phase: 'result', contacted: saved, contactPending: !saved, fallbackSent, leadTracked, done: true, writing: '', writingPasted: false })); // the typed text does not stay on the device once the test is sent
+      setRun((x) => ({ ...x, phone, goal, age, phase: 'result', contacted: saved, contactPending: !saved, fallbackSent, fallbackId, leadTracked, done: true, doneAt: Date.now(), paid: isPaid(x, phone), writing: '', writingPasted: false })); // the typed text does not stay on the device once the test is sent
       return { ok: true };
     }} />;
   } else if (run.phase === 'result') {
-    body = <ResultView run={run} setRun={setRun} ensureAtt={ensureAtt}
-      onRetake={() => { clearRun(); saver.forget(); setRun(freshRun()); }} />;
+    body = <ResultView run={run} setRun={setRun} ensureAtt={ensureAtt} reopened={reopened}
+      onRetake={() => { clearRun(); saver.forget(); setReopened(false); setRun(freshRun()); }} />;
   }
 
   return (
