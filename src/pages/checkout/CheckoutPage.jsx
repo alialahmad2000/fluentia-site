@@ -12,6 +12,7 @@ import {
 import { rememberOrder, unfinishedOrder } from '../programs/order';
 import { keepTry, lastTry } from '../../lib/payTry';
 import { putSigned } from '../apply/api';
+import { AfterPay, AskUs } from './AfterPay';
 import CoHeader from './CoHeader';
 import InviteRow, { useInviteCode } from './InviteCode';
 import PriorityForm from './PriorityForm';
@@ -499,6 +500,8 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                       <p className="co-wait">{waitText}</p>
                     )}
                   </div>
+                  {/* under the button, not above it: above, the button falls behind the cookie bar on a phone */}
+                  <AfterPay kind={testKey || prog ? '' : top ? 'top' : slug === 'pay' ? '' : meta.kind} monthly={!oneTime && !top} />
                   <PayTerms monthly={!oneTime} />
                   {canTransfer && !co && <p className="co-note co-center">تقدر تدفع بالبطاقة أو بتحويل بنكي.</p>}
                 </form>
@@ -508,6 +511,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                     <li>mada</li><li>Visa</li><li>Mastercard</li><li>Apple Pay</li>
                   </ul>
                   <p className="co-secure"><Lock /><span>بيانات بطاقتك ما تمر علينا</span></p>
+                  <AskUs />
                   <a className="co-help" {...regHelp}>تحتاج مساعدة؟ سجّل اهتمامك</a>
                 </div>
               </>

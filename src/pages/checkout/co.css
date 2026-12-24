@@ -177,6 +177,15 @@
 .co-moy div#mysr a[href*="moyasar"] { opacity: .55 !important; filter: grayscale(1) !important; }
 .co-moy div#mysr a[href*="moyasar"] svg { height: 20px !important; }
 
+/* «بعد الدفع» beside the button, and how to reach us (AfterPay.jsx) */
+.co-after { margin-block-start: 24px; font-size: 14px; line-height: 1.6; color: var(--co-ink); }
+.co-after-h { margin: 0; font-weight: 600; }
+.co-after-l { margin: 4px 0 0; padding: 0; list-style: none; color: var(--co-muted); }
+.co-after-l li + li { margin-block-start: 4px; }
+.co-ask { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 20px; margin: 0; font-size: 14px; color: var(--co-ink); }
+.co-ask-q { flex-basis: 100%; }
+.co-ask a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--co-ink); text-decoration: underline; text-underline-offset: 4px; }
+
 /* method marks + one line about who processes the payment */
 .co-assure { display: grid; gap: 12px; justify-items: center; margin-block-start: 24px; text-align: center; }
 .co-marks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
