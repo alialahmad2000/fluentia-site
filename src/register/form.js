@@ -5,7 +5,7 @@ import { submitRegistration, newSubmissionId } from "./submit";
 import { clearDraft, loadDraft, saveDraft } from "./draft";
 import { trackSuccess } from "./tracking";
 import { track } from "../lib/track";
-import { getAttribution } from "../lib/attribution";
+import { getAttribution, touchPayload } from "../lib/attribution";
 import { getStoredRef, getVisitorId } from "../utils/affiliateTracking";
 import { CONTACT, whatsappUrl } from "../lib/contact";
 
@@ -233,6 +233,7 @@ export function createForm({ ctx = {}, onClose } = {}) {
       utm_campaign: q.get("utm_campaign") || attr.utm_campaign || "",
       ref_code: getStoredRef() || "",
       visitor_id: getVisitorId() || "",
+      touch: touchPayload(),
       hp: hp.value || "",
     };
     if (/^0500009\d{3}$/.test(ph.national)) p.test = true;

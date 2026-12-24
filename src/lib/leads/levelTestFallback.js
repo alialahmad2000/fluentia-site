@@ -3,7 +3,7 @@
 import { FALLBACK_ENDPOINT, TIMEOUT_MS } from "../../register/config";
 import { newSubmissionId } from "../../register/submit";
 import { getStoredRef, getVisitorId } from "../../utils/affiliateTracking";
-import { getAttribution } from "../attribution";
+import { getAttribution, touchPayload } from "../attribution";
 import { timedFetch } from "../timedFetch";
 
 /** The level test's goals → the ones the fallback accepts. The original goes in goal_detail. */
@@ -27,6 +27,7 @@ export async function sendLevelTestFallback({ name, phone, goal, cefr, code }) {
       utm_campaign: a.utm_campaign || undefined,
       ref_code: getStoredRef() || undefined,
       visitor_id: getVisitorId() || undefined,
+      touch: touchPayload(),
       extra: { level: cefr, from: "level_test" },
     };
     const res = await timedFetch(FALLBACK_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }, TIMEOUT_MS);

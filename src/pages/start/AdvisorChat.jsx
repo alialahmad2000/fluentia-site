@@ -5,7 +5,7 @@ import { MARK_BOX, MARK_PATHS } from '../../lib/brandMark';
 import { getVisitorId } from '../../utils/affiliateTracking';
 import { track } from '../../lib/track';
 import { fireTikTokContact } from '../../lib/tiktokPixel';
-import { getAttribution, getOppref } from '../../lib/attribution';
+import { getAttribution, getOppref, touchPayload } from '../../lib/attribution';
 import { trackOpenAILead } from '../../lib/openaiPixel';
 import Orb from '../next/Orb';
 import Starfield from '../next/Starfield';
@@ -71,7 +71,7 @@ function context() {
   } catch { /* attribution is best-effort */ }
   let visitor;
   try { visitor = getVisitorId(); } catch { visitor = undefined; }
-  return { src: utm.src || utm.utm_source || '', utm, visitor_id: visitor };
+  return { src: utm.src || utm.utm_source || '', utm, visitor_id: visitor, touch: touchPayload() };
 }
 
 async function call(body) {

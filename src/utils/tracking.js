@@ -5,9 +5,10 @@
  */
 import { getStoredRef, getVisitorId } from './affiliateTracking';
 import { fireTikTokLeadEvents, normalizePhoneE164 } from '../lib/tiktokPixel';
-import { getAttribution, getLeadSource, getOppref } from '../lib/attribution';
+import { getAttribution, getLeadSource, getOppref, touchPayload } from '../lib/attribution';
 import { trackOpenAILead } from '../lib/openaiPixel';
 import { cleanUrl } from '../lib/cleanUrl';
+import { SUPABASE_URL, SUPABASE_ANON } from '../lib/supabasePublic';
 import { allowed, fl } from '../lib/fl';
 
 export const UTM_MAP = {
@@ -61,8 +62,7 @@ export function getSource() {
 export const TT_URL = 'https://www.tiktok.com/@fluentia_';
 export const IG_URL = 'https://www.instagram.com/fluentia__';
 
-export const SUPABASE_URL = 'https://nmjexpuycmqcxuxljier.supabase.co';
-export const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5tamV4cHV5Y21xY3h1eGxqaWVyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMxMjU2MTgsImV4cCI6MjA4ODcwMTYxOH0.Lznjnw2Pmrr04tFjQD6hRfWp-12JlRagZaCmo59KG8A';
+export { SUPABASE_URL, SUPABASE_ANON };
 
 // Resolves affiliate attribution and builds the exact `leads` row that the
 // REST insert has always sent. Shared by saveLead and submitLeadIntake so the
@@ -99,12 +99,17 @@ async function buildLeadRow({ name, phone, email, path, pkg, goal, source }) {
     affiliate_id: affiliateId,
     first_click_at: refCode ? new Date().toISOString() : null,
     visitor_id: getVisitorId(),
+    touch: touchPayload(), // not a `leads` column: insertLeadRow maps it
   };
 }
 
 async function insertLeadRow(fullRow) {
   const row = { ...fullRow };
   delete row.utm_content; // `leads` has no utm_content column (it goes to lead-intake only)
+  delete row.touch;
+  const { now, first, last } = fullRow.touch || {};
+  if (first || now || last) row.first_touch = first || now || last;
+  if (now || last || first) row.last_touch = now || last || first;
   await fetch(`${SUPABASE_URL}/rest/v1/leads`, {
     method: 'POST',
     headers: {
@@ -171,6 +176,7 @@ export async function submitLeadIntake({ name, phone, email, path, pkg, goal, so
         ref_code: row.ref_code,
         affiliate_id: row.affiliate_id,
         visitor_id: row.visitor_id,
+        touch: row.touch,
         page: window.location.pathname,
         consent: consent === true,
         hp: honeypot,
@@ -258,7 +264,7 @@ export async function fireLeadTracking({ name, phone, path, pkg, pkgPrice, goal,
     ['Lead', 'CompleteRegistration'].forEach(ev =>
       fetch(`${SUPABASE_URL}/functions/v1/tiktok-events-api`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}` }, // the gateway refuses a call without a key
         body: JSON.stringify({
           event_name:  ev,
           event_id:    eventId,

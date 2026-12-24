@@ -43,6 +43,8 @@ async function router(route, opts) {
     if (method === "OPTIONS") return route.fulfill(json({}));
     let body = {};
     try { body = req.postDataJSON() || {}; } catch { /* not JSON */ }
+    if (process.env.QA_DEBUG && method === "POST") console.log("POST", url.pathname.split("/").pop(), body.action || "", "touch" in body || "first_touch" in body ? "touch " + JSON.stringify(body.touch || body.first_touch) : "no touch");
+    if (/tiktok-events-api/.test(url.pathname) && !/^Bearer ey/.test(req.headers().authorization || "")) opts.noKey = true;
     if (/moyasar/.test(url.hostname)) return route.fulfill(json({ type: "invalid_request_error", message: "test" }, 400));
     if (/site-checkout/.test(url.pathname)) {
       if (body.action === "config") return route.fulfill(json(CONFIG));
@@ -53,6 +55,25 @@ async function router(route, opts) {
   }
   if (method !== "GET" && method !== "HEAD") return route.fulfill(json({ ok: true, success: true }));
   return route.continue();
+}
+
+/* Our own store (site_events): the names it keeps, and what one page view must have sent by the time it is left. */
+const OWN = new Set(["page_view", "cta_click", "whatsapp_click", "view_packages", "package_view", "package_cta_click", "begin_checkout", "checkout_submit", "purchase", "checkout_fail", "register_open", "register_success", "form_start", "form_submit", "email_template_open", "email_template_copy", "email_subject_copy", "email_mailto_open", "cv_start", "cv_finish", "file_download", "not_found", "chat_open"]);
+const OWN_FIELDS = /^(page_path|page_type|surface|lang|utm_(source|medium|campaign|content)|first_source|hero_variant|cta_id|cta_type|section|package|destination|value|currency|transaction_id|reason_code|form_location|package_interest|goal|form_id|slug|variant|step|template|file_name)$/;
+function checkOwn(own, records) {
+  const bad = [], got = {}, want = {};
+  for (const c of own) {
+    if (!c.key || !c.p || c.p.c !== true || !/^v[_-][a-z0-9]{6,48}$/i.test(c.p.v || "") || !/^(mobile|tablet|desktop)$/.test(c.p.d)) bad.push("own: bad envelope");
+    for (const e of (c.p && c.p.e) || []) {
+      got[e.n] = (got[e.n] || 0) + 1;
+      for (const [k, v] of Object.entries(e.p)) if (!OWN_FIELDS.test(k) || /@|\d{9}|اختبار|token=/.test(String(v))) bad.push(`own ${e.n}.${k}=${String(v).slice(0, 40)}`);
+      if (!(e.a >= 0)) bad.push(`own ${e.n}: no age`);
+    }
+  }
+  for (const [d, n] of records) if (d === "ga" && OWN.has(n)) want[n] = (want[n] || 0) + 1;
+  for (const n of new Set([...Object.keys(got), ...Object.keys(want)])) if ((got[n] || 0) !== (want[n] || 0)) bad.push(`own ${n}=${got[n] || 0} want ${want[n] || 0}`);
+  if (own.length > 12) bad.push(`own: ${own.length} writes`);
+  return bad;
 }
 
 /* ── actions ── */
@@ -241,11 +262,23 @@ function check(records, expect, path) {
 async function run(engine, sc, consent) {
   const vp = ENGINES[engine];
   const ctx = await browsers[engine].newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile, hasTouch: vp.hasTouch, locale: "ar-SA", serviceWorkers: "block", acceptDownloads: true });
-  const records = [], out = [];
+  const records = [], out = [], opts = { ...(sc.opts || {}), own: [], noKey: false };
   await ctx.exposeBinding("__rec", (_s, s) => records.push(JSON.parse(s)));
   await ctx.addInitScript(RECORDER);
+  // Our store: recorded inside the page and never sent. Playwright cannot catch a request made while a page unloads (it would reach the real database).
+  await ctx.addInitScript(() => {
+    window.FL_QA_OWN = 1; // the layer skips automated browsers otherwise
+    const real = window.fetch;
+    window.fetch = function (u, o) {
+      if (!/rpc\/site_events_log/.test(String(u))) return real.apply(this, arguments);
+      const all = JSON.parse(sessionStorage.getItem("__own") || "[]");
+      all.push({ key: !!o.headers.apikey && o.keepalive === true, p: JSON.parse(o.body).p });
+      sessionStorage.setItem("__own", JSON.stringify(all));
+      return Promise.resolve(new Response("null"));
+    };
+  });
   await ctx.addInitScript((yes) => { try { if (!localStorage.getItem("fluentia_cookie_consent_v1")) localStorage.setItem("fluentia_cookie_consent_v1", JSON.stringify({ analytics: yes, marketing: yes, v: 2 })); } catch (e) {} }, consent);
-  await ctx.route("**/*", (r) => router(r, sc.opts || {}).catch(() => {}));
+  await ctx.route("**/*", (r) => router(r, opts).catch(() => {}));
   const page = await ctx.newPage();
   page.on("dialog", (d) => d.dismiss().catch(() => {}));
   try {
@@ -270,7 +303,15 @@ async function run(engine, sc, consent) {
         }
       } catch (e) { out.push({ label, ok: false, bad: ["action: " + e.message.split("\n")[0]] }); }
     }
-    if (!consent) out.push({ label: "refused", ok: !records.length, bad: records.slice(0, 4).map((r) => `${r[0]} ${r[1]}`) });
+    await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
+    await wait(page, 300);
+    opts.own = await page.evaluate(() => JSON.parse(sessionStorage.getItem("__own") || "[]"));
+    if (consent) {
+      const bad = checkOwn(opts.own, records);
+      if (opts.noKey) bad.push("tiktok-events-api called without a key");
+      out.push({ label: "own store", ok: !bad.length, bad });
+    }
+    if (!consent) out.push({ label: "refused", ok: !records.length && !opts.own.length, bad: records.slice(0, 4).map((r) => `${r[0]} ${r[1]}`).concat(opts.own.length ? ["own store written"] : []) });
   } catch (e) { out.push({ label: "open", ok: false, bad: [e.message.split("\n")[0]] }); }
   await ctx.close();
   return out;

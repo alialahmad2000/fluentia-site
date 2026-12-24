@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react';
 import { sprintPost } from '../../content/sprintPages';
 import { track } from '../../lib/track';
+import { touchPayload } from '../../lib/attribution';
+import { getVisitorId } from '../../utils/affiliateTracking';
 import { stripPhone, toAsciiDigits, toLocalPhone } from '../../lib/leads/submitLead';
 
 /**
@@ -62,7 +64,7 @@ export default function ExecutiveForm({ kind, setKind }) {
     const r = await sprintPost({
       action: 'executive_lead', kind, hp: v.hp,
       name: v.name.trim(), company: v.company.trim(), role: v.role.trim(), phone: toLocalPhone(phone),
-      email: v.email.trim(), headcount: teams ? head : '', message: (teams ? `الهدف من التدريب: ${v.goal}\nمدة التدريب المطلوبة: ${v.duration}\n${v.message.trim()}` : v.message.trim()).trim().slice(0, 800), page: '/executive', utm,
+      email: v.email.trim(), headcount: teams ? head : '', message: (teams ? `الهدف من التدريب: ${v.goal}\nمدة التدريب المطلوبة: ${v.duration}\n${v.message.trim()}` : v.message.trim()).trim().slice(0, 800), page: '/executive', utm, touch: touchPayload(), visitor_id: getVisitorId() || undefined,
     });
     busy.current = false;
     const form_id = teams ? 'quote' : 'executive';

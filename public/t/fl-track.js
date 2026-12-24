@@ -7,7 +7,7 @@
  * Rules: docs/review-round2/E-TRACKING.md. How to use it: docs/review-round2/HANDOFF-E.md («API»).
  *
  *  1. Nothing non-essential is requested, sent, written or read before the visitor says yes.
- *       analytics -> GA4, PostHog, flu_touch, flu_vid     marketing -> TikTok, Google Ads, OpenAI Ads, flu_click
+ *       analytics -> GA4, PostHog, our own store (site_events), flu_touch, flu_vid     marketing -> TikTok, Google Ads, OpenAI Ads, flu_click
  *  2. No name, phone, email, free text or link token leaves through here (allow-list + value rules + clean addresses).
  *  3. It never throws into the page. If it is blocked the site works, and nothing is measured.
  *
@@ -19,6 +19,8 @@
 
   var GA = "G-19G2SJ1WYL", AW = "AW-9314838750", TT = "D79DFR3C77UA3HU6E70G";
   var PH_KEY = "phc_kMPgGRYGkRnkqWLc5HMuhv6gi4THooPzEhgYKViw5fSD", PH_HOST = "https://eu.i.posthog.com"; // public client key, the same project the platform uses
+  var OWN_URL = "https://nmjexpuycmqcxuxljier.supabase.co/rest/v1/rpc/site_events_log"; // our own store of consented visits (section 6b)
+  var OWN_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5tamV4cHV5Y21xY3h1eGxqaWVyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMxMjU2MTgsImV4cCI6MjA4ODcwMTYxOH0.Lznjnw2Pmrr04tFjQD6hRfWp-12JlRagZaCmo59KG8A"; // public client key (role anon), the same one as src/lib/supabasePublic.js
   var DAY = 864e5;
   var me = d.currentScript, OA = (me && me.getAttribute("data-oa")) || "";
   if (/%/.test(OA)) OA = "";
@@ -247,7 +249,7 @@
     if (/^[ab]$/.test(w.__heroVariant || "") && /^\/(index\.html)?$/.test(location.pathname) && !/bot|crawl|spider|lighthouse|pagespeed/i.test(navigator.userAgent || "")) set(LS, "flu_hero_variant", w.__heroVariant);
   }
   function touch() {
-    return { now: live(mem.last), first: mem.first, last: mem.last };
+    return { now: live(mem.last), first: mem.first, last: mem.last, landing: cleanPath(land.p).slice(0, 120) };
   }
   function visitorId() { return consent && consent.analytics ? mem.id : null; }
 
@@ -334,20 +336,21 @@
      visitor accepts on this page, and is forgotten if they refuse or leave. */
   var waiting = [];
   function here(tool) { // may this tool see this address at all?
+    if (tool === "own") return true; // it never reads location: it gets the cleaned path only
     if (tool === "google" || tool === "ga") return isPrivate() !== "path";
     return !isPrivate() && !(NOADS && tool !== "posthog");
   }
   function may(tool) {
     if (!consent || PREVIEW) return false;
     if (tool === "google") return consent.analytics || (consent.marketing && here("ads"));
-    if (tool === "ga" || tool === "posthog") return consent.analytics;
+    if (tool === "ga" || tool === "posthog" || tool === "own") return consent.analytics;
     return consent.marketing;
   }
   function send(tool, fn, label) {
     if (PREVIEW) { if (w.console) console.log("[preview] would fire: " + label); return; }
     if (!here(tool)) return;
     if (consent) { if (may(tool)) safe(fn)(); return; }
-    if (waiting.length < 120) waiting.push([tool, fn]);
+    if (waiting.length < 160) waiting.push([tool, fn]);
   }
   function flush() {
     if (!consent) return;
@@ -528,6 +531,48 @@
     if (consent && consent.analytics && !ph.on && ph.q.length) set(SS, "flu_phq", JSON.stringify(ph.q.slice(0, 30)));
   }));
 
+  /* 6b. Our own store: table site_events in our database, read only as totals by full admins («تحليلات الموقع»). Analytics consent only.
+     The names and fields are listed here AND in the SQL function (_site_event_keys): an event missing from either list is not kept.
+     It holds no name, phone, email, typed text or IP. One small write a few seconds in, one when the page is left; a purchase or a
+     registration goes at once. Never retried, never reported: losing one costs nothing. */
+  var OWN_EVENTS = {
+    page_view: "", cta_click: "cta_id cta_type section package destination", whatsapp_click: "cta_id section", view_packages: "section",
+    package_view: "package section", package_cta_click: "package section cta_id", begin_checkout: "package value currency", checkout_submit: "package value currency",
+    purchase: "package value currency transaction_id", checkout_fail: "package reason_code", register_open: "form_location package_interest goal",
+    register_success: "form_location package_interest goal", form_start: "form_id", form_submit: "form_id", email_template_open: "slug variant",
+    email_template_copy: "slug variant", email_subject_copy: "slug variant", email_mailto_open: "slug variant", cv_start: "step template", cv_finish: "step template",
+    file_download: "file_name", not_found: "", chat_open: "",
+  };
+  var OWN_COMMON = "page_path page_type surface lang utm_source utm_medium utm_campaign utm_content first_source hero_variant";
+  var own = { q: [], timer: 0, sent: 0 };
+  function toOwn(name, props) {
+    if (!Object.prototype.hasOwnProperty.call(OWN_EVENTS, name) || !PROD || (w.navigator.webdriver && !w.FL_QA_OWN)) return;
+    var p = {}, at = Date.now();
+    (OWN_COMMON + " " + OWN_EVENTS[name]).split(" ").forEach(function (k) { if (k && (typeof props[k] === "string" || typeof props[k] === "number")) p[k] = props[k]; });
+    send("own", function () {
+      if (own.q.length < 60) own.q.push({ n: name, t: at, p: p });
+      if (name === "purchase" || name === "register_success" || own.q.length >= 20) setTimeout(safe(flushOwn), 0);
+      else if (!own.timer && !own.sent) own.timer = setTimeout(safe(flushOwn), 7000);
+    }, "own " + name);
+  }
+  function device() {
+    var ua = w.navigator.userAgent || "", touchMac = /Macintosh/.test(ua) && w.navigator.maxTouchPoints > 1;
+    return /iPad|Tablet/i.test(ua) || touchMac || (/Android/i.test(ua) && !/Mobile/i.test(ua)) ? "tablet" : /Mobi|iPhone|iPod/i.test(ua) ? "mobile" : "desktop";
+  }
+  function flushOwn() {
+    clearTimeout(own.timer);
+    own.timer = 0;
+    if (!own.q.length || !may("own") || !mem.id || !w.fetch || own.sent >= 12) return;
+    own.sent++;
+    var t = Date.now(), list = own.q.splice(0, 30).map(function (x) { return { n: x.n, a: Math.max(0, t - x.t), p: x.p }; });
+    w.fetch(OWN_URL, {
+      method: "POST", keepalive: true, credentials: "omit", headers: { "content-type": "application/json", apikey: OWN_KEY, authorization: "Bearer " + OWN_KEY },
+      body: JSON.stringify({ p: { v: mem.id, c: true, d: device(), e: list } }),
+    }).catch(noop);
+  }
+  d.addEventListener("visibilitychange", function () { if (d.visibilityState === "hidden") safe(flushOwn)(); });
+  w.addEventListener("pagehide", safe(flushOwn));
+
   function startTools(byHand) {
     if (PREVIEW || !consent) return;
     [startGoogle, startTikTok, startOpenAI, startPostHog].forEach(function (fn) { safe(fn)(); });
@@ -537,6 +582,7 @@
     w["ga-disable-" + GA] = true;
     if (g.up) { gtag("consent", "update", modes()); g.said = JSON.stringify(modes()); }
     ph.q = [];
+    own.q = [];
     if (ph.on) safe(function () { ph.off = true; ph.rec = false; w.posthog.stopSessionRecording(); w.posthog.opt_out_capturing(); w.posthog.set_config({ disable_persistence: true, capture_heatmaps: false }); })();
     mem = { id: null, first: null, last: landing(null) };
     wipeLater("a");
@@ -565,6 +611,7 @@
     var r = merge(q);
     ["event_callback", "event_timeout", "send_to"].forEach(function (k) { delete r[k]; });
     toPostHog(name, r);
+    toOwn(name, r);
     if (std) tt(std, merge({ content_type: "product", fluentia_event: name }, stdProps));
   }
   function toPostHog(name, props) {
@@ -617,6 +664,7 @@
       send("tiktok", function () { w.ttq.page(); }, "TikTok page " + path);
       oaEvent("page_viewed", { type: "contents", contents: [{ id: path.slice(0, 200), name: title || path, content_type: "page" }] }, { event_id: uuid() });
       toPostHog("$pageview", merge(c, { title: title, $referrer: from }));
+      toOwn("page_view", c);
     };
     if (first) go(); else setTimeout(safe(go), 250); // the new page sets its title in an effect
   }
@@ -994,7 +1042,7 @@
     v: 1, track: safe(track), page: safe(page), tt: safe(tt), ttIdentify: safe(ttIdentify), oa: safe(oaEvent), adsConversion: safe(adsConversion),
     consent: { get: function () { return consent; }, set: safe(setConsent), open: safe(openSettings), on: function (fn) { listeners.push(fn); } },
     clean: function (u) { return clean(u, !(consent && consent.marketing)); }, cleanPath: cleanPath, isPrivate: isPrivate,
-    touch: function () { try { return touch(); } catch (e) { return { now: null, first: null, last: null }; } },
+    touch: function () { try { return touch(); } catch (e) { return { now: null, first: null, last: null, landing: null }; } },
     visitorId: visitorId, clickIds: clickIds, pending: function (t) { try { return pending(t); } catch (e) { return false; } }, loadNow: safe(goGoogle),
   };
   w.flTrack = w.FL.track;

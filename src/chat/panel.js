@@ -8,7 +8,7 @@ import { parseContact, isQaContact } from "./contact-field";
 import { CONTACT, telHref } from "../lib/contact";
 import { lockScroll, unlockScroll, popOverlayEntry } from "../lib/scrollLock";
 import { track } from "../lib/track";
-import { getAttribution } from "../lib/attribution";
+import { getAttribution, touchPayload } from "../lib/attribution";
 import { getVisitorId } from "../utils/affiliateTracking";
 
 let ui = null; // the open panel
@@ -281,7 +281,7 @@ export function open({ trigger, linkToken, setDot, onClose } = {}) {
     const payload = {
       client_message_id: pending.cmid, message: text, [contactInfo.kind]: contactInfo.value, name: contactInfo.name || "",
       topic: s.topic || "", page: location.pathname.slice(0, 300), language: lang, visitor_id: String(getVisitorId() || "").slice(0, 100),
-      utm: Object.fromEntries(Object.entries(attr).filter(([k, val]) => k.startsWith("utm_") && val)), hp: v.hp.value,
+      utm: Object.fromEntries(Object.entries(attr).filter(([k, val]) => k.startsWith("utm_") && val)), touch: touchPayload(), hp: v.hp.value,
     };
     let r = await call({ action: "start", token, ...payload });
     let stored = false;

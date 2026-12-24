@@ -142,7 +142,7 @@ export default function PrivacyPolicy() {
           <strong>ضرورية:</strong> لتشغيل الموقع وحفظ جلستك واختيارك في شريط الموافقة، ورمز الشريك إذا وصلتنا عن طريق رابط شريك. لا يمكن تعطيلها.
         </li>
         <li>
-          <strong>تحليلية:</strong> Google Analytics 4 و PostHog لفهم كيف يستخدم الزوار الموقع، مع معرّف عشوائي لا يدل عليك والمصدر الذي أوصلك إلينا، ويبقيان في متصفحك 90 يومًا من آخر زيارة. اختيارية.
+          <strong>تحليلية:</strong> Google Analytics 4 و PostHog لفهم كيف يستخدم الزوار الموقع، مع معرّف عشوائي لا يدل عليك والمصدر الذي أوصلك إلينا، ويبقيان في متصفحك 90 يومًا من آخر زيارة. ونحفظ في قاعدة بياناتنا نسخة من الصفحات والأزرار بهذا المعرّف، بلا اسمك ولا رقمك ولا عنوان IP، ونحذفها بعد 30 يومًا وتبقى المجاميع فقط. وإذا أرسلت لنا نموذجًا نحفظ معه هذا المعرّف والمصدر الذي أوصلك. اختيارية.
         </li>
         <li>
           <strong>تسويقية:</strong> TikTok Pixel و Google Ads و OpenAI Ads لقياس أداء الإعلانات. اختيارية.
@@ -303,7 +303,8 @@ export default function PrivacyPolicy() {
           <p>
             <strong>Cookies:</strong> essential (always on: your session, your consent choice and a partner code if a
             partner link brought you), analytics (optional: Google Analytics 4 and PostHog, with a random id that does not
-            identify you and the source that brought you, kept in your browser for 90 days after your last visit), marketing (optional: TikTok
+            identify you and the source that brought you, kept in your browser for 90 days after your last visit; we also keep our own copy of the pages and buttons
+            under that id, without your name, phone or IP address, for 30 days, then totals only; if you send us a form, this id and the source are saved with it), marketing (optional: TikTok
             Pixel, Google Ads, OpenAI Ads). Nothing optional runs until you accept it in the consent banner; change your
             choice any time with «Privacy settings» at the bottom of the site's pages or the «إعدادات ملفات تعريف الارتباط»
             button above. If you withdraw it, the tools stop at once and what they stored in your browser is deleted.

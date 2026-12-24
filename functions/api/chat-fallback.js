@@ -31,6 +31,20 @@ function phoneOk(raw) {
   return /^(\+|00)[1-9]\d{7,14}$/.test(d) && !/^(\+|00)966/.test(d) ? d : null;
 }
 
+/** The visitor's source { now, first, last }: known keys and short plain values only. The database cleans it again. */
+function touchOf(t) {
+  const out = {};
+  if (t && typeof t === "object" && !Array.isArray(t)) for (const side of ["now", "first", "last"]) {
+    const o = {}, s = t[side];
+    if (!s || typeof s !== "object" || Array.isArray(s)) continue;
+    for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "referrer", "landing_path", "click_id_type"]) if (typeof s[k] === "string" && s[k]) o[k] = str(s[k], 120);
+    if (Number.isFinite(s.at)) o.at = Math.round(s.at);
+    for (const k of ["utm_explicit", "direct"]) if (s[k] === true) o[k] = true;
+    if (Object.keys(o).length) out[side] = o;
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
 function validate(b) {
   if (!b || typeof b !== "object" || Array.isArray(b)) return { error: "bad_json" };
   if (str(b.hp, 200)) return { error: "rejected" };
@@ -46,7 +60,7 @@ function validate(b) {
   return {
     value: {
       v: 1, token_hash: b.token_hash, client_message_id: b.client_message_id, name: str(b.name, 80), phone, email,
-      topic: str(b.topic, 60), message, page: str(b.page, 300), utm, visitor_id: str(b.visitor_id, 100),
+      topic: str(b.topic, 60), message, page: str(b.page, 300), utm, visitor_id: str(b.visitor_id, 100), touch: touchOf(b.touch),
       // stored at the moment of sending, on our clock: a visitor's wrong device clock must not reach staff
       language: b.language === "en" ? "en" : "ar", received_at: new Date().toISOString(), hp: "",
     },

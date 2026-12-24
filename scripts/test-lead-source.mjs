@@ -15,7 +15,7 @@ globalThis.document = {
   get cookie() { return [...jar].map(([k, v]) => `${k}=${v}`).join("; "); },
   set cookie(c) { const [pair] = c.split(";"); const at = pair.indexOf("="); const k = pair.slice(0, at); if (/max-age=0|1970/.test(c)) jar.delete(k); else jar.set(k, pair.slice(at + 1)); },
 };
-const { getAttribution, getLeadSource, hostLabel, sourceFromTouch } = await import("../src/lib/attribution.js");
+const { getAttribution, getLeadSource, hostLabel, sourceFromTouch, touchPayload } = await import("../src/lib/attribution.js");
 
 let n = 0;
 /** One full page load: address + referrer, then the layer runs. */
@@ -62,4 +62,13 @@ t("no analytics consent: this page view knows its source, nothing is stored", ()
   choose(false); assert.equal(one("?utm_source=snap", ""), "snap"); assert.equal(jar.has("flu_touch"), false);
 });
 t("the file is blocked: the address still counts, nothing throws", () => { visit("?utm_source=snap&utm_campaign=c1"); delete window.FL; assert.equal(getLeadSource(), "snap"); assert.equal(getAttribution().utm_campaign, "c1"); visit(""); delete window.FL; assert.equal(getLeadSource(), "direct"); });
+t("a form's touch: first and last kept apart, a direct visit says so", () => {
+  visit("?utm_source=snap&utm_campaign=c1", "", "/private"); window.sessionStorage.clear(); visit("", "https://www.google.com/", "/prices");
+  const p = touchPayload();
+  assert.equal(p.first.utm_source, "snap"); assert.equal(p.first.landing_path, "/private"); assert.equal(p.last.utm_source, "google"); assert.equal(p.now.utm_source, "google");
+  jar.clear(); choose(true); visit("", "", "/m/secret-token-value");
+  assert.deepEqual(touchPayload(), { now: { landing_path: "/m/:token", direct: true } });
+  delete window.FL; assert.equal(touchPayload().now.direct, true);
+});
+t("no analytics consent: a form sends this page view's source only", () => { choose(false); visit("?utm_source=snap", "", "/register"); const p = touchPayload(); assert.equal(p.now.utm_source, "snap"); assert.equal(p.first, undefined); assert.equal(window.FL.visitorId(), null); });
 console.log(`lead source: ${n} tests passed`);

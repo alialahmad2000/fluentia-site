@@ -7,7 +7,7 @@
 import { allowed } from '../../lib/fl';
 import { SUPABASE_URL } from '../../utils/tracking';
 import { getStoredRef, getVisitorId } from '../../utils/affiliateTracking';
-import { getAttribution } from '../../lib/attribution';
+import { getAttribution, touchPayload } from '../../lib/attribution';
 import { timedFetch } from '../../lib/timedFetch';
 
 const FN = `${SUPABASE_URL}/functions/v1/level-test-submit`;
@@ -67,7 +67,7 @@ export function startAttempt(bankVersion) {
 }
 
 export const saveProgress = (att, step, patch = {}, opts) => call('v2_progress', { id: att.id, token: att.token, step, ...patch }, opts);
-export const submitContact = (att, payload) => call('v2_contact', { id: att.id, token: att.token, ...payload });
+export const submitContact = (att, payload) => call('v2_contact', { id: att.id, token: att.token, touch: touchPayload(), ...payload });
 // 2026-11-25 (Ali): no slots, no booking. v2_request hands the attempt to «طلبات بانتظار قرارك».
 export const requestReview = (att) => call('v2_request', { id: att.id, token: att.token });
 

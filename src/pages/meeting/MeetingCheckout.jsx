@@ -3,6 +3,7 @@ import { registerAttrObj } from '../../register/attrs';
 import { track } from '../../lib/track';
 import { telHref } from '../../lib/contact';
 import { guestCall, loadMoyasar } from '../../lib/guestCheckout';
+import { checkoutTouch } from '../../lib/siteCheckout';
 import { MEETING_FEE_SAR } from '../../content/paidMeeting';
 import PayTerms from '../../components/PayTerms';
 
@@ -97,7 +98,7 @@ export default function MeetingCheckout() {
     const first = Object.keys(b)[0];
     if (first) { setErr(ERR[`${first === 'name' ? 'bad_name' : first === 'phone' ? 'bad_phone' : first === 'email' ? 'bad_email' : 'times_required'}`]); return; }
     setBusy(true);
-    const r = await guestCall({ action: 'meeting_start', name: name.trim(), phone: ph, email: email.trim(), note: times.trim(), hp });
+    const r = await guestCall({ action: 'meeting_start', name: name.trim(), phone: ph, email: email.trim(), note: times.trim(), hp, ...checkoutTouch() });
     setBusy(false);
     if (!r || !r.ok) {
       const e2 = r && r.error;

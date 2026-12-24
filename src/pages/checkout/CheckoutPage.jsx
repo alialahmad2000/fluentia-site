@@ -6,7 +6,7 @@ import { fireTikTokInitiateCheckout } from '../../lib/tiktokPixel';
 import { track } from '../../lib/track';
 import { fireTikTokStandard } from '../../lib/tiktokPixel';
 import {
-  CHECKOUT_PACKAGES, cachedCheckoutConfig, checkoutCall, checkoutSrc, checkoutRegisterProps, fetchCheckoutConfig, fmtSar, isOneTime,
+  CHECKOUT_PACKAGES, cachedCheckoutConfig, checkoutCall, checkoutSrc, checkoutTouch, checkoutRegisterProps, fetchCheckoutConfig, fmtSar, isOneTime,
   loadMoyasar, priceUnit, saudiPhone, sarFromHalalas, soldOut, staticPriceSar,
 } from '../../lib/siteCheckout';
 import { putSigned } from '../apply/api';
@@ -257,8 +257,8 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
     setBusy(true); setErr('');
     const invite = code ? { invite_code: code } : {};
     const r = offer
-      ? await checkoutCall({ action: 'start', offer: offer.o, hp, ...invite, src: checkoutSrc({ page: `checkout_offer_${slug}` }) })
-      : await checkoutCall({ action: 'start', package: slug, phone: ph, consent: !oneTime, hp, ...invite, src: checkoutSrc({ page: `checkout_${slug}` }), ...(testKey ? { test_key: testKey } : {}) });
+      ? await checkoutCall({ action: 'start', offer: offer.o, hp, ...invite, src: checkoutSrc({ page: `checkout_offer_${slug}` }), ...checkoutTouch() })
+      : await checkoutCall({ action: 'start', package: slug, phone: ph, consent: !oneTime, hp, ...invite, src: checkoutSrc({ page: `checkout_${slug}` }), ...checkoutTouch(), ...(testKey ? { test_key: testKey } : {}) });
     setBusy(false);
     if (r && r.error === 'sold_out') { setGone(true); payFail(slug, 'sold_out'); return; }
     if (!r || !r.ok) { payFail(slug, r && ERR[r.error] ? r.error : 'server'); setErr(ERR[r && r.error] || 'ما قدرنا نبدأ الدفع. تقدر تعيد المحاولة أو تسجّل اهتمامك ونتواصل معك.'); return; }

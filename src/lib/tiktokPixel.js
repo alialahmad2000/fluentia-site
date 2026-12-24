@@ -7,6 +7,7 @@
 
 import { allowed, fl } from './fl';
 import { cleanUrl } from './cleanUrl';
+import { SUPABASE_ANON, SUPABASE_URL } from './supabasePublic';
 
 /** One TikTok standard event. Waits in memory while the visitor has not chosen yet; forgotten if they refuse. */
 function tt(name, props, options) {
@@ -316,10 +317,10 @@ export async function fireTikTokCompletePayment({ contentId, contentName, value,
   try {
     const cookie = (n) => { const m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? m[1].slice(0, 200) : undefined; };
     const id = eventId || `dc_pay_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
-    await fetch('https://nmjexpuycmqcxuxljier.supabase.co/functions/v1/tiktok-events-api', {
+    await fetch(`${SUPABASE_URL}/functions/v1/tiktok-events-api`, {
       method: 'POST',
       keepalive: true,
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}` }, // the gateway refuses a call without a key
       body: JSON.stringify({
         event_name: 'CompletePayment', event_id: id, consent: true,
         phone: normalizePhoneE164(phone) || undefined, external_id: normalizePhoneE164(phone) || undefined, email: normalizeEmail(email) || undefined,

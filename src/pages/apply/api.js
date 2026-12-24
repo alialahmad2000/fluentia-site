@@ -6,7 +6,7 @@
  *
  * VITE_JOIN_ENDPOINT overrides the URL for local work against a mock.
  */
-import { getAttribution, getOppref } from '../../lib/attribution';
+import { getAttribution, getOppref, touchPayload } from '../../lib/attribution';
 import { getVisitorId } from '../../utils/affiliateTracking';
 import { timedFetch } from '../../lib/timedFetch';
 
@@ -69,6 +69,7 @@ export function startContext(pathname) {
     const t = q.get('t'); if (validToken(t)) out.t = t;
   } catch { /* attribution is best-effort */ }
   try { out.visitor_id = getVisitorId(); } catch { /* none */ }
+  out.touch = touchPayload();
   return out;
 }
 

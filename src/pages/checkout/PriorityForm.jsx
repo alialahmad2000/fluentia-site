@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { checkoutCall, checkoutSrc, saudiPhone } from '../../lib/siteCheckout';
+import { checkoutCall, checkoutSrc, checkoutTouch, saudiPhone } from '../../lib/siteCheckout';
 import './checkout.css';
 
 /**
@@ -34,7 +34,7 @@ export default function PriorityForm({ slug, label, src, id }) {
     setBusy(true); setErr('');
     const r = await checkoutCall({
       action: 'priority', package: slug, name: name.trim(), phone: ph, goal: goal.trim(), hp,
-      src: checkoutSrc({ page: src || `priority_${slug}` }),
+      src: checkoutSrc({ page: src || `priority_${slug}` }), ...checkoutTouch(),
     });
     setBusy(false);
     if (r && r.ok) { setDone(true); return; }

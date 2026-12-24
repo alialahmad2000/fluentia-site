@@ -15,7 +15,7 @@
  */
 const OK_ORIGINS = [/^https:\/\/(www\.)?fluentia\.academy$/, /^https:\/\/([a-z0-9-]+\.)?fluentia-site\.pages\.dev$/, /^http:\/\/localhost:\d+$/, /^http:\/\/127\.0\.0\.1:\d+$/];
 const STAFF_EMAIL = "fluentia.sa@gmail.com";
-const MAX_BYTES = 4096;
+const MAX_BYTES = 8192; // the same as register-interest
 const UUID4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const TOKEN = /^[a-z0-9_.:-]{2,40}$/;
 const PKGS = ["asas", "tamayuz", "private", "intensive", "ielts", "unsure"];
@@ -43,6 +43,20 @@ function normPhone(raw) {
 }
 const str = (v, max) => (typeof v === "string" ? v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim().slice(0, max) : "");
 
+/** The visitor's source { now, first, last }: known keys and short plain values only. The database cleans it again. */
+function touchOf(t) {
+  const out = {};
+  if (t && typeof t === "object" && !Array.isArray(t)) for (const side of ["now", "first", "last"]) {
+    const o = {}, s = t[side];
+    if (!s || typeof s !== "object" || Array.isArray(s)) continue;
+    for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "referrer", "landing_path", "click_id_type"]) if (typeof s[k] === "string" && s[k]) o[k] = str(s[k], 120);
+    if (Number.isFinite(s.at)) o.at = Math.round(s.at);
+    for (const k of ["utm_explicit", "direct"]) if (s[k] === true) o[k] = true;
+    if (Object.keys(o).length) out[side] = o;
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
 function validate(b) {
   if (!b || typeof b !== "object" || Array.isArray(b)) return { error: "bad_json" };
   if (typeof b.hp === "string" && b.hp.trim() !== "") return { error: "rejected" };
@@ -66,6 +80,8 @@ function validate(b) {
   if (b.goal_detail) out.goal_detail = str(b.goal_detail, 500);
   out.path = str(b.path, 120);
   for (const k of ["utm_source", "utm_medium", "utm_campaign", "ref_code", "visitor_id"]) if (b[k]) out[k] = str(b[k], 80);
+  const touch = touchOf(b.touch);
+  if (touch) out.touch = touch;
   if (b.extra && typeof b.extra === "object" && !Array.isArray(b.extra)) {
     const ex = {};
     for (const k of ["company", "team_size", "level", "from", "plan", "note"]) if (b.extra[k]) ex[k] = str(String(b.extra[k]), 200);

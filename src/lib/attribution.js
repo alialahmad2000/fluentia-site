@@ -30,6 +30,22 @@ function touches() {
   return FL ? FL.touch() : fromAddress();
 }
 
+/**
+ * What a form sends beside its utm_* fields: { now, first, last }, saved on the lead by our server (first once, last updated). Without
+ * analytics consent only this page view's own source is in it. A direct visit says so and names its landing page. Never throws.
+ */
+export function touchPayload() {
+  try {
+    const { now, first, last, landing } = touches();
+    const out = {};
+    if (now) out.now = now;
+    if (first) out.first = first;
+    if (last) out.last = last;
+    if (!now && !first && !last) out.now = { landing_path: landing || undefined, direct: true };
+    return out;
+  } catch { return undefined; }
+}
+
 const OWN_HOSTS = /(^|\.)(fluentia\.academy|fluentia\.online|fluentia-site\.vercel\.app|localhost|127\.0\.0\.1)$/;
 
 /**

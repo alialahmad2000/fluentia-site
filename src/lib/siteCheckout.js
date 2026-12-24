@@ -3,7 +3,8 @@
  * (verify_jwt off, CORS allows this origin). The server owns the price, the consent text and the seat line;
  * this module only fetches and caches them. Never throws: a failure is { ok:false, error }.
  */
-import { getAttribution } from './attribution';
+import { getAttribution, touchPayload } from './attribution';
+import { getVisitorId } from '../utils/affiliateTracking';
 import { checkoutCall, fetchCheckoutConfig } from './checkoutConfig';
 import { PRICES, fmt } from '../content/prices.js';
 import { registerAttrObj } from '../register/attrs';
@@ -119,6 +120,11 @@ export function checkoutSrc(extra = {}) {
     if (v) out[k] = String(v).slice(0, 120);
   }
   return out;
+}
+
+/** Where the payer came from, saved on their lead by the server after the checkout row exists. Spread into the body; never throws. */
+export function checkoutTouch() {
+  try { return { touch: touchPayload(), visitor_id: getVisitorId() || undefined }; } catch { return {}; }
 }
 
 export const toWestern = (s) => String(s || '')
