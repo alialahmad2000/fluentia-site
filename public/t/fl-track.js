@@ -680,7 +680,8 @@
   }
 
   /* ── 8. The banner ─────────────────────────────────────────────────────────────────────────────────────────────────────
-     One slim bar on every page, Arabic or English with the page. It steps aside (not dismissed, nothing written) while a menu, a
+     One slim bar on every page, Arabic or English with the page. While the level test is open it sits above the test, in the page
+     itself (is-flow): fixed at the bottom it hid «التالي» on question 1, so nobody could go on before answering it. It steps aside (not dismissed, nothing written) while a menu, a
      sheet or the chat is open and while someone is typing. */
   var TXT = {
     ar: { title: "نحن نقدّر خصوصيتك", slim: "نستخدم ملفات تعريف الارتباط لتشغيل الموقع، وللتحليلات (تشمل تسجيل تصفّحك، واللي تكتبه يبقى مخفي)، وللإعلانات. ", body: "الضرورية تشغّل الموقع، والباقي باختيارك. تقدر تغيّر رأيك في أي وقت من رابط «إعدادات الخصوصية» أسفل الصفحة. ",
@@ -694,6 +695,7 @@
     ".flu-cookie{position:fixed;inset-inline:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:9999;box-sizing:border-box;max-width:560px;max-height:calc(100vh - 24px);margin-inline:auto;overflow-y:auto;padding:10px 12px;border:1px solid #D4CEC2;border-radius:16px;background:#FFFFFF;color:#0F1B2D;font:400 13px/1.6 'Readex Pro Variable','Readex Pro',Tajawal,'Segoe UI',system-ui,sans-serif;text-align:start;animation:fluCookieIn .4s ease-out}" +
     ".flu-cookie[lang=en]{font-family:'Readex Pro Variable','Readex Pro',Inter,'Segoe UI',system-ui,sans-serif}.flu-cookie:focus{outline:none}" +
     ".flu-cookie.is-top{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px)}" +
+    ".flu-cookie.is-flow{position:absolute;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px);max-height:none;animation:none}" +
     ".flu-cookie-w{display:inline-block;margin-inline-end:.28em}.flu-cookie-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.flu-cookie-slimtext a{display:inline-block}" +
     ".flu-cookie #fluentia-cookie-title{display:inline-block;margin:0;margin-inline-end:8px;padding:0;font-family:inherit;font-weight:700;font-size:13px;line-height:1.6;color:#0F1B2D;letter-spacing:normal}" +
     ".flu-cookie #fluentia-cookie-body{display:inline;margin:0;padding:0;max-width:none;font-size:13px;line-height:1.6;color:#4A5568}" +
@@ -706,13 +708,20 @@
     ".flu-cookie-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding:10px 12px;border:1px solid #E6E1D8;border-radius:8px;background:#FAF8F4;cursor:pointer}" +
     ".flu-cookie-toggle b{display:block;font-weight:700;font-size:14px;color:#0F1B2D}.flu-cookie-toggle small{display:block;font-size:13px;line-height:1.6;color:#4A5568}.flu-cookie-toggle i{font-style:normal;font-weight:700;color:#0F1B2D;white-space:nowrap}" +
     ".flu-cookie-toggle input{flex:none;width:24px;height:24px;margin:0;accent-color:#0F1B2D}" +
-    "@media(min-width:1024px){.flu-cookie{margin-inline-start:0;max-width:min(720px,calc(54vw - 24px))}}" +
+    "@media(min-width:1024px){.flu-cookie{margin-inline-start:0;max-width:min(720px,calc(54vw - 24px))}.flu-cookie.is-flow{max-width:720px;margin-inline:auto}}" +
     "@media(prefers-reduced-motion:reduce){.flu-cookie{animation:none}}@media print{.flu-cookie{display:none}}";
   var bar = null, wanted = false, custom = false, byUser = false, back = null, raf = 0;
   // where the page's own form must not be covered even before it is touched: /join (paid traffic) while the lead form is on screen
   function inView() {
     if (!/^\/join\/?$/.test(location.pathname)) return false;
     return Array.prototype.some.call(d.querySelectorAll("#join-form,#join-form-bottom"), function (f) { var r = f.getBoundingClientRect(); return r.top < w.innerHeight && r.bottom > 0; });
+  }
+  // the level test is open (not its landing page)
+  function inTest() { return !!d.querySelector(".lt2-testroot"); }
+  // the height the page keeps free above itself while the bar sits in it: --flu-room, read by lt2.css
+  function room() {
+    var s = d.documentElement.style, h = bar && bar.flow ? bar.offsetHeight + 16 + "px" : "";
+    if (s.getPropertyValue("--flu-room") !== h) { if (h) s.setProperty("--flu-room", h); else s.removeProperty("--flu-room"); }
   }
   function typing() {
     var a = d.activeElement;
@@ -759,19 +768,22 @@
         button("primary", t.all, choose(true, true)), button("secondary", t.none, choose(false, false)),
         button("ghost", t.custom, function () { custom = true; paint(true); })]));
     }
-    return el("div", { role: "dialog", "aria-labelledby": "fluentia-cookie-title", "aria-describedby": "fluentia-cookie-body", dir: en ? "ltr" : "rtl", lang: en ? "en" : "ar", tabindex: "-1", class: "flu-cookie" + (top ? " is-top" : "") }, kids);
+    return el("div", { role: "dialog", "aria-labelledby": "fluentia-cookie-title", "aria-describedby": "fluentia-cookie-body", dir: en ? "ltr" : "rtl", lang: en ? "en" : "ar", tabindex: "-1", class: "flu-cookie" + (inTest() ? " is-flow" : top ? " is-top" : "") }, kids);
   }
   function paint(focus) {
     raf = 0;
-    var show = wanted && (custom || !(typing() || covered() || inView()));
-    var lang = langNow(), stale = bar && (bar.lang !== lang || focus);
+    var flow = inTest(); // it covers nothing there, so it stays while someone types: leaving would move the form under the finger
+    var show = wanted && (custom || !((typing() && !flow) || covered() || inView()));
+    var lang = langNow(), stale = bar && (bar.lang !== lang || bar.flow !== flow || focus);
     if (bar && (!show || stale)) { bar.remove(); bar = null; }
     if (show && !bar) {
       bar = build();
+      bar.flow = flow;
       if (stale) bar.style.animation = "none";
       d.body.appendChild(bar);
       if (focus) bar.focus({ preventScroll: true });
     }
+    room();
   }
   function later() { if (!raf && wanted) raf = requestAnimationFrame(function () { safe(paint)(); }); }
   function hide() {

@@ -939,7 +939,7 @@ export default function StartPage() {
             href="/level-test"
             style={{ color: T.sky, fontWeight: 700, textDecoration: 'none', borderBottom: `1px solid ${T.sky}44` }}
           >
-            اعرف مستواك أولاً باختبار ١٠ دقائق
+            اعرف مستواك أولاً باختبار من قرابة 15 دقيقة
           </a>{' '}
           — مجاني وبدون تسجيل.
         </p>

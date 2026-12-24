@@ -75,7 +75,7 @@ function CtaBox({ box, money, slug, pos }) {
 function MidCta({ slug }) {
   return (
     <aside aria-label="الخطوة التالية" className="il-mid">
-      <p>تبغى تعرف من وين تبدأ؟ اختبار تحديد المستوى مجاني ويأخذ نحو 10 دقائق.</p>
+      <p>تبغى تعرف من وين تبدأ؟ اختبار تحديد المستوى مجاني ويأخذ قرابة 15 دقيقة.</p>
       <div className="il-actions">
         <Button href="/level-test" cta="article_mid_level">اختبر مستواك مجاناً</Button>
         <Button href={`/prices?src=article_${encodeURIComponent(slug)}`} cta="article_mid_prices" variant="secondary">شوف الباقات</Button>
@@ -315,7 +315,7 @@ export default function ArticlePage() {
           <div className="ar-end-row">
             <Button href={`/prices?src=article_${encodeURIComponent(article.slug)}`} cta="article_book">شوف الباقات ←</Button>
           </div>
-          <p className="ar-end-link"><a href="/level-test">أو البدء باختبار تحديد المستوى المجاني — نحو 10 دقائق ←</a></p>
+          <p className="ar-end-link"><a href="/level-test">أو البدء باختبار تحديد المستوى المجاني — قرابة 15 دقيقة ←</a></p>
           {article.guide ? <p className="ar-end-link"><a href={article.guide.href}>{article.guide.label} ←</a></p> : null}
           <nav className="il-backrow" aria-label="العودة"><a href="/"><bdi>Fluentia</bdi></a><a href="/articles">المقالات ←</a></nav>
         </div>

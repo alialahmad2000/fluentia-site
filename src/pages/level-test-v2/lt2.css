@@ -65,6 +65,7 @@
 .lt2-trust li::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--il-ink); flex: none;
   -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'><path d='M5 9.4l2.6 2.6L13 6.4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='9' cy='9' r='8.2' fill='none' stroke='black' stroke-width='1.2'/></svg>") center / contain no-repeat;
           mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'><path d='M5 9.4l2.6 2.6L13 6.4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='9' cy='9' r='8.2' fill='none' stroke='black' stroke-width='1.2'/></svg>") center / contain no-repeat; }
+.lt2-length { margin: 14px 0 0; max-width: 46ch; font-size: 15px; line-height: 1.8; color: var(--il-ink-2); }
 .lt2-resume { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 15px; color: var(--il-ink-2); }
 .lt2-hero-grid { display: grid; gap: 36px; align-items: center; }
 .lt2-hero .lt2-cta.is-block { max-width: 420px; }
@@ -127,8 +128,9 @@
 .lt2-final .lt2-h2 { margin-bottom: 20px; }
 
 /* ── Test shell: calm, one thing at a time ───────────────────────────────── */
-.lt2-testroot { display: flex; flex-direction: column; min-height: 100dvh; }
-.lt2-test { display: flex; flex-direction: column; flex: 1; min-height: 100dvh; padding-bottom: env(safe-area-inset-bottom); }
+/* --flu-room: the cookie bar, while it still asks, sits above the test and never over it (public/t/fl-track.js) */
+.lt2-testroot { display: flex; flex-direction: column; min-height: 100dvh; padding-top: var(--flu-room, 0px); }
+.lt2-test { display: flex; flex-direction: column; flex: 1; min-height: calc(100dvh - var(--flu-room, 0px)); padding-bottom: env(safe-area-inset-bottom); }
 .lt2-test main { flex: 1; display: flex; flex-direction: column; }
 .lt2-horizon { position: sticky; top: 0; z-index: 5; background: var(--il-surface); border-bottom: 1px solid var(--il-line); padding-block: 10px 12px; padding-top: calc(10px + env(safe-area-inset-top)); }
 .lt2-horizon-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; color: var(--il-ink-2); min-height: 28px; }

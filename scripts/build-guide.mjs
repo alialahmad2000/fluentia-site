@@ -658,7 +658,7 @@ function midCtas(page, sections) {
   const s = encodeURIComponent(page.slug.replace("/", "-"));
   const { buyHref, bookHref, levelHref } = ctaParts(page);
   const own = isEmail(page) || page.cta === "intro"; // their page-end CTA carries ?src=<slug>, not guide_<slug>
-  const level = { text: "تبغى تعرف من وين تبدأ؟ اختبار تحديد المستوى مجاني ويأخذ نحو 10 دقائق.", actionsHtml: IL.button({ href: own ? `/level-test?src=${s}` : levelHref, label: "اختبر مستواك مجاناً", cta: "guide_mid_level" }) + (own ? "" : IL.button({ href: bookHref, label: "شوف الباقات", variant: "secondary", cta: "guide_mid_packages" })) };
+  const level = { text: "تبغى تعرف من وين تبدأ؟ اختبار تحديد المستوى مجاني ويأخذ قرابة 15 دقيقة.", actionsHtml: IL.button({ href: own ? `/level-test?src=${s}` : levelHref, label: "اختبر مستواك مجاناً", cta: "guide_mid_level" }) + (own ? "" : IL.button({ href: bookHref, label: "شوف الباقات", variant: "secondary", cta: "guide_mid_packages" })) };
   const priv = { text: "التدريب الفردي تشترك فيه مباشرة، أو تعرف مستواك أول باختبار مجاني.", actionsHtml: IL.button({ href: buyHref, label: PKG.intensive.cta, cta: "guide_mid_buy" }) + IL.button({ href: levelHref, label: "اختبر مستواك مجاناً", variant: "secondary", cta: "guide_mid_level" }) };
   return Object.fromEntries(at.map((k) => [k, IL.midCta(page.cta === "private" ? priv : level)]));
 }

@@ -106,7 +106,7 @@ Tools include instant AI assessment of pronunciation and writing; spaced repetit
 
 ## What can you try for free?
 
-- [Placement test](/level-test): free, no account, about 10 minutes, 26 adaptive questions, instant result with strengths and needs.
+- [Placement test](/level-test): free, no account, about 15 minutes, 26 adaptive questions, instant result with strengths and needs.
 - [Irregular verbs](/verbs): 191 verbs with the 3 forms, Arabic meaning, pronunciation audio, flashcards and a quiz; no sign-up.
 - [Work English](/work-english): 11 field glossaries (medical, nursing, pharmacy, medical lab, accounting, banking, engineering, IT, marketing, HR, legal).
 - [Articles](/articles), including English from zero for adults, the STEP test, and English levels.

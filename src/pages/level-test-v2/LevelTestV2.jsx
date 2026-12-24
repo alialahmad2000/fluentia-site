@@ -124,9 +124,10 @@ export default function LevelTestV2() {
               )}
               <ul className="lt2-trust" aria-label="عن الاختبار">
                 <li>بدون حساب</li>
-                <li>قرابة 10 دقائق</li>
+                <li>قرابة 15 دقيقة</li>
                 <li>النتيجة فوراً</li>
               </ul>
+              <p className="lt2-length">قرابة 15 دقيقة للأسئلة والاستماع. ومع الكتابة والتسجيل الصوتي يصير قرابة 25 دقيقة، والاثنين اختياريين.</p>
             </div>
 
             <figure className="lt2-card lt2-mock" aria-label="مثال على شكل النتيجة">
@@ -185,7 +186,7 @@ export default function LevelTestV2() {
         </section>
 
         <section className="lt2-wrap lt2-final">
-          <p className="lt2-h2" style={{ marginBottom: 18 }}>عشر دقائق، ونقطة بداية واضحة.</p>
+          <p className="lt2-h2" style={{ marginBottom: 18 }}>ربع ساعة تقريباً، ونقطة بداية واضحة.</p>
           <button type="button" className="lt2-cta" onClick={() => begin(!resume)}>{resume ? 'نكمل من حيث توقفنا' : 'نبدأ الاختبار'}</button>
         </section>
       </div>

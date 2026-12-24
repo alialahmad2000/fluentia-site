@@ -63,7 +63,7 @@ Names, exactly: «أكاديمية طلاقة» in Arabic and "Fluentia Academy"
 
 We take new students all the time; seats are limited, so we place applicants in turn.
 
-There is no free trial class: the subscription is monthly, so the first month is the real trial. What is free is the [level test](/level-test) (26 adaptive questions, about 10 minutes).
+There is no free trial class: the subscription is monthly, so the first month is the real trial. What is free is the [level test](/level-test) (26 adaptive questions, about 15 minutes).
 
 ## Key numbers you can quote
 
@@ -78,7 +78,7 @@ Documented as of 8 December 2026, taken as published from the platform and the s
 | 144 reading texts | Reading texts on the platform |
 | 12,000+ words | Vocabulary on the platform |
 | 191 verbs | Irregular verbs in the free [irregular verbs table](/verbs), with audio |
-| 26 questions | The free adaptive level test (about 10 minutes) |
+| 26 questions | The free adaptive level test (about 15 minutes) |
 | 11 fields | [Work English](/work-english) glossaries: medical, nursing, pharmacy, medical lab, accounting, banking, engineering, IT, marketing, HR, legal |
 | 1,531 mistakes | Logged by the platform in the writing and speaking of 33 learners between 4 April and 5 December 2026 |
 

@@ -35,7 +35,7 @@ Fluentia Academy trains the employees of companies and organisations in English 
 
 1. **Contact us** through [the registration form](/register?kind=business&from=en_business) or at [hi@fluentia.academy](mailto:hi@fluentia.academy), with the number of employees and the training goal (meetings, emails, presentations or interviews).
 2. **We send your organisation a quote** based on the number of employees, with the packages that suit them.
-3. **Each employee follows the same starting steps:** they choose a package and pay, then complete their details, and we place them by level and time. They can take the free [placement test](/level-test?src=en_business) first (26 questions, about 10 minutes).
+3. **Each employee follows the same starting steps:** they choose a package and pay, then complete their details, and we place them by level and time. They can take the free [placement test](/level-test?src=en_business) first (26 questions, about 15 minutes).
 4. **Each employee is placed at their level:** in a small group at the same level, or in one-to-one training if they need a curriculum built around their field.
 5. **Live classes begin**, and follow-up and communication take place on the Fluentia platform.
 

@@ -16,6 +16,7 @@ import { GOALS, g } from './content';
 import { resultFields, saveProgress, startAttempt, submitContact, uploadVoice } from './api';
 import { ltEvent, trackContact } from './events';
 import { sendLevelTestFallback } from '../../lib/leads/levelTestFallback';
+import { makeSaver } from './saver';
 import { addSeen, clearRun, hashStr, readRun, readSeen, writeRun } from './run';
 import SunMeter from './SunMeter';
 import ResultView from './ResultView';
@@ -74,16 +75,19 @@ export default function TestApp({ fresh, onExit }) {
     return () => { live = false; };
   }, []);
 
-  const ensureAtt = useCallback(async () => {
-    if (runRef.current.att) return runRef.current.att;
-    const r = await startAttempt(bank?.version || 'v2');
-    if (r?.id && r?.token) {
+  // One start request at a time: a quick visitor on a slow network used to open two rows for one test.
+  const starting = useRef(null);
+  const ensureAtt = useCallback(() => {
+    if (runRef.current.att) return Promise.resolve(runRef.current.att);
+    starting.current ??= startAttempt(bank?.version || 'v2').then((r) => {
+      starting.current = null;
+      if (!r?.id || !r?.token) return null;
       const att = { id: r.id, token: r.token };
       setRun((s) => ({ ...s, att }));
       runRef.current = { ...runRef.current, att };
       return att;
-    }
-    return null;
+    });
+    return starting.current;
   }, [bank]);
 
   useEffect(() => {
@@ -92,49 +96,69 @@ export default function TestApp({ fresh, onExit }) {
       const items = buildStage1(ix, stateFor(run), rng(run.seed + 1));
       setRun((s) => ({ ...s, queue: items.map((i) => i.id), idx: 0 }));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ix, run.seed]);
+
+  // The row starts here, once question 1 is on the screen: a row means the question was shown.
+  const shown = !!ix && run.queue.length > 0;
+  useEffect(() => {
+    if (!shown) return;
     ensureAtt().then((att) => {
       if (att && !runRef.current.responses.length) ltEvent('level_test_start', { attempt: att.id });
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ix]);
+  }, [shown]);
 
   /* ─── Persist every change; never lose a step ──────────────────────────── */
   useEffect(() => { writeRun(run); }, [run]);
 
-  const progress = useCallback(async (step, patch = {}, opts) => {
-    const att = await ensureAtt();
-    if (!att) return null;
+  const attRef = useRef(ensureAtt);
+  attRef.current = ensureAtt;
+  const [saver] = useState(() => makeSaver(async (step, patch, opts) => {
+    const att = await attRef.current();
+    return att ? saveProgress(att, step, patch, opts) : { error: 'network' };
+  }));
+  const progress = useCallback((step, patch = {}) => {
     const s = runRef.current;
-    return saveProgress(att, step, {
+    saver.save(step, {
       answers: s.trail,
       minutes: Math.max(1, Math.round((Date.now() - s.startedAt) / 60000)),
       left_page: s.tabSwitches,
       ...patch,
-    }, opts);
-  }, [ensureAtt]);
+    });
+  }, [saver]);
 
   /* ─── Integrity: leaving the tab mid-test (counted, never punished loudly) */
   const hiddenAt = useRef(0);
   const hiddenMs = useRef(0);
   useEffect(() => {
+    // Leaving the app or the page: what is not saved yet goes out now. On a phone the page may never come back.
+    let sent = '';
+    const onHide = () => {
+      const s = runRef.current;
+      const now = `${s.att?.id}:${s.phase}:${s.trail.length}:${s.tabSwitches}`;
+      if (!s.att || s.done || !s.trail.length || now === sent) return;
+      sent = now;
+      saver.now(stepOf(s), { answers: s.trail, left_page: s.tabSwitches });
+    };
     const onVis = () => {
       const testing = ['q', 'listen'].includes(runRef.current.phase);
       if (document.visibilityState === 'hidden') {
         hiddenAt.current = Date.now();
-        if (testing) setRun((s) => ({ ...s, tabSwitches: s.tabSwitches + 1 }));
+        if (testing) {
+          runRef.current = { ...runRef.current, tabSwitches: runRef.current.tabSwitches + 1 };
+          setRun((s) => ({ ...s, tabSwitches: s.tabSwitches + 1 }));
+        }
+        onHide();
       } else if (hiddenAt.current) {
         hiddenMs.current += Date.now() - hiddenAt.current;
         hiddenAt.current = 0;
       }
     };
-    const onHide = () => {
-      const s = runRef.current;
-      if (s.att && !s.done && s.trail.length) saveProgress(s.att, stepOf(s), { answers: s.trail, left_page: s.tabSwitches }, { keepalive: true });
-    };
     document.addEventListener('visibilitychange', onVis);
     window.addEventListener('pagehide', onHide);
     return () => { document.removeEventListener('visibilitychange', onVis); window.removeEventListener('pagehide', onHide); };
-  }, []);
+  }, [saver]);
 
   /* ─── Back button: stays on the current question ───────────────────────── */
   useEffect(() => {
@@ -183,9 +207,11 @@ export default function TestApp({ fresh, onExit }) {
     }
   }, [ix, run, progress]);
 
-  // A partial attempt is worth keeping: push the answer trail every 5 answers.
+  // A partial attempt is worth keeping: after every answer in stage 1, where most people leave, then every 5 answers.
   useEffect(() => {
-    if (run.trail.length && run.trail.length % 5 === 0) progress(stepOf(runRef.current));
+    const s = runRef.current;
+    const inStage1 = s.stage === 1 && s.phase === 'q' && s.idx < s.queue.length; // the last answer is saved by the stage end above
+    if (s.trail.length && (inStage1 || s.trail.length % 5 === 0)) progress(stepOf(s));
   }, [run.trail.length, progress]);
 
   const startStage = (stage) => {
@@ -234,7 +260,8 @@ export default function TestApp({ fresh, onExit }) {
     body = item ? (
       <Question key={id} item={item} passage={item.passage_id ? ix.passages.get(item.passage_id) : null}
         seed={run.seed} onAnswer={(served, choice, ms) => answer(item, served, choice, ms)} hiddenMs={hiddenMs}
-        kicker={item.passage_id ? 'اقرأ النص ثم أجب' : item.skill === 'use' ? 'اختر الرد المناسب' : 'اختر الإجابة الصحيحة'} gender={run.gender} />
+        kicker={item.passage_id ? 'اقرأ النص ثم أجب' : item.skill === 'use' ? 'اختر الرد المناسب' : 'اختر الإجابة الصحيحة'} gender={run.gender}
+        hint={run.stage === 1 && run.idx === 0 ? 'طبيعي تمر أسئلة صعبة، لأن الاختبار يجرّب أكثر من مستوى. وما في رجوع للسؤال السابق.' : ''} />
     ) : <main className="lt2-wrap lt2-step" aria-busy="true" />;
   } else if (run.phase === 'details') {
     body = <Details run={run} onDone={(name, gender) => {
@@ -300,7 +327,7 @@ export default function TestApp({ fresh, onExit }) {
     }} />;
   } else if (run.phase === 'result') {
     body = <ResultView run={run} setRun={setRun} ensureAtt={ensureAtt}
-      onRetake={() => { clearRun(); setRun(freshRun()); }} />;
+      onRetake={() => { clearRun(); saver.forget(); setRun(freshRun()); }} />;
   }
 
   return (
@@ -355,7 +382,7 @@ function stageDone(run, stage) {
 }
 
 /* ─── One question ──────────────────────────────────────────────────────── */
-function Question({ item, passage, seed, onAnswer, kicker, hiddenMs, disabled = false, children }) {
+function Question({ item, passage, seed, onAnswer, kicker, hiddenMs, hint = '', disabled = false, children }) {
   const served = useMemo(() => serve(item, rng(hashStr(`${seed}:${item.id}`))), [item, seed]);
   const [sel, setSel] = useState(null);
   const shown = useRef(Date.now());
@@ -394,7 +421,7 @@ function Question({ item, passage, seed, onAnswer, kicker, hiddenMs, disabled = 
       </div>
       <div className="lt2-actions">
         <button type="button" className="lt2-cta is-block" disabled={sel === null || disabled} onClick={submit}>التالي</button>
-        <p className="lt2-hint">ما في رجوع للسؤال السابق، وما تظهر الإجابة الصحيحة أثناء الاختبار.</p>
+        {hint && <p className="lt2-hint">{hint}</p>}
       </div>
     </main>
   );

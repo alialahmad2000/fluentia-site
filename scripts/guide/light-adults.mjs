@@ -83,7 +83,7 @@ export function adultsMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, ac
   <li>
     <span class="il-ad-n" aria-hidden="true">1</span>
     <h3 class="il-h3">اختبر مستواك</h3>
-    <p>مجاني، نحو 10 دقائق، ويحدد نقطة بدايتك.</p>
+    <p>مجاني، قرابة 15 دقيقة، ويحدد نقطة بدايتك.</p>
     <p class="il-ad-levels" aria-label="المستويات من Pre-A1 إلى C1"><span><bdi>Pre-A1</bdi></span><span><bdi>A1</bdi></span><span><bdi>A2</bdi></span><span><bdi>B1</bdi></span><span><bdi>B2</bdi></span><span><bdi>C1</bdi></span></p>
   </li>
   <li>

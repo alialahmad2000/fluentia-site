@@ -191,7 +191,7 @@ export default function WorkEnglishHub() {
 
         <aside className="we-cta">
           <h2>الخطوة التالية: معرفة المستوى</h2>
-          <p>اختبار تحديد المستوى المجاني: 26 سؤالاً ونحو 10 دقائق، ونتيجته على مقياس CEFR من Pre-A1 إلى C1.</p>
+          <p>اختبار تحديد المستوى المجاني: 26 سؤالاً وقرابة 15 دقيقة، ونتيجته على مقياس CEFR من Pre-A1 إلى C1.</p>
           <div className="links">
             <Button href="/level-test">اختبار تحديد المستوى</Button>
           </div>
@@ -220,7 +220,7 @@ export default function WorkEnglishHub() {
             <li><Link to="/guide/workplace-english-phrases">جمل إنجليزية للعمل<small>جمل جاهزة للإيميل والاجتماعات والمكالمات</small></Link></li>
             <li><Link to="/guide/english-for-job-interviews">أسئلة مقابلة العمل بالإنجليزي وأجوبتها<small>15 سؤالاً بإجابات مترجمة، وطريقة STAR، وأسئلة مقابلات البنوك</small></Link></li>
             <li><a href="/emails">نماذج إيميلات العمل بالإنجليزي<small>{__EMAIL_PAGES__} موضوعاً بنماذج جاهزة للنسخ مع الترجمة العربية: إجازة، اعتذار، شكر، استقالة، تقديم وظيفة</small></a></li>
-            <li><Link to="/level-test">اختبار تحديد مستوى إنجليزي مجاني<small>26 سؤالاً ونحو 10 دقائق</small></Link></li>
+            <li><Link to="/level-test">اختبار تحديد مستوى إنجليزي مجاني<small>26 سؤالاً وقرابة 15 دقيقة</small></Link></li>
           </ul>
           <div className="il-jump il-worklinks we-work">
             <h3>{WORK_LINKS_HEAD}</h3>

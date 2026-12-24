@@ -254,7 +254,7 @@ function Success({ info, heading }) {
       {group ? (
         <>
           <p className="dc-next">القروب يبدأ أول ما يكتمل، ونتواصل معك قبلها.</p>
-          <p className="ja-p">وفي الأثناء، خذ اختبار تحديد المستوى المجاني (نحو 10 دقائق) عشان نحطك في القروب المناسب.</p>
+          <p className="ja-p">وفي الأثناء، خذ اختبار تحديد المستوى المجاني (قرابة 15 دقيقة) عشان نحطك في القروب المناسب.</p>
           <div className="dc-actions">
             <button type="button" className="ja-btn ja-btn--primary ja-btn--big" onClick={goLevelTest}>ابدأ اختبار تحديد المستوى</button>
             <a className="ja-btn" href="/">الصفحة الرئيسية</a>
