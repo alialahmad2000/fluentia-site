@@ -4,6 +4,7 @@ import { track } from '../../lib/track';
 import { telHref, CONTACT } from '../../lib/contact';
 import { guestCall, loadMoyasar } from '../../lib/guestCheckout';
 import { checkoutTouch } from '../../lib/siteCheckout';
+import { declineReason, dropTry, keepTry, lastTry } from '../../lib/payTry';
 import { MEETING_FEE_SAR } from '../../content/paidMeeting';
 import PayTerms from '../../components/PayTerms';
 
@@ -32,6 +33,7 @@ const ERR = {
 const RECHECK_MS = [4000, 8000, 15000]; // quiet checks after a payment that is not confirmed yet
 
 export default function MeetingCheckout() {
+  const [live, setLive] = useState(false); // before React owns the page, a press would send the form the browser's way and reload it empty
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -41,9 +43,16 @@ export default function MeetingCheckout() {
   const [err, setErr] = useState('');
   const [bad, setBad] = useState({});
   const [co, setCo] = useState(null);
-  const [result, setResult] = useState(null); // null | 'checking' | { paid } | { wait: 'pending' | 'unknown' } | { failed, message }
+  const [result, setResult] = useState(null); // null | 'checking' | { paid } | { wait: 'pending' | 'unknown' } | { failed, why }
   const [down, setDown] = useState(false); // meeting_start could not reach the server → register button
   const holder = useRef(null);
+
+  // What was typed before React was ready, or before a declined card (this tab only). After mount: the page is prerendered, so the
+  // first render must match the HTML.
+  useEffect(() => {
+    const was = lastTry('meeting'), kept = (k) => (v) => v || document.getElementById(`mc-${k}`)?.value || was[k] || '';
+    setLive(true); setName(kept('name')); setPhone(kept('phone')); setEmail(kept('email')); setTimes(kept('times'));
+  }, []);
 
   // Back from Moyasar: verify on the server (never trust the URL).
   const run = useRef(0); // only the newest check may answer
@@ -55,8 +64,8 @@ export default function MeetingCheckout() {
     if (quiet !== true) setResult('checking');
     const r = await guestCall({ action: 'verify', checkout_id: cid, id });
     if (mine !== run.current) return;
-    if (r && r.ok && r.paid) setResult({ paid: true });
-    else if (r && r.ok && r.status === 'failed') setResult({ failed: true, message: r.message || q.get('message') || '' });
+    if (r && r.ok && r.paid) { dropTry('meeting'); setResult({ paid: true }); }
+    else if (r && r.ok && r.status === 'failed') setResult({ failed: true, why: declineReason(r.message) });
     // not an answer yet, or no answer from the server: never claim either way
     else setResult((was) => ({ wait: r && r.ok ? 'pending' : 'unknown', n: ((was && was.n) || 0) + 1 }));
   }, []);
@@ -108,6 +117,7 @@ export default function MeetingCheckout() {
     const first = Object.keys(b)[0];
     if (first) { setErr(ERR[`${first === 'name' ? 'bad_name' : first === 'phone' ? 'bad_phone' : first === 'email' ? 'bad_email' : 'times_required'}`]); return; }
     setBusy(true);
+    keepTry('meeting', { name: name.trim(), phone: ph, email: email.trim(), times: times.trim() });
     const r = await guestCall({ action: 'meeting_start', name: name.trim(), phone: ph, email: email.trim(), note: times.trim(), hp, ...checkoutTouch() });
     setBusy(false);
     if (!r || !r.ok) {
@@ -120,6 +130,9 @@ export default function MeetingCheckout() {
     }
     track('form_submit', { form_id: 'meeting' });
     setDown(false);
+    // a new try: the words and the address of the last one must not come back with a reload or the back button
+    setResult(null);
+    if (/[?&]cid=/.test(window.location.search)) window.history.replaceState(window.history.state, '', window.location.pathname);
     setCo(r);
   };
 
@@ -152,7 +165,7 @@ export default function MeetingCheckout() {
     <section className="sx-box sx-box--white" id="pay" aria-labelledby="jx-pay-h">
       <h2 className="sx-h2" id="jx-pay-h">اطلب لقاءك المبدئي</h2>
       {result && result.failed && (
-        <p className="sx-warn" role="alert">ما تمت عملية الدفع، وما انسحب منك أي مبلغ. <a {...telProps}>اتصل بنا أو راسلنا على البريد</a> إذا تحتاج مساعدة.</p>
+        <p className="sx-warn" role="alert">ما تمت عملية الدفع، وما انسحب منك أي مبلغ. {result.why ? `${result.why} ` : ''}تقدر تعيد المحاولة أو تستخدم بطاقة ثانية. <a {...telProps}>اتصل بنا أو راسلنا على البريد</a> إذا تحتاج مساعدة.</p>
       )}
       {!co ? (
         <form data-form="meeting" className="sx-form" onSubmit={submit} noValidate style={{ width: '100%' }}>
@@ -170,7 +183,7 @@ export default function MeetingCheckout() {
           {down && (
             <a className="il-btn il-btn--primary" {...regBook} data-testid="meeting-register">سجّل اهتمامك</a>
           )}
-          <button type="submit" className={`il-btn il-btn--${down ? 'secondary' : 'primary'}`} disabled={busy}>{busy ? 'لحظات…' : down ? 'إعادة المحاولة' : `ادفع ${MEETING_FEE_SAR} ريال`}</button>
+          <button type={live ? 'submit' : 'button'} className={`il-btn il-btn--${down ? 'secondary' : 'primary'}`} disabled={busy}>{busy ? 'لحظات…' : down ? 'إعادة المحاولة' : `ادفع ${MEETING_FEE_SAR} ريال`}</button>
           <PayTerms />
           <small>مدى أو Apple Pay أو البطاقة (فيزا، ماستركارد) عبر صفحة مُيسّر الآمنة. بيانات بطاقتك ما تمر علينا ولا نحفظها.</small>
         </form>

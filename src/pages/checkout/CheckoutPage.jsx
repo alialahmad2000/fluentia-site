@@ -10,6 +10,7 @@ import {
   loadMoyasar, priceUnit, saudiPhone, sarFromHalalas, soldOut, staticPriceSar,
 } from '../../lib/siteCheckout';
 import { rememberOrder, unfinishedOrder } from '../programs/order';
+import { keepTry, lastTry } from '../../lib/payTry';
 import { putSigned } from '../apply/api';
 import CoHeader from './CoHeader';
 import InviteRow, { useInviteCode } from './InviteCode';
@@ -192,12 +193,23 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [sumOpen, setSumOpen] = useState(false); // mobile «تفاصيل الطلب» bar, closed by default
-  const [failed, setFailed] = useState(() => (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('failed') === '1'));
+  const [failed, setFailed] = useState(false);
+  const [live, setLive] = useState(false); // React owns the page: before that a press would send the form the browser's way and reload it empty
+  const [why, setWhy] = useState(''); // the bank's reason, brought back by the welcome page
   const holder = useRef(null);
   const phoneRef = useRef(null);
   const startedFor = useRef('');
   const initFired = useRef(false);
   const inv = useInviteCode();
+
+  // After mount, because these pages are prerendered and the first render must match the HTML: a declined card and its reason, then the
+  // number, which is what was typed before React was ready, or the one from the last try (a declined card, the back button).
+  useEffect(() => {
+    const was = lastTry('checkout');
+    setLive(true);
+    if (new URLSearchParams(window.location.search).get('failed') === '1') { setFailed(true); setWhy(was.why || ''); }
+    if (!offer) setPhone((p) => p || phoneRef.current?.value || was.phone || '');
+  }, [offer]);
 
   // Config: 6 s, then the fallback (cfg false) and ONE quiet retry; a late answer brings the normal checkout back by itself.
   useEffect(() => {
@@ -267,6 +279,12 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
   const code = prog ? null : inv.applied;
   const start = useCallback(async (ph) => {
     setBusy(true); setErr('');
+    keepTry('checkout', { ...(offer ? {} : { phone: ph }), why: '' });
+    // a new try: «ما انسحب منك أي مبلغ» was about the last one, and must not come back with a reload or the back button
+    try {
+      const u = new URL(window.location.href);
+      if (u.searchParams.has('failed')) { u.searchParams.delete('failed'); window.history.replaceState(window.history.state, '', u.pathname + u.search); }
+    } catch { /* fine */ }
     const invite = code ? { invite_code: code } : {};
     const r = offer
       ? await checkoutCall({ action: 'start', offer: offer.o, hp, ...invite, src: checkoutSrc({ page: `checkout_offer_${slug}` }), ...checkoutTouch() })
@@ -341,6 +359,8 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
 
   const edit = () => { setCo(null); setGo(''); startedFor.current = ''; setErr(''); setFailed(false); setMethod('card'); };
   const retry = () => { setFailed(false); setErr(''); startedFor.current = ''; setCo(null); };
+  // after a declined card: straight to the card form with the same number (a per-lead link has its form open already)
+  const again = () => { setFailed(false); if (!co) proceed(); };
 
   const regHelp = useMemo(() => checkoutRegisterProps(slug, 'checkout_help'), [slug]);
   const locked = !!co || busy || !!offer;
@@ -425,8 +445,8 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                 {failed && (
                   <div className="co-alert" role="alert">
                     <p className="co-alert-h">ما تمت عملية الدفع</p>
-                    <p className="co-alert-p">ما انسحب منك أي مبلغ. تقدر تعيد المحاولة أو تستخدم بطاقة ثانية{canTransfer ? '، أو تختار التحويل البنكي' : ''}.</p>
-                    <button type="button" className="co-btn co-btn--small" onClick={retry}>إعادة المحاولة</button>
+                    <p className="co-alert-p">{why ? `${why} ` : ''}ما انسحب منك أي مبلغ. تقدر تعيد المحاولة أو تستخدم بطاقة ثانية{canTransfer ? '، أو تختار التحويل البنكي' : ''}.</p>
+                    <button type="button" className="co-btn co-btn--small" onClick={again}>إعادة المحاولة</button>
                   </div>
                 )}
 
@@ -474,7 +494,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                     ) : busy ? (
                       <p className="co-wait">نجهّز الدفع…</p>
                     ) : askGo ? (
-                      <button type="submit" className="co-btn co-btn--primary co-go" data-cta="checkout_continue">متابعة إلى الدفع</button>
+                      <button type={live ? 'submit' : 'button'} className="co-btn co-btn--primary co-go" data-cta="checkout_continue">متابعة إلى الدفع</button>
                     ) : (
                       <p className="co-wait">{waitText}</p>
                     )}

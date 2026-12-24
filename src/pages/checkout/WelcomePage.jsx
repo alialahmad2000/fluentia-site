@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { fireTikTokCompletePayment } from '../../lib/tiktokPixel';
 import { track } from '../../lib/track';
 import { hashedId } from '../../lib/cleanUrl';
+import { declineReason, dropTry, keepTry } from '../../lib/payTry';
 import { checkoutCall, sarFromHalalas, saudiPhone, toWestern } from '../../lib/siteCheckout';
 import AfterPay from '../programs/AfterPay';
 import CoHeader from './CoHeader';
@@ -82,7 +83,8 @@ export default function WelcomePage() {
         ref = v.ref;
         try { window.history.replaceState(null, '', `/checkout/welcome?ref=${encodeURIComponent(ref)}`); } catch { /* fine */ }
       } else if (v && v.ok && v.status === 'failed') {
-        // a definite "not paid": back to the same checkout, retry possible, nothing marked paid
+        // a definite "not paid": back to the same checkout with the bank's reason, retry possible, nothing marked paid
+        keepTry('checkout', { why: declineReason(v.message) });
         window.location.replace(back(pkg));
         return;
       } else if (v && v.ok) {
@@ -109,6 +111,7 @@ export default function WelcomePage() {
     setInfo(g);
     setState({ phase: g.kind === 'program' ? 'program' : g.registered ? 'done' : 'form' });
     if (!g.paid) return;
+    dropTry('checkout');
 
     // CompletePayment: server says paid → once per payment on this device.
     const key = `dc_paid_${ref.slice(0, 24)}`;
