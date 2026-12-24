@@ -107,7 +107,9 @@ export function enhanceHeader(header) {
   // a link in the sheet: close first, navigate once the history entry is gone (as the homepage does)
   on(menu, "click", (e) => {
     const a = e.target.closest && e.target.closest(".il-sheet a[href]");
-    if (!a || a.__regGo || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!a || a.__regGo || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    // a new tab («دخول الطلاب»): let the browser open it, then close the menu behind it
+    if (a.target === "_blank") { window.setTimeout(() => close({ focus: false }), 0); return; }
     e.preventDefault();
     if (a.hasAttribute("data-register")) {
       // «سجّل اهتمامك»: close the menu, then let the page's registration opener take the same tap (the sheet opens in place)

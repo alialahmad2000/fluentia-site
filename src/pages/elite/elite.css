@@ -48,13 +48,13 @@
 .el-wrap { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: 24px; }
 @media (min-width: 760px) { .el-wrap { padding-inline: 48px; } }
 
-/* header (the wordmark keeps the brand face, Kufam) */
-.el-top { border-block-end: 1px solid var(--el-rule); }
-.el-top-in { display: flex; align-items: center; justify-content: space-between; min-height: 72px; padding-block-start: env(safe-area-inset-top); }
+/* header: the site's shared one. This strip only holds the room under the fixed bar. */
+.el .il.el-shared { min-height: calc(68px + env(safe-area-inset-top, 0px)); background: var(--il-navy); }
+@media (min-width: 1024px) { .el .il.el-shared { min-height: calc(84px + env(safe-area-inset-top, 0px)); } }
+
+/* the small wordmark in the footer keeps the brand face, Kufam */
 .el-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: var(--el-ivory); font-family: "Kufam", "Tajawal", sans-serif; font-weight: 800; font-size: 23px; line-height: 1; }
 .el-mark { display: block; flex: none; color: var(--el-ivory); }
-.el-top-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--el-muted); font-size: 15.5px; text-decoration: none; }
-@media (hover: hover) { .el-top-link:hover { color: var(--el-ivory); } }
 
 /* hero: an engraved invitation. The frame (four 1px brass lines) is drawn once on load. */
 .el-hero { position: relative; margin: clamp(12px, 1.8vw, 28px); padding-block: clamp(72px, 11vw, 152px) clamp(64px, 9vw, 120px); text-align: center; }

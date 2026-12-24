@@ -374,7 +374,7 @@ export default function Header({ page = "home", solidAt = 80 }) {
                     سجّل اهتمامك
                   </a>
                   <span aria-hidden="true" className="fxm-dot">·</span>
-                  <a href={NAV.studentLogin.href} target="_blank" rel="noopener noreferrer" className="fxm-minor-link">
+                  <a href={NAV.studentLogin.href} target="_blank" rel="noopener noreferrer" className="fxm-minor-link" onClick={() => window.setTimeout(() => closeMenu({ focusToggle: false }), 0)}>
                     {NAV.studentLogin.label}
                   </a>
                 </div>
