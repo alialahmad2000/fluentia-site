@@ -183,6 +183,62 @@
       "destination": "/en/careers.html"
     },
     {
+      "source": "/careers/sales-lead",
+      "destination": "/careers/sales-lead.html"
+    },
+    {
+      "source": "/en/careers/sales-lead",
+      "destination": "/en/careers/sales-lead.html"
+    },
+    {
+      "source": "/careers/academic-director",
+      "destination": "/careers/academic-director.html"
+    },
+    {
+      "source": "/en/careers/academic-director",
+      "destination": "/en/careers/academic-director.html"
+    },
+    {
+      "source": "/careers/student-success",
+      "destination": "/careers/student-success.html"
+    },
+    {
+      "source": "/en/careers/student-success",
+      "destination": "/en/careers/student-success.html"
+    },
+    {
+      "source": "/careers/creator-teacher",
+      "destination": "/careers/creator-teacher.html"
+    },
+    {
+      "source": "/en/careers/creator-teacher",
+      "destination": "/en/careers/creator-teacher.html"
+    },
+    {
+      "source": "/careers/growth-lead",
+      "destination": "/careers/growth-lead.html"
+    },
+    {
+      "source": "/en/careers/growth-lead",
+      "destination": "/en/careers/growth-lead.html"
+    },
+    {
+      "source": "/careers/operations-lead",
+      "destination": "/careers/operations-lead.html"
+    },
+    {
+      "source": "/en/careers/operations-lead",
+      "destination": "/en/careers/operations-lead.html"
+    },
+    {
+      "source": "/careers/b2b-lead",
+      "destination": "/careers/b2b-lead.html"
+    },
+    {
+      "source": "/en/careers/b2b-lead",
+      "destination": "/en/careers/b2b-lead.html"
+    },
+    {
       "source": "/private",
       "destination": "/private.html"
     },
