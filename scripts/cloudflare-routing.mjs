@@ -71,6 +71,9 @@ export const CLIENT_ONLY_ROUTES = [
   // their link preview lives on /elite. Without these rules they would answer the 404 shell.
   "/checkout/elite",
   "/checkout/full-fluency",
+  // 2026-12-24 self-study programs: shells too (noindex). Their link preview lives on the program's own page.
+  "/checkout/step",
+  "/checkout/ielts",
   // 2026-11-25 «لا حجز ذاتي»: old booking-style URLs → the neutral note (RequestReceivedPage.jsx). noindex.
   "/book",
   "/booking",

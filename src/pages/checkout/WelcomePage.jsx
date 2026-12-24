@@ -5,6 +5,7 @@ import { fireTikTokCompletePayment } from '../../lib/tiktokPixel';
 import { track } from '../../lib/track';
 import { hashedId } from '../../lib/cleanUrl';
 import { checkoutCall, sarFromHalalas, saudiPhone, toWestern } from '../../lib/siteCheckout';
+import AfterPay from '../programs/AfterPay';
 import CoHeader from './CoHeader';
 import '../apply/apply.css';
 import './checkout.css';
@@ -15,6 +16,7 @@ import './co.css';
  *   ?cid=<checkout>&id=<moyasar payment>&pkg=<slug>&status=…  (Moyasar's return): we ask the SERVER whether it is paid; the URL proves nothing.
  *   ?ref=<opaque token>                                       (after verification, and the link the buyer can come back to).
  * Paid → «تم الدفع»: name, email, age (+ guardian under 12), goal (optional) → success screen.
+ * A self-study program (kind 'program') has its own steps after paying: ../programs/AfterPay.jsx.
  * CompletePayment fires here only, once per payment (localStorage guard), only for a server-verified paid checkout.
  */
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i;
@@ -47,7 +49,7 @@ function writeLevelTestPrefill({ name, phone, age, goal }) {
 }
 
 export default function WelcomePage() {
-  const [state, setState] = useState({ phase: 'checking' }); // checking | retry | bad | unpaid | form | done
+  const [state, setState] = useState({ phase: 'checking' }); // checking | retry | bad | unpaid | form | done | program
   const [info, setInfo] = useState(null);
   const refRef = useRef('');
   const heading = useRef(null);
@@ -88,10 +90,11 @@ export default function WelcomePage() {
     const g = await checkoutCall({ action: 'get', ref });
     if (!g || !g.ok) { setState({ phase: 'retry' }); return; }
     if (!g.found) { setState({ phase: 'bad' }); return; }
-    if (!g.paid) { setState({ phase: 'unpaid', pkg: g.package }); return; }
+    if (!g.paid && g.state !== 'refunded') { setState({ phase: 'unpaid', pkg: g.package }); return; }
     refRef.current = ref;
     setInfo(g);
-    setState({ phase: g.registered ? 'done' : 'form' });
+    setState({ phase: g.kind === 'program' ? 'program' : g.registered ? 'done' : 'form' });
+    if (!g.paid) return;
 
     // CompletePayment: server says paid → once per payment on this device.
     const key = `dc_paid_${ref.slice(0, 24)}`;
@@ -157,6 +160,7 @@ export default function WelcomePage() {
           )}
           {state.phase === 'form' && info && <RegisterForm info={info} refToken={refRef.current} heading={heading} onDone={(patch) => { setInfo((i) => ({ ...i, ...patch })); setState({ phase: 'done' }); }} />}
           {state.phase === 'done' && info && <Success info={info} heading={heading} />}
+          {state.phase === 'program' && info && <AfterPay info={info} refToken={refRef.current} heading={heading} />}
         </section>
       </main>
     </div>

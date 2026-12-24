@@ -30,7 +30,7 @@ import {
 import JobView, { JobRows } from "./JobView";
 import { JOB_CONTENT } from "./jobsContent";
 import { JOB_SLUGS, jobPath } from "./jobSlugs";
-import { fetchJobs, countView } from "./jobStatus";
+import { fetchJobs, countView, jobState } from "./jobStatus";
 // inner-light P9: on the light system (site header + footer, light tokens). Words, links, events, the bot, the
 // recording and every call are unchanged; the old LegalFooter's links are in the site footer.
 import { LightPage } from "../../inner-light";
@@ -1070,6 +1070,8 @@ export default function CareersPage({ lang = "ar", job = "" }) {
   const [pledge, setPledge] = useState(null); // the trial-commitment pledge: the last step before submitting
   const [pledgeMsg, setPledgeMsg] = useState(""); // set after «ما أقدر ألتزم»
   const [preview, setPreview] = useState(false); // read after hydration: the prerendered HTML has no query string
+  // while every leadership job is hidden, paused or past, the list page does not say we are hiring for one
+  const noLead = !preview && jobs !== null && !JOB_SLUGS.some((x) => jobState(jobs, x) === "open");
   const formRef = useRef(null);
   const gender = app?.basics?.gender || "";
 
@@ -1358,7 +1360,7 @@ export default function CareersPage({ lang = "ar", job = "" }) {
   return (
     <LangCtx.Provider value={en ? "en" : "ar"}>
     <LightPage path={basePath} lang={en ? "en" : "ar"} chunk="CareersPage">
-    <div className="cr-root" data-chat-hide={inFlow ? "" : undefined} dir={en ? "ltr" : "rtl"} lang={en ? "en" : "ar"} style={{ "--rise": RISE_OF[stage] ?? 0 }}>
+    <div className="cr-root" data-chat-hide={inFlow || (jobSlug && role === posId(jobSlug)) ? "" : undefined} dir={en ? "ltr" : "rtl"} lang={en ? "en" : "ar"} style={{ "--rise": RISE_OF[stage] ?? 0 }}>
       <style>{css}</style>
       <Seo path={basePath} />
       {en ? <Helmet htmlAttributes={{ lang: "en", dir: "ltr" }} /> : null}
@@ -1399,11 +1401,11 @@ export default function CareersPage({ lang = "ar", job = "" }) {
           <section className="cr-hero">
             <p className="cr-eyebrow">Careers at Fluentia Academy</p>
             <h1>Join the <span className="cr-grad">Fluentia</span> team</h1>
-            <p className="cr-lead">We're hiring for leadership roles, plus English trainers and admissions advisors — fully remote.</p>
+            <p className="cr-lead">{noLead ? "We're hiring English trainers and admissions advisors — fully remote." : "We're hiring for leadership roles, plus English trainers and admissions advisors — fully remote."}</p>
             <ul className="cr-facts">
               <li>Fully remote</li>
               <li>Flexible hours</li>
-              <li>Apply in 10 to 15 minutes</li>
+              <li>{noLead ? "Apply in ~10 minutes" : "Apply in 10 to 15 minutes"}</li>
             </ul>
           </section>
           <div className="cr-horizon" aria-hidden="true"><DawnSun id="cr-sun" /></div>
@@ -1441,11 +1443,11 @@ export default function CareersPage({ lang = "ar", job = "" }) {
           <section className="cr-how" aria-labelledby="cr-how-h">
             <h2 className="cr-sec-h" id="cr-how-h">How it works</h2>
             <ol>
-              <li><b>Share your details</b><span>Your name, phone number and city — plus your CV for trainer roles. For leadership roles a CV is optional.</span></li>
-              <li><b>Chat with our hiring assistant</b><span>Written questions about your experience, then short voice recordings. Leadership roles add a situation from the job, expectation questions and a trial pledge.</span></li>
+              <li><b>Share your details</b><span>Your name, phone number and city — plus your CV for trainer roles.{noLead ? "" : " For leadership roles a CV is optional."}</span></li>
+              <li><b>Chat with our hiring assistant</b><span>Written questions about your experience, then short voice recordings.{noLead ? "" : " Leadership roles add a situation from the job, expectation questions and a trial pledge."}</span></li>
               <li><b>We review every application</b><span>If you are shortlisted, you receive an email inviting you to a short interview.</span></li>
             </ol>
-            <p className="cr-how-total">About 15 minutes for leadership roles and 10 for the other roles. Your details stay confidential.</p>
+            <p className="cr-how-total">{noLead ? "It all takes about 10 minutes, and your details stay confidential." : "About 15 minutes for leadership roles and 10 for the other roles. Your details stay confidential."}</p>
           </section>
         </div>
       )}
@@ -1455,7 +1457,7 @@ export default function CareersPage({ lang = "ar", job = "" }) {
           <section className="cr-hero">
             <p className="cr-eyebrow">وظائف في أكاديمية طلاقة</p>
             <h1>انضم لفريق <span className="cr-grad">طلاقة</span></h1>
-            <p className="cr-lead">أكاديمية طلاقة تعلّم البالغين في السعودية الإنجليزي أونلاين، على منصّتها الخاصة. نوظّف أدوارًا قيادية، ومستشاري قبول ومدرّبين.</p>
+            <p className="cr-lead">أكاديمية طلاقة تعلّم البالغين في السعودية الإنجليزي أونلاين، على منصّتها الخاصة. {noLead ? "نوظّف مستشاري قبول ومدرّبين." : "نوظّف أدوارًا قيادية، ومستشاري قبول ومدرّبين."}</p>
             <ul className="cr-facts">
               <li>عن بُعد بالكامل</li>
               <li>فريق صغير وقريب</li>
@@ -1496,12 +1498,12 @@ export default function CareersPage({ lang = "ar", job = "" }) {
           <section className="cr-how" aria-labelledby="cr-how-h">
             <h2 className="cr-sec-h" id="cr-how-h">كيف يتم التقديم</h2>
             <ol>
-              <li><b>اختيار الوظيفة والبيانات</b><span>الاسم ورقم الجوال والمدينة. السيرة الذاتية مطلوبة للمدرّبين، واختيارية للوظائف القيادية.</span></li>
-              <li><b>محادثة كتابية</b><span>أسئلة عن خبرتك مع مساعد التوظيف. وفي الوظائف القيادية: موقف من الشغل، وأسئلة عن توقعاتك، وتعهّد بالتجربة.</span></li>
+              <li><b>اختيار الوظيفة والبيانات</b><span>الاسم ورقم الجوال والمدينة. السيرة الذاتية مطلوبة للمدرّبين{noLead ? "." : "، واختيارية للوظائف القيادية."}</span></li>
+              <li><b>محادثة كتابية</b><span>أسئلة عن خبرتك مع مساعد التوظيف.{noLead ? "" : " وفي الوظائف القيادية: موقف من الشغل، وأسئلة عن توقعاتك، وتعهّد بالتجربة."}</span></li>
               <li><b>تسجيل صوتي</b><span>تسجيلات قصيرة بصوتك، نسمع فيها طريقة كلامك. لمستشاري القبول: تعريف بنفسك ومكالمتين تمثيليتين قصيرتين.{" "}وفي التقديم العام: تعريف بنفسك ومهمة قصيرة من مجالك.</span></li>
               <li><b>المراجعة</b><span>الفريق يراجع كل طلب بعناية، واللي يترشّح للمقابلة يوصله إيميل فيه الدعوة.</span></li>
             </ol>
-            <p className="cr-how-total">التقديم حوالي 15 دقيقة للوظائف القيادية، و10 دقائق لوظائف الفريق. وبياناتك تبقى سرّية.</p>
+            <p className="cr-how-total">{noLead ? "كل الخطوات تاخذ حوالي 10 دقائق، وبياناتك تبقى سرّية." : "التقديم حوالي 15 دقيقة للوظائف القيادية، و10 دقائق لوظائف الفريق. وبياناتك تبقى سرّية."}</p>
           </section>
         </div>
       )}
