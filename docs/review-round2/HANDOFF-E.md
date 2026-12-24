@@ -52,7 +52,7 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 | P5 | **N11 app public pages** (`/try`, `/enroll`, `/join`, join portal, `/partners`…) on the same layer and identity; WhatsApp one-value; `/join` load error after a deploy | DONE |
 | P6 | **N11 admin «تحليلات الموقع»**, old + new admin | DONE |
 | P7 | **Site carry-over UI**: «راسلنا» position (1), careers print (2), mobile menu (7), «سجّل اهتمامك» sheet (8) | DONE |
-| P8 | **Services**: N5 email, careers Turnstile (3), voice transcription (4), seats end to end (5) | TODO |
+| P8 | **Services**: N5 email, careers Turnstile (3), voice transcription (4), seats end to end (5) | DONE |
 | P9 | **Final QA on production**, whole round, fix what fails (independent of P1 to P8) | TODO |
 | P10 | **`FINAL-REPORT.md`**: every ID of the round re-verified live | TODO |
 
@@ -281,3 +281,18 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 
 **«تنتظر علي»** (noted before P8)
 - Soft-deleted CRM leads stay hidden when the person registers again. Counted 2026-12-24 by phone, forms sent after the deletion: 1 real person, `crm_leads` `e00436ec-1db2-420c-bb45-8114b48f5cca`, deleted 2026-12-05, registered again 2026-12-09, plus our own test row. Nothing restored. Recommendation: a new registration should bring the lead back to the CRM as new.
+
+## P8 · Services (N5, carry-over 3, 4, 5) · DONE (2026-12-24, Riyadh)
+**Done**
+- **N5 email:** one test from noreply@ through `send-email` (`email_log` id 2591, source `round2-e-n5-delivery-test`). It **arrived in the fluentia.sa@gmail.com Inbox** (seen in Chrome /u/1), so the hi@ route works. MX, SPF, DMARC records intact. Every literal `mailto:` checked on /, /prices, /privacy, /terms, /careers is hi@; no `ali@` there. The routing rule screen itself was not opened (API token gets 403).
+- **3 Turnstile:** code ready and live, **check still off** (no widget or keys). Form stays usable if the widget fails; server uses its own secret `HIRING_TURNSTILE_SECRET` and lets applicants through, with a tighter rate limit, when the check cannot run. `hiring-interview` v51, verify_jwt stays false. New careers bundle seen on production.
+- **4 Voice transcription:** free fallback to our Workers AI whisper for signed-in students' speaking tools, secret `STT_STUDENT_CF_CAP=5000` (0 = off), 8 functions deployed. Live test with the test student on `library-shadow-score`: 200 with a correct transcript. Hiring had used about 8000 neurons that day, so students get no fallback until 03:00 Riyadh. The other 7 functions were not called live.
+- **5 Seats:** `seat_counters` asas 3, tamayuz 3. The same «باقي 3 مقاعد» on /, /prices, /checkout/asas, /checkout/tamayuz, /waves. Admin path proven in a rolled-back transaction (`seat_counters_set` 2 / 0 changed both public sources); live values never changed. The admin button itself was not clicked. No code change.
+
+**Commits:** site `da14edc`, `a63640a`; LMS `fbc9ff5a`, `a14f8fc9` + changelog.
+
+**«تنتظر علي»** (added by P8)
+- Cloudflare → Turnstile → add widget (hostnames fluentia.academy, fluentia-site.pages.dev, mode Managed). Site key → Pages project `fluentia-site` variable `VITE_TURNSTILE_SITEKEY` (Production and Preview), redeploy; **then** the secret → Supabase edge secret `HIRING_TURNSTILE_SECRET` (never `TURNSTILE_SECRET`, it is shared with other forms). Or give the API token Turnstile:Edit.
+- AI credit: OpenAI, fal, ElevenLabs are still empty; AI voice output (TTS) stays down.
+
+**Seen, not fixed:** `library_shadow_attempts` got no row from the live test (latest row 2026-07-19); `ai_usage` still logs a whisper-1 cost when the free fallback served; `RESEND_API_KEY` in the local `.env.backend` is invalid (production sending works).
