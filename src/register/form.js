@@ -28,6 +28,9 @@ export function cleanLocation(s, fallback) {
 export function createForm({ ctx = {}, onClose } = {}) {
   const id = "rg" + ++uid;
   const draft = loadDraft();
+  // There is no IELTS package: an old link, page or draft that says so means private training, with IELTS as the goal.
+  if (ctx.pkg === "ielts") ctx = { ...ctx, pkg: "private", goal: ctx.goal || "ielts" };
+  if (draft.pkg === "ielts") draft.pkg = "private";
   const biz = ctx.kind === "business"; // /business: a company asks, so it gives the company and the team size
   const v = {
     name: ctx.name ?? draft.name ?? "",
