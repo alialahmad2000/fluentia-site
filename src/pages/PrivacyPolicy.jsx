@@ -82,7 +82,10 @@ export default function PrivacyPolicy() {
           <strong>ElevenLabs</strong> — توليد الصوت لتدريب النطق داخل LMS.
         </li>
         <li>
-          <strong>Anthropic Claude API</strong> — المساعد التعليمي داخل LMS، و«مستشار طلاقة» (محادثة القبول في الموقع): نص رسائلك فيها يُعالَج لتوليد الرد.
+          <strong>OpenAI و ElevenLabs و fal.ai و Cloudflare Workers AI</strong> — تحويل تسجيلاتك الصوتية داخل LMS إلى نص لإعطائك ملاحظات.
+        </li>
+        <li>
+          <strong>Anthropic Claude API</strong> — المساعد التعليمي وتقييم كتابتك وكلامك داخل LMS، و«مستشار طلاقة» (محادثة القبول في الموقع): نص رسائلك فيها يُعالَج لتوليد الرد.
         </li>
         <li>
           <strong>Resend</strong> — إرسال البريد الإلكتروني المعاملاتي.
@@ -285,7 +288,8 @@ export default function PrivacyPolicy() {
           <p>
             <strong>We share data with:</strong> Moyasar (SAMA-licensed payment gateway: payments, monthly renewals
             and tokenized card storage), Google Workspace, Supabase, Cloudflare, ElevenLabs,
-            Anthropic (the LMS assistant and the «مستشار طلاقة» admissions chat on this site), Resend,
+            OpenAI, ElevenLabs, fal.ai and Cloudflare Workers AI (turning your LMS voice recordings into text for feedback),
+            Anthropic (the LMS assistant, feedback on your writing and speaking, and the «مستشار طلاقة» admissions chat on this site), Resend,
             Google Analytics 4 (site statistics, with analytics consent only), PostHog (EU servers; pages and buttons used,
             click and scroll maps, and an interactive session replay with every input field hidden, with analytics consent only;
             payment pages and application forms are not recorded), Google Ads, TikTok Ads (with marketing consent only; a one-way SHA-256 hash of the phone
