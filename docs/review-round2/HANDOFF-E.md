@@ -46,7 +46,7 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 | # | Phase | Status |
 |---|---|---|
 | P1 | **N11 audit + design**: every tracker and event really firing per page type, broken / duplicated / missing; the event contract; identity, attribution and admin data design → `E-TRACKING.md`. No product code | DONE |
-| P2 | **N11 site core**: one `track()` layer (GA4 + TikTok + PostHog), identity + UTM carry, consent banner, masked replay, `/privacy` | TODO |
+| P2 | **N11 site core**: one `track()` layer (GA4 + TikTok + PostHog), identity + UTM carry, consent banner, masked replay, `/privacy` | DONE |
 | P3 | **N11 site events**: every event in the contract on every page, incl. what A to D built | TODO |
 | P4 | **N11 data**: attribution columns on leads and students, first-touch / last-touch through every intake, data source for the admin page | TODO |
 | P5 | **N11 app public pages** (`/try`, `/enroll`, `/join`, join portal, `/partners`…) on the same layer and identity; WhatsApp one-value; `/join` load error after a deploy | TODO |
@@ -92,3 +92,53 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 - `crm_capi_events`: 0 of 52 sent in 30 days, cause not investigated.
 - Tokens already in GA4's records: delete them or expire old links?
 - GA4 numbers will drop on the P2 deploy day, because only people who accept will be counted.
+
+### P2 · N11 site core · DONE (2026-12-24, Riyadh)
+**Commits:** `de272f4` (private link tokens, shipped and verified first), `8b0bc6a` (the core), `d33afd1` (`/try` links back to their exact served form), `fdf74ff` (the cookie bar no longer counts as the page's largest paint), `feb326d` (home fetches the tracking file after first paint).
+
+**Done**
+- **One file, `public/t/fl-track.js`,** on React pages, `/tour`, `/support`, `/mac` and every static page: consent, the cookie bar, first/last touch, the shared id, and the fan-out to GA4, the Ads tag, TikTok, OpenAI and PostHog. The tag is written by `scripts/track-asset.mjs` (Vite plugin + `build-guide.mjs`). React uses it through `src/lib/fl.js`; the old helpers (`track.js`, `tiktokPixel.js`, `openaiPixel.js`, `attribution.js`, `experiment.js`, `utils/tracking.js`) kept their names and call it. `CookieBanner.jsx` is deleted.
+- **Consent:** nothing loads before a choice. Refusing or withdrawing stops the tools and clears their cookies and storage. «إعدادات الخصوصية» / "Privacy settings" in the footers reopens the panel in place.
+- **PostHog:** same public project key as the LMS, loaded after the page is idle and only with analytics consent. All inputs masked, personal text masked or blocked, no replay on checkout, private or token pages.
+- **`/privacy`:** tools, categories and storage time, Arabic and English.
+- `tiktok-events-api` is called only with marketing consent and carries `consent:true`, so P4 may start requiring it.
+
+**Files:** `public/t/fl-track.js`, `scripts/track-asset.mjs`, `src/lib/fl.js` (new); `git show --stat 8b0bc6a` for the other 48.
+
+**API for P3 and P5** (`window.FL`, global after the deferred script runs)
+- `flTrack(name, props, std?, stdProps?)` = `FL.track`: GA4 + PostHog; with `std` also TikTok under that standard event. **Before the script has run** push `(window.flq = window.flq || []).push([name, props])`. Static pages: same call, or the `data-` listeners in `scripts/guide/track-inline.mjs`. React: `track()` from `src/lib/track.js`.
+- **A new property must be added to `KEYS` in `fl-track.js`, or it is dropped.** That list is the privacy guard: no free text, names, phones or tokens.
+- `FL.page()` after a route change (App and /tour already call it) · `FL.tt(event, props, opts)` · `FL.ttIdentify(user)` · `FL.oa(event, data, {event_id})` · `FL.adsConversion({value, currency, transaction_id})`.
+- `FL.consent.get() / set({analytics, marketing}) / open() / on(fn)` · React: `allowed(kind)`, `whenAllowed(kind, fn)` from `src/lib/fl.js`.
+- `FL.touch()` → `{now, first, last}` · `FL.visitorId()` (empty without analytics consent) · `FL.clickIds()` (marketing only) · `FL.clean(url)`, `FL.cleanPath(path)`, `FL.isPrivate()`.
+- Shared cookies on `.fluentia.academy`: `fluentia_ana_consent`, `fluentia_mkt_consent` (180 days), `flu_touch` = `{v, id, f, l}` (90 days), `flu_click` (30 days).
+
+**Checked**
+- Production, 11 page types × no choice / refused / accepted: with no choice or a refusal the only outside request is Cloudflare's own beacon (below). After accepting, one page view per tool, and one more per route change. Locally also analytics-only and marketing-only, 20 page types.
+- Checkout: phone → `start` → payment form → return page, 6 runs (hosts fine / blocked / failing, accepted / refused / no choice): same request and same form every time. `/register` 5 runs and the `/prices` sheet: one submission, thank-you shown, no name or phone in any analytics request. Payment form and backend writes were stand-ins; nothing real was sent.
+- Token pages: 24 cases, 0 leaks. Replay: typed text shows only as asterisks in the decoded recording (project switch simulated on). Screenshots at 390 (WebKit) and 1440: the bar covers no menu, main button or «راسلنا».
+- SEO parity, 138 URLs: only `/privacy`'s own text differs.
+- Performance, phone size, median of 7: old build (before P2) and new build loaded in turns on the same connection, because this Mac was busy and separate runs were not comparable. LCP: `/` no choice 1784 → 1812 ms, `/` accepted 1848 → 1876 (18 loads each, hero version B; measured on the deployed build with the final home loader swapped in, before it shipped); `/prices` no choice 1580 → 1548 (7 loads each), accepted 1776 → 1760 (20 each). CLS unchanged (about 0.001 on `/`, 0 on `/prices`). Our own JS: `/` 358 → 367 KB, `/prices` 12 → 26 KB; that is the new shared file, about 14 KB compressed.
+- Two slowdowns found by this check and fixed: the cookie bar was sometimes measured as the home page's largest paint (5.7 s, hero version B), so its slim text is now laid out word by word (same look, one hidden sentence for screen readers); and `/` fetched `fl-track.js` before its CSS (+0.2 s first paint), so on `/` only it now starts from the `data-defer-main` loader in `scripts/prerender-meta.mjs`, still before React. **P3: on `/`, `FL` exists only after load or the first touch; use `flTrack` / `flq` for anything earlier.**
+
+**Decisions**
+- **Who is asked again:** nobody who already chose. Replay and heatmaps are new, so they run only for people who choose from now on (`v:2` in the stored choice); an older "accept" gets page views and events only.
+- gtag.js does not load on token pages at all, because it reads the raw address itself. `CompletePayment` goes through the server function with a clean URL.
+- Google click ids stay in GA's address only with marketing consent. CV tools run no ad tools. `/status` has no tracker.
+- The home test (`hero_variant`) is remembered only with analytics consent; someone who refused always sees version A.
+- Partner click counts now include only consenting visitors. Checked: no edge function pays from `affiliate_clicks`.
+- `/try` links: `utm_*` hold the real campaign when known, and `surface` then names the entry point. **P5: entry point = `surface`, else `utm_source`.**
+
+**Limits**
+- After a withdrawal, an event that was already queued while consent was on can still go out within about 5 seconds. Nothing new is recorded.
+- Safari caps cookies set by a script at about 7 days, so first touch is shorter there. Without analytics consent the campaign lives only in the open page.
+- `/tour` and `/checkout` have no footer; their choice is changed from `/privacy`.
+- Not verified: arrival inside the GA4, TikTok, OpenAI and PostHog dashboards. The production build was not run locally; the live site is what was tested.
+
+**For P3:** drop TikTok from `faq_open` (see P1's note first); `source_page` → `page_path` on static `cta_click`; `appointment_scheduled` on `/m/:token` is not sent, because that page runs no tools.
+**For P4:** require `consent` in `tiktok-events-api`, pass `content_id`, `content_name`, `ttp`, `ttclid`, and confirm `TIKTOK_PIXEL_ID_V3` is the same pixel.
+
+**«تنتظر علي»**
+- **PostHog replay is switched off in the project settings** (the live project config says so). The site is ready; turn on "Record user sessions" there and recordings start. Heatmaps are turned on from our code and send now.
+- **Cloudflare Web Analytics** still loads before consent on all pages: a switch in the Cloudflare dashboard.
+- GA4 visitor numbers drop from today: only people who accept are counted.
