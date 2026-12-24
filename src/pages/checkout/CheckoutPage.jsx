@@ -4,6 +4,7 @@ import Seo from '../../components/Seo';
 import { Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { fireTikTokInitiateCheckout } from '../../lib/tiktokPixel';
 import { track } from '../../lib/track';
+import { fireTikTokStandard } from '../../lib/tiktokPixel';
 import {
   CHECKOUT_PACKAGES, cachedCheckoutConfig, checkoutCall, checkoutSrc, checkoutRegisterProps, fetchCheckoutConfig, fmtSar, isOneTime,
   loadMoyasar, priceUnit, saudiPhone, sarFromHalalas, soldOut, staticPriceSar,
@@ -53,6 +54,31 @@ const ERR = {
 // monthly amount. The token is the only thing the page sends: name, phone, package and price come from the server.
 const OFFER_RE = /^[0-9a-f]{32,128}$/;
 const CUSTOM_META = { kind: 'group', label: 'اشتراكك الشهري في طلاقة', lines: ['المبلغ الشهري اللي اتفقنا عليه معك.', 'نفس المبلغ كل شهر، وتوقفه متى ما بغيت.'] };
+function payFail(pkg, reason_code) {
+  try { track('checkout_fail', { package: pkg, reason_code }); } catch { /* analytics only */ }
+}
+/** Listens only: a card form that passed its own checks disables its pay button while it sends; Apple Pay has its own button. */
+function watchPay(el, onSubmit, onError) {
+  let timers = [];
+  let sent = 0;
+  const submit = () => { if (Date.now() - sent > 3000) { sent = Date.now(); onSubmit(); } };
+  const onForm = () => {
+    timers.forEach(clearTimeout);
+    let done = false;
+    let failed = false;
+    timers = [30, 120, 400, 1500, 4000].map((ms) => setTimeout(() => {
+      const b = el.querySelector('button[type="submit"]');
+      if (!b) return;
+      const error = /(^|\s)bg-error(\s|$)/.test(b.className);
+      if (!done && (b.disabled || error)) { done = true; submit(); }
+      if (!failed && error) { failed = true; onError(); }
+    }, ms));
+  };
+  const onClick = (e) => { if (e.target.closest && e.target.closest('apple-pay-button, [class*="apple-pay"]')) submit(); };
+  el.addEventListener('submit', onForm, true);
+  el.addEventListener('click', onClick, true);
+  return () => { timers.forEach(clearTimeout); el.removeEventListener('submit', onForm, true); el.removeEventListener('click', onClick, true); };
+}
 const RECEIPT_MAX = 10 * 1024 * 1024;
 const RECEIPT_MIME = /^(image\/(jpeg|jpg|png|webp|heic|heif)|application\/pdf)$/;
 
@@ -234,8 +260,8 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
       ? await checkoutCall({ action: 'start', offer: offer.o, hp, ...invite, src: checkoutSrc({ page: `checkout_offer_${slug}` }) })
       : await checkoutCall({ action: 'start', package: slug, phone: ph, consent: !oneTime, hp, ...invite, src: checkoutSrc({ page: `checkout_${slug}` }), ...(testKey ? { test_key: testKey } : {}) });
     setBusy(false);
-    if (r && r.error === 'sold_out') { setGone(true); return; }
-    if (!r || !r.ok) { setErr(ERR[r && r.error] || 'ما قدرنا نبدأ الدفع. تقدر تعيد المحاولة أو تسجّل اهتمامك ونتواصل معك.'); return; }
+    if (r && r.error === 'sold_out') { setGone(true); payFail(slug, 'sold_out'); return; }
+    if (!r || !r.ok) { payFail(slug, r && ERR[r.error] ? r.error : 'server'); setErr(ERR[r && r.error] || 'ما قدرنا نبدأ الدفع. تقدر تعيد المحاولة أو تسجّل اهتمامك ونتواصل معك.'); return; }
     setCo(r);
   }, [slug, hp, testKey, oneTime, offer, code]);
 
@@ -275,9 +301,23 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
           // Apple Pay card saving (Moyasar docs: apple_pay.save_card; tokenization is enabled on the live account, proven on the 1 SAR test). Paying = agreeing (PayTerms line).
           save_card: keepCard },
       });
-    }).catch(() => { if (!cancelled) setErr('تعذّر تحميل نموذج الدفع. تقدر تتأكد من اتصالك وتحدّث الصفحة.'); });
+    }).catch(() => { if (cancelled) return; payFail(slug, 'form_load'); setErr('تعذّر تحميل نموذج الدفع. تقدر تتأكد من اتصالك وتحدّث الصفحة.'); });
     return () => { cancelled = true; el.innerHTML = ''; };
   }, [co, slug, label, testKey, method, keepCard, offer]);
+
+  // checkout_submit / checkout_fail: watched from outside the card form. The Moyasar config and its flow are not touched.
+  const failSent = useRef(false);
+  useEffect(() => { if (failed && !failSent.current) { failSent.current = true; payFail(slug, 'payment_failed'); } }, [failed, slug]);
+  useEffect(() => {
+    const el = holder.current;
+    if (!co || method !== 'card' || !el) return undefined;
+    return watchPay(el, () => {
+      try {
+        track('checkout_submit', { package: slug, value: co.amount_halalas / 100, currency: 'SAR' });
+        fireTikTokStandard('AddPaymentInfo', { content_id: `fluentia_${slug}`, content_name: label, value: co.amount_halalas / 100, currency: 'SAR', fluentia_event: 'checkout_submit' });
+      } catch { /* analytics only */ }
+    }, () => payFail(slug, 'payment_failed'));
+  }, [co, method, slug, label]);
 
   const edit = () => { setCo(null); startedFor.current = ''; setErr(''); setFailed(false); setMethod('card'); };
   const retry = () => { setFailed(false); setErr(''); startedFor.current = ''; setCo(null); };
@@ -320,7 +360,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                 <span className="co-skel" aria-busy="true" aria-label="جاري تحميل السعر" />
               )}
             </div>
-            {sold ? <p className="co-seat">المقعد محجوز هالفترة</p> : seat && seat.show && seat.text_ar ? <p className="co-seat">{seat.text_ar}</p> : !testKey && !offer && meta.kind === 'group' ? <p className="co-seat" aria-hidden="true">{"\u00a0"}</p> : null}
+            {sold ? <p className="co-seat">المقعد محجوز هالفترة</p> : seat && seat.show && seat.text_ar ? <p className="co-seat" data-seats-view={slug} data-seats-left={seat.seats}>{seat.text_ar}</p> : !testKey && !offer && meta.kind === 'group' ? <p className="co-seat" aria-hidden="true">{"\u00a0"}</p> : null}
 
             <button type="button" className="co-bar" aria-expanded={sumOpen} aria-controls="co-det" onClick={() => setSumOpen((v) => !v)}>
               <span className="co-bar-l">

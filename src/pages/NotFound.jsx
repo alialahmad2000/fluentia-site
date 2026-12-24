@@ -1,4 +1,6 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { track } from "../lib/track";
 import { Helmet } from "react-helmet-async";
 import { LightPage, Section } from "../inner-light";
 
@@ -14,6 +16,8 @@ import { LightPage, Section } from "../inner-light";
  * inner-light P9: on the light system (header, footer, tokens). Same words, links and head tags as before.
  */
 export default function NotFound() {
+  const seen = useRef(false);
+  useEffect(() => { if (!seen.current) { seen.current = true; track("not_found"); } }, []);
   return (
     <LightPage path="/404" chunk="NotFound" className="il-404">
       <Helmet>

@@ -1,3 +1,4 @@
+import { track } from "../../../lib/track";
 import { useRef, useState } from "react";
 import { ChevronDown, LoaderCircle } from "lucide-react";
 import {
@@ -80,10 +81,12 @@ export default function LeadForm({ pkgId, setPkgId, nameRef, onDone, onBack, idP
       // leaving the page can cut the tracking requests. The visitor taps a real link.
       setSuccess({ firstName: cleanName.split(/\s+/)[0] });
       setStatus("done");
+      track("form_submit", { form_id: "join" });
       onDone?.();
     } catch (err) {
       busy.current = false;
       setStatus("error");
+      track("form_error", { form_id: "join", reason_code: "server" });
     }
   }
 
@@ -108,7 +111,7 @@ export default function LeadForm({ pkgId, setPkgId, nameRef, onDone, onBack, idP
   const sending = status === "sending";
 
   return (
-    <form className="j-form-inner" onSubmit={onSubmit} noValidate>
+    <form data-form="join" className="j-form-inner" onSubmit={onSubmit} noValidate>
       <h2 className="j-form-title">سجّل بياناتك</h2>
       <p className="j-form-sub">{sub || "30 ثانية، ونتواصل معك شخصيًا خلال 24 ساعة."}</p>
 

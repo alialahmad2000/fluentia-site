@@ -1,7 +1,8 @@
 /**
  * inner-light — the React side. Pages on the light system render inside <LightPage>, which brings the
  * stylesheet (./il.css → one cacheable assets/inner-light-<hash>.css, see vite.config.js), the header with the
- * homepage's nav and phone menu, the footer, and the page events (package_cta_click, view_packages, faq_open).
+ * homepage's nav and phone menu, the footer, and view_packages (clicks and FAQ opens are
+ * counted by public/t/fl-track.js).
  * Header, footer, packages, logos and the other data components are the SAME HTML strings the static guide
  * pages use (./shell.js, ./components.js, ./packages.js), so the two systems cannot drift.
  *
@@ -18,7 +19,7 @@ import { enhanceHeader } from "./menu.js";
 import { enhanceNav } from "./nav.js";
 import { enhanceSeats } from "./seats.js";
 import { HEADER_THEME_COLOR, LIGHT_THEME_COLOR } from "./routes.js";
-import { trackClick, trackView, onceHalfVisible } from "../lib/track.js";
+import { trackView, onceHalfVisible } from "../lib/track.js";
 
 /** Static markup from the shared builders. Same string on the server and in the browser, so hydration is a no-op. */
 export function Html({ html, as: Tag = "div", className = "il-html-host", ...rest }) {
@@ -43,31 +44,6 @@ export function LightPage({ path, lang = "ar", chunk, nav, children, className =
     const el = root.current;
     const off = enhanceHeader(el && el.querySelector("[data-il-header]"));
 
-    // package buy buttons (a[data-pkg]) and FAQ opens, like the homepage and the static pages
-    const onClick = (e) => {
-      const a = e.target.closest && e.target.closest("a[data-pkg]");
-      if (!a || !el.contains(a)) return;
-      const slug = a.getAttribute("data-pkg");
-      const name = a.getAttribute("data-pkg-name") || slug;
-      let destination = a.getAttribute("href") || "";
-      try {
-        const u = new URL(destination, window.location.origin);
-        destination = u.pathname + u.hash;
-      } catch { /* keep the raw href */ }
-      trackClick(
-        "package_cta_click",
-        { package: slug, package_name: name, cta_id: a.getAttribute("data-cta") || "page", destination, page_path: window.location.pathname },
-        { id: `fluentia_pkg_${slug}`.slice(0, 64), name, extra: { package: slug } },
-      );
-    };
-    const onToggle = (e) => {
-      const d = e.target;
-      if (!d || d.tagName !== "DETAILS" || !d.open || !d.classList.contains("faq-item")) return;
-      const qid = (d.id || "").replace(/^faq-/, "") || "q";
-      trackClick("faq_open", { question_id: qid, page_path: window.location.pathname }, { id: `fluentia_faq_${qid}`, name: "FAQ open" });
-    };
-    el.addEventListener("click", onClick);
-    el.addEventListener("toggle", onToggle, true);
     const pk = el.querySelector(".il-packages");
     const offPk = pk ? onceHalfVisible(pk, () => trackView("view_packages", { page_path: window.location.pathname }, { id: "fluentia_packages", name: "Packages section" })) : null;
     const offSeats = enhanceSeats(el);
@@ -75,8 +51,6 @@ export function LightPage({ path, lang = "ar", chunk, nav, children, className =
       off();
       offSeats();
       if (typeof offPk === "function") offPk();
-      el.removeEventListener("click", onClick);
-      el.removeEventListener("toggle", onToggle, true);
       html.classList.remove("il-html");
       // leaving for a view without this header (the level test in progress) must not keep the navy
       if (meta && prevTheme) meta.setAttribute("content", prevTheme === HEADER_THEME_COLOR ? LIGHT_THEME_COLOR : prevTheme);

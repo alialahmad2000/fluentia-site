@@ -149,9 +149,5 @@ function boot() {
     else if (k === "need") initNeed(tool);
     tool.hidden = false;
   });
-  document.addEventListener("click", (e) => {
-    const a = e.target && e.target.closest && e.target.closest(".st-cta a[data-cta]");
-    if (a) track("cta_click", { cta_id: a.getAttribute("data-cta"), source: location.pathname, destination: a.getAttribute("href") || "", page_path: location.pathname });
-  }, true);
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

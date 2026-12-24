@@ -9,7 +9,7 @@
  * Never throws: a blocked file or a refused consent must not break a click.
  */
 import { fl } from "./fl";
-import { fireTikTokContact, fireTikTokClickButton, fireTikTokStandard } from "./tiktokPixel";
+import { fireTikTokContact, fireTikTokStandard } from "./tiktokPixel";
 import { trackOpenAILead } from "./openaiPixel";
 import { getAttribution } from "./attribution";
 import { sourceLabel } from "../utils/tracking";
@@ -20,9 +20,8 @@ export function track(event, params = {}) {
 
 /* ── Measurement events (big update, Phase 7) ────────────────────────────
    Each goes to GA4 (through track(): hero_variant attached) and to TikTok as a STANDARD event with the GA4 name in
-   `fluentia_event`. The static /prices page has the same events from an inline helper (scripts/guide/track-inline.mjs).
-   view_packages -> ViewContent · package_cta_click -> ClickButton · faq_open -> ClickButton · package_picker_result ->
-   ClickButton · begin_checkout -> InitiateCheckout (CheckoutPage) · purchase -> CompletePayment (WelcomePage). */
+   `fluentia_event`. Clicks, FAQ opens, scrolls, forms, downloads: fl-track.js («Site events»), never here. The static /prices page has the same events from an inline helper (scripts/guide/track-inline.mjs).
+   view_packages -> ViewContent · package_picker_result -> ClickButton · begin_checkout -> InitiateCheckout (CheckoutPage) · purchase -> CompletePayment (WelcomePage). */
 export function trackView(name, params, tt) {
   track(name, params);
   fireTikTokStandard("ViewContent", { content_id: tt.id, content_name: tt.name, fluentia_event: name });
@@ -86,97 +85,11 @@ function withSourceText(href) {
   }
 }
 
-/* ── Call-to-action clicks (homepage swap phase 3) ────────────────────────
-   The old `/` fired no event for its CTAs (only whatsapp_click). `cta_click` is NEW: GA4 `cta_click` + TikTok `ClickButton`,
-   same `cta_id` vocabulary as whatsapp_click (the nearest [data-cta], else the section id). A link counts as a CTA when it sits
-   inside a [data-cta] element or points at the package list, the level test, the meeting page, checkout or /private.
-   WhatsApp links are NOT repeated here: whatsapp_click (+ TikTok Contact + OpenAI lead) already covers them.
-   Homepage (`/`) only. Documented in docs/homepage-swap/TRACKING-AFTER.md. Phase 4 adds hero_variant to all of it through src/lib/experiment.js. */
-const CTA_HREF = /^(\/(level-test|meeting|checkout|private)(\/|\?|#|$)|#(fx-pricing|packages)$)/;
-
-function onCtaClick(a, href, e) {
-  if (window.location.pathname !== "/") return; // the homepage only: other pages keep their old (event-free) CTAs
-  if (!a.closest("[data-cta]") && !CTA_HREF.test(href)) return;
-  const cta = ctaOf(a);
-  const { utm_source, utm_medium, utm_campaign } = getAttribution();
-  let destination = href;
-  try {
-    const u = new URL(href, window.location.origin);
-    destination = u.pathname + u.hash; // no query string: it can carry click ids
-  } catch { /* keep the raw href */ }
-  // One shared hold for both pixels: a navigating tap that comes before gtag.js (loads after `load` + first touch) or the
-  // TikTok SDK (loads at `load`) would leave the page with its event still in the queue, and the queue dies with the page.
-  const hold = prepareHold(a, href, e);
-  // A package buy button (data-pkg="<slug>", data-pkg-name="<short name>"): package_cta_click goes first so it is already in
-  // the queue when cta_click's callback releases the held navigation.
-  const pk = a.closest("[data-pkg]");
-  const pkgSlug = pk ? pk.getAttribute("data-pkg") : null;
-  if (pkgSlug) {
-    const pkgName = pk.getAttribute("data-pkg-name") || pkgSlug;
-    track("package_cta_click", { package: pkgSlug, package_name: pkgName, cta_id: cta, destination, page_path: window.location.pathname });
-  }
-  track("cta_click", {
-    cta_id: cta,
-    cta_text: (a.textContent || "").trim().slice(0, 60),
-    destination,
-    page_path: window.location.pathname,
-    source: utm_source || "direct",
-    medium: utm_medium || undefined,
-    campaign: utm_campaign || undefined,
-    ...(hold ? { event_callback: hold.gaDone, event_timeout: 2000 } : {}),
-  });
-  if (pkgSlug) {
-    // ONE TikTok ClickButton for a package click (not two): it carries the package.
-    fireTikTokClickButton({ contentId: `fluentia_pkg_${pkgSlug}`.slice(0, 64), contentName: pk.getAttribute("data-pkg-name") || pkgSlug, extra: { fluentia_event: "package_cta_click", package: pkgSlug } });
-  } else {
-    fireTikTokClickButton({ contentId: `fluentia_cta_${cta}`.slice(0, 64) });
-  }
-  if (hold) hold.start();
-}
-
-/* A tap on a navigating CTA before the pixels have arrived. In that one situation the navigation waits until GA4 has sent
-   the event (gtag `event_callback`, after gtag.js is pulled in at once) and, with marketing consent, until the TikTok SDK
-   has flushed its queue (+450 ms): at most ~2.2 s, then it goes anyway. Nothing changes when both are already up, for hash /
-   new-tab / modified clicks, or on pages that suppress tracking. */
-function prepareHold(a, href, e) {
-  try {
-    if (!e || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
-    if (a.hasAttribute("data-register")) return null; // opens the sheet in place: nothing to hold, and a held tap would swallow the opener
-    if (!href || href.startsWith("#") || (a.target && a.target !== "_self") || a.hasAttribute("download")) return null;
-    const FL = fl(); // refused, blocked or failed = not pending: the tap leaves at once
-    if (!FL) return null;
-    const gaPending = FL.pending("google");
-    const ttPending = FL.pending("tiktok");
-    if (!gaPending && !ttPending) return null;
-    let gaFinished = !gaPending;
-    const dest = a.href;
-    return {
-      gaDone: () => { gaFinished = true; },
-      start: () => {
-        e.preventDefault();
-        if (gaPending) FL.loadNow();
-        const t0 = Date.now();
-        let seen = 0;
-        const tick = () => {
-          if (ttPending && !seen && !FL.pending("tiktok")) seen = Date.now();
-          const ttOk = !ttPending || (seen && Date.now() - seen > 450);
-          if ((gaFinished && ttOk) || Date.now() - t0 > 2200) { window.location.assign(dest); return; }
-          setTimeout(tick, 50);
-        };
-        tick();
-      },
-    };
-  } catch { return null; /* analytics only: never block a tap */ }
-}
-
 function onDocumentClick(e) {
   const a = e.target?.closest?.("a[href]");
   if (!a) return;
   const href = a.getAttribute("href") || "";
-  if (!WA_HREF.test(href)) {
-    try { onCtaClick(a, href, e); } catch { /* analytics only */ }
-    return;
-  }
+  if (!WA_HREF.test(href)) return; // every other click (cta_click, package_cta_click ...) is fl-track.js's
 
   const next = withSourceText(a.href);
   if (next !== a.href) a.href = next; // runs before the default navigation

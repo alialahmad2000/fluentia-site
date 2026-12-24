@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { track } from '../../lib/track';
 
 /* Light partner application form — inner-light P8. Same fields, validation, endpoint and redirect as the old components/partners/ApplyForm. */
 const HEARD_FROM_OPTIONS = [
@@ -80,9 +81,11 @@ export default function PartnerApplyForm() {
       const text = await res.text();
       try { data = JSON.parse(text); } catch { throw new Error(`الخادم رجّع ردًا غير متوقع (HTTP ${res.status}). تواصل مع الدعم.`); }
       if (!res.ok || !data.success) throw new Error(data.error || `فشل الإرسال (HTTP ${res.status})`);
+      track('form_submit', { form_id: 'partners' });
       setSuccess(true);
       window.location.href = `/partners/submitted?name=${encodeURIComponent(form.full_name.trim())}&code=${encodeURIComponent(data.ref_code || '')}`;
     } catch (err) {
+      track('form_error', { form_id: 'partners', reason_code: 'server' });
       setErrors({ _general: err?.message ? `خطأ: ${err.message}` : 'خطأ غير متوقع، حاول مرة أخرى' });
       setSubmitting(false);
     }
@@ -96,7 +99,7 @@ export default function PartnerApplyForm() {
   });
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="pt-form" dir="rtl">
+    <form onSubmit={handleSubmit} noValidate data-form="partners" className="pt-form" dir="rtl">
       <input type="text" name="honeypot" value={form.honeypot} onChange={set('honeypot')} tabIndex={-1} autoComplete="off" aria-hidden="true" className="sx-hp" />
 
       <fieldset className="pt-fs">

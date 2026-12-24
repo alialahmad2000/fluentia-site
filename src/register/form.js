@@ -4,6 +4,7 @@ import { cleanTyping, normalizePhone, toWesternDigits } from "./phone";
 import { submitRegistration, newSubmissionId } from "./submit";
 import { clearDraft, loadDraft, saveDraft } from "./draft";
 import { trackSuccess } from "./tracking";
+import { track } from "../lib/track";
 import { getAttribution } from "../lib/attribution";
 import { getStoredRef, getVisitorId } from "../utils/affiliateTracking";
 import { CONTACT, whatsappUrl } from "../lib/contact";
@@ -253,11 +254,13 @@ export function createForm({ ctx = {}, onClose } = {}) {
     const r = await submitRegistration(payload);
     if (r.state === "ok") {
       done = true;
+      track("form_submit", { form_id: "register" });
       trackSuccess({ submissionId: sid, isTest: !!payload.test, formLocation: payload.form_location, pkg: v.pkg, goal: v.goal, name: v.name.trim(), phone: payload.phone, path: payload.path });
       clearDraft();
       showThanks();
       return;
     }
+    track("form_error", { form_id: "register", reason_code: r.status === 429 ? "rate_limited" : r.state === "refused" ? r.error || "refused" : "server" });
     if (r.state === "refused") {
       if (r.status === 429) showAlert("طلبات كثيرة", COPY.limited, true);
       else {
@@ -303,7 +306,7 @@ export function createForm({ ctx = {}, onClose } = {}) {
   }
 
   /* ---------- assemble ---------- */
-  const form = h("form", { class: "rg-form", novalidate: "true", autocomplete: "on", "aria-label": COPY.title, onsubmit: onSubmit },
+  const form = h("form", { class: "rg-form", "data-form": "register", novalidate: "true", autocomplete: "on", "aria-label": COPY.title, onsubmit: onSubmit },
     nameF, phoneF, ...(biz ? [companyF, teamF] : [pkgF, goalF, detailF]), timeF, prefF, emailF, hpWrap, alertBox,
     h("div", { class: "rg-foot" }, submitBtn, waLine()),
   );

@@ -9,7 +9,7 @@ import { LegalStyles, LegalLine, PaymentBadges, SiteLinks } from "../../componen
 import { LEGAL_LINKS } from "../../content/legal";
 import HomePicture from "../v5/HomePicture";
 import { useCta } from "./ctaContext";
-import { trackClick } from "../../lib/track";
+import { track } from "../../lib/track";
 
 /* ────────────────────────────────────────────────────────────
  * Stories — 3 real testimonials
@@ -120,7 +120,7 @@ export function V1FAQ({ data = FAQ, embedded = false, closed = false, footerLink
                       setOpen(isOpen ? -1 : i);
                       if (!isOpen && item.anchor) {
                         const qid = item.anchor.replace(/^faq-/, "");
-                        trackClick("faq_open", { question_id: qid, page_path: window.location.pathname }, { id: `fluentia_faq_${qid}`, name: "FAQ open" });
+                        track("faq_open", { faq_id: qid, question_id: qid, page_path: window.location.pathname });
                       }
                       if (item.anchor && !isOpen) window.history.replaceState(null, "", `#${item.anchor}`);
                     }}

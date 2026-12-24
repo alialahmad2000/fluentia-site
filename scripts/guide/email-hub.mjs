@@ -37,7 +37,7 @@ export function emailHubGrid(emailPages) {
   const total = groups.reduce((n, g) => n + count(g.items), 0);
   const pages = groups.reduce((n, g) => n + g.items.length, 0);
   const chips = [{ key: "", ar: "الكل", href: "#s1", n: total }, ...groups.map((g) => ({ key: g.key, ar: g.ar, href: `#eg-${g.key}`, n: count(g.items) }))]
-    .map((c) => `<li><a class="eh-chip" href="${c.href}" data-g="${c.key}"${c.key ? "" : ' aria-current="true"'}><span>${esc(c.ar)}</span> <span class="eh-chip-n">${c.n}</span></a></li>`)
+    .map((c) => `<li><a class="eh-chip" href="${c.href}" data-g="${c.key}" data-filter="group" data-value="${c.key || "all"}" data-where="emails"${c.key ? "" : ' aria-current="true"'}><span>${esc(c.ar)}</span> <span class="eh-chip-n">${c.n}</span></a></li>`)
     .join("");
 
   const card = (g, { p, tpl }, wide) => {
@@ -61,7 +61,7 @@ export function emailHubGrid(emailPages) {
 
   return `<div class="eh">
 <div class="eh-tools">
-<div class="eh-search" hidden><label for="eh-q">ابحث عن نموذج</label><div class="eh-field"><input id="eh-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="مثال: إجازة، اعتذار، استقالة"><button type="button" class="eh-x" hidden>مسح</button></div></div>
+<div class="eh-search" hidden><label for="eh-q">ابحث عن نموذج</label><div class="eh-field"><input id="eh-q" data-search="emails" type="search" autocomplete="off" enterkeyhint="search" placeholder="مثال: إجازة، اعتذار، استقالة"><button type="button" class="eh-x" hidden>مسح</button></div></div>
 <nav aria-label="تصنيف النماذج حسب الموقف"><ul class="eh-chips">${chips}</ul></nav>
 <p class="eh-status" role="status" aria-live="polite">${templatesText(total)} في ${pagesText(pages)}</p>
 </div>
@@ -218,7 +218,7 @@ for(var k=0;k<chips.length;k++){if(chips[k].getAttribute("data-g")===group)chips
 x.hidden=!q.value;
 none.hidden=cards>0;status.hidden=!cards;
 if(!cards){none.querySelector(".eh-none-q").textContent="«"+q.value.trim()+"»";none.querySelector(".eh-all").textContent=group&&elsewhere?"ابحث في كل التصنيفات":"اعرض كل النماذج"}
-status.textContent=templates(total)+" في "+pages(cards)}
+q.setAttribute("data-results",cards?total:0);status.textContent=templates(total)+" في "+pages(cards)}
 function url(){try{history.replaceState(history.state,"",group?"#eg-"+group:location.pathname+location.search)}catch(e){}}
 function track(n,p){try{p.page_path=location.pathname;if(window.flTrack)window.flTrack(n,p,"ClickButton",{content_id:"email_hub",content_name:n})}catch(e){}}
 function fromHash(){var m=/^#eg-([a-z]+)$/.exec(location.hash);if(!m)return"";for(var i=0;i<groups.length;i++)if(groups[i].getAttribute("data-g")===m[1])return m[1];return""}

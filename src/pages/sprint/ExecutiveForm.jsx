@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { sprintPost } from '../../content/sprintPages';
+import { track } from '../../lib/track';
 import { stripPhone, toAsciiDigits, toLocalPhone } from '../../lib/leads/submitLead';
 
 /**
@@ -26,12 +27,17 @@ export default function ExecutiveForm({ kind, setKind }) {
   const teams = kind === 'teams';
   const set = (k) => (e) => setV((o) => ({ ...o, [k]: e.target.value }));
 
+  function pickKind(next) {
+    if (next !== kind) track('executive_toggle', { value: next });
+    setKind(next);
+  }
+
   // Two options, so every arrow goes to the other one (Safari's own radios neither wrap nor mirror in RTL).
   function onArrow(e) {
     if (!/^Arrow(Left|Right|Up|Down)$/.test(e.key)) return;
     e.preventDefault();
     const next = teams ? 'executive' : 'teams';
-    setKind(next);
+    pickKind(next);
     document.getElementById(`sx-kind-${next}`)?.focus();
   }
 
@@ -59,7 +65,9 @@ export default function ExecutiveForm({ kind, setKind }) {
       email: v.email.trim(), headcount: teams ? head : '', message: (teams ? `الهدف من التدريب: ${v.goal}\nمدة التدريب المطلوبة: ${v.duration}\n${v.message.trim()}` : v.message.trim()).trim().slice(0, 800), page: '/executive', utm,
     });
     busy.current = false;
-    if (r && r.ok) { setStatus('done'); return; }
+    const form_id = teams ? 'quote' : 'executive';
+    if (r && r.ok) { track('form_submit', { form_id }); setStatus('done'); return; }
+    track('form_error', { form_id, reason_code: (r && r.error) || 'server' });
     setStatus('idle');
     if (r && r.error === 'invalid') setErr(`يرجى مراجعة حقل «${FIELD_AR[r.field] || 'البيانات'}» وإعادة المحاولة.`);
     else setErr(ERR[r && r.error] || ERR.server);
@@ -75,12 +83,12 @@ export default function ExecutiveForm({ kind, setKind }) {
   }
 
   return (
-    <form className={`sx-form${teams ? ' is-teams' : ''}`} onSubmit={onSubmit} noValidate>
+    <form data-form={teams ? 'quote' : 'executive'} className={`sx-form${teams ? ' is-teams' : ''}`} onSubmit={onSubmit} noValidate>
       {/* Native radios: the selected style follows :checked, so it works before the JS arrives and with arrow keys. */}
       <div className="sx-kind" role="radiogroup" aria-label="نوع الطلب" onKeyDown={onArrow}>
         {KINDS.map(([value, label]) => (
           <label key={value} className="sx-opt">
-            <input type="radio" name="kind" id={`sx-kind-${value}`} value={value} checked={kind === value} aria-checked={kind === value} onChange={() => setKind(value)} />
+            <input type="radio" name="kind" id={`sx-kind-${value}`} value={value} checked={kind === value} aria-checked={kind === value} onChange={() => pickKind(value)} />
             <span>{label}</span>
           </label>
         ))}

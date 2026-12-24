@@ -139,7 +139,7 @@ export const emailCss = `
 // One inline script per email page: unhide the copy buttons (they do nothing without JS), copy, track. The /emails filter is in email-hub.mjs.
 // iOS Safari: execCommand("copy") on a selected readonly textarea runs INSIDE the tap (clipboard.writeText is the fallback);
 // the textarea is 16px so Safari does not zoom. Events (through window.flTrack from track-inline.mjs, GA4 + TikTok):
-//   email_template_copy {slug, variant}   cta_click {source_page, cta_id, destination}
+//   email_template_copy {slug, variant}   (cta_click: public/t/fl-track.js)
 export const emailScript = `<script>(function(){
 var path=location.pathname,slug=path.replace(/^\\/(emails|guide)\\/?/,"")||"index";
 function tr(n,p,id){p.page_path=path;try{if(window.flTrack)window.flTrack(n,p,"ClickButton",{content_id:id,content_name:n})}catch(e){}}
@@ -156,7 +156,6 @@ if(b.classList.contains("em-mail")){tr("email_mailto_open",p(),id);say(c,b,"إذ
 if(b.classList.contains("em-subcopy")){put(se.textContent,function(ok){say(c,b,ok?"تم نسخ الموضوع":NO);if(ok)tr("email_subject_copy",p(),id);f&&f()});return}
 put((se?"Subject: "+se.textContent+"\\n\\n":"")+body,function(ok){say(c,b,ok?"تم النسخ"+left(c):NO,left(c)?6000:2400);if(ok)tr("email_template_copy",p(),id);f&&f()});
 return}
-var a=t&&t.closest&&t.closest("a[data-cta]");if(a)tr("cta_click",{source_page:path,cta_id:a.getAttribute("data-cta"),destination:a.getAttribute("href")||""},"cta_"+a.getAttribute("data-cta"));
 },true);
 })();</script>`;
 

@@ -48,7 +48,7 @@ export default function PartnersLanding() {
         <h1 className="il-h1" id="pt-h1">كن شريكاً في<span className="pt-hero-h1-2">أكاديمية طلاقة</span></h1>
         <p className="il-lead pt-lead">اربح <strong>100 ريال</strong> عن كل طالب ينضم عبر رابطك الخاص. دفع شهري. شفافية كاملة.</p>
         <p className="sx-actions">
-          <Button href="#apply">قدّم الآن</Button>
+          <Button href="#apply" cta="partners_apply">قدّم الآن</Button>
           <Button href="#how-it-works" variant="secondary">كيف يعمل البرنامج؟</Button>
         </p>
       </Section>

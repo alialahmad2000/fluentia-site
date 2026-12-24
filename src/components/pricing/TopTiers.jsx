@@ -79,7 +79,7 @@ function Tier({ tier, cfg, src }) {
     <article className="tt-tier" data-pkg={tier.slug} aria-labelledby={hid}>
       <h3 className="tt-name" id={hid}>{tier.name}</h3>
       <p className="tt-brief">{tier.brief.map((s, i) => <span key={i}>{i ? " " : ""}{s}</span>)}</p>
-      <p className={`tt-seat${sold ? " is-sold" : ""}`}>
+      <p className={`tt-seat${sold ? " is-sold" : ""}`} data-seats-view={seat && seat.show && seat.text_ar ? tier.slug : undefined} data-seats-left={seat?.seats}>
         <span className="tt-seat-mark" aria-hidden="true" />
         <span>{seatText}</span>
       </p>

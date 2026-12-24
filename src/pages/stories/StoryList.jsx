@@ -41,7 +41,7 @@ export default function StoryList({ stories }) {
   const chip = (g, v, text) => {
     const on = (picked[g.key] || "") === v;
     return (
-      <button key={v || "all"} type="button" className="sp-chip" aria-pressed={on} onClick={() => setPicked((p) => ({ ...p, [g.key]: v }))}>
+      <button key={v || "all"} type="button" className="sp-chip" data-filter={g.key} data-value={v || "all"} data-where="stories" aria-pressed={on} onClick={() => setPicked((p) => ({ ...p, [g.key]: v }))}>
         {text}
       </button>
     );

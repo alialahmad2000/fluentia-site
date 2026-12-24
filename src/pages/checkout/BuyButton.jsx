@@ -43,7 +43,7 @@ export default function BuyButton({ slug, price = false, className = '', src, la
       ) : (
         <a className="dcb-btn" href={href} data-cta={`buy_${slug}`}>{label}<span className="dcb-sr"> — {(p && p.label_ar) || meta.label}</span></a>
       )}
-      {sold ? <p className="dcb-seat">احجز أولويتك للفترة الجاية</p> : seat && seat.show && seat.text_ar ? <p className="dcb-seat">{seat.text_ar}</p> : null}
+      {sold ? <p className="dcb-seat">احجز أولويتك للفترة الجاية</p> : seat && seat.show && seat.text_ar ? <p className="dcb-seat" data-seats-view={slug} data-seats-left={seat.seats}>{seat.text_ar}</p> : null}
     </div>
   );
 }

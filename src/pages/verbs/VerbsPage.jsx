@@ -79,9 +79,9 @@ const crumbLd = {
   ],
 };
 
-function Chip({ on, onClick, children, title, className = "" }) {
+function Chip({ on, onClick, children, title, className = "", filter, value }) {
   return (
-    <button type="button" className={`vb-chip ${className}`} aria-pressed={on} onClick={onClick} title={title}>
+    <button type="button" className={`vb-chip ${className}`} aria-pressed={on} onClick={onClick} title={title} data-filter={filter} data-value={value} data-toggle={filter ? "" : undefined} data-where="verbs">
       {children}
     </button>
   );
@@ -315,6 +315,8 @@ export default function VerbsPage() {
               <label htmlFor="vb-q" className="vb-sr">بحث في الأفعال</label>
               <input
                 id="vb-q"
+                data-search="verbs"
+                data-results={filtered.length}
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -348,7 +350,7 @@ export default function VerbsPage() {
               <span id="vb-fg" className="vb-flabel">المجموعات</span>
               <div className="vb-chips vb-chips--groups">
                 {Object.entries(GROUPS).map(([k, g]) => (
-                  <Chip key={k} className="vb-gchip" on={group === k} onClick={() => setGroup(group === k ? null : k)}>
+                  <Chip key={k} filter="group" value={k} className="vb-gchip" on={group === k} onClick={() => setGroup(group === k ? null : k)}>
                     <span className="vb-gchip-top">
                       <span className="vb-chip-k" lang="en" dir="ltr">{k}</span>
                       <span className="vb-chip-l">{g.label}</span>
@@ -362,7 +364,7 @@ export default function VerbsPage() {
               <span id="vb-ft" className="vb-flabel">المستوى</span>
               <div className="vb-chips">
                 {Object.entries(TIERS).map(([k, t]) => (
-                  <Chip key={k} on={tier === Number(k)} onClick={() => setTier(tier === Number(k) ? null : Number(k))} title={t.hint}>
+                  <Chip key={k} filter="tier" value={k} on={tier === Number(k)} onClick={() => setTier(tier === Number(k) ? null : Number(k))} title={t.hint}>
                     {t.label} <span className="vb-dim">· {t.hint}</span>
                   </Chip>
                 ))}
@@ -372,7 +374,7 @@ export default function VerbsPage() {
               <span id="vb-fl" className="vb-flabel">حرف البداية</span>
               <div className="vb-chips vb-chips--letters" dir="ltr">
                 {LETTERS.map((l) => (
-                  <Chip key={l} on={letter === l} onClick={() => setLetter(letter === l ? null : l)}>{l}</Chip>
+                  <Chip key={l} filter="letter" value={l} on={letter === l} onClick={() => setLetter(letter === l ? null : l)}>{l}</Chip>
                 ))}
               </div>
             </div>

@@ -142,6 +142,8 @@ export function createExport({ slot, pdfSrc, getData, goStep, track }) {
     a.rel = "noopener";
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
+    // the link is never attached, so the page listener does not see it; a fixed label: the file name holds the visitor's name
+    try { if (window.flTrack) window.flTrack("file_download", { file_name: "cv.pdf" }, "Download", { content_id: "fluentia_file", content_name: "cv.pdf" }); } catch (e) { /* analytics only */ }
     track("cv_pdf_download", { template: file.template, pages: file.pages });
   }
 

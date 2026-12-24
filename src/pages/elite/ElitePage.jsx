@@ -126,7 +126,7 @@ function Tier({ tier, cfg, index }) {
         </ul>
 
         <div className="el-buy">
-          <p className={`el-seat${sold ? " is-sold" : ""}`}>
+          <p className={`el-seat${sold ? " is-sold" : ""}`} data-seats-view={seat && seat.show && seat.text_ar ? tier.slug : undefined} data-seats-left={seat?.seats}>
             <span className="el-seat-box" aria-hidden="true" />
             <span>{seatText}</span>
           </p>
