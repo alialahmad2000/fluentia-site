@@ -98,12 +98,21 @@ export function lightHead(headHtml, { cssHref }) {
 }
 
 /** The home / private CTA of the dark template (ctaBox), same words and links, light design. */
-export function lightCta({ en, lead, buyHref, buyLabel, second, bookHref, regAttrs, levelHref, studentReg, isPrivate }) {
+export function lightCta({ en, lead, buyHref, buyLabel, second, bookHref, regAttrs, levelHref, studentReg, isPrivate, isStep }) {
   if (en) {
     return `<section class="il-cta il-navy" aria-labelledby="cta-h">
   <h2 class="il-h2" id="cta-h">Subscribe now</h2>
   <p>${lead}</p>
   <div class="il-actions"><a class="il-btn il-btn--primary" href="${esc(bookHref)}"><span>See the packages</span></a><a class="il-btn il-btn--secondary"${regAttrs} data-cta="guide_register"><span>Register your interest</span></a></div>
+</section>`;
+  }
+  // STEP preparation is in no package, so its page never sends anyone to pay for one (funnel F1, 24 Dec 2026).
+  // When its sale opens, the job that opens it gives this box the real button.
+  if (isStep) {
+    return `<section class="il-cta il-navy" aria-labelledby="cta-h">
+  <h2 class="il-h2" id="cta-h">الخطوة الأولى: سجّل اهتمامك بستيب</h2>
+  <p>تحضير ستيب مستقل: ليس ضمن باقات المجموعات ولا باقات التدريب الفردي. سجّل اهتمامك، ونتواصل معك بالتفاصيل والسعر.</p>
+  <div class="il-actions"><a class="il-btn il-btn--primary"${regAttrs} data-cta="guide_register"><span>سجّل اهتمامك</span></a><a class="il-btn il-btn--secondary" href="${esc(levelHref)}" data-cta="guide_level"><span>اختبر مستواك مجاناً</span></a></div>
 </section>`;
   }
   return `<section class="il-cta il-navy" aria-labelledby="cta-h">

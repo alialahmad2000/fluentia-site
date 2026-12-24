@@ -110,7 +110,7 @@ const GOAL_LINE = {
   },
   ielts: {
     low: { m: 'أساس القواعد والمفردات اللي يبني عليه أي اختبار رسمي', f: 'أساس القواعد والمفردات اللي يبني عليه أي اختبار رسمي' },
-    high: { m: 'تتعرّف على أقسام STEP / IELTS ونوع أسئلتها', f: 'تتعرّفين على أقسام STEP / IELTS ونوع أسئلتها' },
+    high: { m: 'تتعرّف على أقسام IELTS ونوع أسئلتها', f: 'تتعرّفين على أقسام IELTS ونوع أسئلتها' },
   },
   confidence: {
     low: { m: 'تتكلم ولو بأخطاء، بدون ما يوقفك الخوف', f: 'تتكلمين ولو بأخطاء، بدون ما يوقفك الخوف' },
@@ -118,7 +118,7 @@ const GOAL_LINE = {
   },
 };
 
-GOAL_LINE.step = GOAL_LINE.ielts; // the line names both exams
+GOAL_LINE.step = { low: GOAL_LINE.ielts.low, high: { m: 'تتعرّف على أقسام STEP ونوع أسئلتها', f: 'تتعرّفين على أقسام STEP ونوع أسئلتها' } };
 
 export function planFor(lvl, goal, gender) {
   const k = gender === 'female' ? 'f' : 'm';

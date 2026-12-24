@@ -1266,6 +1266,7 @@ select.il-input { padding-inline-end: 44px; background-image: url("data:image/sv
 .il-pr-track-h p { margin-top: 2px; font-size: 15.5px; color: var(--il-ink-2); }
 .il-pr-track .il-packages { max-width: 1000px; }
 .il-pr-anchor { position: absolute; width: 0; height: 0; }
+.il .il-pr-anchor[id] { scroll-margin-top: calc(var(--il-anchor) + 72px); } /* the group name and its line stand above the card */
 .il-pr-compare { max-width: 1000px; margin: clamp(28px, 4vw, 40px) auto 0; }
 .il-pr-h3 { font-size: clamp(19px, 2vw, 22px); line-height: 1.5; font-weight: 700; color: var(--il-ink); }
 .il-pr-h4 { margin-bottom: 12px; font-size: 17px; line-height: 1.6; font-weight: 700; }

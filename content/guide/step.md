@@ -11,7 +11,7 @@ summary: ما هو ستيب، من يطلبه، أقسامه، التسجيل، 
 datePublished: 2026-11-14
 dateModified: 2026-12-21
 related: ielts, ielts-requirements-saudi-universities, cefr-levels, how-long-to-learn-english, how-it-works, private-training, online-english-academies-saudi-compared-2026
-cta: home
+cta: step
 howto: false
 lang: ar
 ---

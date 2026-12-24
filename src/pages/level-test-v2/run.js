@@ -16,6 +16,7 @@ export function readRun() {
 }
 /** A finished test keeps the time it was finished: opening the result again does not keep it longer. */
 export function writeRun(r) {
+  if (!r.done && readRun()?.done) return; // another tab finished a test: this tab's half test never replaces a result («أعد الاختبار» clears it first)
   try { localStorage.setItem(RUN, JSON.stringify({ ...r, updated: (r.done && r.doneAt) || Date.now() })); } catch { /* none */ }
 }
 /** What is saved on this device: 'test' to continue, 'result' to open, 'broken' = a finished test we cannot draw, null = nothing. */

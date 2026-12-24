@@ -11,7 +11,7 @@ export { fireLeadTracking } from '../../utils/tracking';
 // Strip to digits, drop leading 0 (user might type "05..." or "5..."),
 // return the 9-digit Saudi mobile suffix (starts with 5).
 export function stripPhone(raw) {
-  let d = String(raw || '').replace(/\D/g, '');
+  let d = toAsciiDigits(raw).replace(/\D/g, '');
   if (d.startsWith('966')) d = d.slice(3);
   if (d.startsWith('0')) d = d.slice(1);
   return d.slice(0, 9);
@@ -47,8 +47,8 @@ export function buildWAMessage({ name, phoneLocal, path, pkgName, pkgPrice, goal
   );
 }
 
-// Arabic-Indic (٠-٩) and Persian (۰-۹) digits → ASCII. stripPhone's \D would
-// otherwise drop them, and a phone typed on an Arabic keyboard would vanish.
+// Arabic-Indic (٠-٩) and Persian (۰-۹) digits → ASCII. stripPhone uses it: its \D
+// would otherwise drop them, and a phone typed on an Arabic keyboard would vanish.
 export function toAsciiDigits(raw) {
   return String(raw || '').replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (d) =>
     String(d.charCodeAt(0) & 0xf));

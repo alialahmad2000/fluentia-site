@@ -172,7 +172,7 @@ function parseFile(name, raw, opts = {}) {
     datePublished: fm.datePublished,
     dateModified: fm.dateModified,
     related: fm.related.split(",").map((s) => s.trim()).filter(Boolean),
-    cta: fm.cta === "business_en" ? "business_en" : fm.cta === "private" ? "private" : fm.cta === "intro" ? "intro" : fm.cta === "tools" ? "tools" : "home",
+    cta: fm.cta === "business_en" ? "business_en" : fm.cta === "private" ? "private" : fm.cta === "step" ? "step" : fm.cta === "intro" ? "intro" : fm.cta === "tools" ? "tools" : "home",
     // inner-light: `tocAfter: N` puts the contents box after the first N sections instead of before the text (see light-template.mjs standardMain)
     tocAfter: /^[1-9]\d?$/.test(fm.tocAfter || "") ? Number(fm.tocAfter) : 0,
     howto: fm.howto === "true",
@@ -658,11 +658,12 @@ function midCtas(page, sections) {
   if (page.lang === "en" || page.kind === "press" || page.slug === "ai" || sections < 6 || /^\{\{cta_\w+\}\}/m.test(page.body)) return {};
   const at = sections >= 11 ? [Math.round(sections / 3), Math.round((sections * 2) / 3)] : [Math.round(sections / 2)];
   const s = encodeURIComponent(page.slug.replace("/", "-"));
-  const { buyHref, bookHref, levelHref } = ctaParts(page);
+  const { buyHref, bookHref, levelHref, regAttrs } = ctaParts(page);
   const own = isEmail(page) || page.cta === "intro"; // their page-end CTA carries ?src=<slug>, not guide_<slug>
   const level = { text: "تبغى تعرف من وين تبدأ؟ اختبار تحديد المستوى مجاني ويأخذ قرابة 15 دقيقة.", actionsHtml: IL.button({ href: own ? `/level-test?src=${s}` : levelHref, label: "اختبر مستواك مجاناً", cta: "guide_mid_level" }) + (own ? "" : IL.button({ href: bookHref, label: "شوف الباقات", variant: "secondary", cta: "guide_mid_packages" })) };
   const priv = { text: "التدريب الفردي تشترك فيه مباشرة، أو تعرف مستواك أول باختبار مجاني.", actionsHtml: IL.button({ href: buyHref, label: PKG.intensive.cta, cta: "guide_mid_buy" }) + IL.button({ href: levelHref, label: "اختبر مستواك مجاناً", variant: "secondary", cta: "guide_mid_level" }) };
-  return Object.fromEntries(at.map((k) => [k, IL.midCta(page.cta === "private" ? priv : level)]));
+  const step = { ...level, actionsHtml: IL.button({ href: levelHref, label: "اختبر مستواك مجاناً", cta: "guide_mid_level" }) + `<a class="il-btn il-btn--secondary"${regAttrs} data-cta="guide_register"><span>سجّل اهتمامك</span></a>` };
+  return Object.fromEntries(at.map((k) => [k, IL.midCta(page.cta === "private" ? priv : page.cta === "step" ? step : level)]));
 }
 
 // war plan §3.7: guide pages end «| طلاقة»; the press kit and the site pages (/prices, /business, /ai) keep
@@ -683,7 +684,7 @@ function bookingLinks(page) {
   const bookHref = `/?src=guide_${campaign}#fx-pricing`;
   // WhatsApp is gone: the third button is «سجّل اهتمامك», pre-filled with the package this page sells and the page it came from.
   const from = `guide_${page.slug.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`.slice(0, 40);
-  return { bookHref, regAttrs: registerAttrs({ pkg: page.cta === "private" ? "private" : "unsure", from }) };
+  return { bookHref, regAttrs: registerAttrs({ pkg: page.cta === "private" ? "private" : "unsure", ...(page.cta === "step" ? { goal: "step" } : {}), from }) };
 }
 
 const campaign0 = (page) => encodeURIComponent(page.slug.replace("/", "-"));
@@ -707,7 +708,7 @@ function ctaParts(page) {
   const buyHref = `/checkout/${page.cta === "private" ? "intensive" : "asas"}?src=${src}`;
   const second = page.cta === "private" ? { href: `/checkout/private?src=${src}`, label: PKG.fardi.cta } : null;
   const buyLabel = page.cta === "private" ? PKG.intensive.cta : "اشترك الحين";
-  return { en, lead, bookHref, regAttrs, levelHref, buyHref, buyLabel, second, studentReg: STUDENT_REG, isPrivate: page.cta === "private" };
+  return { en, lead, bookHref, regAttrs, levelHref, buyHref, buyLabel, second, studentReg: STUDENT_REG, isPrivate: page.cta === "private", isStep: page.cta === "step" };
 }
 
 function jsonLd(page, faq, howto, pages) {

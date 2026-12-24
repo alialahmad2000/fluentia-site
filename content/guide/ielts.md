@@ -12,7 +12,7 @@ summary: دليل اختبار IELTS: مهاراته الأربع، والفرق
 datePublished: 2026-10-27
 dateModified: 2026-12-21
 related: ielts-test-fee-saudi, ielts-academic-vs-general, scholarship-english-requirements, ielts-requirements-saudi-universities, ielts-for-nurses-health-saudi, step, cefr-levels, ielts-private-training, ielts-preparation-online-saudi
-cta: home
+cta: private
 howto: false
 lang: ar
 ---

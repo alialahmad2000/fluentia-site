@@ -19,11 +19,15 @@ import { sendLevelTestFallback } from '../../lib/leads/levelTestFallback';
 import { makeSaver } from './saver';
 import { addSeen, clearRun, hashStr, readRun, readSeen, runKind, writeRun } from './run';
 import { newSubmissionId } from '../../register/submit';
+import { cleanTyping, normalizePhone, toWesternDigits } from '../../register/phone';
 import SunMeter from './SunMeter';
+import LoadFailed from './LoadFailed';
 import ResultView, { loadNotes } from './ResultView';
 
 /** Minutes left at each break: the median of 37 real finishers (24 Dec 2026) plus one minute for the screens between. No writing, no voice. */
 const LEFT = { details: 10, between: 6, listening: 3 };
+const BANK_WAIT = 20_000; // the questions are still not here: say it, with a way to try again
+const AGE = { min: 4, max: 99 }; // the same limits as level-test-submit (v2.ts)
 const STAGE_SIZE = { 1: 6, 2: 11, 3: 5, 4: 8 };
 const AUDIO = (id) => `/audio/level-test-v2/${id}.mp3`;
 
@@ -67,6 +71,8 @@ const wordsIn = (t) => (t || '').trim().split(/\s+/).filter(Boolean).length;
 
 export default function TestApp({ fresh, onExit }) {
   const [bank, setBank] = useState(null);
+  const [bankState, setBankState] = useState('loading'); // loading | failed
+  const [bankTries, setBankTries] = useState(0);
   const [run, setRun] = useState(() => {
     const saved = !fresh && readRun();
     const kind = runKind(saved);
@@ -86,9 +92,23 @@ export default function TestApp({ fresh, onExit }) {
   useEffect(() => {
     if (!needBank || bank) return undefined;
     let live = true;
-    import('./bank.v2.json').then((m) => { if (live) setBank(m.default || m); });
-    return () => { live = false; };
-  }, [needBank, bank]);
+    const slow = setTimeout(() => setBankState('failed'), BANK_WAIT);
+    const load = () => import('./bank.v2.json').then((m) => { if (live) setBank(m.default || m); }, () => {
+      if (!live) return;
+      clearTimeout(slow);
+      // Second failure while online: this tab may ask for a file that is gone since a new version. A reload gets the new one.
+      if (bankTries > 0 && navigator.onLine) { window.location.reload(); return; }
+      setBankState('failed');
+    });
+    load();
+    return () => { live = false; clearTimeout(slow); };
+  }, [needBank, bank, bankTries]);
+  const retryBank = useCallback(() => { setBankState('loading'); setBankTries((n) => n + 1); }, []);
+  useEffect(() => {
+    if (bankState !== 'failed' || bank) return undefined;
+    window.addEventListener('online', retryBank);
+    return () => window.removeEventListener('online', retryBank);
+  }, [bankState, bank, retryBank]);
 
   // One start request at a time: a quick visitor on a slow network used to open two rows for one test.
   const starting = useRef(null);
@@ -266,6 +286,9 @@ export default function TestApp({ fresh, onExit }) {
   };
 
   /* ─── Render ───────────────────────────────────────────────────────────── */
+  if (!ix && needBank && bankState === 'failed') {
+    return <div className="lt2-test"><LoadFailed onRetry={retryBank} /></div>;
+  }
   if (!ix && needBank) {
     return <div className="lt2-test"><main className="lt2-wrap lt2-step" aria-busy="true"><p>نجهّز الأسئلة…</p></main></div>;
   }
@@ -280,7 +303,9 @@ export default function TestApp({ fresh, onExit }) {
         kicker={item.passage_id ? g(run.gender, 'اقرأ النص، ثم اختر الإجابة.', 'اقرئي النص، ثم اختاري الإجابة.')
           : item.skill === 'use' ? g(run.gender, 'اختر الرد المناسب', 'اختاري الرد المناسب')
           : g(run.gender, 'اختر الإجابة الصحيحة', 'اختاري الإجابة الصحيحة')}
-        hint={run.stage === 1 && run.idx === 0 ? 'طبيعي تمر أسئلة صعبة، لأن الاختبار يجرّب أكثر من مستوى. وما في رجوع للسؤال السابق.' : ''} />
+        hint={run.stage !== 1 ? '' : run.idx === 0
+          ? 'طبيعي تمر أسئلة صعبة، لأن الاختبار يجرّب أكثر من مستوى. ولو ما عرفت الجواب، اختيار الأقرب يكفي. وما في رجوع للسؤال السابق.'
+          : 'ما عرفت الجواب؟ اختيار الأقرب يكفي.'} />
     ) : <main className="lt2-wrap lt2-step" aria-busy="true" />;
   } else if (run.phase === 'details') {
     body = <Details run={run} onDraft={(d) => setRun((s) => ({ ...s, ...d }))} onDone={(name, gender) => {
@@ -598,7 +623,7 @@ function Writing({ run, onDraft, onDone }) {
   return (
     <main className="lt2-wrap lt2-step lt2-enter">
       <h2>{female ? 'اكتبي فقرة قصيرة بالإنجليزي (اختيارية)' : 'اكتب فقرة قصيرة بالإنجليزي (اختيارية)'}</h2>
-      <p>الكتابة ما تدخل في الدرجة. المدرب يقرأها قبل اللقاء عشان يفهم أسلوبك.</p>
+      <p>الكتابة ما تدخل في الدرجة. المدرب يقرأها عشان يفهم أسلوبك.</p>
       <p lang="en" dir="ltr" className="lt2-prompt-en">{prompt.en}</p>
       <p>{female ? prompt.arF : prompt.ar}</p>
       <div className="lt2-field">
@@ -672,7 +697,7 @@ function Voice({ gender, ensureAtt, onDone }) {
   return (
     <main className="lt2-wrap lt2-step lt2-enter">
       <h2>رسالة صوتية قصيرة (اختيارية)</h2>
-      <p>{female ? 'عرّفي عن نفسك بالإنجليزي في 30 ثانية: مين أنتِ، ووش تبين من الإنجليزي. المدرب يسمعها قبل اللقاء، وما تدخل في الدرجة.' : 'عرّف عن نفسك بالإنجليزي في 30 ثانية: مين أنت، ووش تبي من الإنجليزي. المدرب يسمعها قبل اللقاء، وما تدخل في الدرجة.'}</p>
+      <p>{female ? 'عرّفي عن نفسك بالإنجليزي في 30 ثانية: مين أنتِ، ووش تبين من الإنجليزي. المدرب يسمعها، وما تدخل في الدرجة.' : 'عرّف عن نفسك بالإنجليزي في 30 ثانية: مين أنت، ووش تبي من الإنجليزي. المدرب يسمعها، وما تدخل في الدرجة.'}</p>
       <p lang="en" dir="ltr" className="lt2-prompt-en">Hi, my name is … I want to improve my English because …</p>
       {state !== 'review' && state !== 'sending' && (
         <>
@@ -705,27 +730,25 @@ function Voice({ gender, ensureAtt, onDone }) {
 
 /* ─── Teaser + phone gate ────────────────────────────────────────────────── */
 export function localPhone(raw) {
-  let d = String(raw || '').replace(/[^\d]/g, '');
-  if (d.startsWith('00966')) d = d.slice(5);
-  else if (d.startsWith('966')) d = d.slice(3);
-  if (d.startsWith('0')) d = d.slice(1);
-  return /^5\d{8}$/.test(d) ? `0${d}` : null;
+  return normalizePhone(raw).national || null; // the same reader as the register form: Arabic digits, +966, spaces
 }
 function Teaser({ run, onSubmit }) {
   const female = run.gender === 'female';
   const [phone, setPhone] = useState(run.phone || '');
   const [goal, setGoal] = useState(run.goal || '');
-  const [age, setAge] = useState(run.age || '');
+  const [age, setAge] = useState(String(run.age || ''));
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
+  const ageOk = !age || (Number(age) >= AGE.min && Number(age) <= AGE.max); // never dropped or cut in silence: the age decides what a minor sees
   const sending = useRef(false); // a double tap arrives before `busy` re-renders
   const go = async (e) => {
     e.preventDefault();
     if (sending.current) return;
     const p = localPhone(phone);
     if (!p) { setErr(female ? 'اكتبي رقم جوال سعودي يبدأ بـ 5 (9 أرقام).' : 'اكتب رقم جوال سعودي يبدأ بـ 5 (9 أرقام).'); return; }
+    if (!ageOk) { setErr(female ? 'تأكدي من العمر بالسنوات، أو اتركيه فاضي.' : 'تأكد من العمر بالسنوات، أو اتركه فاضي.'); return; }
     setBusy(true); setErr('');
-    const a = Number(age) >= 10 && Number(age) <= 99 ? Number(age) : '';
+    const a = age ? Number(age) : '';
     sending.current = true;
     const r = await onSubmit({ phone: p, goal, age: a });
     sending.current = false;
@@ -750,7 +773,7 @@ function Teaser({ run, onSubmit }) {
           <div className="lt2-phone" data-invalid={err && !localPhone(phone) ? 'true' : 'false'}>
             <span aria-hidden="true">+966</span>
             <input id="lt2-phone" type="tel" inputMode="tel" autoComplete="tel-national" placeholder="5X XXX XXXX"
-              value={phone} onChange={(e) => setPhone(e.target.value.slice(0, 16))} aria-describedby="lt2-phone-note" aria-invalid={!!err && !localPhone(phone)} />
+              value={phone} onChange={(e) => setPhone(cleanTyping(e.target.value).slice(0, 20))} aria-describedby="lt2-phone-note" aria-invalid={!!err && !localPhone(phone)} />
           </div>
           <small id="lt2-phone-note">الرقم عشان نحفظ نتيجتك ونتواصل معك بخصوصها. ما نشاركه مع أي جهة.</small>
         </div>
@@ -764,7 +787,8 @@ function Teaser({ run, onSubmit }) {
         </div>
         <div className="lt2-field">
           <label htmlFor="lt2-age">العمر (اختياري)</label>
-          <input id="lt2-age" className="lt2-input" type="number" inputMode="numeric" min={10} max={99} value={age} onChange={(e) => setAge(e.target.value.slice(0, 2))} style={{ maxWidth: 140 }} dir="ltr" />
+          <input id="lt2-age" className="lt2-input" type="text" inputMode="numeric" autoComplete="off" value={age} aria-invalid={!!err && !ageOk}
+            onChange={(e) => setAge(toWesternDigits(e.target.value).replace(/\D/g, '').slice(0, 3))} style={{ maxWidth: 140 }} dir="ltr" />
         </div>
         {err && <p className="lt2-err" role="alert">{err}</p>}
         <div className="lt2-actions">

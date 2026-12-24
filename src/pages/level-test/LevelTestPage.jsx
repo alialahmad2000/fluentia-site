@@ -13,13 +13,14 @@ import LevelTestExplainer from './LevelTestExplainer';
 import { startAttempt, finishAttempt, fireTracking, GOALS } from './submit';
 import { sendLevelTestFallback } from '../../lib/leads/levelTestFallback';
 import { track } from '../../lib/track';
+import { toWesternDigits } from '../../register/phone';
 import './levelTest.css';
 
 const TOTAL_ITEMS = 26; // 22 multiple-choice + 4 listening
 
 /* Saudi mobile: 05XXXXXXXX locally, or +9665XXXXXXXX / 9665XXXXXXXX. */
 function normalizePhone(raw) {
-  const d = (raw || '').replace(/[^\d]/g, '');
+  const d = toWesternDigits(raw).replace(/[^\d]/g, '');
   if (/^05\d{8}$/.test(d)) return `0${d.slice(1)}`;
   if (/^9665\d{8}$/.test(d)) return `0${d.slice(3)}`;
   if (/^5\d{8}$/.test(d)) return `0${d}`;
@@ -359,7 +360,7 @@ function GateOne({ onDone }) {
           <label className="lt-label" htmlFor="lt-age">العمر</label>
           <input
             id="lt-age" className="lt-input lt-input-num" value={age} inputMode="numeric"
-            onChange={(e) => setAge(e.target.value.replace(/[^\d]/g, '').slice(0, 2))} placeholder="مثال: 24"
+            onChange={(e) => setAge(toWesternDigits(e.target.value).replace(/[^\d]/g, '').slice(0, 2))} placeholder="مثال: 24"
           />
           {err.age && <p className="lt-err">{err.age}</p>}
           <p className="lt-hint">العمر يغيّر طريقة الشرح ونوع المجموعة المناسبة لك.</p>

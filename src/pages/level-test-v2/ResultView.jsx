@@ -20,6 +20,8 @@ import { openRegister, registerHref } from '../../register/open';
 
 const VERDICT = { strong: 'أقوى عندك', weak: 'تحتاج شغل', even: 'متوازنة' };
 const FROM = 'level_test';
+/** «متوازنة» also means «too few questions to say»: its bar stays by the middle line, so the bar and the word agree. */
+const barWidth = (s) => (s.verdict === 'even' ? Math.min(68, Math.max(32, s.rel)) : s.rel);
 
 /** The bank's own short explanations, asked for while the visitor types the phone number. Offline → no mistakes section. */
 let notesOnce = null;
@@ -81,6 +83,16 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake, reopened 
     else if (!reopened) ensureAtt().then((att) => att && requestReview(att));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // The connection came back: one quiet try, without waiting for the button.
+  const saveRef = useRef(save);
+  saveRef.current = save;
+  useEffect(() => {
+    if (saved) return undefined;
+    const onOnline = () => { saveRef.current(); };
+    window.addEventListener('online', onOnline);
+    return () => window.removeEventListener('online', onOnline);
+  }, [saved]);
 
   /* ─── Two real mistakes, and the next step ─── */
   const [notes, setNotes] = useState(null);
@@ -217,7 +229,7 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake, reopened 
             {r.skills.map((s) => (
               <li key={s.skill}>
                 <span>{s.ar}</span>
-                <span className={`lt2-track${s.verdict === 'strong' ? ' is-strong' : ''}`} role="img" aria-label={`${s.ar}: ${VERDICT[s.verdict]}`}><span style={{ width: `${s.rel}%` }} /></span>
+                <span className={`lt2-track${s.verdict === 'strong' ? ' is-strong' : ''}`} role="img" aria-label={`${s.ar}: ${VERDICT[s.verdict]}`}><span style={{ width: `${barWidth(s)}%` }} /></span>
                 <span className={`lt2-verdict is-${s.verdict}`}>{VERDICT[s.verdict]}</span>
               </li>
             ))}

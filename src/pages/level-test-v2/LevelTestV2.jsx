@@ -9,13 +9,14 @@ import { Helmet } from 'react-helmet-async';
 import Seo from '../../components/Seo';
 import { LightPage } from '../../inner-light';
 import SunMeter from './SunMeter';
+import LoadFailed from './LoadFailed';
 import { FAQ, HOW_IT_WORKS, LEVEL_DESCRIPTORS } from './content';
 import { ltEvent } from './events';
 import { levelName } from '../../lib/levels.js';
 import { readRun, runKind } from './run';
 import './lt2.css';
 
-const TestApp = lazy(() => import('./TestApp'));
+const TestApp = lazy(() => import('./TestApp').catch(() => ({ default: LoadFailed })));
 
 const faqLd = {
   '@context': 'https://schema.org',
@@ -84,7 +85,7 @@ export default function LevelTestV2() {
     if (now === 'result' && window.history.state?.lt2) begin(false);
     // Prefetch the test chunk once the page is idle — the first tap is instant.
     const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1500));
-    idle(() => { import('./TestApp'); });
+    idle(() => { import('./TestApp').catch(() => {}); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -135,10 +136,11 @@ export default function LevelTestV2() {
                   <button type="button" className="lt2-link" onClick={() => begin(true)}>{saved.kind === 'result' ? 'اختبار جديد' : 'بدء اختبار جديد'}</button>
                 </div>
               )}
+              {saved?.kind !== 'result' && <p className="lt2-length">قبل عرض النتيجة نطلب رقم جوالك، عشان نحفظها ونتواصل معك بخصوصها.</p>}
               <ul className="lt2-trust" aria-label="عن الاختبار">
                 <li>بدون حساب</li>
                 <li>قرابة 15 دقيقة</li>
-                <li>النتيجة فوراً</li>
+                <li>النتيجة في نهاية الاختبار</li>
               </ul>
               <p className="lt2-length">قرابة 15 دقيقة للأسئلة والاستماع. ومع الكتابة والتسجيل الصوتي يصير قرابة 25 دقيقة، والاثنين اختياريين.</p>
             </div>

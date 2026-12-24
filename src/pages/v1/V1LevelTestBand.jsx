@@ -150,7 +150,7 @@ export default function V1LevelTestBand() {
             اختبر مستواك الآن ←
           </a>
           <span style={{ fontSize: "0.84rem", color: "var(--v1-t-faint)", lineHeight: 1.8 }}>
-            مجاني · بدون تسجيل · قرابة 15 دقيقة · النتيجة تظهر لك فوراً
+            مجاني · بدون حساب · قرابة 15 دقيقة · نطلب رقم جوالك قبل عرض النتيجة
           </span>
         </div>
         </div>
