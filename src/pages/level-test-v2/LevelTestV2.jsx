@@ -84,6 +84,9 @@ export default function LevelTestV2() {
     window.scrollTo(0, 0);
   };
 
+  // The start button is on screen before the saved test is read: a quick tap must continue that test, never wipe it.
+  const start = () => { const r = readRun(); begin(!(r && !r.done)); };
+
   if (mode !== 'landing') {
     return (
       <TestShell>
@@ -120,7 +123,7 @@ export default function LevelTestV2() {
                   </div>
                 </>
               ) : (
-                <button type="button" className="lt2-cta is-block" onClick={() => begin(true)}>نبدأ الاختبار</button>
+                <button type="button" className="lt2-cta is-block" onClick={start}>نبدأ الاختبار</button>
               )}
               <ul className="lt2-trust" aria-label="عن الاختبار">
                 <li>بدون حساب</li>
@@ -187,7 +190,7 @@ export default function LevelTestV2() {
 
         <section className="lt2-wrap lt2-final">
           <p className="lt2-h2" style={{ marginBottom: 18 }}>ربع ساعة تقريباً، ونقطة بداية واضحة.</p>
-          <button type="button" className="lt2-cta" onClick={() => begin(!resume)}>{resume ? 'نكمل من حيث توقفنا' : 'نبدأ الاختبار'}</button>
+          <button type="button" className="lt2-cta" onClick={start}>{resume ? 'نكمل من حيث توقفنا' : 'نبدأ الاختبار'}</button>
         </section>
       </div>
     </LightPage>
