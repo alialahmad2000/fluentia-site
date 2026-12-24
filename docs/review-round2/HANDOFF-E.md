@@ -278,3 +278,6 @@ Where this file and the spec differ, this file wins (it carries Ali's standing r
 **Open (needs a decision, not changed)**
 - A person whose CRM lead was soft-deleted and who registers again is attached to the deleted row: staff get the alert, but the lead stays hidden in the CRM. Fix would be in the LMS (`register-interest` / lead merge).
 - **Not tested:** a real iPhone or Android; the on-screen keyboard over the focused field; Playwright WebKit opens no tab from «دخول الطلاب» even with page JavaScript off (Chromium does), so check that one tap on a real iPhone.
+
+**«تنتظر علي»** (noted before P8)
+- Soft-deleted CRM leads stay hidden when the person registers again. Counted 2026-12-24 by phone, forms sent after the deletion: 1 real person, `crm_leads` `e00436ec-1db2-420c-bb45-8114b48f5cca`, deleted 2026-12-05, registered again 2026-12-09, plus our own test row. Nothing restored. Recommendation: a new registration should bring the lead back to the CRM as new.
