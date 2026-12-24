@@ -88,6 +88,8 @@ Undo with `git revert <hash>`, newest first, then push. Never take back the whol
 | C6 their words | 17:15 | `48c6957` | Only `docs/funnel/WORDS-APPLIED.md` conflicts: keep the newer text. |
 | C7 these numbers | 18:20, 18:40 | `e78cbba`, lms `5c3a6247` | Site clean. In lms only the changelog conflicts. The database part has its own undo: `supabase/rollbacks/20261225050000_funnel_numbers.sql`. |
 
+**Added at the close (Z):** `da0451f`, live 22:12: the phone field no longer sits behind the button when the cookie notice was never answered. Before it, 3 of the 4 people who reached that screen on 24 Dec left there. Read this number first: `REPORT.md` section 2 has the query.
+
 ## 6. The two numbers that are not on the page
 
 Read only. Change the dates in the `values` line. On 10 to 23 Dec, A gives 14 finishers, the same as the page.
