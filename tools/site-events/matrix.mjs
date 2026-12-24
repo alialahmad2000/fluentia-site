@@ -230,7 +230,7 @@ async function playTest(p) {
     if (await tap("button.lt2-opt")) { await tap("button.lt2-cta.is-block"); continue; }
     if (await vis("#lt2-name").count()) { await vis("#lt2-name").fill("اختبار احذف"); await tap("button.lt2-chip"); await tap("button.lt2-cta[type=submit]"); continue; }
     if (await vis("#lt2-phone").count()) { await vis("#lt2-phone").fill("500000000"); if (await vis("#lt2-age").count()) await vis("#lt2-age").fill("30"); await tap("button.lt2-chip"); await tap("button.lt2-cta[type=submit]"); await wait(p, 1500); continue; }
-    if (await tap("button.lt2-link:has-text('أتخطى')")) continue;
+    if (await tap("button:has-text('أتخطى')")) continue;
     if (await vis("textarea").count()) { await vis("textarea").fill("I work in a hospital and I want to speak English with patients and my team every day. ".repeat(3)); await tap("button.lt2-cta"); continue; }
     if (!(await tap("button.lt2-cta"))) await wait(p, 600);
   }
