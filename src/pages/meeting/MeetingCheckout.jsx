@@ -70,6 +70,14 @@ export default function MeetingCheckout() {
     else setResult((was) => ({ wait: r && r.ok ? 'pending' : 'unknown', n: ((was && was.n) || 0) + 1 }));
   }, []);
   useEffect(() => { check(); return () => { run.current += 1; }; }, [check]);
+  // Back from the bank the page opened at its top, and the answer stood far below: go to it, once while we check and once with the
+  // first answer. Later quiet checks change the words in place and never move the person.
+  const shown = useRef(0);
+  useEffect(() => {
+    if (!result || shown.current > 1 || (result === 'checking' && shown.current)) return;
+    shown.current = result === 'checking' ? 1 : 2;
+    document.getElementById('pay')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }, [result]);
   useEffect(() => {
     if (!result || !result.wait || !RECHECK_MS[result.n - 1]) return undefined;
     const t = setTimeout(() => check(true), RECHECK_MS[result.n - 1]);
