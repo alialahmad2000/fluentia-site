@@ -351,6 +351,28 @@ Run: `node tools/site-events/matrix.mjs --part=a|b|c --engine=chromium|webkit` (
 | `not_found` | 404 | yes |
 | `whatsapp_click` | none: the number is null | no |
 | `chat_*`, `story_open`, `story_cta_click`, `trial_band_*`, other kept names | unchanged by P3 | no |
-| `trial_*` on `/try` | app | P5 |
+| `trial_*` on `/try` | app | yes, see section 9 |
 | `quote_print`, `package_compare` | **dropped**: no quote print button and no compare table or toggle exists | n/a |
 
+---
+
+## 9. P5 coverage on app.fluentia.academy and join.fluentia.academy (2026-12-24, production)
+
+Run: `node tools/site-events/app-matrix.mjs --part=a|b|c [--engine=webkit|chromium] [--app=] [--join=] [--only=] [--shots=dir]`. One browser per part, so all three can run together. Every Supabase call is answered locally and personal links use a made-up token, so nothing is written or read. Each page is checked three ways: no choice yet (nothing sent, nothing kept), refusal (the same), consent (one event per action).
+
+Production result, WebKit 390 and Chromium 1440: **274 of 274** (a 36, b 204, c 34).
+
+| Event or rule | Page tested | Tested |
+|---|---|---|
+| `page_view` | `/try`, `/partners`, `/partners/terms`, `/partners/submitted`, `/join/group`, `/login`, portal | yes |
+| `page_view` without the token, no TikTok, OpenAI or replay | `/join/:t`, `/enroll/:t`, `/enroll-b/:t`, `/renew/:t`, `/offer/:t` | yes (opening the page only) |
+| `trial_start`, `trial_question` (once per question), `trial_complete`, `trial_signup` | `/try`, start to phone number | yes |
+| Source and the same visitor id sent with the trial lead | `/try` | yes, request caught before it left |
+| `form_start`, refused form sends no `form_submit` | `/partners` | yes |
+| `form_submit` | `/partners` | yes, on a local server only |
+| `portal_viewed`, `start_clicked` (PostHog) | portal | yes |
+| Later portal steps, and the source saved on `join_applications` | portal | no |
+| One id from the site to the app and the portal | all three hosts | yes |
+| Signed-in person: no bar, visitor layer off | app | yes |
+| Steps after opening on `/enroll`, `/enroll-b`, `/renew`, `/offer`, `/join/:t` | mocked screens only | looks checked, events no |
+| `whatsapp_click` | none: the number is null | no |
