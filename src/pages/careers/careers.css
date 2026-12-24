@@ -445,10 +445,12 @@
 .cr-hero{padding-block-start:clamp(8px,3vw,40px)}
 .cr-root .cr-top{justify-content:flex-end;min-height:56px}
 /* P10 (desktop): the «English» chip sat 6px under the site header with the steps card glued to it, while the hero
-   copy sank to the card's bottom edge. Give the chip row air and centre the copy against the card. */
+   copy sank to the card's bottom edge. Give the chip row air. The copy starts level with the card's top (2026-12-24):
+   the card is now taller than a laptop screen, so centring pushed the page title towards the fold. */
 @media(min-width:1024px){
   .cr-root .cr-top.wide{min-height:0;padding-block:clamp(16px,2vw,28px) 16px}
-  .cr-root .cr-land{align-items:center}
+  .cr-root .cr-land{align-items:start}
+  .cr-root .cr-land>.cr-hero{padding-block-start:24px}
 }
 
 /* ─── «تقديم عام» (N16): the open door under the two job cards, and its three extra form fields. Flat. ─── */
