@@ -644,7 +644,8 @@
     ".flu-cookie{position:fixed;inset-inline:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:9999;box-sizing:border-box;max-width:560px;max-height:calc(100vh - 24px);margin-inline:auto;overflow-y:auto;padding:10px 12px;border:1px solid #D4CEC2;border-radius:16px;background:#FFFFFF;color:#0F1B2D;font:400 13px/1.6 'Readex Pro Variable','Readex Pro',Tajawal,'Segoe UI',system-ui,sans-serif;text-align:start;animation:fluCookieIn .4s ease-out}" +
     ".flu-cookie[lang=en]{font-family:'Readex Pro Variable','Readex Pro',Inter,'Segoe UI',system-ui,sans-serif}.flu-cookie:focus{outline:none}" +
     ".flu-cookie.is-top{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px)}" +
-    ".flu-cookie #fluentia-cookie-title{display:inline;margin:0;margin-inline-end:8px;padding:0;font-family:inherit;font-weight:700;font-size:13px;line-height:1.6;color:#0F1B2D;letter-spacing:normal}" +
+    ".flu-cookie-w{display:inline-block;margin-inline-end:.28em}.flu-cookie-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.flu-cookie-slimtext a{display:inline-block}" +
+    ".flu-cookie #fluentia-cookie-title{display:inline-block;margin:0;margin-inline-end:8px;padding:0;font-family:inherit;font-weight:700;font-size:13px;line-height:1.6;color:#0F1B2D;letter-spacing:normal}" +
     ".flu-cookie #fluentia-cookie-body{display:inline;margin:0;padding:0;max-width:none;font-size:13px;line-height:1.6;color:#4A5568}" +
     ".flu-cookie #fluentia-cookie-body a{color:#0F1B2D;text-decoration:underline;text-underline-offset:2px}" +
     ".flu-cookie-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}" +
@@ -681,11 +682,17 @@
   }
   function button(kind, label, fn) { var b = el("button", { type: "button", class: "flu-cookie-btn flu-cookie-btn-" + kind, text: label }); b.addEventListener("click", safe(fn)); return b; }
   function toggle(id, title, sub, right) { return el(id ? "label" : "div", { class: "flu-cookie-toggle" }, [el("span", {}, [el("b", { text: title }), el("small", { text: sub })]), right]); }
+  /* The bar arrives seconds after the page. As one paragraph it was the largest text on some pages, so its late arrival became the
+     page's LCP (home, hero version B: 1.8 s became 5.7 s). Laid out word by word it looks the same and no block of it is large;
+     screen readers get the whole sentence from the hidden copy. */
+  function words(s) {
+    return [el("span", { class: "flu-cookie-sr", text: s })].concat(s.trim().split(/\s+/).map(function (x) { return el("span", { class: "flu-cookie-w", "aria-hidden": "true", text: x }); }));
+  }
   function build() {
     if (!d.getElementById("flu-cookie-css")) d.head.appendChild(el("style", { id: "flu-cookie-css", text: CSS }));
     var en = langNow() === "en", t = en ? TXT.en : TXT.ar;
     var top = /^\/start\/?$/.test(location.pathname) && !custom; // the advisor chat: its composer lives at the bottom
-    var kids = [el("h2", { id: "fluentia-cookie-title", text: t.title }), el("p", { id: "fluentia-cookie-body", text: custom ? t.body : t.slim }, [el("a", { href: "/privacy", text: t.policy })])];
+    var kids = [el("h2", { id: "fluentia-cookie-title", text: t.title }), el("p", { id: "fluentia-cookie-body", class: custom ? "" : "flu-cookie-slimtext" }, (custom ? [d.createTextNode(t.body)] : words(t.slim)).concat([el("a", { href: "/privacy", text: t.policy })]))];
     var choose = function (a, m) { return function () { close({ analytics: a, marketing: m }); }; };
     if (custom) {
       var now = consent || { analytics: false, marketing: false };
