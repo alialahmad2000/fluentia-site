@@ -1,6 +1,6 @@
 # Funnel baseline
 
-Measured 24 Dec 2026, before any funnel change. This is part 1, the level test (`/level-test`).
+Measured 24 Dec 2026, before any funnel change. Part 1 is the level test (`/level-test`), part 2 the road from the page to payment.
 Database reads only: no row was written, and nothing was sent to anyone.
 Judgements: **proven** (seen happening), **likely** (fits the evidence, not seen in a real person),
 **not shown** (looked for, no evidence).
@@ -171,3 +171,143 @@ The question bank is 59 KB (17 KB with gzip).
 - The on-screen keyboard over the name, writing and phone fields. The simulation has none. From the code, no field opens it by itself.
 - The listening and voice stages. The runs here skipped them.
 - Whether a contact really reaches staff. Those calls were mocked, because they notify real people.
+
+## Part 2: from the page to payment
+
+Measured 24 Dec 2026 on the live site. Every write was answered on this computer (`journey.mjs`, test key), so no checkout, request, payment or message was made.
+Database figures count from 9 Dec, Riyadh time, up to 24 Dec 04:20. Pictures: `proof/a2-checkout.jpg`, `proof/a2-after.jpg`.
+
+### 1. In short
+
+1. **8 real people** opened a card form since 9 Dec. **1 paid**: 105 SAR, through a link staff made. Nobody paid from a public button on the site.
+2. Only **2 of the 8** came from a public button. The numbers are far too small for rates. This part finds defects, not percentages.
+3. No real declined card is recorded. The 7 who did not pay left without a trace of why.
+4. Staff are never alerted about someone who stopped at the card form. No staff step is recorded in the CRM after any of the 7.
+5. Someone whose payment is still being confirmed is told «ما انسحب منك أي مبلغ». That can be false.
+6. After paying for the meeting, the confirmation sits 3.7 phone screens below what the person sees.
+7. The group buyer learns when classes start only after paying, and then only «أول ما يكتمل».
+
+### 2. Who got how far
+
+**Checkouts** (`billing_guest_checkouts`): 52 rows, of which 11 are real people on this road.
+
+| Rows | How many | Left out because |
+|---|---|---|
+| All since 9 Dec | 52 | |
+| Portal 19, enrolment 6, renewal 6 | 31 | not this road |
+| Test mode 2, hidden 1 SAR package 2, test phones 3 | 7 | ours |
+| Contact marked `vendor` | 3 | not a customer |
+| **Real** | **11 rows, 8 people** | |
+
+| Way in | People | Packages | Status now |
+|---|---|---|---|
+| Link made by staff (`?o=`) | 4 | أساس, custom 105 and 157 SAR | **1 paid**, 3 unpaid |
+| Public button, `?src=pricing` | 1 | الفردي المكثّف 3,100 | unpaid. Had finished the level test the evening before |
+| Public button, guide on free courses | 1 | أساس 780 | unpaid. New lead, never contacted |
+| Group page | 2 | 208 and 780 SAR | unpaid |
+
+- By row: 1 `paid`, 8 `created`, 2 `canceled` (the same person started again).
+- The one buyer came from the level test on 9 Dec, was contacted that day, and paid on 15 Dec. The first try at 19:26 was not paid, the second at 20:06 was paid within a minute or so.
+- The last package checkout was on 15 Dec. The last group-page one was on 21 Dec.
+- **Device: not stored** on a checkout, so there is no table for it.
+
+**Paid meetings** (53 SAR): **0** real. **Free meeting requests** (`meeting_requests`): 22 since 9 Dec from 22 people, all from the level test.
+All 22 still say `pending_review`. None has a proposed time. First contact came after the request for 7 of them (median 16 hours), 14 had been contacted before it, 1 was never contacted.
+
+**Register requests** (the sheet «سجّل اهتمامك», live since 21 Dec): **0** real. All 7 rows are our own tests.
+
+### 3. What the data cannot show
+
+- Device, and how many saw a checkout and typed no phone. Only the analytics tools could show the second.
+- Why the 7 stopped. A person who closes the card form leaves the same row as one who never typed a card number.
+- Contact made by phone or outside the CRM. "No step recorded" is not proof that nobody called.
+
+### 4. The road, page by page (iPhone 390 px, "screens" are phone heights)
+
+| Page | Length | First button to a checkout | What a stranger still does not know |
+|---|---|---|---|
+| `/` | 33 screens | screen 4.4 | The start: «تبدأ عند اكتمالها، بلا تاريخ بدء ثابت». Honest, but no usual wait is given |
+| `/prices` | 32 | 4.9 | Same. No word that payments are not refundable |
+| `/private` | 23 | 0.7 | Which teacher, and how soon the first class can be |
+| `/business` | 29 | 13.3 | Whether a company pays the same way. The buttons lead to one person's checkout |
+| Register sheet from `/prices` | one form | screen 5 | Nothing important: it says 24 hours and asks how to be reached. The thank-you repeats it |
+| `/meeting` | 8.6 | form at 3.7 | When the time will come: «قريباً» only |
+| `/checkout/asas`, `/tamayuz`, `/private`, `/intensive` | 1.1 | | See below |
+| `/checkout/welcome` | 1 to 1.5 | | See below |
+
+One tap leads from a package button to the checkout. After a valid phone the card form opened by itself in 1.3 s. That is on a fast connection and without our server's own time, because the start was answered here.
+No sideways scroll and no WhatsApp on any of them, on iPhone or Samsung size. The cookie bar takes 21% of the iPhone screen and 29% of the Samsung.
+
+**The five questions, on the checkout itself**
+
+| Question | Checkout | After paying |
+|---|---|---|
+| What happens after I pay? | Not said | A form, then one sentence |
+| When do classes start? | Not said. «باقي 3 مقاعد في القروب الجاي» has no date | Group: «أول ما يكتمل، ونتواصل معك قبلها». Private: «خلال ساعات» |
+| With whom? | «مدرب سعودي», inside the closed «تفاصيل الطلب» | Not said |
+| Help without WhatsApp? | Only the register sheet, answered within 24 hours. No phone number or email | Phone in the header. The private page and the error pages also give the email. The group page body gives neither |
+| Can I stop? | Yes: «وتقدر تلغيه متى ما بغيت», but inside the closed «تفاصيل الطلب». The visible line says only that it renews and is not refundable | The email says it, the page does not |
+
+### 5. When something goes wrong
+
+| Case | What happens | Verdict |
+|---|---|---|
+| Card declined | Back on the checkout with «ما تمت عملية الدفع». The bank's reason is received and not shown. The phone field is empty again, and «إعادة المحاولة» only closes the message | P3 |
+| Payment still pending (`initiated`) | The same «ما انسحب منك أي مبلغ» | **P1** |
+| Server silent | «نتأكد من دفعتك» for 20 s, then «ما قدرنا نؤكد دفعتك الحين», retry, phone, email | good |
+| Tab closed after paying | From the code: the payment notice marks it paid, and staff are alerted after an hour if the form is missing. The buyer has given no email, so gets nothing. Not run | weak |
+| Tab closed before paying | Row stays `created`. Nobody is told | P4 |
+| Back button | Back to `/prices` at the same place. Forward again: phone empty, no second row until it is retyped | fine |
+| Double tap (finger, 80 ms apart) | 1 request on the register sheet, the meeting form and the form after paying | good |
+| Old or wrong welcome link | «الرابط ما انفتح», phone and email | good |
+| Unpaid welcome link | «الدفع ما اكتمل», one button back, no contact | fine |
+| Wrong phone | Short, foreign, landline and too long are refused. Arabic digits and 966 work | good |
+| Valid phone, wrong person | The form opens 0.35 s after the last digit, and a lead is made for that number. «تعديل» works, and each correction starts again. That the lead is made at once is from the database function | P7 |
+| Payment start fails | Clear message, retry, register link | good |
+| Payment service down | Register button, 24 hours | good |
+| Same number already paid | Says so, offers the register sheet | good |
+
+### 6. Someone who left at the card form: do staff see them?
+
+- **Where:** «بدأ ولم يدفع» in `/admin/billing?tab=direct` and `/staff/billing?tab=direct`. It is one screen in both, for money admins only.
+- **How soon:** at once, but only if they open the page and choose that filter. The page opens on «paid, not registered». There is no count, alert, email or task.
+- **With what:** name (often «عميل الموقع»), phone, package, amount, link to the client. **Not** when they started or where they came from.
+- **For how long:** 7 days. All package starts are older, so the list is **empty today**, though 5 unpaid people are still open.
+- **Who never appears:** the 2 people from the group page, and anyone who leaves the 53 SAR meeting form.
+- The CRM gets a quiet note («بدأ الدفع المباشر من الموقع») and, for a new number, a lead. The hourly job alerts only for people who **paid** and did not register.
+
+### 7. Defects
+
+| # | Defect | Proof |
+|---|---|---|
+| P1 | A payment still being confirmed is reported as failed, with «ما انسحب منك أي مبلغ». The person may pay again. A second payment for the same package is blocked only once the first is marked paid. | Browser run with the answer `initiated`, on the checkout and on `/meeting`. The server code returns `paid: false` for every status but paid. |
+| P2 | After the meeting payment the page opens at the top, on the sales text. «وصلتنا دفعتك» is 3.7 screens down. The same for failed and unknown. | `a2-after.jpg` picture 8, three runs. |
+| P3 | After a decline the phone must be typed again, the retry button leads nowhere, and the bank's reason is dropped. If the cookie bar was never answered, it also covers the phone field. | `a2-checkout.jpg` picture 4, browser run. |
+| P4 | Nobody is alerted about an unpaid start. The list hides itself after 7 days and shows no time or source. | Database function, screen code, 7 of 7 with no staff step recorded. |
+| P5 | Group page and meeting starts are in no staff list. | Database function. 2 real people. |
+| P6 | The checkout does not answer what happens next, when, or how to reach a person. «تقدر تلغيه» is folded away on a phone. | `a2-checkout.jpg`, section 4. |
+| P7 | A mistyped but valid number creates a lead for a stranger before anything is confirmed. | Browser run: the start fires with no tap, and again after «تعديل». Lead: database function. |
+| P8 | The group buyer's last page and email give no phone or email in the text, and say «نحو 10 دقائق» for a test that took a median of 19.6. | `a2-after.jpg` picture 6, email template. |
+| P9 | The FAQ says under 15 registers through a guardian. The form after paying asks for one only under 12. A 13-year-old was not asked. | Browser run, `faq.js` question 31. |
+| P10 | Free meeting requests are never closed or moved on: 22 of 22 still `pending_review`. | Database. |
+
+**What works:** phone rules, double taps, the 20-second limit, the service-down path, the return link after paying, the server decides what is paid.
+
+### 8. Suspected causes of not paying
+
+| Cause | Judgement | Why |
+|---|---|---|
+| Few people reach the card form at all | **proven** | 2 from public buttons in 15 days |
+| Nobody follows up | gap **proven**, as a cause **likely** | No alert, no step recorded |
+| The checkout leaves the start date and the way to stop unanswered | gap **proven**, as a cause **likely** | Section 4. Nobody was asked |
+| Declined cards | **not shown** | No failed live payment is recorded on these checkouts |
+| A technical break at the card form | **not shown** | The form opened in every run |
+| Price | **not shown** | Cannot be told from 8 people |
+
+### 9. Not tested
+
+- A real charge, the bank's confirmation page, Apple Pay and the payment notice after a closed tab. The form used a test key.
+- How often a payment comes back still pending. No real case is recorded. P1 is what the page does if it happens.
+- Real phones and the on-screen keyboard. Samsung size was checked for layout only, and the failure cases ran on iPhone size only.
+- `/checkout/elite`, `/checkout/full-fluency`, bank transfer and the register sheet's outage path.
+- The staff screen was read in code and its database function, not opened.
