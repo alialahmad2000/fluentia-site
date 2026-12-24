@@ -21,6 +21,8 @@ import { addSeen, clearRun, hashStr, readRun, readSeen, writeRun } from './run';
 import SunMeter from './SunMeter';
 import ResultView from './ResultView';
 
+/** Minutes left at each break: the median of 37 real finishers (24 Dec 2026) plus one minute for the screens between. No writing, no voice. */
+const LEFT = { details: 10, between: 6, listening: 3 };
 const STAGE_SIZE = { 1: 6, 2: 11, 3: 5, 4: 8 };
 const AUDIO = (id) => `/audio/level-test-v2/${id}.mp3`;
 
@@ -260,11 +262,13 @@ export default function TestApp({ fresh, onExit }) {
     body = item ? (
       <Question key={id} item={item} passage={item.passage_id ? ix.passages.get(item.passage_id) : null}
         seed={run.seed} onAnswer={(served, choice, ms) => answer(item, served, choice, ms)} hiddenMs={hiddenMs}
-        kicker={item.passage_id ? 'اقرأ النص ثم أجب' : item.skill === 'use' ? 'اختر الرد المناسب' : 'اختر الإجابة الصحيحة'} gender={run.gender}
+        kicker={item.passage_id ? g(run.gender, 'اقرأ النص، ثم اختر الإجابة.', 'اقرئي النص، ثم اختاري الإجابة.')
+          : item.skill === 'use' ? g(run.gender, 'اختر الرد المناسب', 'اختاري الرد المناسب')
+          : g(run.gender, 'اختر الإجابة الصحيحة', 'اختاري الإجابة الصحيحة')}
         hint={run.stage === 1 && run.idx === 0 ? 'طبيعي تمر أسئلة صعبة، لأن الاختبار يجرّب أكثر من مستوى. وما في رجوع للسؤال السابق.' : ''} />
     ) : <main className="lt2-wrap lt2-step" aria-busy="true" />;
   } else if (run.phase === 'details') {
-    body = <Details run={run} onDone={(name, gender) => {
+    body = <Details run={run} onDraft={(d) => setRun((s) => ({ ...s, ...d }))} onDone={(name, gender) => {
       setRun((s) => ({ ...s, name, gender }));
       progress('details', { name, gender });
       startStage(2);
@@ -272,8 +276,8 @@ export default function TestApp({ fresh, onExit }) {
   } else if (run.phase === 'between') {
     body = (
       <Between
-        title="خلّصنا مرحلتين، وباقي مرحلة قصيرة."
-        text="الأسئلة الخمسة الجاية تفصل بين أقرب مستويين لك، عشان تطلع النتيجة دقيقة."
+        title={`خلّصنا مرحلتين، وباقي قرابة ${LEFT.between} دقائق.`}
+        text="خمسة أسئلة تفصل بين أقرب مستويين لك، عشان تطلع النتيجة دقيقة، وبعدها مقاطع الاستماع."
         onNext={() => startStage(3)} />
     );
   } else if (run.phase === 'listenIntro') {
@@ -299,7 +303,7 @@ export default function TestApp({ fresh, onExit }) {
       }}
       onSkip={() => finishListening(true)} onDone={() => finishListening(false)} />;
   } else if (run.phase === 'writing') {
-    body = <Writing run={run} onDone={(text, pasted) => {
+    body = <Writing run={run} onDraft={(d) => setRun((s) => ({ ...s, ...d }))} onDone={(text, pasted) => {
       setRun((s) => ({ ...s, writing: text, writingPasted: pasted, phase: canRecord() ? 'voice' : s.phase }));
       const sig = text ? { ...writingSignals(text), pasted } : null;
       progress('writing', { writing: text || null, writing_signals: sig });
@@ -322,7 +326,7 @@ export default function TestApp({ fresh, onExit }) {
       const leadTracked = saved || fallbackSent;
       if (leadTracked) trackContact({ attempt: att?.id || 'local', phone, result: s.result });
       addSeen(s.responses.map((r) => r.id).concat((s.listen?.blocks || []).map((b) => b.clip)));
-      setRun((x) => ({ ...x, phone, goal, age, phase: 'result', contacted: saved, contactPending: !saved, fallbackSent, leadTracked, done: true }));
+      setRun((x) => ({ ...x, phone, goal, age, phase: 'result', contacted: saved, contactPending: !saved, fallbackSent, leadTracked, done: true, writing: '', writingPasted: false })); // the typed text does not stay on the device once the test is sent
       return { ok: true };
     }} />;
   } else if (run.phase === 'result') {
@@ -388,7 +392,17 @@ function Question({ item, passage, seed, onAnswer, kicker, hiddenMs, hint = '', 
   const shown = useRef(Date.now());
   const hidden0 = useRef(hiddenMs.current);
   const heading = useRef(null);
-  useEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true });
+    // A long text leaves the visitor scrolled down: the next question starts from its first line (below the cookie notice, if it still asks).
+    const top = document.querySelector('.lt2-test')?.offsetTop || 0;
+    if (window.scrollY > top) window.scrollTo({ top, behavior: 'instant' });
+  }, []);
+  const pick = (i, el) => {
+    setSel(i);
+    // an answer picked from behind the fixed button comes fully into view (scroll-margin in lt2.css)
+    requestAnimationFrame(() => el?.scrollIntoView({ block: 'nearest', behavior: 'instant' }));
+  };
   const submit = () => {
     if (sel === null || disabled) return;
     const ms = Math.max(0, Date.now() - shown.current - (hiddenMs.current - hidden0.current));
@@ -413,7 +427,7 @@ function Question({ item, passage, seed, onAnswer, kicker, hiddenMs, hint = '', 
       <div className="lt2-opts" role="radiogroup" aria-labelledby={`stem-${item.id}`}>
         {served.options.map((o, i) => (
           <button key={o} type="button" role="radio" aria-checked={sel === i} className="lt2-opt" lang="en"
-            disabled={disabled} onClick={() => setSel(i)}>
+            disabled={disabled} onClick={(e) => pick(i, e.currentTarget)}>
             <span className="dot" aria-hidden="true" />
             <span>{o}</span>
           </button>
@@ -428,7 +442,7 @@ function Question({ item, passage, seed, onAnswer, kicker, hiddenMs, hint = '', 
 }
 
 /* ─── Name + gender (after stage 1) ──────────────────────────────────────── */
-function Details({ run, onDone }) {
+function Details({ run, onDraft, onDone }) {
   const [name, setName] = useState(run.name || '');
   const [gender, setGender] = useState(run.gender || '');
   const [err, setErr] = useState('');
@@ -442,17 +456,17 @@ function Details({ run, onDone }) {
     <main className="lt2-wrap lt2-step lt2-enter">
       <SunMeter lvl={null} compact title="المرحلة الأولى انتهت" />
       <h2>المرحلة الأولى انتهت.</h2>
-      <p>قبل المرحلة الثانية، نبي نعرف كيف نخاطبك. الأسئلة الجاية تقترب أكثر من مستواك.</p>
+      <p>قبل المرحلة الثانية، نبي نعرف كيف نخاطبك. الأسئلة الجاية تقترب أكثر من مستواك، وباقي قرابة {LEFT.details} دقائق.</p>
       <form onSubmit={go} className="lt2-step" style={{ padding: 0 }} noValidate>
         <div className="lt2-field">
           <label htmlFor="lt2-name">الاسم الأول</label>
-          <input id="lt2-name" className="lt2-input" value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" maxLength={60} enterKeyHint="next" />
+          <input id="lt2-name" className="lt2-input" value={name} onChange={(e) => { setName(e.target.value); onDraft({ name: e.target.value }); }} autoComplete="given-name" maxLength={60} enterKeyHint="next" />
         </div>
         <div className="lt2-field">
           <span className="lbl" id="lt2-g">نخاطبك بصيغة</span>
           <div className="lt2-seg2" role="radiogroup" aria-labelledby="lt2-g">
-            <button type="button" role="radio" aria-checked={gender === 'male'} className="lt2-chip" onClick={() => setGender('male')}>المذكر</button>
-            <button type="button" role="radio" aria-checked={gender === 'female'} className="lt2-chip" onClick={() => setGender('female')}>المؤنث</button>
+            <button type="button" role="radio" aria-checked={gender === 'male'} className="lt2-chip" onClick={() => { setGender('male'); onDraft({ gender: 'male' }); }}>المذكر</button>
+            <button type="button" role="radio" aria-checked={gender === 'female'} className="lt2-chip" onClick={() => { setGender('female'); onDraft({ gender: 'female' }); }}>المؤنث</button>
           </div>
         </div>
         {err && <p className="lt2-err" role="alert">{err}</p>}
@@ -479,12 +493,12 @@ function ListenIntro({ gender, onStart, onSkip }) {
   return (
     <main className="lt2-wrap lt2-step lt2-enter">
       <h2>آخر جزء في الأسئلة: الاستماع</h2>
+      <p>{g(gender, `الاستماع اختياري وياخذ قرابة ${LEFT.listening} دقائق، ومعه تطلع نتيجتك أدق. لو تخطيته، تنحسب النتيجة من باقي الأقسام.`, `الاستماع اختياري وياخذ قرابة ${LEFT.listening} دقائق، ومعه تطلع نتيجتك أدق. لو تخطيتيه، تنحسب النتيجة من باقي الأقسام.`)}</p>
       <p>{g(gender, '4 مقاطع قصيرة بأصوات أمريكية وبريطانية وأسترالية. كل مقطع تسمعه مرتين كحد أقصى، وبعده سؤال أو سؤالين.', '4 مقاطع قصيرة بأصوات أمريكية وبريطانية وأسترالية. كل مقطع تسمعينه مرتين كحد أقصى، وبعده سؤال أو سؤالين.')}</p>
       <p>{g(gender, 'شغّل الصوت أو البس السماعة.', 'شغّلي الصوت أو البسي السماعة.')}</p>
       <div className="lt2-actions">
         <button type="button" className="lt2-cta is-block" onClick={onStart}>{g(gender, 'ابدأ الاستماع', 'ابدئي الاستماع')}</button>
         <button type="button" className="lt2-link" onClick={onSkip}>ما أقدر أسمع الحين، أتخطى الاستماع</button>
-        <p className="lt2-hint">{g(gender, 'لو تخطيت، تنحسب النتيجة من باقي الأقسام.', 'لو تخطيتي، تنحسب النتيجة من باقي الأقسام.')}</p>
       </div>
     </main>
   );
@@ -557,7 +571,7 @@ function Player({ clip, plays, onPlayed, onSkip, gender }) {
 }
 
 /* ─── Writing (saved for the trainer, not scored) ────────────────────────── */
-function Writing({ run, onDone }) {
+function Writing({ run, onDraft, onDone }) {
   const est = posterior(run.responses);
   const lvl = Math.max(0, Math.min(5, [-1.6, -0.8, 0, 0.8, 1.6].filter((c) => est.theta >= c).length));
   const prompt = writingPromptFor(lvl);
@@ -567,20 +581,22 @@ function Writing({ run, onDone }) {
   const female = run.gender === 'female';
   return (
     <main className="lt2-wrap lt2-step lt2-enter">
-      <h2>{female ? 'اكتبي فقرة قصيرة بالإنجليزي' : 'اكتب فقرة قصيرة بالإنجليزي'}</h2>
+      <h2>{female ? 'اكتبي فقرة قصيرة بالإنجليزي (اختيارية)' : 'اكتب فقرة قصيرة بالإنجليزي (اختيارية)'}</h2>
+      <p>الكتابة ما تدخل في الدرجة. المدرب يقرأها قبل اللقاء عشان يفهم أسلوبك.</p>
       <p lang="en" dir="ltr" className="lt2-prompt-en">{prompt.en}</p>
       <p>{female ? prompt.arF : prompt.ar}</p>
       <div className="lt2-field">
         <label htmlFor="lt2-w" className="lt2-sr">Your answer</label>
         <textarea id="lt2-w" className="lt2-textarea" lang="en" dir="ltr" value={text} rows={7}
           autoCapitalize="sentences" autoCorrect="off" spellCheck={false}
-          onPaste={() => { pasted.current = true; }} onChange={(e) => setText(e.target.value.slice(0, 1200))} />
+          onPaste={() => { pasted.current = true; }}
+          onChange={(e) => { const t = e.target.value.slice(0, 1200); setText(t); onDraft({ writing: t, writingPasted: pasted.current }); }} />
         <span className={`lt2-count ${n >= 40 ? 'is-ok' : ''}`} aria-live="polite">{n} كلمة · المطلوب 40 إلى 80</span>
       </div>
-      <p className="lt2-hint">الكتابة ما تدخل في الدرجة. المدرب يقرأها قبل اللقاء عشان يفهم أسلوبك.</p>
-      <div className="lt2-actions">
-        <button type="button" className="lt2-cta is-block" disabled={n < 40} onClick={() => onDone(text.trim(), pasted.current)}>نكمل</button>
-        <button type="button" className="lt2-link" onClick={() => onDone(text.trim(), pasted.current)}>أتخطى الكتابة</button>
+      <div className="lt2-actions is-pair">
+        <button type="button" className="lt2-cta" disabled={n < 40} onClick={() => onDone(text.trim(), pasted.current)}>نكمل</button>
+        {/* skipping sends nothing: a half-written text leaves the device only with «نكمل» */}
+        <button type="button" className="lt2-ghost" data-skip="writing" onClick={() => onDone('', false)}>أتخطى الكتابة</button>
       </div>
     </main>
   );
@@ -665,7 +681,7 @@ function Voice({ gender, ensureAtt, onDone }) {
         </>
       )}
       <div className="lt2-actions">
-        <button type="button" className="lt2-link" onClick={() => { stop(); onDone('skipped'); }} disabled={state === 'sending'}>أتخطى، وأشوف النتيجة</button>
+        <button type="button" className="lt2-ghost" data-skip="voice" onClick={() => { stop(); onDone('skipped'); }} disabled={state === 'sending'}>أتخطى، وأشوف النتيجة</button>
       </div>
     </main>
   );

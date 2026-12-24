@@ -10,7 +10,7 @@ export function readRun() {
   try {
     const r = JSON.parse(localStorage.getItem(RUN) || 'null');
     if (!r || r.v !== 1) return null;
-    if (Date.now() - (r.updated || 0) > TTL) return null;
+    if (Date.now() - (r.updated || 0) > TTL) { clearRun(); return null; } // typed text must not outlive the saved test
     return r;
   } catch { return null; }
 }
