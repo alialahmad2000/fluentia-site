@@ -39,9 +39,9 @@ export default function BuyButton({ slug, price = false, className = '', src, la
     <div className={`dcb ${className}`.trim()} data-pkg={slug}>
       {price && p ? <p className="dcb-price"><b dir="ltr">{sarFromHalalas(p.gross_halalas)}</b> {priceUnit(slug, p)}</p> : null}
       {sold ? (
-        <a className="dcb-btn dcb-btn--sold" href={href} data-cta={`priority_${slug}`}>{SOLD_LABEL}<span className="dcb-sr"> — {(p && p.label_ar) || meta.label}، احجز أولويتك للفترة الجاية</span></a>
+        <a className="dcb-btn dcb-btn--sold" href={href} data-cta={`priority_${slug}`}>{SOLD_LABEL}<span className="dcb-sr">، {(p && p.label_ar) || meta.label}، احجز أولويتك للفترة الجاية</span></a>
       ) : (
-        <a className="dcb-btn" href={href} data-cta={`buy_${slug}`}>{label}<span className="dcb-sr"> — {(p && p.label_ar) || meta.label}</span></a>
+        <a className="dcb-btn" href={href} data-cta={`buy_${slug}`}>{label}<span className="dcb-sr">، {(p && p.label_ar) || meta.label}</span></a>
       )}
       {sold ? <p className="dcb-seat">احجز أولويتك للفترة الجاية</p> : seat && seat.show && seat.text_ar ? <p className="dcb-seat" data-seats-view={slug} data-seats-left={seat.seats}>{seat.text_ar}</p> : null}
     </div>

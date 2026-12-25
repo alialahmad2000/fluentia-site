@@ -117,7 +117,7 @@ export const MALAK = {
   // the student's own words (src/data/stories.js), not paraphrased
   quote: "سووا لي منهج خاص بمجالي",
   line: "حتى الكلمات اللي أتعلمها هي نفسها اللي أحتاجها بشغلي.",
-  who: "ملاك، قائدة فريق تسويق بإحدى الشركات — تدريب فردي",
+  who: "ملاك، قائدة فريق تسويق بإحدى الشركات، تدريب فردي",
   linkLabel: "شوف قصتها كاملة",
   href: "/stories?s=malak",
 };
