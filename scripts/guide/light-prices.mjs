@@ -17,6 +17,7 @@ import { ICON, esc } from "../../src/inner-light/shell.js";
 import { packageCards, packageCompare } from "../../src/inner-light/packages.js";
 import { COPY, TRACKS, CARDS, FIT, MALAK, PICKER, fmtPrice } from "../../src/content/packagesSection.js";
 import { script as pickerScript } from "./packages-html.mjs";
+import { programsSection } from "./program-slots.mjs";
 
 const H2_COUNT = 12;
 const IDX = { table: 0, asas: 1, tamayuz: 2, fardi: 3, intensive: 4, start: 5, terms: 6, business: 7, free: 8, choose: 9, sources: 10, faq: 11 };
@@ -172,6 +173,7 @@ ${cmpHtml}
   return `${hero}
 <div class="il-wrap il-pr-toc">${toc}</div>
 ${secPackages}
+${programsSection()}
 ${secTable}
 ${secDetail}
 ${secTerms}

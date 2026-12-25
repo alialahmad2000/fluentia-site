@@ -1,0 +1,12 @@
+/* The small STEP box inside a guide or a tool page (scripts/guide/program-slots.mjs). Same cool look as block.css. */
+.il .pgx { margin: 34px 0; padding: 26px 26px 20px; border-radius: 18px; background: #EEF0F4; color: #0F1C3F; }
+.il .pgx .pgx-h { margin: 0; font-weight: 700; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.6; color: #0F1C3F; }
+.il .pgx .pgx-p { margin: 8px 0 0; font-size: 16.5px; line-height: 1.85; color: #0F1C3F; }
+.il .pgx .pgb-price { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; min-height: 44px; margin: 8px 0 0; font-size: 15.5px; color: #4A5470; }
+.il .pgx .pgb-price b { color: #0F1C3F; }
+.il .pgx .pgx-do { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; margin: 12px 0 0; }
+.il .pgx a { display: inline-flex; align-items: center; min-height: 44px; color: #0F1C3F; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+.il .pgx a.pgx-btn { min-height: 48px; padding: 6px 22px; border-radius: 13px; background: #0F1C3F; color: #FFFFFF; text-decoration: none; }
+.il .pgx a.pgx-btn:hover { background: #22315C; }
+.il .pgx a:focus-visible { outline: 3px solid #1F57C8; outline-offset: 3px; }
+@media (max-width: 480px) { .il .pgx { padding: 22px 18px 14px; } }

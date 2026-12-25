@@ -2,7 +2,9 @@
 import { enhanceAll } from "./menu.js";
 import { enhanceAllNavs } from "./nav.js";
 import { enhanceSeats } from "./seats.js";
+import { enhancePrograms } from "../programs-block/block.js";
 
 enhanceAll();
 enhanceAllNavs();
 enhanceSeats();
+enhancePrograms();
