@@ -9,6 +9,7 @@ Source: `FINAL-REPORT.md` part 2 (item numbers below). Ali said on 2026-12-25 to
 | F2 | **Wording and links (items 14, 17, 18):** partner code 30 days everywhere, one level test length (measured), em dash on /try, VIP pages redirect to /, hello@ to hi@, Telegram wording in the app | DONE |
 | F3 | **Developer side (items 16, 18):** `npm run db:migrate` works again, two failing unit tests, voice log cost for the free fallback, missing `library_shadow_attempts` row | DONE |
 | F4 | **Check and report:** verify F1 to F3 on production, update `FINAL-REPORT.md` and `E-QA.md` | DONE |
+| F5 | **What a session can still do from the report:** careers Turnstile, Cloudflare automatic Web Analytics off, re-score 3 applicants through the free transcription route | TODO |
 
 ## Rules
 - Worktrees, both private to this job, branch `feat/r2-e`, shipped to main: site `~/worktrees/r2-e-site`, LMS `~/worktrees/r2-e-lms`. `git fetch`, `git rebase origin/main`, `git push origin HEAD:main`. `~/projects/fluentia-*` are shared trees: do not touch them.
