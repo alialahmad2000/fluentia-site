@@ -747,13 +747,18 @@ function Teaser({ run, onSubmit }) {
   const consentText = female ? CONSENT_ERROR_F : CONSENT_ERROR;
   const ageOk = !age || (Number(age) >= AGE.min && Number(age) <= AGE.max); // never dropped or cut in silence: the age decides what a minor sees
   const sending = useRef(false); // a double tap arrives before `busy` re-renders
+  // The button is fixed to the bottom of the phone screen, so the box and this message can both be below it: bring them into view.
+  const askConsent = () => {
+    setErr(consentText);
+    requestAnimationFrame(() => document.getElementById('lt2-teaser-err')?.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  };
   const go = async (e) => {
     e.preventDefault();
     if (sending.current) return;
     const p = localPhone(phone);
     if (!p) { setErr(female ? 'اكتبي رقم جوال سعودي يبدأ بـ 5 (9 أرقام).' : 'اكتب رقم جوال سعودي يبدأ بـ 5 (9 أرقام).'); return; }
     if (!ageOk) { setErr(female ? 'تأكدي من العمر بالسنوات، أو اتركيه فاضي.' : 'تأكد من العمر بالسنوات، أو اتركه فاضي.'); return; }
-    if (minor && !consent) { setErr(consentText); return; }
+    if (minor && !consent) { askConsent(); return; }
     setBusy(true); setErr('');
     const a = age ? Number(age) : '';
     sending.current = true;
@@ -761,7 +766,7 @@ function Teaser({ run, onSubmit }) {
     sending.current = false;
     setBusy(false);
     if (r?.error === 'too_many') setErr(female ? 'هذا الرقم أكمل الاختبار 3 مرات اليوم. جرّبي بكرة.' : 'هذا الرقم أكمل الاختبار 3 مرات اليوم. جرّب بكرة.');
-    else if (r?.error === 'consent') setErr(consentText);
+    else if (r?.error === 'consent') askConsent();
     else if (r?.error === 'phone') setErr(female ? 'تأكدي من الرقم وحاولي مرة ثانية.' : 'تأكد من الرقم وحاول مرة ثانية.');
   };
   return (
