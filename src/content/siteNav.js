@@ -17,9 +17,10 @@ export const SITE_NAV = [
   { href: "/about", label: "من نحن" },
 ];
 
-/** Footer: the header pages + three more. */
+/** Footer: the header pages + four more. */
 export const SITE_FOOTER_LINKS = [
   ...SITE_NAV,
+  { href: "/step", label: "برنامج ستيب" },
   { href: "/meeting", label: "اللقاء المبدئي" },
   { href: "/journal", label: "المجلة" },
   { href: "/guide/faq", label: "الأسئلة الشائعة" },

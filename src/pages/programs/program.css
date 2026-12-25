@@ -154,3 +154,7 @@
 /* a section brings its own air, so it lands right under the header (and under the bar on a laptop) */
 .il.prg .il-section[id] { scroll-margin-top: calc(var(--il-head-h) - 1px); }
 @media (min-width: 1000px) { .il.prg .il-section[id] { scroll-margin-top: calc(var(--il-head-h) + 58px); } }
+
+/* Under the questions: pages about the test itself */
+.prg-more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 28px; }
+.prg-more span { flex-basis: 100%; color: var(--il-ink-2); }

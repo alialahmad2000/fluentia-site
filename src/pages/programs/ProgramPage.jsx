@@ -250,6 +250,7 @@ export default function ProgramPage({ program = "step" }) {
       <Section id="faq" labelledby="prg-faq-h" width="read">
         <SectionHead id="prg-faq-h" title={c.faqTitle} />
         <Faq items={faq} level={3} label={c.faqTitle} />
+        {c.more && <p className="prg-more"><span>{c.more.say}</span>{c.more.links.map(([href, label]) => <a key={href} className="prg-a" href={href}>{label}</a>)}</p>}
       </Section>
       <Section tone="navy" labelledby="prg-last-h" className="prg-last">
         <h2 className="il-h2" id="prg-last-h">{c.last.title}</h2>

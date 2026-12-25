@@ -81,5 +81,7 @@ export const STEP = {
     opens: ["كل الدروس والتمارين والاختبارات التجريبية", "تحديد مستوى وخطة على تاريخ الاختبار", "مراجعة الأخطاء والكلمات حسب موعدها", "الجوال واللابتوب بنفس الحساب"],
   },
   faqTitle: "أسئلة قبل الاشتراك", faq,
+  // Pages about the test itself, under the questions (plain links to static pages).
+  more: { say: "عن الاختبار نفسه", links: [["/guide/step", "دليل اختبار ستيب"], ["/guide/step-vs-ielts", "ستيب ولا آيلتس؟"], ["/tools/step-to-ielts", "تحويل ستيب إلى آيلتس"]] },
   last: { title: "البداية من أول درس", text: "تحديد مستوى، ثم مهمة قصيرة كل يوم إلى موعد الاختبار." },
 };
