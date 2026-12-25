@@ -217,7 +217,7 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake, reopened 
           <div data-testid="lt2-consent">
             <MinorConsent checked={consent} onChange={(v) => { setConsent(v); setConsentErr(''); }} invalid={!!consentErr} errorId="lt2-consent-err" />
             {consentErr && <p className="lt2-err" id="lt2-consent-err" role="alert">{consentErr}</p>}
-            <button type="button" className="lt2-ghost" onClick={() => { if (consent) save(true); else setConsentErr(t(CONSENT_ERROR, CONSENT_ERROR_F)); }}>{t('أرسل نتيجتي', 'أرسلي نتيجتي')}</button>
+            <button type="button" className="lt2-ghost" onClick={() => { if (consent) save(true); else setConsentErr(t(CONSENT_ERROR, CONSENT_ERROR_F)); }}>{t('احفظ نتيجتي', 'احفظي نتيجتي')}</button>
           </div>
         )}
         {!saved && !(askConsent && !saving) && (!saving || again) && (
