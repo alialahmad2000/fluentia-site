@@ -71,6 +71,7 @@ export async function finishAttempt({ attemptId, lead, report }) {
         attempt_id: attemptId,
         name: lead.name,
         age: lead.age,
+        minor_consent: lead.minorConsent === true,
         gender: lead.gender,
         phone: lead.phone,
         goal: lead.goal,
