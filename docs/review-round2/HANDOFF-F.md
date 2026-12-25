@@ -6,7 +6,7 @@ Source: `FINAL-REPORT.md` part 2 (item numbers below). Ali said on 2026-12-25 to
 | Phase | Scope | Status |
 |---|---|---|
 | F1 | **CRM (item 9):** a new registration brings a soft-deleted CRM lead back as new; restore the one real person | DONE |
-| F2 | **Wording and links (items 14, 17, 18):** partner code 30 days everywhere, one level test length (measured), em dash on /try, VIP pages redirect to /, hello@ to hi@, Telegram wording in the app | TODO |
+| F2 | **Wording and links (items 14, 17, 18):** partner code 30 days everywhere, one level test length (measured), em dash on /try, VIP pages redirect to /, hello@ to hi@, Telegram wording in the app | DONE |
 | F3 | **Developer side (items 16, 18):** `npm run db:migrate` works again, two failing unit tests, voice log cost for the free fallback, missing `library_shadow_attempts` row | TODO |
 | F4 | **Check and report:** verify F1 to F3 on production, update `FINAL-REPORT.md` and `E-QA.md` | TODO |
 
@@ -47,4 +47,25 @@ Source: `FINAL-REPORT.md` part 2 (item numbers below). Ali said on 2026-12-25 to
 **Files (LMS):** `supabase/migrations/20261225200000_crm_inbound_revives_deleted_lead.sql`, same name in `supabase/rollbacks/`, changelog 2026-12. Commit `1437bb21`. Applied in one transaction with its ledger row; drift 0 missing.
 **Checks:** predeploy rules and `plpgsql_check` pass. `scripts/security-lint.mjs` did not run (needs `SECURITY_LINT_DB_URL`, not set here); the database's own nightly lint (`db_lint_scan`, run and rolled back) finds nothing on the new or changed functions, and both new ones are closed to public, anon and authenticated.
 **For F3 and Ali:** the GitHub job `predeploy-check` has not started on main since at least 2026-12-25 00:39 UTC: GitHub says "recent account payments have failed or your spending limit needs to be increased". The same checks still run in the pre-push hook.
+**Blockers:** none.
+
+### F2 (2026-12-25): DONE
+**Result, checked on production:**
+- **Partner code = 30 days.** Site cookie and fallback were 60; now 30 (app, terms and FAQ already said 30; no DB default or setting holds a lifetime). A stored code whose save time is older than 30 days is dropped, cookie included. A cookie with no save time beside it cannot be dated and runs out on its own. No commission touched.
+- **Level test length: nothing to change.** Completed non-test v2 attempts, n=44: median time on the questions 10.9 min (middle half 8.4 to 16.4). Wall clock: median 17.5 (12.25 to 25, n=42); without the optional writing and voice 14.5 (10.75 to 20.75, n=12); with both 25 (17 to 30, n=13). Site already says «قرابة 15 دقيقة», and 25 with writing and voice; no «10 دقائق» about the test remains. Unrouted `PlacementTest.jsx` in the app still says 15-20.
+- **/try** button is «ابدأ، ثلاثة أسئلة فقط»; all em dashes in that page's copy removed. Site: removed from the home, private, stories line, privacy, partners, careers, articles, about, shared footer and the Organization description.
+- **VIP pages:** `/v1 /v5 /classic /ascent /journey` answer 302 to `/`, `/start/form` to `/#packages`, query string kept. Source kept. No link to them in the DB, the app or live pages (only `/start-v1`, the frozen rollback, links `/start/form`; its last leads are from April).
+- **hello@ → hi@:** app contact, paused-account screen (now a mailto), level-test reply-to. No account, sender or allow-list used hello@. `level-test-submit` deployed (v42, verify_jwt false as before).
+- **Telegram:** the share-achievement toast now says «شاركها مع قروبك في المحادثة».
+
+**Left, on purpose:**
+- VIP still shows on pages not in the list: `/home-v1`, `/home-dark`, `/join-v1`, `/join-classic` (checked), and `/v2`, `/v4`, `/cine`, `/cine2` (client-rendered copies of the same components, not rendered to check). All noindex rollback copies. Redirect them too if wanted.
+- TikTok ad destinations not checked (the connector needs sign-in). The redirects keep the query string.
+- Telegram still live: partner «شارك على تيليجرام» and materials share (sends to the partner's own contacts), HR source label, internal alerts, bot filter words.
+- Em dashes left: page title separators, empty-value marks, legal identity block and terms/subscription/complaints pages, `/verbs`, `/journal`, interview guide.
+- Terms say 30 days from the last click; the code keeps the first click and does not refresh it.
+
+**Files.** Site: `affiliateTracking.js`, `whatsapp.js`, `InviteCode.jsx`, `cloudflare-routing.mjs`, `index.html`, copy files. Commits `acd457f`, `017feee`, `74cb48e`. LMS: `TrialLesson.jsx`, `contact.js`, `_shared/contact.ts`, `AccountPausedPage.jsx`, `ShareAchievementCard.jsx`, `studentEn.json`, changelog. Commit `a2867626`.
+**Note:** the first site build (`acd457f`) failed because `index.html`'s Organization JSON-LD must equal `scripts/guide/org.mjs`; fixed in `017feee`. Production kept the previous version meanwhile.
+**Checks:** LMS lint:ci and check-imports pass; site lead-source, score-tools, founder, work-PDF, email-field and routing checks pass; Cloudflare builds green; app `/try` renders in a browser.
 **Blockers:** none.
