@@ -46,7 +46,7 @@ export default function PartnersTerms() {
       <Block title="5. تتبع الإحالات (Attribution)">
         <ul>
           <li>يُمنح كل شريك رابط إحالة فريد بالصيغة: <code>fluentia.academy/?ref=CODE</code></li>
-          <li>مدة تتبع الرابط (Cookie): <strong>30 يوماً</strong> من آخر نقرة.</li>
+          <li>مدة تتبع الرابط (Cookie): <strong>30 يومًا من أول نقرة</strong>.</li>
           <li>في حال تعدد المسوّقين: يُحتسب التسجيل <strong>للنقرة الأولى</strong> (First-click attribution).</li>
         </ul>
       </Block>

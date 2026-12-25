@@ -143,3 +143,9 @@ Side effect: someone using 4 or more addresses can fill the shared 20 an hour, a
 **Not tested:** the real widget on fluentia.academy (cannot exist yet), a real iPhone.
 **Files:** site `src/pages/careers/{CareersPage.jsx,careers.css}`; LMS `supabase/functions/hiring-interview/index.ts`, `docs/hiring-bot/API.md`, changelog.
 **Blockers:** none. Switch-on steps: `FINAL-REPORT.md` item 14.
+
+## Ali's three decisions (2026-12-25, after F6)
+
+- **Applicant `82cb9093`: 34 counts.** `hr_applications` score 34, verdict `not_qualified`; breakdown, summary, strengths and concerns are the second evaluation's. The first evaluation is whole in `rescore.before`, and `rescore.adopted` records when and from what. Status (`borderline`) and stage (screening) did not move: that is a hiring decision. No message or event was written. The careers card (one component, old and new admin) labels the second score «المعتمدة» when `rescore.adopted` is set. To undo: copy `rescore.before` back and drop `adopted`.
+- **Partner code:** the logic is unchanged. Terms and FAQ, in the site and in the app, say «30 يومًا من أول نقرة». The 30 days' notice before a change of terms is a different rule and stays.
+- **`security_lint` password rotated.** One real holder: `~/projects/fluentia-lms/.env.local` (the `assessment` and `question-finish` worktrees link to it). No CI secret, edge function or cron uses it. The main `SUPABASE_DB_URL` password is still Ali's to reset.
