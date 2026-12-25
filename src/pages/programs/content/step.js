@@ -83,6 +83,6 @@ export const STEP = {
   },
   faqTitle: "أسئلة قبل الاشتراك", faq,
   // Pages about the test itself, under the questions (plain links to static pages).
-  more: { say: "عن الاختبار نفسه", links: [["/guide/step", "دليل اختبار ستيب"], ["/guide/step-vs-ielts", "ستيب ولا آيلتس؟"], ["/tools/step-to-ielts", "تحويل ستيب إلى آيلتس"]] },
+  more: { say: "عن الاختبار نفسه", links: [["/guide/step", "دليل اختبار ستيب"], ["/guide/step-vs-ielts", "ستيب ولا آيلتس؟"], ["/tools/step-to-ielts", "تحويل ستيب إلى آيلتس"], ["/ielts", "برنامج آيلتس"]] },
   last: { title: "البداية من أول درس", text: "تحديد مستوى، ثم مهمة قصيرة كل يوم إلى موعد الاختبار." },
 };
