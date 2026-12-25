@@ -7,7 +7,7 @@ title: اختبار ستيب STEP: الأقسام والتحضير
 description: ما هو اختبار ستيب STEP، وما أقسامه ونسبها، وكيف يُسجَّل فيه، وكيف يُخطَّط للتحضير حسب المستوى. عندنا دورة ستيب مستقلة، ولا نعد بدرجة.
 h1: اختبار ستيب STEP: ما هو وكيف يكون التحضير له؟
 crumb: اختبار ستيب STEP
-summary: ما هو ستيب، من يطلبه، أقسامه، التسجيل، خطة التحضير حسب المستوى، وأخطاء المتحدثين بالعربية، ودورة ستيب المستقلة في أكاديمية طلاقة.
+summary: ما هو ستيب، من يطلبه، أقسامه، التسجيل، خطة التحضير حسب المستوى، وأخطاء المتحدثين بالعربية، وبرنامج ستيب للدراسة الذاتية في أكاديمية طلاقة.
 datePublished: 2026-11-14
 dateModified: 2026-12-25
 related: ielts, ielts-requirements-saudi-universities, cefr-levels, how-long-to-learn-english, how-it-works, private-training, online-english-academies-saudi-compared-2026
