@@ -74,6 +74,8 @@ function JobLd({ slug, en, row }) {
     hiringOrganization: { "@type": "Organization", name: en ? "Fluentia Academy" : "أكاديمية طلاقة", sameAs: SITE, logo: `${SITE}/logo-512.png` },
     identifier: { "@type": "PropertyValue", name: "Fluentia Academy", value: slug },
     directApply: true,
+    workHours: j.hours,
+    occupationalCategory: j.occupation,
     jobLocationType: "TELECOMMUTE",
     applicantLocationRequirements: { "@type": "Country", name: "Saudi Arabia" },
     url: `${SITE}${jobPath(slug, en)}`,
@@ -161,7 +163,8 @@ export default function JobView({ slug, en, jobs, qs, saved, busy, applying, onA
         <dl className="cr-factgrid">
           <div><dt>{en ? "Location" : "مكان العمل"}</dt><dd>{s.place}</dd></div>
           <div><dt>{en ? "Engagement" : "نوع التعاون"}</dt><dd>{s.engagement}</dd></div>
-          <div><dt>{en ? "Hours" : "الوقت"}</dt><dd>{j.hours}</dd></div>
+          <div><dt>{en ? "Official occupation" : "المهنة حسب التصنيف السعودي الموحد"}</dt><dd>{j.occupation}</dd></div>
+          <div><dt>{en ? "Hours" : "ساعات العمل"}</dt><dd>{j.hours}</dd></div>
           {row?.posted_date ? <div><dt>{en ? "Applications open" : "فتح التقديم"}</dt><dd>{fmtDate(row.posted_date, L)}</dd></div> : null}
           <div><dt>{en ? "Last day to apply" : "آخر يوم للتقديم"}</dt><dd>{row?.closing_date ? fmtDate(row.closing_date, L) : intake === "now" ? (en ? "30 days from opening" : "30 يومًا من فتح التقديم") : (en ? "60 days from opening" : "60 يومًا من فتح التقديم")}</dd></div>
         </dl>
