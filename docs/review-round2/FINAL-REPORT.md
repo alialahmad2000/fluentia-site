@@ -33,7 +33,7 @@ Sites: **S** = https://fluentia.academy · **A** = https://app.fluentia.academy 
 | WhatsApp | A working WhatsApp number | WAITING FOR ALI | none | Today: the value is empty on purpose, `check-contact` passes, no wa.me link to the academy on the site. The code part passed in E-QA. No customer can reach you on WhatsApp from these pages |
 | Carry 1 | «راسلنا» never covers content | PASS (part) | [S/](https://fluentia.academy/) | Today: no text under the button at 4 scroll points on 6 pages at 375. Not every page; not with the keyboard open |
 | Carry 2 | /careers prints well in Safari | NOT TESTED | [S/careers](https://fluentia.academy/careers) | Needs a real Safari print preview |
-| Carry 3 | Bot check (Turnstile) on careers | FAIL | [S/careers](https://fluentia.academy/careers) | Today: no widget and no site key. F5: Cloudflare refused to create the widget (item 14). The form code needs three fixes before the check goes on |
+| Carry 3 | Bot check (Turnstile) on careers | FAIL | [S/careers](https://fluentia.academy/careers) | Today: no widget and no site key. F5: Cloudflare refused to create the widget (item 14). F6 made the form and server safe for switching on (no applicant is lost to the check) |
 | Carry 4 | Free voice transcription fallback | NOT TESTED | signed-in students | A test would write student data. P8 ran one live call on one of 8 functions; code read today (shared ceiling 9000) |
 | Carry 5 | Seats end to end | PASS (part) | see SEATS | Same evidence and same gap as SEATS |
 | Carry 6 | N11 definition | PASS (part) | see N11 | Same evidence and same gaps as N11 |
@@ -106,8 +106,17 @@ Each one needs your account, payment, key, consent, phone or decision.
 14. **Careers bot check (Turnstile): one Cloudflare permission.**
     Wrong: the API token on this Mac may read widgets, but creating one was refused (403).
     Cost: the careers form has only the hidden field, the timing check and the rate limits, as before.
-    Do: Cloudflare → My Profile → API Tokens → the token Fluentia uses on this Mac → Edit → add **Account · Turnstile · Edit** → save. Then tell a session "finish F5 item 1". It must first make the three form fixes listed in `HANDOFF-F.md` F5.
+    Do: Cloudflare → My Profile → API Tokens → the token Fluentia uses on this Mac (`CLOUDFLARE_API_TOKEN` in `~/fluentia-autopilot/.env`) → Edit → add **Account · Turnstile · Edit** → save. Then tell a session "switch on the careers bot check (item 14)".
     Recommend: the permission, not a widget made by hand, because the order of the steps matters.
+    Ready since F6: the form never loses typed answers or a CV to the check. If the widget gives no answer the applicant continues under stricter limits, so it stops ordinary bots, not a determined one (why: `HANDOFF-F.md` F6).
+    **The session then does, in this order:**
+    1. Confirm production's `CareersPage-*.js` contains `CHECK_RETRY` and the function's `verify_jwt` is still false.
+    2. Create the widget: `POST /accounts/<account id>/challenges/widgets`, mode `managed`, domains `fluentia.academy` and `www.fluentia.academy`. Read it back. Do not print the secret.
+    3. Add `VITE_TURNSTILE_SITEKEY` to the Pages project `fluentia-site`, **Production and Preview**, keeping every other variable. (Pages write access was not tested in F5.)
+    4. Redeploy the site. On /careers and /en/careers, phone and desktop: the widget shows and the start button enables. Submit nothing.
+    5. Only now set the Supabase secret **`HIRING_TURNSTILE_SECRET`** (not `TURNSTILE_SECRET`, which other functions read). No function redeploy is needed. Order matters: with the secret but no site key, every applicant counts as unchecked and shares 20 starts an hour.
+    6. Check the function still answers (an unknown action gives `BAD_INPUT`) with `verify_jwt` false. Over the next days read the function logs for `bot check` and `turnstile rejected`, and count `hr_applications.screening->>'bot_check'`. Many skipped checks mean the widget is not working for people.
+    To switch off: delete the secret (the server stops checking at once); then remove the site key and redeploy.
 
 15. **Cloudflare Web Analytics still loads before consent.**
     Wrong: the same token was refused the change (403). It needs Account Settings Edit, which is wide, so a click is better.
@@ -116,7 +125,6 @@ Each one needs your account, payment, key, consent, phone or decision.
 
 ### Not waiting on you: a session can do these (say which)
 
-- **The three careers form fixes** that must come before the bot check (`HANDOFF-F.md` F5). The rest of that job waits for item 14.
 - **`supabase db push`** still refuses: the ledger and the files differ. See below.
 - After item 4: set the number.
 - «VIP» still shows on noindex rollback copies (/home-v1, /home-dark, /join-v1, /join-classic; /v2, /v4, /cine, /cine2 share the components and were not rendered). Redirect them if wanted.

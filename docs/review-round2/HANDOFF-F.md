@@ -10,6 +10,7 @@ Source: `FINAL-REPORT.md` part 2 (item numbers below). Ali said on 2026-12-25 to
 | F3 | **Developer side (items 16, 18):** `npm run db:migrate` works again, two failing unit tests, voice log cost for the free fallback, missing `library_shadow_attempts` row | DONE |
 | F4 | **Check and report:** verify F1 to F3 on production, update `FINAL-REPORT.md` and `E-QA.md` | DONE |
 | F5 | **What a session can still do from the report:** careers Turnstile, Cloudflare automatic Web Analytics off, re-score 3 applicants through the free transcription route | DONE (items 1 and 2 refused by Cloudflare, wait for Ali) |
+| F6 | **Careers bot check safe for real applicants:** the three form problems F5 found, built, tested, deployed, still switched off | DONE |
 
 ## Rules
 - Worktrees, both private to this job, branch `feat/r2-e`, shipped to main: site `~/worktrees/r2-e-site`, LMS `~/worktrees/r2-e-lms`. `git fetch`, `git rebase origin/main`, `git push origin HEAD:main`. `~/projects/fluentia-*` are shared trees: do not touch them.
@@ -123,3 +124,22 @@ What happens once the secret is set, from reading `hiring-interview` and `Career
 By the careers rule of 12-25, Arabic recordings are transcribed for reading and never scored, so `82cb9093` rests on its written answers; the other two include the English recording.
 **Do not run `admin_reevaluate` on these:** it writes over the first score and can move the status by itself.
 **Blockers:** items 14 and 15 of the report.
+
+### F6 (2026-12-25): DONE. The check is still off (no site key, no secret)
+Site `05f504b`, LMS `3d020771`; `hiring-interview` version 58, `verify_jwt` false as before. No DB change, no secret or setting touched, no interview or application created.
+
+All three F5 problems were real (read in code, then reproduced or covered by the cases below) and are fixed:
+- **Old page (a):** a start with no token is accepted.
+- **Refresh message (b):** a refused token now answers `CHECK_RETRY`. The page keeps everything, gets a new token by itself and the button reads «إعادة المحاولة» / "Try again". No message asks for a refresh.
+- **Silent widget (c):** after 8 seconds without a token (first load, after a reset, after expiry), or at once if the script cannot load, the button works and the start sends `captcha_unavailable`.
+
+**Old pages: the choice.** They get the same stricter limits as "no answer": 6 starts an hour per address, 20 an hour for all tokenless starts together. No end date: a bot can send either shape, so treating them differently or expiring one protects nothing, and nobody knows yet when the check will be switched on. Each is recorded in `screening.bot_check` (`skipped:no_signal`, `skipped:no_answer`, `skipped:service_down`).
+
+**This makes the check weaker.** A determined bot can simply send no token. It is then held only by the hidden field, the timing check and these limits, which is about today's protection with tighter caps. A widget that always fails is treated the same way. That is accepted: a bot that gets through costs a row we can delete, while a real applicant who is refused leaves and we never learn of it.
+Side effect: someone using 4 or more addresses can fill the shared 20 an hour, and unchecked applicants are then told to try later (form kept). Applicants who pass the check are not affected.
+
+**Tests.** Real function code under Deno with an in-memory database and Cloudflare's test secrets (pass, fail, token already spent) plus none: all cases passed, including both limits. Page in WebKit at 390 and 1440 on a local server with Cloudflare's test keys: no key, pass, fail then retry, spent token, failing key, silent widget, blocked script, expired token, expired then renewed, old page: 0 failures; typed fields, consent and the CV survived each. 29 function unit tests pass. All local servers stopped.
+**Production:** new chunk served; /careers and /en/careers at 390 and 1440 open with no widget, button enabled, `#root` rendered, no page errors, no token and no flag sent; a mocked refusal kept the name and CV (nothing reached the database). The function answers an unknown action with `BAD_INPUT` in both languages.
+**Not tested:** the real widget on fluentia.academy (cannot exist yet), a real iPhone.
+**Files:** site `src/pages/careers/{CareersPage.jsx,careers.css}`; LMS `supabase/functions/hiring-interview/index.ts`, `docs/hiring-bot/API.md`, changelog.
+**Blockers:** none. Switch-on steps: `FINAL-REPORT.md` item 14.
