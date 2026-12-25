@@ -43,6 +43,7 @@ import { registerAttrs } from "../src/register/attrs.js";
 import { ctaBoxHtml, ctaBoxMd, hasCtaBox, isCtaBoxSlot } from "./guide/cta-boxes.mjs";
 import { extraSlotHtml, extraSlotMd, isExtraSlot } from "./guide/extra-slots.mjs";
 import { isProgramSlot, programSlotHtml, programSlotMd } from "./guide/program-slots.mjs";
+import { soon } from "../src/programs-block/block.js";
 import { isToolsPage, isToolsSlot, toolsAssets, toolsCtaHtml, toolsHeadHtml, toolsLd, toolsLlms, toolsSlotHtml, toolsSlotMd } from "./guide/tools-slots.mjs";
 import { cvAssets, cvHeadHtml, cvMain } from "./guide/cv-page.mjs";
 import { trackScript } from "./guide/track-inline.mjs";
@@ -129,6 +130,7 @@ function fail(msg) {
 
 // Public prices: {{price:<key>}} = gross SAR from src/content/prices.js (synced from the DB price table),
 // (Ali 2026-12-17: no per-class / per-meeting price tokens; prices are monthly only.)
+// {{soon:<program>}} / {{soon_en:<program>}} = « (يفتح قريباً)» after a self-study program's name until its sale opens, then nothing
 // {{email_count}} = the number of /emails/<slug> pages (content/emails/*.md without the index)
 const EMAIL_COUNT = readdirSync(join(dirname(fileURLToPath(import.meta.url)), "..", "content", "emails")).filter((f) => f.endsWith(".md") && f !== "index.md" && f !== "README.md").length;
 
@@ -139,6 +141,7 @@ function priceTokens(name, raw) {
   };
   return raw
     .replace(/\{\{email_count\}\}/g, String(EMAIL_COUNT))
+    .replace(/\{\{soon(_en)?:(\w+)\}\}/g, (_, en, k) => soon(k, !!en))
     .replace(/\{\{price:(\w+)\}\}/g, (_, k) => num(k));
 }
 
@@ -401,7 +404,7 @@ function pressSlot(name, lang, slug, light = false) {
   if (name === "email_hub") return emailHubHtml(EMAIL_PAGES);
   if (isIntroSlot(name)) return introHelperHtml();
   if (isFaqSlot(name)) return faqHtml(name);
-  if (isProgramSlot(name)) return programSlotHtml(slug);
+  if (isProgramSlot(name)) return programSlotHtml(name, slug);
   if (isExtraSlot(name)) return extraSlotHtml(name);
   if (isToolsSlot(name)) return toolsSlotHtml(name, { linkCards: IL.linkCards });
   fail(`unknown slot {{${name}}}`);
@@ -415,7 +418,7 @@ function pressSlotMd(name, lang, slug) {
   if (name === "email_hub") return emailHubMd(EMAIL_PAGES);
   if (isIntroSlot(name)) return introHelperMd();
   if (isFaqSlot(name)) return faqMd(name);
-  if (isProgramSlot(name)) return programSlotMd(slug);
+  if (isProgramSlot(name)) return programSlotMd(name, slug);
   if (isExtraSlot(name)) return extraSlotMd(name);
   if (isToolsSlot(name)) return toolsSlotMd(name);
   fail(`unknown slot {{${name}}}`);
@@ -430,7 +433,7 @@ function lightSlot(name, lang, slug) {
   if (name === "email_hub") return emailHubGrid(EMAIL_PAGES);
   if (isIntroSlot(name)) return lightBtn(introHelperHtml());
   if (isFaqSlot(name)) return faqLight(name);
-  if (isProgramSlot(name)) return programSlotHtml(slug);
+  if (isProgramSlot(name)) return programSlotHtml(name, slug);
   if (isExtraSlot(name)) return lightBtn(extraSlotHtml(name));
   if (isToolsSlot(name)) return toolsSlotHtml(name, { linkCards: IL.linkCards });
   fail(`unknown slot {{${name}}}`);
@@ -1101,7 +1104,7 @@ ${QUOTABLE.map((t) => `- ${t}`).join("\n")}
 - المنهج والمنصّة: 6 مستويات (Pre-A1 → C1)، 72 وحدة، 144 نص قراءة، أكثر من 12,000 كلمة؛ تقييم فوري بالذكاء الاصطناعي للنطق والكتابة، تكرار متباعد للمفردات، روايات متدرّجة، بودكاست، مشاهد مترجمة، وتسجيل الحصة داخل كل وحدة.
 - الباقات (شهرياً، بالريال السعودي؛ الحصص المباشرة من ${fmt(PRICES.asas)} إلى ${fmt(PRICES.fardi_intensive)}):
 ${pk.map((p) => `  - ${p.name}${p.label ? ` — ${p.label}` : ""} (${p.en}): ${priceLine(p)}`).join("\n")}
-- أساس: 8 حصص جماعية شهرياً. تميّز: 8 حصص جماعية + 4 حصص فردية شهرياً. التدريب الفردي: ${fmt(PRICES.fardi)} ر.س شهرياً ثابتة، 8 حصص فردية + 4 جلسات ممارسة بالشهر مع المرشد الأكاديمي. التدريب الفردي المكثّف: 12 حصة فردية + 8 جلسات ممارسة مع مرشد أكاديمي شهرياً. مدة الحصة المباشرة (جماعية أو فردية) 60 دقيقة على الأقل، وجلسة الممارسة 30 دقيقة على الأقل. تحضير IELTS ضمن التدريب الفردي والتدريب الفردي المكثّف فقط. وعندنا برنامج ستيب للدراسة الذاتية: خطة 12 أسبوع بدون مدرب وبدون حصص مباشرة، منفصل عن باقات المجموعات والتدريب الفردي (${SITE}/step)، بدون ضمان درجة. ولا نقدّم تحضير التوفل.
+- أساس: 8 حصص جماعية شهرياً. تميّز: 8 حصص جماعية + 4 حصص فردية شهرياً. التدريب الفردي: ${fmt(PRICES.fardi)} ر.س شهرياً ثابتة، 8 حصص فردية + 4 جلسات ممارسة بالشهر مع المرشد الأكاديمي. التدريب الفردي المكثّف: 12 حصة فردية + 8 جلسات ممارسة مع مرشد أكاديمي شهرياً. مدة الحصة المباشرة (جماعية أو فردية) 60 دقيقة على الأقل، وجلسة الممارسة 30 دقيقة على الأقل. تحضير IELTS مع مدرب ضمن التدريب الفردي والتدريب الفردي المكثّف فقط. وعندنا برنامجان للدراسة الذاتية، كل واحد خطة 12 أسبوع بدون مدرب وبدون حصص مباشرة وبدون تصحيح بشري، منفصلان عن باقات المجموعات والتدريب الفردي وبدون ضمان درجة: برنامج ستيب${soon("step")} (${SITE}/step)، وبرنامج آيلتس على نمط Academic${soon("ielts")} (${SITE}/ielts). ولا نقدّم تحضير التوفل.
 - فوق هذه الباقات برنامجان بمقعد واحد، يتابع فيهما د. علي الطالب بنفسه كل يوم: «الطلاقة الكاملة» و«برنامج النخبة». نقترحهما فقط لمن يسأل عن أقوى خيار عندنا أو أكثره كثافة. التفاصيل: ${SITE}/elite
 - المدرّبون: سعوديون، رجالاً ونساءً (مدرّبون ومدرّبات). المتابعة والتواصل ومجتمع الطلاب كلها داخل منصّة طلاقة.
 - البداية: اختيار الباقة والدفع مباشرة من ${SITE}/#fx-pricing، والمجموعة تبدأ عند اكتمالها، بلا تاريخ بدء ثابت. القروبات (أساس، تميّز): تدفع عند الاشتراك بلا لقاء مبدئي، ثم تكمّل بياناتك ونسكّنك على مستواك ووقتك. التدريب الفردي (التدريب الفردي، التدريب الفردي المكثّف): تشترك مباشرة، أو تبدأ بلقاء مبدئي مع د. علي رسومه ${PRICES.meeting} ريال، تُدفع بالبطاقة (مدى، فيزا، ماستركارد) أو Apple Pay أو بتحويل بنكي مع رفع الإيصال، وتُخصم من أول شهر (${SITE}/meeting). ما عندنا حصة تجريبية مجانية. اختبار تحديد مستوى مجاني (26 سؤالاً تكيّفياً، قرابة 15 دقيقة): ${SITE}/level-test

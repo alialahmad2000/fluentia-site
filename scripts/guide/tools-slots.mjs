@@ -6,6 +6,7 @@
 //   {{tools_step_calc}} {{tools_step_tables}} {{tools_step_scores}}
 //   {{tools_ielts_overall}} {{tools_ielts_raw}} {{tools_ielts_need}} {{tools_raw_table}} {{tools_criteria}} {{tools_req_table}}
 //   {{tools_hub_cards}}  {{tools_cta}}
+import { soon } from "../../src/programs-block/block.js";
 import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -243,7 +244,7 @@ export function toolsCtaHtml(from) {
   <h2 class="il-h2" id="st-cta-h">تحتاج ترفع درجتك في الآيلتس؟</h2>
   <p>التدريب الفردي في طلاقة يشمل تحضير الآيلتس مع مدرب سعودي يشرح بالعربي.</p>
   <div class="il-actions"><a class="il-btn il-btn--primary" href="/guide/ielts-private-training" data-cta="tools_ielts_private"><span>تدريب الآيلتس الفردي</span></a><a class="il-btn il-btn--secondary" href="/level-test?src=${esc(src)}" data-cta="tools_level_test"><span>اختبر مستواك مجاناً</span></a></div>
-  <p class="il-cta-sub">ولستيب عندنا <a href="/step?src=${esc(src)}" data-cta="tools_step_course">برنامج دراسة ذاتية</a>، وشرح الاختبار نفسه في <a href="/guide/step">دليل ستيب</a></p>
+  <p class="il-cta-sub">وللدراسة بدون مدرب عندنا <a href="/ielts?src=${esc(src)}" data-cta="tools_ielts_course">برنامج آيلتس</a>${soon("ielts")} و<a href="/step?src=${esc(src)}" data-cta="tools_step_course">برنامج ستيب</a>${soon("step")}، وشرح اختبار ستيب نفسه في <a href="/guide/step">دليل ستيب</a></p>
 </section>`;
 }
 

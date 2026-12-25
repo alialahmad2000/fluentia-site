@@ -1,9 +1,9 @@
 // The self-study programs on the static pages (programs W2). Two things, both from src/programs-block:
 //   programsSection()   «برامج ذاتية» under the packages of /prices, the same block as the homepage
-//   {{step_program}}    one small STEP box per page, with words that fit THAT page (STEP_BOX below), never one banner everywhere
+//   {{step_program}} {{ielts_program}}   one small box per page, with words that fit THAT page (BOXES below), never one banner everywhere
 // Price and sale state come from the data; menu-static.js refreshes them from the live row (enhancePrograms).
 import { readFileSync } from "node:fs";
-import { committed, priceHtml, programsHtml } from "../../src/programs-block/block.js";
+import { committed, priceHtml, programsHtml, SCREENS } from "../../src/programs-block/block.js";
 
 const css = (f) => `<style>${readFileSync(new URL(`../../src/programs-block/${f}`, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, "").replace(/\s*([{};:,>])\s+/g, "$1")}</style>`;
 
@@ -11,9 +11,11 @@ export const programsSection = () => `${css("block.css")}<section class="pgb" id
 
 const step = committed("step");
 const weeks = step.facts.weeks || 12;
+const ielts = committed("ielts");
+const mocks = ielts.facts.mocks || 3;
 
-// Per page slug: at = the ?src= of its links · go = the first button, more = the quiet link: [label, anchor on /step]
-export const STEP_BOX = {
+// Per page slug: at = the ?src= of its links · go = the first button, more = the quiet link: [label, anchor on the program's page]
+const STEP_BOX = {
   "step": {
     at: "guide_step", h: `خطة جاهزة على ${weeks} أسبوع`,
     p: "برنامج ستيب للدراسة الذاتية يرتّب هذا الطريق أسبوع بأسبوع: القواعد من أولها، ثم القراءة والاستماع، ثم اختبارات تجريبية بالوقت. ولو موعد الاختبار أقرب تقصر الخطة. بدون مدرب وبدون حصص مباشرة.",
@@ -36,20 +38,49 @@ export const STEP_BOX = {
   },
 };
 
-export const isProgramSlot = (n) => n === "step_program";
-const box = (slug) => {
-  const b = STEP_BOX[slug];
-  if (!b) throw new Error(`program-slots: no STEP box written for ${slug}`);
-  return b;
+const IELTS_BOX = {
+  "ielts": {
+    at: "guide_ielts", h: `خطة جاهزة على ${ielts.facts.weeks || 12} أسبوع`,
+    p: "برنامج آيلتس للدراسة الذاتية يمشي بهذا الترتيب: اختبار تشخيصي، ثم تأسيس، ثم الأقسام الأربعة، ثم اختبارات تجريبية كاملة بالوقت. وبعد كل مهمة كتابة تظهر نماذج للمقارنة، وما فيه تصحيح من شخص. بدون مدرب وبدون حصص مباشرة.",
+    go: ["محتوى كل أسبوع", "#weeks"], more: ["تجربة سؤال من كل قسم", "#try"],
+  },
+  "ielts-academic-vs-general": {
+    at: "guide_academic_general", h: "النوع المطلوب Academic؟",
+    p: "برنامجنا للدراسة الذاتية مبني على Academic: قراءة بنصوص أكاديمية، ووصف الرسوم والجداول في Task 1، والمقال في Task 2. والاستماع والمحادثة نفسها في النوعين، وما فيه الآن تدريب خاص بـ General Training. بدون مدرب وبدون حصص مباشرة.",
+    go: ["تجربة سؤال من كل قسم", "#try"], more: ["تفاصيل البرنامج", ""],
+  },
+  "ielts-test-fee-saudi": {
+    at: "guide_ielts_fee", h: "تجربة بالوقت قبل دفع رسوم الاختبار",
+    p: `الاختبار التجريبي يوضّح القسم اللي يحتاج شغل قبل الحجز. وفي برنامجنا للدراسة الذاتية ${mocks} اختبارات تجريبية على نمط آيلتس Academic، وتمارين على كل نوع سؤال مع شرح بالعربي. بدون مدرب وبدون حصص مباشرة، ولا نضمن درجة.`,
+    go: ["تفاصيل برنامج آيلتس", ""], more: ["كم المدة لو الموعد قريب", "#weeks"],
+  },
+  "ielts-for-nurses-health-saudi": {
+    at: "guide_ielts_nurses", h: "المطلوب حد أدنى في كل مهارة؟",
+    p: "برنامج آيلتس للدراسة الذاتية على نمط Academic، ولكل مهارة فيه دروسها وتمارينها. الكتابة والمحادثة فيه بنماذج للمقارنة وبدون تصحيح من شخص، فمن يحتاج ملاحظات على كتابته يناسبه التدريب الفردي مع مدرب.",
+    go: ["تفاصيل برنامج آيلتس", ""], more: ["تجربة قبل الاشتراك", "#try"],
+  },
+  "tools-ielts-band-calculator": {
+    at: "tools_ielts_band", h: "بعد معرفة المهارة الأضعف",
+    p: "برنامجنا للدراسة الذاتية يبدأ بالدرجة المطلوبة وتاريخ الاختبار واختبار تشخيصي، ويرتّب منها مهمة لكل يوم في المهارات الأربع. على نمط Academic، بدون مدرب وبدون حصص مباشرة. وأي مستوى يظهر داخله تقدير تدريبي.",
+    go: ["تجربة سؤال من كل قسم", "#try"], more: ["تفاصيل البرنامج", ""],
+  },
 };
 
-export function programSlotHtml(slug) {
-  const b = box(slug);
-  const href = (hash) => `/step?src=${b.at}${hash}`;
-  return `${css("box.css")}<aside class="pgx" aria-label="${b.h}"><p class="pgx-h">${b.h}</p><p class="pgx-p">${b.p}</p><p class="pgb-price" data-program-price="step" data-at="${b.at}">${priceHtml(step, b.at)}</p><p class="pgx-do"><a class="pgx-btn" href="${href(b.go[1])}" data-cta="step_box_go">${b.go[0]}</a><a href="${href(b.more[1])}" data-cta="step_box_more">${b.more[0]}</a></p></aside>`;
+const BOXES = { step_program: ["step", STEP_BOX], ielts_program: ["ielts", IELTS_BOX] };
+export const isProgramSlot = (n) => n in BOXES;
+const box = (name, slug) => {
+  const [key, boxes] = BOXES[name];
+  if (!boxes[slug]) throw new Error(`program-slots: no ${key} box written for ${slug}`);
+  return { key, page: SCREENS[key].page, ...boxes[slug] };
+};
+
+export function programSlotHtml(name, slug) {
+  const b = box(name, slug);
+  const href = (hash) => `${b.page}?src=${b.at}${hash}`;
+  return `${css("box.css")}<aside class="pgx" aria-label="${b.h}"><p class="pgx-h">${b.h}</p><p class="pgx-p">${b.p}</p><p class="pgb-price" data-program-price="${b.key}" data-at="${b.at}">${priceHtml(committed(b.key), b.at)}</p><p class="pgx-do"><a class="pgx-btn" href="${href(b.go[1])}" data-cta="${b.key}_box_go">${b.go[0]}</a><a href="${href(b.more[1])}" data-cta="${b.key}_box_more">${b.more[0]}</a></p></aside>`;
 }
 
-export function programSlotMd(slug) {
-  const b = box(slug);
-  return `> **${b.h}** ${b.p} [${b.go[0]}](https://fluentia.academy/step)`;
+export function programSlotMd(name, slug) {
+  const b = box(name, slug);
+  return `> **${b.h}** ${b.p} [${b.go[0]}](https://fluentia.academy${b.page})`;
 }
