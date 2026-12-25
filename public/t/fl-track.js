@@ -327,7 +327,7 @@
   }
   var TYPES = [[/^\/$/, "home"], [/^\/(prices|packages)/, "prices"], [/^\/business/, "business"], [/^\/checkout\/welcome/, "checkout_welcome"], [/^\/checkout/, "checkout"], [/^\/register/, "register"],
     [/^\/(level-test|test)/, "level_test"], [/^\/journal/, "journal"], [/^\/articles/, "article"], [/^\/guide/, "guide"], [/^\/emails/, "email"], [/^\/tools\/cv/, "cv"], [/^\/tools/, "tool"],
-    [/^\/stories/, "story"], [/^\/(en\/)?careers/, "careers"], [/^\/work-english/, "work_english"], [/^\/private/, "private"], [/^\/step/, "program"], [/^\/executive/, "executive"], [/^\/(meeting|interview|schedule|book|m\/)/, "meeting"],
+    [/^\/stories/, "story"], [/^\/(en\/)?careers/, "careers"], [/^\/work-english/, "work_english"], [/^\/private/, "private"], [/^\/(step|ielts)(\/|$)/, "program"], [/^\/executive/, "executive"], [/^\/(meeting|interview|schedule|book|m\/)/, "meeting"],
     [/^\/try/, "trial"], [/^\/enroll/, "enroll"], [/^\/renew/, "renew"], [/^\/offer/, "offer"], [/^\/login/, "login"], [/^\/portal/, "portal"], [/^\/waves/, "waves"], [/^\/partners/, "partners"], [/^\/join/, "join"], [/^\/start/, "start"], [/^\/tour/, "tour"], [/^\/verbs/, "verbs"], [/^\/(privacy|terms|subscription-policy|complaints)/, "legal"], [/^\/about/, "about"]];
   function pageType(p) { for (var i = 0; i < TYPES.length; i++) if (TYPES[i][0].test(p)) return TYPES[i][1]; return "other"; }
   function langNow() { return /^\/en(\/|$)/.test(location.pathname) || /^en/.test(d.documentElement.lang || "") ? "en" : "ar"; }

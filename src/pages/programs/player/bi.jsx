@@ -5,15 +5,18 @@ export const hasArabic = (s = "") => /[\u0600-\u06FF]/.test(s);
 const quotes = (t) => { const s = String(t ?? ""); return hasArabic(s) ? s.replace(/["“”]([^"“”\n]+)["“”]/g, "«$1»") : s; };
 // a run is English words in a row; a title keeps its dot (Mrs. Wilson)
 const WORD = "(?:(?:Mrs|Mr|Ms|Dr)\\.|[A-Za-z][A-Za-z0-9'’&/-]*)";
-const RUN = new RegExp(`${WORD}(?:[ ,]+(?:${WORD}|[0-9][A-Za-z0-9'’&/-]*))*`, "g");
+// what stands between « » with no Arabic in it is one run, with its marks and blanks: «Day: ___ · Time: ___»
+const QUOTED = "«[^«»\\u0600-\\u06FF\\n]*[A-Za-z][^«»\\u0600-\\u06FF\\n]*»";
+const RUN = new RegExp(`${QUOTED}|${WORD}(?:[ ,]+(?:${WORD}|[0-9][A-Za-z0-9'’&/-]*))*`, "g");
 
 export function bi(text) {
   const s = quotes(text), out = [];
   let at = 0;
   for (const m of s.matchAll(RUN)) {
-    if (m.index > at) out.push(s.slice(at, m.index));
-    out.push(<bdi key={m.index} dir="ltr" lang="en">{m[0]}</bdi>);
-    at = m.index + m[0].length;
+    const q = m[0][0] === "«" ? 1 : 0, from = m.index + q;
+    if (from > at) out.push(s.slice(at, from));
+    at = m.index + m[0].length - q;
+    out.push(<bdi key={from} dir="ltr" lang="en">{s.slice(from, at)}</bdi>);
   }
   if (at < s.length) out.push(s.slice(at));
   return out;

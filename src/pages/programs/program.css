@@ -1,4 +1,4 @@
-/* A program's page (/step). Light, flat, the homepage's tokens (--il-*). The dark-coloured stages belong to the question player (.sp). */
+/* A program's page (/step, /ielts). Light, flat, the homepage's tokens (--il-*). The dark-coloured stages belong to the question player (.sp). */
 .prg-a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 
 /* first screen: the words on cream, the live question on navy */
@@ -18,6 +18,7 @@
 .prg-phone .sp-top { padding: 22px 34px 6px; }
 .prg-phone__q { flex: 1; display: grid; align-content: center; padding: 14px 22px 24px; }
 .prg-phone .sp-q { font-size: 21px; }
+.prg-phone__t { margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid rgba(255, 255, 255, .45); text-align: left; font-size: 17px; line-height: 1.65; }
 .prg-phone .sp-opts.is-short { grid-template-columns: 1fr; }
 .prg-phone .sp-panel { padding: 16px 22px 14px; }
 .prg-phone .sp-verdict { font-size: 16px; line-height: 1.75; }
@@ -37,8 +38,7 @@
 .prg-try .sp-frame.is-paper { border: 1px solid var(--il-line-2); }
 .prg-doors { display: grid; gap: 14px; }
 .sp .prg-door { display: flex; flex-direction: column; align-items: flex-start; padding: 26px 24px; border-radius: 24px; text-align: start; color: #FFFFFF; }
-.sp .prg-door.is-set { background: #A3245E; }
-.sp .prg-door.is-lesson { background: #1F57C8; }
+.sp .prg-door { background: var(--sp-tone); }
 .prg-door__t { font-family: var(--il-display); font-weight: 800; font-size: clamp(27px, 3.4vw, 44px); line-height: 1.4; }
 .prg-door__d { margin-top: 8px; font-size: 17px; line-height: 1.8; max-width: 28em; }
 .prg-door__go { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; margin-top: 22px; padding: 8px 30px; border-radius: 16px; background: #FFFFFF; color: var(--il-ink); font-weight: 700; font-size: 18px; transition: transform .25s var(--il-ease); }
@@ -67,7 +67,7 @@
 .prg-near dt { font-weight: 700; font-size: 18px; }
 .prg-near dd { color: var(--il-ink-2); }
 @media (min-width: 900px) {
-  .prg-path { grid-template-columns: 6fr 3fr 3fr; gap: 22px; }
+  .prg-path { grid-template-columns: var(--cols, 6fr 3fr 3fr); gap: 22px; }
   .prg-path__p > div { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
   .prg-path button { min-height: 64px; font-size: 22px; }
   .prg-week { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 64px; margin-top: 40px; min-height: 480px; align-content: start; }
@@ -107,7 +107,7 @@
 .prg-clip .sp-clip__w { font-size: clamp(21px, 2.5vw, 30px); line-height: 1.8; }
 .prg-clip .sp-rec__row { order: -1; direction: rtl; }
 .prg-clip .sp-num { font-size: 19px; font-weight: 600; }
-.sp.prg-clip .sp-play { width: 72px; height: 72px; background: #A3245E; }
+.sp.prg-clip .sp-play { width: 72px; height: 72px; background: var(--sp-tone); color: var(--sp-on); }
 .sp.prg-clip .sp-play svg { width: 30px; height: 30px; }
 
 /* the price, once */
@@ -150,7 +150,8 @@
 
 /* section titles carry the page, as on the homepage */
 .prg .il-section .il-h2 { font-size: clamp(28px, 3.8vw, 50px); line-height: 1.35; }
-@media (max-width: 899px) { .prg-path { grid-template-columns: 1fr 1fr; gap: 14px 22px; } .prg-path__p:first-child { grid-column: 1 / -1; } .prg-path__p:not(:first-child) > div { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 899px) { .prg-path { grid-template-columns: 1fr 1fr; gap: 14px 22px; } .prg-path__p:first-child { grid-column: 1 / -1; } .prg-path__p:not(:first-child) > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .prg-path.is-rows .prg-path__p { grid-column: 1 / -1; } .prg-path.is-rows .prg-path__p > div { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 /* a section brings its own air, so it lands right under the header (and under the bar on a laptop) */
 .il.prg .il-section[id] { scroll-margin-top: calc(var(--il-head-h) - 1px); }
 @media (min-width: 1000px) { .il.prg .il-section[id] { scroll-margin-top: calc(var(--il-head-h) + 58px); } }

@@ -11,7 +11,7 @@ export const LIGHT_ROUTES = [
   "/work-english", "/articles", "/journal", "/verbs", "/meeting", "/executive", "/waves", "/register",
   "/partners", "/partners/terms", "/partners/submitted",
   // self-study programs (src/pages/programs/ProgramPage.jsx)
-  "/step",
+  "/step", "/ielts",
   // P9 (Sweep B)
   "/terms", "/subscription-policy", "/complaints", "/careers", "/en/careers",
 ];

@@ -103,9 +103,7 @@ export const REDIRECTS = [
   // 2026-12-15 (homepage swap phase 3): the approved light preview IS the homepage now. Pages carries the query string
   // (UTMs, ?h=b, ttclid) across the 301.
   { from: "/preview-light", to: "/", status: 301 },
-  // Short, searchable URL for the exam guide (Google Trends SA: «ايلتس» is typed far more than the guide slug).
-  // /step left this list on 2026-12-25: it is the STEP program's own page now, and it links to the guide.
-  { from: "/ielts", to: "/guide/ielts", status: 301 },
+  // /step and /ielts left this list on 2026-12-25: they are the programs' own pages now, and they link to the guides.
   // «مجلة طلاقة» art-direction previews, retired 2026-11-12 when «معرض»
   // (Gallery) became the journal's design. Old shared links land on /journal.
   { from: "/journal/preview", to: "/journal", status: 301 },

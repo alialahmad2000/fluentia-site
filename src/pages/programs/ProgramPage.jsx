@@ -1,5 +1,5 @@
 /**
- * /step (and any later program): the page that sells a self-study program, filled from content/<key>.js.
+ * /step and /ielts (and any later program): the page that sells a self-study program, filled from content/<key>.js.
  *
  * Price, access days, counts and the sale switch come from program_products_public (useProgram): while the switch is off or ready
  * every button is «سجّل اهتمامك» and the price card holds the form; when it is on they lead to /checkout/<key>. Nothing else changes.
@@ -13,6 +13,7 @@ import Seo from "../../components/Seo";
 import { Crumbs, Faq, LightPage, Section, SectionHead } from "../../inner-light";
 import { track, trackView } from "../../lib/track";
 import { STEP, daysAr } from "./content/step.js";
+import { IELTS } from "./content/ielts.js";
 import { useProgram } from "./useProgram";
 import { Question, Verdict } from "./player/Question";
 import { Clip } from "./player/Sound";
@@ -24,7 +25,7 @@ import "./program.css";
 
 const loadPlayer = () => import("./player/SamplePlayer");
 const SamplePlayer = lazy(loadPlayer);
-const PAGES = { step: STEP };
+const PAGES = { step: STEP, ielts: IELTS };
 const SITE = "https://fluentia.academy", ORG = { "@id": `${SITE}/#organization` };
 const sar = (n) => Number(n).toLocaleString("en-US");
 
@@ -37,12 +38,13 @@ const priceLine = (p) => (p.sells ? <><b>{sar(p.price_sar)} ريال</b> دفع�
 
 /** The platform's question, live: one tap marks it. */
 function HeroQuestion({ c, onTap }) {
-  const { q, fb, qHint } = c.hero, [v, setV] = useState(null), out = v && { ...fb, right: v === fb.answer };
+  const { q, fb, qHint, qWhere, tone } = c.hero, [v, setV] = useState(null), out = v && { ...fb, right: v === fb.answer };
   return (
-    <div className="sp prg-phone" data-tone="grammar">
+    <div className="sp prg-phone" data-tone={tone}>
       <div className="sp-top" aria-hidden="true"><div className="sp-bar"><i style={{ transform: `scaleX(${v ? 0.4 : 0.25})` }} /></div></div>
       <div className="prg-phone__q">
-        <p className="sp-where">{v ? "التراكيب، سؤال من الدرس الثاني" : qHint}</p>
+        <p className="sp-where">{v ? qWhere : qHint}</p>
+        {q.text && <p className="prg-phone__t" dir="ltr" lang="en">{q.text}</p>}
         <Question q={q} value={v} fb={out} locked={!!v} onPick={(k) => { setV(k); onTap(k === fb.answer); }} />
       </div>
       <div className="prg-phone__a" role="status">
@@ -63,14 +65,14 @@ function Try({ c, p }) {
       <SectionHead id="prg-try-h" title={t.title} lead={t.lead} />
       <div className="prg-try sp" ref={top} tabIndex={-1}>
         {kind ? (
-          <Suspense fallback={<div className="sp-frame is-paper"><div className="sp-top" /><div className="sp-body"><div className="sp-wait" role="status"><span className="il-sr">جاري التحميل</span><i /><i /><i /><i /></div></div></div>}>
-            <SamplePlayer key={kind} program={c.key} kind={kind} onClose={close} onEvent={report}
+          <Suspense fallback={<div className="sp-frame is-paper" data-tone={t[kind].tone}><div className="sp-top" /><div className="sp-body"><div className="sp-wait" role="status"><span className="il-sr">جاري التحميل</span><i /><i /><i /><i /></div></div></div>}>
+            <SamplePlayer key={kind} program={c.key} kind={kind} first={t[kind].tone} parts={kind === "set" ? t.set.parts : undefined} say={kind === "set" ? t.set.say : undefined} onClose={close} onEvent={report}
               ending={<><Go c={c} p={p} at="sample" /><button type="button" className="sp-link" onClick={() => start(other)}>{t[other].again}</button></>} />
           </Suspense>
         ) : (
           <div className="prg-doors" onPointerEnter={loadPlayer} onFocus={loadPlayer}>
             {["set", "lesson"].map((k) => (
-              <button type="button" className={`prg-door is-${k}`} key={k} onClick={() => start(k)}>
+              <button type="button" className="prg-door" data-tone={t[k].tone} key={k} onClick={() => start(k)}>
                 <span className="prg-door__t">{t[k].title}</span><span className="prg-door__d">{t[k].text}</span><span className="prg-door__go">{t[k].go}</span>
               </button>
             ))}
@@ -87,7 +89,7 @@ function Weeks({ c }) {
   return (
     <Section id="weeks" tone="sunken" labelledby="prg-weeks-h">
       <SectionHead id="prg-weeks-h" title={plan.title} lead={plan.lead} />
-      <div className="prg-path" role="group" aria-label="أسابيع الخطة">
+      <div className={`prg-path${plan.phases[0].to === 6 ? "" : " is-rows"}`} role="group" aria-label="أسابيع الخطة" style={{ "--cols": plan.phases.map((x) => `${x.to - x.from + 1}fr`).join(" ") }}>
         {plan.phases.map((ph) => (
           <div className="prg-path__p" key={ph.t} style={{ "--n": ph.to - ph.from + 1 }}>
             <p>{ph.t}</p>
@@ -103,7 +105,7 @@ function Weeks({ c }) {
             <p className="prg-week__n">الأسبوع {w.n}</p>
             <h3>{w.title}</h3>
             <p>{w.goal}</p>
-            <p className="prg-week__with">{[w.sets && (w.sets === 1 ? "تمرين واحد" : w.sets === 2 ? "تمرينين" : `${w.sets} ${w.sets <= 10 ? "تمارين" : "تمرين"}`), w.words && "كلمات الأسبوع", ...(w.tests || [])].filter(Boolean).join("، ")}</p>
+            <p className="prg-week__with">{[w.sets && (w.sets === 1 ? "تمرين واحد" : w.sets === 2 ? "تمرينين" : `${w.sets} ${w.sets <= 10 ? "تمارين" : "تمرين"}`), w.words && "كلمات الأسبوع", ...(w.tests || []).filter(Boolean)].filter(Boolean).join("، ")}</p>
           </div>
           {w.lessons.length > 0 && <ul>{w.lessons.map((l) => <li key={l.t}><b>{l.t}</b><span>{l.can}</span></li>)}</ul>}
         </article>
@@ -158,6 +160,7 @@ function DrAli({ c }) {
   }, []);
   const load = () => {
     setBad(null);
+    if (c.clip.src) { setSrc(c.clip.src); return; } // a clip of the page itself, when the free sample holds none
     sample(c.key).then((d) => {
       const b = (d.units || []).flatMap((u) => u.blocks || []).find((x) => x.type === "clip");
       if (b?.audio) setSrc(b.audio); else setBad("المقطع غير متاح الآن.");
@@ -167,7 +170,7 @@ function DrAli({ c }) {
   return (
     <Section id="explain" tone="surface" labelledby="prg-clip-h">
       <SectionHead id="prg-clip-h" title={c.clip.title} lead={c.clip.lead} />
-      <div className="sp prg-clip" data-tone="grammar" ref={box} onClickCapture={() => { if (bad) load(); }}>
+      <div className="sp prg-clip" data-tone={c.clip.tone} ref={box} onClickCapture={() => { if (bad) load(); }}>
         <Clip big words={c.clip.words} seconds={c.clip.seconds} src={src} bad={bad} onPlay={() => track("program_clip_play", { program: c.key })} />
       </div>
     </Section>
@@ -208,9 +211,9 @@ function useSchema(c, p, faq) {
   return useMemo(() => [
     {
       "@context": "https://schema.org", "@type": "Course", "@id": `${SITE}${c.path}#course`, name: `${c.hero.name}، ${c.hero.rest}`, description: `${c.hero.line} ${c.hero.sub}`,
-      url: `${SITE}${c.path}`, provider: ORG, inLanguage: ["ar", "en"], image: `${SITE}/og/${c.key}-v1.png`, educationalLevel: "من الأساس", about: "اختبار STEP",
+      url: `${SITE}${c.path}`, provider: ORG, inLanguage: ["ar", "en"], image: `${SITE}/og/${c.key}-v1.png`, educationalLevel: c.schema.level, about: c.schema.about,
       isAccessibleForFree: false, teaches: c.plan.phases.map((x) => x.t),
-      hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", courseWorkload: "PT4H", courseSchedule: { "@type": "Schedule", repeatFrequency: "Weekly", repeatCount: c.plan.weeks.length } },
+      hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", courseWorkload: c.schema.workload, courseSchedule: { "@type": "Schedule", repeatFrequency: "Weekly", repeatCount: c.plan.weeks.length } },
       ...(p.sells ? { offers: { "@type": "Offer", price: String(p.price_sar), priceCurrency: "SAR", category: "Paid", availability: "https://schema.org/InStock", url: `${SITE}/checkout/${c.key}`, seller: ORG } } : {}),
     },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },

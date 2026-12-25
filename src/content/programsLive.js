@@ -6,7 +6,16 @@ export const PROGRAMS = {
     "state": "off",
     "price_sar": null,
     "access_days": null,
-    "facts": {}
+    "facts": {
+      "sets": 43,
+      "mocks": 3,
+      "weeks": 12,
+      "words": 420,
+      "lessons": 64,
+      "release": "R1",
+      "questions": 1100,
+      "recordings": 50
+    }
   },
   "step": {
     "title": "ستيب، من التأسيس إلى الاختبار",

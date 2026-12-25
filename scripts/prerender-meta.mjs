@@ -355,7 +355,7 @@ function chunkHead(html, path) {
 const LIGHT_THEME_ROUTES = { has: (p) => p === "/" || isLightRoute(p) || isLightThemeOnly(p) };
 const LIGHT_INNER_ROUTES = { has: (p) => isLightRoute(p) };
 const LIGHT_THEME_COLOR = "#FAF8F4";
-const DEFER_MAIN_ROUTES = new Set(["/", "/step"]); // Phase 3: the light page became `/`. Guarantees below (Orchestrator decision).
+const DEFER_MAIN_ROUTES = new Set(["/", "/step", "/ielts"]); // Phase 3: the light page became `/`. Guarantees below (Orchestrator decision).
 function deferMain(html, path) {
   if (!DEFER_MAIN_ROUTES.has(path)) return html;
   const mainRe = /<script type="module" crossorigin src="(\/assets\/main-[^"]+\.js)"><\/script>/;

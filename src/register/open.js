@@ -21,7 +21,8 @@ export function registerHref({ pkg, goal, from, kind, level, plan } = {}) {
 export function inferContext(pathname = "") {
   const p = pathname.replace(/\/+$/, "");
   const c = {};
-  if (/^\/(guide\/)?ielts/.test(p)) { c.pkg = "private"; c.goal = "ielts"; } // no IELTS package: private training
+  if (/^\/guide\/ielts/.test(p)) { c.pkg = "private"; c.goal = "ielts"; } // no IELTS group package: private training
+  else if (p === "/ielts") c.goal = "ielts"; // the self-study program's own page
   else if (/^\/guide\/step/.test(p) || p === "/step") c.goal = "step";
   else if (p === "/private") c.pkg = "private";
   else if (p === "/intensive") c.pkg = "intensive";

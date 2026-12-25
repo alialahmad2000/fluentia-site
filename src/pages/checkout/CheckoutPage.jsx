@@ -441,7 +441,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                 <h2 className="co-soon-h">الاشتراك يفتح قريب</h2>
                 <p className="co-soon-p">الاسم مع الإيميل أو الجوال، ونتواصل معك أول ما يفتح.</p>
                 <InterestForm program={slug} name={label} from={`checkout_${slug}`} />
-                {meta.page && <a className="co-soon-a" href={meta.page}>تفاصيل البرنامج، مع 5 أسئلة للتجربة</a>}
+                {meta.page && <a className="co-soon-a" href={meta.page}>تفاصيل البرنامج، مع أسئلة ودرس للتجربة</a>}
               </div>
             ) : down ? (
               <div className="co-down" data-testid="dc-down">

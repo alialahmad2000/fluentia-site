@@ -33,7 +33,8 @@ export const PlayBtn = ({ on, onClick, what = "التسجيل", ...rest }) => (
   <button type="button" className="sp-play" onClick={onClick} aria-label={on ? `إيقاف ${what}` : `تشغيل ${what}`} {...rest}>{on ? <Pause fill="currentColor" aria-hidden="true" /> : <Play fill="currentColor" aria-hidden="true" />}</button>
 );
 
-const ACCENT = { uk: "لهجة بريطانية", us: "لهجة أمريكية", au: "لهجة أسترالية", ca: "لهجة كندية", nz: "لهجة نيوزيلندية" };
+const ACCENT = { uk: "لهجة بريطانية", us: "لهجة أمريكية", au: "لهجة أسترالية", ca: "لهجة كندية", nz: "لهجة نيوزيلندية", british: "لهجة بريطانية", american: "لهجة أمريكية", australian: "لهجة أسترالية", canadian: "لهجة كندية" };
+const accentAr = (a) => ACCENT[String(a || "").toLowerCase()];
 export function Recording({ s, script, proof }) {
   const p = useSound(s.audio), len = p.len || s.seconds || 0, [slow, setSlow] = useState(false), [text, setText] = useState(false);
   const lines = Array.isArray(script) ? script : script ? [{ text: script }] : [];
@@ -53,7 +54,7 @@ export function Recording({ s, script, proof }) {
         <button type="button" className="sp-link" onClick={() => p.seek(Math.max(0, p.t - 5))}><RotateCcw aria-hidden="true" /> 5 ثواني</button>
         <button type="button" className="sp-link" aria-pressed={slow} onClick={() => setSlow(!slow)}>{slow ? "السرعة العادية" : "أبطأ"}</button>
         {script && <button type="button" className="sp-link" aria-expanded={text} onClick={() => setText(!text)}>{text ? "إخفاء النص" : "نص التسجيل"}</button>}
-        {ACCENT[s.accent] && <span>{ACCENT[s.accent]}</span>}
+        {accentAr(s.accent) && <span>{accentAr(s.accent)}</span>}
       </div>
       {p.bad && <Bad />}
       {text && script && (
@@ -65,6 +66,12 @@ export function Recording({ s, script, proof }) {
   );
 }
 
+/** An example that can be heard: one button. */
+export function Say({ src }) {
+  const p = useSound(src);
+  return <>{p.tag}<button type="button" className="sp-link sp-say" onClick={p.play}>{p.on ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}{p.on ? "إيقاف" : "سماع الجملة"}</button>{p.bad && <Bad />}</>;
+}
+
 /** Dr. Ali's own words, each lighting up as he says it. `src` may come later than the words. */
 export function Clip({ words, seconds, src, bad, onPlay, big }) {
   const p = useSound(src, { onPlay });
@@ -74,11 +81,17 @@ export function Clip({ words, seconds, src, bad, onPlay, big }) {
     for (const [n, w] of words.entries()) { if (w.t <= p.t + 0.05) i = n; else break; }
     return i;
   }, [p.t, words]);
+  // a word with `p` opens a paragraph, so English and Arabic sentences each read from their own side
+  const paras = useMemo(() => words.reduce((out, { w, p: opens }, i) => { if (!i || opens) out.push([]); out[out.length - 1].push({ i, w }); return out; }, []), [words]);
   return (
     <section className={cx("sp-clip", big && "is-big")} aria-label="من شرح د. علي">
       {p.tag}
       <p className="sp-clip__by">من شرح د. علي</p>
-      <p className="sp-clip__w" dir="auto">{words.map((w, i) => <span key={i} className={now < 0 || i <= now ? "is-said" : undefined}>{w.w} </span>)}</p>
+      {paras.map((list) => (
+        <p key={list[0].i} className="sp-clip__w" dir={paras.length > 1 ? (list.filter((x) => /[\u0600-\u06FF]/.test(x.w)).length * 2 > list.length ? "rtl" : "ltr") : "auto"}>
+          {list.map(({ i, w }) => <span key={i} className={now < 0 || i <= now ? "is-said" : undefined}>{w} </span>)}
+        </p>
+      ))}
       <div className="sp-rec__row">
         <PlayBtn on={p.on} onClick={p.play} what="المقطع" aria-disabled={!src || undefined} />
         <span className="sp-num" dir="ltr">{clock((p.len || seconds || 0) - p.t)}</span>

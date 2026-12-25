@@ -1307,6 +1307,7 @@ function AppRoutes(){
       <Route path="/i/:code" element={<Suspense fallback={LightFallback}><InvitePage /></Suspense>} />
       <Route path="/private" element={<Suspense fallback={LightFallback}><PrivatePage /></Suspense>} />
       <Route path="/step" element={<Suspense fallback={LightFallback}><ProgramPage program="step" /></Suspense>} />
+      <Route path="/ielts" element={<Suspense fallback={LightFallback}><ProgramPage key="ielts" program="ielts" /></Suspense>} />
       {/* 2026-12-10 top tiers: «الطلاقة الكاملة» + «برنامج النخبة» (prerendered, indexable, never advertised). */}
       <Route path="/elite" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#0d1f1a'}} />}><ElitePage /></Suspense>} />
       {/* «قصص طلابنا» — every story (src/data/stories.js); ?s=<id> opens the viewer. */}

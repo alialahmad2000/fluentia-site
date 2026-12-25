@@ -1,9 +1,11 @@
 /* What a question shows after answering: the short reason, and the words in the sentence that give the answer away.
    The same rules as the platform's learner pages (fluentia-lms src/programs/pages/exam/step.js). Pure, no screen. */
 /** A point of grammar or written analysis: its sentence is worth showing again with the signal lit. */
-export const isStructure = (q) => !/^(reading|listening):/.test(q?.skill || "");
-export const toneOf = (q) => (/^reading:/.test(q?.skill || "") ? "read" : /^listening:/.test(q?.skill || "") ? "listen" : "grammar");
-export const skillAr = (q) => ({ read: "القراءة", listen: "الاستماع", grammar: /^composition:/.test(q?.skill || "") ? "التحليل الكتابي" : "التراكيب" })[toneOf(q)];
+export const isStructure = (q) => !/^(reading|listening|writing|speaking)(:|$)/.test(q?.skill || "");
+const TONES = { reading: "read", listening: "listen", writing: "write", speaking: "speak" };
+/** The colour of a skill («reading:main_idea» in STEP, plain «reading» in IELTS); also takes a unit. */
+export const toneOf = (q) => TONES[(q?.skill || "").split(":")[0]] || "grammar";
+export const skillAr = (q) => ({ read: "القراءة", listen: "الاستماع", write: "الكتابة", speak: "المحادثة", grammar: /^composition:/.test(q?.skill || "") ? "التحليل الكتابي" : "التراكيب" })[toneOf(q)];
 
 // No regex lookbehind: Safari before 16.4 cannot parse one.
 const cutAt = (t) => String(t || "").replace(/([.؟!])\s+(?=[\u0600-\u06FF«])/g, "$1\u0000").split("\u0000");
@@ -83,7 +85,19 @@ export function around(text, quotes) {
   return out;
 }
 
-const WITH = ["example", "compare"];
+/** Written or spoken freely: nothing to mark, models to compare with. */
+export const isOpen = (q) => q?.qtype === "free_write" || q?.qtype === "speaking";
+const FIXED = { tfng: ["TRUE", "FALSE", "NOT GIVEN"], ynng: ["YES", "NO", "NOT GIVEN"] };
+export const optionsOf = (q) => (FIXED[q?.qtype] ? FIXED[q.qtype].map((k) => ({ k, t: k, bare: true })) : q?.options || []);
+/** The passage or recording a question stands on: named by the question, or the only one of its kind in the unit (a lesson keeps its own among the blocks). */
+export function stimulusOf(u, q) {
+  const want = { read: "passage", listen: "recording" }[toneOf(q)];
+  if (!want || !u) return null;
+  const all = [...(u.stimuli || []), ...(u.blocks || [])].filter((s) => s.type === want && s.id);
+  return all.find((s) => s.id === q.of) || (!q.of && all.length === 1 ? all[0] : null);
+}
+
+const WITH = ["example", "compare", "recording"];
 /** One idea per step: a text with what shows it, then the rest each on its own. */
 export function lessonSteps(blocks) {
   const out = [];

@@ -243,6 +243,10 @@
       "destination": "/step.html"
     },
     {
+      "source": "/ielts",
+      "destination": "/ielts.html"
+    },
+    {
       "source": "/private",
       "destination": "/private.html"
     },
