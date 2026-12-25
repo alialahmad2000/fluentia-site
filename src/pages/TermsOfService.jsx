@@ -40,7 +40,12 @@ export default function TermsOfService() {
       <Ul>
         <li>يجب تقديم معلومات صحيحة ومكتملة عند التسجيل.</li>
         <li>أنت مسؤول عن الحفاظ على سرية بيانات حسابك.</li>
-        <li>يجب أن تكون بعمر 12 سنة فأكثر، أو بموافقة وليّ الأمر إن كنت دون ذلك.</li>
+        <li>من عمره أقل من 12 سنة يسجّله وليّ أمره.</li>
+        <li>
+          من عمره من 12 إلى 17 سنة يسجّل بنفسه بموافقة وليّ أمره، ويؤكد هذه الموافقة عند التسجيل. لا نطلب منه اسم وليّ
+          الأمر ولا رقمه.
+        </li>
+        <li>من عمره 18 سنة فأكثر يسجّل بنفسه.</li>
       </Ul>
 
       <H2>4. الدفع والاشتراكات</H2>
@@ -156,6 +161,11 @@ export default function TermsOfService() {
             By subscribing to Fluentia Academy you agree to these terms. The service provides online
             English instruction via small-group classes (max 7 students) and/or private sessions,
             totalling 8 training hours per month based on your chosen tier.
+          </p>
+          <p>
+            <strong>Age and registration:</strong> a child under 12 is registered by a guardian. Anyone aged 12 to 17
+            registers themselves with their guardian's consent and confirms that consent when registering; we do not ask
+            for the guardian's name or phone number. Anyone aged 18 or over registers alone.
           </p>
           <p>
             <strong>Payment:</strong> monthly in advance, in Saudi Riyals (SAR); the subscription month starts on the

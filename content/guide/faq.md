@@ -9,7 +9,7 @@ h1: الأسئلة الشائعة عن أكاديمية طلاقة
 crumb: الأسئلة الشائعة
 summary: 32 سؤالاً وجواباً عن الأسعار والباقات والحصص والمدربين والمرشدين وIELTS والمنصّة والتسجيل في أكاديمية طلاقة.
 datePublished: 2026-10-27
-dateModified: 2026-12-17
+dateModified: 2026-12-25
 related: pricing, how-it-works, about, private-training, online-english-academies-saudi-compared-2026
 cta: home
 howto: false
