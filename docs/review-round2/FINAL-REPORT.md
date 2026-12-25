@@ -33,7 +33,7 @@ Sites: **S** = https://fluentia.academy · **A** = https://app.fluentia.academy 
 | WhatsApp | A working WhatsApp number | WAITING FOR ALI | none | Today: the value is empty on purpose, `check-contact` passes, no wa.me link to the academy on the site. The code part passed in E-QA. No customer can reach you on WhatsApp from these pages |
 | Carry 1 | «راسلنا» never covers content | PASS (part) | [S/](https://fluentia.academy/) | Today: no text under the button at 4 scroll points on 6 pages at 375. Not every page; not with the keyboard open |
 | Carry 2 | /careers prints well in Safari | NOT TESTED | [S/careers](https://fluentia.academy/careers) | Needs a real Safari print preview |
-| Carry 3 | Bot check (Turnstile) on careers | FAIL | [S/careers](https://fluentia.academy/careers) | Today: no widget and no site key. The code is ready; the keys are yours to create |
+| Carry 3 | Bot check (Turnstile) on careers | FAIL | [S/careers](https://fluentia.academy/careers) | Today: no widget and no site key. The code is ready; no widget exists yet (part 2, session list) |
 | Carry 4 | Free voice transcription fallback | NOT TESTED | signed-in students | A test would write student data. P8 ran one live call on one of 8 functions; code read today (shared ceiling 9000) |
 | Carry 5 | Seats end to end | PASS (part) | see SEATS | Same evidence and same gap as SEATS |
 | Carry 6 | N11 definition | PASS (part) | see N11 | Same evidence and same gaps as N11 |
@@ -41,6 +41,8 @@ Sites: **S** = https://fluentia.academy · **A** = https://app.fluentia.academy 
 | Carry 8 | «سجّل اهتمامك» sheet | PASS | [S/private](https://fluentia.academy/private) | Today: المكثّف preselected from /private at 375, no IELTS package. Errors and scrolling: E-QA. Never submitted |
 
 ## 2. تنتظر علي (most important first)
+
+Each one needs your account, payment, key, consent, phone or decision.
 
 1. **Rotate the database passwords (`SUPABASE_DB_URL`, `SECURITY_LINT_DB_URL`).**
    Wrong: a QA script printed both into a private local transcript on 2026-12-24. Checked by the round's orchestrator: in no commit since 22 December, in no file on main, in no screenshot. An older password in git history was already waiting for rotation.
@@ -53,10 +55,12 @@ Sites: **S** = https://fluentia.academy · **A** = https://app.fluentia.academy 
    - Meta: 90 failed, 17 of them purchases, "API access blocked", last on 2026-12-15.
    - TikTok: `TIKTOK_ACCESS_TOKEN` is missing and `TIKTOK_PIXEL_ID_V3` is not the site's pixel. TikTok receives no purchases.
    - Google Ads: the conversion label is not in the code, so conversions may not be credited.
+   Also open the TikTok ad destinations in Ads Manager: not checked, the connector needs your sign-in.
    Do: Meta Events Manager → the dataset → Diagnostics, and check the access of the app or system user that sends. TikTok Events Manager → pixel `D79DFR3C77UA3HU6E70G` → Settings → generate an access token; save it and the pixel ID as those two secrets in Supabase → Edge Functions → Secrets. Google Ads → Goals → Conversions → the purchase action → tag setup, and give the label to a session.
+   A session can set the pixel ID secret itself; the token, Meta access and the Google label need your accounts.
    Recommend: before spending on ads again.
 
-3. **AI voice credit is empty (reported 2026-12-24).**
+3. **AI voice credit is empty (reported 2026-12-24, not rechecked).**
    Wrong: OpenAI, fal and ElevenLabs have no credit.
    Cost: AI voice output is down. Speech to text runs only on the free fallback, capped at 9000 units a day shared by applicants and students. Three applicants were scored without transcription.
    Do: add credit in the OpenAI, fal and ElevenLabs billing pages. Then have a session re-score `82cb9093`, `e1ff8c7c` and `99d4023c` (action `admin_reevaluate`; there is no button).
@@ -67,56 +71,76 @@ Sites: **S** = https://fluentia.academy · **A** = https://app.fluentia.academy 
    Cost: WhatsApp links are hidden on the site and app.
    Do: give a session a working number. It sets the three constants and runs `node scripts/check-contact.mjs --site <site path>` in the LMS.
 
-5. **Careers bot check is off.**
-   Cost: only a hidden field, timing and rate limits protect the interview, which spends AI credit.
-   Do, in this order: Cloudflare → Turnstile → add widget (hostnames `fluentia.academy`, `fluentia-site.pages.dev`, mode Managed) → put the site key in Pages project `fluentia-site` as `VITE_TURNSTILE_SITEKEY` (Production and Preview) and redeploy → **only then** save the secret as Supabase edge secret `HIRING_TURNSTILE_SECRET` (not `TURNSTILE_SECRET`, other forms use it).
+5. **GitHub Actions is not starting** (seen again 2026-12-25).
+   Wrong: GitHub says "recent account payments have failed or your spending limit needs to be increased". The `predeploy-check` job failed this way on the latest pushes to main.
+   Cost: no server-side check on pushes. The same checks still run in the local pre-push hook.
+   Do: GitHub → Settings → Billing and plans: fix the payment method or raise the spending limit.
 
-6. **Cloudflare Web Analytics loads before consent.**
-   Wrong: seen again today on the site and app.
-   Cost: "nothing before consent" is not fully true.
-   Do: Cloudflare dashboard → Web Analytics → each of the three hosts → Manage site → turn off automatic setup.
+6. **ملاك's consent for her story page.** Her story is public and no written consent is recorded in the round's files. Ask her and keep the reply; unpublish if she says no.
 
-7. **GA4 counts some events twice.**
+7. **A Supabase access token was printed into a local transcript** (reported by session B, not sent anywhere). Do: Supabase → Account → Access Tokens → revoke it and create a new one. Recommend: do it with item 1.
+
+8. **GA4 counts some events twice.**
    Cost: downloads, form starts and page views are inflated.
    Do: GA4 → Admin → Data streams → web stream → Enhanced measurement: turn off **File downloads**, **Form interactions**, and under Page views **Page changes based on browser history events**.
 
-8. **Private link tokens are already in GA4 history.**
+9. **Private link tokens are already in GA4 history.**
    Wrong: before 24 December, private addresses (meeting, careers, referral, welcome links) were sent to Google.
    Cost: anyone with access to GA4 can read links that may still open.
    Do: GA4 → Admin → Data deletion requests, for `page_location` on those paths.
    Recommend: delete, and expire old links that are no longer needed.
 
-9. **A soft-deleted CRM lead who registers again stays hidden.**
-   Cost: 1 real person so far (`crm_leads` `e00436ec-1db2-420c-bb45-8114b48f5cca`, deleted 2026-12-05, registered again 2026-12-09). Staff got the alert, but the lead is not in the CRM.
-   Do: restore that lead and approve the fix.
-   Recommend: a new registration brings the lead back as new.
-
-10. **ملاك's consent for her story page.** Her story is public and no written consent is recorded in the round's files. Ask her and keep the reply; unpublish if she says no.
+10. **PostHog screen recording is off** in the project settings. The site is ready. Do: PostHog → Project settings → Replay → turn on **Record user sessions**. After the first recordings, check that typed text is masked (never checked).
 
 11. **Read the new /privacy text about student recordings.** It now names OpenAI, ElevenLabs, fal.ai and Cloudflare Workers AI for speech to text, and Claude for grading. It is not legal advice. Open [S/privacy](https://fluentia.academy/privacy).
 
-12. **A Supabase access token was printed into a local transcript** (reported by session B, not sent anywhere). Do: Supabase → Account → Access Tokens → revoke it and create a new one. Recommend: do it with item 1.
+12. **Checks on a real iPhone.** Download one field PDF in Safari; make a CV PDF in Safari and inside TikTok or Instagram; tap «فتح في البريد»; tap «دخول الطلاب» once; open the registration sheet and type; open the print preview on /careers.
 
-13. **PostHog screen recording is off** in the project settings. The site is ready. Do: PostHog → Project settings → Replay → turn on **Record user sessions**. After the first recordings, check that typed text is masked (never checked).
-
-14. **Partner code lifetime differs:** 60 days on the site, 30 in the app and terms. Cost: a partner could claim a sale the terms do not cover. Recommend: 30.
-
-15. **Checks on a real iPhone.** Download one field PDF in Safari; make a CV PDF in Safari and inside TikTok or Instagram; tap «فتح في البريد»; tap «دخول الطلاب» once; open the registration sheet and type; open the print preview on /careers.
-
-16. **`npm run db:migrate` refuses** because of 13 old mentions of departed staff found by `scripts/predeploy-check.sh`. Cost: migrations must be applied by another path. Recommend: have a session clear or exempt them.
-
-17. **Level test length reads both «10 دقائق» and «15 دقيقة».** Pick one. Recommend: time it once and use that number everywhere.
-
-18. **Smaller leftovers** (tell a session which to do):
-    - The /try button «ابدأ — ثلاثة أسئلة فقط» has an em dash (still there today). Use a comma.
-    - Old pages with «VIP» still open at /v1, /v5, /ascent, /journey, /classic, /start/form. Redirect them to /.
-    - The app uses hello@ in places, the site uses hi@. Pick one.
-    - Telegram wording remains in signed-in app areas.
+13. **Decisions** (nothing is broken while they wait):
+    - Partner code: the terms say 30 days from the **last** click, the site counts from the **first** click and does not refresh it. Recommend: change the terms sentence to «من أول نقرة».
     - A funnel session changed `?src=` links on /guide/step and /guide/ielts. Confirm that was intended.
-    - Two LMS unit tests fail (`duration.test.mjs`, `writingBrief.test.mjs`).
-    - The voice usage log still records a paid cost when the free fallback served, and the live test wrote no `library_shadow_attempts` row.
-    - GitHub Actions did not start because of a billing limit (reported 2026-12-22, not rechecked).
-    - Around 2027-01-05, decide from Search Console whether to split the interview guide. Watch the first real seat sale.
+    - Time in a program (`/student/program/…`) or in `/exam` does not count toward the study day. This was so before today. Should it?
+    - Around 2027-01-05, decide from Search Console whether to split the interview guide.
+
+### Not waiting on you: a session can do these (say which)
+
+- **Cloudflare Web Analytics before consent** (still loads). The API token on this Mac can read the setting (`auto_install` is on). Changing it was not tried. If Cloudflare refuses the change, it is a dashboard click for you.
+- **Careers bot check (Turnstile).** The same token can list widgets (there are none). Creating one was not tried. Order: create the widget, set `VITE_TURNSTILE_SITEKEY` on `fluentia-site` and redeploy, **only then** set `HIRING_TURNSTILE_SECRET`.
+- **`supabase db push`** still refuses: the ledger and the files differ. See below.
+- After item 3: re-score applicants `82cb9093`, `e1ff8c7c`, `99d4023c` (`admin_reevaluate`). After item 4: set the number.
+- «VIP» still shows on noindex rollback copies (/home-v1, /home-dark, /join-v1, /join-classic; /v2, /v4, /cine, /cine2 share the components and were not rendered). Redirect them if wanted.
+- Watch the first real seat sale and the first real deleted lead who registers again.
+
+### Migrations: what works today
+
+`npm run db:migrate` now passes the departed-staff check, but `supabase db push` still refuses because the ledger and the files differ (at F3: 63 versions only in the database, 308 only on disk; at F4: 64 and 308). **Do not run `supabase migration repair` or `--include-all`**: they would rewrite the ledger or offer old files to production. Aligning the two is a separate job.
+
+Sessions apply each migration by itself through the **Supabase Management API** (`POST /v1/projects/<ref>/database/query`, or `node scripts/_mgmt-query.cjs`), in one transaction with its row in `supabase_migrations.schema_migrations`, the stored text equal to the file, then commit and push the file at once (the drift gate refuses other pushes otherwise). This is recorded as "D50" in `docs/claude/changelog/2026-12.md`. The older line in the LMS `CLAUDE.md` says to run SQL in the Supabase SQL Editor; that writes no ledger row by itself.
+
+## Done on 2026-12-25
+
+| Was waiting | Done | Evidence (rechecked in F4 unless said) |
+|---|---|---|
+| CRM: a deleted lead who registers again stays hidden | A genuine form brings the lead back as new | Rolled-back run of `crm_register_interest` on production: the genuine deleted lead came back with its event; test, merged and do-not-contact stayed deleted (the merged one went to the surviving lead). Other form paths: F1's 51 rolled-back checks |
+| "1 real person" hidden | **Correction: there was none.** `e00436ec…` is our own test lead (reserved test number, marked do-not-contact). No customer was hidden | It stays deleted. `is_test` set from false to true in F4 and read back |
+| Partner code 60 days on the site | 30 everywhere | Served site and app code use 30; the partner terms and partners pages say 30 |
+| Two level test lengths | No «10 دقائق» about the test is served | Scan of served site, app and join files. F2 measured: median 17.5 minutes wall clock |
+| Em dash on /try | Removed | app /try rendered: no em dash |
+| Old VIP pages | /v1 /v5 /classic /ascent /journey go to /, /start/form to /#packages | 302 with the query string kept, all six |
+| hello@ and hi@ | hi@ | No hello@ in served site, app or join files |
+| Telegram wording (share toast) | Says «مع قروبك في المحادثة» | F2. Partner share-to-Telegram stays on purpose: it sends to the partner's own contacts |
+| `npm run db:migrate` refused | Departed-staff check passes | `scripts/predeploy-check.sh` exits 0 |
+| Unit tests failing | 113 of 113 | 12 student routes added to the view registry (study time unchanged); two stale tests fixed. LMS `94d0d35a` |
+| Free voice fallback logged a paid cost; shadow attempt not saved | Fixed | F3 live calls; deployed code of the four functions equals main, `verify_jwt` false as before (also `level-test-submit`) |
+| Cloudflare builds in progress | Finished | Site production = `8ae4fe9b`, app and join = `27012f26`, each the latest main at the first check. Other sessions kept pushing afterwards; at the second check site `cc10b23` and LMS `f6ff494f` were live and the next LMS build (`1335692b`) was running |
+
+## What is still not tested
+
+- A real person coming back to a deleted lead (only rolled-back runs; no form was sent).
+- A partner cookie older than 30 days in a real browser (code read only). TikTok ad destinations.
+- `evaluate-speaking` and the IELTS speaking path after the F3 deploy: not called live. The `tools/` and `scripts/` tests were not run.
+- Email delivery to hi@, a real iPhone, real Safari print, arrival in GA4 / TikTok / PostHog, recording masking (off).
+- A seat dropping on a real payment, a real job application end to end, story filters (one story), the free transcription fallback on the other functions.
 
 ## 3. Tracking audit
 
@@ -124,7 +148,7 @@ Full audit: `E-TRACKING.md` (measured 2026-12-24, before the changes).
 
 | What was wrong | What changed |
 |---|---|
-| Private link tokens went to Google before consent | Addresses now carry `:token`. Old records remain (item 8) |
+| Private link tokens went to Google before consent | Addresses now carry `:token`. Old records remain (item 9) |
 | Static pages had no banner and tracked everyone | One shared layer and banner on all pages |
 | Refusing did not stop Google | Nothing from Google, TikTok, OpenAI or PostHog is loaded before consent or after refusal |
 | App and join pages started PostHog and Sentry without consent; Sentry received tokens | They wait for consent; tokens are removed |
@@ -133,7 +157,7 @@ Full audit: `E-TRACKING.md` (measured 2026-12-24, before the changes).
 | No click, scroll, form, download or error events on most pages; some counted twice | One event layer across site, app and join |
 | Source of a lead was not kept | First and last touch saved on leads, CRM leads and students |
 | No analytics page in the admin | «تحليلات الموقع» in both admins |
-| Cloudflare beacon before consent | **Not changed** (item 6) |
+| Cloudflare beacon before consent | **Not changed** (part 2, session list) |
 | CRM server ad events never succeed | **Not changed** (item 2) |
 
 **What the numbers mean from 24 December.**

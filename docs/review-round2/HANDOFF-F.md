@@ -8,7 +8,7 @@ Source: `FINAL-REPORT.md` part 2 (item numbers below). Ali said on 2026-12-25 to
 | F1 | **CRM (item 9):** a new registration brings a soft-deleted CRM lead back as new; restore the one real person | DONE |
 | F2 | **Wording and links (items 14, 17, 18):** partner code 30 days everywhere, one level test length (measured), em dash on /try, VIP pages redirect to /, hello@ to hi@, Telegram wording in the app | DONE |
 | F3 | **Developer side (items 16, 18):** `npm run db:migrate` works again, two failing unit tests, voice log cost for the free fallback, missing `library_shadow_attempts` row | DONE |
-| F4 | **Check and report:** verify F1 to F3 on production, update `FINAL-REPORT.md` and `E-QA.md` | TODO |
+| F4 | **Check and report:** verify F1 to F3 on production, update `FINAL-REPORT.md` and `E-QA.md` | DONE |
 
 ## Rules
 - Worktrees, both private to this job, branch `feat/r2-e`, shipped to main: site `~/worktrees/r2-e-site`, LMS `~/worktrees/r2-e-lms`. `git fetch`, `git rebase origin/main`, `git push origin HEAD:main`. `~/projects/fluentia-*` are shared trees: do not touch them.
@@ -87,3 +87,11 @@ LMS commit `2f0f2060`; app build green, `/student` renders (#root filled). No mi
 **Deployed one at a time, verify_jwt false as before,** deployed source equalled main beforehand, same unauthenticated answer after: `library-shadow-score`, `whisper-transcribe`, `evaluate-speaking`, `evaluate-ielts-speaking`.
 **Live, test student, 2 calls:** shadow without `book_id`: 100, row saved with its book. `whisper-transcribe`: `ai_usage` = `cloudflare-whisper`, 0.0000 (the analysis row beside it is Claude's own cost). Test clip removed; the test rows stay. `evaluate-speaking` and the IELTS path were not called live.
 **Blockers:** none for F4. Open: `db push` ledger mismatch, the two failing tests.
+
+### F4 (2026-12-25): DONE
+
+- Unit suite 111 → 113 of 113 (LMS `94d0d35a`): 12 student routes added to `viewRegistry.js` (study-day counting unchanged), two stale tests fixed. `log_events` code was right.
+- Production rechecked: rolled-back CRM cases (genuine revives; test, merged, do-not-contact stay deleted); 30 days, /try, six redirects, hi@, no 10-minute level test; five edge functions equal main, `verify_jwt` false; Cloudflare builds finished.
+- Data changed: `crm_leads` `e00436ec…` `is_test` false → true (read back; still deleted).
+- `FINAL-REPORT.md`: «تنتظر علي» rewritten and renumbered, "Done on 2026-12-25" added, old item 9 corrected. `E-QA.md` notes updated.
+- Open, a session can do: Web Analytics setting, Turnstile widget, ledger alignment (listed in the report).

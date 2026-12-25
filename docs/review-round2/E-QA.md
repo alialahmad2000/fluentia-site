@@ -62,10 +62,10 @@ No URL lost, sitemaps and the 14 redirects are fine, no structured data removed,
 - `3f70cb0`, `26cc8ed` event matrix now covers purchase, level test stage/result/share, careers step/submit (test tool only).
 
 ## Seen, not changed (recommendation)
-- A/try button «ابدأ — ثلاثة أسئلة فقط» has an em dash. Replace with a comma.
+- A/try button «ابدأ — ثلاثة أسئلة فقط» has an em dash. Replace with a comma. **Fixed 2026-12-25 (F2), rechecked (F4).**
 - `purchase` on the welcome page reaches GA4, the own store and TikTok (server API), never browser PostHog: by design for private addresses.
-- «VIP» is still in old code served at /v1, /v5, /ascent, /journey, /classic, /start/form (not linked). Recommend redirecting those routes to /.
-- LMS app uses hello@fluentia.academy (contact constant, paused-account page); the site uses hi@. Pick one.
-- Telegram wording remains in signed-in app areas (activity leaderboard, partner dashboard).
-- Level test duration reads «10 دقائق» on /level-test, /guide/ielts, /guide/, /press and «15 دقيقة» elsewhere (funnel session).
+- «VIP» is still in old code served at /v1, /v5, /ascent, /journey, /classic, /start/form (not linked). Recommend redirecting those routes to /. **Those six redirect since 2026-12-25 (F2), rechecked (F4); noindex rollback copies still show it.**
+- LMS app uses hello@fluentia.academy (contact constant, paused-account page); the site uses hi@. Pick one. **Fixed 2026-12-25 (F2): hi@, no hello@ served (F4).**
+- Telegram wording remains in signed-in app areas (activity leaderboard, partner dashboard). **2026-12-25 (F2): the share toast was changed; partner share-to-Telegram stays on purpose.**
+- Level test duration reads «10 دقائق» on /level-test, /guide/ielts, /guide/, /press and «15 دقيقة» elsewhere (funnel session). **Rechecked 2026-12-25 (F4): no «10 دقائق» about the test is served.**
 - The funnel session changed `?src=` links on /guide/step and /guide/ielts (to /register and other checkouts); confirm that was intended.
