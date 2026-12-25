@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronRight, X } from "lucide-react";
 import { Line, Words, cx } from "./bi";
 import { around, isOpen, lessonSteps, optionsOf, skillAr, stimulusOf, toneOf } from "./marks";
-import { Question, Verdict } from "./Question";
+import { Options, Question, Verdict } from "./Question";
 import { Open } from "./Open";
 import { Clip, Recording, Say } from "./Sound";
 import { mark, sample } from "./api";
@@ -13,13 +13,24 @@ const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 function Marked({ text, marks }) {
   return around(text, marks).map((x, i) => (x.hit ? <mark key={i}>{x.t}</mark> : x.t));
 }
-/** An example may carry its choices on its last line: «are · is · have · be». */
+/** An example with choices under it, as inside the program: a tap gives the answer at once, and the idea after it says why. It is not counted. */
+function Try({ b }) {
+  const [got, setGot] = useState(null), cut = b.en.lastIndexOf("\n"), stem = b.en.slice(0, cut), list = b.en.slice(cut + 1).split(" · ").map((t, i) => ({ k: "ABCDEFGH"[i], t }));
+  const hole = /_{2,}/.exec(stem), right = list.find((o) => o.k === b.answer);
+  return (
+    <div className="sp-ex sp-try">
+      <p className="sp-en" dir="ltr" lang="en">{got && hole ? <>{stem.slice(0, hole.index)}<mark>{right?.t}</mark>{stem.slice(hole.index + hole[0].length)}</> : stem}</p>
+      {b.ar && (got || !hole) && <Line className="sp-mut">{b.ar}</Line>}
+      <Options q={{ options: list }} value={got} fb={got ? { answer: b.answer } : null} locked={!!got} onPick={setGot} />
+      <p className="sp-try__say" role="status">{!got ? "الجواب بلمسة، وما ينحسب." : got === b.answer ? "صح." : <>الجواب <bdi dir="ltr">{right?.t}</bdi>.</>}</p>
+      {b.audio && <Say src={b.audio} />}
+    </div>
+  );
+}
 function Example({ b }) {
-  const lines = String(b.en).split("\n"), last = lines[lines.length - 1], choices = lines.length > 1 && last.includes(" · ") ? last.split(" · ") : null;
   return (
     <div className="sp-ex">
-      {(choices ? lines.slice(0, -1) : lines).map((l, i) => <p key={i} className="sp-en" dir="ltr" lang="en"><Marked text={l} marks={b.mark} /></p>)}
-      {choices && <p className="sp-choices sp-en" dir="ltr" lang="en">{choices.map((c) => <span key={c}>{c}</span>)}</p>}
+      {String(b.en).split("\n").map((l, i) => <p key={i} className="sp-en" dir="ltr" lang="en"><Marked text={l} marks={b.mark} /></p>)}
       {b.ar && <Line className="sp-mut">{b.ar}</Line>}
       {b.audio && <Say src={b.audio} />}
     </div>
@@ -27,7 +38,7 @@ function Example({ b }) {
 }
 function Block({ b, lead, scripts, onClip }) {
   if (b.type === "text") return <Line className={lead && b.ar.length < 220 ? "sp-lead" : "sp-text-ar"}>{b.ar}</Line>;
-  if (b.type === "example") return <Example b={b} />;
+  if (b.type === "example") return b.answer && / · /.test(b.en) ? <Try b={b} /> : <Example b={b} />;
   if (b.type === "compare") return (
     <div className="sp-vs">
       <div className="is-bad"><small>غلط</small><Words>{b.wrong}</Words></div>

@@ -44,7 +44,7 @@ Sites: **S** = https://fluentia.academy · **A** = https://app.fluentia.academy 
 
 Each one needs your account, payment, key, consent, phone or decision.
 
-1. **Rotate the database passwords (`SUPABASE_DB_URL`, `SECURITY_LINT_DB_URL`).**
+1. **Rotate the main database password (`SUPABASE_DB_URL`).** (`SECURITY_LINT_DB_URL` was rotated on 2026-12-25: the new one connects, the old one is refused.)
    Wrong: a QA script printed both into a private local transcript on 2026-12-24. Checked by the round's orchestrator: in no commit since 22 December, in no file on main, in no screenshot. An older password in git history was already waiting for rotation.
    Cost: anyone who gets those files can reach the database.
    Do: Supabase dashboard → the project → Project Settings → Database → Reset database password. Put the new values in `.env.local` in `~/projects/fluentia-lms`, then run `node scripts/apply-migrations.cjs --check`.
@@ -97,11 +97,11 @@ Each one needs your account, payment, key, consent, phone or decision.
 12. **Checks on a real iPhone.** Download one field PDF in Safari; make a CV PDF in Safari and inside TikTok or Instagram; tap «فتح في البريد»; tap «دخول الطلاب» once; open the registration sheet and type; open the print preview on /careers.
 
 13. **Decisions** (nothing is broken while they wait):
-    - Partner code: the terms say 30 days from the **last** click, the site counts from the **first** click and does not refresh it. Recommend: change the terms sentence to «من أول نقرة».
+    - Partner code: the terms say 30 days from the **last** click, the site counts from the **first** click and does not refresh it. **Decided 2026-12-25: the site logic stays; the terms and FAQ now say «30 يومًا من أول نقرة».**
     - A funnel session changed `?src=` links on /guide/step and /guide/ielts. Confirm that was intended.
     - Time in a program (`/student/program/…`) or in `/exam` does not count toward the study day. This was so before today. Should it?
     - Around 2027-01-05, decide from Search Console whether to split the interview guide.
-    - Applicant `82cb9093` (sales): the first score stays 55, «borderline». The second score is 34, «not qualified», because Arabic recordings are no longer scored. Decide on this one yourself.
+    - Applicant `82cb9093` (sales): the first score stays 55, «borderline». The second score is 34, «not qualified», because Arabic recordings are no longer scored. **Decided 2026-12-25: 34 counts. The first score is kept in the row; the application status did not move.**
 
 14. **Careers bot check (Turnstile): one Cloudflare permission.**
     Wrong: the API token on this Mac may read widgets, but creating one was refused (403).
@@ -151,7 +151,7 @@ Sessions apply each migration by itself through the **Supabase Management API** 
 | `npm run db:migrate` refused | Departed-staff check passes | `scripts/predeploy-check.sh` exits 0 |
 | Unit tests failing | 113 of 113 | 12 student routes added to the view registry (study time unchanged); two stale tests fixed. LMS `94d0d35a` |
 | Free voice fallback logged a paid cost; shadow attempt not saved | Fixed | F3 live calls; deployed code of the four functions equals main, `verify_jwt` false as before (also `level-test-submit`) |
-| Three applicants scored without transcription | Transcribed for free and given a second score beside the first, by the careers session. First score and status unchanged | F5 read the rows: every recording has a transcript. `e1ff8c7c` 58, second 67; `99d4023c` 50, second 66; `82cb9093` 55, second 34 (item 13) |
+| Three applicants scored without transcription | Transcribed for free and given a second score beside the first, by the careers session. First score and status unchanged | F5 read the rows: every recording has a transcript. `e1ff8c7c` 58, second 67; `99d4023c` 50, second 66; `82cb9093` 55, second 34 (34 counts since 2026-12-25) |
 | Cloudflare builds in progress | Finished | Site production = `8ae4fe9b`, app and join = `27012f26`, each the latest main at the first check. Other sessions kept pushing afterwards; at the second check site `cc10b23` and LMS `f6ff494f` were live and the next LMS build (`1335692b`) was running |
 
 ## What is still not tested
