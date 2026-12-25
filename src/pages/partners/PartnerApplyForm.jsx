@@ -16,7 +16,7 @@ function Field({ id, label, required, error, hint, children }) {
     <div className="sx-label" style={{ display: 'grid', gap: 6 }}>
       <label htmlFor={id} style={{ fontWeight: 600 }}>
         {label}{required ? <span aria-hidden="true"> *</span> : null}
-        {hint ? <span className="pt-hint"> — {hint}</span> : null}
+        {hint ? <span className="pt-hint">، {hint}</span> : null}
       </label>
       {children}
       {error ? <p className="pt-err" id={`${id}-e`} role="alert">{error}</p> : null}
@@ -114,12 +114,12 @@ export default function PartnerApplyForm() {
       <fieldset className="pt-fs">
         <legend><h3>بياناتك التسويقية</h3></legend>
         <p>معلومات عن جمهورك</p>
-        <Field id="pa-aud" label="تقريباً كم متابع لديك إجمالاً؟" error={errors.audience_size} hint="اختياري — رقم فقط"><input {...inp('audience_size', 'pa-aud', { placeholder: '5000', type: 'number', inputMode: 'numeric', dir: 'ltr' })} /></Field>
+        <Field id="pa-aud" label="تقريباً كم متابع لديك إجمالاً؟" error={errors.audience_size} hint="اختياري، رقم فقط"><input {...inp('audience_size', 'pa-aud', { placeholder: '5000', type: 'number', inputMode: 'numeric', dir: 'ltr' })} /></Field>
       </fieldset>
 
       <fieldset className="pt-fs">
         <legend><h3>حساباتك على السوشال</h3></legend>
-        <p>اختياري — ساعدنا نفهم قنواتك</p>
+        <p>اختياري، ساعدنا نفهم قنواتك</p>
         <Field id="pa-tw" label="تويتر / X"><input {...inp('twitter', 'pa-tw', { placeholder: '@handle', dir: 'ltr' })} /></Field>
         <Field id="pa-ig" label="انستغرام"><input {...inp('instagram', 'pa-ig', { placeholder: '@handle', dir: 'ltr' })} /></Field>
         <Field id="pa-tt" label="تيك توك"><input {...inp('tiktok', 'pa-tt', { placeholder: '@handle', dir: 'ltr' })} /></Field>

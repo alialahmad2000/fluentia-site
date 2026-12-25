@@ -51,7 +51,7 @@ export function Barrier({ rows = BARRIER_ROWS } = {}) {
               </span>
               <p className="fx-brow-answer">
                 <span className="fx-sr">{BARRIER_HEADS.answer}: </span>
-                {r.key ? <><strong>{r.key}</strong> — </> : null}{r.answer}
+                {r.key ? <><strong>{r.key}</strong>: </> : null}{r.answer}
               </p>
             </li>
           ))}
@@ -83,7 +83,7 @@ export const IMPACT_STATS = [
   { to: 7900, label: "كلمة تعلّمها طلابنا" },
   { to: 500, label: "تسجيل صوتي من طلابنا" },
 ];
-export const IMPACT_NOTE = "أرقام حقيقية من منصّة طلاقة — تُحدَّث دورياً";
+export const IMPACT_NOTE = "أرقام حقيقية من منصّة طلاقة، تُحدَّث دورياً";
 
 const fmt = (n) => n.toLocaleString("en-US");
 const COUNT_MS = 1500;

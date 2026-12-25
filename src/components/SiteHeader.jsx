@@ -26,7 +26,7 @@ export default function SiteHeader({ src = "site" }) {
     <header className="sh-bar" dir="rtl">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="sh-in">
-        <a href="/" className="sh-brand" aria-label="طلاقة — الصفحة الرئيسية">
+        <a href="/" className="sh-brand" aria-label="طلاقة، الصفحة الرئيسية">
           <BrandMark size={28} />
           <span>طلاقة</span>
         </a>

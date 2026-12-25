@@ -38,7 +38,7 @@ export default function PrivacyPolicy() {
           <strong>معلومات الطالب:</strong> مستواك اللغوي، أهدافك، ملاحظات الأداء، سجل الحضور، نتائج الاختبارات.
         </li>
         <li>
-          <strong>بيانات استخدام الموقع:</strong> IP، نوع المتصفح، الصفحات التي زرتها، ما ضغطت عليه فيها، ومصدر الإحالة — عبر Google Analytics 4 و PostHog و TikTok Pixel و OpenAI Ads، وفقط بعد موافقتك في شريط الموافقة. قبل موافقتك، أو إذا اخترت «الضروري فقط»، لا نحمّل أي أداة تحليل أو إعلان ولا يصلها شيء عن زيارتك. ولا نرسل لهذه الأدوات ما تكتبه في النماذج ولا الروابط الخاصة بك.
+          <strong>بيانات استخدام الموقع:</strong> IP، نوع المتصفح، الصفحات التي زرتها، ما ضغطت عليه فيها، ومصدر الإحالة، عبر Google Analytics 4 و PostHog و TikTok Pixel و OpenAI Ads، وفقط بعد موافقتك في شريط الموافقة. قبل موافقتك، أو إذا اخترت «الضروري فقط»، لا نحمّل أي أداة تحليل أو إعلان ولا يصلها شيء عن زيارتك. ولا نرسل لهذه الأدوات ما تكتبه في النماذج ولا الروابط الخاصة بك.
         </li>
         <li>
           <strong>تسجيلات صوتية:</strong> عند إرسالك تسجيلات تدريب داخل منصة LMS فقط، وبإذنك الصريح. لا نسجّل كلاساتك الحية إلا بإخطار مسبق.
@@ -65,42 +65,42 @@ export default function PrivacyPolicy() {
       </P>
       <Ul>
         <li>
-          <strong>مُيسر (Moyasar)</strong> — بوابة الدفع المرخّصة من البنك المركزي السعودي: معالجة الدفعات والتجديد
+          <strong>مُيسر (Moyasar)</strong>: بوابة الدفع المرخّصة من البنك المركزي السعودي، لمعالجة الدفعات والتجديد
           الشهري وحفظ البطاقة بالترميز. تستلم بيانات البطاقة مباشرةً منك، ونستلم منها رمز الدفع وآخر 4 أرقام ونتيجة
           العملية فقط.
         </li>
         <li>
-          <strong>Google Workspace</strong> — البريد الإلكتروني وتقويم الحصص.
+          <strong>Google Workspace</strong>: البريد الإلكتروني وتقويم الحصص.
         </li>
         <li>
-          <strong>Supabase</strong> — قاعدة بيانات الطلاب والمنصة التعليمية.
+          <strong>Supabase</strong>: قاعدة بيانات الطلاب والمنصة التعليمية.
         </li>
         <li>
-          <strong>Cloudflare</strong> — استضافة الموقع والمنصّة.
+          <strong>Cloudflare</strong>: استضافة الموقع والمنصّة.
         </li>
         <li>
-          <strong>ElevenLabs</strong> — توليد الصوت لتدريب النطق داخل LMS.
+          <strong>ElevenLabs</strong>: توليد الصوت لتدريب النطق داخل LMS.
         </li>
         <li>
-          <strong>OpenAI و ElevenLabs و fal.ai و Cloudflare Workers AI</strong> — تحويل تسجيلاتك الصوتية داخل LMS إلى نص لإعطائك ملاحظات.
+          <strong>OpenAI و ElevenLabs و fal.ai و Cloudflare Workers AI</strong>: تحويل تسجيلاتك الصوتية داخل LMS إلى نص لإعطائك ملاحظات.
         </li>
         <li>
-          <strong>Anthropic Claude API</strong> — المساعد التعليمي وتقييم كتابتك وكلامك داخل LMS، و«مستشار طلاقة» (محادثة القبول في الموقع): نص رسائلك فيها يُعالَج لتوليد الرد.
+          <strong>Anthropic Claude API</strong>: المساعد التعليمي وتقييم كتابتك وكلامك داخل LMS، و«مستشار طلاقة» (محادثة القبول في الموقع): نص رسائلك فيها يُعالَج لتوليد الرد.
         </li>
         <li>
-          <strong>Resend</strong> — إرسال البريد الإلكتروني المعاملاتي.
+          <strong>Resend</strong>: إرسال البريد الإلكتروني المعاملاتي.
         </li>
         <li>
-          <strong>Google Analytics 4</strong> — إحصاءات زيارات الموقع، بموافقتك على الكوكيز التحليلية فقط.
+          <strong>Google Analytics 4</strong>: إحصاءات زيارات الموقع، بموافقتك على الكوكيز التحليلية فقط.
         </li>
         <li>
-          <strong>PostHog</strong> (خوادم في الاتحاد الأوروبي) — فهم استخدام الموقع: الصفحات والأزرار، وخرائط النقر والتمرير، وتسجيل تفاعلي للجلسة مع إخفاء كل حقول الإدخال، بموافقتك على الكوكيز التحليلية فقط. لا نسجّل صفحات الدفع ولا نماذج التقديم.
+          <strong>PostHog</strong> (خوادم في الاتحاد الأوروبي)، فهم استخدام الموقع: الصفحات والأزرار، وخرائط النقر والتمرير، وتسجيل تفاعلي للجلسة مع إخفاء كل حقول الإدخال، بموافقتك على الكوكيز التحليلية فقط. لا نسجّل صفحات الدفع ولا نماذج التقديم.
         </li>
         <li>
-          <strong>Google Ads و TikTok Ads</strong> — قياس أداء الإعلانات، بموافقتك على الكوكيز التسويقية فقط. عند إرسالك نموذج تواصل بعد هذه الموافقة، تُرسَل نسخة مُشفَّرة تشفيراً أحادياً (SHA-256) من رقمك وبريدك إلى TikTok لمطابقة الإعلان الذي أوصلك إلينا، ولا يمكن استرجاع الرقم منها.
+          <strong>Google Ads و TikTok Ads</strong>: قياس أداء الإعلانات، بموافقتك على الكوكيز التسويقية فقط. عند إرسالك نموذج تواصل بعد هذه الموافقة، تُرسَل نسخة مُشفَّرة تشفيراً أحادياً (SHA-256) من رقمك وبريدك إلى TikTok لمطابقة الإعلان الذي أوصلك إلينا، ولا يمكن استرجاع الرقم منها.
         </li>
         <li>
-          <strong>OpenAI Ads (إعلانات ChatGPT)</strong> — قياس أداء إعلاناتنا في ChatGPT، بموافقتك على الكوكيز التسويقية فقط.
+          <strong>OpenAI Ads (إعلانات ChatGPT)</strong>: قياس أداء إعلاناتنا في ChatGPT، بموافقتك على الكوكيز التسويقية فقط.
         </li>
       </Ul>
       <P>
@@ -259,7 +259,7 @@ export default function PrivacyPolicy() {
       </p>
 
       {/* English section */}
-      <EnglishVersion title="Privacy Policy — Fluentia Academy">
+      <EnglishVersion title="Fluentia Academy Privacy Policy">
           <p>
             <strong>Effective:</strong> {effective.en} · <strong>Last updated:</strong> {updated.en}
           </p>
@@ -275,7 +275,7 @@ export default function PrivacyPolicy() {
             <strong>Data we collect:</strong> name, email, phone, language level and goals,
             performance notes, voice recordings (LMS only, with consent), site analytics (IP, browser, the pages
             you visit, what you press on them and how you reached us, through Google Analytics 4, PostHog, TikTok Pixel and
-            OpenAI Ads — only after you accept them in the consent banner; before that, or if you refuse, none of these tools
+            OpenAI Ads, only after you accept them in the consent banner; before that, or if you refuse, none of these tools
             is loaded and nothing about your visit reaches them). What you type in forms and your private links are never sent
             to them. <strong>Payments:</strong> you enter your card details on the payment form
             of {LEGAL.processorEn}; they never pass through or stay on our servers. We keep only the payment token
@@ -322,7 +322,7 @@ export default function PrivacyPolicy() {
             <strong>Apps (Mac, iPhone, iPad) and the platform:</strong> the native apps and the web app
             (app.fluentia.academy) use the same account and data. To keep them stable and improve them they
             also collect crash and error reports through Sentry (EU servers: device model, OS and app version,
-            the open screen, technical crash details, your account id and role — never your name, email or
+            the open screen, technical crash details, your account id and role, never your name, email or
             typed text) and usage analytics through PostHog (EU servers: screens opened, key actions such as
             confirming a class or submitting homework, session length, tied to your account id and role).
             On the web app a session may be recorded as an interactive replay with every input field masked;

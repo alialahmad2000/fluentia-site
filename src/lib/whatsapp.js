@@ -1,28 +1,21 @@
 import { whatsappUrl } from "./contact.js";
 const REF_COOKIE_NAME = "flu_ref";
-const COOKIE_DAYS = 60; // same window as affiliateTracking.js
+const COOKIE_DAYS = 30; // same window as affiliateTracking.js
 
 export function getRefCode() {
   if (typeof document === "undefined") return null;
 
-  // 1. Cookie (set by captureRefFromUrl in affiliateTracking.js)
-  const cookieMatch = document.cookie
+  // 1. Cookie, then the localStorage copy {code, at} (both written by affiliateTracking.js)
+  const cookie = document.cookie
     .split(";")
     .map((c) => c.trim())
     .find((c) => c.startsWith(`${REF_COOKIE_NAME}=`));
-  if (cookieMatch) {
-    const value = decodeURIComponent(cookieMatch.split("=")[1] || "").trim();
-    if (value) return value;
-  }
-
-  // 2. localStorage fallback (same module stores JSON {code, at})
-  try {
-    const stored = localStorage.getItem(REF_COOKIE_NAME);
-    if (stored) {
-      const { code, at } = JSON.parse(stored);
-      if (Date.now() - at <= COOKIE_DAYS * 24 * 60 * 60 * 1000) return code || null;
-    }
-  } catch {}
+  const value = cookie ? decodeURIComponent(cookie.split("=")[1] || "").trim() : "";
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(REF_COOKIE_NAME)); } catch {}
+  // An older 60-day cookie does not count past 30 days when its save time is known.
+  const expired = saved && (!value || saved.code === value) && Date.now() - saved.at > COOKIE_DAYS * 24 * 60 * 60 * 1000;
+  if (!expired && (value || saved?.code)) return value || saved.code;
 
   // 3. URL param ?ref=CODE (for first-load attribution before cookie is written)
   try {

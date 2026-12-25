@@ -39,7 +39,7 @@ function shape(s) {
     packageFilter: PACKAGE_FILTER[s.package],
     track: PRIVATE.has(s.package) ? "private" : "group",
     // NBSPs: «الشركات — تدريب فردي» never splits
-    role: `${s.job || kindLabel}\u00A0—\u00A0${packageLabel.replace(/ /g, "\u00A0")}`,
+    role: `${s.job || kindLabel}،\u00A0${packageLabel.replace(/ /g, "\u00A0")}`,
     excerpt: s.excerpt || "",
     ...(s.seconds
       ? {

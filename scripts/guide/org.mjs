@@ -43,7 +43,7 @@ export const WEBSITE_LD = {
   inLanguage: "ar-SA",
 };
 export const DISAMBIGUATION_AR =
-  "أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين، موقعها fluentia.academy — ليست مرتبطة بأي جهة أخرى تحمل اسم Fluentia، مثل fluentia.us أو fluentiaacademy.com (نيو دلهي، الهند) أو fluentlyacadmic.com أو fluentia-academy.com.";
+  "أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين، موقعها fluentia.academy، ليست مرتبطة بأي جهة أخرى تحمل اسم Fluentia، مثل fluentia.us أو fluentiaacademy.com (نيو دلهي، الهند) أو fluentlyacadmic.com أو fluentia-academy.com.";
 /** Schema-only disambiguation (brand sitelinks run 2026-12-19). DISAMBIGUATION_AR above stays the visible footer note. */
 export const ORG_DISAMBIGUATION_AR =
   "أكاديمية سعودية أونلاين لتعليم الإنجليزي للكبار والموظفين، موقعها الرسمي fluentia.academy، وليست مرتبطة بأي معهد آخر يحمل اسماً مشابهاً.";
@@ -61,7 +61,7 @@ export const ORG_LD = {
   logo: { "@type": "ImageObject", url: `${SITE}/logo.png`, width: 512, height: 512 },
   image: `${SITE}/og/home-v3.png`,
   description:
-    `أكاديمية طلاقة (Fluentia Academy): أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين — حصص مباشرة في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، متابعة يومية، ومنصّة تعلّم من Pre-A1 إلى C1. باقات الحصص المباشرة من ${PRICES.asas} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً، والاشتراك بالدفع مباشرة.`,
+    `أكاديمية طلاقة (Fluentia Academy): أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين: حصص مباشرة في مجموعات صغيرة (7 طلاب كحد أقصى) أو تدريب فردي، متابعة يومية، ومنصّة تعلّم من Pre-A1 إلى C1. باقات الحصص المباشرة من ${PRICES.asas} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً، والاشتراك بالدفع مباشرة.`,
   disambiguatingDescription: ORG_DISAMBIGUATION_AR,
   email: EMAIL,
   telephone: PHONE_E164,

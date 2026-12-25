@@ -157,7 +157,7 @@ function TeamFigure() {
     return { x: 50 + R * Math.sin(a), y: 50 - R * Math.cos(a) };
   };
   return (
-    <figure className="pv-fig" aria-label="فريقك: معلمك الخاص، مرشدك الأكاديمي، منهجك المصمم، والمنصّة — حولك أنت">
+    <figure className="pv-fig" aria-label="فريقك: معلمك الخاص، مرشدك الأكاديمي، منهجك المصمم، والمنصّة، حولك أنت">
       <div className="pv-fig-box">
         <svg className="pv-fig-svg" viewBox="0 0 100 100" aria-hidden="true">
           <circle className="pv-fig-ring" cx="50" cy="50" r={R} />

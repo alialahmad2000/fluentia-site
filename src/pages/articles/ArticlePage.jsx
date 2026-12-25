@@ -315,7 +315,7 @@ export default function ArticlePage() {
           <div className="ar-end-row">
             <Button href={`/prices?src=article_${encodeURIComponent(article.slug)}`} cta="article_book">شوف الباقات ←</Button>
           </div>
-          <p className="ar-end-link"><a href="/level-test">أو البدء باختبار تحديد المستوى المجاني — قرابة 15 دقيقة ←</a></p>
+          <p className="ar-end-link"><a href="/level-test">أو البدء باختبار تحديد المستوى المجاني، قرابة 15 دقيقة ←</a></p>
           {article.guide ? <p className="ar-end-link"><a href={article.guide.href}>{article.guide.label} ←</a></p> : null}
           <nav className="il-backrow" aria-label="العودة"><a href="/"><bdi>Fluentia</bdi></a><a href="/articles">المقالات ←</a></nav>
         </div>

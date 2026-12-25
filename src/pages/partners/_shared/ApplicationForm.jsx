@@ -264,7 +264,7 @@ export default function ApplicationForm({ theme: _theme }) {
           <div>
             <SectionHeader num="2" title="حسابات التواصل" />
             <p className="text-xs text-slate-500 -mt-3 mb-4">
-              حساب واحد على الأقل مطلوب — عشان نعرف جمهورك
+              حساب واحد على الأقل مطلوب، عشان نعرف جمهورك
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <Field

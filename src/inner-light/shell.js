@@ -26,7 +26,7 @@ const MENU_REGISTER = registerAttrs({ from: "menu" });
 
 /** The same disambiguation note the static guide footer prints (scripts/guide/org.mjs). */
 export const DISAMBIGUATION_AR =
-  "أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين، موقعها fluentia.academy — ليست مرتبطة بأي جهة أخرى تحمل اسم Fluentia، مثل fluentia.us أو fluentiaacademy.com (نيو دلهي، الهند) أو fluentlyacadmic.com أو fluentia-academy.com.";
+  "أكاديمية سعودية لتعليم اللغة الإنجليزية أونلاين للبالغين، موقعها fluentia.academy، ليست مرتبطة بأي جهة أخرى تحمل اسم Fluentia، مثل fluentia.us أو fluentiaacademy.com (نيو دلهي، الهند) أو fluentlyacadmic.com أو fluentia-academy.com.";
 export const DISAMBIGUATION_EN =
   "A Saudi online English academy for adults at fluentia.academy. Not affiliated with any other organisation named Fluentia, such as fluentia.us, fluentiaacademy.com (New Delhi, India), fluentlyacadmic.com or fluentia-academy.com.";
 
@@ -63,7 +63,7 @@ const samePath = (a, b) => String(a || "").replace(/\/+$/, "") === String(b || "
  */
 export function headerHtml({ path = "", lang = "ar" } = {}) {
   const en = lang === "en";
-  const brandLabel = en ? "Fluentia Academy — home" : `${NAV.brand.ar} — الصفحة الرئيسية`;
+  const brandLabel = en ? "Fluentia Academy, home" : `${NAV.brand.ar}، الصفحة الرئيسية`;
   const brandText = en ? "Fluentia" : NAV.brand.ar;
   const label = (l) => (en ? EN_NAV[l.href] || l.label : l.label); // an EN_HREF link carries its English label
   const cur = (l) => (samePath(l.href, path) ? ' aria-current="page"' : "");
@@ -127,7 +127,7 @@ export function footerHtml({ lang = "ar" } = {}) {
   <div class="il-wrap">
     <div class="il-foot-grid">
       <div>
-        <a class="il-foot-brand" href="/" aria-label="${en ? "Fluentia Academy — home" : `${NAV.brand.ar} — الصفحة الرئيسية`}">${mark(30)}<span>${esc(NAV.brand.ar)}</span><small>${esc(NAV.brand.en)}</small></a>
+        <a class="il-foot-brand" href="/" aria-label="${en ? "Fluentia Academy, home" : `${NAV.brand.ar}، الصفحة الرئيسية`}">${mark(30)}<span>${esc(NAV.brand.ar)}</span><small>${esc(NAV.brand.en)}</small></a>
         <p class="il-foot-tag">${esc(en ? DISAMBIGUATION_EN.split(". ")[0] + "." : FOOTER.tagline)}</p>
       </div>
       <nav aria-labelledby="il-f-links"><p class="il-foot-h" id="il-f-links">${en ? "Links" : "روابط"}</p><ul class="il-foot-list il-foot-list--cols">${links

@@ -279,7 +279,7 @@ export const PAGE_SEO = {
       `تدريب إنجليزي فردي أونلاين بـ${fmt(PRICES.fardi)} ريال شهرياً، والمكثّف بـ${fmt(PRICES.fardi_intensive)}: مدربون ومدربات سعوديون يشرحون بالعربي، ومرشد أكاديمي ومنهج لمجالك.`,
     ogTitle: "التدريب الفردي | برنامج إنجليزي مبني عليك",
     ogImage: `${SITE}/og/private-v1.png`, // flat (scripts/og/private-og.html, npm run og:private)
-    ogImageAlt: "مدرب إنجليزي خاص للموظفين — تدريب فردي أونلاين من أكاديمية طلاقة، يدرّبك على مواقف شغلك",
+    ogImageAlt: "مدرب إنجليزي خاص للموظفين، تدريب فردي أونلاين من أكاديمية طلاقة، يدرّبك على مواقف شغلك",
   },
 
   // Student stories — short vertical videos, in the students' own words.

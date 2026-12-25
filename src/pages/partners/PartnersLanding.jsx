@@ -34,9 +34,9 @@ export default function PartnersLanding() {
     { num: '4', title: 'اربح 100 ريال لكل طالب', desc: 'دفع شهري مباشر لحسابك البنكي.' },
   ];
   const whyCards = [
-    { title: 'منتج مطلوب', desc: 'طلب متزايد على تعلم الإنجليزي في السعودية — سوق ضخم ومتنامي.' },
-    { title: 'أسعار تنافسية', desc: `باقات الحصص المباشرة من ${PRICES.asas} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً — سهل الإقناع مقارنة بالمعاهد التقليدية.` },
-    { title: 'سمعة قوية', desc: 'تقييمات حقيقية وطلاب سعداء — المنتج يبيع نفسه.' },
+    { title: 'منتج مطلوب', desc: 'طلب متزايد على تعلم الإنجليزي في السعودية، سوق ضخم ومتنامي.' },
+    { title: 'أسعار تنافسية', desc: `باقات الحصص المباشرة من ${PRICES.asas} إلى ${fmt(PRICES.fardi_intensive)} ريال شهرياً، سهل الإقناع مقارنة بالمعاهد التقليدية.` },
+    { title: 'سمعة قوية', desc: 'تقييمات حقيقية وطلاب سعداء، المنتج يبيع نفسه.' },
   ];
 
   return (
@@ -99,7 +99,7 @@ export default function PartnersLanding() {
       <Section tight id="apply" labelledby="pt-apply-h" className="sx-sec">
         <p className="il-eyebrow">انضم الآن</p>
         <h2 className="sx-h2" id="pt-apply-h">قدّم طلبك الآن</h2>
-        <p className="il-lead" style={{ marginBottom: 20 }}>العملية سريعة — دقيقتين فقط</p>
+        <p className="il-lead" style={{ marginBottom: 20 }}>العملية سريعة، دقيقتين فقط</p>
         <PartnerApplyForm />
         <p className="pt-foot">بالانضمام أنت توافق على <a href="/partners/terms">شروط وأحكام برنامج الشركاء</a>.</p>
       </Section>

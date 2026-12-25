@@ -40,8 +40,8 @@ const ROLES = {
     id: "sales",
     title: "مستشار/ة قبول",
     short: "مستشار القبول",
-    line: "مكالمات مع المهتمين بتعلم الإنجليزي، تعرّف على أهدافهم، وتسجيلهم في البرنامج المناسب — عن بُعد.",
-    meta: ["دوام مسائي من 4 إلى 10، السبت إلى الخميس", "السيرة الذاتية اختيارية", "تسجيلات صوتية قصيرة بالعربي — أهم خطوة"],
+    line: "مكالمات مع المهتمين بتعلم الإنجليزي، تعرّف على أهدافهم، وتسجيلهم في البرنامج المناسب، عن بُعد.",
+    meta: ["دوام مسائي من 4 إلى 10، السبت إلى الخميس", "السيرة الذاتية اختيارية", "تسجيلات صوتية قصيرة بالعربي، أهم خطوة"],
     cvRequired: false,
   },
   trainer: {
@@ -69,7 +69,7 @@ const ROLES_EN = {
     id: "sales",
     title: "Admissions advisor",
     short: "Admissions advisor",
-    line: "Calls with people who want to learn English: understand their goals and help them join the right programme — remote.",
+    line: "Calls with people who want to learn English: understand their goals and help them join the right programme، remote.",
     meta: ["Evening shift, 4–10 PM Riyadh time, Saturday to Thursday", "CV optional", "Short voice recordings in Arabic"],
     note: "Requires fluent Arabic (the role is conversations with Arabic-speaking students).",
     cvRequired: false,
@@ -340,9 +340,9 @@ function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, previ
       if (!f.country.trim()) x.country = "Country is required";
       if (!f.nationality.trim()) x.nationality = "Nationality is required";
       if (!f.gender) x.gender = "Please choose one";
-      if (!f.email.trim()) x.email = "Please enter your email — any reply about your application is sent there";
-      else if (!emailLooksValid(f.email)) x.email = "This email address doesn't look right — please check it";
-      if (!dobOf(dob)) x.birth_date = dob.d && dob.m && dob.y ? "That date doesn't exist — please check it" : "Please choose your day, month and year of birth";
+      if (!f.email.trim()) x.email = "Please enter your email, any reply about your application is sent there";
+      else if (!emailLooksValid(f.email)) x.email = "This email address doesn't look right, please check it";
+      if (!dobOf(dob)) x.birth_date = dob.d && dob.m && dob.y ? "That date doesn't exist, please check it" : "Please choose your day, month and year of birth";
       if (!agree) x.consent = "Please agree to the application terms to continue";
       if (r.cvRequired && !file) x.cv = "Please attach your CV";
       if (TURNSTILE_SITEKEY && !token && !noCaptcha) x.captcha = "Please confirm you're not a robot";
@@ -353,15 +353,15 @@ function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, previ
     if (!f.country.trim()) x.country = "الدولة مطلوبة";
     if (!f.nationality.trim()) x.nationality = "الجنسية مطلوبة";
     if (!f.gender) x.gender = "نحتاجه عشان نخاطبك بالشكل الصحيح";
-    if (!f.email.trim()) x.email = g(gd, "اكتب/ي بريدك الإلكتروني — عليه يوصلك أي رد على طلبك", "اكتب بريدك الإلكتروني — عليه يوصلك أي رد على طلبك", "اكتبي بريدك الإلكتروني — عليه يوصلك أي رد على طلبك");
-    else if (!emailLooksValid(f.email)) x.email = g(gd, "البريد الإلكتروني غير صحيح — راجعه/راجعيه", "البريد الإلكتروني غير صحيح — راجعه", "البريد الإلكتروني غير صحيح — راجعيه");
+    if (!f.email.trim()) x.email = g(gd, "اكتب/ي بريدك الإلكتروني، عليه يوصلك أي رد على طلبك", "اكتب بريدك الإلكتروني، عليه يوصلك أي رد على طلبك", "اكتبي بريدك الإلكتروني، عليه يوصلك أي رد على طلبك");
+    else if (!emailLooksValid(f.email)) x.email = g(gd, "البريد الإلكتروني غير صحيح، راجعه/راجعيه", "البريد الإلكتروني غير صحيح، راجعه", "البريد الإلكتروني غير صحيح، راجعيه");
     if (!dobOf(dob)) x.birth_date = dob.d && dob.m && dob.y ? "التاريخ غير صحيح، نرجو مراجعته" : g(gd, "اختر/ي يوم وشهر وسنة ميلادك", "اختر يوم وشهر وسنة ميلادك", "اختاري يوم وشهر وسنة ميلادك");
     if (!agree) x.consent = "نحتاج موافقتك على شروط التقديم للمتابعة";
     if (r.cvRequired && !file) x.cv = g(gd, "ارفق/ي سيرتك الذاتية", "ارفق سيرتك الذاتية", "أرفقي سيرتك الذاتية");
     if (TURNSTILE_SITEKEY && !token && !noCaptcha) x.captcha = "أكّد أنك لست روبوت";
     }
     const parsed = slug ? parseLinks(links) : [];
-    if (slug && parsed === null) x.links = en ? "Please check the link — up to 3 links, one per line" : "راجع الرابط — حتى 3 روابط، كل رابط في سطر";
+    if (slug && parsed === null) x.links = en ? "Please check the link، up to 3 links, one per line" : "راجع الرابط، حتى 3 روابط، كل رابط في سطر";
     else if (needLink && !parsed.length) x.links = en ? "Add a link to at least one video (even one you have not published)." : "أضف رابط مقطع واحد على الأقل (حتى لو ما نشرته).";
     setErrs(x);
     if (Object.keys(x).length) {
@@ -725,7 +725,7 @@ function WhatNext({ kind, gender }) {
         <h3 id="cr-next-h">What happens next?</h3>
         <ul>
           {kind === "booked" ? <li>In the short interview we get to know you and explain how the work is organised.</li> : null}
-          <li>The assistant only sorts applications — <b>the final decision is made by a person on the hiring team</b>.</li>
+          <li>The assistant only sorts applications: <b>the final decision is made by a person on the hiring team</b>.</li>
           <li>Your data is kept for 12 months and then deleted. To have it deleted sooner, call us on <bdi dir="ltr">{ACADEMY_WA_DISPLAY}</bdi>.</li>
         </ul>
       </section>
@@ -736,7 +736,7 @@ function WhatNext({ kind, gender }) {
       <h3 id="cr-next-h">ماذا بعد؟</h3>
       <ul>
         {kind === "booked" ? <li>في المقابلة القصيرة {g(gender, "نتعرّف عليك", "نتعرّف عليك", "نتعرّف عليكِ")} ونشرح تفاصيل العمل.</li> : null}
-        <li>المساعد الآلي يرتّب الطلبات فقط — <b>القرار النهائي يتخذه شخص من فريق التوظيف</b>.</li>
+        <li>المساعد الآلي يرتّب الطلبات فقط، <b>القرار النهائي يتخذه شخص من فريق التوظيف</b>.</li>
         <li>بياناتك محفوظة 12 شهرًا ثم تُحذف. لطلب حذفها قبل ذلك اتصل بنا على <bdi dir="ltr">{ACADEMY_WA_DISPLAY}</bdi>.</li>
       </ul>
     </section>
@@ -1024,7 +1024,7 @@ function ReceivedCard({ outcome, gender, onEmail }) {
   const [busy, setBusy] = useState(false);
   const save = async (e) => {
     e.preventDefault();
-    if (!emailLooksValid(email)) { setErr(en ? "This email address doesn't look right — please check it" : g(gender, "البريد الإلكتروني غير صحيح — راجعه", "البريد الإلكتروني غير صحيح — راجعه", "البريد الإلكتروني غير صحيح — راجعيه")); return; }
+    if (!emailLooksValid(email)) { setErr(en ? "This email address doesn't look right، please check it" : g(gender, "البريد الإلكتروني غير صحيح، راجعه", "البريد الإلكتروني غير صحيح، راجعه", "البريد الإلكتروني غير صحيح، راجعيه")); return; }
     setBusy(true); setErr("");
     try { await onEmail(email.trim()); } catch (x) { setErr(x.messageAr || (en ? "Something went wrong. Please try again." : "صار خطأ. نرجو المحاولة مرة ثانية.")); } finally { setBusy(false); }
   };
@@ -1417,7 +1417,7 @@ export default function CareersPage({ lang = "ar", job = "" }) {
           <section className="cr-hero">
             <p className="cr-eyebrow">Careers at Fluentia Academy</p>
             <h1>Join the <span className="cr-grad">Fluentia</span> team</h1>
-            <p className="cr-lead">{noLead ? "We're hiring English trainers and admissions advisors — fully remote." : "We're hiring for leadership roles, plus English trainers and admissions advisors — fully remote."}</p>
+            <p className="cr-lead">{noLead ? "We're hiring English trainers and admissions advisors, fully remote." : "We're hiring for leadership roles, plus English trainers and admissions advisors, fully remote."}</p>
             <ul className="cr-facts">
               <li>Fully remote</li>
               <li>Flexible hours</li>
@@ -1459,7 +1459,7 @@ export default function CareersPage({ lang = "ar", job = "" }) {
           <section className="cr-how" aria-labelledby="cr-how-h">
             <h2 className="cr-sec-h" id="cr-how-h">How it works</h2>
             <ol>
-              <li><b>Share your details</b><span>Your name, phone number and city — plus your CV for trainer roles.{noLead ? "" : " For leadership roles a CV is optional."}</span></li>
+              <li><b>Share your details</b><span>Your name, phone number and city, plus your CV for trainer roles.{noLead ? "" : " For leadership roles a CV is optional."}</span></li>
               <li><b>Chat with our hiring assistant</b><span>Written questions about your experience, then short voice recordings.{noLead ? "" : " Leadership roles add a situation from the job, expectation questions and a trial pledge."}</span></li>
               <li><b>We review every application</b><span>If you are shortlisted, you receive an email inviting you to a short interview.</span></li>
             </ol>
@@ -1541,10 +1541,10 @@ export default function CareersPage({ lang = "ar", job = "" }) {
               {messages.length ? <div className="cr-card cr-intro" dir="auto">{messages[messages.length - 1].content}</div> : null}
               {keyNote ? <p className="cr-keynote" role="note"><b>{en ? "Key step" : "الأهم"}</b><span dir="auto">{keyNote}</span></p> : null}
               <p className="cr-hint cr-saved" role="note">{en
-                ? "Your application is saved. If you need to stop, come back to this page on the same device and continue where you left off — and if you gave your email, we'll send you a link that works on any device."
-                : g(gender, "طلبك محفوظ: لو احتجت/ي توقف/ين، ارجع/ي لهالصفحة من نفس الجهاز وكمّل/ي من نفس النقطة — ولو كتبت/ي إيميلك نرسل لك رابط يرجّعك لها من أي جهاز.",
-                  "طلبك محفوظ: لو احتجت توقف، ارجع لهالصفحة من نفس الجهاز وكمّل من نفس النقطة — ولو كتبت إيميلك نرسل لك رابط يرجّعك لها من أي جهاز.",
-                  "طلبك محفوظ: لو احتجتي توقفين، ارجعي لهالصفحة من نفس الجهاز وكمّلي من نفس النقطة — ولو كتبتي إيميلك نرسل لك رابط يرجّعك لها من أي جهاز.")}</p>
+                ? "Your application is saved. If you need to stop, come back to this page on the same device and continue where you left off, and if you gave your email, we'll send you a link that works on any device."
+                : g(gender, "طلبك محفوظ: لو احتجت/ي توقف/ين، ارجع/ي لهالصفحة من نفس الجهاز وكمّل/ي من نفس النقطة، ولو كتبت/ي إيميلك نرسل لك رابط يرجّعك لها من أي جهاز.",
+                  "طلبك محفوظ: لو احتجت توقف، ارجع لهالصفحة من نفس الجهاز وكمّل من نفس النقطة، ولو كتبت إيميلك نرسل لك رابط يرجّعك لها من أي جهاز.",
+                  "طلبك محفوظ: لو احتجتي توقفين، ارجعي لهالصفحة من نفس الجهاز وكمّلي من نفس النقطة، ولو كتبتي إيميلك نرسل لك رابط يرجّعك لها من أي جهاز.")}</p>
               {tasks.map((t) => {
                 const card = <VoiceCard key={t.kind} task={t} app={app} gender={gender} onTasks={onTasks} onSkip={preview ? skipVoice : undefined} />;
                 if (!appLang || appLang === (en ? "en" : "ar")) return card;

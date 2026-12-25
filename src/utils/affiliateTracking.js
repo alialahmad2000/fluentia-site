@@ -2,7 +2,7 @@ import { cleanUrl } from '../lib/cleanUrl';
 import { fl, whenAllowed } from '../lib/fl';
 
 const REF_COOKIE = 'flu_ref';
-const COOKIE_DAYS = 60; // 2026-12-13: invite codes live 60 days (was 30)
+const COOKIE_DAYS = 30; // the partner terms: 30 days (the app uses the same)
 const SUPABASE_URL = 'https://nmjexpuycmqcxuxljier.supabase.co';
 
 // localStorage THROWS (not just returns null) when site data is blocked —
@@ -36,18 +36,15 @@ function getCookie(name) {
 }
 
 export function getStoredRef() {
-  const c = getCookie(REF_COOKIE);
-  if (c) return c;
-  const ls = lsGet(REF_COOKIE);
-  if (!ls) return null;
-  try {
-    const { code, at } = JSON.parse(ls);
-    if (Date.now() - at > COOKIE_DAYS * 24 * 60 * 60 * 1000) {
-      lsRemove(REF_COOKIE);
-      return null;
-    }
-    return code;
-  } catch { return null; }
+  const cookie = getCookie(REF_COOKIE);
+  let saved = null;
+  try { saved = JSON.parse(lsGet(REF_COOKIE)); } catch { /* unreadable: the cookie decides */ }
+  // Some cookies were written for 60 days. The save time kept beside the code decides, so none counts past 30.
+  if (saved && (!cookie || saved.code === cookie) && Date.now() - saved.at > COOKIE_DAYS * 24 * 60 * 60 * 1000) {
+    clearStoredRef();
+    return null;
+  }
+  return cookie || saved?.code || null;
 }
 
 export function captureRefFromUrl() {

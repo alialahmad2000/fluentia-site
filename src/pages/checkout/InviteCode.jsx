@@ -4,7 +4,7 @@ import { getRefCode } from '../../lib/whatsapp';
 import { cleanInviteCode, validateInviteCode } from '../../lib/siteCheckout';
 
 /**
- * Invite code (attribution only, no discount). A code stored from ?ref= (cookie + localStorage, 60 days) is validated on the
+ * Invite code (attribution only, no discount). A code stored from ?ref= (cookie + localStorage, 30 days) is validated on the
  * server and applied by itself; a code that is not valid is dropped silently. The buyer never sees anything about the code's owner.
  * The server alone decides what counts (start re-validates), this is only the buyer's side.
  */

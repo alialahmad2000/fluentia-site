@@ -55,10 +55,8 @@ export const CLIENT_ONLY_ROUTES = [
   "/cine",
   "/cine2",
   "/partners/submitted",
-  "/v1",
   "/v2",
   "/v4",
-  "/v5",
   "/w",
   // 2026-12-10 direct checkout: /checkout/welcome (the /checkout/<pkg> pages are prerendered). noindex.
   "/checkout/welcome",
@@ -131,6 +129,14 @@ export const REDIRECTS = [
   { from: "/join", to: "/#packages", status: 301 },
   { from: "/apply", to: "/#packages", status: 301 },
   { from: "/start", to: "/#packages", status: 301 },
+  // 2026-12-25: old pages that still showed «VIP». 302, so a rollback is not stuck in browser caches; the page source
+  // stays in src/. Pages carries the query string (UTMs, ?ref=) across.
+  { from: "/v1", to: "/", status: 302 },
+  { from: "/v5", to: "/", status: 302 },
+  { from: "/classic", to: "/", status: 302 },
+  { from: "/ascent", to: "/", status: 302 },
+  { from: "/journey", to: "/", status: 302 },
+  { from: "/start/form", to: "/#packages", status: 302 },
   // 2026-12-09 (SEO/GEO phase 3 B): /prices is the one price page (content/guide/pricing.md, `path: /prices`).
   // /pricing and the old guide URL (and its markdown twin) answer one 301 hop to it.
   // `/guide/pricing/` too: _redirects matches the slash form separately, and it used to 308 to the old page.

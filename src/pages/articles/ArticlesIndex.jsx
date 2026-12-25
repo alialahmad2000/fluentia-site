@@ -31,7 +31,7 @@ export default function ArticlesIndex() {
         <div className="ar-hub-t">
           <p className="il-eyebrow">المقالات</p>
           <h1 className="il-h1">مقالات طلاقة</h1>
-          <p className="il-lead">كتابات صريحة عن تعلّم الإنجليزي للكبار — لماذا تتعثّر المحاولات، وكيف تكسر الحاجز فعلاً.</p>
+          <p className="il-lead">كتابات صريحة عن تعلّم الإنجليزي للكبار: لماذا تتعثّر المحاولات، وكيف تكسر الحاجز فعلاً.</p>
           <Link to="/work-english" className="ar-pill">
             الإنجليزي للعمل: مصطلحات كل مجال
             <span aria-hidden="true">←</span>

@@ -240,7 +240,7 @@ export default function Header({ page = "home", solidAt = 80 }) {
   return (
     <>
       <header ref={headRef} className={`fx-head${home && !campaign ? " fx-head--home" : ""}`}>
-        <a href={home ? "#fx-top" : "/"} className="fx-brand" aria-label={home ? `${NAV.brand.ar} — أعلى الصفحة` : `${NAV.brand.ar} — الصفحة الرئيسية`}>
+        <a href={home ? "#fx-top" : "/"} className="fx-brand" aria-label={home ? `${NAV.brand.ar}، أعلى الصفحة` : `${NAV.brand.ar}، الصفحة الرئيسية`}>
           <BrandMark size={30} />
           <span className="fx-brand-ar">{NAV.brand.ar}</span>
         </a>
