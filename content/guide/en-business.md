@@ -65,7 +65,7 @@ Ask us about the details of the report when you contact us.
 - **English at work:** one-to-one training follows a curriculum built on the employee's field and real work situations, with practice for job interviews, presentations and public speaking.
 - **Field vocabulary:** free [work English glossaries](/work-english) cover 11 areas, including medicine, accounting, banking, engineering, IT and HR.
 - **IELTS:** preparation is included only in the Private and Intensive private packages.
-- **STEP:** a separate [STEP preparation course](/guide/step), outside the packages. Details and price are available on request.
+- **STEP:** a separate [STEP self-study program](/step) (Arabic page), outside the packages, with no trainer and no live classes.
 
 ## Example of a team training schedule
 
@@ -135,4 +135,4 @@ No. All classes are live and online on Google Meet, so employees can join from t
 Each employee's subscription is monthly with no long commitment, and can be stopped at the end of any month.
 
 ### Do you prepare employees for IELTS or STEP?
-IELTS preparation is included only in the Private and Intensive private packages. STEP preparation is a separate course outside the packages, with details and price available on request.
+IELTS preparation is included only in the Private and Intensive private packages. For STEP there is a separate [self-study program](/step), outside the packages.

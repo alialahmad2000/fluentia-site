@@ -11,7 +11,7 @@ h1: أسعار دورات الإنجليزي أونلاين في أكاديمي�
 crumb: الأسعار والباقات
 summary: الحصص المباشرة من {{price:asas}} إلى {{price:fardi_intensive}} ريال شهرياً، مع عدد الحصص ومدتها لكل باقة، والاشتراك شهري بلا التزام طويل.
 datePublished: 2026-10-27
-dateModified: 2026-12-18
+dateModified: 2026-12-25
 related: private-training, group-vs-private, business, english-course-prices-saudi, faq, how-it-works, ielts-preparation-online-saudi, english-for-work-saudi
 cta: home
 theme: light
@@ -19,7 +19,7 @@ layout: prices
 howto: false
 lang: ar
 ---
-باختصار: حصص الإنجليزي المباشرة في أكاديمية طلاقة (Fluentia Academy) من {{price:asas}} إلى {{price:fardi_intensive}} ريال شهرياً، مع مدربين ومدربات سعوديين. ولاختبار STEP (ستيب) [دورة تحضير مستقلة](/guide/step) عن الباقات. أربع باقات فيها حصص مباشرة عبر Google Meet: التدريب الفردي المكثّف {{price:fardi_intensive}} ر.س، والتدريب الفردي {{price:fardi}} ر.س، وتميّز {{price:tamayuz}} ر.س، وأساس {{price:asas}} ر.س. **الاشتراك شهري يُدفع مقدّماً** بلا التزام طويل، والاشتراك بالدفع مباشرة من [صفحة الباقات](/prices).
+باختصار: حصص الإنجليزي المباشرة في أكاديمية طلاقة (Fluentia Academy) من {{price:asas}} إلى {{price:fardi_intensive}} ريال شهرياً، مع مدربين ومدربات سعوديين. ولاختبار STEP (ستيب) [برنامج دراسة ذاتية](/step) منفصل عن الباقات. أربع باقات فيها حصص مباشرة عبر Google Meet: التدريب الفردي المكثّف {{price:fardi_intensive}} ر.س، والتدريب الفردي {{price:fardi}} ر.س، وتميّز {{price:tamayuz}} ر.س، وأساس {{price:asas}} ر.س. **الاشتراك شهري يُدفع مقدّماً** بلا التزام طويل، والاشتراك بالدفع مباشرة من [صفحة الباقات](/prices).
 
 **القروب الصغير حتى 7 متعلّمين** بعد الساعة 8 مساءً: أساس {{price:asas}} ريال شهرياً، وتميّز {{price:tamayuz}} ريال ومعه 4 حصص فردية. **المدرب يشرح لك بالعربي** وقت ما تحتاج، وجلسات الممارسة مع المرشد الأكاديمي بالإنجليزي بس. **أكاديمية سعودية أونلاين**، نخدم الرياض وكل المملكة.
 
