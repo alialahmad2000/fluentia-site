@@ -107,12 +107,12 @@ export function lightCta({ en, lead, buyHref, buyLabel, second, bookHref, regAtt
 </section>`;
   }
   // STEP preparation is in no package, so its page never sends anyone to pay for one (funnel F1, 24 Dec 2026).
-  // When its sale opens, the job that opens it gives this box the real button.
+  // Since programs W2 (25 Dec 2026) the first button is the program page and its open sample; that page shows the price once the sale is on.
   if (isStep) {
     return `<section class="il-cta il-navy" aria-labelledby="cta-h">
-  <h2 class="il-h2" id="cta-h">الخطوة الأولى: سجّل اهتمامك بستيب</h2>
-  <p>تحضير ستيب مستقل: ليس ضمن باقات المجموعات ولا باقات التدريب الفردي. سجّل اهتمامك، ونتواصل معك بالتفاصيل والسعر.</p>
-  <div class="il-actions"><a class="il-btn il-btn--primary"${regAttrs} data-cta="guide_register"><span>سجّل اهتمامك</span></a><a class="il-btn il-btn--secondary" href="${esc(levelHref)}" data-cta="guide_level"><span>اختبر مستواك مجاناً</span></a></div>
+  <h2 class="il-h2" id="cta-h">الخطوة الأولى: تجربة برنامج ستيب</h2>
+  <p>5 أسئلة ودرس كامل من داخل البرنامج، بدون تسجيل. وهو دراسة ذاتية، ليس ضمن باقات المجموعات ولا باقات التدريب الفردي.</p>
+  <div class="il-actions"><a class="il-btn il-btn--primary" href="/step?src=guide_step_cta#try" data-cta="guide_step_program"><span>تجربة البرنامج</span></a><a class="il-btn il-btn--secondary"${regAttrs} data-cta="guide_register"><span>سجّل اهتمامك</span></a><a class="il-btn il-btn--secondary" href="${esc(levelHref)}" data-cta="guide_level"><span>اختبر مستواك مجاناً</span></a></div>
 </section>`;
   }
   return `<section class="il-cta il-navy" aria-labelledby="cta-h">

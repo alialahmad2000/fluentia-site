@@ -12,7 +12,7 @@ h1: تحويل درجة ستيب إلى آيلتس وتوفل: جداول الج
 crumb: تحويل ستيب إلى آيلتس
 summary: أداة مجانية تضع جداول معادلة ستيب بآيلتس وتوفل الرسمية من الجامعات السعودية جنباً إلى جنب، مع رابط كل مصدر وتاريخ آخر مراجعة.
 datePublished: 2026-12-21
-dateModified: 2026-12-21
+dateModified: 2026-12-25
 related: tools-ielts-band-calculator, step, ielts-requirements-saudi-universities, ielts-private-training, ielts
 cta: tools
 ld: webapp
@@ -45,6 +45,8 @@ author: organization
 لكل درجة شائعة فقرة قصيرة مكتوبة من الجداول أعلاه نفسها بلا أي رقم إضافي. ولكل فقرة رابط مباشر تقدر تشاركه، مثل #step-83 لدرجة 83.
 
 {{tools_step_scores}}
+
+{{step_program}}
 
 ## لماذا تختلف الجداول من جامعة لأخرى؟
 

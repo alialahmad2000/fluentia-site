@@ -243,7 +243,7 @@ export function toolsCtaHtml(from) {
   <h2 class="il-h2" id="st-cta-h">تحتاج ترفع درجتك في الآيلتس؟</h2>
   <p>التدريب الفردي في طلاقة يشمل تحضير الآيلتس مع مدرب سعودي يشرح بالعربي.</p>
   <div class="il-actions"><a class="il-btn il-btn--primary" href="/guide/ielts-private-training" data-cta="tools_ielts_private"><span>تدريب الآيلتس الفردي</span></a><a class="il-btn il-btn--secondary" href="/level-test?src=${esc(src)}" data-cta="tools_level_test"><span>اختبر مستواك مجاناً</span></a></div>
-  <p class="il-cta-sub">وعندنا دورة تحضير ستيب مستقلة: <a href="/guide/step" data-cta="tools_step_course">تفاصيلها في دليل ستيب</a></p>
+  <p class="il-cta-sub">ولستيب عندنا <a href="/step?src=${esc(src)}" data-cta="tools_step_course">برنامج دراسة ذاتية</a>، وشرح الاختبار نفسه في <a href="/guide/step">دليل ستيب</a></p>
 </section>`;
 }
 

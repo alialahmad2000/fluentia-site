@@ -9,7 +9,7 @@ h1: شروط اللغة الإنجليزية للابتعاث: كم درجة IEL
 crumb: شروط اللغة للابتعاث
 summary: درجات IELTS والتوفل في شروط الابتعاث حسب المسار من صفحات وزارة التعليم ووزارة الصحة، ومتى يكون شرط اللغة هو شرط الجامعة نفسها.
 datePublished: 2026-12-09
-dateModified: 2026-12-18
+dateModified: 2026-12-25
 related: ielts, ielts-academic-vs-general, ielts-test-fee-saudi, ielts-for-nurses-health-saudi, ielts-private-training, cefr-levels, ielts-preparation-online-saudi
 cta: private
 howto: false
@@ -65,7 +65,9 @@ author: organization
 
 - **IELTS:** التحضير له داخل التدريب الفردي ({{price:fardi}} ر.س شهرياً) والتدريب الفردي المكثّف ({{price:fardi_intensive}} ر.س شهرياً)، ولا توجد باقة IELTS منفصلة. التفاصيل في [التحضير لـ IELTS خصوصي أونلاين](/guide/ielts-private-training).
 - **التوفل:** قريباً. أرقام التوفل في هذه الصفحة معلومات من صفحات الوزارة فقط.
-- **STEP:** لاختبار STEP دورة مستقلة منفصلة عن الباقات، وتفاصيلها وسعرها عند التواصل.
+- **STEP:** عندنا له [برنامج ستيب للدراسة الذاتية](/step)، منفصل عن الباقات.
+
+{{step_program}}
 
 ولا يوجد ضمان لدرجة IELTS محددة؛ النتيجة تعتمد على التزام المتعلّم وممارسته. ونقطة البداية المجانية [اختبار تحديد المستوى](/level-test): قرابة 15 دقيقة و26 سؤالاً بنتيجة فورية على مقياس CEFR، وهو ليس اختبار IELTS ولا يعطي درجة IELTS متوقّعة.
 

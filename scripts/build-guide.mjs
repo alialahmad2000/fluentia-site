@@ -42,6 +42,7 @@ import { packagesMd } from "./guide/packages-html.mjs";
 import { registerAttrs } from "../src/register/attrs.js";
 import { ctaBoxHtml, ctaBoxMd, hasCtaBox, isCtaBoxSlot } from "./guide/cta-boxes.mjs";
 import { extraSlotHtml, extraSlotMd, isExtraSlot } from "./guide/extra-slots.mjs";
+import { isProgramSlot, programSlotHtml, programSlotMd } from "./guide/program-slots.mjs";
 import { isToolsPage, isToolsSlot, toolsAssets, toolsCtaHtml, toolsHeadHtml, toolsLd, toolsLlms, toolsSlotHtml, toolsSlotMd } from "./guide/tools-slots.mjs";
 import { cvAssets, cvHeadHtml, cvMain } from "./guide/cv-page.mjs";
 import { trackScript } from "./guide/track-inline.mjs";
@@ -400,6 +401,7 @@ function pressSlot(name, lang, slug, light = false) {
   if (name === "email_hub") return emailHubHtml(EMAIL_PAGES);
   if (isIntroSlot(name)) return introHelperHtml();
   if (isFaqSlot(name)) return faqHtml(name);
+  if (isProgramSlot(name)) return programSlotHtml(slug);
   if (isExtraSlot(name)) return extraSlotHtml(name);
   if (isToolsSlot(name)) return toolsSlotHtml(name, { linkCards: IL.linkCards });
   fail(`unknown slot {{${name}}}`);
@@ -413,6 +415,7 @@ function pressSlotMd(name, lang, slug) {
   if (name === "email_hub") return emailHubMd(EMAIL_PAGES);
   if (isIntroSlot(name)) return introHelperMd();
   if (isFaqSlot(name)) return faqMd(name);
+  if (isProgramSlot(name)) return programSlotMd(slug);
   if (isExtraSlot(name)) return extraSlotMd(name);
   if (isToolsSlot(name)) return toolsSlotMd(name);
   fail(`unknown slot {{${name}}}`);
@@ -427,6 +430,7 @@ function lightSlot(name, lang, slug) {
   if (name === "email_hub") return emailHubGrid(EMAIL_PAGES);
   if (isIntroSlot(name)) return lightBtn(introHelperHtml());
   if (isFaqSlot(name)) return faqLight(name);
+  if (isProgramSlot(name)) return programSlotHtml(slug);
   if (isExtraSlot(name)) return lightBtn(extraSlotHtml(name));
   if (isToolsSlot(name)) return toolsSlotHtml(name, { linkCards: IL.linkCards });
   fail(`unknown slot {{${name}}}`);
