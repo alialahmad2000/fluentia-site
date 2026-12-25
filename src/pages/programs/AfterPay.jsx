@@ -69,7 +69,7 @@ export default function AfterPay({ info: first, refToken: firstRef, heading }) {
     );
   }
   return (
-    <div data-testid={`ap-${phase}`}>
+    <div data-testid={`ap-${phase}`} data-program-pay="">
       {phase === 'form' && <Details info={info} refToken={refToken} heading={heading} onDone={(r) => setInfo((i) => ({ ...i, ...r, registered: true }))} />}
       {phase === 'opening' && <Opening info={info} refToken={refToken} heading={heading} onChange={(r) => setInfo((i) => ({ ...i, ...r }))} />}
       {info.double_paid && <p className="ja-p" data-testid="ap-double">وصلتنا منك دفعتين لنفس البرنامج. البرنامج مفتوح بوحدة، والثانية وصل خبرها للفريق عشان ترجع لك.</p>}

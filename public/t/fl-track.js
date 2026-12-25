@@ -753,6 +753,7 @@
   function program() {
     var p = location.pathname;
     if (/^\/checkout\/(step|ielts)\/?$/.test(p)) return true;
+    if (d.querySelector("[data-program-pay]")) return true; // the page after payment, when what was bought is a program
     if (!/^\/(step|ielts)\/?$/.test(p)) return false;
     if ((w.pageYOffset || 0) > 40) moved = p;
     return moved !== p;
