@@ -18,7 +18,7 @@ const TARGET = {
 const ERR = {
   bad_name: 'المطلوب الاسم الأول واسم العائلة.',
   bad_email: 'الإيميل غير مكتمل. عليه ينفتح الحساب.',
-  bad_date: 'تاريخ الاختبار لازم يكون اليوم أو بعده.',
+  bad_date: 'تاريخ الاختبار من اليوم إلى سنتين قدام.',
   bad_input: 'تاريخ الاختبار أو الدرجة فيه خطأ. تقدر تتركها فاضية.',
   already_open: 'الحساب انفتح على إيميل ثاني كُتب قبل. تحديث الصفحة يوضح لك وش تسوي.',
   email_not_allowed: 'هذا الإيميل لحساب من فريق الأكاديمية. المطلوب إيميل شخصي.',
@@ -33,6 +33,7 @@ const ERR = {
   network: 'الاتصال انقطع. تقدر تتأكد من النت وتجرب مرة ثانية.',
 };
 const today = () => new Date(Date.now() + 3 * 3600_000).toISOString().slice(0, 10);
+const lastDay = () => new Date(Date.now() + 731 * 86400_000).toISOString().slice(0, 10); // the server takes two years ahead
 const dateAr = (iso) => {
   try {
     const part = (o) => new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { ...o, timeZone: 'Asia/Riyadh' }).format(new Date(iso));
@@ -86,27 +87,30 @@ function Details({ info, refToken, heading, onDone }) {
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const [ask, setAsk] = useState(false); // the email read back before anything opens on it
+  const [has, setHas] = useState(''); // this email has an account already: the program is added to it only after a second yes
   const yes = useRef(null);
   useEffect(() => { if (ask && yes.current) yes.current.focus(); }, [ask]);
   const guess = likelyEmail(f.email);
-  const set = (k) => (e) => { const v = e.target.value; setF((x) => ({ ...x, [k]: v })); if (k === 'email') setAsk(false); if (bad === k) { setBad(''); setErr(''); } };
+  const set = (k) => (e) => { const v = e.target.value; setF((x) => ({ ...x, [k]: v })); if (k === 'email') { setAsk(false); setHas(''); } if (bad === k) { setBad(''); setErr(''); } };
   const goal = TARGET[info.package] || TARGET.step;
 
+  const mail = f.email.trim().toLowerCase();
   const submit = async (e) => {
     e.preventDefault();
     if (busy) return;
     const target = toWestern(f.target).replace('٫', '.').replace(',', '.').trim();
     const [k, m] = f.name.trim().split(/\s+/).length < 2 || f.name.trim().length < 5 ? ['name', ERR.bad_name]
       : !EMAIL_RE.test(f.email.trim()) ? ['email', ERR.bad_email]
-        : f.date && f.date < today() ? ['date', ERR.bad_date]
+        : f.date && (f.date < today() || f.date > lastDay()) ? ['date', ERR.bad_date]
           : target && !goal.ok(Number(target)) ? ['target', goal.err] : ['', ''];
     setBad(k); setErr(m);
     if (k) { const el = document.getElementById(`ap-${k}`); if (el) el.focus(); return; }
     if (!ask) { setAsk(true); return; }
     setBusy(true);
-    const r = await checkoutCall({ action: 'register', program: true, ref: refToken, name: f.name.trim(), email: f.email.trim(), test_date: f.date || null, target: target || null, hp }, { timeout: 45000 });
+    const r = await checkoutCall({ action: 'register', program: true, ref: refToken, name: f.name.trim(), email: f.email.trim(), test_date: f.date || null, target: target || null, ...(has && has === mail ? { confirm_existing: true } : {}), hp }, { timeout: 45000 });
     setBusy(false);
-    if (!r || !r.ok) { setAsk(false); setErr(ERR[r && r.error] || 'صار خلل عندنا. تقدر تجرب بعد لحظات، ودفعتك محفوظة.'); return; }
+    if (r && r.error === 'email_has_account') { setHas(mail); setErr(''); setTimeout(() => { if (yes.current) yes.current.focus(); }, 0); return; }
+    if (!r || !r.ok) { setAsk(false); setHas(''); setErr(ERR[r && r.error] || 'صار خلل عندنا. تقدر تجرب بعد لحظات، ودفعتك محفوظة.'); return; }
     onDone(r);
   };
   const inv = (k) => (bad === k ? { 'aria-invalid': 'true', 'aria-describedby': 'ap-err' } : {});
@@ -123,7 +127,7 @@ function Details({ info, refToken, heading, onDone }) {
         <input id="ap-email" className="ja-input" dir="ltr" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} value={f.email} onChange={set('email')} {...inv('email')} />
         <p className="dc-note">عليه ينفتح الحساب. لو عندك حساب في منصة طلاقة، المطلوب نفس إيميله، والبرنامج ينضاف له.</p>
         <label className="dc-label" htmlFor="ap-date">تاريخ الاختبار <span className="dc-opt">(اختياري)</span></label>
-        <input id="ap-date" className="ja-input ap-date" dir="ltr" type="date" min={today()} value={f.date} onChange={set('date')} {...inv('date')} />
+        <input id="ap-date" className="ja-input ap-date" dir="ltr" type="date" min={today()} max={lastDay()} value={f.date} onChange={set('date')} {...inv('date')} />
         <label className="dc-label" htmlFor="ap-target">{goal.label} <span className="dc-opt">(اختياري)</span></label>
         <input id="ap-target" className="ja-input" dir="ltr" type="text" inputMode="decimal" autoComplete="off" maxLength={5} placeholder={goal.ph} value={f.target} onChange={set('target')} {...inv('target')} />
       </div>
@@ -131,15 +135,16 @@ function Details({ info, refToken, heading, onDone }) {
       {err && <p className="ja-err" id="ap-err" role="alert">{err}</p>}
       {ask && (
         <div className="ap-ask" role="group" aria-label="التأكد من الإيميل" data-testid="ap-ask">
-          <p className="ja-p">الحساب ينفتح على هذا الإيميل، ورابط الدخول يوصل عليه:</p>
-          <p className="ap-mail"><bdi dir="ltr">{f.email.trim().toLowerCase()}</bdi></p>
+          <p className="ja-p">{has ? 'هذا الإيميل له حساب في منصة طلاقة من قبل:' : 'الحساب ينفتح على هذا الإيميل، ورابط الدخول يوصل عليه:'}</p>
+          <p className="ap-mail"><bdi dir="ltr">{mail}</bdi></p>
+          {has && <p className="ja-p" role="alert" data-testid="ap-has">البرنامج ينضاف لهذا الحساب، والدخول بكلمة مروره فقط. لو الحساب لشخص ثاني، المطلوب تعديل الإيميل.</p>}
           {guess && (
             <p className="ja-p">المقصود <bdi dir="ltr">{guess}</bdi>؟ <button type="button" className="ap-link" onClick={() => { setF((x) => ({ ...x, email: guess })); if (yes.current) yes.current.focus(); }}>نعم، هذا هو</button></p>
           )}
         </div>
       )}
-      <button type="submit" ref={yes} className="ja-btn ja-btn--primary ja-btn--big dc-submit" disabled={busy}>{busy ? 'نفتح لك البرنامج…' : ask ? 'الإيميل صحيح، فتح البرنامج' : 'فتح البرنامج'}</button>
-      {ask && !busy && <button type="button" className="ap-link" onClick={() => { setAsk(false); document.getElementById('ap-email').focus(); }}>تعديل الإيميل</button>}
+      <button type="submit" ref={yes} className="ja-btn ja-btn--primary ja-btn--big dc-submit" disabled={busy}>{busy ? 'نفتح لك البرنامج…' : has ? 'هذا حسابي، إضافة البرنامج له' : ask ? 'الإيميل صحيح، فتح البرنامج' : 'فتح البرنامج'}</button>
+      {ask && !busy && <button type="button" className="ap-link" onClick={() => { setAsk(false); setHas(''); document.getElementById('ap-email').focus(); }}>تعديل الإيميل</button>}
     </form>
   );
 }
