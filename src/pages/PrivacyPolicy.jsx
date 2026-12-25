@@ -178,7 +178,7 @@ export default function PrivacyPolicy() {
 
       <H2>9. الأطفال</H2>
       <P>
-        لا نقدّم خدماتنا عن قصد للأطفال دون سن 13 عاماً دون موافقة وليّ الأمر. إذا علمنا أنّنا جمعنا
+        لا نقدّم خدماتنا عن قصد للأطفال دون سن 12 عاماً دون موافقة وليّ الأمر. إذا علمنا أنّنا جمعنا
         بيانات من طفل دون هذه الموافقة، سنحذفها فوراً.
       </P>
 
@@ -316,7 +316,7 @@ export default function PrivacyPolicy() {
           <p>
             <strong>Security:</strong> TLS 1.3 in transit, AES-256 at rest. <strong>Retention:</strong>{' '}
             active subscription + 2 years, then deleted or anonymised. <strong>Children:</strong> we do
-            not knowingly serve under-13s without guardian consent.
+            not knowingly serve under-12s without guardian consent.
           </p>
           <p>
             <strong>Apps (Mac, iPhone, iPad) and the platform:</strong> the native apps and the web app

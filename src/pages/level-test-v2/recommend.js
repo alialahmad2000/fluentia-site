@@ -10,7 +10,7 @@
  *
  *   main         { id, heading, button, via, href } or, for «سجّل اهتمامك», { …, register: { pkg, goal } }
  *   reason       one or two sentences, right for this person
- *   note         the guardian line, under 18 only
+ *   note         the guardian line, under 12 only
  *   alternative  { id, lead, link, via, href | register } or null
  *
  * No price here, ever: the packages page has them.
@@ -78,7 +78,8 @@ const REGISTER_GOAL = { work: 'work', ielts: 'ielts', step: 'step' };
 export function recommend({ goal = '', lvl = 0, age = null, gender = '', skills = [], confidence = '', paid = false, offer = null } = {}) {
   const w = gender === 'female' ? 1 : 0;
   const years = Number(age);
-  const under18 = years > 0 && years < 18;
+  const under18 = years > 0 && years < 18; // which package fits
+  const child = years > 0 && years < 12; // only a child needs the guardian (Ali)
   const exam = goal === 'ielts' || goal === 'step';
   const program = offer && offer.key === goal ? offer : null;
 
@@ -90,7 +91,7 @@ export function recommend({ goal = '', lvl = 0, age = null, gender = '', skills 
       if (altId === 'register') alt.register = registerCtx(pkgForRegister);
       else alt.href = altId === 'ielts_program' ? program.href : ALT_LINK[altId] || LINKS[altId];
     }
-    return { rule, main, reason, note: main && under18 ? GUARDIAN[w] : '', alternative: alt };
+    return { rule, main, reason, note: main && child ? GUARDIAN[w] : '', alternative: alt };
   };
   const pack = (id) => ({ id, heading: `الأنسب لك: ${PACKAGE[id].name}`, button: PACKAGE[id].button[w], via: `rec_${id}`, href: LINKS[id] });
   const register = (heading) => ({ id: 'register', heading, button: REGISTER[w], via: 'rec_register', register: registerCtx('unsure') });
@@ -98,8 +99,8 @@ export function recommend({ goal = '', lvl = 0, age = null, gender = '', skills 
   // 0. Already a student: nothing to sell.
   if (paid) return { rule: '0', main: null, reason: '', note: '', alternative: null };
 
-  // 1. Under 18: the family decides, so an exam goes to a person and everything else to the simplest package.
-  if (under18 && exam) return out('1a', register('نرتّبها معك ومع ولي أمرك'), `${REGISTER[w]} ونتواصل معكم ونوضّح طريقة التحضير لاختبارك.`, 'compare');
+  // 1. Under 18: an exam goes to a person and everything else to the simplest package.
+  if (under18 && exam) return out('1a', register(child ? 'نرتّبها معك ومع ولي أمرك' : 'نرتّبها معك'), `${REGISTER[w]} ونتواصل ${child ? 'معكم' : 'معك'} ونوضّح طريقة التحضير لاختبارك.`, 'compare');
   if (under18) return out('1b', pack('asas'), `${GROUP[0]}، بحد أقصى 7 طلاب، ${GROUP[1 + w]}`, 'register');
 
   // 2. STEP: its own program, never a monthly package.

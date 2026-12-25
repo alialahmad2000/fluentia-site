@@ -76,8 +76,13 @@ test('no price, no emoji, no missing word, no man/woman mix', () => {
     else assert.doesNotMatch(text, womanOnly, text);
   }
 });
-test('the guardian line shows under 18 and only there', () => {
-  for (const [who, r] of everyone) assert.equal(!!r.note, who.age !== null && who.age < 18, JSON.stringify(who));
+test('the guardian line shows under 12 and only there', () => {
+  for (const [who, r] of everyone) assert.equal(!!r.note, who.age !== null && who.age < 12, JSON.stringify(who));
+  for (const goal of ['', 'ielts', 'step']) {
+    assert.ok(recommend({ goal, lvl: 1, age: 11 }).note, `11 ${goal}`);
+    assert.equal(recommend({ goal, lvl: 1, age: 12 }).note, '', `12 ${goal}`);
+    assert.doesNotMatch(JSON.stringify(recommend({ goal, lvl: 1, age: 12 })), /ولي أمر/);
+  }
 });
 test('links carry the source, and the register form gets a package and a goal it knows', () => {
   for (const [, r] of everyone) for (const x of [r.main, r.alternative]) {
