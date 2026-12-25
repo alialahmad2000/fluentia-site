@@ -5,6 +5,7 @@ import { fireTikTokCompletePayment } from '../../lib/tiktokPixel';
 import { track } from '../../lib/track';
 import { hashedId } from '../../lib/cleanUrl';
 import { declineReason, dropTry, keepTry } from '../../lib/payTry';
+import { CONSENT_ERROR, CONSENT_LABEL, needsGuardianConsent } from '../../lib/minorConsent';
 import { checkoutCall, sarFromHalalas, saudiPhone, toWestern } from '../../lib/siteCheckout';
 import AfterPay from '../programs/AfterPay';
 import CoHeader from './CoHeader';
@@ -36,6 +37,7 @@ const ERR = {
   bad_age: 'اكتب عمرك بالأرقام.',
   bad_goal: 'اختر هدفك من القائمة أو اتركه فاضي.',
   guardian_required: 'تحت 12 سنة نحتاج اسم ورقم ولي الأمر.',
+  minor_consent_required: CONSENT_ERROR,
   not_paid: 'ما لقينا دفعة مؤكدة على هالرابط.',
   too_many: 'حاولت أكثر من مرة. انتظر دقيقة وجرّب.',
   network: 'الاتصال انقطع. تأكد من النت وجرّب مرة ثانية.',
@@ -216,6 +218,7 @@ function RegisterForm({ info, refToken, heading, onDone }) {
   const [goal, setGoal] = useState('');
   const [gName, setGName] = useState('');
   const [gPhone, setGPhone] = useState('');
+  const [consent, setConsent] = useState(false);
   const [hp, setHp] = useState('');
   const [bad, setBad] = useState({});
   const [err, setErr] = useState('');
@@ -223,6 +226,12 @@ function RegisterForm({ info, refToken, heading, onDone }) {
 
   const ageN = Number(stripDigits(age));
   const young = age !== '' && ageN > 0 && ageN < 12;
+  const minor = needsGuardianConsent(age);
+  const typeAge = (v) => {
+    const next = stripDigits(v).slice(0, 2);
+    setAge(next);
+    if (!needsGuardianConsent(next)) setConsent(false);
+  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -232,6 +241,7 @@ function RegisterForm({ info, refToken, heading, onDone }) {
     if (!EMAIL_RE.test(email.trim())) b.email = 'bad_email';
     if (!(ageN >= 5 && ageN <= 99)) b.age = 'bad_age';
     if (young && (gName.trim().length < 3 || !saudiPhone(gPhone))) b.guardian = 'guardian_required';
+    if (minor && !consent) b.consent = 'minor_consent_required';
     setBad(b);
     const first = Object.keys(b)[0];
     if (first) { setErr(ERR[b[first]]); return; }
@@ -239,7 +249,8 @@ function RegisterForm({ info, refToken, heading, onDone }) {
     const g = GOALS.find((x) => x.id === goal);
     const r = await checkoutCall({
       action: 'register', ref: refToken, name: name.trim(), email: email.trim(), age: ageN, goal: g ? g.server : null,
-      guardian_name: young ? gName.trim() : null, guardian_phone: young ? saudiPhone(gPhone) : null, hp,
+      guardian_name: young ? gName.trim() : null, guardian_phone: young ? saudiPhone(gPhone) : null,
+      minor_consent: minor && consent, hp,
     });
     setBusy(false);
     if (!r || !r.ok) { setErr(ERR[r && r.error] || 'صار خلل عندنا. جرّب بعد لحظات، ودفعتك محفوظة.'); return; }
@@ -260,7 +271,7 @@ function RegisterForm({ info, refToken, heading, onDone }) {
         <input id="dw-email" className="ja-input" dir="ltr" type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={bad.email ? 'true' : undefined} />
 
         <label className="dc-label" htmlFor="dw-age">العمر</label>
-        <input id="dw-age" className="ja-input ja-input--num" dir="ltr" type="text" inputMode="numeric" autoComplete="off" maxLength={2} value={age} onChange={(e) => setAge(stripDigits(e.target.value).slice(0, 2))} aria-invalid={bad.age ? 'true' : undefined} />
+        <input id="dw-age" className="ja-input ja-input--num" dir="ltr" type="text" inputMode="numeric" autoComplete="off" maxLength={2} value={age} onChange={(e) => typeAge(e.target.value)} aria-invalid={bad.age ? 'true' : undefined} />
 
         {young && (
           <div className="dc-guard">
@@ -272,6 +283,13 @@ function RegisterForm({ info, refToken, heading, onDone }) {
           </div>
         )}
 
+        {minor && (
+          <label className="ja-consent">
+            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required aria-invalid={bad.consent && !consent ? 'true' : undefined} aria-describedby={err ? 'dw-err' : undefined} />
+            <span>{CONSENT_LABEL}</span>
+          </label>
+        )}
+
         <label className="dc-label" htmlFor="dw-goal">وش هدفك من الإنجليزي؟ <span className="dc-opt">(اختياري)</span></label>
         <select id="dw-goal" className="ja-input dc-select" value={goal} onChange={(e) => setGoal(e.target.value)}>
           <option value="">اختر</option>
@@ -281,7 +299,7 @@ function RegisterForm({ info, refToken, heading, onDone }) {
 
       <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)}
         style={{ position: 'absolute', insetInlineStart: '-9999px', width: 1, height: 1, opacity: 0 }} />
-      {err && <p className="ja-err" role="alert">{err}</p>}
+      {err && <p className="ja-err" id="dw-err" role="alert">{err}</p>}
       <button type="submit" className="ja-btn ja-btn--primary ja-btn--big dc-submit" disabled={busy}>{busy ? 'لحظات…' : 'أكّد التسجيل'}</button>
     </form>
   );

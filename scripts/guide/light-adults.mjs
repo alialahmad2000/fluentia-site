@@ -59,7 +59,7 @@ export function adultsMain({ page, crumbHtml, eyebrow, updatedHtml, leadHtml, ac
   const trust = `<div class="il-wrap il-ad-trust">${IL.logoStrip({ center: true })}</div>`;
 
   // ── 1. who it is for ──
-  const who = IL.section(`${IL.sectionHead({ id: "who", title: "لمن هذي الحصص؟", lead: "للكبار فقط." })}
+  const who = IL.section(`${IL.sectionHead({ id: "who", title: "لمن هذي الحصص؟", lead: "حصص موجّهة للكبار." })}
 <div class="il-ad-who">
   <div class="il-ad-emp il-navy">
     <h3 class="il-h3">الموظفين والموظفات</h3>

@@ -12,6 +12,7 @@ import ResultScreen from './ResultScreen';
 import LevelTestExplainer from './LevelTestExplainer';
 import { startAttempt, finishAttempt, fireTracking, GOALS } from './submit';
 import { sendLevelTestFallback } from '../../lib/leads/levelTestFallback';
+import { CONSENT_ERROR, CONSENT_LABEL, needsGuardianConsent } from '../../lib/minorConsent';
 import { track } from '../../lib/track';
 import { toWesternDigits } from '../../register/phone';
 import './levelTest.css';
@@ -173,7 +174,7 @@ export default function LevelTestPage({ seoPath = "/level-test" }) {
     setSaveState('');
     // A lead is counted only once it is really saved: by finish, or else by the /register outage fallback.
     const saved = (await finishAttempt({ attemptId, lead: finalLead, report }))?.ok === true;
-    const fallbackSent = !saved && await sendLevelTestFallback({ name: finalLead.name, phone: finalLead.phone, goal: finalLead.goal, cefr: report.level.cefr, code: report.level.code });
+    const fallbackSent = !saved && await sendLevelTestFallback({ name: finalLead.name, phone: finalLead.phone, goal: finalLead.goal, age: finalLead.age, minorConsent: finalLead.minorConsent, cefr: report.level.cefr, code: report.level.code });
     if (saved || fallbackSent) fireTracking(finalLead, report);
     setSaveState(saved ? 'saved' : fallbackSent ? 'fallback' : 'failed');
     setSaving(false);
@@ -392,6 +393,8 @@ function GateOne({ onDone }) {
 
 /* ─── Gate 2 — phone + goal, right before the result ───────────────────── */
 function GateTwo({ lead, onDone }) {
+  const minor = needsGuardianConsent(lead.age);
+  const [consent, setConsent] = useState(false);
   const [phone, setPhone] = useState('');
   const [goal, setGoal] = useState('');
   const [err, setErr] = useState({});
@@ -404,10 +407,11 @@ function GateTwo({ lead, onDone }) {
     const p = normalizePhone(phone);
     if (!p) next.phone = 'اكتب رقم جوال سعودي صحيح — مثال: 0551234567';
     if (!goal) next.goal = 'اختر هدفك';
+    if (minor && !consent) next.consent = CONSENT_ERROR;
     setErr(next);
     if (Object.keys(next).length) return;
     done.current = true;
-    onDone({ ...lead, phone: p, goal });
+    onDone({ ...lead, phone: p, goal, minorConsent: minor && consent });
   };
 
   return (
@@ -443,6 +447,17 @@ function GateTwo({ lead, onDone }) {
           </div>
           {err.goal && <p className="lt-err">{err.goal}</p>}
         </div>
+
+        {minor && (
+          <div className="lt-field">
+            <label className="lt-consent">
+              <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required
+                aria-invalid={err.consent && !consent ? 'true' : undefined} aria-describedby={err.consent ? 'lt-consent-err' : undefined} />
+              <span>{CONSENT_LABEL}</span>
+            </label>
+            {err.consent && !consent && <p className="lt-err" id="lt-consent-err" role="alert">{err.consent}</p>}
+          </div>
+        )}
 
         <button type="submit" className="lt-btn lt-btn-wide" style={{ marginTop: 8 }}>
           اعرض نتيجتي ←

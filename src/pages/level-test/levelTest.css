@@ -214,6 +214,8 @@
 }
 .lt-input-num { font-family: var(--lt-num); direction: ltr; text-align: right; letter-spacing: 0.03em; }
 .lt-err { color: var(--lt-red); font-size: 0.8rem; margin-top: 7px; }
+.lt-consent { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding-block: 9px; line-height: 1.7; cursor: pointer; }
+.lt-consent input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: currentColor; }
 .lt-hint { color: var(--lt-t-faint); font-size: 0.78rem; margin-top: 7px; line-height: 1.7; }
 
 .lt-chips { display: flex; flex-wrap: wrap; gap: 9px; }

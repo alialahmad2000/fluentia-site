@@ -57,7 +57,7 @@ function touchOf(t) {
   return Object.keys(out).length ? out : undefined;
 }
 
-function validate(b) {
+export function validate(b) {
   if (!b || typeof b !== "object" || Array.isArray(b)) return { error: "bad_json" };
   if (typeof b.hp === "string" && b.hp.trim() !== "") return { error: "rejected" };
   if (!UUID4.test(String(b.submission_id || ""))) return { error: "invalid_submission_id" };
@@ -85,6 +85,13 @@ function validate(b) {
   if (b.extra && typeof b.extra === "object" && !Array.isArray(b.extra)) {
     const ex = {};
     for (const k of ["company", "team_size", "level", "from", "plan", "note"]) if (b.extra[k]) ex[k] = str(String(b.extra[k]), 200);
+    // The level test sends the age for 12 to 17 only: no entry without «ولي أمري موافق على تسجيلي», and the time is ours.
+    const age = Number(b.extra.age);
+    if (Number.isInteger(age) && age >= 12 && age <= 17) {
+      if (b.extra.minor_consent !== true) return { error: "minor_consent_required" };
+      ex.age = String(age);
+      ex.guardian_consent_at = new Date().toISOString();
+    }
     if (Object.keys(ex).length) out.extra = ex;
   }
   // QA entries only for the reserved test range, exactly like the primary endpoint.

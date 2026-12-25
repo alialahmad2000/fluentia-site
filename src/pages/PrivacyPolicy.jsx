@@ -176,10 +176,11 @@ export default function PrivacyPolicy() {
         (لأغراض قانونية ومحاسبية)، ثم تُحذف أو تُجعل مجهّلة الهوية.
       </P>
 
-      <H2>9. الأطفال</H2>
+      <H2>9. الأطفال ومن هم دون 18 عاماً</H2>
       <P>
-        لا نقدّم خدماتنا عن قصد للأطفال دون سن 12 عاماً دون موافقة وليّ الأمر. إذا علمنا أنّنا جمعنا
-        بيانات من طفل دون هذه الموافقة، سنحذفها فوراً.
+        من عمره أقل من 12 عاماً يسجّله وليّ أمره. ومن عمره من 12 إلى 17 عاماً يسجّل بنفسه بموافقة وليّ أمره: يؤكد
+        الموافقة عند التسجيل ونحفظ وقت تأكيدها، ولا نطلب منه اسم وليّ الأمر ولا رقمه. ومن عمره 18 عاماً فأكثر يسجّل
+        بنفسه. إذا علمنا أنّنا جمعنا بيانات دون الموافقة المطلوبة، سنحذفها فوراً.
       </P>
 
       <H2>10. التحديثات</H2>
@@ -315,8 +316,11 @@ export default function PrivacyPolicy() {
           </p>
           <p>
             <strong>Security:</strong> TLS 1.3 in transit, AES-256 at rest. <strong>Retention:</strong>{' '}
-            active subscription + 2 years, then deleted or anonymised. <strong>Children:</strong> we do
-            not knowingly serve under-12s without guardian consent.
+            active subscription + 2 years, then deleted or anonymised. <strong>Children and
+            under-18s:</strong> a child under 12 is registered by a guardian. Anyone aged 12 to 17 registers themselves with
+            their guardian's consent: they confirm it when registering and we save the time of that confirmation; we do not
+            ask for the guardian's name or phone number. Anyone aged 18 or over registers alone. If we learn that we
+            collected data without the required consent, we delete it immediately.
           </p>
           <p>
             <strong>Apps (Mac, iPhone, iPad) and the platform:</strong> the native apps and the web app

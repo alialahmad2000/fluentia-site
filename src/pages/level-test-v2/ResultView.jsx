@@ -15,6 +15,8 @@ import { PROGRAM_PAGES, pickMistakes, programOffer, recommend } from './recommen
 import ResultEmail from './ResultEmail';
 import { SaveFailed } from '../../lib/leads/LevelTestSaveNotice';
 import { sendLevelTestFallback } from '../../lib/leads/levelTestFallback';
+import { CONSENT_ERROR, CONSENT_ERROR_F, needsGuardianConsent } from '../../lib/minorConsent';
+import MinorConsent from './MinorConsent';
 import { drawShareCard } from './shareCard';
 import { openRegister, registerHref } from '../../register/open';
 
@@ -49,18 +51,27 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake, reopened 
 
   /* ─── Is the result with us? Normal save first, then the /register outage fallback, once each per try ─── */
   const saved = !!(run.contacted || run.fallbackSent);
-  const [saving, setSaving] = useState(!saved);
+  // A test finished on an older page, 12 to 17, never sent: the result shows, and it is sent once the box is ticked.
+  const [refused, setRefused] = useState(false);
+  const askConsent = !saved && ((needsGuardianConsent(run.age) && !run.minorConsent) || refused);
+  const [consent, setConsent] = useState(false);
+  const [consentErr, setConsentErr] = useState('');
+  const [saving, setSaving] = useState(!saved && !askConsent);
   const [again, setAgain] = useState(false); // the visitor asked for another try: the button stays where it was pressed
   const busy = useRef(null); // the save on its way: a second caller waits for the same one
-  const save = () => { busy.current ??= saveOnce().finally(() => { busy.current = null; }); return busy.current; };
+  const save = (given = false) => { busy.current ??= saveOnce(given === true).finally(() => { busy.current = null; }); return busy.current; };
   /** Tells whether the attempt itself was saved (the fallback only passes the phone number on). */
-  const saveOnce = async () => {
-    setSaving(true);
+  const saveOnce = async (given) => {
     const s = cur.current;
+    const agreed = given || !!s.minorConsent;
+    if (needsGuardianConsent(s.age) && !agreed) { setSaving(false); return false; } // nothing leaves the device before the box
+    setSaving(true);
     const att = await ensureAtt();
-    const res = att ? await submitContact(att, { phone: s.phone, goal: s.goal || null, age: s.age || null, name: s.name, ...resultFields(r), answers: s.trail }) : null;
+    const res = att ? await submitContact(att, { phone: s.phone, goal: s.goal || null, age: s.age || null, minor_consent: agreed, name: s.name, ...resultFields(r), answers: s.trail }) : null;
+    if (res?.error === 'minor_consent_required') { setRefused(true); setSaving(false); return false; }
+    if (given) { setRefused(false); patch({ minorConsent: true }); }
     const ok = !!res?.ok;
-    const viaFallback = !ok && !s.fallbackSent && await sendLevelTestFallback({ name: s.name, phone: s.phone, goal: s.goal, cefr: r.level.cefr, code: r.level.code, submissionId: s.fallbackId });
+    const viaFallback = !ok && !s.fallbackSent && await sendLevelTestFallback({ name: s.name, phone: s.phone, goal: s.goal, age: s.age, minorConsent: agreed, cefr: r.level.cefr, code: r.level.code, submissionId: s.fallbackId });
     if (ok || viaFallback) {
       // the first confirmed save counts the lead, unless an earlier one already did
       if (!s.leadTracked) trackContact({ attempt: att?.id || 'local', phone: s.phone, result: r });
@@ -197,11 +208,19 @@ export default function ResultView({ run, setRun, ensureAtt, onRetake, reopened 
       {/* The next step. The email box ends this card, never for someone who paid (rec.main is null). */}
       <section className="lt2-card lt2-nx" aria-labelledby="lt2-next" data-testid="lt2-rec" data-rule={rec.rule} aria-busy={offer === undefined}>
         <div className="lt2-save" role="status">
-          {saving && !saved ? <p>نحفظ نتيجتك…</p>
+          {askConsent && !saving ? null
+            : saving && !saved ? <p>نحفظ نتيجتك…</p>
             : !saved ? <p className="lt2-border" data-testid="lt2-unsaved"><SaveFailed /></p>
             : rec.main && !mainSent && <p data-testid="lt2-saved">{rec.main.register ? 'وصلتنا نتيجتك.' : 'وصلتنا نتيجتك، وبنتواصل معك على جوالك.'}</p>}
         </div>
-        {!saved && (!saving || again) && (
+        {askConsent && !saving && (
+          <div data-testid="lt2-consent">
+            <MinorConsent checked={consent} onChange={(v) => { setConsent(v); setConsentErr(''); }} invalid={!!consentErr} errorId="lt2-consent-err" />
+            {consentErr && <p className="lt2-err" id="lt2-consent-err" role="alert">{consentErr}</p>}
+            <button type="button" className="lt2-ghost" onClick={() => { if (consent) save(true); else setConsentErr(t(CONSENT_ERROR, CONSENT_ERROR_F)); }}>{t('احفظ نتيجتي', 'احفظي نتيجتي')}</button>
+          </div>
+        )}
+        {!saved && !(askConsent && !saving) && (!saving || again) && (
           <button type="button" className="lt2-ghost" aria-disabled={saving} onClick={() => { setAgain(true); save(); }}>{t('حاول مرة ثانية', 'حاولي مرة ثانية')}</button>
         )}
         {offer !== undefined && (

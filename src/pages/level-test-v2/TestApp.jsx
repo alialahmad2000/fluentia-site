@@ -16,10 +16,12 @@ import { GOALS, g } from './content';
 import { resultFields, saveProgress, startAttempt, submitContact, uploadVoice } from './api';
 import { ltEvent, trackContact } from './events';
 import { sendLevelTestFallback } from '../../lib/leads/levelTestFallback';
+import { CONSENT_ERROR, CONSENT_ERROR_F, needsGuardianConsent } from '../../lib/minorConsent';
 import { makeSaver } from './saver';
 import { addSeen, clearRun, hashStr, readRun, readSeen, runKind, writeRun } from './run';
 import { newSubmissionId } from '../../register/submit';
 import { cleanTyping, normalizePhone, toWesternDigits } from '../../register/phone';
+import MinorConsent from './MinorConsent';
 import SunMeter from './SunMeter';
 import LoadFailed from './LoadFailed';
 import ResultView, { loadNotes } from './ResultView';
@@ -45,7 +47,7 @@ function freshRun() {
   return {
     v: 1, seed: (Math.random() * 2 ** 31) >>> 0, att: null, phase: 'q', stage: 1,
     queue: [], idx: 0, responses: [], trail: [],
-    name: pre.name || '', gender: '', age: pre.age || '', goal: pre.goal || '', phone: pre.phone || '',
+    name: pre.name || '', gender: '', age: pre.age || '', goal: pre.goal || '', phone: pre.phone || '', minorConsent: false,
     listen: null, listeningSkipped: false, writing: '', writingPasted: false, voice: 'none',
     tabSwitches: 0, startedAt: Date.now(), result: null, contacted: false, contactPending: false, done: false, booked: null, paid: !!pre.paid,
   };
@@ -353,21 +355,22 @@ export default function TestApp({ fresh, onExit }) {
     body = <Voice gender={run.gender} ensureAtt={ensureAtt}
       onDone={(status) => { setRun((s) => ({ ...s, voice: status })); toTeaser(); }} />;
   } else if (run.phase === 'teaser') {
-    body = <Teaser run={run} onSubmit={async ({ phone, goal, age }) => {
+    body = <Teaser run={run} onSubmit={async ({ phone, goal, age, minorConsent }) => {
       const s = runRef.current;
       const att = await ensureAtt();
-      const payload = { phone, goal: goal || null, age: age || null, name: s.name, ...resultFields(s.result), answers: s.trail };
+      const payload = { phone, goal: goal || null, age: age || null, minor_consent: minorConsent, name: s.name, ...resultFields(s.result), answers: s.trail };
       const res = att ? await submitContact(att, payload) : { error: 'network' };
       if (res?.status === 429) return { error: 'too_many' };
+      if (res?.error === 'minor_consent_required') return { error: 'consent' };
       if (res?.status === 400) return { error: 'phone' };
       // A lead is counted only once it is really saved: here, or else by the /register outage fallback.
       const saved = !!res?.ok;
       const fallbackId = newSubmissionId();
-      const fallbackSent = !saved && await sendLevelTestFallback({ name: s.name, phone, goal, cefr: s.result.level.cefr, code: s.result.level.code, submissionId: fallbackId });
+      const fallbackSent = !saved && await sendLevelTestFallback({ name: s.name, phone, goal, age, minorConsent, cefr: s.result.level.cefr, code: s.result.level.code, submissionId: fallbackId });
       const leadTracked = saved || fallbackSent;
       if (leadTracked) trackContact({ attempt: att?.id || 'local', phone, result: s.result });
       addSeen(s.responses.map((r) => r.id).concat((s.listen?.blocks || []).map((b) => b.clip)));
-      setRun((x) => ({ ...x, phone, goal, age, phase: 'result', contacted: saved, contactPending: !saved, fallbackSent, fallbackId, leadTracked, done: true, doneAt: Date.now(), paid: isPaid(x, phone), writing: '', writingPasted: false })); // the typed text does not stay on the device once the test is sent
+      setRun((x) => ({ ...x, phone, goal, age, minorConsent, phase: 'result', contacted: saved, contactPending: !saved, fallbackSent, fallbackId, leadTracked, done: true, doneAt: Date.now(), paid: isPaid(x, phone), writing: '', writingPasted: false })); // the typed text does not stay on the device once the test is sent
       return { ok: true };
     }} />;
   } else if (run.phase === 'result') {
@@ -737,8 +740,11 @@ function Teaser({ run, onSubmit }) {
   const [phone, setPhone] = useState(run.phone || '');
   const [goal, setGoal] = useState(run.goal || '');
   const [age, setAge] = useState(String(run.age || ''));
+  const [consent, setConsent] = useState(!!run.minorConsent);
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
+  const minor = needsGuardianConsent(age);
+  const consentText = female ? CONSENT_ERROR_F : CONSENT_ERROR;
   const ageOk = !age || (Number(age) >= AGE.min && Number(age) <= AGE.max); // never dropped or cut in silence: the age decides what a minor sees
   const sending = useRef(false); // a double tap arrives before `busy` re-renders
   const go = async (e) => {
@@ -747,13 +753,15 @@ function Teaser({ run, onSubmit }) {
     const p = localPhone(phone);
     if (!p) { setErr(female ? 'اكتبي رقم جوال سعودي يبدأ بـ 5 (9 أرقام).' : 'اكتب رقم جوال سعودي يبدأ بـ 5 (9 أرقام).'); return; }
     if (!ageOk) { setErr(female ? 'تأكدي من العمر بالسنوات، أو اتركيه فاضي.' : 'تأكد من العمر بالسنوات، أو اتركه فاضي.'); return; }
+    if (minor && !consent) { setErr(consentText); return; }
     setBusy(true); setErr('');
     const a = age ? Number(age) : '';
     sending.current = true;
-    const r = await onSubmit({ phone: p, goal, age: a });
+    const r = await onSubmit({ phone: p, goal, age: a, minorConsent: minor && consent });
     sending.current = false;
     setBusy(false);
     if (r?.error === 'too_many') setErr(female ? 'هذا الرقم أكمل الاختبار 3 مرات اليوم. جرّبي بكرة.' : 'هذا الرقم أكمل الاختبار 3 مرات اليوم. جرّب بكرة.');
+    else if (r?.error === 'consent') setErr(consentText);
     else if (r?.error === 'phone') setErr(female ? 'تأكدي من الرقم وحاولي مرة ثانية.' : 'تأكد من الرقم وحاول مرة ثانية.');
   };
   return (
@@ -788,9 +796,14 @@ function Teaser({ run, onSubmit }) {
         <div className="lt2-field">
           <label htmlFor="lt2-age">العمر (اختياري)</label>
           <input id="lt2-age" className="lt2-input" type="text" inputMode="numeric" autoComplete="off" value={age} aria-invalid={!!err && !ageOk}
-            onChange={(e) => setAge(toWesternDigits(e.target.value).replace(/\D/g, '').slice(0, 3))} style={{ maxWidth: 140 }} dir="ltr" />
+            onChange={(e) => {
+              const next = toWesternDigits(e.target.value).replace(/\D/g, '').slice(0, 3);
+              setAge(next);
+              if (!needsGuardianConsent(next)) setConsent(false);
+            }} style={{ maxWidth: 140 }} dir="ltr" />
         </div>
-        {err && <p className="lt2-err" role="alert">{err}</p>}
+        {minor && <MinorConsent checked={consent} onChange={setConsent} invalid={!!err && !consent} errorId="lt2-teaser-err" />}
+        {err && <p className="lt2-err" id="lt2-teaser-err" role="alert">{err}</p>}
         <div className="lt2-actions">
           <button type="submit" className="lt2-cta is-block" disabled={busy}>{busy ? 'نجهّز النتيجة…' : female ? 'اعرضي نتيجتي' : 'اعرض نتيجتي'}</button>
         </div>
