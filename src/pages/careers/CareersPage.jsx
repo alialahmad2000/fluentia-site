@@ -1381,7 +1381,9 @@ export default function CareersPage({ lang = "ar", job = "" }) {
     <LangCtx.Provider value={en ? "en" : "ar"}>
     <LightPage path={basePath} lang={en ? "en" : "ar"} chunk="CareersPage">
     <div className="cr-root" data-chat-hide={inFlow || (jobSlug && role === posId(jobSlug)) ? "" : undefined} dir={en ? "ltr" : "rtl"} lang={en ? "en" : "ar"} style={{ "--rise": RISE_OF[stage] ?? 0 }}>
-      <style>{css}</style>
+      {/* innerHTML, as on /join: the server build leaves this CSS unminified, so as a text child it never matched the
+          browser bundle and React threw the whole prerendered page away (errors 425, 418, 422). Same rules either way. */}
+      <style dangerouslySetInnerHTML={{ __html: css }} />
       <Seo path={basePath} />
       {en ? <Helmet htmlAttributes={{ lang: "en", dir: "ltr" }} /> : null}
 
