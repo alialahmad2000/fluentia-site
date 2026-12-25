@@ -33,7 +33,7 @@ Sites: **S** = https://fluentia.academy · **A** = https://app.fluentia.academy 
 | WhatsApp | A working WhatsApp number | WAITING FOR ALI | none | Today: the value is empty on purpose, `check-contact` passes, no wa.me link to the academy on the site. The code part passed in E-QA. No customer can reach you on WhatsApp from these pages |
 | Carry 1 | «راسلنا» never covers content | PASS (part) | [S/](https://fluentia.academy/) | Today: no text under the button at 4 scroll points on 6 pages at 375. Not every page; not with the keyboard open |
 | Carry 2 | /careers prints well in Safari | NOT TESTED | [S/careers](https://fluentia.academy/careers) | Needs a real Safari print preview |
-| Carry 3 | Bot check (Turnstile) on careers | FAIL | [S/careers](https://fluentia.academy/careers) | Today: no widget and no site key. The code is ready; no widget exists yet (part 2, session list) |
+| Carry 3 | Bot check (Turnstile) on careers | FAIL | [S/careers](https://fluentia.academy/careers) | Today: no widget and no site key. F5: Cloudflare refused to create the widget (item 14). The form code needs three fixes before the check goes on |
 | Carry 4 | Free voice transcription fallback | NOT TESTED | signed-in students | A test would write student data. P8 ran one live call on one of 8 functions; code read today (shared ceiling 9000) |
 | Carry 5 | Seats end to end | PASS (part) | see SEATS | Same evidence and same gap as SEATS |
 | Carry 6 | N11 definition | PASS (part) | see N11 | Same evidence and same gaps as N11 |
@@ -62,9 +62,9 @@ Each one needs your account, payment, key, consent, phone or decision.
 
 3. **AI voice credit is empty (reported 2026-12-24, not rechecked).**
    Wrong: OpenAI, fal and ElevenLabs have no credit.
-   Cost: AI voice output is down. Speech to text runs only on the free fallback, capped at 9000 units a day shared by applicants and students. Three applicants were scored without transcription.
-   Do: add credit in the OpenAI, fal and ElevenLabs billing pages. Then have a session re-score `82cb9093`, `e1ff8c7c` and `99d4023c` (action `admin_reevaluate`; there is no button).
-   Recommend: top up one provider first, then re-score.
+   Cost: AI voice output is down. Speech to text runs only on the free fallback, capped at 9000 units a day shared by applicants and students. The three applicants scored without transcription have since been transcribed for free (see "Done").
+   Do: add credit in the OpenAI, fal and ElevenLabs billing pages.
+   Recommend: top up one provider first.
 
 4. **No working WhatsApp number.**
    Wrong: the number in the spec was banned on 2026-12-21, so the value is empty on purpose.
@@ -101,13 +101,24 @@ Each one needs your account, payment, key, consent, phone or decision.
     - A funnel session changed `?src=` links on /guide/step and /guide/ielts. Confirm that was intended.
     - Time in a program (`/student/program/…`) or in `/exam` does not count toward the study day. This was so before today. Should it?
     - Around 2027-01-05, decide from Search Console whether to split the interview guide.
+    - Applicant `82cb9093` (sales): the first score stays 55, «borderline». The second score is 34, «not qualified», because Arabic recordings are no longer scored. Decide on this one yourself.
+
+14. **Careers bot check (Turnstile): one Cloudflare permission.**
+    Wrong: the API token on this Mac may read widgets, but creating one was refused (403).
+    Cost: the careers form has only the hidden field, the timing check and the rate limits, as before.
+    Do: Cloudflare → My Profile → API Tokens → the token Fluentia uses on this Mac → Edit → add **Account · Turnstile · Edit** → save. Then tell a session "finish F5 item 1". It must first make the three form fixes listed in `HANDOFF-F.md` F5.
+    Recommend: the permission, not a widget made by hand, because the order of the steps matters.
+
+15. **Cloudflare Web Analytics still loads before consent.**
+    Wrong: the same token was refused the change (403). It needs Account Settings Edit, which is wide, so a click is better.
+    Cost: every visitor's browser contacts Cloudflare's analytics before choosing, on the site, the app and join.
+    Do: Cloudflare → Web Analytics → fluentia.academy → **Manage site** → choose **Enable with JS Snippet installation** → save. The analytics site stays, and nothing is added to pages by itself. Do not delete the site. One setting covers all three hosts (and www); nothing else public runs on that domain. Then a session checks the pages.
 
 ### Not waiting on you: a session can do these (say which)
 
-- **Cloudflare Web Analytics before consent** (still loads). The API token on this Mac can read the setting (`auto_install` is on). Changing it was not tried. If Cloudflare refuses the change, it is a dashboard click for you.
-- **Careers bot check (Turnstile).** The same token can list widgets (there are none). Creating one was not tried. Order: create the widget, set `VITE_TURNSTILE_SITEKEY` on `fluentia-site` and redeploy, **only then** set `HIRING_TURNSTILE_SECRET`.
+- **The three careers form fixes** that must come before the bot check (`HANDOFF-F.md` F5). The rest of that job waits for item 14.
 - **`supabase db push`** still refuses: the ledger and the files differ. See below.
-- After item 3: re-score applicants `82cb9093`, `e1ff8c7c`, `99d4023c` (`admin_reevaluate`). After item 4: set the number.
+- After item 4: set the number.
 - «VIP» still shows on noindex rollback copies (/home-v1, /home-dark, /join-v1, /join-classic; /v2, /v4, /cine, /cine2 share the components and were not rendered). Redirect them if wanted.
 - Watch the first real seat sale and the first real deleted lead who registers again.
 
@@ -132,6 +143,7 @@ Sessions apply each migration by itself through the **Supabase Management API** 
 | `npm run db:migrate` refused | Departed-staff check passes | `scripts/predeploy-check.sh` exits 0 |
 | Unit tests failing | 113 of 113 | 12 student routes added to the view registry (study time unchanged); two stale tests fixed. LMS `94d0d35a` |
 | Free voice fallback logged a paid cost; shadow attempt not saved | Fixed | F3 live calls; deployed code of the four functions equals main, `verify_jwt` false as before (also `level-test-submit`) |
+| Three applicants scored without transcription | Transcribed for free and given a second score beside the first, by the careers session. First score and status unchanged | F5 read the rows: every recording has a transcript. `e1ff8c7c` 58, second 67; `99d4023c` 50, second 66; `82cb9093` 55, second 34 (item 13) |
 | Cloudflare builds in progress | Finished | Site production = `8ae4fe9b`, app and join = `27012f26`, each the latest main at the first check. Other sessions kept pushing afterwards; at the second check site `cc10b23` and LMS `f6ff494f` were live and the next LMS build (`1335692b`) was running |
 
 ## What is still not tested
@@ -157,7 +169,7 @@ Full audit: `E-TRACKING.md` (measured 2026-12-24, before the changes).
 | No click, scroll, form, download or error events on most pages; some counted twice | One event layer across site, app and join |
 | Source of a lead was not kept | First and last touch saved on leads, CRM leads and students |
 | No analytics page in the admin | «تحليلات الموقع» in both admins |
-| Cloudflare beacon before consent | **Not changed** (part 2, session list) |
+| Cloudflare beacon before consent | **Not changed**: Cloudflare refused the token (item 15) |
 | CRM server ad events never succeed | **Not changed** (item 2) |
 
 **What the numbers mean from 24 December.**

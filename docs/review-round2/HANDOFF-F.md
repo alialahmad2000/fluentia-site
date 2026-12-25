@@ -9,7 +9,7 @@ Source: `FINAL-REPORT.md` part 2 (item numbers below). Ali said on 2026-12-25 to
 | F2 | **Wording and links (items 14, 17, 18):** partner code 30 days everywhere, one level test length (measured), em dash on /try, VIP pages redirect to /, hello@ to hi@, Telegram wording in the app | DONE |
 | F3 | **Developer side (items 16, 18):** `npm run db:migrate` works again, two failing unit tests, voice log cost for the free fallback, missing `library_shadow_attempts` row | DONE |
 | F4 | **Check and report:** verify F1 to F3 on production, update `FINAL-REPORT.md` and `E-QA.md` | DONE |
-| F5 | **What a session can still do from the report:** careers Turnstile, Cloudflare automatic Web Analytics off, re-score 3 applicants through the free transcription route | TODO |
+| F5 | **What a session can still do from the report:** careers Turnstile, Cloudflare automatic Web Analytics off, re-score 3 applicants through the free transcription route | DONE (items 1 and 2 refused by Cloudflare, wait for Ali) |
 
 ## Rules
 - Worktrees, both private to this job, branch `feat/r2-e`, shipped to main: site `~/worktrees/r2-e-site`, LMS `~/worktrees/r2-e-lms`. `git fetch`, `git rebase origin/main`, `git push origin HEAD:main`. `~/projects/fluentia-*` are shared trees: do not touch them.
@@ -96,3 +96,30 @@ LMS commit `2f0f2060`; app build green, `/student` renders (#root filled). No mi
 - Data changed: `crm_leads` `e00436ec…` `is_test` false → true (read back; still deleted).
 - `FINAL-REPORT.md`: «تنتظر علي» rewritten and renumbered, "Done on 2026-12-25" added, old item 9 corrected. `E-QA.md` notes updated.
 - Open, a session can do: Web Analytics setting, Turnstile widget, ledger alignment (listed in the report).
+
+### F5 (2026-12-25): DONE, with two items stopped by a missing Cloudflare permission
+**No live setting, secret, form code or application was changed.** Cloudflare token: `CLOUDFLARE_API_TOKEN` in `~/fluentia-autopilot/.env`, the one F4 used.
+
+**1. Careers bot check: stopped at the first step.** `POST challenges/widgets` answered 403 (code 10000). Read back: 0 widgets. So no site key, no redeploy, no `HIRING_TURNSTILE_SECRET` (no Turnstile secret of any name exists in Supabase). Needs **Account · Turnstile · Edit** on that token. Write access to the Pages project was not tested. Variable names on `fluentia-site` now: Production `FALLBACK_DRAIN_SECRET`, `HIRING_STT_SECRET`, `NODE_VERSION`, `VITE_SUPABASE_ANON_KEY`, `VITE_SUPABASE_URL`; Preview the last three.
+
+What happens once the secret is set, from reading `hiring-interview` and `CareersPage.jsx` (not run):
+- Widget cannot load, or Cloudflare's check is unreachable or the secret is wrong: the applicant gets through (a widget that cannot load: at most 20 an hour for everyone together, then «try later» with the form kept).
+- Token expired during a long form: the widget renews it by itself.
+- **Fix first, a:** a page opened before the deploy has no widget and does not say so, so it is refused every time, and the message tells the person to refresh, which empties the form and the chosen CV. The server should accept such starts under the same shared limit, at least for some weeks.
+- **Fix first, b:** a rejected or expired token keeps the form and gets a new token, so pressing again works, but the message still says "refresh the page". It should say that the details are kept and to press again.
+- **Fix first, c:** if the widget loads but never answers, the start button stays disabled with no way out. It needs a time limit that opens the form as "check unavailable".
+- Not fixed now: the item stopped, and they cannot be tried against a real widget.
+
+**2. Web Analytics: refused.** Before: one analytics site for the zone `fluentia.academy`, `auto_install` true, enabled, `lite` true (EU visitors excluded), created 2026-09-21. `PUT rum/site_info` with `auto_install: false` answered 403 (code 10000); read back unchanged. The beacon is still in the served HTML of /, /careers, /en/careers, app /login and join (it shows only when curl sends browser headers). The API needs Account Settings Write; the dashboard click is in the report, item 15. The zone's proxied names are the three hosts and www.
+
+**3. Three applicants: already done, so nothing was run.** The careers session transcribed them through the free Workers AI route and wrote a second score beside the first (`hr_applications.rescore`); the first score, verdict and status did not move. Read in F5: all recordings have a transcript.
+
+| id | score kept | second score | transcript |
+|---|---|---|---|
+| e1ff8c7c | 58 | 67 | yes |
+| 99d4023c | 50 | 66 | yes |
+| 82cb9093 | 55 | 34 (lower, not used) | yes |
+
+By the careers rule of 12-25, Arabic recordings are transcribed for reading and never scored, so `82cb9093` rests on its written answers; the other two include the English recording.
+**Do not run `admin_reevaluate` on these:** it writes over the first score and can move the status by itself.
+**Blockers:** items 14 and 15 of the report.

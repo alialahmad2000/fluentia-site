@@ -29,7 +29,7 @@ S = https://fluentia.academy · A = https://app.fluentia.academy
 | WhatsApp | One constant, stays null (spec number is banned) | `check-contact.mjs`, served files | PASS | `whatsapp: null` app = edge = site; no wa.me link in any served file; the phone number appears only as call links |
 | Carry 1 | «راسلنا» never covers content | not checkable by text; browser (P9b) | PASS | 375×667, top to bottom on home, a long guide, /executive form, /tools/cv: «راسلنا» overlaps no text or control; hidden on checkout. With the keyboard open: NOT TESTED (real iPhone) |
 | Carry 2 | /careers prints well in Safari | served HTML; browser (P9b) | NOT TESTED | Needs a real Safari print preview |
-| Carry 3 | Turnstile on careers | P8 handoff, not re-testable by text | FAIL | Code is deployed but the check is **off**: no widget or keys. Needs Ali (steps under P8 «تنتظر علي») Unchanged in P9b |
+| Carry 3 | Turnstile on careers | P8 handoff, not re-testable by text | FAIL | Code is deployed but the check is **off**: no widget or keys. F5: creating the widget was refused, needs a token permission (`FINAL-REPORT.md` item 14) |
 | Carry 4 | Free voice transcription fallback for signed-in students | repo code + SQL; browser (P9b) | NOT TESTED | A test recording would write student data and spend AI quota, outside this read-only pass. Code order and P8's one live test stand |
 | Carry 5 | Seats end to end | see SEATS; browser (P9b) | PASS | Same as SEATS (decrement not tested) |
 | Carry 6 | N11 definition | see N11; browser (P9b) | PASS | Same as N11 |
