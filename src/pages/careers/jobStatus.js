@@ -22,6 +22,27 @@ export async function fetchJobs() {
     return Object.fromEntries(rows.map((r) => [r.slug, r]));
   } catch { return null; }
 }
+/**
+ * The list pages (/careers, /en/careers) are prerendered with the jobs that were open at build time
+ * (scripts/jobs-snapshot.mjs). The same rows travel in the page as <script id="fl-jobs">, so the first browser
+ * render matches the HTML; the live call then corrects them. undefined = this page carries no snapshot.
+ */
+export function builtJobs() {
+  if (typeof document === "undefined") return globalThis.__FL_JOBS__;
+  try {
+    const el = document.getElementById("fl-jobs");
+    return el ? JSON.parse(el.textContent) : undefined;
+  } catch { return undefined; }
+}
+/** After mount: drop a built job whose closing date has passed since the build (not checked on the first render,
+ *  which has to match the HTML). Matters only while the live call is slow or failing. */
+export function pruneBuilt(jobs) {
+  if (!jobs) return jobs;
+  const today = riyadhToday();
+  const keep = Object.entries(jobs).filter(([, r]) => !(r.closes && today > r.closes));
+  return keep.length === Object.keys(jobs).length ? jobs : Object.fromEntries(keep);
+}
+
 export function countView(slug) { rpc("hr_job_view", { p_slug: slug }).catch(() => {}); }
 
 const riyadhToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Riyadh", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());

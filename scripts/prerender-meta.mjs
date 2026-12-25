@@ -33,6 +33,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { ARTICLES } from "../src/content/articles.js";
+import { openJobsSnapshot, withJobsSnapshot, JOB_LIST_ROUTES } from "./jobs-snapshot.mjs";
 import { PRERENDER_ROUTES, SITE, articleSeo, journalSeo, resolveSeo, storySeo, workPageSeo } from "../src/content/seo.js";
 import { ALL_STORIES } from "../src/data/stories.js";
 import { JOURNAL } from "../src/content/journal/index.js";
@@ -427,11 +428,18 @@ const targets = [
   ...ALL_STORIES.map((story) => storySeo(story)),
 ];
 
+// /careers lists the jobs that are open right now; null (status unreadable) = prerender without the list.
+const openJobs = await openJobsSnapshot(ROOT);
+
 let written = 0;
 for (const seo of targets) {
   const file = outFile(seo.path);
   await mkdir(dirname(file), { recursive: true });
+  const jobs = JOB_LIST_ROUTES.has(seo.path) ? openJobs : null;
+  if (jobs) globalThis.__FL_JOBS__ = jobs;
   let page = deferMain(chunkHead(await withBody(inject(template, seo), seo.path), seo.path), seo.path);
+  delete globalThis.__FL_JOBS__;
+  if (jobs) page = withJobsSnapshot(page, jobs, seo.path);
   page = withBreadcrumb(page, seo);
   // Routes on the light design: the browser chrome takes the navy header's colour. The pay pages keep their own cream header.
   if (LIGHT_THEME_ROUTES.has(seo.path)) page = page.replace(/<meta name="theme-color" content="[^"]*"\s*\/?>/, `<meta name="theme-color" content="${isLightThemeOnly(seo.path) ? LIGHT_THEME_COLOR : HEADER_THEME_COLOR}" />`);

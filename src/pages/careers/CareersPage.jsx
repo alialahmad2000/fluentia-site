@@ -30,7 +30,7 @@ import {
 import JobView, { JobRows } from "./JobView";
 import { JOB_CONTENT } from "./jobsContent";
 import { JOB_SLUGS, jobPath } from "./jobSlugs";
-import { fetchJobs, countView, jobState } from "./jobStatus";
+import { fetchJobs, countView, jobState, builtJobs, pruneBuilt } from "./jobStatus";
 // inner-light P9: on the light system (site header + footer, light tokens). Words, links, events, the bot, the
 // recording and every call are unchanged; the old LegalFooter's links are in the site footer.
 import { LightPage } from "../../inner-light";
@@ -1054,7 +1054,9 @@ export default function CareersPage({ lang = "ar", job = "" }) {
   const en = lang === "en";
   const jobSlug = job && JOB_CONTENT[job] ? job : "";
   const basePath = jobSlug ? jobPath(jobSlug, en) : en ? "/en/careers" : "/careers";
-  const [jobs, setJobs] = useState(undefined); // live status from hr_jobs_public; undefined = not loaded yet, null = the call failed
+  // live status from hr_jobs_public; undefined = not loaded yet, null = the call failed. The list pages start
+  // from the open jobs prerendered into them; a job page starts unknown.
+  const [jobs, setJobs] = useState(() => (jobSlug ? undefined : builtJobs()));
   const counted = useRef("");
   setApiLang(lang); // module-level, read by every call(): the edge answers this page's language
   const R = rolesFor(en);
@@ -1081,8 +1083,8 @@ export default function CareersPage({ lang = "ar", job = "" }) {
   const [pledge, setPledge] = useState(null); // the trial-commitment pledge: the last step before submitting
   const [pledgeMsg, setPledgeMsg] = useState(""); // set after «ما أقدر ألتزم»
   const [preview, setPreview] = useState(false); // read after hydration: the prerendered HTML has no query string
-  // the list page says we are hiring for leadership only once the live status confirms an open job, so the
-  // prerendered page (and a visit while every job is hidden, paused or past) promises nothing it cannot show
+  // the list page says we are hiring for leadership only when the status (built in, then live) has an open job,
+  // so a visit while every job is hidden, paused or past promises nothing it cannot show
   const noLead = !preview && !(jobs && JOB_SLUGS.some((x) => jobState(jobs, x) === "open"));
   const formRef = useRef(null);
   const gender = app?.basics?.gender || "";
@@ -1092,7 +1094,9 @@ export default function CareersPage({ lang = "ar", job = "" }) {
     setSaved({ sales: loadSaved("sales"), trainer: loadSaved("trainer"), general: loadSaved("general"),
       ...Object.fromEntries(JOB_SLUGS.map((sl) => [posId(sl), loadSaved(posId(sl))])) });
     if (!isPreview()) {
-      fetchJobs().then(setJobs);
+      setJobs(pruneBuilt);
+      // a failed call keeps the prerendered list
+      fetchJobs().then((live) => setJobs((built) => live ?? built ?? null));
       if (jobSlug && counted.current !== jobSlug) { counted.current = jobSlug; countView(jobSlug); }
     }
     const params = new URLSearchParams(window.location.search);
