@@ -19,6 +19,7 @@ export function shortWhy(text) {
 
 const WEAK = new Set("a an the i you he she it we they me him her us them my your his its our their is are was were am be do does did have has had to of in on at by for with and or so that this these those not no".split(" "));
 const LETTER = /[A-Za-z0-9'’]/;
+const OPENS = /^(?:who|what|which|where|when|whenever|why|how|while|if|unless|before|after|since|until|once|both|either|neither|never|only|would|could|can|let's|yes|no|open|let|who's|somebody|yesterday|today|tomorrow|shh|most|many|one|all|every|[a-z]+ing)$/i;
 /** Where `bit` stands in `text` as whole words, or null. */
 function find(text, bit, from = 0) {
   const low = text.toLowerCase(), want = bit.toLowerCase();
@@ -32,24 +33,28 @@ const english = (t) => (String(t || "").match(/[A-Za-z][A-Za-z0-9'’ -]*[A-Za-z
 /** The explanation names a word only to say that it is NOT the clue: the nearest noun, a word in between, a phrase that only describes. */
 const DECOY = /^\s*(?:أقرب|(?:،\s*)?[^.؟!،A-Za-z]{0,24}(?:لا|ما) [تي]غير|تصفه(?=[\s،.])|(?:تصف|تبين)[^.؟!،A-Za-z]{0,14}فقط)/, JOINS = /يربط[^.؟!]{0,14}$/
 const decoy = (line, bit) => { const r = find(line, bit); return !!r && (DECOY.test(line.slice(r[1])) || JOINS.test(line.slice(0, r[0]))) }
-/** → [{ s, e, kind: 'sign' | 'wrong' }]. `wrong` is the word to repair in «which word is wrong». */
+// The rule of the program itself (fluentia-lms src/programs/learn/exam/step.js). Change both together.
+/**
+ * What lights up in the sentence after answering: the words the explanation points at that the sentence itself has.
+ * Only the first line of it, the one on the screen, and only where the clue is a word: a question on capitals, punctuation or order has none.
+ * → [{ s, e, kind: 'sign' | 'wrong' }] in the order of the sentence. `wrong` is the word to repair in «which word is wrong».
+ */
 export function signals(q, fb) {
-  const text = String(q?.prompt || ""), out = [], opts = (q?.options || []).map((o) => o.t.toLowerCase().trim());
-  if (!text || !fb?.explanation_ar) return out;
-  const from = q.qtype === "error_choice" ? text.indexOf("\n") + 1 : 0;
-  const free = (r) => r && !out.some((x) => r[0] < x.e && r[1] > x.s);
-  if (q.qtype === "error_choice") {
-    const a = q.options.find((o) => o.k === fb.answer), r = a && find(text, a.t, from);
-    if (r) out.push({ s: r[0], e: r[1], kind: "wrong" });
+  const text = String(q?.prompt || ''), out = [], opts = (q?.options || []).map((o) => o.t.toLowerCase().trim())
+  if (!text || !fb?.explanation_ar) return out
+  const from = q.qtype === 'error_choice' ? text.indexOf('\n') + 1 : 0, free = (r) => r && !out.some((x) => r[0] < x.e && r[1] > x.s)
+  if (q.qtype === 'error_choice') { const a = q.options.find((o) => o.k === fb.answer), r = a && find(text, a.t, from); if (r) out.push({ s: r[0], e: r[1], kind: 'wrong' }) }
+  if (!/^(mcq_gap|error_choice)$/.test(q.qtype) || /:(capitalization|punctuation|coherence)$/.test(q.skill || '')) return out
+  const line = shortWhy(fb.explanation_ar).line
+  for (const bit of english(line)) {
+    if (out.filter((x) => x.kind === 'sign').length === 2) break
+    if (opts.includes(bit.toLowerCase()) || bit.split(/\s+/).every((w) => WEAK.has(w.toLowerCase())) || decoy(line, bit)) continue
+    const r = find(text, bit, from), name = r && !/\s/.test(bit) && /^[A-Z][a-z]/.test(bit) && (/^[:'’]/.test(text.slice(r[1])) || /[a-z,]\s$/.test(text.slice(0, r[0]))) // a person's name says nothing
+    const who = r && !name && !/\s/.test(bit) && /^[A-Z][a-z]/.test(bit) && /(?:^|[.?!:\n]\s*)$/.test(text.slice(0, r[0])) && !OPENS.test(bit) && !/:(agreement|reflexive|auxiliary_form|error_identification)$/.test(q.skill || '')
+    const cut = r && (/^(?:\.[a-z]|:\d|\.\s?[A-Z][a-z]+ and\b)/.test(text.slice(r[1])) || /[a-z]\.$/.test(text.slice(0, r[0])) || /^(?:Mrs?|Ms|Dr)$/.test(bit)) // half of «3 p.m.», «6:30» or «Mrs. Hill»
+    if (!name && !who && !cut && free(r)) out.push({ s: r[0], e: r[1], kind: 'sign' })
   }
-  for (const bit of english(fb.explanation_ar)) {
-    if (out.filter((x) => x.kind === "sign").length === 2) break;
-    if (opts.includes(bit.toLowerCase()) || bit.split(/\s+/).every((w) => WEAK.has(w.toLowerCase()))) continue;
-    const r = find(text, bit, from);
-    const name = r && !/\s/.test(bit) && /^[A-Z][a-z]/.test(bit) && (/^[:'’]/.test(text.slice(r[1])) || /[a-z,]\s$/.test(text.slice(0, r[0]))); // a person's name says nothing
-    if (!name && free(r)) out.push({ s: r[0], e: r[1], kind: "sign" });
-  }
-  return out.sort((a, b) => a.s - b.s);
+  return out.sort((a, b) => a.s - b.s)
 }
 
 /** The sentence in pieces: plain, lit, and the gap with the right words in it. */
