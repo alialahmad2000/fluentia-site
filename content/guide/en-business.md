@@ -12,7 +12,7 @@ h1: Online English Training for Employees and Companies in Saudi Arabia
 crumb: For companies
 summary: English training for company employees. Live Google Meet classes, groups of up to 7 or 1:1, from SAR {{price:asas}} to SAR {{price:fardi_intensive}} per employee a month, with a quote based on headcount.
 datePublished: 2026-12-22
-dateModified: 2026-12-22
+dateModified: 2026-12-25
 related: en/about, business, pricing
 cta: business_en
 howto: false
@@ -64,7 +64,7 @@ Ask us about the details of the report when you contact us.
 - **A six-level curriculum** (Pre-A1 to C1) with 72 units on the Fluentia platform, which works on phones and computers.
 - **English at work:** one-to-one training follows a curriculum built on the employee's field and real work situations, with practice for job interviews, presentations and public speaking.
 - **Field vocabulary:** free [work English glossaries](/work-english) cover 11 areas, including medicine, accounting, banking, engineering, IT and HR.
-- **IELTS:** preparation is included only in the Private and Intensive private packages.
+- **IELTS:** preparation with a trainer is included only in the Private and Intensive private packages. For self-study there is a separate [IELTS program](/ielts){{soon_en:ielts}}.
 - **STEP:** a separate [STEP self-study program](/step) (Arabic page), outside the packages, with no trainer and no live classes.
 
 ## Example of a team training schedule
@@ -135,4 +135,4 @@ No. All classes are live and online on Google Meet, so employees can join from t
 Each employee's subscription is monthly with no long commitment, and can be stopped at the end of any month.
 
 ### Do you prepare employees for IELTS or STEP?
-IELTS preparation is included only in the Private and Intensive private packages. For STEP there is a separate [self-study program](/step), outside the packages.
+IELTS preparation with a trainer is included only in the Private and Intensive private packages. Outside the packages there are two self-study programs without a trainer: [IELTS](/ielts){{soon_en:ielts}} and [STEP](/step).

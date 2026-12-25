@@ -9,7 +9,7 @@ h1: Fluentia Academy (أكاديمية طلاقة) — Online English Academy in
 crumb: About Fluentia (English)
 summary: Saudi online English academy for adults. Live Google Meet classes, groups of up to 7 or 1:1, live-class packages from SAR {{price:asas}} to SAR {{price:fardi_intensive}} a month.
 datePublished: 2026-10-27
-dateModified: 2026-12-22
+dateModified: 2026-12-25
 related: en/business, about, pricing, faq
 cta: home
 howto: false
@@ -45,7 +45,7 @@ Fluentia Academy teaches adults. Companies and HR teams can read about [online E
 
 - foundation from zero,
 - improving conversation,
-- IELTS preparation (private training only),
+- IELTS preparation (with a trainer in private training only, or a separate [self-study program](/ielts){{soon_en:ielts}}),
 - English for work,
 - study or a scholarship abroad,
 - travel and daily life.

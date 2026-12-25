@@ -12,7 +12,7 @@ h1: معهد إنجليزي أونلاين في الرياض: حصص مباشر�
 crumb: إنجليزي أونلاين في الرياض
 summary: إنجليزي أونلاين لسكان الرياض: حصص مباشرة بعد الدوام مع مدربين سعوديين، من 780 إلى 3,100 ر.س شهرياً، بلا فرع ولا تنقّل.
 datePublished: 2026-12-18
-dateModified: 2026-12-18
+dateModified: 2026-12-25
 related: online-english-riyadh-jeddah-dammam, online-english-saudi-arabia, how-to-choose-online-english-academy, group-vs-private, english-for-employees, english-course-prices-saudi
 cta: home
 howto: false
@@ -103,4 +103,4 @@ ld: service
 نعم، تشترك من صفحة الباقة، وإذا كان الدفع متوقفاً مؤقتاً [سجّل اهتمامك](/register?pkg=unsure&from=guide_riyadh) ونتواصل معك خلال 24 ساعة بالبديل المناسب.
 
 ### هل تقدّمون تحضير IELTS؟
-نعم، داخل التدريب الفردي والمكثّف وبنفس سعر الباقة، بلا ضمان لدرجة محددة.
+نعم. مع مدرب داخل التدريب الفردي والمكثّف وبنفس سعر الباقة، وللدراسة الذاتية [برنامج آيلتس](/ielts){{soon:ielts}}، بلا ضمان لدرجة محددة.

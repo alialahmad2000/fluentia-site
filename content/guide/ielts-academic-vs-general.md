@@ -9,7 +9,7 @@ h1: IELTS Academic أم General Training: أي نوع يُطلب للابتعا�
 crumb: IELTS Academic أم General
 summary: الفرق بين IELTS Academic وGeneral Training في القراءة والكتابة، وأي نوع تطلبه جهات الابتعاث والجامعات وهيئات التمريض والهجرة.
 datePublished: 2026-12-09
-dateModified: 2026-12-21
+dateModified: 2026-12-25
 related: ielts, ielts-test-fee-saudi, scholarship-english-requirements, ielts-requirements-saudi-universities, ielts-for-nurses-health-saudi, ielts-private-training, ielts-preparation-online-saudi
 cta: private
 howto: false
@@ -56,7 +56,9 @@ author: organization
 
 ## وش نقدّم في طلاقة؟
 
-التحضير لـ IELTS في أكاديمية طلاقة داخل التدريب الفردي ({{price:fardi}} ر.س شهرياً) والتدريب الفردي المكثّف ({{price:fardi_intensive}} ر.س شهرياً)، والمنهج يُبنى حول هدف المتعلّم والدرجة التي تطلبها الجهة. ولا يوجد ضمان لدرجة محددة. التفاصيل في [التحضير لـ IELTS خصوصي أونلاين](/guide/ielts-private-training)، وكل صفحات IELTS في [دليل IELTS](/guide/ielts).
+التحضير لـ IELTS مع مدرب في أكاديمية طلاقة داخل التدريب الفردي ({{price:fardi}} ر.س شهرياً) والتدريب الفردي المكثّف ({{price:fardi_intensive}} ر.س شهرياً)، والمنهج يُبنى حول هدف المتعلّم والدرجة التي تطلبها الجهة. ولا يوجد ضمان لدرجة محددة. التفاصيل في [التحضير لـ IELTS خصوصي أونلاين](/guide/ielts-private-training)، وكل صفحات IELTS في [دليل IELTS](/guide/ielts).
+
+{{ielts_program}}
 
 ## أسئلة شائعة
 
@@ -76,7 +78,7 @@ ielts.org وIDP يذكران General Training لمن يهاجر إلى أستر�
 نعم، 1,705 ر.س للاختبار على الكمبيوتر عند IDP وBritish Council في السعودية، حسب صفحاتهما بتاريخ 9 ديسمبر 2026.
 
 ### كيف يبدأ التحضير لـ IELTS في أكاديمية طلاقة؟
-بالاشتراك من [صفحة الباقات](/prices). والتدريب الفردي نرتّب معك فيه موعد أول حصة حسب جدولك. والتحضير داخل التدريب الفردي ({{price:fardi}} ر.س شهرياً) أو المكثّف ({{price:fardi_intensive}} ر.س شهرياً).
+بالاشتراك من [صفحة الباقات](/prices). والتدريب الفردي نرتّب معك فيه موعد أول حصة حسب جدولك. والتحضير مع مدرب داخل التدريب الفردي ({{price:fardi}} ر.س شهرياً) أو المكثّف ({{price:fardi_intensive}} ر.س شهرياً). وللدراسة الذاتية على نمط Academic [برنامج آيلتس](/ielts){{soon:ielts}}.
 
 ## المصادر وتاريخ المراجعة
 

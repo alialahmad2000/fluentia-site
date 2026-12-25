@@ -12,7 +12,7 @@ h1: حساب درجة الآيلتس: حاسبة الدرجة الكلية وت�
 crumb: حاسبة درجة الآيلتس
 summary: ثلاث أدوات مجانية: الدرجة الكلية من المهارات الأربع، وتحويل الإجابات الصحيحة إلى Band تقريبي، وكم تحتاج في المهارة الأخيرة لتصل إلى درجتك.
 datePublished: 2026-12-21
-dateModified: 2026-12-21
+dateModified: 2026-12-25
 related: tools-step-to-ielts, ielts, ielts-academic-vs-general, ielts-test-fee-saudi, ielts-private-training
 cta: tools
 ld: webapp
@@ -55,6 +55,8 @@ author: organization
 اختر الدرجة الكلية التي تبغاها، ثم درجاتك في ثلاث مهارات، وتعرف أقل درجة تحتاجها في المهارة الرابعة. إذا كان الوصول مستحيلاً تقول لك الأداة «لا يمكن».
 
 {{tools_ielts_need}}
+
+{{ielts_program}}
 
 ## على ماذا تُقيَّم الكتابة والمحادثة؟
 

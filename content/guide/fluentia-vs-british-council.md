@@ -9,7 +9,7 @@ h1: أكاديمية طلاقة أم British Council؟ مقارنة لتعلّم
 crumb: طلاقة مقابل British Council
 summary: مقارنة عادلة بين أكاديمية طلاقة وBritish Council (المجلس الثقافي البريطاني): الشكل وحجم الصف والأسعار المنشورة واختبار IELTS، مع المصادر.
 datePublished: 2026-12-09
-dateModified: 2026-12-18
+dateModified: 2026-12-25
 related: online-english-academies-saudi-compared-2026, ielts-private-training, english-course-prices-saudi, group-vs-private
 cta: home
 howto: false
@@ -55,7 +55,7 @@ British Council (المجلس الثقافي البريطاني) يقدّم في
 ## أين لا تكون طلاقة خياراً مناسباً؟
 
 - **تحتاج الحضور في مركز:** طلاقة أونلاين فقط.
-- **تحتاج TOEFL:** قريباً. أما STEP فله [برنامج ستيب للدراسة الذاتية](/step) منفصل عن الباقات، وIELTS ضمن التدريب الفردي فقط.
+- **تحتاج TOEFL:** قريباً. أما STEP فله [برنامج ستيب للدراسة الذاتية](/step) منفصل عن الباقات، وIELTS مع مدرب ضمن التدريب الفردي، وللدراسة الذاتية [برنامج آيلتس](/ielts){{soon:ielts}}.
 - **تبحث عن أرخص حصة:** أكاديمية طلاقة تقول عن نفسها إنها ليست الأرخص.
 
 ## هل يمكن الجمع بينهما؟

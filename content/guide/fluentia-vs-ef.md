@@ -9,7 +9,7 @@ h1: أكاديمية طلاقة أم EF English Live؟ مقارنة لتعلّم
 crumb: طلاقة مقابل EF
 summary: مقارنة عادلة بين أكاديمية طلاقة وEF English Live: الصيغة والتسعير والمتابعة، مع مصادر معلومات EF وتاريخ المراجعة.
 datePublished: 2026-12-08
-dateModified: 2026-12-18
+dateModified: 2026-12-25
 related: online-english-academies-saudi-compared-2026, how-to-choose-online-english-academy, apps-vs-tutor-vs-academy, english-course-prices-saudi
 cta: home
 howto: false
@@ -45,7 +45,7 @@ EF English Live منصّة أونلاين دولية تابعة لمجموعة E
 ## أين لا تكون طلاقة الخيار المناسب؟
 
 - **تحتاج حجزاً مرناً في أي ساعة:** مجموعاتنا في وقت ثابت بعد الساعة 8 مساءً.
-- **تحتاج TOEFL:** قريباً. أما STEP فله [برنامج ستيب للدراسة الذاتية](/step) منفصل عن الباقات، وIELTS ضمن التدريب الفردي فقط.
+- **تحتاج TOEFL:** قريباً. أما STEP فله [برنامج ستيب للدراسة الذاتية](/step) منفصل عن الباقات، وIELTS مع مدرب ضمن التدريب الفردي، وللدراسة الذاتية [برنامج آيلتس](/ielts){{soon:ielts}}.
 - **تبحث عن الأرخص:** طلاقة ليست الأرخص ولا تسعى لذلك.
 
 ## متى ما تكون طلاقة الخيار الأنسب؟

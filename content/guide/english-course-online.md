@@ -12,7 +12,7 @@ h1: كورس إنجليزي أونلاين للكبار: أي باقة تناس�
 crumb: كورس إنجليزي أونلاين
 summary: كورس إنجليزي أونلاين للكبار بحصص مباشرة مع مدربين سعوديين، من {{price:asas}} ريال شهرياً في المجموعات و{{price:fardi}} للتدريب الفردي، وكيف تختار الباقة.
 datePublished: 2026-12-18
-dateModified: 2026-12-18
+dateModified: 2026-12-25
 related: english-course-prices-saudi, english-conversation-course, group-vs-private, online-english-saudi-arabia, how-it-works, english-from-zero
 cta: home
 howto: false
@@ -88,4 +88,4 @@ ld: course
 نعم، الاشتراك شهري، وتقدر توقف التجديد في أي وقت: الشهر القادم لا يُحتسب، أما الشهر الحالي فمحسوب. التفاصيل في [سياسة الاشتراك](/subscription-policy).
 
 ### هل أقدر أحضّر IELTS في الكورس؟
-نعم، لكن ضمن التدريب الفردي والتدريب الفردي المكثّف فقط، وبنفس سعر الباقة. التفاصيل في [التحضير لـ IELTS خصوصي](/guide/ielts-private-training).
+نعم. مع مدرب ضمن التدريب الفردي والتدريب الفردي المكثّف فقط، وبنفس سعر الباقة. وللدراسة الذاتية [برنامج آيلتس](/ielts){{soon:ielts}}، منفصل عن الباقات. التفاصيل في [التحضير لـ IELTS خصوصي](/guide/ielts-private-training).

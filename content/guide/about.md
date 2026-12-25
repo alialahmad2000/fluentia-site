@@ -9,7 +9,7 @@ h1: ما هي أكاديمية طلاقة؟
 crumb: عن أكاديمية طلاقة
 summary: أكاديمية سعودية للإنجليزي أونلاين للكبار، حصص مباشرة على Google Meet في مجموعات حتى 7 طلاب أو فردياً، ومنصّة من 6 مستويات.
 datePublished: 2026-10-27
-dateModified: 2026-12-18
+dateModified: 2026-12-25
 related: pricing, how-it-works, faq, is-fluentia-legit, online-english-academies-saudi-compared-2026
 cta: home
 howto: false
@@ -37,7 +37,7 @@ lang: ar
 
 - تأسيس من الصفر.
 - تطوير المحادثة.
-- الاستعداد لاختبار IELTS (ضمن التدريب الفردي فقط).
+- الاستعداد لاختبار IELTS (مع مدرب ضمن التدريب الفردي، أو بالدراسة الذاتية في [برنامج آيلتس](/ielts){{soon:ielts}}).
 - الإنجليزي للعمل.
 - الدراسة أو الابتعاث.
 - السفر والحياة.

@@ -9,7 +9,7 @@ h1: أكاديمية طلاقة أم Wall Street English؟ مقارنة لتعل
 crumb: طلاقة مقابل Wall Street English
 summary: مقارنة عادلة بين أكاديمية طلاقة وWall Street English: المراكز والأونلاين وحجم الصف ومدة الدورات والأسعار، مع المصادر وتاريخ المراجعة.
 datePublished: 2026-12-09
-dateModified: 2026-12-18
+dateModified: 2026-12-25
 related: online-english-academies-saudi-compared-2026, group-vs-private, english-course-prices-saudi, how-to-choose-online-english-academy
 cta: home
 howto: false
@@ -53,7 +53,7 @@ Wall Street English يعلّم الإنجليزي للكبار منذ 1972 حس�
 
 - **تحتاج الحضور في مركز:** طلاقة أونلاين فقط.
 - **تريد أصغر مجموعة ممكنة:** مجموعات طلاقة حتى 7 متعلّمين، وصفوف Wall Street English حتى 4.
-- **تحتاج TOEFL:** قريباً. أما STEP فله [برنامج ستيب للدراسة الذاتية](/step) منفصل عن الباقات، وIELTS ضمن التدريب الفردي فقط.
+- **تحتاج TOEFL:** قريباً. أما STEP فله [برنامج ستيب للدراسة الذاتية](/step) منفصل عن الباقات، وIELTS مع مدرب ضمن التدريب الفردي، وللدراسة الذاتية [برنامج آيلتس](/ielts){{soon:ielts}}.
 
 ولمقارنة جهات أخرى: [مقارنة أكاديميات الإنجليزي أونلاين في السعودية 2026](/guide/online-english-academies-saudi-compared-2026).
 

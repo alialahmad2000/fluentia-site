@@ -10,7 +10,7 @@ h1: Fluentia Academy (أكاديمية طلاقة) — Press Kit
 crumb: Press kit (English)
 summary: Copy-ready boilerplate, packages and prices, dated key numbers, SVG and PNG logos, real platform screenshots and the press contact.
 datePublished: 2026-12-09
-dateModified: 2026-12-18
+dateModified: 2026-12-25
 related: en/about, pricing, faq, saudi-english-mistakes-data
 cta: home
 howto: false
@@ -50,7 +50,7 @@ Names, exactly: «أكاديمية طلاقة» in Arabic and "Fluentia Academy"
 | One-to-one (التدريب الفردي) | SAR {{price:fardi}} | 2 private classes and 1 practice session a week with an academic mentor |
 | Intensive one-to-one (المكثّف) | SAR {{price:fardi_intensive}} | 12 private classes and 8 practice sessions a month with an academic mentor (5 meetings a week) |
 
-- IELTS preparation is inside the two one-to-one packages only; there is no separate IELTS package or price.
+- IELTS preparation with a trainer is inside the two one-to-one packages only, at no separate price. A separate [IELTS self-study program](/ielts){{soon_en:ielts}} has no trainer and no live classes.
 - Fluentia Academy has a [STEP self-study program](/step), separate from the group and one-to-one packages, with no trainer and no live classes. TOEFL preparation is coming soon.
 - Prices are fixed monthly prices; full details are on the [pricing page](/prices).
 - No specific level or score is guaranteed: results depend on the learner's commitment and practice.

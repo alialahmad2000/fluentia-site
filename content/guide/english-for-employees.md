@@ -9,7 +9,7 @@ h1: دورة إنجليزي للموظفين أونلاين: ماذا يحتاج
 crumb: إنجليزي للموظفين
 summary: إنجليزي العمل للموظفين في أكاديمية طلاقة: المواقف التي تتكرّر في الدوام، ومجموعات بعد الساعة 8 مساءً، وتدريب فردي لمجال العمل، وتوزيع 3–5 ساعات أسبوعياً، ومصطلحات 11 مجالاً مهنياً مجاناً.
 datePublished: 2026-12-08
-dateModified: 2026-12-18
+dateModified: 2026-12-25
 related: english-for-job-interviews, workplace-english-phrases, english-work-emails, english-meetings-calls, private-training, online-english-academies-saudi-compared-2026, online-english-riyadh-jeddah-dammam, english-for-work-saudi
 cta: home
 howto: false
@@ -103,7 +103,7 @@ lang: ar
 
 ## متى لا يناسبك هذا المسار؟
 
-- تحتاج تحضيراً لاختبار TOEFL: قريباً. أما STEP فله [برنامج ستيب للدراسة الذاتية](/step) خارج هذه الباقات، وIELTS ضمن التدريب الفردي والتدريب الفردي المكثّف فقط.
+- تحتاج تحضيراً لاختبار TOEFL: قريباً. أما STEP فله [برنامج ستيب للدراسة الذاتية](/step) خارج هذه الباقات، وIELTS مع مدرب ضمن التدريب الفردي والتدريب الفردي المكثّف، وللدراسة الذاتية [برنامج آيلتس](/ielts){{soon:ielts}}.
 - تريد شهادة سريعة أو نتيجة مؤكّدة مسبقاً: لا توجد ضمانات لمستوى أو درجة.
 - ميزانيتك ضيقة وانضباطك الذاتي جيد: البدائل المجانية مثل Duolingo وYouTube وChatGPT قد تكفيك.
 
