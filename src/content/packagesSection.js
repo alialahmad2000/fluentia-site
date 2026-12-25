@@ -131,7 +131,7 @@ export const PICKER = {
   result: (name) => `حسب إجاباتك، نرشّح لك باقة ${name}`,
   notes: {
     over: `التدريب الفردي يبدأ من ${fmtPrice(PRICES.fardi)} ريال شهرياً، فالأقرب لميزانيتك أساس.`,
-    ielts: "تحضير الآيلتس داخل باقتي التدريب الفردي فقط.",
+    ielts: "تحضير الآيلتس مع مدرب داخل باقتي التدريب الفردي فقط.",
     fast: `وإذا تبي الأسرع، التدريب الفردي المكثّف فيه ${CARDS.intensive.sessions[0] + CARDS.intensive.sessions[1]} جلسة بالشهر بدل ${CARDS.fardi.sessions[0] + CARDS.fardi.sessions[1]}.`,
   },
 };
