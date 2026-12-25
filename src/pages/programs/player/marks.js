@@ -29,6 +29,9 @@ function find(text, bit, from = 0) {
 }
 const english = (t) => (String(t || "").match(/[A-Za-z][A-Za-z0-9'’ -]*[A-Za-z0-9]|[A-Za-z]/g) || []).map((x) => x.trim());
 
+/** The explanation names a word only to say that it is NOT the clue: the nearest noun, a word in between, a phrase that only describes. */
+const DECOY = /^\s*(?:أقرب|(?:،\s*)?[^.؟!،A-Za-z]{0,24}(?:لا|ما) [تي]غير|تصفه(?=[\s،.])|(?:تصف|تبين)[^.؟!،A-Za-z]{0,14}فقط)/, JOINS = /يربط[^.؟!]{0,14}$/
+const decoy = (line, bit) => { const r = find(line, bit); return !!r && (DECOY.test(line.slice(r[1])) || JOINS.test(line.slice(0, r[0]))) }
 /** → [{ s, e, kind: 'sign' | 'wrong' }]. `wrong` is the word to repair in «which word is wrong». */
 export function signals(q, fb) {
   const text = String(q?.prompt || ""), out = [], opts = (q?.options || []).map((o) => o.t.toLowerCase().trim());

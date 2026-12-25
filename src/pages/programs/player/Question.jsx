@@ -4,7 +4,7 @@ import { Check, X } from "lucide-react";
 import { Line, Words, cx } from "./bi";
 import { isStructure, litUp, optionsOf, shortWhy } from "./marks";
 
-function Options({ q, value, onPick, fb, locked, wait }) {
+export function Options({ q, value, onPick, fb, locked, wait }) {
   const list = optionsOf(q);
   const pick = (k) => { if (!locked) onPick(k); };
   const arrows = (e) => {

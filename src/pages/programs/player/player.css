@@ -105,7 +105,8 @@
 .sp-mut { color: var(--sp-mut); font-size: 16.5px; }
 .sp-ex .sp-en { font-size: clamp(21px, 2.6vw, 26px); line-height: 1.5; font-weight: 500; }
 .sp-ex mark { background: none; color: var(--sp-tone); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.sp-ex .sp-choices { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 8px; font-size: 18px; color: var(--sp-mut); }
+.sp-try .sp-en { white-space: pre-line; }
+.sp-try__say { margin-top: 14px; font-size: 16px; color: var(--sp-mut); }
 .sp-ex .sp-mut { margin-top: 8px; }
 .sp-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .sp-vs > div { padding: 14px 18px; border-radius: 14px; }
