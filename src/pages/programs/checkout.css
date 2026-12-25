@@ -66,3 +66,8 @@
 .co.co--prog .co-price:empty { display: none; }
 .co.co--prog .co-top-help { gap: 6px; }
 .co.co--prog .dc-secure { margin-top: 20px; text-align: start; }
+
+/* the email read back before the account opens, and its one correction */
+.ap-ask { margin-block-start: 24px; padding-block-start: 20px; border-block-start: 1px solid var(--co-line-strong); }
+.ap-mail { margin: 4px 0 8px; font-size: 20px; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.ap-link { min-height: 44px; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; cursor: pointer; }

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CONTACT } from '../../lib/contact';
 import { checkoutCall, sarFromHalalas, toWestern } from '../../lib/siteCheckout';
-import { enterProgram, forgetOrder, PROGRAM_APP_URL } from './order';
+import { enterProgram, forgetOrder, likelyEmail, moveEmail, PROGRAM_APP_URL } from './order';
 import NextSteps from './NextSteps';
 import './checkout.css';
 
@@ -20,6 +20,14 @@ const ERR = {
   bad_email: 'الإيميل غير مكتمل. عليه ينفتح الحساب.',
   bad_date: 'تاريخ الاختبار لازم يكون اليوم أو بعده.',
   bad_input: 'تاريخ الاختبار أو الدرجة فيه خطأ. تقدر تتركها فاضية.',
+  already_open: 'الحساب انفتح على إيميل ثاني كُتب قبل. تحديث الصفحة يوضح لك وش تسوي.',
+  email_not_allowed: 'هذا الإيميل لحساب من فريق الأكاديمية. المطلوب إيميل شخصي.',
+  email_taken: 'هذا الإيميل له حساب ثاني في طلاقة، وما نقدر ننقل البرنامج له من هنا. تقدر تكتب إيميل غيره، أو تراسلنا وننقله لك.',
+  changed_once: 'الإيميل تصحّح مرة قبل. لتغييره مرة ثانية تقدر تراسلنا.',
+  already_entered: 'الحساب صار له كلمة مرور، فما يتغيّر إيميله من هنا. تقدر تراسلنا ونساعدك.',
+  same_email: 'هذا نفس الإيميل المسجل.',
+  busy: 'نجهّز الحساب الآن. تقدر تجرب بعد دقيقة.',
+  not_found: 'هذا الرابط توقف. الرابط الجديد في رسالة الدخول.',
   not_paid: 'ما لقينا دفعة مؤكدة على هذا الرابط.',
   too_many: 'كثرت المحاولات، تقدر تجرب بعد دقيقة.',
   network: 'الاتصال انقطع. تقدر تتأكد من النت وتجرب مرة ثانية.',
@@ -37,8 +45,15 @@ const Contact = () => (
   <p className="ja-p">أي سؤال: <a className="ja-link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
 );
 
-export default function AfterPay({ info: first, refToken, heading }) {
+export default function AfterPay({ info: first, refToken: firstRef, heading }) {
   const [info, setInfo] = useState(first);
+  const [refToken, setRef] = useState(firstRef); // a corrected email comes with a new link
+  const moved = async (r) => {
+    setRef(r.ref);
+    try { window.history.replaceState(null, '', `/checkout/welcome?ref=${encodeURIComponent(r.ref)}`); } catch { /* fine */ }
+    const g = await checkoutCall({ action: 'get', ref: r.ref });
+    setInfo((i) => ({ ...i, ...(g && g.ok && g.found ? g : {}), can_fix_email: false, email_hint: r.email }));
+  };
   const phase = info.state === 'refunded' ? 'refunded' : info.done ? 'done' : info.registered ? 'opening' : 'form';
   useEffect(() => { if (info.done) forgetOrder(refToken); }, [info.done, refToken]);
   useEffect(() => { if (heading.current) heading.current.focus({ preventScroll: true }); }, [phase, heading]);
@@ -56,7 +71,8 @@ export default function AfterPay({ info: first, refToken, heading }) {
     <div data-testid={`ap-${phase}`}>
       {phase === 'form' && <Details info={info} refToken={refToken} heading={heading} onDone={(r) => setInfo((i) => ({ ...i, ...r, registered: true }))} />}
       {phase === 'opening' && <Opening info={info} refToken={refToken} heading={heading} onChange={(r) => setInfo((i) => ({ ...i, ...r }))} />}
-      {phase === 'done' && <Done info={info} refToken={refToken} heading={heading} />}
+      {info.double_paid && <p className="ja-p" data-testid="ap-double">وصلتنا منك دفعتين لنفس البرنامج. البرنامج مفتوح بوحدة، والثانية وصل خبرها للفريق عشان ترجع لك.</p>}
+      {phase === 'done' && <Done info={info} refToken={refToken} heading={heading} onMoved={moved} />}
       <NextSteps key={phase} from={phase === 'done' ? 2 : 1} title={phase === 'done' ? 'أول ما تدخل' : 'وش يصير بعدها؟'} />
       {info.gross_halalas ? <p className="dc-secure" style={{ marginTop: 18 }}>المبلغ المدفوع: {sarFromHalalas(info.gross_halalas)} ر.س، دفعة وحدة بدون تجديد</p> : null}
     </div>
@@ -69,7 +85,11 @@ function Details({ info, refToken, heading, onDone }) {
   const [bad, setBad] = useState('');
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
-  const set = (k) => (e) => { const v = e.target.value; setF((x) => ({ ...x, [k]: v })); if (bad === k) { setBad(''); setErr(''); } };
+  const [ask, setAsk] = useState(false); // the email read back before anything opens on it
+  const yes = useRef(null);
+  useEffect(() => { if (ask && yes.current) yes.current.focus(); }, [ask]);
+  const guess = likelyEmail(f.email);
+  const set = (k) => (e) => { const v = e.target.value; setF((x) => ({ ...x, [k]: v })); if (k === 'email') setAsk(false); if (bad === k) { setBad(''); setErr(''); } };
   const goal = TARGET[info.package] || TARGET.step;
 
   const submit = async (e) => {
@@ -82,10 +102,11 @@ function Details({ info, refToken, heading, onDone }) {
           : target && !goal.ok(Number(target)) ? ['target', goal.err] : ['', ''];
     setBad(k); setErr(m);
     if (k) { const el = document.getElementById(`ap-${k}`); if (el) el.focus(); return; }
+    if (!ask) { setAsk(true); return; }
     setBusy(true);
     const r = await checkoutCall({ action: 'register', program: true, ref: refToken, name: f.name.trim(), email: f.email.trim(), test_date: f.date || null, target: target || null, hp }, { timeout: 45000 });
     setBusy(false);
-    if (!r || !r.ok) { setErr(ERR[r && r.error] || 'صار خلل عندنا. تقدر تجرب بعد لحظات، ودفعتك محفوظة.'); return; }
+    if (!r || !r.ok) { setAsk(false); setErr(ERR[r && r.error] || 'صار خلل عندنا. تقدر تجرب بعد لحظات، ودفعتك محفوظة.'); return; }
     onDone(r);
   };
   const inv = (k) => (bad === k ? { 'aria-invalid': 'true', 'aria-describedby': 'ap-err' } : {});
@@ -102,13 +123,23 @@ function Details({ info, refToken, heading, onDone }) {
         <input id="ap-email" className="ja-input" dir="ltr" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} value={f.email} onChange={set('email')} {...inv('email')} />
         <p className="dc-note">عليه ينفتح الحساب. لو عندك حساب في منصة طلاقة، المطلوب نفس إيميله، والبرنامج ينضاف له.</p>
         <label className="dc-label" htmlFor="ap-date">تاريخ الاختبار <span className="dc-opt">(اختياري)</span></label>
-        <input id="ap-date" className="ja-input ap-date" type="date" min={today()} value={f.date} onChange={set('date')} {...inv('date')} />
+        <input id="ap-date" className="ja-input ap-date" dir="ltr" type="date" min={today()} value={f.date} onChange={set('date')} {...inv('date')} />
         <label className="dc-label" htmlFor="ap-target">{goal.label} <span className="dc-opt">(اختياري)</span></label>
         <input id="ap-target" className="ja-input" dir="ltr" type="text" inputMode="decimal" autoComplete="off" maxLength={5} placeholder={goal.ph} value={f.target} onChange={set('target')} {...inv('target')} />
       </div>
       <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)} style={{ position: 'absolute', insetInlineStart: '-9999px', width: 1, height: 1, opacity: 0 }} />
       {err && <p className="ja-err" id="ap-err" role="alert">{err}</p>}
-      <button type="submit" className="ja-btn ja-btn--primary ja-btn--big dc-submit" disabled={busy}>{busy ? 'نفتح لك البرنامج…' : 'فتح البرنامج'}</button>
+      {ask && (
+        <div className="ap-ask" role="group" aria-label="التأكد من الإيميل" data-testid="ap-ask">
+          <p className="ja-p">الحساب ينفتح على هذا الإيميل، ورابط الدخول يوصل عليه:</p>
+          <p className="ap-mail"><bdi dir="ltr">{f.email.trim().toLowerCase()}</bdi></p>
+          {guess && (
+            <p className="ja-p">المقصود <bdi dir="ltr">{guess}</bdi>؟ <button type="button" className="ap-link" onClick={() => { setF((x) => ({ ...x, email: guess })); if (yes.current) yes.current.focus(); }}>نعم، هذا هو</button></p>
+          )}
+        </div>
+      )}
+      <button type="submit" ref={yes} className="ja-btn ja-btn--primary ja-btn--big dc-submit" disabled={busy}>{busy ? 'نفتح لك البرنامج…' : ask ? 'الإيميل صحيح، فتح البرنامج' : 'فتح البرنامج'}</button>
+      {ask && !busy && <button type="button" className="ap-link" onClick={() => { setAsk(false); document.getElementById('ap-email').focus(); }}>تعديل الإيميل</button>}
     </form>
   );
 }
@@ -155,7 +186,40 @@ function Opening({ info, refToken, heading, onChange }) {
   );
 }
 
-function Done({ info, refToken, heading }) {
+/** The account opened on a mistyped email: corrected here once, until the first password is chosen. */
+function FixEmail({ info, refToken, onMoved }) {
+  const [open, setOpen] = useState(false);
+  const [email, setEmail] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const box = useRef(null);
+  useEffect(() => { if (open && box.current) box.current.focus(); }, [open]);
+  const v = email.trim().toLowerCase(), guess = likelyEmail(v);
+  const go = async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    if (!EMAIL_RE.test(v)) { setErr(ERR.bad_email); box.current.focus(); return; }
+    setBusy(true); setErr('');
+    const r = await moveEmail(refToken, v);
+    if (r && r.ok && r.ref) { onMoved({ ref: r.ref, email: v }); return; }
+    setBusy(false); setErr(ERR[r && r.error] || 'ما تغيّر الإيميل. تقدر تجرب بعد لحظات.');
+  };
+  if (!open) return <p className="ja-p">الإيميل فيه خطأ؟ <button type="button" className="ap-link" onClick={() => setOpen(true)}>تصحيح الإيميل</button></p>;
+  return (
+    <form onSubmit={go} noValidate data-testid="ap-fix">
+      <label className="dc-label" htmlFor="ap-fix">الإيميل الصحيح</label>
+      <input id="ap-fix" ref={box} className="ja-input" dir="ltr" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} value={email} onChange={(e) => { setEmail(e.target.value); setErr(''); }} aria-describedby="ap-fix-n" />
+      <p className="dc-note" id="ap-fix-n">التصحيح مرة وحدة. الحساب ينتقل للإيميل الجديد، والروابط اللي وصلت {info.email_hint ? <bdi dir="ltr">{info.email_hint}</bdi> : 'الإيميل السابق'} تتوقف.</p>
+      {guess && <p className="dc-note">المقصود <bdi dir="ltr">{guess}</bdi>؟ <button type="button" className="ap-link" onClick={() => setEmail(guess)}>نعم، هذا هو</button></p>}
+      {err && <p className="ja-err" role="alert">{err}</p>}
+      <div className="dc-actions">
+        <button type="submit" className="ja-btn" disabled={busy}>{busy ? 'لحظات…' : 'نقل الحساب لهذا الإيميل'}</button>
+      </div>
+    </form>
+  );
+}
+
+function Done({ info, refToken, heading, onMoved }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const fresh = !!info.can_enter;
@@ -181,6 +245,7 @@ function Done({ info, refToken, heading }) {
         {until ? <>الوصول حتى {until}. </> : null}البرنامج يفتح من المتصفح، في الجوال أو الكمبيوتر.
         {info.email_hint ? <> أرسلنا رابط الدخول على <bdi dir="ltr">{info.email_hint}</bdi>.</> : null}
       </p>
+      {info.can_fix_email && <FixEmail info={info} refToken={refToken} onMoved={onMoved} />}
       <Contact />
     </div>
   );

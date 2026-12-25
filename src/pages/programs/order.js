@@ -31,6 +31,33 @@ export async function unfinishedOrder(slug) {
   return '';
 }
 
+/* An address one slip away from a well-known one: «gmial.com», «hotmail.con». → the likely address, or ''. A question to the buyer, never a change. */
+const HOSTS = ['gmail.com', 'hotmail.com', 'outlook.com', 'outlook.sa', 'icloud.com', 'yahoo.com', 'live.com'];
+const near = (a, b) => { // one letter missing, extra, wrong, or two swapped
+  if (a === b || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && a[i] === b[i]) i += 1;
+  const x = a.slice(i), y = b.slice(i);
+  return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
+};
+export function likelyEmail(raw) {
+  const s = String(raw || '').trim().toLowerCase(), at = s.lastIndexOf('@');
+  if (at < 1) return '';
+  const host = s.slice(at + 1).replace(/\.(con|cim|comm|cmo|om|vom)$/, '.com');
+  if (HOSTS.includes(s.slice(at + 1))) return '';
+  const to = HOSTS.includes(host) ? host : HOSTS.find((h) => near(host, h));
+  return to ? `${s.slice(0, at)}@${to}` : host !== s.slice(at + 1) ? `${s.slice(0, at)}@${host}` : '';
+}
+
+/** Moves the account this order opened to the right email, once, before its first sign-in. → { ok, ref } (the old payment link stops working) */
+export async function moveEmail(ref, email) {
+  try {
+    const res = await timedFetch(PROVISION_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'fix_email', ref, email }) }, 30000);
+    return await res.json();
+  } catch {
+    return { ok: false, error: 'network' };
+  }
+}
+
 /** The buyer's way in: a set-password address for an account this order opened, else the sign-in page. */
 export async function enterProgram(ref) {
   try {

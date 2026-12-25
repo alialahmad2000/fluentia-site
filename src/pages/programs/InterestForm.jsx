@@ -15,7 +15,7 @@ export function readContact(raw) {
 }
 
 export default function InterestForm({ program, name: title, from }) {
-  const [name, setName] = useState(""), [contact, setContact] = useState("");
+  const [name, setName] = useState(""), [contact, setContact] = useState(""), [hp, setHp] = useState(""); // hp: a field no person sees
   const [bad, setBad] = useState({}), [state, setState] = useState("idle"), [fail, setFail] = useState(null);
   const id = useId(), nameBox = useRef(null), contactBox = useRef(null), done = useRef(null);
 
@@ -29,7 +29,7 @@ export default function InterestForm({ program, name: title, from }) {
     if (wrong.name || wrong.contact) { (wrong.name ? nameBox : contactBox).current?.focus(); return; }
     setState("busy");
     try {
-      await interest(program, { name: name.trim().slice(0, 120), ...who, source: checkoutSrc({ page: from }) });
+      await interest(program, { name: name.trim().slice(0, 120), ...who, hp, source: checkoutSrc({ page: from }) });
       setState("done");
       track("program_interest", { program, source: from });
       requestAnimationFrame(() => done.current?.focus({ preventScroll: true }));
@@ -54,6 +54,7 @@ export default function InterestForm({ program, name: title, from }) {
         <input id={`${id}c`} ref={contactBox} value={contact} onChange={(e) => setContact(e.target.value)} dir="ltr" autoComplete="email" autoCapitalize="none" spellCheck={false} maxLength={200} aria-invalid={!!bad.contact} aria-describedby={bad.contact ? `${id}ce` : undefined} />
         {bad.contact && <p className="pi-e" id={`${id}ce`}>{bad.contact}</p>}
       </div>
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)} style={{ position: "absolute", insetInlineStart: "-9999px", width: 1, height: 1, opacity: 0 }} />
       {fail && <p className="pi-e" role="alert">{fail}</p>}
       <button type="submit" className="pi-go" aria-disabled={state === "busy" || undefined}>{state === "busy" ? "جاري التسجيل" : "سجّل اهتمامك"}</button>
       <p className="pi-n">بدون دفع وبدون التزام. نستخدمها للتواصل عن البرنامج فقط، حسب <a href="/privacy">سياسة الخصوصية</a>.</p>

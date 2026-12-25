@@ -54,7 +54,7 @@ function writeLevelTestPrefill({ name, phone, age, goal }) {
 }
 
 export default function WelcomePage() {
-  const [state, setState] = useState({ phase: 'checking' }); // checking | pending | retry | bad | unpaid | form | done | program
+  const [state, setState] = useState({ phase: 'checking' }); // checking | pending | review | retry | bad | unpaid | form | done | program
   const [info, setInfo] = useState(null);
   const refRef = useRef('');
   const heading = useRef(null);
@@ -106,7 +106,7 @@ export default function WelcomePage() {
     if (mine !== run.current) return;
     if (!g || !g.ok) { setState({ phase: 'retry' }); return; }
     if (!g.found) { setState({ phase: 'bad' }); return; }
-    if (!g.paid && g.state !== 'refunded') { setState({ phase: 'unpaid', pkg: g.package }); return; }
+    if (!g.paid && g.state !== 'refunded') { setState({ phase: g.under_review ? 'review' : 'unpaid', pkg: g.package }); return; }
     refRef.current = ref;
     setInfo(g);
     setState({ phase: g.kind === 'program' ? 'program' : g.registered ? 'done' : 'form' });
@@ -180,6 +180,13 @@ export default function WelcomePage() {
                 <a className="ja-btn ja-btn--primary" href={telHref()}>اتصال: <bdi dir="ltr">{CONTACT.phoneDisplay}</bdi></a>
                 <a className="ja-btn" href="/">الصفحة الرئيسية</a>
               </div>
+            </div>
+          )}
+          {state.phase === 'review' && (
+            <div role="status">
+              <h1 className="dc-h1" id="dc-wh" ref={heading} tabIndex={-1}>وصلنا مبلغ أقل من السعر</h1>
+              <p className="ja-p">المبلغ محفوظ، ووصل خبره للفريق للمراجعة. لا داعي للدفع مرة ثانية.</p>
+              <p className="ja-p">أي سؤال: <a className="ja-link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
             </div>
           )}
           {state.phase === 'unpaid' && (

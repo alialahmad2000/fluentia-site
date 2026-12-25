@@ -40,7 +40,7 @@ const priceLine = (p) => (p.sells ? <><b>{sar(p.price_sar)} ريال</b> دفع�
 function HeroQuestion({ c, onTap }) {
   const { q, fb, qHint, qWhere, tone } = c.hero, [v, setV] = useState(null), out = v && { ...fb, right: v === fb.answer };
   return (
-    <div className="sp prg-phone" data-tone={tone}>
+    <div className="sp prg-phone" data-tone={tone} data-chat-hide={v ? "" : undefined}>
       <div className="sp-top" aria-hidden="true"><div className="sp-bar"><i style={{ transform: `scaleX(${v ? 0.4 : 0.25})` }} /></div></div>
       <div className="prg-phone__q">
         <p className="sp-where">{v ? qWhere : qHint}</p>
@@ -56,14 +56,14 @@ function HeroQuestion({ c, onTap }) {
 
 function Try({ c, p }) {
   const [kind, setKind] = useState(null), top = useRef(null), t = c.tryIt;
-  const start = (k) => { setKind(k); track("program_sample_start", { program: c.key, variant: k }); };
+  const start = (k) => { setKind(k); requestAnimationFrame(() => top.current?.scrollIntoView({ block: "start" })); track("program_sample_start", { program: c.key, variant: k }); };
   const close = () => { setKind(null); requestAnimationFrame(() => top.current?.focus({ preventScroll: true })); };
   const other = kind === "lesson" ? "set" : "lesson";
   const report = (name, x) => track(`program_sample_${name}`, { program: c.key, variant: kind, ...x });
   return (
     <Section id="try" labelledby="prg-try-h">
       <SectionHead id="prg-try-h" title={t.title} lead={t.lead} />
-      <div className="prg-try sp" ref={top} tabIndex={-1}>
+      <div className="prg-try sp" ref={top} tabIndex={-1} data-chat-hide={kind ? "" : undefined}>
         {kind ? (
           <Suspense fallback={<div className="sp-frame is-paper" data-tone={t[kind].tone}><div className="sp-top" /><div className="sp-body"><div className="sp-wait" role="status"><span className="il-sr">جاري التحميل</span><i /><i /><i /><i /></div></div></div>}>
             <SamplePlayer key={kind} program={c.key} kind={kind} first={t[kind].tone} parts={kind === "set" ? t.set.parts : undefined} say={kind === "set" ? t.set.say : undefined} onClose={close} onEvent={report}

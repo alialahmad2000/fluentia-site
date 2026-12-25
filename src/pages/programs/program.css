@@ -159,3 +159,8 @@
 /* Under the questions: pages about the test itself */
 .prg-more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; margin-top: 28px; }
 .prg-more span { flex-basis: 100%; color: var(--il-ink-2); }
+
+/* the academy's own «اشترك الحين» is another offer: it stays in the menu, and this page keeps one button */
+.prg .il-btn[data-cta="nav_subscribe"] { display: none; }
+/* the sample opens right under the header, so the cookie bar at the bottom of a phone leaves its options free */
+.prg-try { scroll-margin-block-start: 88px; }
