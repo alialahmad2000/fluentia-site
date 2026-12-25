@@ -14,9 +14,12 @@ export function bi(text) {
   let at = 0;
   for (const m of s.matchAll(RUN)) {
     const q = m[0][0] === "«" ? 1 : 0, from = m.index + q;
-    if (from > at) out.push(s.slice(at, from));
-    at = m.index + m[0].length - q;
-    out.push(<bdi key={from} dir="ltr" lang="en">{s.slice(from, at)}</bdi>);
+    const to = m.index + m[0].length - q, en = <bdi key={from} dir="ltr" lang="en">{s.slice(from, to)}</bdi>;
+    // a short quote stays on one line with its marks; a long one may break
+    const whole = q === 1 && to - from <= 24;
+    if ((whole ? m.index : from) > at) out.push(s.slice(at, whole ? m.index : from));
+    out.push(whole ? <span key={from} style={{ whiteSpace: "nowrap" }}>«{en}»</span> : en);
+    at = whole ? m.index + m[0].length : to;
   }
   if (at < s.length) out.push(s.slice(at));
   return out;

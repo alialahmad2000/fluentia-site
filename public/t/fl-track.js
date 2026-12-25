@@ -747,7 +747,18 @@
   if (SURFACE === "join") { TXT.ar.body = TXT.ar.body.replace("أسفل الصفحة", "في القائمة أعلى الصفحة"); TXT.en.body = TXT.en.body.replace("at the bottom of the page", "in the menu at the top"); }
   var bar = null, wanted = false, custom = false, byUser = false, back = null, raf = 0;
   // where the page's own form must not be covered even before it is touched: /join (paid traffic) while the lead form is on screen
+  // self-study programs: on their checkout nothing covers the form (the choice was offered on the page before, and refusing is the
+  // state until somebody accepts), and on their page the bar comes with the first scroll, not over the first question
+  var moved = null;
+  function program() {
+    var p = location.pathname;
+    if (/^\/checkout\/(step|ielts)\/?$/.test(p)) return true;
+    if (!/^\/(step|ielts)\/?$/.test(p)) return false;
+    if ((w.pageYOffset || 0) > 40) moved = p;
+    return moved !== p;
+  }
   function inView() {
+    if (program()) return true;
     if (!/^\/join\/?$/.test(location.pathname)) return false;
     return Array.prototype.some.call(d.querySelectorAll("#join-form,#join-form-bottom"), function (f) { var r = f.getBoundingClientRect(); return r.top < w.innerHeight && r.bottom > 0; });
   }

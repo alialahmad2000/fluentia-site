@@ -74,7 +74,7 @@ export default function AfterPay({ info: first, refToken: firstRef, heading }) {
       {phase === 'opening' && <Opening info={info} refToken={refToken} heading={heading} onChange={(r) => setInfo((i) => ({ ...i, ...r }))} />}
       {info.double_paid && <p className="ja-p" data-testid="ap-double">وصلتنا منك دفعتين لنفس البرنامج. البرنامج مفتوح بوحدة، والثانية وصل خبرها للفريق عشان ترجع لك.</p>}
       {phase === 'done' && <Done info={info} refToken={refToken} heading={heading} onMoved={moved} />}
-      <NextSteps key={phase} from={phase === 'done' ? 2 : 1} title={phase === 'done' ? 'أول ما تدخل' : 'وش يصير بعدها؟'} />
+      <NextSteps key={phase} program={info.package} from={phase === 'done' ? 2 : 1} title={phase === 'done' ? 'أول ما تدخل' : 'وش يصير بعدها؟'} />
       {info.gross_halalas ? <p className="dc-secure" style={{ marginTop: 18 }}>المبلغ المدفوع: {sarFromHalalas(info.gross_halalas)} ر.س، دفعة وحدة بدون تجديد</p> : null}
     </div>
   );

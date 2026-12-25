@@ -170,6 +170,7 @@
 .sp-write textarea { display: block; width: 100%; padding: 14px 16px; border: 1px solid #7C879E; border-radius: 14px; background: #FFFFFF; color: var(--sp-ink); font: inherit; font-size: 17px; line-height: 1.7; text-align: left; resize: vertical; }
 .sp-write textarea:focus-visible, .sp-type input:focus-visible { outline: 3px solid var(--il-gold); outline-offset: 2px; }
 .sp-write small { display: block; margin-top: 6px; font-size: 15px; color: var(--sp-mut); }
+.sp-model > .sp-model__c { margin: 16px 0 0; }
 .sp-models { margin-top: 28px; scroll-margin-top: calc(var(--il-head-h) + 80px); }
 .sp-models h3 { font-family: var(--il-font); font-size: 22px; font-weight: 700; line-height: 1.5; }
 .sp .sp-side.is-tabs { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; max-width: 440px; margin: 14px 0 20px; border: 2px solid var(--sp-ink); border-radius: 14px; overflow: hidden; }

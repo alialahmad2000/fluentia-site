@@ -113,6 +113,7 @@
 .co-input[readonly] { color: var(--co-muted); background: var(--co-surface); }
 .co-input[aria-invalid="true"], .co-input[aria-invalid="true"]:focus { border-color: var(--co-err); box-shadow: 0 0 0 1px var(--co-err); }
 .co-link { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--co-ink); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.co-self { margin: 16px 0 0; font-size: 15px; line-height: 1.7; color: var(--co-ink, #0F1B2D); }
 .co-note { margin: 8px 0 0; font-size: 14px; color: var(--co-muted); }
 .co-err { margin: 8px 0 0; font-size: 14px; color: var(--co-err); }
 .co-center { text-align: center; }

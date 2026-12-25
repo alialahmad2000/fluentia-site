@@ -45,11 +45,11 @@ export const IELTS = {
     title: "التجربة قبل الاشتراك",
     lead: "هذا نفس المحتوى اللي داخل البرنامج، بدون تسجيل. بعد كل إجابة يطلع الشرح كامل.",
     set: {
-      tone: "read", title: "من كل قسم", text: "سؤالين قراءة مع نصهم، وسؤال استماع مع تسجيله، ومهمة كتابة بنماذجها الثلاثة، وبطاقة محادثة مع نماذج إجابتها.", go: "بداية الأسئلة", again: "تجربة سؤال من كل قسم",
+      tone: "listen", title: "من كل قسم", text: "سؤال استماع مع تسجيله، وسؤالين قراءة مع نصهم، ومهمة كتابة بنماذجها الثلاثة، وبطاقة محادثة مع نماذج إجابتها.", go: "بداية الأسئلة", again: "تجربة سؤال من كل قسم",
       say: "في القراءة والاستماع: الجواب، وسببه، ومكانه. وفي الكتابة والمحادثة: نماذج بمستويات مختلفة، وشرح الفرق بينها.",
       parts: [
-        ["ielts-sample-reading", ["ielts-sample-reading-q01", "ielts-sample-reading-q02"]],
         ["ielts-sample-listening", ["ielts-sample-listening-q01"]],
+        ["ielts-sample-reading", ["ielts-sample-reading-q01", "ielts-sample-reading-q02"]],
         ["ielts-write-08", ["ielts-write-08-q06"]],
         ["ielts-speak-08", ["ielts-speak-08-q07"]],
       ],

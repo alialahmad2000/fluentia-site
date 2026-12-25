@@ -37,8 +37,8 @@ function Models({ q, fb, mine, panel }) {
       </div>
       <div className={cx(mine && "sp-pair")}>
         <div className="sp-model" key={at}>
-          {m.comment_ar && <Line>{m.comment_ar}</Line>}
           <div dir="ltr" lang="en">{m.text.split(/\n+/).map((p, i) => <p key={i}>{p}</p>)}</div>
+          {m.comment_ar && <Line className="sp-model__c">{m.comment_ar}</Line>}
         </div>
         {mine && <div className="sp-mine"><b>المكتوب هنا</b><div dir="ltr" lang="en">{mine.split(/\n+/).map((p, i) => <p key={i}>{p}</p>)}</div></div>}
       </div>
@@ -51,7 +51,7 @@ export function Open({ q, fb, text, busy, onText, onShow, onNext, last, panel })
   const speak = q.qtype === "speaking", n = words(text);
   return (
     <div className="sp-question sp-open">
-      {q.instruction_en && <p className="sp-ins sp-en" dir="ltr" lang="en">{q.instruction_en}</p>}
+      {q.instruction_en && <Words className="sp-ins">{q.instruction_en}</Words>}
       <Words className="sp-q">{q.prompt}</Words>
       {q.points?.length > 0 && <ul className="sp-points" dir="ltr" lang="en">{q.points.map((p) => <li key={p}>{p}</li>)}</ul>}
       {speak && !fb && <Clocks q={q} />}

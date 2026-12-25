@@ -496,6 +496,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                     </div>
                   )}
 
+                  {prog && <p className="co-self">دراسة ذاتية: بدون مدرب، وبدون حصص مباشرة، وبدون تصحيح بشري.</p>}
                   <div className="co-payarea" aria-live="polite">
                     {co && method === 'transfer' ? (
                       <TransferPanel co={co} bank={bank} gross={gross} label={label} />
@@ -513,7 +514,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                   {/* under the button, not above it: above, the button falls behind the cookie bar on a phone */}
                   <AfterPay kind={testKey || prog ? '' : top ? 'top' : slug === 'pay' ? '' : meta.kind} monthly={!oneTime && !top} />
                   <PayTerms monthly={!oneTime} />
-                  {prog && <NextSteps />}
+                  {prog && <NextSteps program={slug} />}
                   {canTransfer && !co && <p className="co-note co-center">تقدر تدفع بالبطاقة أو بتحويل بنكي.</p>}
                 </form>
 

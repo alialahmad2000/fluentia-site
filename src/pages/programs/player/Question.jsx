@@ -45,7 +45,7 @@ function Typed({ q, value, onPick, fb, locked, wait }) {
 export function Question({ q, value, onPick, fb, locked, wait }) {
   return (
     <div className="sp-question">
-      {q.instruction_en && <p className="sp-ins sp-en" dir="ltr" lang="en">{q.instruction_en}</p>}
+      {q.instruction_en && <Words className="sp-ins">{q.instruction_en}</Words>}
       {fb?.answer && isStructure(q) && q.options?.some((o) => q.prompt.includes(o.t) || /_{2,}/.test(q.prompt))
         ? <p className="sp-q sp-en" dir="ltr" lang="en">{litUp(q, fb).map((x, i) => (x.kind ? <mark key={i} className={`is-${x.kind}`}>{x.t}</mark> : x.t))}</p>
         : <Words className="sp-q">{q.prompt}</Words>}
@@ -69,7 +69,7 @@ export function Verdict({ q, fb, brief, level = "h3" }) {
           <summary>الشرح كامل</summary>
           {rest && <Line>{rest}</Line>}
           {fb.why_not_given_ar && <Line>{fb.why_not_given_ar}</Line>}
-          {fb.trap_ar && <Line className="sp-trap">{fb.trap_ar}</Line>}
+          {fb.trap_ar && <p className="sp-trap" dir="rtl"><b>الخطأ الشائع:</b> <Line as="span">{fb.trap_ar}</Line></p>}
           {proof.length > 0 && <div className="sp-proof"><b>الدليل</b>{proof.map((p) => <blockquote key={p} dir="ltr" lang="en">{p}</blockquote>)}</div>}
         </details>
       )}
