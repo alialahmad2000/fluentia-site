@@ -35,7 +35,7 @@ const LINKS = {
  *   Nothing else is needed: the sale switch is read at run time below. recommend.test.mjs fails if a page is live and
  *   missing here, or listed here and still a redirect.
  */
-export const PROGRAM_PAGES = { step: '/step' };
+export const PROGRAM_PAGES = { step: '/step', ielts: '/ielts' };
 
 /** The program for this goal, only when its page is live AND its sale is on. Anything else, a failed read included → null. */
 export async function programOffer(goal, { pages = PROGRAM_PAGES, read = fetchPrograms } = {}) {
