@@ -1,5 +1,5 @@
 /**
- * «برامج ذاتية»: the self-study programs under the monthly packages (homepage, /prices) and the small STEP box of the guides.
+ * «برامج ذاتية»: the self-study programs under the monthly packages (homepage, /prices) and the small box of the guides.
  * Plain module (no React, no Node). One HTML string for the homepage (ProgramsBlock.jsx) and the static pages
  * (scripts/guide/program-slots.mjs), one stylesheet (block.css), one live pass (enhancePrograms).
  *
@@ -25,6 +25,19 @@ export const SCREENS = {
       f.mocks && `${count(f.mocks, "اختبارات تجريبية", "اختبار تجريبي")} بالوقت`,
     ].filter(Boolean),
   },
+  ielts: {
+    page: "/ielts",
+    tab: "آيلتس",
+    img: "/images/programs/ielts-question-v1.webp",
+    alt: "شاشة سؤال قراءة من برنامج آيلتس على الجوال: السؤال بالإنجليزي، وتحته الجواب الصحيح وشرحه بالعربي مع الجملة اللي تثبته",
+    line: "يبدأ من الجملة الصحيحة ويوصل إلى اختبارات تجريبية كاملة بالوقت. تدريب على نمط آيلتس Academic في الأقسام الأربعة، والشرح بالعربي.",
+    facts: (f) => [
+      f.weeks && `خطة ${count(f.weeks, "أسابيع", "أسبوع")}، أو أقل حسب تاريخ الاختبار`,
+      f.lessons && f.questions && `${count(f.lessons, "دروس قصيرة", "درس قصير")}، وأكثر من ${n(f.questions)} سؤال تدريبي`,
+      "مهام كتابة ومحادثة مع نماذج بأكثر من مستوى",
+      f.mocks && `${count(f.mocks, "اختبارات تجريبية", "اختبار تجريبي")} بالوقت`,
+    ].filter(Boolean),
+  },
 };
 
 export const COPY = {
@@ -36,8 +49,12 @@ export const COPY = {
 };
 
 const sells = (p) => p.state === "on" && p.price_sar > 0;
-const list = () => committedList(PROGRAMS).filter((p) => SCREENS[p.key]);
+// Tab order = the order of SCREENS, not of the data.
+const list = () => Object.keys(SCREENS).map((key) => committedList(PROGRAMS).find((p) => p.key === key)).filter(Boolean);
 export const committed = (key) => list().find((p) => p.key === key);
+
+/** « (يفتح قريباً)» after a program's name in running text, nothing once it is on sale (the {{soon:key}} token of the guides). */
+export const soon = (key, en = false) => (sells(committed(key)) ? "" : en ? " (opening soon)" : " (يفتح قريباً)");
 
 /** The price line. Off or ready: «يفتح قريباً» and the interest form. On: the price from the data. */
 export function priceHtml(p, at) {
