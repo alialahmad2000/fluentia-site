@@ -189,19 +189,26 @@ function BotBubbleText({ children }) {
 }
 
 /* ───────────────────────── Turnstile (only if sitekey) ─────────────────────────
- * Managed widget, dark, Arabic. The start button stays disabled until a token
- * exists; an expired/errored token clears it, and Turnstile refreshes it by
- * itself. If Cloudflare's script never arrives (blocked network) the applicant
- * gets a short Arabic note and a retry button — never a silently dead button. */
+ * The start button waits for a token, but never for long: after NO_ANSWER_MS without one (blocked, offline, slow,
+ * failed, or expired and not renewed) the button works and the request says so (captcha_unavailable). The server
+ * then applies its tighter limit. A token the server refuses (CHECK_RETRY) is replaced by itself, form untouched. */
 const TS_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-function Turnstile({ onToken, resetKey, onUnavailable }) {
+const NO_ANSWER_MS = 8000;
+function Turnstile({ token, onToken, resetKey, onUnavailable }) {
   const en = useEn();
   const box = useRef(null);
   const widget = useRef(null);
   const [state, setState] = useState("loading"); // loading | ready | failed
-  const [attempt, setAttempt] = useState(0);
-  // the check could not run on this device: the form stays usable and the server applies its tighter limit
-  useEffect(() => { onUnavailable(state === "failed"); }, [state, onUnavailable]);
+  const [silent, setSilent] = useState(false);
+  // counts again each time the token goes (first load, refusal, expiry)
+  useEffect(() => {
+    setSilent(false);
+    if (!TURNSTILE_SITEKEY || token) return undefined;
+    const t = setTimeout(() => setSilent(true), NO_ANSWER_MS);
+    return () => clearTimeout(t);
+  }, [token, resetKey]);
+  const off = !token && (silent || state === "failed");
+  useEffect(() => { onUnavailable(off); }, [off, onUnavailable]);
   useEffect(() => {
     if (!TURNSTILE_SITEKEY) return undefined;
     let dead = false;
@@ -213,7 +220,7 @@ function Turnstile({ onToken, resetKey, onUnavailable }) {
           theme: "light",
           language: en ? "en" : "ar",
           "refresh-expired": "auto",
-          callback: (t) => onToken(t),
+          callback: (t) => { setState("ready"); onToken(t); },
           "expired-callback": () => onToken(null),
           "timeout-callback": () => onToken(null),
           "error-callback": () => { onToken(null); setState("failed"); return false; },
@@ -221,8 +228,8 @@ function Turnstile({ onToken, resetKey, onUnavailable }) {
         setState("ready");
       } catch { setState("failed"); }
     };
-    const fail = () => { if (!dead && !window.turnstile) setState("failed"); };
-    const timer = setTimeout(fail, 15000);
+    // a script that failed is dropped, so the next form fetches it again
+    const fail = () => { if (!dead && !window.turnstile) { setState("failed"); document.getElementById("cf-turnstile-api")?.remove(); } };
     let s = null;
     if (window.turnstile) mount();
     else {
@@ -239,39 +246,28 @@ function Turnstile({ onToken, resetKey, onUnavailable }) {
     }
     return () => {
       dead = true;
-      clearTimeout(timer);
       if (s) { s.removeEventListener("load", mount); s.removeEventListener("error", fail); }
       try { if (widget.current != null) window.turnstile?.remove(widget.current); } catch { /* ignore */ }
       widget.current = null;
     };
-  }, [onToken, attempt, en]);
+  }, [onToken, en]);
   useEffect(() => {
     if (!resetKey) return;
     onToken(null); // a token is single-use: after a failed start, wait for a fresh one
     try { if (widget.current != null) window.turnstile?.reset(widget.current); } catch { /* ignore */ }
   }, [resetKey, onToken]);
-  const retry = () => {
-    document.getElementById("cf-turnstile-api")?.remove();
-    setState("loading");
-    setAttempt((n) => n + 1);
-  };
   if (!TURNSTILE_SITEKEY) return null;
   return (
     <div className="cr-turnstile-wrap">
       <div ref={box} className="cr-turnstile" hidden={state === "failed"} />
-      {state === "loading" ? <p className="cr-hint cr-center" aria-live="polite">{en ? "One moment, loading the verification step…" : "لحظات، نجهّز خطوة التحقق…"}</p> : null}
-      {state === "failed" ? (
-        <div className="cr-err cr-err-box" role="alert">
-          <p>{en ? "We couldn't load the verification step. Please check your internet connection and try again." : "ما قدرنا نحمّل خطوة التحقق. نرجو التأكد من الاتصال بالإنترنت ثم إعادة المحاولة."}</p>
-          <button type="button" className="cr-btn cr-btn-ghost cr-ts-retry" onClick={retry}>{en ? "Try again" : "إعادة المحاولة"}</button>
-        </div>
-      ) : null}
+      {state === "loading" && !off ? <p className="cr-hint cr-center" aria-live="polite">{en ? "One moment, loading the verification step…" : "لحظات، نجهّز خطوة التحقق…"}</p> : null}
+      {off ? <p className="cr-hint cr-center" role="status">{en ? "The check didn't finish. That's fine, you can continue without it." : "ما اكتملت خطوة التحقق. ما فيه مشكلة، المتابعة متاحة بدونها."}</p> : null}
     </div>
   );
 }
 
 /* ───────────────────────── Basics form ───────────────────────── */
-function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, preview }) {
+function ApplyForm({ role, saved, pick, onSubmit, busy, error, errorCode, fieldError, preview }) {
   const en = useEn();
   const r = roleOf(en, role);
   const isGen = role === "general";
@@ -300,6 +296,9 @@ function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, previ
   const shownAt = useRef(0);
   useEffect(() => { shownAt.current = Date.now(); }, []);
   useEffect(() => { if (error) setResetKey((k) => k + 1); }, [error]);
+  // an autofilled hidden field must not refuse the retry too
+  useEffect(() => { if (error && errorCode === "CAPTCHA_FAILED") setHp(""); }, [error, errorCode]);
+  const retrying = !!error && errorCode === "CHECK_RETRY";
   useEffect(() => {
     if (!fieldError) return;
     // the general application's own fields show the server's sentence itself, right where the fix is
@@ -531,12 +530,12 @@ function ApplyForm({ role, saved, pick, onSubmit, busy, error, fieldError, previ
         </div>
       ) : null}
 
-      {preview ? null : <Turnstile onToken={setToken} resetKey={resetKey} onUnavailable={setNoCaptcha} />}
+      {preview ? null : <Turnstile token={token} onToken={setToken} resetKey={resetKey} onUnavailable={setNoCaptcha} />}
       {errs.captcha ? <p className="cr-err" role="alert">{errs.captcha}</p> : null}
       {error && !(isGen && GEN_ERR_KEYS.includes(fieldError)) ? <p className="cr-err cr-err-box" role="alert">{error}</p> : null}
 
       <button type="submit" className="cr-btn cr-btn-primary" disabled={busy || (!preview && !!TURNSTILE_SITEKEY && !token && !noCaptcha)}>
-        {busy ? (en ? "One moment…" : "لحظات…") : <>{en ? "Start the chat" : g(gd, "بدء المحادثة", "ابدأ المحادثة", "ابدئي المحادثة")} <Arrow /></>}
+        {busy ? (en ? "One moment…" : "لحظات…") : retrying ? (en ? "Try again" : "إعادة المحاولة") : <>{en ? "Start the chat" : g(gd, "بدء المحادثة", "ابدأ المحادثة", "ابدئي المحادثة")} <Arrow /></>}
       </button>
       <p className="cr-fine">{en ? "Your details are used only to review your job application, and they stay confidential." : "بياناتك تُستخدم فقط لمراجعة طلب التوظيف، وتبقى سرّية."}</p>
     </form>
@@ -1077,6 +1076,7 @@ export default function CareersPage({ lang = "ar", job = "" }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [fieldError, setFieldError] = useState("");
+  const [errorCode, setErrorCode] = useState("");
   const [notice, setNotice] = useState("");
   const [outcome, setOutcome] = useState(null);
   const [booking, setBooking] = useState(null); // legacy: interviews booked before self-booking closed (2026-11-25)
@@ -1157,7 +1157,7 @@ export default function CareersPage({ lang = "ar", job = "" }) {
   }, [showOutcome]);
 
   const startFlow = useCallback(async ({ basics, birth_date, consent, file, hp, elapsed_ms, turnstile_token, captcha_unavailable, general, position }) => {
-    setBusy(true); setError(""); setFieldError(""); setNotice("");
+    setBusy(true); setError(""); setFieldError(""); setErrorCode(""); setNotice("");
     const prev = loadSaved(role);
     const att = (() => { try { return getAttribution(); } catch { return {}; } })();
     const qs = new URLSearchParams(window.location.search);
@@ -1194,6 +1194,7 @@ export default function CareersPage({ lang = "ar", job = "" }) {
       await enter({ ...res, has_cv: hasCv }, a);
     } catch (x) {
       measure("form_error", { form_id: "careers", reason_code: x.code || "server" });
+      setErrorCode(x.code || "");
       if (x.code === "ALREADY_APPLIED") {
         setOutcome(en
           ? { kind: "thanks", title_ar: "We already have your application — thank you", body_ar: x.messageAr || (role === "general"
@@ -1415,7 +1416,7 @@ export default function CareersPage({ lang = "ar", job = "" }) {
         <JobView slug={jobSlug} en={en} jobs={preview ? null : jobs} qs={langQs} busy={busy} notice={notice} error={error} formRef={formRef}
           saved={saved[posId(jobSlug)]} applying={role === posId(jobSlug)} onApply={() => choose(posId(jobSlug))}
           onResume={() => { setRole(posId(jobSlug)); resume(posId(jobSlug)); }}
-          form={role === posId(jobSlug) ? <ApplyForm key={role} role={role} saved={saved[role]} pick={null} onSubmit={startFlow} busy={busy} error={error} fieldError={fieldError} preview={preview} /> : null} />
+          form={role === posId(jobSlug) ? <ApplyForm key={role} role={role} saved={saved[role]} pick={null} onSubmit={startFlow} busy={busy} error={error} errorCode={errorCode} fieldError={fieldError} preview={preview} /> : null} />
       ) : null}
 
       {!inFlow && !jobSlug && en && (
@@ -1459,7 +1460,7 @@ export default function CareersPage({ lang = "ar", job = "" }) {
           {error && !role ? <p className="cr-err cr-err-box" role="alert">{error}</p> : null}
 
           <div ref={formRef} tabIndex={-1} className="cr-formwrap">
-            {role ? <ApplyForm key={role} role={role} saved={saved[role]} pick={role === "general" ? pick : null} onSubmit={startFlow} busy={busy} error={error} fieldError={fieldError} preview={preview} /> : null}
+            {role ? <ApplyForm key={role} role={role} saved={saved[role]} pick={role === "general" ? pick : null} onSubmit={startFlow} busy={busy} error={error} errorCode={errorCode} fieldError={fieldError} preview={preview} /> : null}
           </div>
 
           <section className="cr-how" aria-labelledby="cr-how-h">
@@ -1514,7 +1515,7 @@ export default function CareersPage({ lang = "ar", job = "" }) {
           {error && !role ? <p className="cr-err cr-err-box" role="alert">{error}</p> : null}
 
           <div ref={formRef} tabIndex={-1} className="cr-formwrap">
-            {role ? <ApplyForm key={role} role={role} saved={saved[role]} pick={role === "general" ? pick : null} onSubmit={startFlow} busy={busy} error={error} fieldError={fieldError} preview={preview} /> : null}
+            {role ? <ApplyForm key={role} role={role} saved={saved[role]} pick={role === "general" ? pick : null} onSubmit={startFlow} busy={busy} error={error} errorCode={errorCode} fieldError={fieldError} preview={preview} /> : null}
           </div>
 
           <section className="cr-how" aria-labelledby="cr-how-h">

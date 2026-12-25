@@ -189,7 +189,6 @@
 .cr-turnstile-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
 .cr-turnstile{min-height:65px;max-width:100%}
 .cr-turnstile[hidden]{display:none}
-.cr-ts-retry{margin-top:8px;min-height:44px}
 .cr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cr-filepick{display:block;cursor:pointer}
 .cr-filepick .cr-btn{width:100%;border-style:dashed;border-radius:14px}
