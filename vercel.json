@@ -239,6 +239,10 @@
       "destination": "/en/careers/b2b-lead.html"
     },
     {
+      "source": "/step",
+      "destination": "/step.html"
+    },
+    {
       "source": "/private",
       "destination": "/private.html"
     },

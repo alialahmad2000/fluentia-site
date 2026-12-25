@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { CONTACT } from '../../lib/contact';
 import { checkoutCall, sarFromHalalas, toWestern } from '../../lib/siteCheckout';
 import { enterProgram, forgetOrder, PROGRAM_APP_URL } from './order';
+import NextSteps from './NextSteps';
+import './checkout.css';
 
 /**
  * /checkout/welcome for a self-study program (server answer kind: 'program'). Paid → name + email (test date and target if known) →
@@ -55,6 +57,7 @@ export default function AfterPay({ info: first, refToken, heading }) {
       {phase === 'form' && <Details info={info} refToken={refToken} heading={heading} onDone={(r) => setInfo((i) => ({ ...i, ...r, registered: true }))} />}
       {phase === 'opening' && <Opening info={info} refToken={refToken} heading={heading} onChange={(r) => setInfo((i) => ({ ...i, ...r }))} />}
       {phase === 'done' && <Done info={info} refToken={refToken} heading={heading} />}
+      <NextSteps key={phase} from={phase === 'done' ? 2 : 1} title={phase === 'done' ? 'أول ما تدخل' : 'وش يصير بعدها؟'} />
       {info.gross_halalas ? <p className="dc-secure" style={{ marginTop: 18 }}>المبلغ المدفوع: {sarFromHalalas(info.gross_halalas)} ر.س، دفعة وحدة بدون تجديد</p> : null}
     </div>
   );

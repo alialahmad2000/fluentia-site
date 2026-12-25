@@ -137,7 +137,7 @@ export default function WelcomePage() {
   useEffect(() => { if (heading.current) heading.current.focus({ preventScroll: true }); }, [state.phase]);
 
   return (
-    <div className="ja co dc" dir="rtl" lang="ar" data-route-chunk="WelcomePage">
+    <div className={`ja co dc${state.phase === 'program' ? ' co--prog' : ''}`} dir="rtl" lang="ar" data-route-chunk="WelcomePage">
       <Helmet>
         <title>تم الدفع | أكاديمية طلاقة</title>
         <meta name="robots" content="noindex, nofollow" />

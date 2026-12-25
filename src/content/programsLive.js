@@ -13,6 +13,15 @@ export const PROGRAMS = {
     "state": "off",
     "price_sar": null,
     "access_days": null,
-    "facts": {}
+    "facts": {
+      "sets": 62,
+      "mocks": 3,
+      "weeks": 12,
+      "words": 360,
+      "lessons": 46,
+      "release": "R1",
+      "questions": 1400,
+      "recordings": 150
+    }
   }
 };

@@ -289,7 +289,7 @@
     "package package_name package_interest destination host seats_left faq_id question_id page topic value currency reason reason_code stage step event_id transaction_id form_id form_location " +
     "slug variant field template file_name tool mode where has_results filter group role goal method level confidence source medium campaign link_text contact_type via target type work pages " +
     "result results cefr status lane src key tier_id items content_type item_id verdict scene typed story_id budget position score total sector event_category event_label path send_to event_callback " +
-    "event_timeout test_version attempt").split(" ").forEach(function (k) { KEYS[k] = 1; });
+    "event_timeout test_version attempt program").split(" ").forEach(function (k) { KEYS[k] = 1; });
   /** A long run that is not words: hex, 20+ letters and digits, or the mixed case + digits of a base64 link. */
   function isToken(s) {
     return (s.match(/[\w-]{16,}/g) || []).some(function (r) {
@@ -327,7 +327,7 @@
   }
   var TYPES = [[/^\/$/, "home"], [/^\/(prices|packages)/, "prices"], [/^\/business/, "business"], [/^\/checkout\/welcome/, "checkout_welcome"], [/^\/checkout/, "checkout"], [/^\/register/, "register"],
     [/^\/(level-test|test)/, "level_test"], [/^\/journal/, "journal"], [/^\/articles/, "article"], [/^\/guide/, "guide"], [/^\/emails/, "email"], [/^\/tools\/cv/, "cv"], [/^\/tools/, "tool"],
-    [/^\/stories/, "story"], [/^\/(en\/)?careers/, "careers"], [/^\/work-english/, "work_english"], [/^\/private/, "private"], [/^\/executive/, "executive"], [/^\/(meeting|interview|schedule|book|m\/)/, "meeting"],
+    [/^\/stories/, "story"], [/^\/(en\/)?careers/, "careers"], [/^\/work-english/, "work_english"], [/^\/private/, "private"], [/^\/step/, "program"], [/^\/executive/, "executive"], [/^\/(meeting|interview|schedule|book|m\/)/, "meeting"],
     [/^\/try/, "trial"], [/^\/enroll/, "enroll"], [/^\/renew/, "renew"], [/^\/offer/, "offer"], [/^\/login/, "login"], [/^\/portal/, "portal"], [/^\/waves/, "waves"], [/^\/partners/, "partners"], [/^\/join/, "join"], [/^\/start/, "start"], [/^\/tour/, "tour"], [/^\/verbs/, "verbs"], [/^\/(privacy|terms|subscription-policy|complaints)/, "legal"], [/^\/about/, "about"]];
   function pageType(p) { for (var i = 0; i < TYPES.length; i++) if (TYPES[i][0].test(p)) return TYPES[i][1]; return "other"; }
   function langNow() { return /^\/en(\/|$)/.test(location.pathname) || /^en/.test(d.documentElement.lang || "") ? "en" : "ar"; }

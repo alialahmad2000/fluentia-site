@@ -1,0 +1,20 @@
+/* The interest form, on the program page and on the closed checkout. Own colours: the two pages use different tokens. */
+.pi { display: grid; gap: 16px; text-align: start; }
+.pi-f { display: grid; gap: 6px; }
+.pi label { font-size: 16px; font-weight: 600; color: #0F1B2D; }
+.pi input { width: 100%; min-height: 54px; padding: 10px 16px; border: 1px solid #8B94A3; border-radius: 12px; background: #FFFFFF; color: #0F1B2D; font: inherit; font-size: 17px; text-align: start; }
+.pi input[dir="ltr"] { text-align: left; }
+.pi input:focus-visible { outline: 2px solid #0F1B2D; outline-offset: 2px; border-radius: 12px; }
+.pi input[aria-invalid="true"] { border-color: #B91C1C; }
+.pi .pi-e { margin: 0; font-size: 15.5px; font-weight: 600; color: #B91C1C; }
+.pi .pi-go { min-height: 54px; border: 0; border-radius: 999px; background: #F2B544; color: #0F1B2D; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; transition: background-color .25s; }
+.pi .pi-go:focus-visible { outline: 2px solid #0F1B2D; outline-offset: 3px; }
+.pi .pi-go[aria-disabled="true"] { background: #E6E1D8; cursor: progress; }
+@media (hover: hover) { .pi .pi-go:not([aria-disabled="true"]):hover { background: #E9A92E; } }
+.pi .pi-n { margin: 0; font-size: 14.5px; line-height: 1.8; color: #4A5568; }
+.pi .pi-n a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.pi-done { gap: 6px; font-size: 17px; line-height: 1.8; color: #0F1B2D; }
+.pi-done:focus { outline: none; }
+.pi-done p { margin: 0; }
+.pi-done .pi-t { font-size: 21px; font-weight: 700; color: #15803D; }
+@media (prefers-reduced-motion: reduce) { .pi .pi-go { transition: none; } }

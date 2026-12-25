@@ -10,6 +10,8 @@ export const LIGHT_ROUTES = [
   // P8 (Sweep A)
   "/work-english", "/articles", "/journal", "/verbs", "/meeting", "/executive", "/waves", "/register",
   "/partners", "/partners/terms", "/partners/submitted",
+  // self-study programs (src/pages/programs/ProgramPage.jsx)
+  "/step",
   // P9 (Sweep B)
   "/terms", "/subscription-policy", "/complaints", "/careers", "/en/careers",
 ];
@@ -35,7 +37,7 @@ export const LIGHT_SHELL_ROUTES = [
   // /i/:code (InvitePage inside <LightPage>), /join/meeting/:token (MeetingPay: own pay header, light tokens)
   "/i/*", "/join/meeting/*",
   // /checkout/* client-only pages (own pay header, light tokens in co.css) and the /w WhatsApp interstitial
-  "/checkout/welcome", "/checkout/test", "/checkout/pay", "/checkout/elite", "/checkout/full-fluency", "/w",
+  "/checkout/welcome", "/checkout/test", "/checkout/pay", "/checkout/elite", "/checkout/full-fluency", "/checkout/step", "/checkout/ielts", "/w",
   // P10: /partners/submitted is a LIGHT_ROUTES page (P8) but is client-only, so it was still served the dark shell first.
   "/partners/submitted",
 ];

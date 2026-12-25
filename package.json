@@ -22,6 +22,7 @@
     "og:home:v3": "node scripts/og/render-careers-og.mjs home-v3",
     "og:guide": "node scripts/og/render-careers-og.mjs guide",
     "og:private": "node scripts/og/render-careers-og.mjs private",
+    "og:step": "node scripts/og/render-careers-og.mjs step",
     "og:home:en": "node scripts/og/render-careers-og.mjs home-en",
     "og:checkout": "node scripts/og/render-checkout-og.mjs",
     "og:elite": "node scripts/og/render-elite-og.mjs"

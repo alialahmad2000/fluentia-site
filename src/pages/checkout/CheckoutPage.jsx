@@ -17,9 +17,12 @@ import CoHeader from './CoHeader';
 import InviteRow, { useInviteCode } from './InviteCode';
 import PriorityForm from './PriorityForm';
 import PayTerms from '../../components/PayTerms';
+import InterestForm from '../programs/InterestForm';
+import NextSteps from '../programs/NextSteps';
 import '../apply/apply.css';
 import './checkout.css';
 import './co.css';
+import '../programs/checkout.css';
 
 /**
  * /checkout/<asas|tamayuz|private|intensive> — one screen: package, price (from the server), phone, pay.
@@ -373,7 +376,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
   const unit = testKey ? 'ر.س / شهرياً' : priceUnit(slug, price);
 
   return (
-    <div className={`ja co${top ? ' co--top' : ''}`} dir="rtl" lang="ar" data-route-chunk="CheckoutPage">
+    <div className={`ja co${top ? ' co--top' : ''}${prog ? ' co--prog' : ''}`} dir="rtl" lang="ar" data-route-chunk="CheckoutPage">
       {slug === 'test' || top || offer || prog ? (
         // the hidden test page, and the top tiers and programs (their link preview lives on their own page, not on the checkout)
         <Helmet>
@@ -384,7 +387,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
         // Same tags the prerendered HTML carries (src/content/seo.js), so hydration adopts them.
         <Seo path={`/checkout/${slug}`} />
       )}
-      <CoHeader />
+      <CoHeader to={meta.page} />
 
       <main className="co-main" id="main">
         <div className="co-grid">
@@ -433,9 +436,16 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
           <section className="co-pay" aria-label="الدفع">
             {sold ? (
               <PriorityForm slug={slug} label={label} src={`checkout_${slug}_soldout`} />
-            ) : down || closed ? (
-              <div className="co-down" data-testid={closed ? 'dc-closed' : 'dc-down'}>
-                <p className="co-down-p">{closed ? 'الاشتراك في هذا البرنامج ما انفتح بعد. تقدر تسجّل اهتمامك ونتواصل معك أول ما يفتح.' : prog ? 'الدفع من الصفحة متوقف مؤقتاً. تقدر ترجع بعد شوي، أو تسجّل اهتمامك ونتواصل معك.' : 'الدفع من الصفحة متوقف مؤقتاً. سجّل اهتمامك ونتواصل معك خلال 24 ساعة ونرسل لك رابط الدفع.'}</p>
+            ) : closed ? (
+              <div data-testid="dc-closed">
+                <h2 className="co-soon-h">الاشتراك يفتح قريب</h2>
+                <p className="co-soon-p">الاسم مع الإيميل أو الجوال، ونتواصل معك أول ما يفتح.</p>
+                <InterestForm program={slug} name={label} from={`checkout_${slug}`} />
+                {meta.page && <a className="co-soon-a" href={meta.page}>تفاصيل البرنامج، مع 5 أسئلة للتجربة</a>}
+              </div>
+            ) : down ? (
+              <div className="co-down" data-testid="dc-down">
+                <p className="co-down-p">{prog ? 'الدفع من الصفحة متوقف مؤقتاً. تقدر ترجع بعد شوي، أو تسجّل اهتمامك ونتواصل معك.' : 'الدفع من الصفحة متوقف مؤقتاً. سجّل اهتمامك ونتواصل معك خلال 24 ساعة ونرسل لك رابط الدفع.'}</p>
                 <a className="co-btn co-btn--primary" {...regBuy}
                   onClick={() => { try { track('checkout_register_fallback', { package: slug }); } catch { /* analytics only */ } }}>
                   سجّل اهتمامك
@@ -503,6 +513,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
                   {/* under the button, not above it: above, the button falls behind the cookie bar on a phone */}
                   <AfterPay kind={testKey || prog ? '' : top ? 'top' : slug === 'pay' ? '' : meta.kind} monthly={!oneTime && !top} />
                   <PayTerms monthly={!oneTime} />
+                  {prog && <NextSteps />}
                   {canTransfer && !co && <p className="co-note co-center">تقدر تدفع بالبطاقة أو بتحويل بنكي.</p>}
                 </form>
 

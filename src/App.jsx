@@ -37,6 +37,7 @@ const RegisterPage = lazy(() => import('./pages/register/RegisterPage'));
 const ExecutivePage = lazy(() => import('./pages/executive/ExecutivePage'));
 const InvitePage = lazy(() => import('./pages/invite/InvitePage'));
 const PrivatePage = lazy(() => import('./pages/private/PrivatePage'));
+const ProgramPage = lazy(() => import('./pages/programs/ProgramPage'));
 const ElitePage = lazy(() => import('./pages/elite/ElitePage'));
 const StoriesPage = lazy(() => import('./pages/stories/StoriesPage'));
 const StoryPage = lazy(() => import('./pages/stories/StoryPage'));
@@ -1305,6 +1306,7 @@ function AppRoutes(){
           the app (public/.well-known/apple-app-site-association); everyone else lands here. noindex. */}
       <Route path="/i/:code" element={<Suspense fallback={LightFallback}><InvitePage /></Suspense>} />
       <Route path="/private" element={<Suspense fallback={LightFallback}><PrivatePage /></Suspense>} />
+      <Route path="/step" element={<Suspense fallback={LightFallback}><ProgramPage program="step" /></Suspense>} />
       {/* 2026-12-10 top tiers: «الطلاقة الكاملة» + «برنامج النخبة» (prerendered, indexable, never advertised). */}
       <Route path="/elite" element={<Suspense fallback={<div style={{minHeight:'100vh',background:'#0d1f1a'}} />}><ElitePage /></Suspense>} />
       {/* «قصص طلابنا» — every story (src/data/stories.js); ?s=<id> opens the viewer. */}

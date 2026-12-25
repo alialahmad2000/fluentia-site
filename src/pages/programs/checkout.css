@@ -1,0 +1,68 @@
+/* /checkout/<program> and its welcome page: the program page's look on the shared checkout. Everything sits under .co--prog,
+   so the other packages keep theirs. Flat colours only: cream ground, navy summary, gold for the one button that moves on. */
+.ja.co.co--prog { --co-ink: #0F1B2D; --co-surface: #FFFFFF; --co-gold: #F2B544; --ja-radius: 12px; font-size: 17px; line-height: 1.8; }
+.co.co--prog .co-top { background: transparent; }
+.co.co--prog .co-back, .co.co--prog .co-top-help { font-size: 16px; }
+.co.co--prog .co-main { max-width: 1120px; }
+
+/* summary: navy, like the program's first screen */
+.co.co--prog .co-sum { --s-ink: #FAF8F4; --s-muted: #C9D0DC; --s-line: #33415A; --s-field: #0F1B2D; background: #0F1B2D; border: 0; padding: 28px 20px 0; }
+.co.co--prog .co-kicker { font-size: 16px; }
+.co.co--prog .co-h1 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.4; }
+.co.co--prog .co-price-n { font-size: 44px; font-family: inherit; }
+.co.co--prog .co-price-u, .co.co--prog .co-bar, .co.co--prog .co-total-l { font-size: 16px; }
+.co.co--prog .co-skel { background: #33415A; }
+.co.co--prog .co-bar { width: calc(100% + 40px); margin: 0 -20px; padding: 0 20px; min-height: 54px; }
+.co.co--prog .co-lines li { font-size: 17px; line-height: 1.8; }
+.co.co--prog .co-check { margin-block-start: 8px; color: var(--co-gold); }
+.co.co--prog .co-trust { font-size: 15px; color: var(--s-muted); }
+.co.co--prog .co-sum :focus-visible { outline-color: var(--co-gold); }
+@media (min-width: 1024px) { .co.co--prog .co-sum { padding: 44px; border-radius: 24px; } }
+
+/* payment */
+.co.co--prog .co-pay { padding: 28px 20px 0; }
+@media (min-width: 1024px) { .co.co--prog .co-pay { padding: 8px 0 0; } }
+.co.co--prog .co-label, .co.co--prog .dc-label { font-size: 16px; font-weight: 600; }
+.co.co--prog .co-input, .co.co--prog .ja-input { min-height: 54px; height: 54px; border-color: #8B94A3; border-radius: 12px; font-size: 17px; }
+.co.co--prog .co-note, .co.co--prog .co-err, .co.co--prog .ja-err, .co.co--prog .dc-note, .co.co--prog .co-help, .co.co--prog .co-ask, .co.co--prog .co-link { font-size: 15.5px; line-height: 1.8; }
+.co.co--prog .co-alert { border-radius: 16px; }
+.co.co--prog .co-alert-h, .co.co--prog .co-alert-p { font-size: 16px; }
+.co.co--prog .co-btn, .co.co--prog .ja-btn { min-height: 54px; border-radius: 999px; font-size: 17px; font-weight: 700; }
+.co.co--prog .co-btn--small { min-height: 48px; font-size: 16px; }
+.co.co--prog .co-btn--primary, .co.co--prog a.co-btn--primary, .co.co--prog .ja-btn--primary { border-color: var(--co-gold); background: var(--co-gold); color: #0F1B2D; }
+.co.co--prog .co-btn--primary:hover, .co.co--prog .ja-btn--primary:hover { border-color: #E9A92E; background: #E9A92E; }
+.co.co--prog .co-wait { border-radius: 16px; background: #FFFFFF; font-size: 16px; }
+.co.co--prog .pay-terms, .co.co--prog .co-secure { font-size: 14.5px; line-height: 1.9; }
+.co.co--prog .co-marks li { font-size: 13px; background: #FFFFFF; }
+.co.co--prog .co-moy div#mysr button[type="submit"]:not(.bg-error) { border-radius: 999px !important; background: var(--co-gold) !important; color: #0F1B2D !important; height: 54px !important; }
+.co.co--prog .co-moy div#mysr button[type="submit"]:not(.bg-error)::after { color: #0F1B2D; font-size: 17px; }
+.co.co--prog .co-moy div#mysr button[type="submit"]:hover:not(:disabled):not(.bg-error) { background: #E9A92E !important; }
+.co.co--prog .co-moy div#mysr apple-pay-button { --apple-pay-button-border-radius: 27px !important; --apple-pay-button-height: 54px !important; }
+
+/* not on sale yet: the interest form */
+.co-soon-h { margin: 0 0 6px; font-family: "Kufam", "Tajawal", sans-serif; font-weight: 800; font-size: 26px; line-height: 1.5; }
+.co-soon-p { margin: 0 0 24px; font-size: 17px; color: var(--co-muted); }
+.co-soon-a { display: inline-flex; align-items: center; min-height: 48px; margin-block-start: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; }
+
+/* what happens next */
+.pn { margin-block-start: 32px; padding-block-start: 24px; border-block-start: 1px solid var(--co-line-strong); }
+.pn-h { margin: 0 0 8px; font-family: "Kufam", "Tajawal", sans-serif; font-weight: 800; font-size: 21px; line-height: 1.6; }
+.pn-l { margin: 0; padding: 0; list-style: none; counter-reset: pn; }
+.pn-l li { position: relative; counter-increment: pn; padding: 10px 0; padding-inline-start: 40px; }
+.pn-l li::before { content: counter(pn); position: absolute; inset-inline-start: 0; inset-block-start: 8px; font-weight: 800; font-size: 22px; line-height: 1.6; color: #8A5A00; font-variant-numeric: tabular-nums; }
+.pn-l b { display: block; font-size: 17px; font-weight: 700; line-height: 1.7; }
+.pn-l span { display: block; font-size: 16px; line-height: 1.8; color: var(--co-muted); }
+
+/* welcome page */
+.co.co--prog .dc-main { max-width: 600px; }
+.co.co--prog .dc-card { border: 0; border-radius: 24px; padding: 28px 20px; }
+@media (min-width: 640px) { .co.co--prog .dc-card { padding: 44px; } }
+.co.co--prog .dc-h1 { font-size: clamp(27px, 3vw, 34px); line-height: 1.5; margin-bottom: 10px; }
+.co.co--prog .dc-ok { color: #15803D; font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+.co.co--prog .ja-p, .co.co--prog .dc-next { font-size: 17px; line-height: 1.9; }
+.co.co--prog .ja-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 17px; }
+.co.co--prog .dc-secure { font-size: 15.5px; }
+.co.co--prog .dc-opt { font-size: 15px; }
+.co.co--prog .co-price:empty { display: none; }
+.co.co--prog .co-top-help { gap: 6px; }
+.co.co--prog .dc-secure { margin-top: 20px; text-align: start; }

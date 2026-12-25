@@ -271,6 +271,16 @@ export const PAGE_SEO = {
 
   ...JOB_PAGES,
 
+  // The self-study STEP program (src/pages/programs). Price never here: it follows the sale switch.
+  "/step": {
+    title: "برنامج ستيب: من التأسيس إلى الاختبار | أكاديمية طلاقة",
+    description:
+      "برنامج دراسة ذاتية لاختبار STEP على 12 أسبوع: دروس قصيرة بالعربي، وأسئلة على نمط ستيب مشروحة سؤال سؤال، و3 اختبارات تجريبية. التجربة بدون تسجيل.",
+    ogTitle: "ستيب، من التأسيس إلى الاختبار",
+    ogImage: `${SITE}/og/step-v1.png`, // flat, with the program's real screen (scripts/og/step-og.html, npm run og:step)
+    ogImageAlt: "برنامج ستيب من التأسيس إلى الاختبار من أكاديمية طلاقة، ومعه شاشة سؤال من البرنامج",
+  },
+
   // The 1:1 programmes (التدريب الفردي + المكثّف). Indexable, in the sitemap;
   // paid ads point here too.
   "/private": {

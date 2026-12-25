@@ -55,7 +55,7 @@ export const CHECKOUT_PACKAGES = {
   // is program_products.key. Price, days and whether it is on sale come from the server config; while the sale is off the config has no
   // price for the slug and the page says so.
   step: {
-    kind: 'program', program: true, oneTime: true, label: 'ستيب، من التأسيس إلى الاختبار',
+    kind: 'program', program: true, oneTime: true, label: 'ستيب، من التأسيس إلى الاختبار', page: '/step',
     lines: ['خطة 12 أسبوع، من أساسيات القواعد إلى نماذج اختبار كاملة', 'شرح بالعربي لكل إجابة', 'دراسة ذاتية من الجوال أو الكمبيوتر: بدون مدرب، وبدون حصص مباشرة، وبدون تصحيح بشري'],
   },
   ielts: {
