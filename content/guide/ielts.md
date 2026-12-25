@@ -10,7 +10,7 @@ h1: دليل اختبار الآيلتس (IELTS): الرسوم وAcademic أم G
 crumb: دليل IELTS
 summary: دليل اختبار IELTS: مهاراته الأربع، والفرق بين Academic وGeneral Training، ومقياس 0–9، والرسوم في السعودية، والدرجات المطلوبة للابتعاث والجامعات والتمريض، وكيف تخطّط للتحضير.
 datePublished: 2026-10-27
-dateModified: 2026-12-21
+dateModified: 2026-12-25
 related: ielts-test-fee-saudi, ielts-academic-vs-general, scholarship-english-requirements, ielts-requirements-saudi-universities, ielts-for-nurses-health-saudi, step, cefr-levels, ielts-private-training, ielts-preparation-online-saudi
 cta: private
 howto: false
@@ -20,6 +20,7 @@ IELTS اختبار دولي يقيس أربع مهارات (الاستماع و�
 
 ## صفحات IELTS المفصّلة في دليل طلاقة
 
+- [ستيب ولا آيلتس؟](/guide/step-vs-ielts): الفرق بينهما، ومتى يكفي ستيب داخل السعودية.
 - [رسوم اختبار IELTS في السعودية](/guide/ielts-test-fee-saudi): رسوم IDP وBritish Council، وإعادة مهارة واحدة، وIELTS for UKVI.
 - [IELTS Academic أم General Training؟](/guide/ielts-academic-vs-general): الفرق بين النوعين، وأيهما يُطلب للابتعاث والماجستير والتمريض والهجرة.
 - [شروط اللغة للابتعاث](/guide/scholarship-english-requirements): درجات IELTS المطلوبة في مسارات ابتعاث وزارة التعليم وخطة وزارة الصحة.

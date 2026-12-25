@@ -10,7 +10,7 @@ crumb: اختبار ستيب STEP
 summary: ما هو ستيب، من يطلبه، أقسامه، التسجيل، خطة التحضير حسب المستوى، وأخطاء المتحدثين بالعربية، وبرنامج ستيب للدراسة الذاتية في أكاديمية طلاقة.
 datePublished: 2026-11-14
 dateModified: 2026-12-25
-related: ielts, ielts-requirements-saudi-universities, cefr-levels, how-long-to-learn-english, how-it-works, private-training, online-english-academies-saudi-compared-2026
+related: step-vs-ielts, ielts, ielts-requirements-saudi-universities, cefr-levels, how-long-to-learn-english, how-it-works, private-training, online-english-academies-saudi-compared-2026
 cta: step
 howto: false
 lang: ar
@@ -94,7 +94,7 @@ lang: ar
 
 **تسأل عن برنامج ستيب؟** التفاصيل كلها في [صفحة البرنامج](/step). ومن يفضّل مدرباً يتابع معه، يقدر [يسجّل اهتمامه](/register?pkg=unsure&goal=step&from=guide_step) أو البريد hi@fluentia.academy، مع ذكر الدرجة التي تطلبها الجهة وموعد الاختبار إن كان محدداً. وإن كنت ما تعرف مستواك الحالي، ابدأ بـ[اختبار تحديد المستوى المجاني](/level-test?src=guide_step) قبل أن تتواصل معنا.
 
-ما لا تعد به الأكاديمية: ضمان درجة. بحسب شروطها **لا يوجد ضمان لمستوى أو درجة محددة**؛ النتيجة تعتمد على التزام المتعلّم وممارسته. التفاصيل في [كيف تعمل أكاديمية طلاقة](/guide/how-it-works) و[الباقات والأسعار](/prices)، وللمقارنة مع اختبار دولي: [IELTS](/guide/ielts).
+ما لا تعد به الأكاديمية: ضمان درجة. بحسب شروطها **لا يوجد ضمان لمستوى أو درجة محددة**؛ النتيجة تعتمد على التزام المتعلّم وممارسته. التفاصيل في [كيف تعمل أكاديمية طلاقة](/guide/how-it-works) و[الباقات والأسعار](/prices)، وللمقارنة مع اختبار دولي: [ستيب ولا آيلتس؟](/guide/step-vs-ielts) و[دليل IELTS](/guide/ielts).
 
 وإذا كان هدفك لغة أقوى قبل الاختبار، فـ[كورس إنجليزي أونلاين](/english-course-online) يبني الأساس خطوة بخطوة، و[تعلّم الإنجليزي للكبار أونلاين](/adults) يوضح كيف يناسب جدول الموظف والطالب.
 

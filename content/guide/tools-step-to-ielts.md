@@ -13,7 +13,7 @@ crumb: تحويل ستيب إلى آيلتس
 summary: أداة مجانية تضع جداول معادلة ستيب بآيلتس وتوفل الرسمية من الجامعات السعودية جنباً إلى جنب، مع رابط كل مصدر وتاريخ آخر مراجعة.
 datePublished: 2026-12-21
 dateModified: 2026-12-25
-related: tools-ielts-band-calculator, step, ielts-requirements-saudi-universities, ielts-private-training, ielts
+related: tools-ielts-band-calculator, step, step-vs-ielts, ielts-requirements-saudi-universities, ielts-private-training, ielts
 cta: tools
 ld: webapp
 tocAfter: 1
@@ -78,7 +78,7 @@ author: organization
 - **آيلتس:** اختبار دولي بأربع مهارات: الاستماع والقراءة والكتابة والمحادثة، ويُقدَّم بنوعين، Academic وGeneral Training.
 - **ما يُقبل:** تحدده الجهة التي تقدّم عليها. بعضها يقبل الاثنين، وبعضها يطلب واحداً منهما.
 
-نقارن بين الاختبارين من حيث الأقسام والجهة المنظمة فقط، ولا نقول إن أحدهما أسهل. تفاصيل كل اختبار في [دليل ستيب](/guide/step) و[دليل آيلتس](/guide/ielts)، وأمثلة من شروط الجامعات في [متطلبات IELTS في الجامعات السعودية](/guide/ielts-requirements-saudi-universities).
+نقارن بين الاختبارين من حيث الأقسام والجهة المنظمة فقط، ولا نقول إن أحدهما أسهل. المقارنة الكاملة مع خطة أول شهر في [ستيب ولا آيلتس؟](/guide/step-vs-ielts)، وتفاصيل كل اختبار في [دليل ستيب](/guide/step) و[دليل آيلتس](/guide/ielts)، وأمثلة من شروط الجامعات في [متطلبات IELTS في الجامعات السعودية](/guide/ielts-requirements-saudi-universities).
 
 ## أسئلة شائعة
 
