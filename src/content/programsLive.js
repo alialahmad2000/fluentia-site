@@ -20,9 +20,9 @@ export const PROGRAMS = {
   },
   "step": {
     "title": "ستيب، من التأسيس إلى الاختبار",
-    "state": "off",
-    "price_sar": null,
-    "access_days": null,
+    "state": "on",
+    "price_sar": 249,
+    "access_days": 90,
     "facts": {
       "sets": 62,
       "mocks": 3,
