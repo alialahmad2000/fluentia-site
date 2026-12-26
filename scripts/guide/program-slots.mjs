@@ -12,7 +12,7 @@ export const programsSection = () => `${css("block.css")}<section class="pgb" id
 const step = committed("step");
 const weeks = step.facts.weeks || 12;
 const ielts = committed("ielts");
-const mocks = ielts.facts.mocks || 3;
+const mocks = ielts.facts.mocks || 6;
 
 // Per page slug: at = the ?src= of its links · go = the first button, more = the quiet link: [label, anchor on the program's page]
 const STEP_BOX = {
@@ -45,8 +45,8 @@ const IELTS_BOX = {
     go: ["محتوى كل أسبوع", "#weeks"], more: ["تجربة سؤال من كل قسم", "#try"],
   },
   "ielts-academic-vs-general": {
-    at: "guide_academic_general", h: "النوع المطلوب Academic؟",
-    p: "برنامجنا للدراسة الذاتية مبني على Academic: قراءة بنصوص أكاديمية، ووصف الرسوم والجداول في Task 1، والمقال في Task 2. والاستماع والمحادثة نفسها في النوعين، وما فيه الآن تدريب خاص بـ General Training. بدون مدرب وبدون حصص مباشرة.",
+    at: "guide_academic_general", h: "بعد تحديد النوع",
+    p: "برنامجنا للدراسة الذاتية يبدأ بنفس السؤال: Academic أو General Training؟ والخطة تترتب على الجواب. في Academic نصوص أكاديمية ووصف الرسوم والجداول، وفي General Training قراءة خاصة به ورسائل Task 1 بنماذجها. والاستماع والمحادثة ومقال Task 2 نفسها في النوعين. بدون مدرب وبدون حصص مباشرة.",
     go: ["تجربة سؤال من كل قسم", "#try"], more: ["تفاصيل البرنامج", ""],
   },
   "ielts-test-fee-saudi": {
@@ -61,7 +61,7 @@ const IELTS_BOX = {
   },
   "tools-ielts-band-calculator": {
     at: "tools_ielts_band", h: "بعد معرفة المهارة الأضعف",
-    p: "برنامجنا للدراسة الذاتية يبدأ بالدرجة المطلوبة وتاريخ الاختبار واختبار تشخيصي، ويرتّب منها مهمة لكل يوم في المهارات الأربع. على نمط Academic، بدون مدرب وبدون حصص مباشرة. وأي مستوى يظهر داخله تقدير تدريبي.",
+    p: "برنامجنا للدراسة الذاتية يبدأ بالدرجة المطلوبة وتاريخ الاختبار واختبار تشخيصي، ويرتّب منها مهمة لكل يوم في المهارات الأربع. للنوعين Academic وGeneral Training، بدون مدرب وبدون حصص مباشرة. وأي مستوى يظهر داخله تقدير تدريبي.",
     go: ["تجربة سؤال من كل قسم", "#try"], more: ["تفاصيل البرنامج", ""],
   },
 };

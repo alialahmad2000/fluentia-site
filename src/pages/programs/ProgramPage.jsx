@@ -28,6 +28,7 @@ const SamplePlayer = lazy(loadPlayer);
 const PAGES = { step: STEP, ielts: IELTS };
 const SITE = "https://fluentia.academy", ORG = { "@id": `${SITE}/#organization` };
 const sar = (n) => Number(n).toLocaleString("en-US");
+const drills = (n) => (n === 1 ? "تمرين واحد" : n === 2 ? "تمرينين" : `${n} ${n <= 10 ? "تمارين" : "تمرين"}`);
 
 /** The one button of the page, in both states. */
 function Go({ c, p, at, className = "il-btn il-btn--primary", ...rest }) {
@@ -105,7 +106,8 @@ function Weeks({ c }) {
             <p className="prg-week__n">الأسبوع {w.n}</p>
             <h3>{w.title}</h3>
             <p>{w.goal}</p>
-            <p className="prg-week__with">{[w.sets && (w.sets === 1 ? "تمرين واحد" : w.sets === 2 ? "تمرينين" : `${w.sets} ${w.sets <= 10 ? "تمارين" : "تمرين"}`), w.words && "كلمات الأسبوع", ...(w.tests || []).filter(Boolean)].filter(Boolean).join("، ")}</p>
+            <p className="prg-week__with">{[w.sets && drills(w.sets), w.words && "كلمات الأسبوع", ...(w.tests || []).filter(Boolean)].filter(Boolean).join("، ")}</p>
+            {(w.more || w.moreTests) && <p className="prg-week__with">زيادة لمن عنده وقت: {[w.more && drills(w.more), w.moreTests && "اختبار تجريبي ثاني"].filter(Boolean).join("، ")}</p>}
           </div>
           {w.lessons.length > 0 && <ul>{w.lessons.map((l) => <li key={l.t}><b>{l.t}</b><span>{l.can}</span></li>)}</ul>}
         </article>

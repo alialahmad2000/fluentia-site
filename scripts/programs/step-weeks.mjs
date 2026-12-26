@@ -8,11 +8,13 @@ import { readFileSync, writeFileSync } from "node:fs";
 const c = JSON.parse(readFileSync(process.argv[2], "utf8")), key = process.argv[3] || "step";
 // the names of the tools inside the content team's own notes are not for a visitor
 const weeks = c.weeks.map((w) => {
-  const units = c.units.filter((u) => u.week === w.n), n = (k) => units.filter((u) => u.kind === k).length;
+  const more = new Set(w.extra || []), all = c.units.filter((u) => u.week === w.n), units = all.filter((u) => !more.has(u.slug)), n = (k) => units.filter((u) => u.kind === k).length, x = (k) => all.length - units.length && all.filter((u) => more.has(u.slug) && u.kind === k).length;
   return {
     n: w.n, title: w.title_ar, goal: w.goal_ar, minutes: w.minutes,
     lessons: c.lessons.filter((l) => l.week === w.n).sort((a, b) => a.order - b.order).map((l) => ({ t: l.title_ar, can: l.can_do_ar })),
     sets: n("set"), words: n("vocab") > 0, tests: units.filter((u) => u.kind === "mock").map((u) => u.title_ar || (/diagnostic/.test(u.slug) ? "الاختبار التشخيصي" : `الاختبار التجريبي ${u.slug.split("-").pop()}`)),
+    // what the plan offers only when there is time left: said apart, so the hours of the week stay true
+    ...(x("set") ? { more: x("set") } : {}), ...(x("mock") ? { moreTests: x("mock") } : {}),
   };
 });
 writeFileSync(new URL(`../../src/pages/programs/content/${key}.weeks.js`, import.meta.url),

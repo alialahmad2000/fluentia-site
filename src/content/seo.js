@@ -280,11 +280,11 @@ export const PAGE_SEO = {
     ogImage: `${SITE}/og/step-v1.png`, // flat, with the program's real screen (scripts/og/step-og.html, npm run og:step)
     ogImageAlt: "برنامج ستيب من التأسيس إلى الاختبار من أكاديمية طلاقة، ومعه شاشة سؤال من البرنامج",
   },
-  // The self-study IELTS program (Academic). «على نمط آيلتس», never official.
+  // The self-study IELTS program (Academic and General Training). «على نمط آيلتس», never official.
   "/ielts": {
     title: "برنامج آيلتس: من التأسيس إلى المحاكاة | أكاديمية طلاقة",
     description:
-      "برنامج دراسة ذاتية لاختبار IELTS Academic على 12 أسبوع: 64 درس قصير بالعربي، وتدريب على نمط آيلتس في الأقسام الأربعة، و3 اختبارات تجريبية. التجربة بدون تسجيل.",
+      "برنامج دراسة ذاتية لاختبار IELTS بنوعيه على 12 أسبوع: 70 درس قصير بالعربي، وتدريب على نمط آيلتس في الأقسام الأربعة، و6 اختبارات تجريبية. التجربة بدون تسجيل.",
     ogTitle: "آيلتس، من التأسيس إلى المحاكاة",
     ogImage: `${SITE}/og/ielts-v1.png`, // flat, with the program's real screen (scripts/og/ielts-og.html, npm run og:ielts)
     ogImageAlt: "برنامج آيلتس من التأسيس إلى المحاكاة من أكاديمية طلاقة، ومعه شاشة سؤال من البرنامج",

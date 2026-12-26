@@ -7,14 +7,15 @@ export const PROGRAMS = {
     "price_sar": 499,
     "access_days": 180,
     "facts": {
-      "sets": 43,
-      "mocks": 3,
+      "sets": 93,
+      "mocks": 6,
       "weeks": 12,
       "words": 420,
-      "lessons": 64,
-      "release": "R1",
-      "questions": 1100,
-      "recordings": 50
+      "lessons": 70,
+      "release": "R2",
+      "questions": 2000,
+      "recordings": 70,
+      "general_readings": 3
     }
   },
   "step": {

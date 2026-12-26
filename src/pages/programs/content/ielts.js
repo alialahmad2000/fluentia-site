@@ -1,6 +1,7 @@
 /* What /ielts says. Counts, price and access days are never written here: they come from the product (src/lib/programFacts.js).
    Rules: practice in the style of IELTS, never «the official test» and no accreditation; no promised band, any level is «تقدير تدريبي»;
-   the release on sale trains Academic only; words that suit a man and a woman. */
+   both kinds are inside, Academic and General Training: the mocks are Academic, General shares their listening, Task 2 and speaking and has its own reading tests and letters;
+   words that suit a man and a woman. */
 import { daysAr } from "./step.js";
 import { WEEKS } from "./ielts.weeks.js";
 import { CLIP, HERO_FB, HERO_Q } from "./ielts.sample.js";
@@ -11,8 +12,9 @@ const few = (v) => v % 100 >= 3 && v % 100 <= 10;
 const inside = (f) => [
   f.lessons && { v: n(f.lessons), u: few(f.lessons) ? "دروس قصيرة" : "درس قصير", t: "الشرح بالعربي، وكل درس ينتهي بأسئلة عليه" },
   f.questions && { v: n(f.questions), more: true, u: "سؤال", t: "أسئلة القراءة والاستماع واللغة مشروحة: الجواب، وسببه، ومكانه" },
-  f.sets && { v: n(f.sets), u: few(f.sets) ? "تمارين" : "تمرين", t: "على كل نوع سؤال، ومهام كتابة وبطاقات محادثة مع نماذجها" },
+  f.sets && { v: n(f.sets), u: few(f.sets) ? "تمارين" : "تمرين", t: "على كل نوع سؤال، ومهام كتابة ورسائل General وبطاقات محادثة مع نماذجها" },
   f.mocks && { v: n(f.mocks), u: few(f.mocks) ? "اختبارات تجريبية" : "اختبار تجريبي", t: "كل اختبار بالوقت: 40 سؤال استماع، و40 سؤال قراءة، ومهمتين كتابة، و3 أجزاء محادثة" },
+  f.general_readings && { v: n(f.general_readings), u: few(f.general_readings) ? "اختبارات قراءة General" : "اختبار قراءة General", t: "إعلانات ونصوص عمل ومقال طويل: 40 سؤال في 60 دقيقة" },
   f.recordings && { v: n(f.recordings), more: true, u: "تسجيل استماع", t: "محادثات ومحاضرات بلهجات مختلفة، ونص كل تسجيل بعد الإجابة" },
   f.words && { v: n(f.words), u: few(f.words) ? "كلمات" : "كلمة", t: "موزعة على الأسابيع، وترجع للمراجعة قبل ما تنسى" },
 ].filter(Boolean);
@@ -20,7 +22,7 @@ const inside = (f) => [
 const faq = ({ facts: f, days }) => [
   { id: "ielts-level", q: "هل يكفي لمن مستواه ضعيف؟", a: "نعم لمن يقرأ جملة إنجليزية قصيرة ويفهمها. أول 3 أسابيع تأسيس: الجملة الكاملة، والأزمنة، وربط الأفكار، ثم الفقرة. ومن يبدأ من الحروف وأول الكلمات يحتاج أساس في اللغة قبله. وقبل الدروس اختبار تشخيصي يقول من وين نبدأ." },
   { id: "ielts-time", q: "كم يحتاج وقت؟", a: "الخطة الكاملة 12 أسبوع، من 3 إلى 5 ساعات في الأسبوع على 5 أيام، يعني قرابة 50 ساعة. ولو الموعد أقرب تقصر الخطة حسب التاريخ: شهر يحتاج قرابة ساعة كل يوم، وأسبوعين تكفي للتعود على شكل الاختبار وتثبيت المعروف." },
-  { id: "ielts-type", q: "البرنامج لـ Academic ولا General Training؟", a: "الآن Academic. الاستماع والمحادثة نفسها في النوعين، أما القراءة وTask 1 في الكتابة فتختلف، وما فيه الآن تدريب خاص بها لـ General Training." },
+  { id: "ielts-type", q: "البرنامج لـ Academic ولا General Training؟", a: "للنوعين. نختار النوع في البداية، والخطة تترتب عليه. الاستماع والمحادثة وTask 2 نفسها في النوعين. في Academic نصوص أكاديمية ووصف رسوم، وفي General Training اختبارات قراءة خاصة به ورسائل Task 1 بنماذجها. والاختبارات التجريبية الكاملة على نمط Academic، ومن يختار General يأخذ منها الاستماع وTask 2 والمحادثة، والقراءة لها اختباراتها." },
   { id: "ielts-writing", q: "هل فيه تصحيح للكتابة والمحادثة؟", a: "ما فيه تصحيح من شخص. بعد كل مهمة تظهر نماذج لنفس السؤال بأكثر من مستوى، ومع كل نموذج شرح بالعربي وش فيه ووش ينقصه، ومعها قائمة نقاط نقارن بها كتابتنا أو تسجيلنا. ومستوى النماذج تقدير تدريبي." },
   { id: "ielts-phone", q: "هل يشتغل على الجوال؟", a: "نعم، كله من المتصفح على الجوال أو الآيباد أو اللابتوب، بدون تحميل أي شيء. والتقدم محفوظ في الحساب، فالدرس اللي بدأ على الجوال يكمل على اللابتوب." },
   { id: "ielts-after-pay", q: "وش يصير بعد الدفع؟", a: "نطلب الاسم والإيميل، وينفتح البرنامج في المتصفح مباشرة. أول شيء فيه: تاريخ الاختبار، والدرجة المطلوبة، وساعات الأسبوع، ثم الاختبار التشخيصي. ومنها تطلع خطة فيها مهمة كل يوم." },
@@ -33,7 +35,7 @@ export const IELTS = {
   key: "ielts",
   path: "/ielts",
   crumb: "برنامج آيلتس",
-  schema: { about: "التحضير لاختبار IELTS Academic", level: "من أساسيات الجملة", workload: "PT4H" },
+  schema: { about: "التحضير لاختبار IELTS بنوعيه Academic وGeneral Training", level: "من أساسيات الجملة", workload: "PT4H" },
   hero: {
     name: "آيلتس",
     rest: "من التأسيس إلى المحاكاة",
@@ -58,7 +60,7 @@ export const IELTS = {
   },
   plan: {
     title: "خطة 12 أسبوع",
-    lead: "كل أسبوع من 3 إلى 5 ساعات على 5 أيام. هذي الدروس نفسها بترتيبها داخل البرنامج.",
+    lead: "كل أسبوع من 3 إلى 5 ساعات على 5 أيام. هذي دروس Academic بترتيبها داخل البرنامج. وفي General Training نفس الأسابيع، وبدل دروس الرسوم دروس الرسائل، ومعها قراءته.",
     phases: [{ t: "التأسيس", from: 1, to: 3 }, { t: "الأقسام الأربعة", from: 4, to: 9 }, { t: "المحاكاة", from: 10, to: 12 }],
     weeks: WEEKS,
     nearTitle: "ولو الاختبار أقرب من 12 أسبوع؟",
@@ -80,7 +82,7 @@ export const IELTS = {
   },
   inside: {
     title: "وش داخل البرنامج", list: inside,
-    split: "الأقسام الأربعة في مكان واحد: Listening وReading وWriting وSpeaking، على نمط آيلتس Academic.",
+    split: "الأقسام الأربعة في مكان واحد: Listening وReading وWriting وSpeaking، على نمط آيلتس، بنوعيه Academic وGeneral Training.",
     notTitle: "وش مو داخل البرنامج",
     not: ["ما فيه مدرب يتابع", "ما فيه حصص مباشرة", "ما فيه تصحيح من شخص للكتابة أو المحادثة"],
     more: { t: "لمن يحتاج مدرب:", a: "التدريب الفردي", href: "/private?src=ielts" },
