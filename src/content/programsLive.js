@@ -3,9 +3,9 @@
 export const PROGRAMS = {
   "ielts": {
     "title": "برنامج آيلتس",
-    "state": "off",
-    "price_sar": null,
-    "access_days": null,
+    "state": "on",
+    "price_sar": 499,
+    "access_days": 180,
     "facts": {
       "sets": 43,
       "mocks": 3,
