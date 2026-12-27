@@ -107,7 +107,7 @@ function Weeks({ c }) {
             <h3>{w.title}</h3>
             <p>{w.goal}</p>
             <p className="prg-week__with">{[w.sets && drills(w.sets), w.words && "كلمات الأسبوع", ...(w.tests || []).filter(Boolean)].filter(Boolean).join("، ")}</p>
-            {(w.more || w.moreTests) && <p className="prg-week__with">زيادة لمن عنده وقت: {[w.more && drills(w.more), w.moreTests && "اختبار تجريبي ثاني"].filter(Boolean).join("، ")}</p>}
+            {(w.more || w.moreTests) && <p className="prg-week__with">زيادة لمن عنده وقت: {[w.more && drills(w.more), ...[w.moreTests || []].flat().map((t) => (typeof t === "string" ? t : "اختبار تجريبي إضافي"))].filter(Boolean).join("، ")}</p>}
           </div>
           {w.lessons.length > 0 && <ul>{w.lessons.map((l) => <li key={l.t}><b>{l.t}</b><span>{l.can}</span></li>)}</ul>}
         </article>

@@ -24,14 +24,14 @@ export const PROGRAMS = {
     "price_sar": 249,
     "access_days": 90,
     "facts": {
-      "sets": 62,
-      "mocks": 3,
+      "sets": 132,
+      "mocks": 5,
       "weeks": 12,
       "words": 360,
       "lessons": 46,
-      "release": "R1",
-      "questions": 1400,
-      "recordings": 150
+      "release": "R2",
+      "questions": 2400,
+      "recordings": 200
     }
   }
 };
