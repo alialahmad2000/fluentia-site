@@ -11,7 +11,7 @@ crumb: بيانات أخطاء الإنجليزي
 summary: أكثر 20 خطأ إنجليزي رصدتها منصّة طلاقة في كتابة المتعلّمين وكلامهم: 1,531 حالة لـ 33 متعلّماً بين أبريل وديسمبر 2026، مع المنهج وحدوده.
 datePublished: 2026-12-08
 dateModified: 2026-12-17
-related: common-mistakes-arabic-speakers, speaking-fluency, english-conversation-course, cefr-levels, how-it-works
+related: common-mistakes-arabic-speakers, speaking-fluency, english-conversation-course, cefr-levels, how-it-works, english-pronunciation-arabic-speakers
 cta: home
 howto: false
 lang: ar

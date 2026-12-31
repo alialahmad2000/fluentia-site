@@ -6,6 +6,7 @@ import { getArticle } from "../../content/articles";
 import { articleSeo } from "../../content/seo";
 import { WORK_LINKS_HEAD, workLinksFor } from "../../content/workLinks";
 import Seo from "../../components/Seo";
+import CookieRoom from "../../components/CookieRoom";
 import "./articles.css";
 
 const SITE = "https://fluentia.academy";
@@ -216,6 +217,7 @@ export default function ArticlePage() {
   return (
     <LightPage path="/articles" chunk="ArticlePage" className="ar" nav>
       <Seo entry={articleSeo(article)} />
+      <CookieRoom />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(articleLd)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>

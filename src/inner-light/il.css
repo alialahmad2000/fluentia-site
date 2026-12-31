@@ -92,6 +92,13 @@ html.il-html ::selection { background: #F2B544; color: #0F1B2D; }
 
 /* ---- layout ---- */
 .il-main { display: block; padding-top: calc(var(--il-head-h) + var(--il-top-air)); }
+/* cookie bar in the page (src/components/CookieRoom.jsx): under the header, and the page starts below it. --flu-room is the bar's real
+   height + 16 (public/t/fl-track.js); until it arrives, and while a menu hides it, its height at this width is kept free. */
+html[data-flu-flow="page"] { --flu-hold: 152px; }
+@media (max-width: 374.98px) { html[data-flu-flow="page"] { --flu-hold: 204px; } }
+@media (max-width: 359.98px) { html[data-flu-flow="page"] { --flu-hold: 225px; } }
+html[data-flu-flow="page"] .il-main { padding-top: calc(var(--il-head-h) + var(--il-top-air) + var(--flu-room, var(--flu-hold))); }
+html[data-flu-flow="page"] .flu-cookie.is-flow { top: calc(68px + env(safe-area-inset-top, 0px) + 12px); z-index: 50; }
 .il-wrap { width: 100%; max-width: calc(var(--il-wrap) + 2 * var(--il-gut)); margin-inline: auto; padding-inline: var(--il-gut); }
 .il-wrap--read { max-width: calc(var(--il-read) + 2 * var(--il-gut)); }
 .il-section { padding-block: var(--il-section); }
