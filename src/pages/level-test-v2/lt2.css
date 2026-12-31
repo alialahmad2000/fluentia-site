@@ -188,11 +188,7 @@
 }
 .lt2-input:focus { border-color: var(--il-ink); outline: 2px solid var(--il-ink); outline-offset: 1px; }
 .lt2-input[aria-invalid="true"] { border-color: var(--il-bad); }
-.lt2-phone { display: flex; direction: ltr; align-items: stretch; border-radius: var(--lt-r-s); border: 1.5px solid var(--il-line-2); background: var(--il-surface); overflow: hidden; }
-.lt2-phone:focus-within { border-color: var(--il-ink); outline: 2px solid var(--il-ink); outline-offset: 1px; }
-.lt2-phone[data-invalid="true"] { border-color: var(--il-bad); }
-.lt2-phone span { display: grid; place-items: center; padding: 0 14px; font-family: var(--en); font-size: 18px; color: var(--il-ink-2); background: var(--il-sunken); border-inline-end: 1px solid var(--il-line-2); }
-.lt2-phone input { flex: 1; min-width: 0; min-height: 56px; border: 0; background: transparent; color: var(--il-ink); font-family: var(--en); font-size: 19px; letter-spacing: .04em; padding: 0 14px; outline: none; }
+.lt2 .pf { --pf-h: 59px; --pf-bw: 1.5px; --pf-num: var(--en); --pf-fs: 18px; } /* the country code + phone field: src/register/phone-field.css */
 .lt2-err { color: var(--il-bad); font-size: 14.5px; margin: 0; }
 .lt2-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .lt2-chip { min-height: 48px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--il-line-2); background: var(--il-surface); cursor: pointer; font-size: 15.5px; color: var(--il-ink-2); transition: border-color .2s, background-color .2s; }

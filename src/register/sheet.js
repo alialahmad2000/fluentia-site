@@ -2,6 +2,7 @@ import "./register.css";
 import { h, svg } from "./dom";
 import { createForm, cleanLocation } from "./form";
 import { COPY } from "./config";
+import { isListOpen } from "./phone-field";
 import { lockScroll, unlockScroll } from "../lib/scrollLock";
 import { trackOpen } from "./tracking";
 
@@ -50,6 +51,7 @@ export function openSheet(ctx = {}) {
   lockScroll();
 
   function onKey(e) {
+    if (isListOpen()) return; // the country list is on top: Escape and Tab are its own
     if (e.key === "Escape") { e.preventDefault(); close(); return; }
     if (e.key !== "Tab") return;
     // Safari without "Tab highlights each item" skips buttons: whatever happens, focus must not leave the dialog.
@@ -66,6 +68,7 @@ export function openSheet(ctx = {}) {
   function closeNow() {
     if (closed) return;
     closed = true;
+    form.destroy();
     document.removeEventListener("keydown", onKey, true);
     if (vv) { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); }
     layer.remove();

@@ -20,7 +20,9 @@ import { CONSENT_ERROR, CONSENT_ERROR_F, needsGuardianConsent } from '../../lib/
 import { makeSaver } from './saver';
 import { addSeen, clearRun, hashStr, readRun, readSeen, runKind, writeRun } from './run';
 import { newSubmissionId } from '../../register/submit';
-import { cleanTyping, normalizePhone, toWesternDigits } from '../../register/phone';
+import { toWesternDigits } from '../../register/phone';
+import { ERR_INTL, ERR_INTL_F, HOME, canonicalPhone, readPhone } from '../../register/phone-intl';
+import PhoneField from './PhoneField';
 import MinorConsent from './MinorConsent';
 import SunMeter from './SunMeter';
 import LoadFailed from './LoadFailed';
@@ -733,11 +735,13 @@ function Voice({ gender, ensureAtt, onDone }) {
 
 /* ─── Teaser + phone gate ────────────────────────────────────────────────── */
 export function localPhone(raw) {
-  return normalizePhone(raw).national || null; // the same reader as the register form: Arabic digits, +966, spaces
+  return canonicalPhone(raw) || null; // the same reader as the register form: 05… for a Saudi number, +… for any other country
 }
 function Teaser({ run, onSubmit }) {
   const female = run.gender === 'female';
-  const [phone, setPhone] = useState(run.phone || '');
+  const [phone, setPhone] = useState(() => readPhone(run.phone || '')); // { ok, iso, value }: value is what we send
+  const abroad = phone.iso !== HOME;
+  const abroadText = female ? ERR_INTL_F : ERR_INTL;
   const [goal, setGoal] = useState(run.goal || '');
   const [age, setAge] = useState(String(run.age || ''));
   const [consent, setConsent] = useState(!!run.minorConsent);
@@ -755,8 +759,8 @@ function Teaser({ run, onSubmit }) {
   const go = async (e) => {
     e.preventDefault();
     if (sending.current) return;
-    const p = localPhone(phone);
-    if (!p) { setErr(female ? 'اكتبي رقم جوال سعودي يبدأ بـ 5 (9 أرقام).' : 'اكتب رقم جوال سعودي يبدأ بـ 5 (9 أرقام).'); return; }
+    const p = phone.ok && phone.value;
+    if (!p) { setErr(abroad ? abroadText : female ? 'اكتبي رقم جوال سعودي يبدأ بـ 5 (9 أرقام).' : 'اكتب رقم جوال سعودي يبدأ بـ 5 (9 أرقام).'); return; }
     if (!ageOk) { setErr(female ? 'تأكدي من العمر بالسنوات، أو اتركيه فاضي.' : 'تأكد من العمر بالسنوات، أو اتركه فاضي.'); return; }
     if (minor && !consent) { askConsent(); return; }
     setBusy(true); setErr('');
@@ -767,7 +771,7 @@ function Teaser({ run, onSubmit }) {
     setBusy(false);
     if (r?.error === 'too_many') setErr(female ? 'هذا الرقم أكمل الاختبار 3 مرات اليوم. جرّبي بكرة.' : 'هذا الرقم أكمل الاختبار 3 مرات اليوم. جرّب بكرة.');
     else if (r?.error === 'consent') askConsent();
-    else if (r?.error === 'phone') setErr(female ? 'تأكدي من الرقم وحاولي مرة ثانية.' : 'تأكد من الرقم وحاول مرة ثانية.');
+    else if (r?.error === 'phone') setErr(abroad ? abroadText : female ? 'تأكدي من الرقم وحاولي مرة ثانية.' : 'تأكد من الرقم وحاول مرة ثانية.');
   };
   return (
     <main className="lt2-wrap lt2-step lt2-enter">
@@ -783,11 +787,7 @@ function Teaser({ run, onSubmit }) {
       <form onSubmit={go} noValidate className="lt2-step" style={{ padding: 0 }}>
         <div className="lt2-field">
           <label htmlFor="lt2-phone">رقم الجوال</label>
-          <div className="lt2-phone" data-invalid={err && !localPhone(phone) ? 'true' : 'false'}>
-            <span aria-hidden="true">+966</span>
-            <input id="lt2-phone" type="tel" inputMode="tel" autoComplete="tel-national" placeholder="5X XXX XXXX"
-              value={phone} onChange={(e) => setPhone(cleanTyping(e.target.value).slice(0, 20))} aria-describedby="lt2-phone-note" aria-invalid={!!err && !localPhone(phone)} />
-          </div>
+          <PhoneField id="lt2-phone" value={run.phone || ''} describedBy="lt2-phone-note" invalid={!!err && !phone.ok} onChange={setPhone} />
           <small id="lt2-phone-note">الرقم عشان نحفظ نتيجتك ونتواصل معك بخصوصها. ما نشاركه مع أي جهة.</small>
         </div>
         <div className="lt2-field">

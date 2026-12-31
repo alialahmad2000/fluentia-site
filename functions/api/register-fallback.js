@@ -35,7 +35,15 @@ function cors(origin) {
 
 const AR = "٠١٢٣٤٥٦٧٨٩", FA = "۰۱۲۳۴۵۶۷۸۹";
 function western(s) { return String(s).replace(/[٠-٩۰-۹]/g, (c) => String(AR.includes(c) ? AR.indexOf(c) : FA.indexOf(c))); }
+/* The same numbers as the primary endpoint (fluentia-lms: supabase/functions/_shared/phone.ts): a Saudi mobile in any of
+   its forms becomes 05XXXXXXXX; any other country only as +, code and number, 8 to 15 digits, and stays that way. */
 function normPhone(raw) {
+  const full = western(raw).replace(/[\s\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "");
+  const digits = full.replace(/\D/g, "");
+  if (full.startsWith("+") && !digits.startsWith("0") && !digits.startsWith("966")) {
+    if (!/^\+[\d().-]+$/.test(full) || /^5\d{8}$/.test(digits)) return null;
+    return /^[1-9]\d{7,14}$/.test(digits) ? "+" + digits : null;
+  }
   let d = western(raw).replace(/[^\d+]/g, "").replace(/^\+/, "").replace(/\+/g, "");
   if (d.startsWith("00966")) d = d.slice(5); else if (d.startsWith("966")) d = d.slice(3);
   if (d.startsWith("0")) d = d.slice(1);

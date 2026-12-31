@@ -1,6 +1,7 @@
 import { h, svg } from "./dom";
 import { COPY, GOALS, PACKAGES, PREFS, TIMES } from "./config";
-import { cleanTyping, normalizePhone, toWesternDigits } from "./phone";
+import { createPhoneField } from "./phone-field";
+import { ERR_INTL, HOME } from "./phone-intl";
 import { submitRegistration, newSubmissionId } from "./submit";
 import { clearDraft, loadDraft, saveDraft } from "./draft";
 import { trackSuccess } from "./tracking";
@@ -65,7 +66,7 @@ export function createForm({ ctx = {}, onClose } = {}) {
       "div",
       { class: "rg-field" },
       h("label", { class: "rg-label", for: input.id }, label, opts.optional ? h("span", { class: "rg-opt", text: "اختياري" }) : null),
-      input,
+      opts.box || input,
       opts.hint ? h("p", { class: "rg-hint", id: `${id}-${key}-hint`, text: opts.hint }) : null,
       err,
     );
@@ -105,18 +106,14 @@ export function createForm({ ctx = {}, onClose } = {}) {
   nameIn.addEventListener("input", () => { v.name = nameIn.value; persist(); if (touched.name) validateField("name"); });
   nameIn.addEventListener("blur", () => { touched.name = true; validateField("name"); });
 
-  const phoneIn = h("input", { type: "tel", id: `${id}-phone`, class: "rg-input rg-input--ltr", name: "tel", autocomplete: "tel", inputmode: "tel", enterkeyhint: "next", dir: "ltr", maxlength: "24", required: "true", "aria-required": "true", placeholder: "05XXXXXXXX", value: v.phone });
-  phoneIn.addEventListener("input", () => {
-    const c = cleanTyping(phoneIn.value);
-    if (c !== phoneIn.value) {
-      const pos = phoneIn.selectionStart;
-      phoneIn.value = c;
-      try { phoneIn.setSelectionRange(pos, pos); } catch { /* ignore */ }
-    }
-    v.phone = phoneIn.value; persist();
-    if (touched.phone) validateField("phone");
+  const phone = createPhoneField({
+    id: `${id}-phone`, name: "tel", value: v.phone, iso: ctx.phone ? undefined : draft.phoneIso, attrs: { enterkeyhint: "next", required: "true", "aria-required": "true" },
+    onChange(s) { v.phone = s.text; v.phoneIso = s.iso; persist(); if (touched.phone) validateField("phone"); },
+    onBlur() { touched.phone = true; validateField("phone"); },
   });
-  phoneIn.addEventListener("blur", () => { touched.phone = true; validateField("phone"); });
+  const phoneIn = phone.input;
+  v.phone = phoneIn.value; // «+971…» handed over by the level test is now a country and a number
+  v.phoneIso = phone.state().iso;
 
   const emailIn = h("input", { type: "email", id: `${id}-email`, class: "rg-input rg-input--ltr", name: "email", autocomplete: "email", inputmode: "email", enterkeyhint: "done", dir: "ltr", maxlength: "120", value: v.email, autocapitalize: "off", spellcheck: "false" });
   emailIn.addEventListener("input", () => { v.email = emailIn.value; persist(); if (touched.email) validateField("email"); });
@@ -133,7 +130,7 @@ export function createForm({ ctx = {}, onClose } = {}) {
   const hpWrap = h("div", { class: "rg-hp", "aria-hidden": "true" }, hp);
 
   const nameF = field("name", "الاسم", nameIn);
-  const phoneF = field("phone", "رقم الجوال", phoneIn);
+  const phoneF = field("phone", "رقم الجوال", phoneIn, { box: phone.el });
   const pkgF = chips("pkg", "الباقة اللي تهمّك", PACKAGES, { required: true });
   const goalF = chips("goal", "هدفك من الإنجليزي", GOALS, { required: true });
   const detailF = h("div", { class: "rg-field rg-detail", hidden: "true" }, h("label", { class: "rg-label", for: detailIn.id }, "وش هدفك بالتحديد؟ وإذا له موعد، متى؟", h("span", { class: "rg-opt", text: "اختياري" })), detailIn);
@@ -157,7 +154,7 @@ export function createForm({ ctx = {}, onClose } = {}) {
   function validateField(key, quiet) {
     let msg = "";
     if (key === "name") { if (v.name.trim().length < 2) msg = COPY.errName; }
-    else if (key === "phone") { if (!normalizePhone(v.phone).ok) msg = COPY.errPhone; }
+    else if (key === "phone") { const s = phone.state(); if (!s.ok) msg = s.iso === HOME ? COPY.errPhone : ERR_INTL; }
     else if (key === "company") { if (v.company.trim().length < 2) msg = "اكتب اسم الشركة."; }
     else if (key === "pkg") { if (!v.pkg) msg = COPY.errPackage; }
     else if (key === "goal") { if (!v.goal) msg = COPY.errGoal; }
@@ -170,6 +167,7 @@ export function createForm({ ctx = {}, onClose } = {}) {
     if (err) err.textContent = msg;
     const inp = { name: nameIn, phone: phoneIn, email: emailIn, company: companyIn }[key];
     if (inp) inp.setAttribute("aria-invalid", msg ? "true" : "false");
+    if (key === "phone") phone.setInvalid(!!msg);
     if (refs[key + "Inputs"]) refs[key + "Inputs"].forEach((i) => i.setAttribute("aria-invalid", msg ? "true" : "false"));
     return !msg;
   }
@@ -210,7 +208,7 @@ export function createForm({ ctx = {}, onClose } = {}) {
   }
 
   function buildPayload() {
-    const ph = normalizePhone(v.phone);
+    const ph = phone.state().value; // Saudi: 05XXXXXXXX. Any other country: +…
     const attr = getAttribution() || {};
     const q = new URLSearchParams(location.search);
     const loc = ctx.formLocation || "sheet";
@@ -223,7 +221,7 @@ export function createForm({ ctx = {}, onClose } = {}) {
       submission_id: sid,
       form_location: loc,
       name: v.name.trim().slice(0, 80),
-      phone: ph.national,
+      phone: ph,
       package: v.pkg,
       goal: v.goal,
       goal_detail: v.goal === "other" ? v.goalDetail.trim().slice(0, 500) : "",
@@ -239,7 +237,7 @@ export function createForm({ ctx = {}, onClose } = {}) {
       touch: touchPayload(),
       hp: hp.value || "",
     };
-    if (/^0500009\d{3}$/.test(ph.national)) p.test = true;
+    if (/^0500009\d{3}$/.test(ph)) p.test = true;
     if (Object.keys(extra).length) p.extra = extra;
     for (const k of Object.keys(p)) if (p[k] === "" || p[k] == null) delete p[k];
     if (hp.value) p.hp = hp.value;
@@ -270,7 +268,8 @@ export function createForm({ ctx = {}, onClose } = {}) {
       else {
         const map = { invalid_name: "name", invalid_phone: "phone", invalid_email: "email", invalid_package: "pkg", invalid_goal: "goal" };
         const k = map[r.error];
-        if (k) { refs[k + "Err"].textContent = r.message || ({ name: COPY.errName, phone: COPY.errPhone, email: COPY.errEmail, pkg: COPY.errPackage, goal: COPY.errGoal })[k]; focusKey(k); }
+        if (k === "phone" && phone.state().iso !== HOME) { refs.phoneErr.textContent = ERR_INTL; phone.setInvalid(true); focusKey(k); }
+        else if (k) { refs[k + "Err"].textContent = r.message || ({ name: COPY.errName, phone: COPY.errPhone, email: COPY.errEmail, pkg: COPY.errPackage, goal: COPY.errGoal })[k]; focusKey(k); }
         else showAlert("راجع بياناتك", r.message || "في بيانات ما انقبلت. راجعها وجرّب مرة ثانية.", true);
       }
     } else {
@@ -324,6 +323,6 @@ export function createForm({ ctx = {}, onClose } = {}) {
   return {
     el: root,
     focusFirst() { nameIn.focus({ preventScroll: true }); },
-    destroy() {},
+    destroy() { phone.destroy(); },
   };
 }
