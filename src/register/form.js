@@ -106,10 +106,12 @@ export function createForm({ ctx = {}, onClose } = {}) {
   nameIn.addEventListener("input", () => { v.name = nameIn.value; persist(); if (touched.name) validateField("name"); });
   nameIn.addEventListener("blur", () => { touched.name = true; validateField("name"); });
 
+  let refusedPhone = "";
   const phone = createPhoneField({
     id: `${id}-phone`, name: "tel", value: v.phone, iso: ctx.phone ? undefined : draft.phoneIso, attrs: { enterkeyhint: "next", required: "true", "aria-required": "true" },
-    onChange(s) { v.phone = s.text; v.phoneIso = s.iso; persist(); if (touched.phone) validateField("phone"); },
-    onBlur() { touched.phone = true; validateField("phone"); },
+    onChange(s) { refusedPhone = ""; v.phone = s.text; v.phoneIso = s.iso; persist(); if (touched.phone) validateField("phone"); },
+    // a number the server refused keeps its error until it is changed: clearing it here moved the button away from under the click
+    onBlur() { touched.phone = true; if (!refusedPhone || refusedPhone !== phoneIn.value) validateField("phone"); },
   });
   const phoneIn = phone.input;
   v.phone = phoneIn.value; // «+971…» handed over by the level test is now a country and a number
@@ -268,8 +270,13 @@ export function createForm({ ctx = {}, onClose } = {}) {
       else {
         const map = { invalid_name: "name", invalid_phone: "phone", invalid_email: "email", invalid_package: "pkg", invalid_goal: "goal" };
         const k = map[r.error];
-        if (k === "phone" && phone.state().iso !== HOME) { refs.phoneErr.textContent = ERR_INTL; phone.setInvalid(true); focusKey(k); }
-        else if (k) { refs[k + "Err"].textContent = r.message || ({ name: COPY.errName, phone: COPY.errPhone, email: COPY.errEmail, pkg: COPY.errPackage, goal: COPY.errGoal })[k]; focusKey(k); }
+        if (k === "phone") {
+          refusedPhone = phoneIn.value;
+          refs.phoneErr.textContent = phone.state().iso !== HOME ? ERR_INTL : r.message || COPY.errPhone;
+          phone.setInvalid(true);
+          phoneIn.setAttribute("aria-invalid", "true");
+          focusKey(k);
+        } else if (k) { refs[k + "Err"].textContent = r.message || ({ name: COPY.errName, email: COPY.errEmail, pkg: COPY.errPackage, goal: COPY.errGoal })[k]; focusKey(k); }
         else showAlert("راجع بياناتك", r.message || "في بيانات ما انقبلت. راجعها وجرّب مرة ثانية.", true);
       }
     } else {
