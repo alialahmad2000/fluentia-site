@@ -290,4 +290,7 @@
 .co .dc-pf .pf.is-locked, .co .dc-pf .pf.is-locked .pf-code { background: var(--co-surface); color: var(--co-muted); }
 .co .dc-pf .pf.is-locked .pf-input { color: var(--co-muted); }
 .co .dc-pf:empty { min-height: 48px; border: 1px solid var(--co-line); border-radius: 6px; background: #fff; }
+/* the priority and guardian forms sit among .ja-input fields, which are 50px */
+.co:not(.co--prog) .dcp .dc-pf .pf, .co:not(.co--prog) .dc-guard .dc-pf .pf { --pf-h: 50px; }
+.co:not(.co--prog) .dcp .dc-pf:empty, .co:not(.co--prog) .dc-guard .dc-pf:empty { min-height: 50px; }
 @media (max-width: 340px) { .co #dc-phone-note { min-height: 3.2em; } }
