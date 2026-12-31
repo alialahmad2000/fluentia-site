@@ -22,7 +22,7 @@ import { addSeen, clearRun, hashStr, readRun, readSeen, runKind, writeRun } from
 import { newSubmissionId } from '../../register/submit';
 import { toWesternDigits } from '../../register/phone';
 import { ERR_INTL, ERR_INTL_F, HOME, canonicalPhone, readPhone } from '../../register/phone-intl';
-import PhoneField from './PhoneField';
+import PhoneField from '../../register/PhoneField';
 import MinorConsent from './MinorConsent';
 import SunMeter from './SunMeter';
 import LoadFailed from './LoadFailed';

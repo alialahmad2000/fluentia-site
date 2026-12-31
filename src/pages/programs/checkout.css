@@ -71,3 +71,7 @@
 .ap-ask { margin-block-start: 24px; padding-block-start: 20px; border-block-start: 1px solid var(--co-line-strong); }
 .ap-mail { margin: 4px 0 8px; font-size: 20px; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
 .ap-link { min-height: 44px; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; cursor: pointer; }
+.co.co--prog .dc-pf .pf { --pf-h: 54px; --pf-fs: 17px; border-color: #8B94A3; border-radius: 12px; }
+.co.co--prog .dc-pf:empty { min-height: 54px; border-color: #8B94A3; border-radius: 12px; }
+/* narrow phones: the wrong-number line wraps to two, so its place is two lines from the start (the pay button must not move on blur) */
+@media (max-width: 400px) { .co.co--prog #dc-phone-note { min-height: 3.6em; } }

@@ -6,7 +6,9 @@ import { track } from '../../lib/track';
 import { hashedId } from '../../lib/cleanUrl';
 import { declineReason, dropTry, keepTry } from '../../lib/payTry';
 import { CONSENT_ERROR, CONSENT_LABEL, needsGuardianConsent } from '../../lib/minorConsent';
-import { checkoutCall, sarFromHalalas, saudiPhone, toWestern } from '../../lib/siteCheckout';
+import { checkoutCall, sarFromHalalas, toWestern } from '../../lib/siteCheckout';
+import PhoneField from '../../register/PhoneField';
+import { ERR_INTL, HOME, canonicalPhone } from '../../register/phone-intl';
 import AfterPay from '../programs/AfterPay';
 import CoHeader from './CoHeader';
 import '../apply/apply.css';
@@ -217,7 +219,7 @@ function RegisterForm({ info, refToken, heading, onDone }) {
   const [age, setAge] = useState(info.age ? String(info.age) : '');
   const [goal, setGoal] = useState('');
   const [gName, setGName] = useState('');
-  const [gPhone, setGPhone] = useState('');
+  const [gPhone, setGPhone] = useState({ text: '', iso: HOME, ok: false, value: '' }); // the shared field reports here
   const [consent, setConsent] = useState(false);
   const [hp, setHp] = useState('');
   const [bad, setBad] = useState({});
@@ -240,16 +242,17 @@ function RegisterForm({ info, refToken, heading, onDone }) {
     if (name.trim().split(/\s+/).filter(Boolean).length < 2 || name.trim().length < 5) b.name = 'bad_name';
     if (!EMAIL_RE.test(email.trim())) b.email = 'bad_email';
     if (!(ageN >= 5 && ageN <= 99)) b.age = 'bad_age';
-    if (young && (gName.trim().length < 3 || !saudiPhone(gPhone))) b.guardian = 'guardian_required';
+    if (young && (gName.trim().length < 3 || !gPhone.ok)) b.guardian = 'guardian_required';
     if (minor && !consent) b.consent = 'minor_consent_required';
     setBad(b);
     const first = Object.keys(b)[0];
-    if (first) { setErr(ERR[b[first]]); return; }
+    // a number from abroad that does not read: say that, not «we need a name and a number»
+    if (first) { setErr(b[first] === 'guardian_required' && gName.trim().length >= 3 && gPhone.iso !== HOME ? ERR_INTL : ERR[b[first]]); return; }
     setBusy(true); setErr('');
     const g = GOALS.find((x) => x.id === goal);
     const r = await checkoutCall({
       action: 'register', ref: refToken, name: name.trim(), email: email.trim(), age: ageN, goal: g ? g.server : null,
-      guardian_name: young ? gName.trim() : null, guardian_phone: young ? saudiPhone(gPhone) : null,
+      guardian_name: young ? gName.trim() : null, guardian_phone: young ? gPhone.value : null,
       minor_consent: minor && consent, hp,
     });
     setBusy(false);
@@ -279,7 +282,8 @@ function RegisterForm({ info, refToken, heading, onDone }) {
             <label className="dc-label" htmlFor="dw-gname">اسم ولي الأمر</label>
             <input id="dw-gname" className="ja-input" value={gName} onChange={(e) => setGName(e.target.value)} aria-invalid={bad.guardian ? 'true' : undefined} />
             <label className="dc-label" htmlFor="dw-gphone">جوال ولي الأمر</label>
-            <input id="dw-gphone" className="ja-input" dir="ltr" type="tel" inputMode="tel" placeholder="05XXXXXXXX" value={gPhone} onChange={(e) => setGPhone(e.target.value.slice(0, 18))} aria-invalid={bad.guardian ? 'true' : undefined} />
+            <PhoneField id="dw-gphone" className="dc-pf" strayPlus value={gPhone.ok ? gPhone.value : gPhone.text} iso={gPhone.iso}
+              invalid={!!bad.guardian} onChange={setGPhone} />
           </div>
         )}
 
@@ -308,7 +312,7 @@ function RegisterForm({ info, refToken, heading, onDone }) {
 function Success({ info, heading }) {
   const group = info.kind === 'group';
   const goLevelTest = () => {
-    writeLevelTestPrefill({ name: info.name, phone: info.phone ? (saudiPhone(info.phone) || '') : '', age: info.age || '', goal: info.goalLt || '' });
+    writeLevelTestPrefill({ name: info.name, phone: canonicalPhone(info.phone), age: info.age || '', goal: info.goalLt || '' });
     window.location.assign('/level-test');
   };
   return (

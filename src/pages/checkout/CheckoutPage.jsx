@@ -7,8 +7,10 @@ import { track } from '../../lib/track';
 import { fireTikTokStandard } from '../../lib/tiktokPixel';
 import {
   CHECKOUT_PACKAGES, cachedCheckoutConfig, checkoutCall, checkoutSrc, checkoutTouch, checkoutRegisterProps, daysAr, fetchCheckoutConfig, fmtSar, isOneTime,
-  loadMoyasar, priceUnit, saudiPhone, sarFromHalalas, soldOut, staticPriceSar,
+  loadMoyasar, priceUnit, sarFromHalalas, soldOut, staticPriceSar,
 } from '../../lib/siteCheckout';
+import PhoneField from '../../register/PhoneField';
+import { ERR_INTL, HOME, readPhone } from '../../register/phone-intl';
 import { rememberOrder, unfinishedOrder } from '../programs/order';
 import { keepTry, lastTry } from '../../lib/payTry';
 import { putSigned } from '../apply/api';
@@ -187,7 +189,8 @@ const Lock = () => (
 
 function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
   const [cfg, setCfg] = useState(() => cachedCheckoutConfig());
-  const [phone, setPhone] = useState(() => (offer && offer.phone) || '');
+  // { text: what stands in the input, iso: the chosen country, ok, value: what we send (05… or +…) }
+  const [phone, setPhone] = useState(() => { const v = (offer && offer.phone) || ''; return { ...readPhone(v), text: v }; });
   const [touched, setTouched] = useState(false); // false | true (left the field) | 'press' (asked to go on)
   const [go, setGo] = useState(''); // the number the person confirmed with the button
   const [hp, setHp] = useState('');
@@ -201,7 +204,8 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
   const [live, setLive] = useState(false); // React owns the page: before that a press would send the form the browser's way and reload it empty
   const [why, setWhy] = useState(''); // the bank's reason, brought back by the welcome page
   const holder = useRef(null);
-  const phoneRef = useRef(null);
+  const phoneRef = useRef(null); // the field itself (PhoneField → phone-field.js)
+  const typed = useRef(phone);
   const startedFor = useRef('');
   const initFired = useRef(false);
   const inv = useInviteCode();
@@ -212,7 +216,10 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
     const was = lastTry('checkout');
     setLive(true);
     if (new URLSearchParams(window.location.search).get('failed') === '1') { setFailed(true); setWhy(was.why || ''); }
-    if (!offer) setPhone((p) => p || phoneRef.current?.value || was.phone || '');
+    const field = phoneRef.current;
+    if (offer || !was.phone || typed.current.text) return;
+    if (field) field.setValue(was.phone); // a «+…» number brings its country back
+    else setPhone({ ...readPhone(was.phone), text: was.phone });
   }, [offer]);
 
   // Config: 6 s, then the fallback (cfg false) and ONE quiet retry; a late answer brings the normal checkout back by itself.
@@ -273,9 +280,17 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
     } catch { /* analytics only */ }
   }, [gross, slug, label]);
 
-  const phoneOk = saudiPhone(phone);
+  const phoneOk = phone.ok ? phone.value : null;
+  // a new number or another country: what was said about the last one no longer counts (the field also reports on «change»)
+  const onPhone = (s) => {
+    const same = s.text === typed.current.text && s.iso === typed.current.iso;
+    typed.current = s;
+    setPhone(s);
+    if (!same) { setErr(''); setGo(''); }
+  };
   // the stored invite code is checked first (a moment), so the very first start already carries it
-  const ready = !!phoneOk && gross != null && !!cfg && cfg.ready !== false && !sold && !inv.busy;
+  // a per-lead link sends no number (and shows none for a number from abroad): the server has it
+  const ready = (!!offer || !!phoneOk) && gross != null && !!cfg && cfg.ready !== false && !sold && !inv.busy;
 
   // one-time tier: never save the card (the server says so too: start → save_card:false)
   const keepCard = !oneTime && !(co && co.save_card === false);
@@ -296,7 +311,7 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
     setBusy(false);
     if (r && r.error === 'sold_out') { setGone(true); payFail(slug, 'sold_out'); return; }
     if (prog && r && r.error === 'already_paid') { const to = await unfinishedOrder(slug); if (to) { window.location.replace(to); return; } }
-    if (!r || !r.ok) { payFail(slug, r && ERR[r.error] ? r.error : 'server'); setErr((prog && r && r.error === 'already_paid' && PROG_PAID) || ERR[r && r.error] || 'ما قدرنا نبدأ الدفع. تقدر تعيد المحاولة أو تسجّل اهتمامك ونتواصل معك.'); return; }
+    if (!r || !r.ok) { payFail(slug, r && ERR[r.error] ? r.error : 'server'); setErr((r && r.error === 'bad_phone' && readPhone(ph).iso !== HOME && ERR_INTL) || (prog && r && r.error === 'already_paid' && PROG_PAID) || ERR[r && r.error] || 'ما قدرنا نبدأ الدفع. تقدر تعيد المحاولة أو تسجّل اهتمامك ونتواصل معك.'); return; }
     if (prog) rememberOrder(slug, r.ref);
     setCo(r);
   }, [slug, hp, testKey, oneTime, offer, code, prog]);
@@ -308,13 +323,14 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
   useEffect(() => {
     if (!ready || co || busy || err) return undefined;
     if (!offer && go !== phoneOk) return undefined;
-    if (startedFor.current === phoneOk) return undefined;
-    const t = setTimeout(() => { startedFor.current = phoneOk; start(phoneOk); }, offer ? 350 : 0);
+    const key = offer ? offer.o : phoneOk;
+    if (startedFor.current === key) return undefined;
+    const t = setTimeout(() => { startedFor.current = key; start(phoneOk); }, offer ? 350 : 0);
     return () => clearTimeout(t);
   }, [ready, phoneOk, co, busy, err, start, offer, go]);
   const proceed = () => {
     if (co || busy || offer) return;
-    if (!phoneOk) { setTouched('press'); if (phoneRef.current) phoneRef.current.focus(); return; }
+    if (!phoneOk) { setTouched('press'); if (phoneRef.current) phoneRef.current.input.focus(); return; }
     startedFor.current = ''; setErr(''); setGo(phoneOk);
   };
 
@@ -372,7 +388,8 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
   const askGo = !offer && !err && !(phoneOk && go === phoneOk) && !(cfg && cfg.ready === false);
   const shown = gross != null ? sarFromHalalas(gross) : staticSar != null ? fmtSar(staticSar) : ''; // price on screen
   const total = shown ? `${shown} ر.س` : '';
-  const phoneBad = (touched === 'press' || (touched && phone.trim() !== '')) && !phoneOk && !offer;
+  const phoneBad = (touched === 'press' || (touched && phone.text.trim() !== '')) && !phoneOk && !offer;
+  const badPhone = phone.iso === HOME ? ERR.bad_phone : ERR_INTL;
   const unit = testKey ? 'ر.س / شهرياً' : priceUnit(slug, price);
 
   return (
@@ -463,19 +480,23 @@ function CheckoutScreen({ slug, meta, testKey, testPrice, offer }) {
 
                 {/* the card form is a second form inside this one and its submit bubbles here: only our own counts */}
                 <form className="co-form" onSubmit={(e) => { e.preventDefault(); if (e.target === e.currentTarget) proceed(); }} noValidate>
-                  <label className="co-label" htmlFor="dc-phone">رقم الجوال</label>
-                  <div className="co-phone-row">
-                    <input
-                      id="dc-phone" ref={phoneRef} className="co-input" dir="ltr" type="tel" inputMode="tel" autoComplete="tel-national"
-                      placeholder="05XXXXXXXX" value={phone} onChange={(e) => { setPhone(e.target.value.slice(0, 18)); setErr(''); setGo(''); }}
-                      onBlur={() => setTouched((t) => t || true)}
-                      readOnly={locked} aria-invalid={(err && !phoneOk) || phoneBad ? 'true' : undefined} aria-describedby="dc-phone-note"
-                    />
-                    {co && !offer && <button type="button" className="co-link" onClick={edit}>تعديل</button>}
-                  </div>
-                  {phoneBad
-                    ? <p className="co-err" id="dc-phone-note" role="alert">{ERR.bad_phone}</p>
-                    : <p className="co-note" id="dc-phone-note">{offer ? 'رقمك اللي نتواصل معك عليه.' : prog ? 'نتواصل معك عليه لو احتاجت دفعتك شي.' : 'عليه نوصلك ونرسل لك تفاصيل مقعدك.'}</p>}
+                  {/* a per-lead link to a number from abroad carries no number: nothing to show */}
+                  {!(offer && !offer.phone) && (
+                    <>
+                      <label className="co-label" htmlFor="dc-phone">رقم الجوال</label>
+                      <div className="co-phone-row">
+                        <PhoneField
+                          id="dc-phone" className="dc-pf" strayPlus apiRef={phoneRef} value={phone.ok ? phone.value : phone.text} iso={phone.iso}
+                          onChange={onPhone} onBlur={() => setTouched((t) => t || true)}
+                          readOnly={locked} invalid={!!((err && !phoneOk) || phoneBad)} describedBy="dc-phone-note"
+                        />
+                        {co && !offer && <button type="button" className="co-link" onClick={edit}>تعديل</button>}
+                      </div>
+                      {phoneBad
+                        ? <p className="co-err" id="dc-phone-note" role="alert">{badPhone}</p>
+                        : <p className="co-note" id="dc-phone-note">{offer ? 'رقمك اللي نتواصل معك عليه.' : prog ? 'نتواصل معك عليه لو احتاجت دفعتك شي.' : 'عليه نوصلك ونرسل لك تفاصيل مقعدك.'}</p>}
+                    </>
+                  )}
 
                   <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)}
                     style={{ position: 'absolute', insetInlineStart: '-9999px', width: 1, height: 1, opacity: 0 }} />

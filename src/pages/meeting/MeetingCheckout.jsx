@@ -7,6 +7,8 @@ import { checkoutTouch } from '../../lib/siteCheckout';
 import { declineReason, dropTry, keepTry, lastTry } from '../../lib/payTry';
 import { MEETING_FEE_SAR } from '../../content/paidMeeting';
 import PayTerms from '../../components/PayTerms';
+import PhoneField from '../../register/PhoneField';
+import { ERR_INTL, HOME, readPhone } from '../../register/phone-intl';
 
 /**
  * Pay for the initial meeting by card (mada / Visa / Mastercard / Apple Pay) without an account.
@@ -35,7 +37,8 @@ const RECHECK_MS = [4000, 8000, 15000]; // quiet checks after a payment that is 
 export default function MeetingCheckout() {
   const [live, setLive] = useState(false); // before React owns the page, a press would send the form the browser's way and reload it empty
   const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState({ text: '', iso: HOME, ok: false, value: '' }); // the shared field reports here
+  const phoneRef = useRef(null);
   const [email, setEmail] = useState('');
   const [times, setTimes] = useState('');
   const [hp, setHp] = useState('');
@@ -51,7 +54,8 @@ export default function MeetingCheckout() {
   // first render must match the HTML.
   useEffect(() => {
     const was = lastTry('meeting'), kept = (k) => (v) => v || document.getElementById(`mc-${k}`)?.value || was[k] || '';
-    setLive(true); setName(kept('name')); setPhone(kept('phone')); setEmail(kept('email')); setTimes(kept('times'));
+    if (was.phone && phoneRef.current && !phoneRef.current.input.value) phoneRef.current.setValue(was.phone); // «+…» brings its country back
+    setLive(true); setName(kept('name')); setEmail(kept('email')); setTimes(kept('times'));
   }, []);
 
   // Back from Moyasar: verify on the server (never trust the URL).
@@ -115,15 +119,21 @@ export default function MeetingCheckout() {
     e.preventDefault();
     if (busy) return;
     setErr('');
-    const ph = toWestern(phone).replace(/\D/g, '');
+    // a Saudi number goes as its digits as typed, as it always did; a number from abroad goes with its «+»
+    const sa = phone.iso === HOME;
+    const ph = sa ? toWestern(phone.text).replace(/\D/g, '') : phone.ok ? phone.value : '';
     const b = {};
     if (name.trim().length < 3) b.name = true;
-    if (!/^(?:966|0)?5\d{8}$/.test(ph)) b.phone = true;
+    if (sa ? !/^(?:966|0)?5\d{8}$/.test(ph) : !ph) b.phone = true;
     if (!EMAIL_RE.test(email.trim())) b.email = true;
     if (times.trim().length < 3) b.times = true;
     setBad(b);
     const first = Object.keys(b)[0];
-    if (first) { setErr(ERR[`${first === 'name' ? 'bad_name' : first === 'phone' ? 'bad_phone' : first === 'email' ? 'bad_email' : 'times_required'}`]); return; }
+    if (first) {
+      const code = first === 'name' ? 'bad_name' : first === 'phone' ? 'bad_phone' : first === 'email' ? 'bad_email' : 'times_required';
+      setErr(code === 'bad_phone' && !sa ? ERR_INTL : ERR[code]);
+      return;
+    }
     setBusy(true);
     keepTry('meeting', { name: name.trim(), phone: ph, email: email.trim(), times: times.trim() });
     const r = await guestCall({ action: 'meeting_start', name: name.trim(), phone: ph, email: email.trim(), note: times.trim(), hp, ...checkoutTouch() });
@@ -133,7 +143,7 @@ export default function MeetingCheckout() {
       track('form_error', { form_id: 'meeting', reason_code: e2 || 'network' });
       // server unreachable / unknown failure: the «سجّل اهتمامك» way forward, with what was typed
       if (!e2 || e2 === 'network' || !ERR[e2] || e2 === 'card_unavailable') setDown(true);
-      setErr(e2 === 'network' || !e2 ? 'الدفع من الصفحة متوقف مؤقتاً. راسلنا ونرسل لك رابط الدفع مباشرة.' : ERR[e2] || 'ما قدرنا نبدأ الدفع. جرّب مرة ثانية أو اتصل بنا أو راسلنا على البريد.');
+      setErr(e2 === 'network' || !e2 ? 'الدفع من الصفحة متوقف مؤقتاً. راسلنا ونرسل لك رابط الدفع مباشرة.' : (e2 === 'bad_phone' && readPhone(ph).iso !== HOME && ERR_INTL) || ERR[e2] || 'ما قدرنا نبدأ الدفع. جرّب مرة ثانية أو اتصل بنا أو راسلنا على البريد.');
       return;
     }
     track('form_submit', { form_id: 'meeting' });
@@ -181,7 +191,8 @@ export default function MeetingCheckout() {
           <label className="sx-label sx-label--bare" htmlFor="mc-name">الاسم</label>
           <input id="mc-name" className="sx-input" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={bad.name ? 'true' : undefined} />
           <label className="sx-label sx-label--bare" htmlFor="mc-phone">رقم الجوال</label>
-          <input id="mc-phone" className="sx-input" dir="ltr" inputMode="tel" autoComplete="tel" placeholder="05XXXXXXXX" value={phone} onChange={(e) => setPhone(e.target.value)} aria-invalid={bad.phone ? 'true' : undefined} />
+          <PhoneField id="mc-phone" className="dc-pf" strayPlus keepHome apiRef={phoneRef} value={phone.text} iso={phone.iso}
+            invalid={!!bad.phone} onChange={setPhone} />
           <label className="sx-label sx-label--bare" htmlFor="mc-email">الإيميل</label>
           <input id="mc-email" className="sx-input" dir="ltr" type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={bad.email ? 'true' : undefined} />
           <label className="sx-label sx-label--bare" htmlFor="mc-times">الأوقات اللي تناسبك للقاء</label>

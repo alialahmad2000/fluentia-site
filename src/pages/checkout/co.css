@@ -280,3 +280,14 @@
    lines at 390. The label keeps its line; the total takes the rest and wraps only when it must. */
 .co-bar-l { flex: none; white-space: nowrap; }
 .co-bar-t { min-width: 0; padding-block: 8px; line-height: 1.5; white-space: normal; text-wrap: balance; text-align: end; }
+
+/* the shared phone field with its country code (register/phone-field.css), dressed like .co-input / .ja-input.
+   :empty = the prerendered page before React: the same box, so nothing jumps. */
+.co .dc-pf { flex: 1; min-width: 0; width: 100%; }
+.co .dc-pf .pf { --pf-h: 48px; --pf-fs: 16px; border-color: var(--co-line); border-radius: 6px; }
+.co .dc-pf .pf:focus-within { border-color: var(--co-ink); outline: 0; box-shadow: 0 0 0 1px var(--co-ink); }
+.co .dc-pf .pf.is-invalid { border-color: var(--co-err); box-shadow: 0 0 0 1px var(--co-err); }
+.co .dc-pf .pf.is-locked, .co .dc-pf .pf.is-locked .pf-code { background: var(--co-surface); color: var(--co-muted); }
+.co .dc-pf .pf.is-locked .pf-input { color: var(--co-muted); }
+.co .dc-pf:empty { min-height: 48px; border: 1px solid var(--co-line); border-radius: 6px; background: #fff; }
+@media (max-width: 340px) { .co #dc-phone-note { min-height: 3.2em; } }

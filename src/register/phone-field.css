@@ -12,6 +12,10 @@
 }
 .pf:focus-within { border-color: var(--pf-ink); outline: 2px solid var(--pf-ink); outline-offset: -1px; }
 .pf.is-invalid { border-color: var(--pf-bad); }
+.pf.is-locked, .pf.is-locked .pf-code { background: var(--pf-sunken); color: var(--pf-ink-2); }
+.pf.is-locked .pf-input { color: var(--pf-ink-2); }
+.pf.is-locked .pf-code { cursor: default; }
+.pf.is-locked .pf-chev { visibility: hidden; }
 .pf-code {
   flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 86px; min-height: 44px; margin: 0; padding: 0 12px;
   border: 0; border-right: 1px solid var(--pf-line-2); border-radius: 0; background: var(--pf-sunken); color: var(--pf-ink);

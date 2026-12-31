@@ -195,9 +195,11 @@ function showList({ anchor, field, current, onPick, onClose }) {
  *   value     what is already known: «05…», «+971…» (sets the country), or half a number from a draft
  *   onChange  (state) after every change; state = readPhone(...) + { text }, `text` is what stands in the input
  *   onBlur    the person left the field (not when they went to choose the country)
- * → { el, input, state(), setInvalid(bool), destroy() }
+ *   keepHome  a typed «+966…» stays in the input as typed (the meeting form sends a Saudi number's digits as typed)
+ *   strayPlus «+5…» stays in the input while it can still be a Saudi number typed with a stray plus (the checkout forms)
+ * → { el, input, state(), setValue(v), setReadOnly(bool), setInvalid(bool), destroy() }
  */
-export function createPhoneField({ id, value = "", iso: startIso, name, attrs = {}, onChange, onBlur }) {
+export function createPhoneField({ id, value = "", iso: startIso, name, attrs = {}, keepHome = false, strayPlus = false, onChange, onBlur }) {
   let iso = isCountry(startIso) ? startIso : HOME;
   let list = null;
   let choosing = false; // the list is opening: leaving the input for it is not «finished typing»
@@ -228,12 +230,16 @@ export function createPhoneField({ id, value = "", iso: startIso, name, attrs = 
     const clean = cleanTyping(typed);
     const intl = splitIntl(clean, iso);
     // «+5XXXXXXXX» and the like were always read as a Saudi number typed with a stray plus: leave them
-    if (intl && !(intl.iso !== HOME && iso === HOME && readPhone(clean, iso).iso === HOME)) {
+    const maybeSaudi = strayPlus && iso === HOME && /^\s*\+\s*5/.test(clean) && clean.replace(/\D/g, "").length <= 9; // «+500…» is not yet +500
+    if (intl && !maybeSaudi && !(intl.iso !== HOME && iso === HOME && readPhone(clean, iso).iso === HOME)) {
       const was = iso;
       setCountry(intl.iso);
-      input.value = intl.rest;
+      const rest = keepHome && intl.iso === HOME ? clean : intl.rest;
+      if (rest !== typed) {
+        input.value = rest;
+        try { if (document.activeElement === input) input.setSelectionRange(rest.length, rest.length); } catch { /* ignore */ }
+      }
       if (was !== iso) said.textContent = btn.getAttribute("aria-label");
-      try { if (document.activeElement === input) input.setSelectionRange(intl.rest.length, intl.rest.length); } catch { /* ignore */ }
     } else if (clean !== typed) {
       const pos = input.selectionStart;
       input.value = clean;
@@ -258,6 +264,8 @@ export function createPhoneField({ id, value = "", iso: startIso, name, attrs = 
     list = showList({
       anchor: btn, field: el, current: iso,
       onPick(next) {
+        const kept = keepHome && next !== HOME && splitIntl(input.value, HOME); // a «+966…» left in the input: the code goes
+        if (kept && kept.iso === HOME) input.value = kept.rest;
         setCountry(next);
         if (/^\s*(\+|00)/.test(input.value)) input.value = input.value.replace(/^\s*(\+|00)+/, ""); // an unfinished code: the chosen country replaces it
         paint(); // the full list may have brought a better name
@@ -276,6 +284,9 @@ export function createPhoneField({ id, value = "", iso: startIso, name, attrs = 
 
   return {
     el, input, state,
+    /** Put a number in from outside (a stored try): «+…» sets the country, anything else is read as Saudi. */
+    setValue(v) { iso = HOME; input.value = String(v || ""); absorb(); paint(); changed(); },
+    setReadOnly(on) { el.classList.toggle("is-locked", !!on); input.readOnly = !!on; btn.disabled = !!on; },
     setInvalid(on) { el.classList.toggle("is-invalid", !!on); input.setAttribute("aria-invalid", on ? "true" : "false"); },
     destroy() { if (list) list.close(true); },
   };

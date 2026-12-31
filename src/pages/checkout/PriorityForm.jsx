@@ -1,5 +1,7 @@
-import { useState } from 'react';
-import { checkoutCall, checkoutSrc, checkoutTouch, saudiPhone } from '../../lib/siteCheckout';
+import { useRef, useState } from 'react';
+import { checkoutCall, checkoutSrc, checkoutTouch } from '../../lib/siteCheckout';
+import PhoneField from '../../register/PhoneField';
+import { ERR_INTL, HOME } from '../../register/phone-intl';
 import './checkout.css';
 
 /**
@@ -17,20 +19,28 @@ const ERR = {
 
 export default function PriorityForm({ slug, label, src, id }) {
   const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState({ text: '', iso: HOME, ok: false, value: '' }); // the shared field reports here
+  const typed = useRef(phone);
   const [goal, setGoal] = useState('');
   const [hp, setHp] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [done, setDone] = useState(false);
   const fid = id || `priority-${slug}`;
+  const badPhone = () => (typed.current.iso === HOME ? ERR.bad_phone : ERR_INTL);
+  const onPhone = (s) => {
+    const same = s.text === typed.current.text && s.iso === typed.current.iso;
+    typed.current = s;
+    setPhone(s);
+    if (!same) setErr('');
+  };
 
   const submit = async (e) => {
     e.preventDefault();
     if (busy) return;
     if (name.trim().length < 2) { setErr(ERR.bad_name); return; }
-    const ph = saudiPhone(phone);
-    if (!ph) { setErr(ERR.bad_phone); return; }
+    const ph = phone.ok ? phone.value : '';
+    if (!ph) { setErr(badPhone()); return; }
     setBusy(true); setErr('');
     const r = await checkoutCall({
       action: 'priority', package: slug, name: name.trim(), phone: ph, goal: goal.trim(), hp,
@@ -39,7 +49,7 @@ export default function PriorityForm({ slug, label, src, id }) {
     setBusy(false);
     if (r && r.ok) { setDone(true); return; }
     if (r && r.error === 'too_many') { setDone(true); return; }
-    setErr(ERR[r && r.error] || 'ما وصل طلبك. جرّب مرة ثانية أو سجّل اهتمامك من الباقات.');
+    setErr((r && r.error === 'bad_phone' && badPhone()) || ERR[r && r.error] || 'ما وصل طلبك. جرّب مرة ثانية أو سجّل اهتمامك من الباقات.');
   };
 
   if (done) {
@@ -59,8 +69,8 @@ export default function PriorityForm({ slug, label, src, id }) {
       <input id={`${fid}-name`} className="ja-input" autoComplete="name" maxLength={120} value={name}
         onChange={(e) => { setName(e.target.value); setErr(''); }} />
       <label className="dc-label" htmlFor={`${fid}-phone`}>رقم الجوال</label>
-      <input id={`${fid}-phone`} className="ja-input" dir="ltr" type="tel" inputMode="tel" autoComplete="tel-national" placeholder="05XXXXXXXX"
-        value={phone} onChange={(e) => { setPhone(e.target.value.slice(0, 18)); setErr(''); }} />
+      <PhoneField id={`${fid}-phone`} className="dc-pf" strayPlus value={phone.ok ? phone.value : phone.text} iso={phone.iso}
+        invalid={!!err && !phone.ok && name.trim().length >= 2} onChange={onPhone} />
       <label className="dc-label" htmlFor={`${fid}-goal`}>وش هدفك؟ <span className="dc-opt">(سطر واحد، اختياري)</span></label>
       <input id={`${fid}-goal`} className="ja-input" maxLength={200} value={goal} placeholder="مثال: اجتماعاتي في الشغل"
         onChange={(e) => setGoal(e.target.value)} />
