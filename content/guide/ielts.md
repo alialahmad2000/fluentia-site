@@ -11,7 +11,7 @@ crumb: دليل IELTS
 summary: دليل اختبار IELTS: مهاراته الأربع، والفرق بين Academic وGeneral Training، ومقياس 0–9، والرسوم في السعودية، والدرجات المطلوبة للابتعاث والجامعات والتمريض، وكيف تخطّط للتحضير.
 datePublished: 2026-10-27
 dateModified: 2026-12-25
-related: ielts-test-fee-saudi, ielts-academic-vs-general, scholarship-english-requirements, ielts-requirements-saudi-universities, ielts-for-nurses-health-saudi, step, cefr-levels, ielts-private-training, ielts-preparation-online-saudi
+related: ielts-test-sections, ielts-test-fee-saudi, ielts-academic-vs-general, scholarship-english-requirements, ielts-requirements-saudi-universities, ielts-for-nurses-health-saudi, step, cefr-levels, ielts-private-training, ielts-preparation-online-saudi
 cta: private
 howto: false
 lang: ar
@@ -20,6 +20,7 @@ IELTS اختبار دولي يقيس أربع مهارات (الاستماع و�
 
 ## صفحات IELTS المفصّلة في دليل طلاقة
 
+- [أقسام اختبار الآيلتس ومدته](/guide/ielts-test-sections): ترتيب الأقسام، ومدة كل قسم وعدد أسئلته، وحساب الدرجة.
 - [ستيب ولا آيلتس؟](/guide/step-vs-ielts): الفرق بينهما، ومتى يكفي ستيب داخل السعودية.
 - [كيف أذاكر آيلتس لحالي من الصفر؟](/guide/ielts-self-study-plan): خطة 12 أسبوع للدراسة الذاتية، بمصادر رسمية مجانية.
 - [رسوم اختبار IELTS في السعودية](/guide/ielts-test-fee-saudi): رسوم IDP وBritish Council، وإعادة مهارة واحدة، وIELTS for UKVI.
@@ -40,6 +41,8 @@ IELTS اختبار دولي لقياس الكفاءة في الإنجليزية�
 | Reading (القراءة) | فهم نصوص وأسئلة بأنواع مختلفة، 40 سؤالاً | 60 دقيقة |
 | Writing (الكتابة) | مهمتان: الأولى قصيرة، والثانية مقال؛ والثانية أثقل وزناً في الدرجة | 60 دقيقة |
 | Speaking (المحادثة) | مقابلة وجهاً لوجه مع مختبِر، من 3 أجزاء | 11–14 دقيقة |
+
+ترتيب الأقسام وتفاصيل كل قسم في [أقسام اختبار الآيلتس ومدة كل قسم](/guide/ielts-test-sections).
 
 الاستماع والقراءة يعتمدان على الفهم وإدارة الوقت، أما الكتابة والمحادثة فيُقيَّمان بمعايير مثل ترابط الأفكار وثراء المفردات ودقّة القواعد والنطق، ولذلك تحتاجان عادة إلى ملاحظات من شخص يقيّمهما.
 
