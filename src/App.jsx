@@ -1147,6 +1147,7 @@ section+section::before{content:'';display:block;height:1px;background:linear-gr
         <ul style={{listStyle:"none",padding:0,margin:0,display:"flex",flexDirection:"column",gap:"8px"}}>
           <li><a href="/" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>الرئيسية</a></li>
           <li><a href="/about" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>من نحن</a></li>
+          <li><a href="https://app.fluentia.academy/free/stories" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>قصص إنجليزية مجانية</a></li>
           <li><a href="/partners" style={{color:"#D4AF37",fontSize:"0.875rem",textDecoration:"none",fontWeight:600,fontFamily:"'Tajawal',sans-serif"}}>برنامج الشركاء</a></li>
           <li><a href="https://app.fluentia.academy" target="_blank" rel="noopener noreferrer" style={{color:"var(--t3)",fontSize:"0.875rem",textDecoration:"none",fontFamily:"'Tajawal',sans-serif"}}>منصة الطلاب</a></li>
         </ul>

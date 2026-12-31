@@ -168,6 +168,8 @@ export function Footer({ mode, onMode }) {
             أدوات مجانية: <a href="/level-test" className="fx-quiet">اختبار تحديد المستوى</a>
             <span aria-hidden="true"> · </span>
             <a href="/verbs" className="fx-quiet">الأفعال الشاذة</a>
+            <span aria-hidden="true"> · </span>
+            <a href="https://app.fluentia.academy/free/stories" className="fx-quiet">قصص إنجليزية مجانية</a>
           </p>
         </>
       )}

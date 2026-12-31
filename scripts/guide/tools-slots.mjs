@@ -225,6 +225,9 @@ function reqTable() {
 
 // ── hub + CTA ────────────────────────────────────────────────────────────────
 
+// a card may point at another host (the stories tool lives in the app)
+const absolute = (href) => (href.startsWith("/") ? `https://fluentia.academy${href}` : href);
+
 export const TOOL_CARDS = [
   { href: "/tools/step-to-ielts", title: "تحويل ستيب إلى آيلتس", text: "جداول جامعة الملك سعود وجامعة الملك عبدالعزيز وجامعات أخرى في مكان واحد، مع حاسبة تعطيك نتيجة كل جامعة." },
   { href: "/tools/ielts-band-calculator", title: "حاسبة درجة الآيلتس", text: "الدرجة الكلية من المهارات الأربع، وتحويل الإجابات الصحيحة إلى Band، وكم تحتاج في المهارة الأخيرة." },
@@ -232,6 +235,7 @@ export const TOOL_CARDS = [
   { href: "/level-test", title: "اختبار تحديد المستوى", text: "اختبار تكيّفي مجاني يعطيك مستواك على مقياس CEFR في قرابة 15 دقيقة." },
   { href: "/verbs", title: "الأفعال الشاذة", text: "جدول الأفعال الشاذة في الإنجليزية مع النطق." },
   { href: "/emails", title: "مكتبة إيميلات العمل", text: "نماذج إيميلات عمل جاهزة بالإنجليزية مع شرحها بالعربي." },
+  { href: "https://app.fluentia.academy/free/stories", title: "قصص طلاقة الإنجليزية", text: "قصص إنجليزية كاملة ومجانية: نكتب كل جملة ثم نسجّلها بصوتنا. بدون حساب." },
 ];
 
 function hubCards(helpers) {
@@ -299,7 +303,7 @@ export function toolsSlotMd(name) {
       return "### الكتابة (Writing)\n\n- Task Achievement / Task Response\n- Coherence and Cohesion\n- Lexical Resource\n- Grammatical Range and Accuracy\n\n### المحادثة (Speaking)\n\n- Fluency and Coherence\n- Lexical Resource\n- Grammatical Range and Accuracy\n- Pronunciation";
     case "tools_req_table":
       return `- [شروط الآيلتس في الجامعات السعودية](${SITE}/guide/ielts-requirements-saudi-universities)\n- [الفرق بين Academic وGeneral](${SITE}/guide/ielts-academic-vs-general)\n- [رسوم اختبار الآيلتس في السعودية](${SITE}/guide/ielts-test-fee-saudi)`;
-    case "tools_hub_cards": return TOOL_CARDS.map((c) => `- [${c.title}](${SITE}${c.href}): ${c.text}`).join("\n");
+    case "tools_hub_cards": return TOOL_CARDS.map((c) => `- [${c.title}](${absolute(c.href)}): ${c.text}`).join("\n");
     default: throw new Error(`unknown tools slot {{${name}}}`);
   }
 }
@@ -357,7 +361,7 @@ export function toolsLd(page, { SITE, ORG_ID, pages }) {
       "@id": `${page.url}#list`,
       name: page.h1,
       numberOfItems: TOOL_CARDS.length,
-      itemListElement: TOOL_CARDS.map((c, n) => ({ "@type": "ListItem", position: n + 1, name: c.title, url: `${SITE}${c.href}` })),
+      itemListElement: TOOL_CARDS.map((c, n) => ({ "@type": "ListItem", position: n + 1, name: c.title, url: absolute(c.href) })),
     }];
   }
   return [];
