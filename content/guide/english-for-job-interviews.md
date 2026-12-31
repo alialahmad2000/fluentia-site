@@ -10,7 +10,7 @@ crumb: أسئلة مقابلة العمل بالإنجليزي
 summary: 15 سؤالاً من أسئلة مقابلات العمل بالإنجليزي بإجابات نموذجية مترجمة، وطريقة STAR للأسئلة السلوكية، وأسئلة مقابلات البنوك ومصطلحاتها، وأخطاء متكررة عند متحدثي العربية.
 datePublished: 2026-10-27
 dateModified: 2026-12-22
-related: workplace-english-phrases, english-for-employees, english-presentations, private-training, english-for-work-saudi
+related: workplace-english-phrases, english-for-employees, english-presentations, private-training, english-for-work-saudi, aramco-english-requirements
 cta: private
 topics: اضغط على سؤالك وتوصل لجوابه مباشرة
 answerFirst: true

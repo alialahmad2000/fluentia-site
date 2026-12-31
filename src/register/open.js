@@ -1,5 +1,5 @@
 // Public API (phase 3 uses exactly this):
-//   openRegister({ pkg, goal, from, level, goalDetail, extra, name, phone, formLocation })  → opens the sheet
+//   openRegister({ pkg, goal, from, level, extra, name, phone, formLocation })  → opens the sheet
 //   installRegisterOpener()  → any <a|button data-register …> on the page opens the sheet
 //   registerHref({ pkg, goal, from })  → "/register?pkg=…&goal=…&from=…" (the no-JS / new-tab fallback)
 const PKGS = ["asas", "tamayuz", "private", "intensive", "ielts", "unsure"];
@@ -50,7 +50,6 @@ export function contextFromElement(el) {
   if (GOALS.includes(d.registerGoal)) c.goal = d.registerGoal;
   if (d.registerFrom) c.from = d.registerFrom;
   if (d.registerLevel) c.level = d.registerLevel;
-  if (d.registerDetail) c.goalDetail = d.registerDetail;
   if (d.registerKind === "business") c.kind = "business";
   if (d.registerPlan) c.extra = { plan: d.registerPlan };
   return c;

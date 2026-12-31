@@ -24,26 +24,28 @@ export function cleanLocation(s, fallback) {
 
 /**
  * createForm({ ctx, onClose }) → { el, focusFirst(), destroy() }
- * ctx: { pkg, goal, goalDetail, from, level, extra, name, phone, formLocation }
+ * ctx: { pkg, goal, from, level, extra, name, phone, formLocation }
  */
 export function createForm({ ctx = {}, onClose } = {}) {
   const id = "rg" + ++uid;
   const draft = loadDraft();
   // There is no IELTS package: an old link, page or draft that says so means private training, with IELTS as the goal.
   if (ctx.pkg === "ielts") ctx = { ...ctx, pkg: "private", goal: ctx.goal || "ielts" };
-  if (draft.pkg === "ielts") draft.pkg = "private";
-  const biz = ctx.kind === "business"; // /business: a company asks, so it gives the company and the team size
+  // /business: a company asks, so it gives the company and the team size, and can choose how and when we call. Everyone else answers
+  // three questions (name, phone, goal); the rest is asked on the call.
+  const biz = ctx.kind === "business";
   const v = {
     name: ctx.name ?? draft.name ?? "",
     phone: ctx.phone ?? draft.phone ?? "",
-    email: draft.email ?? "",
-    pkg: biz ? "unsure" : PKG_SET.has(ctx.pkg) ? ctx.pkg : PKG_SET.has(draft.pkg) ? draft.pkg : "",
+    // the package comes from the link or button that opened the form, never from a draft: the form only shows it
+    pkg: !biz && PKG_SET.has(ctx.pkg) ? ctx.pkg : "unsure",
     goal: biz ? "work" : GOAL_SET.has(ctx.goal) ? ctx.goal : GOAL_SET.has(draft.goal) ? draft.goal : "",
     company: ctx.extra?.company ?? (biz ? draft.company : "") ?? "",
     teamSize: ctx.extra?.team_size ?? (biz ? draft.teamSize : "") ?? "",
-    goalDetail: ctx.goalDetail ?? draft.goalDetail ?? "",
-    time: draft.time || "",
-    pref: draft.pref || "call",
+    // only the business form shows these three, so only there may an older draft fill them
+    email: (biz && draft.email) || "",
+    time: (biz && draft.time) || "",
+    pref: (biz && draft.pref) || "call",
   };
   const touched = {};
   let sid = draft.sid || newSubmissionId();
@@ -90,7 +92,6 @@ export function createForm({ ctx = {}, onClose } = {}) {
         was = input.checked;
         touched[key] = true;
         persist();
-        if (key === "goal") syncGoalDetail();
         if (key === "pref") syncEmailRequired();
         validateField(key, true);
       });
@@ -121,9 +122,6 @@ export function createForm({ ctx = {}, onClose } = {}) {
   emailIn.addEventListener("input", () => { v.email = emailIn.value; persist(); if (touched.email) validateField("email"); });
   emailIn.addEventListener("blur", () => { touched.email = true; validateField("email"); });
 
-  const detailIn = h("input", { type: "text", id: `${id}-detail`, class: "rg-input", name: "goal_detail", maxlength: "200", enterkeyhint: "next", value: v.goalDetail, autocomplete: "off" });
-  detailIn.addEventListener("input", () => { v.goalDetail = detailIn.value; persist(); });
-
   const companyIn = h("input", { type: "text", id: `${id}-company`, class: "rg-input", name: "organization", autocomplete: "organization", enterkeyhint: "next", maxlength: "80", required: "true", "aria-required": "true", value: v.company });
   companyIn.addEventListener("input", () => { v.company = companyIn.value; persist(); if (touched.company) validateField("company"); });
   companyIn.addEventListener("blur", () => { touched.company = true; validateField("company"); });
@@ -133,17 +131,16 @@ export function createForm({ ctx = {}, onClose } = {}) {
 
   const nameF = field("name", "الاسم", nameIn);
   const phoneF = field("phone", "رقم الجوال", phoneIn, { box: phone.el });
-  const pkgF = chips("pkg", "الباقة اللي تهمّك", PACKAGES, { required: true });
-  const goalF = chips("goal", "هدفك من الإنجليزي", GOALS, { required: true });
-  const detailF = h("div", { class: "rg-field rg-detail", hidden: "true" }, h("label", { class: "rg-label", for: detailIn.id }, "وش هدفك بالتحديد؟ وإذا له موعد، متى؟", h("span", { class: "rg-opt", text: "اختياري" })), detailIn);
+  const goalF = biz ? null : chips("goal", "هدفك من الإنجليزي", GOALS, { required: true });
   const companyF = biz ? field("company", "اسم الشركة", companyIn) : null;
   const teamF = biz ? chips("teamSize", "عدد الفريق", TEAM_SIZES, { optional: true, deselect: true }) : null;
-  const timeF = chips("time", "أنسب وقت للتواصل", TIMES, { optional: true, deselect: true });
-  const prefF = chips("pref", "طريقة التواصل", PREFS, {});
-  const emailF = field("email", "الإيميل", emailIn, { optional: true });
-  refs.emailLabelOpt = emailF.querySelector(".rg-opt");
+  const timeF = biz ? chips("time", "أنسب وقت للتواصل", TIMES, { optional: true, deselect: true }) : null;
+  const prefF = biz ? chips("pref", "طريقة التواصل", PREFS, {}) : null;
+  const emailF = biz ? field("email", "الإيميل", emailIn, { optional: true }) : null;
+  refs.emailLabelOpt = emailF && emailF.querySelector(".rg-opt");
+  // the package that was already chosen, by its name on the site («ما أدري» is not a choice worth repeating)
+  const pkgLine = v.pkg === "unsure" ? null : h("p", { class: "rg-pkg" }, "الباقة: ", h("b", { text: PACKAGES.find((p) => p[0] === v.pkg)[1] }));
 
-  function syncGoalDetail() { detailF.hidden = v.goal !== "other"; }
   function syncEmailRequired() {
     const need = v.pref === "email";
     emailIn.required = need;
@@ -158,7 +155,6 @@ export function createForm({ ctx = {}, onClose } = {}) {
     if (key === "name") { if (v.name.trim().length < 2) msg = COPY.errName; }
     else if (key === "phone") { const s = phone.state(); if (!s.ok) msg = s.iso === HOME ? COPY.errPhone : ERR_INTL; }
     else if (key === "company") { if (v.company.trim().length < 2) msg = "اكتب اسم الشركة."; }
-    else if (key === "pkg") { if (!v.pkg) msg = COPY.errPackage; }
     else if (key === "goal") { if (!v.goal) msg = COPY.errGoal; }
     else if (key === "email") {
       const e = v.email.trim();
@@ -175,7 +171,7 @@ export function createForm({ ctx = {}, onClose } = {}) {
   }
 
   function validateAll() {
-    const order = biz ? ["name", "phone", "company", "email"] : ["name", "phone", "pkg", "goal", "email"];
+    const order = biz ? ["name", "phone", "company", "email"] : ["name", "phone", "goal"];
     let first = null;
     for (const k of order) {
       touched[k] = true;
@@ -226,7 +222,6 @@ export function createForm({ ctx = {}, onClose } = {}) {
       phone: ph,
       package: v.pkg,
       goal: v.goal,
-      goal_detail: v.goal === "other" ? v.goalDetail.trim().slice(0, 500) : "",
       contact_pref: v.pref || "call",
       contact_time: v.time,
       email: v.email.trim(),
@@ -268,15 +263,15 @@ export function createForm({ ctx = {}, onClose } = {}) {
     if (r.state === "refused") {
       if (r.status === 429) showAlert("طلبات كثيرة", COPY.limited, true);
       else {
-        const map = { invalid_name: "name", invalid_phone: "phone", invalid_email: "email", invalid_package: "pkg", invalid_goal: "goal" };
-        const k = map[r.error];
+        const map = { invalid_name: "name", invalid_phone: "phone", invalid_email: "email", invalid_goal: "goal" };
+        const k = refs[map[r.error] + "Err"] ? map[r.error] : null; // a field this form does not show gets the general message
         if (k === "phone") {
           refusedPhone = phoneIn.value;
           refs.phoneErr.textContent = phone.state().iso !== HOME ? ERR_INTL : r.message || COPY.errPhone;
           phone.setInvalid(true);
           phoneIn.setAttribute("aria-invalid", "true");
           focusKey(k);
-        } else if (k) { refs[k + "Err"].textContent = r.message || ({ name: COPY.errName, email: COPY.errEmail, pkg: COPY.errPackage, goal: COPY.errGoal })[k]; focusKey(k); }
+        } else if (k) { refs[k + "Err"].textContent = r.message || ({ name: COPY.errName, email: COPY.errEmail, goal: COPY.errGoal })[k]; focusKey(k); }
         else showAlert("راجع بياناتك", r.message || "في بيانات ما انقبلت. راجعها وجرّب مرة ثانية.", true);
       }
     } else {
@@ -320,12 +315,11 @@ export function createForm({ ctx = {}, onClose } = {}) {
 
   /* ---------- assemble ---------- */
   const form = h("form", { class: "rg-form", "data-form": "register", novalidate: "true", autocomplete: "on", "aria-label": COPY.title, onsubmit: onSubmit },
-    nameF, phoneF, ...(biz ? [companyF, teamF] : [pkgF, goalF, detailF]), timeF, prefF, emailF, hpWrap, alertBox,
-    h("div", { class: "rg-foot" }, submitBtn, waLine()),
+    nameF, phoneF, ...(biz ? [companyF, teamF, timeF, prefF, emailF] : [goalF]), hpWrap, alertBox,
+    h("div", { class: "rg-foot" }, pkgLine, submitBtn, waLine()),
   );
   root.append(form);
-  syncGoalDetail();
-  syncEmailRequired();
+  if (biz) syncEmailRequired();
 
   return {
     el: root,

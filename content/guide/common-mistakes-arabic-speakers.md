@@ -10,7 +10,7 @@ crumb: أخطاء متحدثي العربية
 summary: جداول بأخطاء الإنجليزي الشائعة عند متحدثي العربية في القواعد والكلمات والنطق والكتابة، مع الصواب وسبب الخطأ بالعربي.
 datePublished: 2026-10-27
 dateModified: 2026-12-18
-related: speaking-fluency, irregular-verbs, workplace-english-phrases, saudi-english-mistakes-data, english-conversation-course
+related: speaking-fluency, irregular-verbs, workplace-english-phrases, saudi-english-mistakes-data, english-conversation-course, english-pronunciation-arabic-speakers
 cta: home
 howto: false
 lang: ar

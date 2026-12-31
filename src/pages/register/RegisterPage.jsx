@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import Seo from "../../components/Seo";
+import CookieRoom from "../../components/CookieRoom";
 import { LightPage, Section } from "../../inner-light";
 import { CONTACT } from "../../lib/contact";
 import "../../register/register.css";
@@ -20,6 +21,7 @@ export default function RegisterPage() {
   return (
     <LightPage path="/register" chunk="RegisterPage">
       <Seo path="/register" />
+      <CookieRoom />
       <Section tight width="read" labelledby="rg-page-h">
         <p className="il-eyebrow">التسجيل</p>
         <h1 className="il-h1" id="rg-page-h">سجّل اهتمامك في طلاقة</h1>

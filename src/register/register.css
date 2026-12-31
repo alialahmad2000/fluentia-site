@@ -48,6 +48,7 @@
 /* ---- form ---- */
 .rg-form { display: grid; gap: 20px; }
 .rg-field, .rg-set { display: grid; gap: 8px; }
+.rg-set > .rg-label { margin-bottom: 8px; } /* a legend does not get the grid's gap */
 .rg-set { border: 0; padding: 0; margin: 0; min-width: 0; }
 .rg-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-weight: 600; font-size: 15px; color: var(--rg-ink); padding: 0; }
 .rg-opt { font-weight: 400; font-size: 13px; color: var(--rg-ink-3); }
@@ -86,6 +87,9 @@
 .rg-alert-b { font-size: 15px; color: var(--rg-ink-2); }
 .rg-alert-call { justify-self: start; margin-top: 4px; min-height: 44px; display: inline-flex; align-items: center; color: var(--rg-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; direction: rtl; }
 
+/* the chosen package: one quiet line above the button */
+.rg-form-root .rg-pkg { margin-bottom: 10px; font-size: 15px; line-height: 1.6; color: var(--rg-ink-2); }
+.rg-pkg b { font-weight: 700; color: var(--rg-ink); }
 .rg-foot { position: sticky; bottom: 0; background: var(--rg-surface); padding: 12px 0 16px; margin-top: 4px; border-top: 1px solid var(--rg-line); margin-inline: -20px; padding-inline: 20px; z-index: 2; }
 @media (min-width: 760px) { .rg-foot { margin-inline: -28px; padding-inline: 28px; padding-bottom: 24px; } }
 
@@ -126,6 +130,7 @@
 }
 
 /* ---- /register page frame ---- */
+.rg-page-card .rg-thanks { scroll-margin-top: 92px; } /* clear of the fixed header */
 .rg-page-card { margin-top: 28px; padding: 24px 20px 20px; background: #fff; border: 1px solid #E6E1D8; border-radius: 20px; }
 @media (min-width: 760px) { .rg-page-card { padding: 36px 36px 32px; } }
 .rg-page-wait { color: #5F6B7E; margin: 0; min-height: 320px; }
